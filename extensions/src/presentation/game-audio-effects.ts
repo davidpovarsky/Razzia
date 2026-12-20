@@ -106,7 +106,20 @@ export function resolveGameAudioEffect({
   }
 
   if (cue?.source === "media" && cue.url && isSafeMediaUrl(cue.url)) {
-    return { url: cue.url, volume: cue.volume, loop: cue.loop }
+    // Match applyThemeAudioDefaults: a saved countdown recording keeps its
+    // URL, while the explicit opening mix controls its gain and mute.
+    const opening =
+      name === "timer-start" ? theme?.audioSelections.opening : undefined
+
+    if (opening?.muted || opening?.volume === 0) {
+      return { volume: 0, loop: false }
+    }
+
+    return {
+      url: cue.url,
+      volume: opening?.volume ?? cue.volume,
+      loop: cue.loop,
+    }
   }
 
   const selection =

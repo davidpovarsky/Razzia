@@ -87,6 +87,44 @@ describe("one platform audio policy across games and renderers", () => {
     },
   )
 
+  it("mixes the opening countdown over both inherited and saved recordings", () => {
+    const audio = createDefaultAudioExtras()
+    const resolve = (opening: { volume?: number; muted?: boolean }) => {
+      const theme = resolveShowTheme({
+        role: "manager",
+        selection: {
+          id: "tadazz-classic",
+          version: "1.0.0",
+          overrides: { audio: { opening } },
+        },
+      })
+
+      return resolveGameAudioEffect({ name: "timer-start", audio, theme })
+    }
+    audio.cues.start = {
+      source: "default",
+      enabled: true,
+      volume: 0.27,
+      loop: false,
+    }
+    expect(resolve({ volume: 0.61 })).toMatchObject({
+      url: "/sounds/boump.mp3",
+      volume: 0.61,
+    })
+    expect(resolve({ muted: true })?.url).toBeUndefined()
+    const url = "/media/fixture-start.mp3"
+    audio.cues.start = {
+      source: "media",
+      url,
+      enabled: true,
+      volume: 0.31,
+      loop: false,
+    }
+    expect(resolve({})).toMatchObject({ url, volume: 0.31 })
+    expect(resolve({ volume: 0.61 })).toMatchObject({ url, volume: 0.61 })
+    expect(resolve({ muted: true })?.url).toBeUndefined()
+  })
+
   it("retains a manual soundtrack mute across visual theme selection", () => {
     const audio = packed()
     audio.soundtrack = {

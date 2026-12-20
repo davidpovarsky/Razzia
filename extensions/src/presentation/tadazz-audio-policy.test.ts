@@ -4,6 +4,8 @@ import { createElement } from "react"
 import { renderToString } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import type { AudioExtras } from "../core/quiz-extras"
+import { PLATFORM_CLOSING_DURATION_MS } from "../core/platform-opening"
+import { PlatformClosingBoundary } from "./platform-closing"
 import {
   AudioCuePlayer,
   calibratedMusicVolume,
@@ -17,6 +19,28 @@ import {
 } from "./tadazz-audio-policy"
 
 describe("P0 Tadazz soundtrack policy", () => {
+  it("retains only the finale loop after the platform curtain closes", () => {
+    const at = (elapsedMs: number, soundtrackSlot: "finale" | "lobby") => {
+      const markup = renderToString(
+        createElement(
+          PlatformClosingBoundary,
+          { elapsedMs },
+          createElement(AudioCuePlayer, { soundtrackSlot, autoPlay: false }),
+        ),
+      )
+
+      return {
+        identity: /data-audio-identity="([^"]*)"/u.exec(markup)?.[1],
+        loop: markup.includes('data-audio-loop="true"'),
+      }
+    }
+    const before = at(0, "finale")
+    expect(before.identity).toContain("soundtrack:finale")
+    expect(before.loop).toBe(true)
+    expect(at(PLATFORM_CLOSING_DURATION_MS, "finale")).toEqual(before)
+    expect(at(PLATFORM_CLOSING_DURATION_MS, "lobby").identity).toBe("")
+  })
+
   it("retains the finale bed across separately delivered closing and native status snapshots", () => {
     for (const stage of ["closing", "closed"]) {
       expect(
