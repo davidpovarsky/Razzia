@@ -353,6 +353,11 @@ export default function Stage({snapshot:s,asset,submitAnswer}:ThemeSDK){
  <div className="outro-rule" aria-hidden="true"><i/></div>
  <p>THAT'S A WRAP!</p>
  <b style={{fontSize:"3.1cqw"}}>Three adventures. One brilliantly unpredictable team.</b>
+ <aside className="atelier-music-credit" dir={s.locale.toLowerCase().startsWith("he")?"rtl":"ltr"} aria-label={s.locale.toLowerCase().startsWith("he")?"קרדיט מוזיקה":"Music credit"}>
+  <span dir="ltr">“Cutie Patootie” — Eric Matyas · Soundimage.org</span>
+  <span dir="ltr">Soundimage International Public License · https://soundimage.org/sample-page/</span>
+  <span dir="ltr">Source: https://soundimage.org/wp-content/uploads/2025/07/Cutie-Patootie.mp3</span>
+ </aside>
  </section></>:null}
  </main></ThemeStage>
  useLayoutEffect(()=>{

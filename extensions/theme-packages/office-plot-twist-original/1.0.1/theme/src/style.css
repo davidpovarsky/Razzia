@@ -273,3 +273,5 @@ animation:rimLight 3.9s cubic-bezier(.36,.04,.28,1) calc(var(--arrival,0ms) + 16
 
 .atelier-hold *,.atelier-hold *:after,.atelier-hold *:before{animation:none!important;transition:none!important;pointer-events:none!important}
 .atelier-hold .ink-meter{clip-path:none!important}
+
+.tadazz-outro .atelier-music-credit{position:absolute;bottom:1.5cqw;left:3%;right:3%;display:flex;flex-direction:column;align-items:center;gap:.15cqw;color:#fff4e8;font:500 1.25cqw/1.3 Arial,sans-serif;text-align:center;overflow-wrap:anywhere}
