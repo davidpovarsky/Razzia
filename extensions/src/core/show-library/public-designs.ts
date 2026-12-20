@@ -1,5 +1,5 @@
 // Keep the editor and server allowlist independent of loading complete game documents.
-// A catalogue parity test checks these IDs against the published ready-made games. 
+// A catalogue parity test checks these IDs against the published ready-made games.
 export const publicDesignIds = [
   "tadazz-classic",
   "family-mixup",

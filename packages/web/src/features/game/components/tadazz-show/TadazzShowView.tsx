@@ -1,3 +1,4 @@
+import { atelierBookCue } from "./atelier-book-cue"
 import { hostFooterCount } from "./host-footer-count"
 import {
   SceneHandoff,
@@ -112,9 +113,8 @@ import { useTimerBeeps } from "./use-timer-beeps"
 import { useTadazzRawStatus } from "./raw-status-context"
 import { TadazzAnswerPad } from "./TadazzAnswerPad"
 import { usePlayerAnswer } from "../use-player-answer"
-import { useRoomJoin } from "@razzia/extensions/presentation/room-join"
+import { LiveLobbyPlayers, useRoomJoin } from "@razzia/extensions/presentation/room-join"
 import { RoomFooter } from "./RoomJoinLine"
-import { LiveLobbyPlayers } from "@razzia/extensions/presentation/room-join"
 import { LiveParticipation } from "./LiveParticipation"
 import {
   TadazzConnectingScreen,
@@ -458,6 +458,36 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     },
     [role, isPaused, isConnected, extensionState, socket],
   )
+  // Play over the existing orchestral soundtrack without replacing its clock.
+  const lastBookCue = useRef<string | undefined>(undefined)
+  useEffect(() => {
+    if (isPaused || (manager && !roomMediaReady)) {
+      return
+    }
+
+    const cue = atelierBookCue({
+      themeId: theme.definition.id,
+      gameId: showGameId,
+      scene,
+      role,
+      now: Date.now(),
+      previous: lastBookCue.current,
+    })
+
+    if (cue) {
+      lastBookCue.current = cue.identity
+      window.dispatchEvent(new CustomEvent("tadazz:sfx", { detail: cue }))
+    }
+  }, [
+    isPaused,
+    manager,
+    roomMediaReady,
+    theme.definition.id,
+    showGameId,
+    scene,
+    role,
+  ])
+
   const referenceStoryTrack = useMemo(() => {
     if (scene.kind !== "scene" || scene.scene.kind !== "animation") {
       return undefined
@@ -2124,7 +2154,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
             <RoomFooter
               atelier={atelier}
               hostCount={hostFooterCount(
-                Boolean(manager && !isHostPresenting),
+                manager && !isHostPresenting,
                 extensionState?.gameId ?? showGameId,
                 managerState.hostPresence,
               )}
