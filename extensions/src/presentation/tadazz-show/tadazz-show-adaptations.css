@@ -1206,3 +1206,56 @@ button.tz-x-pill:hover {
     font-size: 96px;
   }
 }
+
+/* Results occupy the complete card; preserve the canonical kit stylesheet. */
+.tz-stage .tz-result-track {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  opacity: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.tz-stage .tz-result-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #6b89ff60, #c473ff60);
+}
+.tz-stage .tz-card.is-favourite .tz-result-fill {
+  background: linear-gradient(90deg, #89caff60, #efff3b60);
+}
+.tz-stage .tz-card.is-correct .tz-result-fill {
+  background: #36c86c70;
+}
+.tz-stage .tz-card.is-incorrect .tz-result-fill {
+  background: #ef454570;
+}
+.tz-stage .tz-card-caption {
+  position: relative;
+  z-index: 2;
+  min-height: 110px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 9px;
+  padding: 9px 0 40px;
+}
+.tz-stage .tz-result-number {
+  position: absolute;
+  z-index: 3;
+  right: 13px;
+  bottom: 8px;
+  font-size: 34px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 3px 16px #140527, 0 0 19px #0a0030;
+  opacity: 0;
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: #21122f;
+  color: #fff8ec;
+}
