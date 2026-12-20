@@ -95,10 +95,10 @@ const Medal = ({ rank }: { rank: number }) => {
 }
 
 const Podium = ({ data: { subject, top } }: Props) => {
-  const { apparition, hasSuspense } = usePodiumAnimation(top.length)
 
   const first = top[0]
   const scored = first !== undefined && first.points > 0
+  const { apparition, hasSuspense } = usePodiumAnimation(top.length, scored)
   const winningNames = top
     .filter((entry) => entry.points === first?.points)
     .map((entry) => entry.username)

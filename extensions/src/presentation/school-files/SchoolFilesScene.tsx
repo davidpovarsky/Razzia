@@ -2,7 +2,6 @@ import { WinnerConfetti, WinnerTrophy } from "../tadazz-show/WinnerCelebration"
 import {
   createContext,
   useContext,
-  type CSSProperties,
   type ReactNode,
 } from "react"
 import { useTranslation } from "react-i18next"

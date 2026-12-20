@@ -202,7 +202,7 @@ export function BirthdayScene({
   elapsedMs?: number
 }) {
   const [sweeping, setSweeping] = useState(false)
-  const setting = "birthday" in scene ? scene.birthday : undefined
+  const setting = scene.birthday
   const tribute =
     scene.kind === "transition" &&
     setting &&

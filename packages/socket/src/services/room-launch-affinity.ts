@@ -11,8 +11,11 @@ export class GameCreationRequestConflict extends Error {
 }
 
 export class RoomLaunchRedirect extends Error {
-  constructor(readonly gameId: string) {
+  readonly gameId: string
+
+  constructor(gameId: string) {
     super("The room is owned by another release generation")
+    this.gameId = gameId
   }
 }
 
