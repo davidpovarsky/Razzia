@@ -127,7 +127,7 @@ export const LobbyTeamAssignment = ({
   return (
     <div
       className={clsx(
-        "my-6 flex w-full max-w-5xl flex-col gap-4 rounded-2xl bg-black/30 p-6 backdrop-blur-md",
+        "tds-lobby-team-assignment my-6 flex w-full max-w-5xl flex-col gap-4 rounded-2xl bg-black/30 p-6 backdrop-blur-md",
         className,
       )}
       data-testid="lobby-team-assignment"

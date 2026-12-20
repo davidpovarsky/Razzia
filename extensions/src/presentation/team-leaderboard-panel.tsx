@@ -108,7 +108,7 @@ export const TeamLeaderboardPanel = ({
         <div
           role="tablist"
           aria-label={tr("tabs.leaderboard", "Leaderboard")}
-          className="mb-6 flex rounded-xl bg-white/20 p-1 backdrop-blur-md"
+          className="mb-6 flex rounded-xl bg-black/50 p-1 backdrop-blur-md"
         >
           <PlatformButton
             size="sm"
@@ -120,7 +120,7 @@ export const TeamLeaderboardPanel = ({
               "focus:ring-primary rounded-lg px-6 py-2 font-bold transition-all focus:ring-2 focus:outline-none",
               viewMode === "individual"
                 ? "bg-white text-black shadow-md"
-                : "text-white hover:text-white/80",
+                : "bg-transparent text-white hover:bg-white/10",
             )}
             data-testid="toggle-individual-view"
           >
@@ -136,7 +136,7 @@ export const TeamLeaderboardPanel = ({
               "focus:ring-primary rounded-lg px-6 py-2 font-bold transition-all focus:ring-2 focus:outline-none",
               viewMode === "teams"
                 ? "bg-white text-black shadow-md"
-                : "text-white hover:text-white/80",
+                : "bg-transparent text-white hover:bg-white/10",
             )}
             data-testid="toggle-teams-view"
           >
