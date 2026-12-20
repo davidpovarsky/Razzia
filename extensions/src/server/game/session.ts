@@ -125,6 +125,7 @@ export class ExtensionGameSession {
 
   private lobbyPresentation: LobbyPresentation | undefined
   private seq = 0
+  private lastControlSnapshot?: { revision: number; seq: number }
   private epoch = 0
   private currentQuestionIndex = 0
   private phase: ExtensionPhase = "lobby"
@@ -437,6 +438,23 @@ export class ExtensionGameSession {
   setRevealDistribution(dist: RevealDistributionSnapshot | null): void {
     this.latestRevealDistribution = dist
     this.seq += 1
+  }
+
+  // Opening voting can change host authority without changing the question
+  // phase. Clients discard equal-sequence snapshots, including a new revision.
+  syncHostControlRevision(revision: number): void {
+    const previous = this.lastControlSnapshot
+    if (previous?.revision === revision && previous.seq === this.currentSeq) {
+      return
+    }
+    if (
+      previous &&
+      previous.revision !== revision &&
+      previous.seq === this.currentSeq
+    ) {
+      this.seq += 1
+    }
+    this.lastControlSnapshot = { revision, seq: this.currentSeq }
   }
 
   setPhase(phase: ExtensionPhase): void {

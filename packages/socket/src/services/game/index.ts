@@ -1378,13 +1378,15 @@ class Game {
       this.cancelFinishedPresence()
     }
 
+    const controlRevision = this.hostControlRevision
+    this.extensionSession?.syncHostControlRevision(controlRevision)
     broadcastSessionSnapshot({
       session: this.extensionSession,
       io: this.io,
       managerSocketIds: this.connectedManagerSockets,
       hostContext: {
         settings: this._settings,
-        controlRevision: this.hostControlRevision,
+        controlRevision,
         mutationSocketId: this.mutationReceiptSocketId,
         historySocketId: this.historyReceiptSocketId,
       },
