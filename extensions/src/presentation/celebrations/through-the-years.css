@@ -178,7 +178,9 @@
   container-type: inline-size;
 }
 
-.tzv4-stage[data-native-layout="portrait"][data-through-the-years]
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette][data-through-the-years]:not(
+    [data-original-family]
+  )
   .countdown-floater {
   top: 12px;
   right: 42px;
@@ -458,7 +460,7 @@
 .tzv4-stage[data-theme-palette][data-through-the-years]:not(
     [data-native-layout="portrait"]
   )
-  .q-frame {
+  :is(.q-frame, .photo-question-panel) {
   left: 132px;
   right: 352px;
   width: auto;
@@ -466,7 +468,8 @@
 
 .tzv4-stage[data-through-the-years] .q-frame .eyebrow::before,
 .tzv4-stage[data-through-the-years] .q-frame .eyebrow::after,
-.tzv4-stage[data-through-the-years] .spotlight-top::after {
+.tzv4-stage[data-through-the-years] .spotlight-top::after,
+.tzv4-stage[data-through-the-years] .ambient {
   display: none;
 }
 

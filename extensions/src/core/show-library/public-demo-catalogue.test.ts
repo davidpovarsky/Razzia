@@ -228,7 +228,11 @@ describe("published gallery games", () => {
           ...card.answers.map((a) => a.imageUrl),
         ].filter(Boolean)) {
           expect(permitted.has(url!), url).toBe(true)
-          expect(url).toMatch(/^\/tadazz-show\/gallery\//)
+          expect(url).toMatch(
+          game.id === "through-the-years"
+            ? /^\/tadazz-show\/(?:gallery\/|celebrations\/through-the-years\/)/
+            : /^\/tadazz-show\/gallery\//,
+        )
         }
       }
       expect(JSON.stringify(show)).not.toMatch(
@@ -247,7 +251,11 @@ describe("published gallery games", () => {
         "final-podium",
         "celebration-finale",
         "tribute",
-        ...(["birthday-spotlight", "perfect-pair"].includes(game.id) ? [] : ["closing"]),
+        ...(["birthday-spotlight", "perfect-pair", "through-the-years"].includes(
+          game.id,
+        )
+          ? []
+          : ["closing"]),
       ]
       expect(
         show.cards.slice(-finalKeys.length).map((card) => card.key),

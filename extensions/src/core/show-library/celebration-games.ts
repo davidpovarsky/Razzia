@@ -198,7 +198,7 @@ export function celebrationShow(
     },
   )
 
-  if (!birthday && !perfectPair) {
+  if (!birthday && !perfectPair && !throughTheYears) {
     cards.push({
       ...pause,
       key: "closing",

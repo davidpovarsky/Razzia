@@ -349,9 +349,12 @@ function NativeApplicationPreviewStage({
   const celebrationResult = useMemo(() => {
     const themeId = frame.show.defaults?.showTheme?.id
     if (
-      (themeId !== "the-big-12" && themeId !== "birthday-spotlight" &&
+      (themeId !== "the-big-12" &&
+        themeId !== "birthday-spotlight" &&
+        themeId !== "through-the-years" &&
         !isPerfectPairTheme(theme.definition)) ||
-      !chapter || !card
+      !chapter ||
+      !card
     ) {
       return undefined
     }
