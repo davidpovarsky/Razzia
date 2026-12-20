@@ -65,3 +65,19 @@ describe("estimation scoring", () => {
     expect(score(question, [])).toBe(0)
   })
 })
+
+describe("multiple choice without solutions", () => {
+  it.each(Object.values(SCORING_MODES))(
+    "awards zero in %s mode",
+    (scoringMode) => {
+      const question = createQuestion({
+        type: QUESTION_TYPES.MULTI,
+        solutions: [],
+        options: { scoringMode },
+      })
+      const score = QUESTION_SCORING[QUESTION_TYPES.MULTI]
+      expect(score(question, [0])).toBe(0)
+      expect(score(question, [])).toBe(0)
+    },
+  )
+})

@@ -43,9 +43,9 @@ export const scoring: ScoringFn = (
     : SCORING_MODES.BALANCED
   const entry = SCORING_BY_MODE.find((s) => s.mode === mode)
 
-  if (!entry) {
+  if (!entry || !question.solutions?.length) {
     return 0
   }
 
-  return entry.compute([...new Set(answerIds)], question.solutions ?? [])
+  return entry.compute([...new Set(answerIds)], question.solutions)
 }

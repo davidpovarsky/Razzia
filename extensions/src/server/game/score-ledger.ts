@@ -1,5 +1,12 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Preserve runtime guards for sparse legacy/authored snapshots at the extension boundary.
-import type { Answer, Player, Question } from "@razzia/common/types/game"
+import type {
+  Answer,
+  Player,
+  Question,
+  QuizzMode,
+} from "@razzia/common/types/game"
+
+import { resolveQuestionPlayMode } from "../../core/question-play-mode"
 
 export type LedgerScoredPlayer = Player & {
   lastCorrect: boolean
@@ -10,6 +17,7 @@ export interface LedgerQuestionEntry {
   questionIndex: number
   question: Question
   answers: Answer[]
+  gameMode?: QuizzMode
   skipped?: boolean
 }
 
@@ -67,7 +75,10 @@ export const recomputeScoresFromLedger = (
   }
 
   for (const entry of sortedEntries) {
-    if (entry.skipped) {
+    if (
+      entry.skipped ||
+      resolveQuestionPlayMode(entry.question, entry.gameMode) === "survey"
+    ) {
       continue
     }
 
