@@ -2,8 +2,8 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 
 const assets = "/tadazz-show/celebrations/through-the-years/1.2.0"
 
-async function chooseChapter(picker: Locator, title: RegExp, match = 0) {
-  const option = picker.getByRole("option", { name: title }).nth(match)
+async function chooseChapter(picker: Locator, title: RegExp) {
+  const option = picker.getByRole("option", { name: title }).first()
   await expect(option).toBeAttached()
   const value = await option.getAttribute("value")
   expect(value).not.toBeNull()
@@ -29,8 +29,9 @@ test("Through the Years retains its opening cover and plays a themed round", asy
   page,
 }) => {
   const { viewer, picker, playback } = await openPreview(page)
-  await chooseChapter(picker, /^\d+\. Through the Years$/u, 1)
+  await chooseChapter(picker, /^1\. Through the Years$/u)
   const cover = viewer
+    .locator('[data-preview-ready="true"][data-preview-phase="opening"]')
     .getByTestId("tadazz-custom-screen")
     .getByTestId("theme-opening-cover")
     .filter({ visible: true })
@@ -69,8 +70,9 @@ test("Through the Years keeps the authored mobile cover and uses reduced-motion 
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: "reduce" })
   const { viewer, picker } = await openPreview(page)
-  await chooseChapter(picker, /^\d+\. Through the Years$/u, 1)
+  await chooseChapter(picker, /^1\. Through the Years$/u)
   const cover = viewer
+    .locator('[data-preview-ready="true"][data-preview-phase="opening"]')
     .getByTestId("tadazz-custom-screen")
     .getByTestId("theme-opening-cover")
     .filter({ visible: true })
