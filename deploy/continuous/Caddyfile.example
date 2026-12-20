@@ -1,0 +1,6 @@
+# Import inside Tadazz's existing application handler after the initial
+# connection-preserving adoption. Keep TLS, logging, and unrelated routes.
+# Promotions update the loopback gateway's routing state without Caddy reloads.
+(tadazz_continuous_upstream) {
+    reverse_proxy 127.0.0.1:3100
+}

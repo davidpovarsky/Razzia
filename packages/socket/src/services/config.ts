@@ -27,9 +27,35 @@ import { withPendingCheckoutDeletionGuard } from "./billing"
 import { createHash } from "node:crypto"
 import fs from "fs"
 import { nanoid } from "nanoid"
-import { isAbsolute, join } from "path"
+import { dirname, isAbsolute, join } from "path"
 
 export const getPath = resolveConfigFile
+
+/** Publish a complete record before a second serving generation can read it. */
+const replaceJson = (destination: string, data: object) => {
+  const temporary = join(dirname(destination), ".record-" + nanoid() + ".tmp")
+  const descriptor = fs.openSync(temporary, "wx", 0o600)
+  let installed = false
+
+  try {
+    try {
+      fs.writeFileSync(descriptor, JSON.stringify(data, null, 2))
+      fs.fsyncSync(descriptor)
+    } finally {
+      fs.closeSync(descriptor)
+    }
+    fs.renameSync(temporary, destination)
+    installed = true
+  } finally {
+    if (!installed) {
+      try {
+        fs.unlinkSync(temporary)
+      } catch {
+        /* Preserve the original write error. */
+      }
+    }
+  }
+}
 
 const readJson = (filePath: string): Record<string, unknown> | null => {
   try {
@@ -266,10 +292,7 @@ const readQuizzEntries = (): Array<{
 
       const id = nanoid()
 
-      fs.writeFileSync(
-        filePath,
-        JSON.stringify({ id, ...result.data }, null, 2),
-      )
+      replaceJson(filePath, { id, ...result.data })
 
       return [{ quiz: { id, ...result.data }, updatedAt }]
     })
@@ -292,10 +315,7 @@ export const updateQuizz = (id: string, data: unknown): { id: string } => {
 
   const file = requireFileById("quizz", id, "errors:quizz.notFound")
 
-  fs.writeFileSync(
-    join(getPath("quizz"), file),
-    JSON.stringify({ id, ...result.data }, null, 2),
-  )
+  replaceJson(join(getPath("quizz"), file), { id, ...result.data })
 
   return { id }
 }
@@ -320,8 +340,6 @@ export const deleteQuizz = (id: string): void => {
 
 /** Upsert a run by its internal ID; never expose a half-written JSON file. */
 export const saveResult = (data: GameResult): boolean => {
-  let temporary: string | undefined = undefined
-
   try {
     const resultsPath = getPath("results")
     fs.mkdirSync(resultsPath, { recursive: true })
@@ -331,28 +349,13 @@ export const saveResult = (data: GameResult): boolean => {
       ? stableFile
       : findFileById("results", data.id)
     const destination = join(resultsPath, existing ?? stableFile)
-    temporary = join(resultsPath, `.result-${nanoid()}.tmp`)
-    fs.writeFileSync(temporary, JSON.stringify(data, null, 2), {
-      flag: "wx",
-      mode: 0o600,
-      flush: true,
-    })
-    fs.renameSync(temporary, destination)
-    temporary = undefined
+    replaceJson(destination, data)
 
     return true
   } catch (error) {
     console.error("Failed to save result:", error)
 
     return false
-  } finally {
-    if (temporary) {
-      try {
-        fs.unlinkSync(temporary)
-      } catch {
-        /* Preserve the original error */
-      }
-    }
   }
 }
 
@@ -455,10 +458,7 @@ export const saveQuizz = (data: unknown): { id: string } => {
   const id = nanoid()
   const fileName = normalizeFilename(result.data.subject, { fallback: "quizz" })
 
-  fs.writeFileSync(
-    getPath(`quizz/${fileName}.json`),
-    JSON.stringify({ id, ...result.data }, null, 2),
-  )
+  replaceJson(getPath(`quizz/${fileName}.json`), { id, ...result.data })
 
   return { id }
 }

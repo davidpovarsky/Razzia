@@ -1,4 +1,5 @@
 import { DatabaseSync } from "node:sqlite"
+import { verifySharedSiteSchema } from "./site-schema"
 import {
   chmodSync,
   existsSync,
@@ -40,11 +41,44 @@ export interface ActivityIngestReceipt {
 }
 
 export interface ActivityStoreOptions {
+  requirePreparedStore?: boolean
   maxPending?: number
   retentionDays?: number
   aggregateRetentionDays?: number
   now?: () => number
 }
+
+const activitySchema = `
+      CREATE TABLE IF NOT EXISTS activity_meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS activity_metrics(key TEXT PRIMARY KEY,value INTEGER NOT NULL DEFAULT 0);
+      CREATE TABLE IF NOT EXISTS activity_outbox(
+        event_id TEXT PRIMARY KEY, name TEXT NOT NULL, tenant_id TEXT, dedup_key TEXT,
+        accepted_at INTEGER NOT NULL, next_attempt_at INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
+        payload TEXT NOT NULL CHECK(json_valid(payload)));
+      CREATE UNIQUE INDEX IF NOT EXISTS activity_outbox_occurrence ON activity_outbox(name,coalesce(tenant_id,''),dedup_key) WHERE dedup_key IS NOT NULL;
+      CREATE INDEX IF NOT EXISTS activity_outbox_due ON activity_outbox(next_attempt_at,accepted_at);
+      CREATE TABLE IF NOT EXISTS activity_events(
+        sequence INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT NOT NULL UNIQUE,name TEXT NOT NULL,
+        occurred_at INTEGER NOT NULL,received_at INTEGER NOT NULL,tenant_id TEXT,account_id TEXT,client_id TEXT,
+        quiz_id TEXT,room_id TEXT,session_id TEXT,actor_class TEXT NOT NULL,environment TEXT NOT NULL,
+        source TEXT NOT NULL,outcome TEXT NOT NULL,mode TEXT,dedup_key TEXT,payload TEXT NOT NULL CHECK(json_valid(payload)));
+      CREATE UNIQUE INDEX IF NOT EXISTS activity_event_occurrence ON activity_events(name,coalesce(tenant_id,''),dedup_key) WHERE dedup_key IS NOT NULL;
+      CREATE INDEX IF NOT EXISTS activity_events_scope_time ON activity_events(tenant_id,occurred_at,sequence);
+      CREATE INDEX IF NOT EXISTS activity_events_actor_time ON activity_events(actor_class,occurred_at,sequence);
+      CREATE INDEX IF NOT EXISTS activity_events_customer ON activity_events(tenant_id,client_id,occurred_at);
+      CREATE INDEX IF NOT EXISTS activity_events_room ON activity_events(room_id,sequence);
+      CREATE INDEX IF NOT EXISTS activity_events_name_time ON activity_events(name,occurred_at);
+      CREATE TABLE IF NOT EXISTS activity_daily(
+        day TEXT NOT NULL,name TEXT NOT NULL,actor_class TEXT NOT NULL,environment TEXT NOT NULL,mode TEXT NOT NULL,
+        count INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(day,name,actor_class,environment,mode));
+      CREATE TABLE IF NOT EXISTS activity_audit(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,at INTEGER NOT NULL,actor_id TEXT NOT NULL,action TEXT NOT NULL,
+        scope_digest TEXT NOT NULL,filters_digest TEXT NOT NULL,result_count INTEGER NOT NULL);
+      CREATE INDEX IF NOT EXISTS activity_audit_time ON activity_audit(at);
+      CREATE TABLE IF NOT EXISTS activity_erasure(
+        subject_digest TEXT PRIMARY KEY,erased_through INTEGER NOT NULL);
+      INSERT OR IGNORE INTO activity_meta(key,value) VALUES('schema_version','1');
+    `
 
 const DAY = 86400000
 const iso = (ms: number) => new Date(ms).toISOString()
@@ -83,8 +117,18 @@ export class ActivityStore {
       365,
     )
 
+    if (
+      options.requirePreparedStore &&
+      (this.path === ":memory:" || !existsSync(this.path))
+    ) {
+      throw new Error(
+        "A serving generation requires the initialized activity database",
+      )
+    }
+
     if (this.path !== ":memory:") {
-      mkdirSync(dirname(this.path), { recursive: true, mode: 0o700 })
+      if (!options.requirePreparedStore)
+        mkdirSync(dirname(this.path), { recursive: true, mode: 0o700 })
       for (const file of [this.path, `${this.path}-wal`, `${this.path}-shm`]) {
         if (
           existsSync(file) &&
@@ -96,52 +140,42 @@ export class ActivityStore {
     }
 
     this.db = new DatabaseSync(this.path)
-    this.db.exec(
-      "PRAGMA busy_timeout=50; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON;",
-    )
-    this.db.exec(`
-      CREATE TABLE IF NOT EXISTS activity_meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
-      CREATE TABLE IF NOT EXISTS activity_metrics(key TEXT PRIMARY KEY,value INTEGER NOT NULL DEFAULT 0);
-      CREATE TABLE IF NOT EXISTS activity_outbox(
-        event_id TEXT PRIMARY KEY, name TEXT NOT NULL, tenant_id TEXT, dedup_key TEXT,
-        accepted_at INTEGER NOT NULL, next_attempt_at INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
-        payload TEXT NOT NULL CHECK(json_valid(payload)));
-      CREATE UNIQUE INDEX IF NOT EXISTS activity_outbox_occurrence ON activity_outbox(name,coalesce(tenant_id,''),dedup_key) WHERE dedup_key IS NOT NULL;
-      CREATE INDEX IF NOT EXISTS activity_outbox_due ON activity_outbox(next_attempt_at,accepted_at);
-      CREATE TABLE IF NOT EXISTS activity_events(
-        sequence INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT NOT NULL UNIQUE,name TEXT NOT NULL,
-        occurred_at INTEGER NOT NULL,received_at INTEGER NOT NULL,tenant_id TEXT,account_id TEXT,client_id TEXT,
-        quiz_id TEXT,room_id TEXT,session_id TEXT,actor_class TEXT NOT NULL,environment TEXT NOT NULL,
-        source TEXT NOT NULL,outcome TEXT NOT NULL,mode TEXT,dedup_key TEXT,payload TEXT NOT NULL CHECK(json_valid(payload)));
-      CREATE UNIQUE INDEX IF NOT EXISTS activity_event_occurrence ON activity_events(name,coalesce(tenant_id,''),dedup_key) WHERE dedup_key IS NOT NULL;
-      CREATE INDEX IF NOT EXISTS activity_events_scope_time ON activity_events(tenant_id,occurred_at,sequence);
-      CREATE INDEX IF NOT EXISTS activity_events_actor_time ON activity_events(actor_class,occurred_at,sequence);
-      CREATE INDEX IF NOT EXISTS activity_events_customer ON activity_events(tenant_id,client_id,occurred_at);
-      CREATE INDEX IF NOT EXISTS activity_events_room ON activity_events(room_id,sequence);
-      CREATE INDEX IF NOT EXISTS activity_events_name_time ON activity_events(name,occurred_at);
-      CREATE TABLE IF NOT EXISTS activity_daily(
-        day TEXT NOT NULL,name TEXT NOT NULL,actor_class TEXT NOT NULL,environment TEXT NOT NULL,mode TEXT NOT NULL,
-        count INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(day,name,actor_class,environment,mode));
-      CREATE TABLE IF NOT EXISTS activity_audit(
-        id INTEGER PRIMARY KEY AUTOINCREMENT,at INTEGER NOT NULL,actor_id TEXT NOT NULL,action TEXT NOT NULL,
-        scope_digest TEXT NOT NULL,filters_digest TEXT NOT NULL,result_count INTEGER NOT NULL);
-      CREATE INDEX IF NOT EXISTS activity_audit_time ON activity_audit(at);
-      CREATE TABLE IF NOT EXISTS activity_erasure(
-        subject_digest TEXT PRIMARY KEY,erased_through INTEGER NOT NULL);
-      INSERT OR IGNORE INTO activity_meta(key,value) VALUES('schema_version','1');
-    `)
-    this.db
-      .prepare(
-        "INSERT OR IGNORE INTO activity_meta(key,value) VALUES('collection_started_at',?)",
+    try {
+      this.db.exec(
+        "PRAGMA busy_timeout=50; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON;",
       )
-      .run(iso(this.now()))
+      if (options.requirePreparedStore) {
+        if (
+          this.db.prepare("PRAGMA journal_mode").get()?.journal_mode !== "wal"
+        ) {
+          throw new Error(
+            "A serving generation requires an initialized WAL activity database",
+          )
+        }
+        verifySharedSiteSchema(this.db, activitySchema)
+        return
+      }
 
-    if (this.path !== ":memory:") {
-      for (const file of [this.path, `${this.path}-wal`, `${this.path}-shm`]) {
-        if (existsSync(file)) {
-          chmodSync(file, 0o600)
+      this.db.exec("PRAGMA journal_mode=WAL;")
+      this.db.exec(activitySchema)
+      this.db
+        .prepare(
+          "INSERT OR IGNORE INTO activity_meta(key,value) VALUES('collection_started_at',?)",
+        )
+        .run(iso(this.now()))
+
+      if (this.path !== ":memory:") {
+        for (const file of [
+          this.path,
+          this.path + "-wal",
+          this.path + "-shm",
+        ]) {
+          if (existsSync(file)) chmodSync(file, 0o600)
         }
       }
+    } catch (error) {
+      this.db.close()
+      throw error
     }
   }
   private prepareEnqueue(sql: string) {

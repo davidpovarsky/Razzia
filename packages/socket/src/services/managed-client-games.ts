@@ -12,7 +12,7 @@ import { withAccount } from "./account-scope"
 import { getQuizz } from "./config"
 import {
   GameCreationRequestConflict,
-  resolveNativeGameLaunch,
+  resolveNativeGameLaunchForRelease,
 } from "./game-launch"
 import { describeManagedClientGame } from "./managed-client-owner"
 import { ManagedClientFailure, ManagedClientStore } from "./managed-clients"
@@ -82,7 +82,7 @@ export async function launchManagedClientGame(
     throw new ManagedClientFailure("client-game-unavailable", 404)
   }
 
-  return await withAccount(principal.ownerId, () => {
+  return await withAccount(principal.ownerId, async () => {
     const quiz = getQuizz().find((item) => item.id === quizId)
 
     if (!quiz) {
@@ -94,11 +94,21 @@ export async function launchManagedClientGame(
     }
 
     try {
-      const { game, resumed } = resolveNativeGameLaunch({
+      const { game, resumed } = await resolveNativeGameLaunchForRelease({
         managerId: principal.id,
         quiz,
         requestId: request.data.requestId,
         resumeActive: request.data.resumeActive,
+        revalidate: () => {
+          const current = requireManagedClientPrincipal(claims)
+          if (
+            current.id !== principal.id ||
+            current.ownerId !== principal.ownerId ||
+            !store.assigned(current.id, current.ownerId, quizId)
+          ) {
+            throw new ManagedClientFailure("client-game-unavailable", 404)
+          }
+        },
         delegation: {
           contentOwnerId: principal.ownerId,
           managedClientId: principal.id,

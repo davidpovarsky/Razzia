@@ -11,6 +11,7 @@ import {
   activityEventInputSchema,
 } from "@razzia/common/validators/activity"
 import { resolveConfigRoot } from "./config-scope"
+import { resolveSiteMaintenance } from "./site-maintenance"
 import {
   ActivityStore,
   type ActivityIngestReceipt,
@@ -82,9 +83,11 @@ export function getActivityStore(): ActivityStore | undefined {
   }
 
   if (!store) {
+    const follower = resolveSiteMaintenance().kind === "follower"
     store = new ActivityStore(
       resolve(resolveConfigRoot(), "tadazz-activity.sqlite"),
       {
+        requirePreparedStore: follower,
         maxPending: boundedInteger(process.env.TADAZZ_ACTIVITY_MAX_PENDING, {
           fallback: 50_000,
           min: 100,
@@ -100,32 +103,34 @@ export function getActivityStore(): ActivityStore | undefined {
         ),
       },
     )
-    drainTimer = setInterval(() => {
-      try {
-        const target = store
+    if (!follower) {
+      drainTimer = setInterval(() => {
+        try {
+          const target = store
 
-        if (target) {
-          runStorageTask("drain", () => target.drain(100))
+          if (target) {
+            runStorageTask("drain", () => target.drain(100))
+          }
+        } catch {
+          // RunStorageTask retains the failure for the existing health endpoint.
         }
-      } catch {
-        // RunStorageTask retains the failure for the existing health endpoint.
-      }
-    }, 1000)
-    maintenanceTimer = setInterval(() => {
-      try {
-        const target = store
+      }, 1000)
+      maintenanceTimer = setInterval(() => {
+        try {
+          const target = store
 
-        if (target) {
-          runStorageTask("maintenance", () => target.maintain())
+          if (target) {
+            runStorageTask("maintenance", () => target.maintain())
+          }
+        } catch {
+          // Retention failures must remain visible even with no producer traffic.
         }
-      } catch {
-        // Retention failures must remain visible even with no producer traffic.
-      }
-    }, 3_600_000)
-    drainTimer.unref()
-    maintenanceTimer.unref()
-    const target = store
-    runStorageTask("maintenance", () => target.maintain())
+      }, 3_600_000)
+      drainTimer.unref()
+      maintenanceTimer.unref()
+      const target = store
+      runStorageTask("maintenance", () => target.maintain())
+    }
   }
 
   return store
@@ -346,6 +351,7 @@ export function activityHealth(
 // Existing process shutdown hook should call this. Remaining durable outbox
 // records are retained for the next process; no game/payment state is touched.
 export function stopActivity() {
+  const drainedLocally = Boolean(drainTimer)
   if (drainTimer) {
     clearInterval(drainTimer)
   }
@@ -360,7 +366,7 @@ export function stopActivity() {
   try {
     const target = store
 
-    if (target) {
+    if (target && drainedLocally) {
       runStorageTask("drain", () => target.drain(500))
     }
   } catch {

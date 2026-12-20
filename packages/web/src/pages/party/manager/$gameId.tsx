@@ -56,7 +56,7 @@ const ManagerGamePage = () => {
     }
   }
 
-  useSocketConnection()
+  useSocketConnection(gameIdParam)
 
   useEvent(EVENTS.GAME.STATUS, ({ name, data }) => {
     if (

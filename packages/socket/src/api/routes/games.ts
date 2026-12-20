@@ -22,7 +22,7 @@ import { grantMediaForGuest } from "@razzia/socket/services/media-access"
 import { getQuizz } from "@razzia/socket/services/config"
 import {
   GameCreationRequestConflict,
-  resolveNativeGameLaunch,
+  resolveNativeGameLaunchForRelease,
 } from "@razzia/socket/services/game-launch"
 import Registry from "@razzia/socket/services/registry"
 import { isManagedClientRequest } from "@razzia/socket/services/managed-client-session"
@@ -39,7 +39,7 @@ const routes = apiFactory
     "/",
     requireManager,
     zValidator("json", createGameValidator, i18nHook),
-    (c) => {
+    async (c) => {
       const { quizzId, requestId, mode, resumeActive } = c.req.valid("json")
       const quizz = getQuizz().find((q) => q.id === quizzId)
 
@@ -48,7 +48,7 @@ const routes = apiFactory
       }
 
       try {
-        const { game, resumed } = resolveNativeGameLaunch({
+        const { game, resumed } = await resolveNativeGameLaunchForRelease({
           managerId: c.get("claims").sub,
           quiz: quizz,
           requestId,

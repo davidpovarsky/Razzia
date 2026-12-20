@@ -4,8 +4,9 @@ import { useEffect } from "react"
 const DISCONNECT_DELAY_MS = 1000
 
 let disconnectTimer: ReturnType<typeof setTimeout> | null = null
+let latestConnection = 0
 
-export const useSocketConnection = () => {
+export const useSocketConnection = (gameId: string) => {
   const { connect, disconnect } = useSocket()
 
   useEffect(() => {
@@ -14,13 +15,18 @@ export const useSocketConnection = () => {
       disconnectTimer = null
     }
 
-    connect()
+    const connection = ++latestConnection
+    connect(gameId)
 
     return () => {
+      if (connection !== latestConnection) {
+        return
+      }
+
       disconnectTimer = setTimeout(() => {
         disconnectTimer = null
         disconnect()
       }, DISCONNECT_DELAY_MS)
     }
-  }, [connect, disconnect])
+  }, [connect, disconnect, gameId])
 }
