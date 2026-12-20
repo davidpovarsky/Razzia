@@ -109,7 +109,7 @@ function makeAnswerGroup(
       return slots.every(
         ({ content, width, height, flow }) =>
           content.scrollWidth <= width + 1 &&
-          (flow || content.scrollHeight <= height + 1),
+          (flow || content.scrollHeight <= height),
       )
     }
 

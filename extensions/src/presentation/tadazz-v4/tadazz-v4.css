@@ -2292,11 +2292,6 @@
   box-sizing: border-box;
 }
 .tzv4-stage:not([data-original-family])
-  .choice-slot.is-text-answer[data-result="true"]
-  .answer-card {
-  padding-bottom: 58px;
-}
-.tzv4-stage:not([data-original-family])
   .choice-slot.is-text-answer
   .result-percentage {
   top: auto;
@@ -2635,8 +2630,9 @@
   border-radius: 12px;
 }
 .tzv4-stage:not([data-original-family])
-  .choice-slot.is-text-answer[data-result="true"]
+  .choice-slot.is-text-answer
   .answer-card {
+  /* The result number has its own strip from the first voting frame. */
   padding-top: 32px;
   padding-bottom: 76px;
 }
