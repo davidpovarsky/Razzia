@@ -109,8 +109,19 @@ function onlyTransition(
 export function projectBig12Timeline(
   scenes: readonly Big12Scene[],
 ): Big12TimelinePresentation[] {
-  const firstQuestion = scenes.findIndex(({ kind }) => kind === "question")
-  const lastQuestion = scenes.findLastIndex(({ kind }) => kind === "question")
+  let firstQuestion = -1
+  let previousQuestion = -1
+  let lastQuestion = -1
+  scenes.forEach(({ kind }, index) => {
+    if (kind !== "question") {
+      return
+    }
+    if (firstQuestion < 0) {
+      firstQuestion = index
+    }
+    previousQuestion = lastQuestion
+    lastQuestion = index
+  })
   const rounds = new Map<number, number>()
   const specials = new Map<number, Big12TransitionRole>()
 
@@ -139,9 +150,6 @@ export function projectBig12Timeline(
       })
     }
 
-    const previousQuestion = scenes
-      .slice(0, lastQuestion)
-      .findLastIndex(({ kind }) => kind === "question")
     if (previousQuestion >= 0) {
       const lastQuestionIntro = onlyTransition(
         scenes,
