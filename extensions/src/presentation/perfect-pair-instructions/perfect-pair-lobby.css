@@ -150,6 +150,12 @@
   .tdz-live-lobby__grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+/* Changing the roster page must never hide real caller cards while the
+   stage transport is paused or inactive in the lobby. */
+.tzv4-stage [data-perfect-pair-lobby] .tdz-live-lobby__grid {
+  animation: none;
+  opacity: 1;
+}
 .tzv4-stage [data-perfect-pair-lobby] .tdz-live-lobby__player {
   position: relative;
   border: 2px solid #aa9365;
@@ -179,6 +185,7 @@
   );
   background-size: 240% 100%;
   animation: pp-lobby-ripple 1100ms ease-out both;
+  animation-play-state: running;
   content: "";
   pointer-events: none;
 }
