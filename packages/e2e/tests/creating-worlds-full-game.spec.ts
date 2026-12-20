@@ -1,7 +1,11 @@
 import { expect, test } from "@playwright/test"
 import fs from "node:fs"
 import { join } from "node:path"
-import { loginManager, next as nextHost } from "../utils/manager"
+import {
+  loginManager,
+  next as nextHost,
+  skipPlatformOpening,
+} from "../utils/manager"
 import { joinGame } from "../utils/player"
 
 const title = "Creating Worlds"
@@ -54,34 +58,75 @@ async function expectScene(
   })
 }
 
+async function confirmShortcut(
+  host: import("@playwright/test").Page,
+  key: "ArrowRight" | "ArrowLeft" | "Space" | "Enter" | "r",
+) {
+  await expect(host.getByTestId("tadazz-show")).toHaveAttribute(
+    "data-host-presenting",
+    "true",
+  )
+  await host.keyboard.press(key)
+  await host.keyboard.press(key)
+}
+
+async function openRoom(page: import("@playwright/test").Page) {
+  await loginManager(page)
+  await page.getByRole("button", { name: title, exact: true }).click()
+  await page.getByRole("button", { name: "Start game", exact: true }).click()
+  await page.waitForURL(/\/party\/manager\/[^/]+$/u)
+  const roomId = new URL(page.url()).pathname.split("/").at(-1)
+  const token = await page.evaluate(() => localStorage.getItem("token"))
+  expect(token).toBeTruthy()
+  // Enable the web participants in this room only. The saved show defaults to telephone.
+  const settings = await page.request.patch(`/api/games/${roomId}/settings`, {
+    headers: { Authorization: `Bearer ${token}` },
+    data: {
+      endOnAllAnswered: false,
+      lobbyPresentation: { joinMode: "both", showPin: true, showQr: true },
+    },
+  })
+  expect(settings.ok()).toBe(true)
+}
+
 test("runs the complete Creating Worlds show with real assets, results, tie and finale", async ({
   page: host,
   browser,
 }, testInfo) => {
   const browserErrors: string[] = []
   host.on("pageerror", (error) => browserErrors.push(error.message))
-  await loginManager(host)
-  await host.getByRole("button", { name: title, exact: true }).click()
-  await host.getByRole("button", { name: "Start game", exact: true }).click()
-
+  await openRoom(host)
+  const platform = host.getByTestId("platform-game-opening")
+  await expect(platform).toHaveAttribute(
+    "data-platform-opening-stage",
+    "standby",
+  )
+  await expect(host.getByTestId("platform-opening-logo")).toBeVisible()
   const opening = host.getByTestId("tadazz-opening")
-  await expect(opening).toHaveAttribute("data-opening-phase", "event-artwork")
-  await expect(host.getByTestId("tadazz-opening-event-artwork")).toBeVisible()
+  await expect(opening).toHaveCount(0)
   await expect(host.getByTestId("tadazz-opening-video")).toHaveCount(0)
+  await host.getByTestId("platform-opening-start").click()
+  await expect(platform).toHaveAttribute(
+    "data-platform-opening-stage",
+    "opening",
+  )
   await expect(opening).toHaveAttribute("data-opening-phase", "brand")
   await expect(host.getByTestId("tadazz-opening-event-artwork")).toHaveCount(0)
   await expect(host.getByTestId("tadazz-opening-video")).toBeVisible()
-  await host.getByTestId("tadazz-opening-skip").click()
+  await host.getByTestId("platform-opening-skip").click()
 
-  await expect(host.getByTestId("tadazz-lobby-representative")).toHaveCount(31)
+  await expect(
+    host.getByTestId("tadazz-full-directory").locator(".table-unit"),
+  ).toHaveCount(31)
   await expect(host.getByTestId("tadazz-lobby-count")).toHaveText(
     "0 / 31 TABLES CONNECTED",
   )
-  await expect(host.locator(".tz-lobby-show-rep.connected")).toHaveCount(0)
+  await expect(host.locator(".table-unit.connected")).toHaveCount(0)
   await expect(host.getByTestId("tadazz-lobby-qr")).toBeVisible()
-  await expect(
-    host.getByText("+44 330 613 1984", { exact: true }),
-  ).toBeVisible()
+  await expect(host.getByTestId("tadazz-lobby-phone")).toBeVisible()
+  await expect(host.getByTestId("tadazz-lobby-phone")).toHaveText(
+    "0330 613 1984",
+  )
   await expect(host.getByTestId("tadazz-lobby-pin")).toHaveText(/^\d{6}$/u)
   await host.screenshot({ path: testInfo.outputPath("00-lobby-zero.png") })
 
@@ -121,7 +166,7 @@ test("runs the complete Creating Worlds show with real assets, results, tie and 
   await expect(host.getByTestId("tadazz-lobby-count")).toHaveText(
     "3 / 31 TABLES CONNECTED",
   )
-  await expect(host.locator(".tz-lobby-show-rep.connected")).toHaveCount(3)
+  await expect(host.locator(".table-unit.connected")).toHaveCount(3)
   for (const table of [1, 2, 3]) {
     await expect(
       host.locator(`[data-table="${table}"].connected`),
@@ -144,7 +189,36 @@ test("runs the complete Creating Worlds show with real assets, results, tie and 
   )
   await expect(host.getByTestId("manager-control-toolbar")).toHaveCount(0)
   await expect(host.getByTestId("tadazz-host-controls")).toHaveCount(0)
-  await host.keyboard.press("ArrowRight")
+  // Observe the first frame before advancing. Inspecting four player pages can take several seconds.
+  await host.evaluate(() => {
+    const samples: Array<{ value: string; at: number }> = []
+    Object.assign(window, { __tzTimerSamples: samples })
+    const attach = () => {
+      const timer = document.querySelector(".countdown-value")
+      if (!timer) return
+      finder.disconnect()
+
+      const sample = () => {
+        const value = timer.textContent ?? ""
+        if (/^00:\d{2}$/u.test(value) && value !== samples.at(-1)?.value) {
+          samples.push({ value, at: performance.now() })
+        }
+        if (value === "00:00") observer.disconnect()
+      }
+      const observer = new MutationObserver(sample)
+      observer.observe(timer, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      })
+      sample()
+    }
+    const finder = new MutationObserver(attach)
+    finder.observe(document.body, { childList: true, subtree: true })
+    attach()
+  })
+  await confirmShortcut(host, "ArrowRight")
+  await expect(host.locator(".countdown-value")).toBeVisible()
 
   const observedQuestions: string[] = []
   for (let questionIndex = 0; questionIndex < 10; questionIndex += 1) {
@@ -156,17 +230,24 @@ test("runs the complete Creating Worlds show with real assets, results, tie and 
       .sort((a, b) => a.answerIndex - b.answerIndex)
       .map((visual) => visual.url)
 
-    await expect(players[0].getByTestId("tadazz-pad-option-0")).toBeVisible({
+    await expect(
+      players[0].getByRole("group").getByRole("button").first(),
+    ).toBeVisible({
       timeout: 30_000,
     })
     await expect(host.locator(".tzv4-stage .q-text")).toContainText(
       question.question,
     )
-    for (const player of players) {
-      await expect(player.locator(".tzv4-stage .q-text")).toContainText(
-        question.question,
-      )
-    }
+    await Promise.all(
+      players.map(async (player) => {
+        await expect(player.getByRole("group").getByRole("button")).toHaveCount(
+          5,
+        )
+        await expect(player.getByRole("heading", { level: 2 })).toContainText(
+          question.question,
+        )
+      }),
+    )
     await expect(host.locator(".tzv4-stage .answer-card")).toHaveCount(5)
     await expect(host.locator(".tzv4-stage .answer-card-badge")).toHaveCount(0)
     const imageSources = await host
@@ -177,30 +258,6 @@ test("runs the complete Creating Worlds show with real assets, results, tie and 
     expect(imageSources).toEqual(expectedImages)
     observedQuestions.push(question.question)
 
-    if (questionIndex === 0) {
-      await expect(host.locator(".countdown-value")).toBeVisible()
-      await expect(host.locator(".countdown-value")).toHaveText("20")
-      await host.evaluate(() => {
-        const samples: Array<{ value: string; at: number }> = []
-        Object.assign(window, { __tzTimerSamples: samples })
-        let previous = ""
-        const sample = () => {
-          const value =
-            document.querySelector(".countdown-value")?.textContent ?? ""
-
-          if (value && value !== previous) {
-            samples.push({ value, at: Date.now() })
-            previous = value
-          }
-
-          if (value !== "00") {
-            requestAnimationFrame(sample)
-          }
-        }
-        sample()
-      })
-    }
-
     const choices =
       questionIndex === 1
         ? [0, 0, 1, 1]
@@ -210,11 +267,15 @@ test("runs the complete Creating Worlds show with real assets, results, tie and 
             questionIndex % 5,
             (questionIndex + 1) % 5,
           ]
-    for (let playerIndex = 0; playerIndex < players.length; playerIndex += 1) {
-      await players[playerIndex]
-        .getByTestId(`tadazz-pad-option-${choices[playerIndex]}`)
-        .click()
-    }
+    await Promise.all(
+      players.map((player, index) =>
+        player
+          .getByRole("group")
+          .getByRole("button")
+          .nth(choices[index])
+          .click(),
+      ),
+    )
 
     await expect(
       host.locator(".tzv4-stage .result-percentage").first(),
@@ -253,29 +314,33 @@ test("runs the complete Creating Worlds show with real assets, results, tie and 
             at: number
           }>,
       )
-      expect(timing[0].value).toBe("20")
-      expect(timing.at(-1)?.value).toBe("00")
-      expect(timing.map((sample) => Number(sample.value))).toEqual(
-        Array.from({ length: 21 }, (_, index) => 20 - index),
+      expect.soft(timing[0]?.value).toBe("00:20")
+      expect.soft(timing.at(-1)?.value).toBe("00:00")
+      expect
+        .soft(timing.map((sample) => Number(sample.value.slice(3))))
+        .toEqual(Array.from({ length: 21 }, (_, index) => 20 - index))
+      const twenty = timing.find((sample) => sample.value === "00:20")
+      const nineteen = timing.find((sample) => sample.value === "00:19")
+      const zero = timing.find((sample) => sample.value === "00:00")
+      const elapsed = nineteen && zero ? zero.at - nineteen.at : Number.NaN
+      const timingReport = JSON.stringify(
+        {
+          samples: timing,
+          twentyToNineteenMs:
+            twenty && nineteen ? nineteen.at - twenty.at : null,
+          nineteenToZeroMs: elapsed,
+        },
+        null,
+        2,
       )
-      const nineteen = timing.find((sample) => sample.value === "19")!
-      const zero = timing.find((sample) => sample.value === "00")!
       fs.writeFileSync(
         testInfo.outputPath("countdown-timestamps.json"),
-        JSON.stringify(
-          { samples: timing, nineteenToZeroMs: zero.at - nineteen.at },
-          null,
-          2,
-        ),
+        timingReport,
       )
-      expect(zero.at - nineteen.at).toBeGreaterThanOrEqual(18_700)
-      expect(zero.at - nineteen.at).toBeLessThanOrEqual(19_300)
+      expect.soft(elapsed).toBeGreaterThanOrEqual(18_700)
+      expect.soft(elapsed).toBeLessThanOrEqual(19_300)
       await testInfo.attach("countdown-timestamps.json", {
-        body: JSON.stringify(
-          { samples: timing, nineteenToZeroMs: zero.at - nineteen.at },
-          null,
-          2,
-        ),
+        body: timingReport,
         contentType: "application/json",
       })
       await host.keyboard.press("Escape")
@@ -322,8 +387,15 @@ test("runs the complete Creating Worlds show with real assets, results, tie and 
   await expectScene(host, "grand-finale")
   await expectScene(display, "grand-finale")
   await host.waitForTimeout(9_300)
-  await expect(host.locator(".full-curtain.left")).toBeVisible()
-  await expect(host.locator(".full-curtain.right")).toBeVisible()
+  const closing = host.getByTestId("platform-game-closing")
+  await expect(closing).toHaveAttribute("data-curtain-progress", "1")
+  for (const side of ["left", "right"]) {
+    const curtain = closing.locator(`img[src$="/curtain-${side}.png"]`)
+    await expect(curtain).toBeVisible()
+    await expect
+      .poll(() => curtain.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0)
+  }
   await host.screenshot({ path: testInfo.outputPath("99-grand-finale.png") })
 
   for (const context of playerContexts) {
@@ -337,9 +409,8 @@ test("fits the 16:9 stage across projector and laptop viewports", async ({
   page,
 }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
-  await loginManager(page)
-  await page.getByRole("button", { name: title, exact: true }).click()
-  await page.getByRole("button", { name: "Start game", exact: true }).click()
+  await openRoom(page)
+  await skipPlatformOpening(page)
   await expect(page.getByTestId("tadazz-screen-lobby")).toBeVisible()
 
   const viewports = [
@@ -422,9 +493,8 @@ test("survives skip, restart, pause, timer end, rapid input, and refresh", async
   browser,
 }) => {
   await host.emulateMedia({ reducedMotion: "reduce" })
-  await loginManager(host)
-  await host.getByRole("button", { name: title, exact: true }).click()
-  await host.getByRole("button", { name: "Start game", exact: true }).click()
+  await openRoom(host)
+  await skipPlatformOpening(host)
   const code = (await host.getByTestId("tadazz-lobby-pin").textContent())!
 
   const playerContext = await browser.newContext({
@@ -439,40 +509,52 @@ test("survives skip, restart, pause, timer end, rapid input, and refresh", async
   await host.getByRole("button", { name: "Start", exact: true }).click()
   await expectScene(host, "round-one")
   await host.getByTestId("host-present-from-host-btn").click()
-  await host.keyboard.press("ArrowRight")
+  await confirmShortcut(host, "ArrowRight")
 
   await expect(host.locator(".tzv4-stage .q-text")).toContainText(
     base.questions[0].question,
   )
-  await expect(player.locator(".tzv4-stage .q-text")).toContainText(
+  await expect(player.getByRole("heading", { level: 2 })).toContainText(
     base.questions[0].question,
   )
 
-  await host.keyboard.press("p")
+  await confirmShortcut(host, "Space")
   await expect(host.getByTestId("tadazz-show")).toHaveAttribute(
     "data-game-paused",
     "true",
   )
-  await host.keyboard.press("ArrowRight")
-  await host.keyboard.press("ArrowRight")
+  await confirmShortcut(host, "ArrowRight")
   await expect(host.locator(".tzv4-stage .q-text")).toContainText(
     base.questions[0].question,
   )
-  await host.keyboard.press("p")
+  await confirmShortcut(host, "Space")
   await expect(host.getByTestId("tadazz-show")).toHaveAttribute(
     "data-game-paused",
     "false",
   )
 
-  await host.keyboard.press("Shift+ArrowRight")
-  await host.keyboard.press("Shift+ArrowRight")
+  await expect(host.getByTestId("tadazz-show")).toHaveAttribute(
+    "data-voting-open",
+    "true",
+  )
+  await confirmShortcut(host, "ArrowRight")
   await expect(host.locator(".tzv4-stage .q-text")).toContainText(
     base.questions[1].question,
     { timeout: 20_000 },
   )
 
-  await host.keyboard.press("Shift+ArrowLeft")
-  await host.keyboard.press("Shift+ArrowLeft")
+  // Previous walks the authored timeline one screen at a time, including the skipped result.
+  await confirmShortcut(host, "ArrowLeft")
+  await expectScene(host, "top-pick")
+  // The no-vote tie screen can resolve straight back to top-pick.
+  // Jump to the first question after the opening slide to reopen voting explicitly.
+  await host.keyboard.press("Escape")
+  await host.getByTestId("host-jump-to-slide").click()
+  await host.getByTestId("host-jump-target").selectOption("1")
+  await host
+    .getByRole("dialog")
+    .getByRole("button", { name: "Jump to slide", exact: true })
+    .click()
   await expect(host.locator(".tzv4-stage .q-text")).toContainText(
     base.questions[0].question,
     { timeout: 20_000 },
@@ -491,7 +573,7 @@ test("survives skip, restart, pause, timer end, rapid input, and refresh", async
     "data-voting-open",
     "true",
   )
-  await host.keyboard.press("p")
+  await confirmShortcut(host, "Space")
   await expect(host.getByTestId("tadazz-show")).toHaveAttribute(
     "data-game-paused",
     "true",
@@ -499,12 +581,12 @@ test("survives skip, restart, pause, timer end, rapid input, and refresh", async
   const heldClock = await host.locator(".countdown-value").textContent()
   await host.waitForTimeout(2100)
   await expect(host.locator(".countdown-value")).toHaveText(heldClock!)
-  await host.keyboard.press("p")
+  await confirmShortcut(host, "Space")
   await expect(host.getByTestId("tadazz-show")).toHaveAttribute(
     "data-game-paused",
     "false",
   )
-  await host.keyboard.press("t")
+  await confirmShortcut(host, "Enter")
   await expect(host.getByTestId("tadazz-show")).toHaveAttribute(
     "data-show-scene",
     "results",
@@ -520,8 +602,11 @@ test("survives skip, restart, pause, timer end, rapid input, and refresh", async
     await expect(host.locator(".tzv4-stage .q-text")).toContainText(
       base.questions[index].question,
     )
-    await host.keyboard.press("Shift+ArrowRight")
-    await host.keyboard.press("Shift+ArrowRight")
+    await expect(host.getByTestId("tadazz-show")).toHaveAttribute(
+      "data-voting-open",
+      "true",
+    )
+    await confirmShortcut(host, "ArrowRight")
   }
   await expectScene(host, "round-recap")
   await expect(host.locator(".recap-answers .answer-card")).toHaveCount(5)
