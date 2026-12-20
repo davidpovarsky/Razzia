@@ -1,4 +1,8 @@
-import { hasStaffClosingCopy } from "../../core/staff-scene-motion"
+import {
+  hasStaffClosingCopy,
+  staffMotionLoops,
+  type StaffMotionClip,
+} from "../../core/staff-scene-motion"
 import type { RuntimeSnapshot } from "../../core/packages/protocol"
 import { StageMotionLayer } from "../celebrations/StageMotionLayer"
 import "./staff-party-motion.css"
@@ -9,15 +13,13 @@ const staffMotion = {
   leaderboard: "03-Leaderboard-Podium",
   winner: "04-Winner-Golden-Goblet",
   outro: "05-Outro-Rubber-Stamp",
-} as const
+} satisfies Record<StaffMotionClip, string>
 
 const base = "/tadazz-show/celebrations/staff-party-original/1.2.0/motion"
 
-type StaffMotion = keyof typeof staffMotion
-
 export function staffMotionFor(
   snapshot: RuntimeSnapshot,
-): StaffMotion | undefined {
+): StaffMotionClip | undefined {
   if (snapshot.role === "player" || snapshot.media) {
     return undefined
   }
@@ -61,7 +63,7 @@ export function StaffPartyMotionLayer({
   snapshot,
   onPosterUnavailable,
 }: {
-  clip: StaffMotion
+  clip: StaffMotionClip
   snapshot: Pick<RuntimeSnapshot, "paused" | "reducedMotion" | "phaseElapsedMs">
   onPosterUnavailable?: () => void
 }) {
@@ -73,7 +75,7 @@ export function StaffPartyMotionLayer({
       posterUrl={`${path}.jpg`}
       clip={clip}
       className="tdz-staff-motion-image"
-      loop={clip === "winner"}
+      loop={staffMotionLoops(clip)}
       closingPrelude={clip === "outro"}
       paused={snapshot.paused}
       reducedMotion={snapshot.reducedMotion}

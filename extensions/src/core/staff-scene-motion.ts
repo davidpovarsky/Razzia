@@ -1,3 +1,10 @@
+export type StaffMotionClip =
+  "opening" | "round" | "leaderboard" | "winner" | "outro"
+
+export function staffMotionLoops(clip: StaffMotionClip): boolean {
+  return clip === "round" || clip === "leaderboard" || clip === "winner"
+}
+
 export function usesStaffPartyMotion(definition?: {
   id: string
   version: string
