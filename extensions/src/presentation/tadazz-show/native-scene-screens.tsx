@@ -478,11 +478,11 @@ export function TadazzSceneTitleScreen({
   if (theme?.definition.id === BIG12_DESIGN_ID && !scene.background && !hasAuthoredCinematicContent(scene)) {
     const title = scene.title?.trim()
     const rawSubtitle = (scene.subtitle ?? scene.description)?.trim()
-    const subtitle = rawSubtitle && !/\[(Name|Photo)\]/iu.test(rawSubtitle) ? rawSubtitle : undefined
+    const subtitle = rawSubtitle?.replace(/\[(Name|Photo)\]/giu, "").trim() || undefined
     const round = big12SceneRound({ kind: scene.kind, key: scene.id, round: scene.round })
     const clip = scene.kind === "opening"
       ? "opening"
-      : scene.kind === "transition" && title
+      : scene.big12Role ?? (scene.kind === "transition" && title
         ? round
           ? "round"
           : scene.id === "results-are-in" || title === "The Results Are In…"
@@ -492,8 +492,8 @@ export function TadazzSceneTitleScreen({
               : scene.id === "tribute" || /^(?:mazel|mazal) tov[!.]?$/iu.test(title)
                 ? "tribute"
                 : undefined
-        : undefined
-    if (clip) {
+        : undefined)
+    if (clip && (clip === "opening" || title || subtitle)) {
       return (
         <Big12Cinematic
           key={scene.id}

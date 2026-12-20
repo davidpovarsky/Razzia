@@ -1,3 +1,4 @@
+import { BIG12_DESIGN_ID, type Big12TransitionRole } from "../../core/big12-scene"
 import type { ThroughTheYearsTransitionRole } from "../../core/show-themes/through-the-years"
 import { PERFECT_PAIR_THEME_VERSION } from "../../core/show-themes/perfect-pair-theme"
 import type { PerfectPairTransition } from "../../core/perfect-pair-scene"
@@ -63,6 +64,7 @@ export interface ShowInput {
 }
 
 export interface SceneDescriptor {
+  big12Role?: Big12TransitionRole
   throughTheYears?: ThroughTheYearsTransitionRole
   throughTheYearsPhoto?: string
   birthday?: BirthdayPerson | BirthdayTransition
@@ -469,6 +471,10 @@ export function computeShowScene(input: ShowInput): ShowScene {
     perfectPair && typeof extras.perfectPairRound === "number"
       ? extras.perfectPairRound
       : undefined
+  const authoredRound =
+    selection.id === BIG12_DESIGN_ID && typeof extras.big12Round === "number"
+      ? extras.big12Round
+      : perfectPairRound
   const originalQuestionImages =
     isTadazzV4Active(envelope) &&
     typeof selection.id === "string" &&
@@ -631,7 +637,7 @@ export function computeShowScene(input: ShowInput): ShowScene {
         questionId: envelope?.questionId,
         questionStates,
         teams,
-        round: perfectPairRound,
+        round: authoredRound,
       })
 
       return {
@@ -689,7 +695,7 @@ export function computeShowScene(input: ShowInput): ShowScene {
         questionId: envelope?.questionId,
         questionStates,
         teams,
-        round: perfectPairRound,
+        round: authoredRound,
         questionImage: hasStageQuestionImage ? mediaRef?.url : undefined,
         photoAlt: fullQuestion,
       })
@@ -757,7 +763,7 @@ export function computeShowScene(input: ShowInput): ShowScene {
         questionId: envelope?.questionId,
         questionStates,
         teams,
-        round: perfectPairRound,
+        round: authoredRound,
         note,
         questionImage:
           (perfectPair || originalQuestionImages) &&

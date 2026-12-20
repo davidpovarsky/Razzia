@@ -284,6 +284,9 @@ export function AnswerSlotV4({
       data-testid={`tadazz-card-${index}`}
       data-multi={multiSelect ? "true" : undefined}
       data-answer-layout={hasImage ? "image" : "text"}
+      data-result-aria-label={big12 && result && (showPercentages || correct)
+        ? [index + 1, displayTitle, showPercentages ? pctText : undefined, correct ? tx.correctAnswer : undefined].filter(Boolean).join(", ")
+        : undefined}
       data-result={result ? "true" : "false"}
       data-result-visible={isResultActive ? "true" : "false"}
       aria-pressed={interactive ? Boolean(selected) : undefined}
@@ -742,6 +745,9 @@ export function QuestionImageV4({
               data-studio-element={`answer:${i}`}
               data-index={i}
               data-testid={`tadazz-card-${i}`}
+              data-result-aria-label={big12 && result && (data.showPercentages !== false || (quiz && winner))
+                ? [i + 1, title, data.showPercentages !== false ? Math.round(percentages[i]) + "%" : undefined, quiz && winner ? tx.correctAnswer : undefined].filter(Boolean).join(", ")
+                : undefined}
               aria-pressed={canSelect ? selected.has(i) : undefined}
               aria-label={`${i + 1} ${title}`}
               onClick={canSelect ? () => data.onSelectOption?.(i) : undefined}
@@ -823,8 +829,14 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
     data.revealFromRank === 3 &&
     allTeams.some((team) => team.score > 0)
 
+  const topThree = allTeams.slice(0, 3)
+  const big12Podium =
+    big12 && data.revealFromRank === 3 && topThree.length === 3 &&
+    topThree.every((team) => team.score > 0) &&
+    new Set(topThree.map((team) => team.score)).size === topThree.length &&
+    allTeams[3]?.score !== topThree[2].score
   const page = Math.max(0, data.page ?? 0)
-  const visibleTeams = birthdayPodium
+  const visibleTeams = birthdayPodium || big12Podium
     ? allTeams.slice(0, 3)
     : big12 && data.revealFromRank
       ? allTeams.slice(0, data.revealFromRank)
@@ -845,7 +857,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       data-birthday-standings={birthday ? "" : undefined}
       data-total-entries={allTeams.length}
       data-reveal-from-rank={data.revealFromRank}
-      data-big12-podium={big12 && data.revealFromRank === 3 ? "" : undefined}
+      data-big12-podium={big12Podium ? "" : undefined}
     >
       <Big12StarListArt data={data} />
       {birthdayPodium && (
@@ -1182,15 +1194,19 @@ export function StageBackdropV4({
   const big12Question = theme?.definition.id === BIG12_DESIGN_ID &&
     ["question", "question-image", "picture-answers", "voting-open", "countdown", "vote-locked", "chosen", "survey-results"].includes(scene)
   const independent = theme?.slots[slot].inheritance === "independent"
-  const defaultUrl = big12Question && !independent
-    ? big12Art.gameplayBackground
-    : theme && themeSlotAsset(theme, slot, "backgroundAssetId")
+  const themeBackground = theme
+    ? themeSlotAsset(theme, slot, "backgroundAssetId")
+    : undefined
+  const useBig12Background =
+    big12Question && !independent && !theme?.slots[slot].mediaUrl &&
+    (!data.backgroundUrl || data.backgroundUrl === themeBackground)
+  const defaultUrl = useBig12Background ? big12Art.gameplayBackground : themeBackground
   const fallback = independent
     ? defaultUrl
     : (defaultUrl ??
       themeAdapterAsset(theme, isShow ? "showBackdrop" : "questionBackdrop") ??
       asset(assetBase, isShow ? "show-stage.webp" : "question-bg.webp"))
-  const url = data.backgroundUrl || fallback
+  const url = useBig12Background ? defaultUrl : data.backgroundUrl || fallback
 
   return (
     <div
