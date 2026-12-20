@@ -13,6 +13,7 @@ import {
   createDefaultShowTheme,
   resolveSequenceTheme,
   type ThemeElementStyle,
+  type SceneConfig,
   type QuizExtrasV2,
 } from "@razzia/extensions/core"
 import type { StudioSnapshot } from "./studio-snapshot"
@@ -24,6 +25,14 @@ export interface StudioElementField {
   max?: number
   step?: number
   maxLength?: number
+}
+
+export function isOfficeRoundTransition(scene: SceneConfig, themeId?: string) {
+  return (
+    themeId === "office-plot-twist-atelier" &&
+    scene.kind === "transition" &&
+    (scene.round !== undefined || /^round\s+[1-4]\b/iu.test(scene.title ?? ""))
+  )
 }
 
 export function selectedStudioCard(snapshot: StudioSnapshot) {
@@ -97,7 +106,7 @@ export function studioElementField(
       }
     }
 
-    if (id === "subtitle" && "description" in scene) {
+    if (id === "subtitle" && scene.kind === "transition") {
       return { type: "text", value: scene.description ?? "", maxLength: 500 }
     }
 
@@ -212,7 +221,7 @@ export function setStudioElementValue(
       scene.title = value
     } else if (id === "subtitle" && "subtitle" in scene) {
       scene.subtitle = value
-    } else if (id === "subtitle" && "description" in scene) {
+    } else if (id === "subtitle" && scene.kind === "transition") {
       scene.description = value
     } else {
       return false

@@ -13,6 +13,12 @@ import {
   type QuizExtrasV1,
   type QuizExtrasV2,
 } from "../core/index"
+import { getAuthoredDemo } from "../core/show-library/public-demo-catalogue"
+import { nativeBundleToAuthoredShow } from "../core/show-authoring-convert"
+import { tadaShowV1Schema } from "../core/show-authoring-schema"
+import { computeShowScene } from "../presentation/tadazz-show/presentation-scene"
+import { projectPackageScene } from "../presentation/package-runtime/projection"
+import { packagePreviewScene } from "../presentation/show-library-preview/package-preview-scene"
 import { CompositeStorageError } from "./storage/error"
 import {
   createStagedJournal,
@@ -112,6 +118,137 @@ describe("Server-Side Composite Storage & Journals (CORE01-06, MEDIA02)", () => 
       force: true,
     })
   })
+  it("reopens and duplicates every Office round subtitle for preview and live play", () => {
+    const demo = getAuthoredDemo("office-plot-twist")
+
+    if (!demo) {
+      throw new Error("Office demo unavailable")
+    }
+
+    const { quizId } = service.importEnhancedBundle(demo.show)
+    const draft = service.getCompositeQuiz(quizId)
+
+    if (draft.extras?.schemaVersion !== 2) {
+      throw new Error("Office Studio extras unavailable")
+    }
+
+    const rounds = Object.values(draft.extras.scenes)
+      .filter((scene) => scene.kind === "transition")
+      .filter((scene) => scene.round !== undefined)
+      .sort((a, b) => (a.round ?? 0) - (b.round ?? 0))
+    expect(
+      rounds.map(({ title, round, description }) => ({
+        title,
+        round,
+        description,
+      })),
+    ).toEqual([
+      { title: "Round 1", round: 1, description: "The Big Pitch" },
+      { title: "Round 2", round: 2, description: "Snack Attack" },
+      { title: "Round 3", round: 3, description: "The Big Reveal" },
+    ])
+
+    const subtitle =
+      "One unforgettable presentation with a very unexpected twist for the whole team"
+    const editedRounds = [
+      { ...rounds[0], description: subtitle },
+      { ...rounds[1], title: "Back from the break", description: "" },
+      rounds[2],
+    ]
+    for (const round of editedRounds) {
+      draft.extras.scenes[round.id] = round
+    }
+
+    const { id: _id, ...quizz } = draft.quizz
+    service.saveCompositeQuiz({
+      quizId,
+      expectedRevision: draft.extras.revision,
+      quizz,
+      extras: draft.extras,
+    })
+    const reopened = service.exportEnhancedBundle(quizId)
+    const copy = service.importEnhancedBundle(reopened)
+    expect(copy.quizId).not.toBe(quizId)
+
+    for (const id of [quizId, copy.quizId]) {
+      const bundle = service.exportEnhancedBundle(id)
+      expect(bundle.quizz.questions).toEqual(draft.quizz.questions)
+
+      if (bundle.extras.schemaVersion !== 2) {
+        throw new Error("Office Studio sidecar unavailable")
+      }
+
+      const show = tadaShowV1Schema.parse(
+        nativeBundleToAuthoredShow({
+          quizz: bundle.quizz,
+          extras: bundle.extras,
+        }),
+      )
+      expect(show.defaults?.showTheme?.id).toBe("office-plot-twist-atelier")
+      const savedRounds = Object.values(bundle.extras.scenes)
+        .filter((scene) => scene.kind === "transition")
+        .filter((scene) => scene.round !== undefined)
+        .sort((a, b) => (a.round ?? 0) - (b.round ?? 0))
+      const clock = {
+        epoch: 1,
+        sequence: 1,
+        elapsedMs: 0,
+        deadlineMs: null,
+        paused: true,
+      }
+
+      for (const [index, expected] of editedRounds.entries()) {
+        const saved = savedRounds[index]
+        expect(saved).toMatchObject({
+          round: expected.round,
+          title: expected.title,
+          description: expected.description,
+          durationMs: 900,
+          advance: "manual",
+        })
+
+        const cardIndex = show.cards.findIndex(
+          (card) => card.kind === "transition" && card.round === saved.round,
+        )
+        const preview = packagePreviewScene(
+          { show, clock, role: "manager", locale: "en" },
+          { cardIndex, phase: "transition" },
+        )
+        const live = computeShowScene({
+          role: "manager",
+          isConnected: true,
+          status: null,
+          questionStates: { current: 0, total: 15 },
+          envelope: {
+            gameId: "office-room",
+            phase: "scene",
+            epoch: 1,
+            seq: 1,
+            startedAt: 0,
+            extras: { currentScene: saved },
+          },
+        })
+
+        for (const scene of [preview, live]) {
+          const projected = projectPackageScene({
+            scene,
+            serverTime: 0,
+            paused: true,
+          })
+          expect(projected).toMatchObject({
+            phase: "interlude",
+            cardKind: "transition",
+            cardTitle: expected.title,
+            scene: { round: expected.round },
+          })
+          expect(projected.scene?.description).toBe(
+            expected.description || undefined,
+          )
+        }
+      }
+    }
+  })
+
   it("CORE01: reads legacy quiz with no sidecar and never auto-creates sidecar", () => {
     const { id } = injections.saveQuizz(sampleQuiz)
     const composite = service.getCompositeQuiz(id)

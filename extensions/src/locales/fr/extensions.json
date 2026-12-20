@@ -625,6 +625,7 @@
       "titleLabel": "Titre",
       "titlePlaceholder": "Titre de la carte...",
       "subtitleLabel": "Sous-titre",
+      "officeRoundSubtitle": "Sous-titre de la manche (coup de pinceau rose)",
       "descriptionLabel": "Description",
       "subtitlePlaceholder": "Description ou sous-titre de la carte...",
       "mediaAsset": "Fichier média",

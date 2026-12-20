@@ -625,6 +625,7 @@
       "titleLabel": "Titel",
       "titlePlaceholder": "Kartentitel...",
       "subtitleLabel": "Untertitel",
+      "officeRoundSubtitle": "Rundenuntertitel (rosa Pinselstrich)",
       "descriptionLabel": "Beschreibung",
       "subtitlePlaceholder": "Kartenbeschreibung oder Untertitel...",
       "mediaAsset": "Mediendatei",

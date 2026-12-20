@@ -49,7 +49,8 @@ import {
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import { StudioCardKindBar } from "./header-controls"
-import { useStudioEditor } from "./studio-editor-context"
+import { useActiveStudioTheme, useStudioEditor } from "./studio-editor-context"
+import { isOfficeRoundTransition } from "./studio-element-model"
 import { StudioQuestionShuffleControls } from "./studio-question-shuffle-controls"
 import { useStudioNextUi } from "./studio-next-ui"
 import { useStudioPreviewSource } from "./studio-preview-source"
@@ -200,6 +201,8 @@ function SimpleQuestionFields() {
 
 function SimpleSceneFields({ scene }: { scene: SceneConfig }) {
   const { updateSceneConfig } = useStudioEditor()
+  const activeTheme = useActiveStudioTheme()
+  const officeRound = isOfficeRoundTransition(scene, activeTheme?.id)
   const { t, label } = useSimpleLabels()
   const [mediaOpen, setMediaOpen] = useState(false)
   const hasMedia =
@@ -280,7 +283,14 @@ function SimpleSceneFields({ scene }: { scene: SceneConfig }) {
       )}
       {scene.kind === "transition" && (
         <label className="studio-simple-field">
-          <span>{label("Text", "טקסט")}</span>
+          <span>
+            {officeRound
+              ? t(
+                  "extensions:studio.scene.officeRoundSubtitle",
+                  "Round subtitle (pink brushstroke)",
+                )
+              : label("Text", "טקסט")}
+          </span>
           <textarea
             dir="auto"
             rows={2}

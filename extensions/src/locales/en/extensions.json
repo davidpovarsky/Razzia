@@ -634,6 +634,7 @@
       "titleLabel": "Title",
       "titlePlaceholder": "Card title...",
       "subtitleLabel": "Subtitle",
+      "officeRoundSubtitle": "Round subtitle (pink brushstroke)",
       "descriptionLabel": "Description",
       "subtitlePlaceholder": "Card description or subtitle...",
       "mediaAsset": "Media Asset",

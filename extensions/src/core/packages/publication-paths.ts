@@ -7,7 +7,7 @@ export const PUBLIC_PACKAGE_TARGETS = {
   },
   "office-plot-twist": {
     packageId: "office-plot-twist-original",
-    version: "1.0.0",
+    version: "1.0.1",
     themeId: "office-plot-twist-atelier",
   },
   "number-quest": {

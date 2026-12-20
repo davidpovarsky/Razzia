@@ -625,6 +625,7 @@
       "titleLabel": "タイトル",
       "titlePlaceholder": "カードのタイトル...",
       "subtitleLabel": "サブタイトル",
+      "officeRoundSubtitle": "ラウンドの副題（ピンクの筆跡）",
       "descriptionLabel": "説明",
       "subtitlePlaceholder": "カードの説明またはサブタイトル...",
       "mediaAsset": "メディア素材",

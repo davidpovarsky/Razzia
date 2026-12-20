@@ -625,6 +625,7 @@
       "titleLabel": "Titolo",
       "titlePlaceholder": "Titolo della scheda...",
       "subtitleLabel": "Sottotitolo",
+      "officeRoundSubtitle": "Sottotitolo del turno (pennellata rosa)",
       "descriptionLabel": "Descrizione",
       "subtitlePlaceholder": "Descrizione o sottotitolo della scheda...",
       "mediaAsset": "Elemento multimediale",

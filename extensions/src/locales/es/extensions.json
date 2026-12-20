@@ -625,6 +625,7 @@
       "titleLabel": "Título",
       "titlePlaceholder": "Título de la tarjeta...",
       "subtitleLabel": "Subtítulo",
+      "officeRoundSubtitle": "Subtítulo de la ronda (pincelada rosa)",
       "descriptionLabel": "Descripción",
       "subtitlePlaceholder": "Descripción o subtítulo de la tarjeta...",
       "mediaAsset": "Recurso multimedia",

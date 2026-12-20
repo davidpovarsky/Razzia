@@ -78,6 +78,7 @@ import { useFormContext, useWatch } from "react-hook-form"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 import { useActiveStudioTheme, useStudioEditor } from "./studio-editor-context"
+import { isOfficeRoundTransition } from "./studio-element-model"
 import { StudioSelect } from "./studio-select"
 import { EditorCanvasFrame } from "./EditorCanvasFrame"
 import { StudioWorkspaceContent } from "./studio-persistent-workspace"
@@ -499,6 +500,7 @@ export const StudioSceneEditor = () => {
     role: "manager",
     registry,
   })
+  const officeRound = isOfficeRoundTransition(scene, activeThemeSelection?.id)
   const maxRecapItems = recapPageLimit(activeTheme.definition.rendererId)
   const photoStory =
     activeTheme.definition.id === "story-builder" &&
@@ -1206,29 +1208,50 @@ export const StudioSceneEditor = () => {
 
       {/* Subtitle / Description */}
       {!usesNativeOpeningPreset &&
-        ("subtitle" in scene || "description" in scene) && (
-          <div className="flex flex-col gap-1.5">
-            <label className="text-foreground text-xs font-bold">
-              {bookOpening
+        ("subtitle" in scene || scene.kind === "transition") && (
+          <div
+            className="flex flex-col gap-1.5"
+            data-studio-edit-target="subtitle"
+          >
+            <label
+              htmlFor="studio-scene-subtitle"
+              className="text-foreground text-xs font-bold"
+            >
+              {officeRound
                 ? t(
-                    "extensions:studio.scene.storyRibbon",
-                    "Opening ribbon subtitle",
+                    "extensions:studio.scene.officeRoundSubtitle",
+                    "Round subtitle (pink brushstroke)",
                   )
-                : "subtitle" in scene
-                  ? t("extensions:studio.scene.subtitleLabel", "Subtitle")
-                  : t(
-                      "extensions:studio.scene.descriptionLabel",
-                      "Description",
-                    )}
+                : bookOpening
+                  ? t(
+                      "extensions:studio.scene.storyRibbon",
+                      "Opening ribbon subtitle",
+                    )
+                  : "subtitle" in scene
+                    ? t("extensions:studio.scene.subtitleLabel", "Subtitle")
+                    : t(
+                        "extensions:studio.scene.descriptionLabel",
+                        "Description",
+                      )}
             </label>
             <Input
+              id="studio-scene-subtitle"
+              data-testid="scene-subtitle-input"
+              dir="auto"
+              maxLength={
+                scene.kind === "transition"
+                  ? 500
+                  : scene.kind === "answerRecap"
+                    ? 300
+                    : 200
+              }
               value={subtitleOrDesc}
               onChange={(e) => {
                 if ("subtitle" in scene) {
                   updateSceneConfig(sceneId, {
                     subtitle: e.target.value,
                   })
-                } else if ("description" in scene) {
+                } else if (scene.kind === "transition") {
                   updateSceneConfig(sceneId, {
                     description: e.target.value,
                   })
