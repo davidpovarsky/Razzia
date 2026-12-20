@@ -1,3 +1,4 @@
+import screens from "../../core/show-themes/story-screens.json" with { type: "json" }
 import { useEffect, useState } from "react"
 import { StageFitText } from "../stage-fit-text"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
@@ -112,11 +113,8 @@ export function StoryPhotos({
         : d.question || d.questionImageText || d.title
   return (
     <>
-      <img
-        className="sb-art"
-        alt=""
-        src="/tadazz-show/story-20261219/stage.png"
-      />
+      <img className="sb-art" alt="" src={screens[2].url} />
+      <div className="sb-classic-board" aria-hidden="true" />
       <div className="sb-progress" dir="auto">
         {limit || winner || tie
           ? labels.storyRound + " " + round
@@ -134,7 +132,7 @@ export function StoryPhotos({
         <StageFitText
           className="sb-copy"
           text={title ?? ""}
-          style={{ fontSize: 78, fontFamily: "Arial,sans-serif" }}
+          style={{ fontSize: 78, fontFamily: "Georgia,serif" }}
         />
       </div>
       {limit || (!result && !tie && !winner && scene !== "vote-locked") ? (

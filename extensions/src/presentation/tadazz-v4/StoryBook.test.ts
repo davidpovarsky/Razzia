@@ -55,6 +55,38 @@ describe("Creating Worlds native scene contract", () => {
       version: "1.3.0",
     })
   })
+  it("renders the classic book with editable event copy and all five authored photos", () => {
+    const opening = renderToStaticMarkup(
+      createElement(StoryBook, {
+        scene: "grand-opening",
+        screen: 1,
+        photoEdition: true,
+        data: { title: "Winter evening", subtitle: "" },
+      }),
+    )
+    expect(opening).toContain(screens[0].url)
+    expect(opening).toContain("Winter evening")
+    expect(opening).not.toContain("Let the story begin")
+    const answers = Array.from({ length: 5 }, (_, i) => ({
+      title: `Photo ${i}`,
+      imageUrl: `/media/custom-${i}.jpg`,
+      display: "both" as const,
+    }))
+    const panel = renderToStaticMarkup(
+      createElement(StoryBook, {
+        scene: "countdown",
+        screen: 3,
+        photoEdition: true,
+        data: { question: "Which one?", answers, remainingSeconds: 17 },
+      }),
+    )
+    expect(panel).toContain(screens[2].url)
+    expect(panel).toContain("0:17")
+    for (const answer of answers) {
+      expect(panel).toContain(answer.title)
+      expect(panel).toContain(answer.imageUrl)
+    }
+  })
   it("keeps the authored second round on a reconstructed photo winner", () => {
     const html = renderToStaticMarkup(
       createElement(StoryBook, {

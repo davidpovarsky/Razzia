@@ -213,3 +213,46 @@
     }
   }
 }
+
+/* Keep the painted header and storybook scenery. A single opaque board
+   replaces the four baked-in frames with the authored number of cards. */
+.sb-book .sb-classic-board {
+  position: absolute;
+  inset: 26.5% 3.5% 2.6%;
+  border: 9px double #ffdd85;
+  border-radius: 72px;
+  background: radial-gradient(ellipse at 50% 0%, #113e77, #061c40 70%);
+  box-shadow:
+    inset 0 0 40px #020f29,
+    0 5px 12px #160c04;
+}
+.sb-book:has(.sb-classic-board) .sb-plaque {
+  inset: 4.4% 27% auto;
+  width: auto;
+  height: 13%;
+  color: #fff1bf;
+  text-shadow: 0 4px 4px #001333;
+}
+.sb-book:has(.sb-classic-board) :is(.sb-progress, .sb-digits) {
+  background: radial-gradient(#fffbed, #ffdda0);
+  border: 6px double #965113;
+  border-radius: 50%;
+  box-shadow:
+    0 3px 0 #72380a,
+    0 0 0 3px #ffe0a3;
+  top: 3%;
+  width: 10%;
+  height: 15%;
+  font-family: Georgia, serif;
+}
+.sb-book:has(.sb-classic-board) .sb-photos {
+  inset-inline: 6%;
+}
+.sb-book:has(.sb-classic-board) .sb-sweep {
+  left: 7%;
+  width: 86%;
+}
+.sb-book:has(.sb-classic-board) .sb-photo {
+  font-family: Georgia, serif;
+  background: linear-gradient(#153d77, #041a3c);
+}

@@ -974,7 +974,7 @@ export const TadazzV4Stage = forwardRef<
           >
             <EditableThemeDecorations slot={visualSlot} />
           </div>
-          {story && view && theme?.definition.version !== "1.3.0" ? (
+          {story && view ? (
             <StoryTurn
               screen={story}
               scene={scene}
