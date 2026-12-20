@@ -291,7 +291,7 @@ function formatAnswer(answer, evidence, lang) {
     return null
   }
 
-  const text = normalize(answer.text)
+  const text = normalize(answer.text).replaceAll("**", "").trim()
   if (
     !text ||
     /[<>@\x00-\x08\x0b-\x1f]|\]\(|\x60|\/\/|\b(?:mailto|javascript|data|tel)\s*:|[\p{L}\d-]+\.[\p{L}]{2,}|(?:\d{1,3}\.){3}\d{1,3}|\p{Nd}{3,}/iu.test(text)
@@ -300,7 +300,16 @@ function formatAnswer(answer, evidence, lang) {
   }
 
   const primary = evidence.find((entry) => answer.sourceIds.includes(entry.id))
-  const targets = answer.navigationTargetIds.length
+  // Resolve exact product names in the validated reply against the public
+  // catalog, in reading order. This never reads or classifies visitor input.
+  const canonical = value => value.toLowerCase().replace(/[‐‑–—]/gu, "-")
+  const copy = canonical(text)
+  const mentioned = showIds
+    .map(id => [id, copy.indexOf(canonical(previews.get(id).title))])
+    .filter(([, position]) => position >= 0)
+    .sort((a,b) => a[1] - b[1])
+    .map(([id]) => id)
+  const targets = mentioned.length ? mentioned : answer.navigationTargetIds.length
     ? answer.navigationTargetIds
     : primary?.navigationTargetIds.slice(0, 1) ?? []
   const destinations = targets.slice(0, 2).map((id) => {

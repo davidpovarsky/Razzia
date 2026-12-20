@@ -491,3 +491,11 @@ test("OpenUI games convert to a localized carousel with only approved art and pr
   })
   assert.equal(await send(actor,a.text,a),true)
 })
+
+test("illustrate named games in reading order when navigation points at the category", async t => {
+  const f=fixture(t,{respond:(_,opts)=>modelAnswer(opts.evidence.find(e=>e.id==="public-family-games"),
+    "מומלץ להתחיל עם Story Builder ואז Family Mix‑Up")})
+  const a=await f.handle("מה יתאים לנו?","products","he")
+  assert.deepEqual(a.carousel.targets.map(item=>item.title),["Story Builder","Family Mix-Up"])
+  assert.match(a.openUi,/Navigate\("show-story"\)/)
+})
