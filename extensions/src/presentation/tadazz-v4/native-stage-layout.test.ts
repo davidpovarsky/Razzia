@@ -122,6 +122,20 @@ describe("native portrait preserves the effective authored composition", () => {
     },
   )
 
+  it("fits the stock anniversary lobby while preserving authored room art", () => {
+    const theme = resolveShowTheme({
+      selection: { ...selection, id: "through-the-years" },
+      role: "spectator",
+    })
+
+    expect(supportsNativeStagePortrait(theme, "lobby")).toBe(true)
+    expect(
+      supportsNativeStagePortrait(theme, "lobby", {
+        data: { backgroundUrl: "/retained-custom-join.jpg" },
+      }),
+    ).toBe(false)
+  })
+
   it("keeps explicit native inheritance/default selections eligible", () => {
     const base = resolved()
     const theme = resolved({
@@ -624,7 +638,7 @@ describe("Through the Years original native question admission", () => {
   it("keeps opening, transitions, podium and other unimplemented slots on their original canvas", () => {
     const { theme } = years("question")
     for (const slot of SHOW_THEME_SLOTS) {
-      if (slots.some((implemented) => implemented === slot)) {
+      if (slot === "lobby" || slots.some((implemented) => implemented === slot)) {
         continue
       }
 

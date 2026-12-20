@@ -3,6 +3,7 @@ import { BIG12_DESIGN_ID } from "../../core/big12-scene"
 import { useOptionalShowTheme } from "../show-themes/context"
 import { FamilyMixupLobby } from "../family-mixup/FamilyMixupLobby"
 import NativeButton from "../../../../packages/web/src/components/Button"
+import { useNativeStageCapability } from "../tadazz-v4/native-stage-layout"
 import { SeatingPlan } from "../tadazz-v4/reference-story/SeatingPlan"
 import { STORY_ASSETS } from "../tadazz-v4/reference-story/assets"
 import { useRef, useState, type ReactNode } from "react"
@@ -181,6 +182,8 @@ export function NativeClassicLobbyPanel({
       ? fullShowData?.representatives
       : undefined
   const theme = useOptionalShowTheme()
+  const throughYears = isThroughTheYearsTheme(theme?.definition)
+  useNativeStageCapability("through-years-lobby", throughYears)
   // The public room never falls back to private manager names: host and
   // projector receive the same server-approved rows.
   const register = fullShowData?.roster ?? []
@@ -383,7 +386,7 @@ export function NativeClassicLobbyPanel({
       data-has-details={hasDetails}
       data-has-public-board={Boolean(playerBoard)}
       data-big12-screen-lobby={theme?.definition.id === BIG12_DESIGN_ID ? "" : undefined}
-      data-years-lobby={isThroughTheYearsTheme(theme?.definition) ? "" : undefined}
+      data-years-lobby={throughYears ? "" : undefined}
       data-has-phone={join.showPhone && Boolean(join.dialNumber)}
     >
       <div className="tz-x-eyebrow" dir="auto">

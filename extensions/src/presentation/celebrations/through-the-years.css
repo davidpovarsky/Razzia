@@ -682,7 +682,7 @@
 .tzv4-stage[data-through-the-years]:not([data-native-layout="portrait"])
   [data-years-lobby] .tz-x-eyebrow {
   position: absolute;
-  inset: 100px 400px auto 120px;
+  inset: 132px 400px auto 152px;
   width: auto;
   min-width: 0;
   font-weight: 600;
@@ -713,7 +713,7 @@
 .tzv4-stage[data-through-the-years]:not([data-native-layout="portrait"])
   [data-years-lobby] .tz-unified-lobby-details {
   position: absolute;
-  inset: 319px 154px 165px 1290px;
+  inset: 351px 174px 165px 1311px;
   display: block;
   width: auto;
   max-width: none;
@@ -769,9 +769,92 @@
   }
 }
 
+.tzv4-stage[data-through-the-years][data-theme-slot="lobby"] .stage-round-pill {
+  display: none;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-through-the-years]
+  [data-years-lobby] {
+  --join-top: 320px;
+  --join-height: 396px;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-through-the-years]
+  [data-years-lobby] .tz-x-eyebrow {
+  inset: 154px 48px auto;
+  width: auto;
+  min-width: 0;
+  color: #fff2de;
+  font-size: 64px;
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: normal;
+  text-align: center;
+  transform: none;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-through-the-years]
+  [data-years-lobby] .tz-lobby-join {
+  inset-inline: 42px;
+  width: auto;
+  max-width: unset;
+  padding: 18px 24px;
+  background: #31171cd9;
+  transform: none;
+  --join-phone-size: 89px;
+  --join-pin-size: 82px;
+  --join-label-size: 34px;
+  --join-phone-color: #fff2de;
+  --join-pin-color: #fff2de;
+  --join-website-size: 38px;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-through-the-years]
+  [data-years-lobby] .tz-lobby-join[data-has-qr="true"] {
+  grid-template-columns: minmax(0, 1fr) 188px;
+  column-gap: 18px;
+  --join-phone-size: 68px;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-through-the-years]
+  [data-years-lobby] .tz-lobby-qr {
+  width: 188px;
+  height: 188px;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-through-the-years]
+  [data-years-lobby] .tz-unified-lobby-details {
+  inset: 755px 42px 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-through-the-years]
+  [data-years-lobby] .tz-unified-lobby-instructions {
+  flex: 0 1 auto;
+  background: #31171cd9;
+  font-size: 33px;
+}
+
 .tzv4-stage[data-native-layout="portrait"][data-through-the-years]
   [data-years-roster] {
-  color: #fff2de;
+  padding: 30px;
+  border-radius: 18px;
+  color: #342126;
+  background: #f2e7d4;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-through-the-years]
+  [data-years-roster] .tdz-live-lobby__summary {
+  font-size: 26px;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-through-the-years]
+  [data-years-roster] .tdz-live-lobby__player {
+  min-height: 73px;
+  font-size: 35px;
 }
 
 /* The inherited landscape photo preset is taller than a 2×2 answer slot.
