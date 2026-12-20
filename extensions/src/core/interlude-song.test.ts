@@ -149,6 +149,12 @@ describe("authored interlude song contract", () => {
       audio: { mode: "custom", ...song },
     }
     expect(sceneMediaCompletionSource(scene)?.kind).toBe("foreground")
+    expect(sceneMediaCompletionSource({ ...scene, loop: true })?.loop).toBe(false)
+    expect(
+      sceneMediaCompletionSource({ ...scene, mediaType: "audio", loop: true })
+        ?.loop,
+    ).toBe(true)
+
     expect(
       sceneMediaCompletionSource({ ...scene, mediaType: "image" })?.kind,
     ).toBe("soundtrack")

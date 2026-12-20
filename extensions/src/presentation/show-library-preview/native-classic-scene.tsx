@@ -1,3 +1,4 @@
+import { sceneAdvancesOnMediaEnd } from "../../core/media-completion"
 import { perfectPairClip } from "../../core/perfect-pair-scene"
 import { useOptionalShowTheme } from "../show-themes/context"
 import { useTranslation } from "react-i18next"
@@ -144,8 +145,7 @@ export function NativeClassicScene({
             muted={descriptor.muted}
             endBehavior={descriptor.endBehavior}
             advanceOnMediaEnd={
-              descriptor.advance === "onMediaEnd" ||
-              (descriptor.advance !== "manual" && descriptor.endBehavior === "advanceNext")
+              sceneAdvancesOnMediaEnd(descriptor)
             }
             contrastOverlayOpacity={0}
             lottieUrl={descriptor.lottieUrl}

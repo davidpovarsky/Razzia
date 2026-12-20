@@ -64,7 +64,7 @@ export function createMediaCompletionCommand(
   if (state.phase === "scene") {
     const step = state.extras.activeTimelineStep as ActiveStep | undefined
     const scene = state.extras.currentScene as SceneConfig | undefined
-    const media = sceneMediaCompletionSource(scene)
+    const media = sceneMediaCompletionSource(scene, step?.advance === "onMediaEnd")
 
     if (
       step?.advance !== "onMediaEnd" ||

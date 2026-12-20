@@ -153,6 +153,8 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
         advanceOnMediaEnd ?? endBehavior === "advanceNext",
       )
   const [videoTimeMs, setVideoTimeMs] = useState(0)
+  const [videoDurationMs, setVideoDurationMs] = useState(0)
+  const videoCycle = useRef({ key: "", elapsedBeforeCycle: 0, previousMs: 0 })
   const [isVideoPaused, setIsVideoPaused] = useState(
     interactiveEditorMode && (controlledPaused ?? true),
   )
@@ -404,7 +406,9 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
       const vid = e.currentTarget
 
       if (Number.isFinite(vid.duration) && vid.duration > 0) {
-        onVideoDurationDetected?.(Math.round(vid.duration * 1000))
+        const durationMs = Math.round(vid.duration * 1000)
+        setVideoDurationMs(durationMs)
+        onVideoDurationDetected?.(durationMs)
       }
 
       if (
@@ -425,8 +429,17 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
 
           if (seekSec > 0) {
             try {
+              const seekMs = Math.round(seekSec * 1000)
               vid.currentTime = seekSec
-              setVideoTimeMs(Math.round(seekSec * 1000))
+              videoCycle.current = {
+                key: stageIdentityKey,
+                elapsedBeforeCycle: videoLoop
+                  ? Math.floor(mountedAfterSceneStartMs / (vid.duration * 1000)) *
+                    vid.duration * 1000
+                  : 0,
+                previousMs: seekMs,
+              }
+              setVideoTimeMs(seekMs)
             } catch {
               // Ignore if browser media source does not support immediate seek
             }
@@ -449,10 +462,25 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
       }
 
       const nextMs = Math.round(e.currentTarget.currentTime * 1000)
+      if (videoLoop && !interactiveEditorMode && videoDurationMs > 0) {
+        const current = videoCycle.current
+        if (current.key !== stageIdentityKey) {
+          videoCycle.current = {
+            key: stageIdentityKey,
+            elapsedBeforeCycle: 0,
+            previousMs: nextMs,
+          }
+        } else {
+          if (current.previousMs - nextMs > videoDurationMs / 2) {
+            current.elapsedBeforeCycle += videoDurationMs
+          }
+          current.previousMs = nextMs
+        }
+      }
       setVideoTimeMs(nextMs)
       onClockTick?.(nextMs)
     },
-    [controlledTimeMs, onClockTick],
+    [controlledTimeMs, interactiveEditorMode, onClockTick, stageIdentityKey, videoDurationMs, videoLoop],
   )
   const handleForegroundVideoEnded = useCallback(() => {
     setMediaEndedVisual(true)
@@ -525,7 +553,15 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
   const effectiveClock: CinematicClockInput = useMemo(
     () => ({
       hasVideoBackdrop: hasVideoBackdrop && !mediaError,
-      videoTimeMs: controlledTimeMs ?? videoTimeMs,
+      videoTimeMs:
+        controlledTimeMs !== undefined && videoLoop && !interactiveEditorMode && videoDurationMs > 0
+          ? controlledTimeMs % videoDurationMs
+          : controlledTimeMs ?? videoTimeMs,
+      videoElapsedMs:
+        controlledTimeMs ??
+        (videoCycle.current.key === stageIdentityKey && videoLoop
+          ? videoCycle.current.elapsedBeforeCycle + videoTimeMs
+          : videoTimeMs),
       isVideoPaused: controlledPaused ?? isVideoPaused,
       sceneTimeMs: controlledTimeMs ?? sceneTimeMs,
       isScenePaused: controlledPaused,
@@ -535,6 +571,10 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
       mediaError,
       controlledTimeMs,
       videoTimeMs,
+      videoDurationMs,
+      videoLoop,
+      interactiveEditorMode,
+      stageIdentityKey,
       controlledPaused,
       isVideoPaused,
       sceneTimeMs,

@@ -1,3 +1,4 @@
+import { sceneAdvancesOnMediaEnd } from "../../../core/media-completion"
 import { celebrationGame } from "../../../core/show-library/celebration-games"
 import { PlatformClosingPlayback } from "../../../presentation/platform-closing"
 import { isAuthoredTadazzOutro } from "../../../core/platform-opening"
@@ -1230,9 +1231,7 @@ function CataloguePlayer({
                         muted
                         endBehavior={familyMedia.endBehavior}
                         advanceOnMediaEnd={
-                          familyMedia.advance === "onMediaEnd" ||
-                          (familyMedia.advance !== "manual" &&
-                            familyMedia.endBehavior === "advanceNext")
+                          sceneAdvancesOnMediaEnd(familyMedia)
                         }
                         contrastOverlayOpacity={0}
                         titleSlotVisible={false}

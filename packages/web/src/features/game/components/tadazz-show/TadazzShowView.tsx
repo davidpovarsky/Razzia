@@ -1,3 +1,4 @@
+import { sceneAdvancesOnMediaEnd } from "@razzia/extensions/core"
 import { atelierBookCue } from "./atelier-book-cue"
 import { hostFooterCount } from "./host-footer-count"
 import {
@@ -1460,8 +1461,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
           muted={s.muted}
           endBehavior={s.endBehavior}
           advanceOnMediaEnd={
-            s.advance === "onMediaEnd" ||
-            (s.advance !== "manual" && s.endBehavior === "advanceNext")
+            sceneAdvancesOnMediaEnd(s)
           }
           contrastOverlayOpacity={0}
           lottieUrl={s.lottieUrl}
