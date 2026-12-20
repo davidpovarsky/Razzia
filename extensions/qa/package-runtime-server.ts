@@ -47,6 +47,21 @@ const store = new PackageStore(
   (tenant) => path.resolve(root, "../../tenants", tenant),
   { readOnly: true },
 )
+// When the canvas changes size, the browser can defer a layout notification
+// to the next paint. The Office SDK treats every window error as fatal.
+// Leave actual exceptions and all other themes on their usual error path.
+function captureSourceForTheme(id: string | undefined) {
+  if (id !== "office-plot-twist-atelier") return trustedCaptureSource
+
+  return `window.addEventListener("error",function(event){
+    if(event instanceof ErrorEvent && event.isTrusted && !event.error &&
+       event.message==="ResizeObserver loop completed with undelivered notifications."){
+      event.stopImmediatePropagation();
+    }
+  });
+${trustedCaptureSource}`
+}
+
 const app = new Hono()
 app.use("*", async (c, next) => {
   c.header("Cache-Control", "private, no-store")
@@ -92,7 +107,7 @@ app.get("/render", (c) => {
         theme.css,
         new URL(parentOrigin).origin,
         undefined,
-        trustedCaptureSource,
+        captureSourceForTheme(c.req.query("theme")),
       )
       c.header("Content-Security-Policy", doc.csp)
 
@@ -118,7 +133,7 @@ app.get("/render", (c) => {
       theme.css,
       new URL(parentOrigin).origin,
       "ancestors" in access ? access.ancestors : undefined,
-      trustedCaptureSource,
+      captureSourceForTheme(c.req.query("theme")),
     )
     c.header("Content-Security-Policy", doc.csp)
 
