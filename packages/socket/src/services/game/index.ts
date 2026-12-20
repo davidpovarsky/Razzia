@@ -1,3 +1,4 @@
+import { updateRoomLaunchResumability } from "../room-launch-affinity"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 import {
   reserveBilledGame,
@@ -128,6 +129,7 @@ function mustFenceHostAction(action: string, payload: unknown) {
 }
 
 class Game {
+  private persistedLaunchResumability: boolean | undefined
   readonly gameId: string
   readonly inviteCode: string
   readonly gameMode: QuizzMode
@@ -218,6 +220,7 @@ class Game {
       sourceQuizId: string
     },
     billingMode: "live" | "practice" = "live",
+    reservedInviteCode?: string,
   ) {
     this.billingMode = billingMode
     this.io = io
@@ -238,10 +241,12 @@ class Game {
     }
 
     this.gameId = uuid()
-    this.inviteCode = createInviteCode(
-      6,
-      registry.getAllGames().map((game) => game.inviteCode),
-    )
+    this.inviteCode =
+      reservedInviteCode ??
+      createInviteCode(
+        6,
+        registry.getAllGames().map((game) => game.inviteCode),
+      )
     this.gameMode = quizz.gameMode
     this._manager = {
       id: "",
@@ -436,6 +441,7 @@ class Game {
         this.recordActivityStarted()
         this.playerStatus.clear()
         this.managerStatus = null
+        this.syncRoomLaunchOwnership()
         this.broadcastHostPresence()
       },
       onResultsReady: (result) => {
@@ -452,6 +458,7 @@ class Game {
       },
       onGameFinished: () => {
         this.presentationLaunch?.close()
+        this.syncRoomLaunchOwnership()
         this.recordActivityEnded("none")
       },
       getSettings: () => this._settings,
@@ -589,6 +596,26 @@ class Game {
     return [...this.managerSockets].filter(
       (id) => this.io.sockets.sockets.get(id)?.connected,
     )
+  }
+
+  bindRoomLaunchOwnership(): void {
+    if (process.env.TADAZZ_RELEASE_ROOM_RESERVATIONS_DIR) {
+      this.persistedLaunchResumability = this.canResumeFromLibrary
+    }
+  }
+
+  syncRoomLaunchOwnership(): void {
+    if (this.persistedLaunchResumability === undefined) {
+      return
+    }
+
+    const resumable = this.canResumeFromLibrary
+    if (
+      this.persistedLaunchResumability !== resumable &&
+      updateRoomLaunchResumability(this.gameId, resumable)
+    ) {
+      this.persistedLaunchResumability = resumable
+    }
   }
 
   get canResumeFromLibrary(): boolean {
@@ -1265,6 +1292,7 @@ class Game {
   private broadcastStatus<T extends Status>(status: T, data: StatusDataMap[T]) {
     const statusData = { name: status, data }
     this.lastBroadcastStatus = statusData
+    this.syncRoomLaunchOwnership()
     const publicStatus = this.sanitizeStatusForAudience(statusData)
 
     // For Creating Worlds, the per-question image/answer metadata MUST arrive
@@ -1429,6 +1457,7 @@ class Game {
 
     if (this._manager.id === target) {
       this.managerStatus = statusData
+      this.syncRoomLaunchOwnership()
 
       if (this.extensionSession) {
         this.syncExtensionStatus(status)

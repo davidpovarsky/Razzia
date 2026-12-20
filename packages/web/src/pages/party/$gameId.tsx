@@ -26,7 +26,7 @@ const PlayerGamePage = () => {
   const { t } = useTranslation()
   const syncedRef = useRef(false)
 
-  useSocketConnection()
+  useSocketConnection(gameIdParam)
 
   useEffect(() => {
     if (!isConnected) {

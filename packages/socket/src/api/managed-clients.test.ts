@@ -506,6 +506,43 @@ describe("managed-client HTTP/native boundaries", () => {
       ).status,
     ).toBe(401)
   })
+  it("routes managed-client resume and retries to the retained generation", async () => {
+    const shared = mkdtempSync(join(directory, "launch-affinity-"))
+    vi.stubEnv("TADAZZ_RELEASE_ROOM_RESERVATIONS_DIR", shared)
+    vi.stubEnv("TADAZZ_RELEASE_GENERATION", "template-a")
+    const ownerClient = await createClient()
+    const { cookie } = await exchange(ownerClient.code)
+    const requestId = randomUUID()
+    const first = await launch(cookie, quizId, requestId)
+    expect(first.status).toBe(201)
+    const original = (await first.json()) as ManagedClientLaunchResponse
+    const path = `/client-access/games/${encodeURIComponent(quizId)}/launch`
+    const location = `/api${path}?gameId=${original.gameId}`
+    const resume = { requestId: randomUUID(), resumeActive: true }
+    const send = (body: unknown, at = path, session = cookie) =>
+      request(at, { method: "POST", managed: true, cookie: session, body })
+
+    vi.stubEnv("TADAZZ_RELEASE_GENERATION", "template-b")
+    const scopedRetry = await send({ requestId })
+    expect(scopedRetry.status).toBe(307)
+    expect(scopedRetry.headers.get("Location")).toBe(location)
+    const scopedResume = await send(resume)
+    expect(scopedResume.status).toBe(307)
+    expect(scopedResume.headers.get("Location")).toBe(location)
+    expect((await send(resume, path, "")).status).toBe(401)
+    expect(Registry.getInstance().getGameCount()).toBe(1)
+
+    vi.stubEnv("TADAZZ_RELEASE_GENERATION", "template-a")
+    expect(await (await send({ requestId }, location.slice(4))).json()).toEqual(
+      original,
+    )
+    expect(await (await send(resume, location.slice(4))).json()).toEqual({
+      ...original,
+      resumed: true,
+    })
+    expect(Registry.getInstance().getGameCount()).toBe(1)
+  })
+
   it("resumes a live room across sessions of the same managed client only", async () => {
     const created = await createClient()
     const { cookie: firstCookie } = await exchange(created.code)
@@ -550,7 +587,9 @@ describe("managed-client HTTP/native boundaries", () => {
     const { cookie: otherCookie } = await exchange(code)
     const differentClient = await resume(otherCookie)
     expect(differentClient.status).toBe(201)
-    expect((await differentClient.json()) as { gameId: string }).not.toMatchObject({
+    expect(
+      (await differentClient.json()) as { gameId: string },
+    ).not.toMatchObject({
       gameId: room.gameId,
     })
     expect(Registry.getInstance().getGameCount()).toBe(2)

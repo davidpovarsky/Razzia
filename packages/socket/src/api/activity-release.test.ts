@@ -3,9 +3,21 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { Hono } from "hono"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-const rooms = vi.hoisted(() => ({ count: 0 }))
+const rooms = vi.hoisted(() => ({
+  count: 0,
+  games: [] as { gameId: string; inviteCode: string; owner: string }[],
+}))
 vi.mock("../services/registry", () => ({
-  default: { getInstance: () => ({ getGameCount: () => rooms.count }) },
+  default: {
+    getInstance: () => ({
+      getGameCount: () => rooms.count,
+      getAllGames: () =>
+        rooms.games.map((game) => ({
+          ...game,
+          syncRoomLaunchOwnership: () => undefined,
+        })),
+    }),
+  },
 }))
 import { activityRelease } from "./activity-release"
 import {
@@ -27,6 +39,7 @@ describe("atomic native room admission during a release", () => {
     vi.stubEnv("CONFIG_PATH", directory)
     vi.stubEnv("TADAZZ_ACTIVITY_OPERATOR_KEY", secret)
     rooms.count = 0
+    rooms.games = []
   })
   afterEach(() => {
     vi.unstubAllEnvs()
@@ -61,6 +74,41 @@ describe("atomic native room admission during a release", () => {
     expect(() => assertRoomAdmission()).toThrow(ReleaseDrainingError)
     rooms.count = 0
     expect((await request("/drain")).status).toBe(200)
+  })
+  it("exposes only the room routing identifiers to the release operator", async () => {
+    vi.stubEnv("TADAZZ_RELEASE_GENERATION", "release-1")
+    vi.stubEnv("TADAZZ_RELEASE_REVISION", "fixture-revision")
+    vi.stubEnv("TADAZZ_RELEASE_ROOM_RESERVATIONS_DIR", directory)
+    rooms.games = [{ gameId: "game-1", inviteCode: "001234", owner: "private" }]
+    const url = "http://localhost/release/rooms"
+
+    expect((await app.request(url)).status).toBe(404)
+    const response = await app.request(url, {
+      headers: { "X-Tadazz-Release-Key": secret },
+    })
+
+    expect(response.headers.get("Cache-Control")).toBe("no-store")
+    expect(await response.json()).toEqual({
+      generation: "release-1",
+      revision: "fixture-revision",
+      activeRooms: 1,
+      launchAffinity: true,
+      rooms: [{ gameId: "game-1", inviteCode: "001234" }],
+    })
+  })
+  it("drains only the selected release generation on a shared config root", async () => {
+    const old = join(directory, "old-release.drain")
+    const current = join(directory, "current-release.drain")
+    vi.stubEnv("TADAZZ_RELEASE_DRAIN_PATH", old)
+    rooms.count = 1
+
+    expect((await request("/drain")).status).toBe(409)
+    expect(existsSync(old)).toBe(true)
+
+    vi.stubEnv("TADAZZ_RELEASE_DRAIN_PATH", current)
+    expect(() => assertRoomAdmission()).not.toThrow()
+    expect((await request("/resume")).status).toBe(200)
+    expect(existsSync(old)).toBe(true)
   })
   it("does not expose room counts when the machine operation is unconfigured", async () => {
     vi.stubEnv("TADAZZ_ACTIVITY_OPERATOR_KEY", "")

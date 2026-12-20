@@ -32,7 +32,7 @@ const AudienceDisplayPage = () => {
   const [resetMessage, setResetMessage] = useState<string | null>(null)
   const syncedRef = useRef(false)
 
-  useSocketConnection()
+  useSocketConnection(gameId)
 
   useEffect(() => {
     if (!isConnected || !gameId) {

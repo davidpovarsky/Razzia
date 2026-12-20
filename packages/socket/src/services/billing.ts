@@ -14,6 +14,7 @@ import { invalidInput } from "./errors"
 import { getAccountDb } from "./account-db"
 import { startBillingActivity } from "./activity-billing"
 import { roomAdmissionDraining } from "./release-admission"
+import { resolveSiteMaintenance } from "./site-maintenance"
 
 let service: BillingService | null = null
 let stopMaintenance: (() => void) | null = null
@@ -48,15 +49,18 @@ export function getBilling(): BillingService | null {
   if (!service) {
     const config = readBillingConfig()
     service = new BillingService(config, billingDatabasePath())
-    stopMaintenance = startBillingMaintenance(
-      service,
-      () => !roomAdmissionDraining(),
-    )
+    const maintenance = resolveSiteMaintenance()
+    if (maintenance.kind !== "follower") {
+      stopMaintenance = startBillingMaintenance(
+        service,
+        () => maintenance.kind === "owner" || !roomAdmissionDraining(),
+      )
 
-    try {
-      stopActivity = startBillingActivity(service)
-    } catch {
-      /* Analytics must not block billing startup. */
+      try {
+        stopActivity = startBillingActivity(service)
+      } catch {
+        /* Analytics must not block billing startup. */
+      }
     }
   }
 
