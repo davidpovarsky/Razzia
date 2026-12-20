@@ -1,4 +1,8 @@
-import { SceneHandoff } from "@razzia/extensions/presentation/scene-handoff"
+import {
+  SceneHandoff,
+  upcomingStageMedia,
+  useWarmNextMedia,
+} from "@razzia/extensions/presentation/scene-handoff"
 import { atelierOutroUrl, isAtelierOutro } from "./atelier-outro"
 import { PackageNativeSceneMedia } from "@razzia/extensions/presentation/package-runtime/native-scene-media"
 import { usesAuthoredNativeInterim } from "@razzia/extensions/core/show-themes/native-interim"
@@ -403,6 +407,9 @@ function TadazzShowContent(props: TadazzShowViewProps) {
 
   const stageRef = useRef<TadazzStageHandle>(null)
   const showRootRef = useRef<HTMLElement | null>(null)
+  useWarmNextMedia(
+    role === "player" ? undefined : upcomingStageMedia(extensionState?.extras),
+  )
   const isPaused = Boolean(extensionState?.pause?.paused)
   const resolveStoryTie = useCallback(
     (contestantIndex: number) => {
@@ -1711,7 +1718,10 @@ function TadazzShowContent(props: TadazzShowViewProps) {
           data-voting-ends-at={votingEndsAt}
           aria-label={isHostPresenting ? "Public game presentation" : undefined}
         >
-          <SceneHandoff identity={sceneIdentity} reduced={reduced || role === "player"} />
+          <SceneHandoff
+            identity={sceneIdentity}
+            reduced={reduced || role === "player"}
+          />
           {manager && !isHostPresenting && theme.diagnostics.length > 0 && (
             <p
               role="status"

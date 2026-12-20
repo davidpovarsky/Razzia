@@ -132,3 +132,29 @@ export function useWarmNextMedia(card: unknown) {
     }
   }, [url, type])
 }
+
+export function upcomingStageMedia(extras?: Record<string, unknown>) {
+  const active = extras?.activeTimelineStep as
+    { stepIndex?: number } | undefined
+  const index = active?.stepIndex
+  const timeline = extras?.timeline
+  const scenes = extras?.scenes
+  if (
+    !Array.isArray(timeline) ||
+    typeof index !== "number" ||
+    !Number.isInteger(index) ||
+    index < 0 ||
+    !scenes ||
+    typeof scenes !== "object"
+  )
+    return
+  const next = timeline[index + 1]
+  if (
+    !next ||
+    next.kind === "question" ||
+    typeof next.sceneId !== "string" ||
+    !Object.hasOwn(scenes, next.sceneId)
+  )
+    return
+  return (scenes as Record<string, unknown>)[next.sceneId]
+}
