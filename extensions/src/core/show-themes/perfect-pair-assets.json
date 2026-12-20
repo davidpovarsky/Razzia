@@ -1,0 +1,132 @@
+[
+  {
+    "id": "perfect-pair.gameplay-emerald",
+    "url": "/tadazz-show/celebrations/perfect-pair/1.2.0/gameplay-emerald.webp",
+    "kind": "image",
+    "sha256": "5a23c911a14ec20b554f221064f97feee67a4f3cc379310d3e00fdc3e56f7702",
+    "bytes": 117200,
+    "rights": "owner-authorized",
+    "provenance": "Goldy Sterling's Sheva Brachos implementation handover, 20 December 2026.",
+    "preload": "slot"
+  },
+  {
+    "id": "perfect-pair.join-emerald",
+    "url": "/tadazz-show/celebrations/perfect-pair/1.2.0/join-emerald.webp",
+    "kind": "image",
+    "sha256": "f0641e67635db7ab363f371c0abfe1e4cc71f18e9cc39fd97d439f5e9dcbaa6d",
+    "bytes": 74208,
+    "rights": "owner-authorized",
+    "provenance": "Goldy Sterling's Sheva Brachos implementation handover, 20 December 2026.",
+    "preload": "slot"
+  },
+  {
+    "id": "perfect-pair.01-opening-poster",
+    "url": "/tadazz-show/celebrations/perfect-pair/1.2.0/motion/01-Opening.jpg",
+    "kind": "image",
+    "sha256": "c410a9af67743c0b1865f69046279445215c2a3483ba252b81501c49aa94381c",
+    "bytes": 381514,
+    "rights": "owner-authorized",
+    "provenance": "Goldy Sterling's Sheva Brachos implementation handover, 20 December 2026.",
+    "preload": "slot"
+  },
+  {
+    "id": "perfect-pair.01-opening",
+    "url": "/tadazz-show/celebrations/perfect-pair/1.2.0/motion/01-Opening.mp4",
+    "kind": "video",
+    "sha256": "f082e60ec21889c07a6f357972c8887254fdeed8ca3f21b46b23ae6331fe07bc",
+    "bytes": 4056720,
+    "rights": "owner-authorized",
+    "provenance": "Goldy Sterling's Sheva Brachos implementation handover, 20 December 2026.",
+    "preload": "slot"
+  },
+  {
+    "id": "perfect-pair.02-round-album-poster",
+    "url": "/tadazz-show/celebrations/perfect-pair/1.2.0/motion/02-Round-Album.jpg",
+    "kind": "image",
+    "sha256": "92b4fa0404fb02c2b9dfe36e3118bc7ea88bd70cd1f1f88c198fa945d32515ee",
+    "bytes": 271756,
+    "rights": "owner-authorized",
+    "provenance": "Goldy Sterling's Sheva Brachos implementation handover, 20 December 2026.",
+    "preload": "slot"
+  },
+  {
+    "id": "perfect-pair.02-round-album",
+    "url": "/tadazz-show/celebrations/perfect-pair/1.2.0/motion/02-Round-Album.mp4",
+    "kind": "video",
+    "sha256": "42707e8b1d54356b8f20cbb46522840bbf94d04fb2f0016c4844078dd490bafa",
+    "bytes": 2758592,
+    "rights": "owner-authorized",
+    "provenance": "Goldy Sterling's Sheva Brachos implementation handover, 20 December 2026.",
+    "preload": "slot"
+  },
+  {
+    "id": "perfect-pair.03-final-podium-poster",
+    "url": "/tadazz-show/celebrations/perfect-pair/1.2.0/motion/03-Final-Podium.jpg",
+    "kind": "image",
+    "sha256": "575ceeb9ace934eaa5c40453ce5e44b75556415651c0a1f860127864790c2c2d",
+    "bytes": 295968,
+    "rights": "owner-authorized",
+    "provenance": "Goldy Sterling's Sheva Brachos implementation handover, 20 December 2026.",
+    "preload": "slot"
+  },
+  {
+    "id": "perfect-pair.03-final-podium",
+    "url": "/tadazz-show/celebrations/perfect-pair/1.2.0/motion/03-Final-Podium.mp4",
+    "kind": "video",
+    "sha256": "684c871f07954333234e4b30a5e719b412e013c8744d134ff20c3aa8e4249f44",
+    "bytes": 2708210,
+    "rights": "owner-authorized",
+    "provenance": "Goldy Sterling's Sheva Brachos implementation handover, 20 December 2026.",
+    "preload": "slot"
+  },
+  {
+    "id": "perfect-pair.04-winner-goblet-loop-poster",
+    "url": "/tadazz-show/celebrations/perfect-pair/1.2.0/motion/04-Winner-Goblet-Loop.jpg",
+    "kind": "image",
+    "sha256": "82ae15b3be20bd7e792ba3f08da174d703f88a642c1358888c3d1808386112fe",
+    "bytes": 345220,
+    "rights": "owner-authorized",
+    "provenance": "Goldy Sterling's Sheva Brachos implementation handover, 20 December 2026.",
+    "preload": "slot"
+  },
+  {
+    "id": "perfect-pair.04-winner-goblet-loop",
+    "url": "/tadazz-show/celebrations/perfect-pair/1.2.0/motion/04-Winner-Goblet-Loop.mp4",
+    "kind": "video",
+    "sha256": "af7f8e7f47c738dc8f26dccd68ac3578db76fce617b5d0f16a651e6731e37565",
+    "bytes": 3566491,
+    "rights": "owner-authorized",
+    "provenance": "Goldy Sterling's Sheva Brachos implementation handover, 20 December 2026.",
+    "preload": "slot"
+  },
+  {
+    "id": "perfect-pair.05-mazal-tov-poster",
+    "url": "/tadazz-show/celebrations/perfect-pair/1.2.0/motion/05-Mazal-Tov.jpg",
+    "kind": "image",
+    "sha256": "7ceffc34367cfc40b8966f88906b922d7ef6f2483a7ae5698489c753b3cd8090",
+    "bytes": 421361,
+    "rights": "owner-authorized",
+    "provenance": "Goldy Sterling's Sheva Brachos implementation handover, 20 December 2026.",
+    "preload": "slot"
+  },
+  {
+    "id": "perfect-pair.05-mazal-tov",
+    "url": "/tadazz-show/celebrations/perfect-pair/1.2.0/motion/05-Mazal-Tov.mp4",
+    "kind": "video",
+    "sha256": "1d63b4e94a125c91c12912d6032c2ed6d691773cde97021ed39316f902605cfa",
+    "bytes": 4752012,
+    "rights": "owner-authorized",
+    "provenance": "Goldy Sterling's Sheva Brachos implementation handover, 20 December 2026.",
+    "preload": "slot"
+  },
+  {
+    "id": "perfect-pair.timer-clock",
+    "url": "/tadazz-show/celebrations/perfect-pair/1.2.0/timer-clock.webp",
+    "kind": "image",
+    "sha256": "00b6eaa9bac6df59ae497b24e91fae5c930b7a18a399d3e068242426f26a89bd",
+    "bytes": 65040,
+    "rights": "owner-authorized",
+    "provenance": "Goldy Sterling's Sheva Brachos implementation handover, 20 December 2026.",
+    "preload": "slot"
+  }
+]

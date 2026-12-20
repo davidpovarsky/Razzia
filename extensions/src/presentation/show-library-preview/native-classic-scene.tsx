@@ -1,3 +1,5 @@
+import { perfectPairClip } from "../../core/perfect-pair-scene"
+import { useOptionalShowTheme } from "../show-themes/context"
 import { useTranslation } from "react-i18next"
 import type { ReactNode } from "react"
 import type {
@@ -29,15 +31,32 @@ export function NativeClassicScene({
   elapsedMs,
   paused,
   epoch,
+  reducedMotion,
 }: {
   scene: SceneConfig
   activeSceneData?: ActiveSceneData | null
   elapsedMs: number
   paused: boolean
   epoch: number
+  reducedMotion?: boolean
 }) {
   const { t } = useTranslation()
   const descriptor: SceneDescriptor = scene
+  const theme = useOptionalShowTheme()
+
+  if (
+    (theme?.definition.id === "birthday-spotlight" && descriptor.birthday) ||
+    (perfectPairClip(theme?.definition, descriptor) && !hasAuthoredCinematicContent(descriptor))
+  ) {
+    return (
+      <TadazzSceneTitleScreen
+        scene={descriptor}
+        elapsedMs={elapsedMs}
+        paused={paused}
+        reducedMotion={reducedMotion}
+      />
+    )
+  }
 
   if (usesSharedScenePresenter(descriptor)) {
     return (

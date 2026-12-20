@@ -62,12 +62,16 @@ export function TadazzLobbyScreen({
   inviteCode: rawInviteCode,
   isManager,
   fullShowData: publicData,
+  hideRoster = false,
+  connectedCount,
   text,
   players,
 }: {
   inviteCode?: string
   isManager: boolean
   fullShowData?: unknown
+  hideRoster?: boolean
+  connectedCount?: number
   text?: string
   players?: ReadonlyArray<{ id: string; username: string; connected: boolean }>
 }) {
@@ -78,6 +82,7 @@ export function TadazzLobbyScreen({
     inviteCode: rawInviteCode,
     managerLocked: isManager ? locked : undefined,
     directory: fullShowData,
+    connectedCount,
   })
 
   // The public stage is identical on host and audience. Management stays in
@@ -87,7 +92,11 @@ export function TadazzLobbyScreen({
     <NativeClassicLobbyPanel
       join={join}
       isManager={false}
-      fullShowData={fullShowData}
+      fullShowData={
+        hideRoster && fullShowData
+          ? { ...fullShowData, roster: undefined, playerDisplay: "hidden" }
+          : fullShowData
+      }
       text={text}
       players={players}
       tx={tx}

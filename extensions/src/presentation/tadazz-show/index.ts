@@ -19,3 +19,5 @@ export * from "./TadazzV4StageAdapter"
 export * from "./native-scene-screens"
 
 export * from "./recap-page-limit"
+
+export * from "./WinnerCelebration"

@@ -19,6 +19,7 @@ export function FamilyMixupLobby({
   isManager,
   onKick,
   text,
+  title,
   playerBoard,
   instructions = [],
   hasRoster = false,
@@ -28,6 +29,7 @@ export function FamilyMixupLobby({
   isManager: boolean
   onKick?: (id: string) => void
   text?: string
+  title?: string
   playerBoard?: ReactNode
   instructions?: string[]
   hasRoster?: boolean
@@ -39,7 +41,9 @@ export function FamilyMixupLobby({
       slot="lobby"
       className={`fm-lobby fm-unified-lobby ${hasRoster || instructions.length || players.length ? "fm-lobby-has-details" : ""}`}
     >
-      <h1 className="fm-lobby-heading">Get the family together.</h1>
+      <h1 className="fm-lobby-heading" dir="auto">
+        {title || "Get the family together."}
+      </h1>
       <section
         className="fm-join-panel"
         data-has-qr={join.showQr}
@@ -58,7 +62,8 @@ export function FamilyMixupLobby({
       </section>
       <RoomJoinMetadata join={join} includePhone={false} />
       <p className="fm-lobby-note">
-        {text || "Choose a name. Find your team. Get ready to play."}
+        {instructions.length === 0 &&
+          (text || "Choose a name. Find your team. Get ready to play.")}
       </p>
       {instructions.length > 0 && (
         <ol

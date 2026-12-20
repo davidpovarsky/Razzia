@@ -1,9 +1,8 @@
 import type { ManagerStatusDataMap } from "@razzia/common/types/game/status"
 import { SFX } from "@razzia/web/features/game/utils/constants"
-import useScreenSize from "@razzia/web/hooks/useScreenSize"
+import { WinnerConfetti, WinnerTrophy } from "@razzia/extensions/presentation"
 import clsx from "clsx"
 import { useEffect, useState } from "react"
-import ReactConfetti from "react-confetti"
 import useSound from "use-sound"
 
 interface Props {
@@ -13,8 +12,8 @@ interface Props {
 const SUSPENSE_MIN_PLAYERS = 3
 const SUSPENSE_SPOTLIGHT_STEP = 3
 
-const usePodiumAnimation = (topLength: number) => {
-  const hasSuspense = topLength >= SUSPENSE_MIN_PLAYERS
+const usePodiumAnimation = (topLength: number, scored: boolean) => {
+  const hasSuspense = scored && topLength >= SUSPENSE_MIN_PLAYERS
   const [apparition, setApparition] = useState(() => (hasSuspense ? 0 : 4))
 
   const [sfxtThree] = useSound(SFX.PODIUM.THREE, { volume: 0.1 })
@@ -35,11 +34,13 @@ const usePodiumAnimation = (topLength: number) => {
       1: sfxtThree,
     }
 
-    actions[apparition]?.()
-  }, [apparition, sfxFirst, sfxSecond, sfxtThree, sfxRool, sfxRoolStop])
+    if (scored) {
+      actions[apparition]?.()
+    }
+  }, [apparition, scored, sfxFirst, sfxSecond, sfxtThree, sfxRool, sfxRoolStop])
 
   useEffect(() => {
-    if (apparition >= 4) {
+    if (!scored || apparition >= 4) {
       return
     }
 
@@ -48,7 +49,7 @@ const usePodiumAnimation = (topLength: number) => {
     }, 2000)
 
     return () => clearInterval(interval)
-  }, [apparition, topLength])
+  }, [apparition, scored, topLength])
 
   return { apparition, hasSuspense }
 }
@@ -94,20 +95,33 @@ const Medal = ({ rank }: { rank: number }) => {
 }
 
 const Podium = ({ data: { subject, top } }: Props) => {
-  const { apparition, hasSuspense } = usePodiumAnimation(top.length)
 
-  const { width, height } = useScreenSize()
+  const first = top[0]
+  const scored = first !== undefined && first.points > 0
+  const { apparition, hasSuspense } = usePodiumAnimation(top.length, scored)
+  const winningNames = top
+    .filter((entry) => entry.points === first?.points)
+    .map((entry) => entry.username)
+    .join(" & ")
+  const winnerVisible = scored && apparition >= 4
+
+  if (!first || !scored) {
+    return (
+      <section className="flex h-full flex-col items-center justify-center gap-4 text-white">
+        <h2 className="text-center text-3xl font-bold">{subject}</h2>
+        <ul className="space-y-2 text-center text-xl">
+          {top.map((entry, index) => (
+            <li key={index}>
+              {entry.username} · {entry.points}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 
   return (
     <>
-      {apparition >= 4 && (
-        <ReactConfetti
-          width={width}
-          height={height}
-          className="h-full w-full"
-        />
-      )}
-
       {hasSuspense && apparition >= SUSPENSE_SPOTLIGHT_STEP && (
         <div className="pointer-events-none absolute inset-0 w-full overflow-hidden">
           <div className="spotlight"></div>
@@ -117,6 +131,11 @@ const Podium = ({ data: { subject, top } }: Props) => {
         <h2 className="anim-show line-clamp-2 text-center text-2xl font-bold text-white sm:text-3xl md:text-4xl lg:text-5xl">
           {subject}
         </h2>
+
+        {winnerVisible && <WinnerConfetti />}
+        <div className="relative z-10 flex h-[34%] min-h-0 w-full items-center justify-center">
+          {winnerVisible && <WinnerTrophy className="!h-full !w-full" />}
+        </div>
 
         <div
           style={{ gridTemplateColumns: `repeat(${top.length}, 1fr)` }}
@@ -165,12 +184,12 @@ const Podium = ({ data: { subject, top } }: Props) => {
                 { "anim-balanced opacity-100": apparition >= 4 },
               )}
             >
-              {top[0].username}
+              {winningNames}
             </p>
             <div className="bg-primary flex h-full w-full flex-col items-center gap-4 rounded-t-xl pt-6 text-center shadow-2xl">
               <Medal rank={1} />
               <p className="text-primary-foreground text-3xl font-bold md:text-4xl">
-                {top[0].points}
+                {first.points}
               </p>
             </div>
           </div>

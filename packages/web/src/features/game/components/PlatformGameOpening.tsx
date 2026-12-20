@@ -2,15 +2,14 @@ import {
   PLATFORM_CURTAIN_LEFT_URL,
   PLATFORM_CURTAIN_RIGHT_URL,
   PLATFORM_OPENING_DURATION_MS,
-  applyThemeAudioDefaults,
-  type AudioExtras,
+  createPlatformAudioExtras,
   TADAZZ_PRODUCT_LOGO_URL,
   platformOpeningFrame,
   type ExtensionStateEnvelope,
   type PlatformOpeningSnapshot,
 } from "@razzia/extensions/core"
 import {
-  TadazzOpening,
+  PlatformOpeningIdent,
   preloadOpeningAssets,
   useResolvedShowTheme,
 } from "@razzia/extensions/presentation"
@@ -23,7 +22,7 @@ import {
 import { STATUS } from "@razzia/common/types/game/status"
 import { Play, SkipForward } from "lucide-react"
 import { useReducedMotion } from "motion/react"
-import { useEffect, useMemo } from "react"
+import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { useHostGameCommand } from "./use-host-game-command"
 import ManagerControlToolbar from "./ManagerControlToolbar"
@@ -33,7 +32,7 @@ import { NativeAudioCuePlayer } from "./tadazz-show/NativeAudioCuePlayer"
 import { usePlatformClock } from "./use-platform-clock"
 import "./platform-game-opening.css"
 
-const holdFinalFrame = () => undefined
+const audio = createPlatformAudioExtras()
 
 /** Application chrome owns the product ident; a show theme starts at its lobby. */
 export function PlatformGameOpening({
@@ -68,14 +67,6 @@ export function PlatformGameOpening({
     extensionState,
     manager ? "manager" : "spectator",
   )
-  const audio = useMemo(
-    () =>
-      applyThemeAudioDefaults(
-        theme,
-        extensionState.extras.audio as AudioExtras | undefined,
-      ),
-    [theme, extensionState.extras.audio],
-  )
   const openingTrack = audio.soundtrack?.openingIntro
 
   const cover = atelierStandby
@@ -85,10 +76,8 @@ export function PlatformGameOpening({
     : undefined
 
   useEffect(() => {
-    if (!atelierStandby) {
-      preloadOpeningAssets()
-    }
-  }, [atelierStandby])
+    preloadOpeningAssets()
+  }, [])
 
   const frame = platformOpeningFrame(
     launch,
@@ -150,26 +139,14 @@ export function PlatformGameOpening({
       )}
       <div className="platform-game-opening__stage">
         {cover && <img className="atelier-standby-cover" src={cover} alt="" />}
-        {launch.stage === "opening" && !reducedMotion && (
-          <TadazzOpening
-            elapsedMs={frame.videoElapsedMs}
-            paused={paused || !frame.videoVisible}
-            onFinished={holdFinalFrame}
+        {launch.stage === "opening" && (
+          <PlatformOpeningIdent
+            elapsedMs={frame.elapsedMs}
+            paused={paused}
+            reducedMotion={reducedMotion}
           />
         )}
-        {launch.stage === "opening" && reducedMotion && (
-          <div
-            className="platform-game-opening__still"
-            data-testid="platform-opening-reduced-motion"
-          >
-            <img
-              className="platform-game-opening__logo"
-              src={TADAZZ_PRODUCT_LOGO_URL}
-              alt="TADAZZ!"
-            />
-          </div>
-        )}
-        {!atelierStandby && (
+        {launch.stage === "standby" && !atelierStandby && (
           <>
             <div
               className="platform-game-opening__curtain platform-game-opening__curtain--left"
@@ -191,34 +168,30 @@ export function PlatformGameOpening({
             </div>
           </>
         )}
-        <div
-          className="platform-game-opening__welcome"
-          style={{
-            opacity: Math.max(0, 1 - frame.curtainProgress * 3),
-            visibility: frame.curtainProgress >= 1 ? "hidden" : "visible",
-          }}
-        >
-          {!atelierStandby && (
-            <img
-              className="platform-game-opening__logo"
-              src={TADAZZ_PRODUCT_LOGO_URL}
-              alt="TADAZZ!"
-              data-testid="platform-opening-logo"
-            />
-          )}
-          {manager && !isHostPresenting && launch.stage === "standby" && (
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={advance}
-              disabled={!isConnected || isPending || paused}
-              data-testid="platform-opening-start"
-            >
-              <Play aria-hidden="true" />
-              {t("game:startGame")}
-            </Button>
-          )}
-        </div>
+        {launch.stage === "standby" && (
+          <div className="platform-game-opening__welcome">
+            {!atelierStandby && (
+              <img
+                className="platform-game-opening__logo"
+                src={TADAZZ_PRODUCT_LOGO_URL}
+                alt="TADAZZ!"
+                data-testid="platform-opening-logo"
+              />
+            )}
+            {manager && !isHostPresenting && (
+              <Button
+                variant="primary"
+                size="lg"
+                onClick={advance}
+                disabled={!isConnected || isPending || paused}
+                data-testid="platform-opening-start"
+              >
+                <Play aria-hidden="true" />
+                {t("game:startGame")}
+              </Button>
+            )}
+          </div>
+        )}
         {manager && !isHostPresenting && launch.stage === "opening" && (
           <div className="platform-game-opening__skip">
             <Button

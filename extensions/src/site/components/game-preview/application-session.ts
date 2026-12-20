@@ -1,3 +1,5 @@
+import { isStaffClosingPrelude } from "../../../core/staff-scene-motion"
+import { isManualBirthdayTribute } from "../../../core/birthday-scene"
 import {
   resolveSequenceAppearance,
   compositionSelectionKey,
@@ -37,7 +39,13 @@ import type {
 import { isSeekableMediaTime } from "./timeline-input"
 import { demoPlaybackDuration, foregroundPlaybackPolicy } from "./demo-playback"
 import { retryPreviewValidation } from "./preview-validation"
-import { PLATFORM_OPENING_VIDEO_DURATION_MS } from "../../../core/platform-opening"
+import {
+  isAuthoredTadazzOutro,
+  PLATFORM_CURTAIN_DURATION_MS,
+  PLATFORM_CLOSING_DURATION_MS,
+  PLATFORM_OPENING_DURATION_MS,
+  PLATFORM_PREVIEW_LOBBY_MS,
+} from "../../../core/platform-opening"
 import type {
   ApplicationPreviewMount,
   loadApplicationPreviewRuntime,
@@ -50,6 +58,8 @@ export function createApplicationPreviewSession(options: {
   plan: Readonly<PreviewPlan>
   /** Readonly rehearsal supplies a presenter for manual milestones. */
   fullPlayback?: boolean
+  /** Full show entry uses the platform ident, not an extra authored chapter. */
+  platformOpening?: boolean
   scopeIds?: Record<string, string>
   preferences: Readonly<PreviewPreferences>
   runtime: Awaited<ReturnType<typeof loadApplicationPreviewRuntime>>
@@ -71,40 +81,39 @@ export function createApplicationPreviewSession(options: {
   assertApplicationPreviewPlan(options.show, options.plan)
   const clock = createDemoClock()
   const chapters = compileFullShowPreviewTimeline(options.show).map(
-    (chapter) => {
-      const card = options.show.cards[chapter.cardIndex]
-      const defaultFamilyOpening =
-        options.fullPlayback &&
-        resolveSequenceAppearance(
-          options.show.defaults,
-          options.show.cards,
-          chapter.cardIndex,
-        ).selection?.id === "family-mixup" &&
-        chapter.cardIndex === 0 &&
-        card.kind === "opening" &&
-        !card.mediaUrl &&
-        !card.lottieUrl &&
-        !card.overlayAnimations?.length
-
-      return {
-        ...chapter,
-        ...(defaultFamilyOpening
-          ? {
-              duration: {
-                kind: "known" as const,
-                milliseconds: Math.max(
-                  PLATFORM_OPENING_VIDEO_DURATION_MS,
-                  chapter.duration.kind === "known"
-                    ? chapter.duration.milliseconds
-                    : 0,
-                ),
-              },
-            }
-          : {}),
-        seek: "chapter-only" as const,
-      }
-    },
+    (chapter) => ({
+      ...chapter,
+      seek: "chapter-only" as const,
+    }),
   )
+  const finalCard = options.show.cards.at(-1)
+  const platformClosingIndex =
+    chapters.length > 0 && !isAuthoredTadazzOutro(finalCard)
+      ? chapters.length
+      : -1
+
+  const outgoingCard = options.show.cards[chapters.at(-1)?.cardIndex ?? -1]
+  const theme = options.show.defaults?.showTheme
+  const closingPrelude =
+    (theme?.id === "birthday-spotlight" &&
+      isManualBirthdayTribute(outgoingCard)) ||
+    isStaffClosingPrelude(theme, outgoingCard)
+  const closingDurationMs = closingPrelude
+    ? PLATFORM_CLOSING_DURATION_MS
+    : PLATFORM_CURTAIN_DURATION_MS
+
+  if (platformClosingIndex >= 0) {
+    chapters.push({
+      id: "tadazz:platformClosing",
+      authoredKey: "tadazz:platformClosing",
+      cardIndex: options.show.cards.length - 1,
+      title: "tadazz.com",
+      phase: "platformClosing",
+      seek: "chapter-only",
+      duration: { kind: "known", milliseconds: closingDurationMs },
+    })
+  }
+
   const listeners = new Set<() => void>()
   const abort = new AbortController()
   let watchedMedia: HTMLMediaElement | null = null,
@@ -118,9 +127,12 @@ export function createApplicationPreviewSession(options: {
     appearance: ApplicationPreviewFrame["appearance"] = undefined,
     appearanceRevision = 0
   let stagePhase: "lobby" | undefined = undefined
+  let prelude: "opening" | "lobby" | undefined
+  let openingPending = options.platformOpening === true
+  const atPlatformClosing = () => chapterIndex === platformClosingIndex
   let mediaRevealed = false
   const manualRevealAvailable = () => {
-    if (stagePhase) {
+    if (prelude || stagePhase || atPlatformClosing()) {
       return false
     }
 
@@ -202,7 +214,7 @@ export function createApplicationPreviewSession(options: {
   // Explicit foreground clips own their playback position. Never let a wall
   // clock or an unrelated theme video seek them past buffered content.
   const foregroundPolicy = () =>
-    stagePhase
+    prelude || stagePhase || atPlatformClosing()
       ? null
       : foregroundPlaybackPolicy(
           show.cards[chapters[chapterIndex].cardIndex],
@@ -210,8 +222,18 @@ export function createApplicationPreviewSession(options: {
           options.fullPlayback,
         )
   const activeMedia = () =>
-    native?.mediaElement(Boolean(foregroundPolicy())) ?? null
+    prelude || atPlatformClosing()
+      ? null
+      : (native?.mediaElement(Boolean(foregroundPolicy())) ?? null)
   const playbackDuration = () => {
+    if (prelude === "opening") {
+      return PLATFORM_OPENING_DURATION_MS
+    }
+
+    if (prelude === "lobby") {
+      return PLATFORM_PREVIEW_LOBBY_MS
+    }
+
     const policy = foregroundPolicy()
 
     if (policy) {
@@ -253,7 +275,15 @@ export function createApplicationPreviewSession(options: {
     return {
       show,
       scopeIds: options.scopeIds ?? {},
-      chapterIndex,
+      chapterIndex: atPlatformClosing() ? chapterIndex - 1 : chapterIndex,
+      ...(atPlatformClosing()
+        ? { platformClosing: "active" as const }
+        : platformClosingIndex >= 0 &&
+            chapterIndex === platformClosingIndex - 1 &&
+            finalCard?.kind === "animation" &&
+            finalCard.preset === "grand-finale"
+          ? { platformClosing: "upcoming" as const }
+          : {}),
       clock: clock.snapshot(),
       role,
       soundEnabled,
@@ -263,6 +293,10 @@ export function createApplicationPreviewSession(options: {
           : "gameplay",
       mediaRevealed,
       ...(stagePhase ? { stagePhase } : {}),
+      ...(options.source.kind === "account-owned"
+        ? { lobbyPreview: { count: 0 } }
+        : {}),
+      ...(prelude === "opening" ? { platformOpening: "active" as const } : {}),
       ...(audioAudition ? { audioAudition } : {}),
       ...options.preferences,
       appearanceRevision,
@@ -303,6 +337,7 @@ export function createApplicationPreviewSession(options: {
     }
   }
   const beginChapter = (carryMs = 0) => {
+    prelude = undefined
     stagePhase = undefined
     mediaRevealed = false
     audioAudition = undefined
@@ -322,12 +357,18 @@ export function createApplicationPreviewSession(options: {
     // A previous scene's late tick cannot consume a new question's reading
     // interval. Carry remains authoritative for voting and all other phases.
     if (
+      !atPlatformClosing() &&
       carryMs > 0 &&
       chapter.phase !== "question" &&
       !foregroundPolicy()?.followsMedia
     ) {
       clock.seek(carryMs)
     }
+  }
+  const beginOpeningPrelude = () => {
+    beginChapter()
+    openingPending = false
+    prelude = "opening"
   }
   const stop = (preserveIntent = false) => {
     if (!preserveIntent) {
@@ -347,6 +388,7 @@ export function createApplicationPreviewSession(options: {
     signal: AbortSignal = abort.signal,
   ) => {
     if (
+      !prelude &&
       !stagePhase &&
       chapters[chapterIndex].phase === "question" &&
       clock.snapshot().paused
@@ -422,7 +464,20 @@ export function createApplicationPreviewSession(options: {
       : chapter.duration.kind === "unknown" && media?.ended && !media.loop
     const elapsedDuration = playbackDuration()
 
-    if (
+    if (prelude && elapsedDuration !== null && elapsedMs >= elapsedDuration) {
+      if (prelude === "opening") {
+        prelude = "lobby"
+        stagePhase = "lobby"
+        clock.replay()
+      } else {
+        beginChapter()
+      }
+
+      if (!(await playAfterQuestionPresentation(ticket))) {
+        return
+      }
+    } else if (
+      !prelude &&
       !stagePhase &&
       (mediaEnded || (elapsedDuration !== null && elapsedMs >= elapsedDuration))
     ) {
@@ -493,7 +548,7 @@ export function createApplicationPreviewSession(options: {
 
     const duration = playbackDuration()
     const remaining =
-      !stagePhase && duration !== null
+      (!stagePhase || prelude) && duration !== null
         ? Math.max(0, duration - clock.snapshot().elapsedMs)
         : 100
     timer = setTimeout(
@@ -600,7 +655,9 @@ export function createApplicationPreviewSession(options: {
 
     audioAudition = undefined
 
-    if (stagePhase && !options.getPackageContext) {
+    if (openingPending) {
+      beginOpeningPrelude()
+    } else if (stagePhase && !prelude && !options.getPackageContext) {
       beginChapter()
     }
 
@@ -718,11 +775,16 @@ export function createApplicationPreviewSession(options: {
 
       ended = false
 
-      if (stagePhase === "lobby" && options.getPackageContext) {
+      if (stagePhase === "lobby" && !prelude && options.getPackageContext) {
         clock.replay()
       } else {
         chapterIndex = 0
-        beginChapter()
+
+        if (options.platformOpening) {
+          beginOpeningPrelude()
+        } else {
+          beginChapter()
+        }
       }
 
       if (!(await playAfterQuestionPresentation(ticket, combined))) {
@@ -758,13 +820,28 @@ export function createApplicationPreviewSession(options: {
         return
       }
 
+      const playClosingPrelude =
+        closingPrelude &&
+        index === platformClosingIndex &&
+        chapterIndex === index - 1
       chapterIndex = index
-      ended = false
+      openingPending = false
+      ended = atPlatformClosing() && !playClosingPrelude
       beginChapter()
+
+      if (ended) {
+        clock.seek(closingDurationMs)
+      } else if (playClosingPrelude) {
+        clock.play()
+      }
+
       await render()
 
       if (!disposed && ticket === generation && !signal.aborted) {
         emit()
+        if (playClosingPrelude) {
+          scheduleTick()
+        }
       }
     },
     async seekMedia(seconds, signal) {
@@ -997,6 +1074,8 @@ export function createApplicationPreviewSession(options: {
         return
       }
 
+      openingPending = false
+      prelude = undefined
       stagePhase = "lobby"
 
       if (options.getPackageContext) {

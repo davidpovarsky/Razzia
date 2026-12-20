@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { PlatformClosingPlayback } from "../../../presentation/platform-closing"
 import { flushSync } from "react-dom"
-import { GoldTrophy } from "../../../presentation/tadazz-show/GoldTrophy"
 import { PresentationControls } from "../../../platform-ui"
 import { GameViewer } from "../../components/game-viewer/GameViewer"
 import {
@@ -147,6 +147,7 @@ const nativeStageCss = [
 
 const stageQuestion = (q: Question, index: number): StageQuestion => ({
   key: q.key,
+  entranceSeconds: VOTING_SECONDS,
   question: q.heading,
   number: index + 1,
   totalQuestions: QUESTIONS.length,
@@ -181,6 +182,7 @@ export function GreatGuessOffDemo({ onClose }: { onClose: () => void }) {
   const [leadIn] = useState(() => createQuestionLeadIn())
   const mounted = useRef(true)
   const [phase, setPhase] = useState<Phase>("intro")
+  const [closingStartedAt, setClosingStartedAt] = useState<number | null>(null)
   const currentPhase = useRef<Phase>("intro")
   currentPhase.current = phase
   const [questionIndex, setQuestionIndex] = useState(0)
@@ -225,7 +227,7 @@ export function GreatGuessOffDemo({ onClose }: { onClose: () => void }) {
     [score],
   )
 
-  const { playEffect, musicUrl } = useCatalogueAudio({
+  const { playEffect, musicUrl, audioPlayer } = useCatalogueAudio({
     enabled: soundOn,
     slot: soundtrackByPhase[phase],
     screenKey: [questionIndex, phase].join(":"),
@@ -453,6 +455,7 @@ export function GreatGuessOffDemo({ onClose }: { onClose: () => void }) {
     }
 
     if (phase === "closing") {
+      setClosingStartedAt(null)
       const [winner] = leaderboard
       // Show the Z stage backdrop before the native confetti starts: one
       // unified winner reveal, not a separate confetti screen.
@@ -503,6 +506,7 @@ export function GreatGuessOffDemo({ onClose }: { onClose: () => void }) {
 
   const restart = async () => {
     leadIn.cancel()
+    setClosingStartedAt(null)
     currentPhase.current = "intro"
     setPhase("intro")
     setVotes({})
@@ -532,6 +536,7 @@ export function GreatGuessOffDemo({ onClose }: { onClose: () => void }) {
       return async () => {
         currentPhase.current = "closing"
         setPhase("closing")
+        setClosingStartedAt(Date.now())
         await stage.current?.showFullShowScene?.("grand-finale", { round: 2 })
       }
     }
@@ -658,46 +663,37 @@ export function GreatGuessOffDemo({ onClose }: { onClose: () => void }) {
           data-testid="great-guessoff-native-stage"
           aria-hidden={showMobileQuestion || undefined}
         >
-          <TadazzV4StageAdapter
-            ref={stage}
-            labels={{
-              introCaption: "",
-              footer: "TADAZZ! · THE GREAT GUESS-OFF",
-            }}
-            v4Labels={{
-              ...GUESS_OFF_STAGE_LABELS,
-              audienceResults:
-                question.kind === "quiz"
-                  ? "CORRECT ANSWER"
-                  : "AUDIENCE FAVOURITE",
-              mostChosenAnswer:
-                question.kind === "quiz"
-                  ? "CORRECT ANSWER"
-                  : "THE MOST CHOSEN ANSWER",
-            }}
-            interactive={!showMobileQuestion}
-            onSelectOption={choose}
-            onCue={onCue}
-            onQuestionPresented={onQuestionPresented}
+          <PlatformClosingPlayback
+            startedAt={closingStartedAt}
             reducedMotion={reducedMotion}
-            backdropUrl="/tadazz-show/v4/question-bg.webp"
-          />
-          {phase === "winner" && (
-            <>
-              <GuessOffWinnerDecoration />
-              <div
-                className="ggo-winner-trophy"
-                data-testid="ggo-winner-trophy"
-                aria-hidden="true"
-              >
-                <GoldTrophy
-                  paused={reducedMotion}
-                  polished
-                  className="ggo-winner-trophy-icon"
-                />
-              </div>
-            </>
-          )}
+          >
+            {audioPlayer}
+            <TadazzV4StageAdapter
+              ref={stage}
+              labels={{
+                introCaption: "",
+                footer: "TADAZZ! · THE GREAT GUESS-OFF",
+              }}
+              v4Labels={{
+                ...GUESS_OFF_STAGE_LABELS,
+                audienceResults:
+                  question.kind === "quiz"
+                    ? "CORRECT ANSWER"
+                    : "AUDIENCE FAVOURITE",
+                mostChosenAnswer:
+                  question.kind === "quiz"
+                    ? "CORRECT ANSWER"
+                    : "THE MOST CHOSEN ANSWER",
+              }}
+              interactive={!showMobileQuestion}
+              onSelectOption={choose}
+              onCue={onCue}
+              onQuestionPresented={onQuestionPresented}
+              reducedMotion={reducedMotion}
+              backdropUrl="/tadazz-show/v4/question-bg.webp"
+            />
+            {phase === "winner" && <GuessOffWinnerDecoration />}
+          </PlatformClosingPlayback>
         </div>
       </GameViewer>
     </section>

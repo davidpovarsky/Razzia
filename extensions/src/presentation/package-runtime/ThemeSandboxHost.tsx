@@ -24,8 +24,209 @@ import {
 
 import { blend, dissolveMs } from "../atelier-finale"
 import { AtelierBrush } from "./AtelierBrush"
+import { themeControlLabels } from "./sdk-labels"
+import { useOptionalShowTheme } from "../show-themes/context"
+import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
+import { ScoredWinnerStage } from "../tadazz-show/WinnerCelebration"
+import { scoredWinnerFromSnapshot } from "../tadazz-show/scored-winner"
+import { StaffPartyMotionLayer, staffMotionFor } from "./staff-party-motion"
+import { usesStaffPartyMotion } from "../../core/staff-scene-motion"
 
-export function ThemeSandboxHost({
+type ThemeSandboxHostProps = Omit<
+  Parameters<typeof ThemeSandboxFrame>[0],
+  "motionPlate"
+>
+type PackageWinner = NonNullable<ReturnType<typeof scoredWinnerFromSnapshot>>
+
+function PackageWinnerStage({
+  snapshot,
+  winner,
+  overlay,
+  onReady,
+  staffMotion,
+}: Pick<ThemeSandboxHostProps, "snapshot" | "overlay" | "onReady"> & {
+  winner: PackageWinner
+  staffMotion: boolean
+}) {
+  const theme = useOptionalShowTheme()
+  const ready = useRef(onReady)
+  ready.current = onReady
+  useEffect(() => {
+    ready.current?.()
+  }, [])
+  const backdrop = snapshot.presentation?.background
+  const [staffPosterUnavailable, setStaffPosterUnavailable] = useState(false)
+  const suppliedStaffArt = staffMotion && !staffPosterUnavailable
+
+  return (
+    <>
+      <ScoredWinnerStage
+        names={winner.names}
+        score={themeControlLabels(snapshot.locale).points(winner.score)}
+        title={snapshot.cardTitle}
+        subtitle={snapshot.scene?.subtitle}
+        paused={snapshot.paused}
+        reducedMotion={snapshot.reducedMotion}
+        elapsedMs={snapshot.phaseElapsedMs}
+        themeId={theme?.definition.id}
+        suppliedArt={suppliedStaffArt ? "staff-party" : undefined}
+        backdrop={
+          suppliedStaffArt ? (
+            <StaffPartyMotionLayer
+              clip="winner"
+              snapshot={snapshot}
+              onPosterUnavailable={() => setStaffPosterUnavailable(true)}
+            />
+          ) : (
+            <div style={{ position: "absolute", inset: 0, zIndex: -2 }}>
+              <BackgroundTreatmentLayers
+                url={snapshot.backgroundImage}
+                fit={backdrop?.fit}
+                position={backdrop?.position}
+                treatment={backdrop?.treatment}
+                overlayOpacity={backdrop?.overlayOpacity}
+                reducedMotion={snapshot.reducedMotion}
+              />
+            </div>
+          )
+        }
+      />
+      {overlay}
+    </>
+  )
+}
+
+/** Scored finales are platform-owned so existing sandbox themes inherit one
+ * winner reveal even if their published runtime ships older winner artwork. */
+export function ThemeSandboxHost(props: ThemeSandboxHostProps) {
+  const { snapshot, overlay, onReady } = props
+  const definition = useOptionalShowTheme()?.definition
+  const staffMotion = usesStaffPartyMotion(definition)
+  const staffClosing =
+    staffMotion &&
+    snapshot.phase === "closing" &&
+    snapshot.cardKind === "closing"
+  const priorStaffClosing = useRef<RuntimeSnapshot | null>(null)
+
+  useLayoutEffect(() => {
+    if (staffClosing) {
+      priorStaffClosing.current = snapshot
+    } else if (!staffMotion || snapshot.phase !== "closing") {
+      priorStaffClosing.current = null
+    }
+  }, [snapshot, staffMotion, staffClosing])
+
+  // The authored Staff closing follows its separate scored finale. Retain
+  // that closing during terminal status updates without restarting the goblet.
+  const retained = priorStaffClosing.current
+  const terminalStaffClosing =
+    staffMotion &&
+    snapshot.phase === "closing" &&
+    snapshot.cardKind === "finale" &&
+    retained?.roomId === snapshot.roomId
+      ? retained
+      : null
+  const winner =
+    !props.outroFilm &&
+    !staffClosing &&
+    !terminalStaffClosing &&
+    scoredWinnerFromSnapshot(snapshot)
+
+  if (winner) {
+    return (
+      <PackageWinnerStage
+        key={`${snapshot.roomId}:${snapshot.epoch}`}
+        snapshot={snapshot}
+        winner={winner}
+        overlay={overlay}
+        onReady={onReady}
+        staffMotion={staffMotion}
+      />
+    )
+  }
+
+  if (staffMotion && !props.outroFilm) {
+    const closingSnapshot =
+      terminalStaffClosing ?? (staffClosing ? snapshot : null)
+    return (
+      <StaffMotionFrame
+        {...props}
+        snapshot={
+          closingSnapshot
+            ? {
+                ...closingSnapshot,
+                epoch: snapshot.epoch,
+                sequence: snapshot.sequence,
+                paused: snapshot.paused,
+                reducedMotion: snapshot.reducedMotion,
+                finalLeaderboard: false,
+              }
+            : snapshot
+        }
+      />
+    )
+  }
+
+  return <ThemeSandboxFrame {...props} />
+}
+
+function StaffMotionFrame(props: ThemeSandboxHostProps) {
+  const { snapshot } = props
+  const container = useRef<HTMLDivElement>(null)
+  const [wide, setWide] = useState(false)
+  const [missingPoster, setMissingPoster] = useState<string | null>(null)
+  const candidate = staffMotionFor(snapshot)
+  const motionKey = `${snapshot.questionId}:${candidate}`
+  const clip = wide && missingPoster !== motionKey ? candidate : undefined
+
+  useLayoutEffect(() => {
+    const element = container.current
+    if (!element) {
+      return
+    }
+
+    const measure = () =>
+      setWide(element.clientWidth / element.clientHeight >= 1.34)
+    measure()
+    const resize = new ResizeObserver(measure)
+    resize.observe(element)
+
+    return () => resize.disconnect()
+  }, [])
+
+  const presentation: RuntimeSnapshot = clip
+    ? {
+        ...snapshot,
+        mediaSlots: [
+          ...(snapshot.mediaSlots ?? []),
+          { key: `staff-motion:${clip}`, type: "video", fit: "cover" },
+        ],
+      }
+    : snapshot
+
+  return (
+    <div ref={container} className="tdz-staff-motion-host">
+      <ThemeSandboxFrame
+        {...props}
+        snapshot={presentation}
+        motionPlate={
+          clip ? (
+            <div className="tdz-staff-motion-bed" data-own-dissolve="">
+              <StaffPartyMotionLayer
+                key={motionKey}
+                clip={clip}
+                snapshot={snapshot}
+                onPosterUnavailable={() => setMissingPoster(motionKey)}
+              />
+            </div>
+          ) : undefined
+        }
+      />
+    </div>
+  )
+}
+
+function ThemeSandboxFrame({
   url,
   officeCanvas,
   atelierScene,
@@ -44,6 +245,7 @@ export function ThemeSandboxHost({
   onFallback,
   fallback,
   overlay,
+  motionPlate,
   title,
 }: {
   officeCanvas?: boolean
@@ -70,6 +272,7 @@ export function ThemeSandboxHost({
   onReady?: () => void
   fallback: ReactNode
   overlay?: ReactNode
+  motionPlate?: ReactNode
   title: string
   onFallback?: () => void
 }) {
@@ -519,7 +722,7 @@ export function ThemeSandboxHost({
       send()
     }
   }, [atelierScene, snapshot, send, outroFilm])
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (atelierScene === undefined && connection.current?.ready) {
       send()
     }
@@ -598,6 +801,7 @@ export function ThemeSandboxHost({
 
   return (
     <>
+      {motionPlate}
       <iframe
         ref={frame}
         src={url}

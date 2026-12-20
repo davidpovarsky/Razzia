@@ -101,6 +101,49 @@ function directory(extras: ReturnType<typeof nativeExtras>) {
 }
 
 describe("lobby directory projection", () => {
+  it("projects saved join copy and only approved masked labels for the optional footer", () => {
+    const entries = [
+      participant(1, { displayName: "+44 (0)7700 900123", lastSeenAt: 2 }),
+      participant(2, {
+        displayName: "Leah",
+        phoneE164: "+972500001234",
+        lastSeenAt: 1,
+      }),
+      participant(3, {
+        displayName: "Offline",
+        status: "disconnected",
+        lastSeenAt: 3,
+      }),
+    ]
+    const settings = lobbyPresentationSchema.parse({
+      playerDisplay: "connected",
+      lobbyTitle: "Join our game",
+      instructions: ["Choose a name."],
+      showRecentPlayers: true,
+      showConnectionStrip: true,
+    })
+    const live = fixture(nativeExtras(), entries, settings)
+    expect(live.snapshot()).toMatchObject({
+      lobbyTitle: "Join our game",
+      instructions: ["Choose a name."],
+      showConnectionStrip: true,
+      recentPlayers: ["•••• 0123", "Leah"],
+      roster: [
+        { id: entries[0].rosterPlayerId, label: "•••• 0123", connected: true },
+        { id: entries[1].rosterPlayerId, label: "Leah", connected: true },
+      ],
+    })
+    expect(JSON.stringify(live.snapshot())).not.toContain("+972500001234")
+    live.session.setLobbyPresentation({
+      ...settings,
+      showConnectionStrip: false,
+    })
+    expect(live.snapshot()).toMatchObject({ showConnectionStrip: false })
+    expect(live.snapshot()).not.toHaveProperty("recentPlayers")
+    live.session.setLobbyPresentation({ ...settings, playerDisplay: "hidden" })
+    expect(live.snapshot()).not.toHaveProperty("recentPlayers")
+    expect(live.snapshot()).not.toHaveProperty("roster")
+  })
   it("omits unused native table work", () => {
     let nameReads = 0
     let tableReads = 0

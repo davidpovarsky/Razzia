@@ -1,0 +1,258 @@
+.sb-book .sb-plaque,
+.sb-book .sb-progress,
+.sb-book .sb-digits,
+.sb-book .sb-prompt {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #071e3c;
+  font:
+    900 42px/1.04 Arial,
+    sans-serif;
+}
+.sb-book .sb-plaque {
+  left: 13%;
+  top: 17.1%;
+  width: 74%;
+  height: 11%;
+}
+.sb-book .sb-progress {
+  left: 1.8%;
+  top: 2.8%;
+  width: 9.1%;
+  height: 7.9%;
+  font-size: 32px;
+}
+.sb-book .sb-digits {
+  left: 89%;
+  top: 3%;
+  height: 13%;
+  width: 8.5%;
+  font-size: 49px;
+  font-variant-numeric: tabular-nums;
+}
+.sb-book .sb-photos {
+  position: absolute;
+  inset: 33% 2.2% 14.5%;
+  display: flex;
+  justify-content: center;
+  gap: 21px;
+}
+.sb-book .sb-photos .sb-photo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 0;
+  max-width: 18.9%;
+  height: 100%;
+  min-width: 0;
+  max-height: none;
+  border: 6px solid;
+  padding: 5px;
+  border-radius: 37px;
+  white-space: normal;
+  overflow: visible;
+  background: linear-gradient(#102e5a, #041a3c);
+  box-shadow:
+    0 0 0 4px #e7b552,
+    inset 0 0 0 3px #ac6c21,
+    0 9px 15px #00122b;
+  font:
+    800 46px/1.04 Arial,
+    sans-serif;
+  color: #fff7df;
+  opacity: 1;
+  gap: 0;
+}
+.sb-book .sb-photos .sb-photo[aria-pressed="true"],
+.sb-book .sb-photos .sb-photo:focus-visible {
+  outline: 9px solid white;
+  outline-offset: 2px;
+}
+.sb-photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 24px 24px 10px 10px;
+}
+.sb-photo .sb-token {
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(#fff6df, #f4c46b);
+  color: #091c39;
+  box-shadow:
+    0 0 0 4px #995422,
+    0 0 0 8px #ffde7e;
+}
+.sb-book .sb-photos .sb-photo .sb-role {
+  flex: none;
+  height: 56px;
+  color: #ffda84;
+}
+.sb-caption {
+  flex: 1;
+  min-height: 0;
+  width: 96%;
+  padding: 6px 2px;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.sb-photo .sb-result {
+  flex: none;
+  height: 69px;
+  width: 93%;
+  font-size: 41px;
+  color: #ffdb8e;
+}
+.sb-result span {
+  display: block;
+  height: 12px;
+  background: #ffca55;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  transform-origin: left;
+}
+.sb-book .sb-photos[data-winner="true"] .sb-photo {
+  max-width: 470px;
+  box-shadow: 0 0 45px #ffce6d;
+}
+.sb-book .sb-photos[data-winner="true"] img {
+  height: 436px;
+  width: 436px;
+}
+.sb-book .sb-sweep {
+  position: absolute;
+  left: 3%;
+  top: 87.4%;
+  width: 94%;
+  height: 22px;
+  border-radius: 14px;
+  background: #080f26;
+  border: 3px solid #eeb557;
+  overflow: hidden;
+}
+.sb-sweep div {
+  height: 100%;
+  transition:
+    width 0.1s linear,
+    background-color 0.6s;
+}
+.sb-book .sb-prompt {
+  left: 8%;
+  width: 84%;
+  height: 4.6%;
+  top: 82.6%;
+  color: #fff0c2;
+  font-family: Georgia, serif;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sb-photos[data-enter="true"] .sb-photo {
+    animation: sb-arrive 0.55s backwards;
+  }
+  .sb-result span {
+    animation: sb-fill 0.85s ease-out;
+  }
+  @keyframes sb-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(38px) scale(0.96);
+    }
+  }
+  @keyframes sb-fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
+.sb-photos .stage-fit-text {
+  overflow-wrap: normal !important;
+  word-break: normal;
+}
+.sb-book .sb-photos .sb-photo {
+  font-family: Arial, sans-serif;
+}
+
+.sb-book:has(.sb-prompt) .sb-photos {
+  bottom: 18.5%;
+}
+.sb-book:has(.sb-prompt) .sb-photo img {
+  width: 95%;
+  margin-top: 3px;
+}
+.sb-book .sb-caption .stage-fit-text {
+  hyphens: manual;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sb-book[data-photo-edition="true"][data-phase="round-one"],
+  .sb-book[data-photo-edition="true"][data-phase="round-two"],
+  .sb-book[data-photo-edition="true"][data-phase="grand-finale"] {
+    animation: sb-settle 1s ease-out;
+  }
+  .sb-book[data-photo-edition="true"][data-phase="story-live"] .sb-plaque {
+    animation: sb-settle 0.6s ease-out;
+  }
+  @keyframes sb-settle {
+    from {
+      transform: perspective(3500px) rotateY(-6deg);
+      filter: brightness(0.78);
+    }
+    to {
+      transform: none;
+      filter: none;
+    }
+  }
+}
+
+/* Keep the painted header and storybook scenery. A single opaque board
+   replaces the four baked-in frames with the authored number of cards. */
+.sb-book .sb-classic-board {
+  position: absolute;
+  inset: 26.5% 3.5% 2.6%;
+  border: 9px double #ffdd85;
+  border-radius: 72px;
+  background: radial-gradient(ellipse at 50% 0%, #113e77, #061c40 70%);
+  box-shadow:
+    inset 0 0 40px #020f29,
+    0 5px 12px #160c04;
+}
+.sb-book:has(.sb-classic-board) .sb-plaque {
+  inset: 4.4% 27% auto;
+  width: auto;
+  height: 13%;
+  color: #fff1bf;
+  text-shadow: 0 4px 4px #001333;
+}
+.sb-book:has(.sb-classic-board) :is(.sb-progress, .sb-digits) {
+  background: radial-gradient(#fffbed, #ffdda0);
+  border: 6px double #965113;
+  border-radius: 50%;
+  box-shadow:
+    0 3px 0 #72380a,
+    0 0 0 3px #ffe0a3;
+  top: 3%;
+  width: 10%;
+  height: 15%;
+  font-family: Georgia, serif;
+}
+.sb-book:has(.sb-classic-board) .sb-photos {
+  inset-inline: 6%;
+}
+.sb-book:has(.sb-classic-board) .sb-sweep {
+  left: 7%;
+  width: 86%;
+}
+.sb-book:has(.sb-classic-board) .sb-photo {
+  font-family: Georgia, serif;
+  background: linear-gradient(#153d77, #041a3c);
+}

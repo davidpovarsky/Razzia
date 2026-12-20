@@ -107,6 +107,7 @@ export type StageStep =
     }
   | {
       op: "showTopPick"
+      authoredRound?: number
       question?: StageQuestion
       counts?: number[]
       topIndex?: number | null
@@ -438,6 +439,16 @@ function planScene(
   stage: StageSnapshot,
 ): StageStep[] {
   const { scene, activeSceneData } = next
+  if (scene.kind === "transition" && scene.perfectPair) {
+    return [{ op: "custom" }]
+  }
+  if (
+    scene.birthday &&
+    (scene.kind === "opening" || scene.kind === "transition")
+  ) {
+    return [{ op: "custom" }]
+  }
+
   const recapPlayback: RecapPlayback = {
     key: next.key,
     durationMs: scene.durationMs ?? 8000,
@@ -654,6 +665,9 @@ function planScene(
           {
             op: "showFinale",
             winner: topWinner(activeSceneData.leaderboard.entries),
+            ...(scene.title || scene.subtitle
+              ? { text: { title: scene.title, subtitle: scene.subtitle } }
+              : {}),
           },
         ]
       }
@@ -877,6 +891,7 @@ function planScene(
         return [
           {
             op: "showTopPick",
+            ...(scene.round ? { authoredRound: scene.round } : {}),
             question,
             counts,
             topIndex,

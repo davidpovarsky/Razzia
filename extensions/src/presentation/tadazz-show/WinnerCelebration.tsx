@@ -1,0 +1,197 @@
+import { useState, type CSSProperties, type ReactNode } from "react"
+import { GoldTrophy } from "./GoldTrophy"
+import { FINALE } from "./motion-spec"
+import { PerfectPairMotion } from "../perfect-pair-instructions/PerfectPairMotion"
+import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
+import { useOptionalShowTheme } from "../show-themes/context"
+import { BirthdayMotionLayer } from "../celebrations/BirthdayMotion"
+import "./winner-celebration.css"
+
+interface WinnerMotionProps {
+  paused?: boolean
+  reducedMotion?: boolean
+}
+
+export function WinnerTrophy({
+  paused = false,
+  reducedMotion = false,
+  className,
+  testId = "tadazz-winner-trophy",
+}: WinnerMotionProps & { className?: string; testId?: string }) {
+  return (
+    <div
+      className={["tdz-winner-trophy", className].filter(Boolean).join(" ")}
+      data-celebration-paused={paused}
+      data-celebration-static={reducedMotion}
+      data-testid={testId}
+      aria-hidden="true"
+    >
+      <GoldTrophy
+        paused={paused || reducedMotion}
+        polished
+        className="tdz-winner-trophy-model"
+      />
+      <i className="tdz-winner-trophy-glint tdz-winner-trophy-glint-left" />
+      <i className="tdz-winner-trophy-glint tdz-winner-trophy-glint-right" />
+    </div>
+  )
+}
+
+export function WinnerConfetti({
+  paused = false,
+  reducedMotion = false,
+  delayMs = 0,
+  elapsedMs = 0,
+  themeId,
+}: WinnerMotionProps & {
+  delayMs?: number
+  elapsedMs?: number
+  themeId?: string
+}) {
+  const [elapsedOnMount] = useState(elapsedMs)
+
+  return (
+    <div
+      className="tdz-winner-confetti"
+      data-winner-confetti=""
+      data-winner-theme={themeId}
+      data-celebration-paused={paused}
+      data-celebration-static={reducedMotion}
+      aria-hidden="true"
+    >
+      {Array.from({ length: FINALE.confettiCount }, (_, index) => (
+        <span
+          className="tdz-winner-confetti-track"
+          key={index}
+          style={
+            {
+              "--confetti-x": `${(index * 137.507764) % 100}%`,
+              "--confetti-drift": `${Math.round(Math.sin(index * 19) * 110)}px`,
+              "--confetti-color":
+                FINALE.confettiColors[index % FINALE.confettiColors.length],
+              "--confetti-width": `${5 + (index % 4) * 2}px`,
+              "--confetti-height": `${9 + (index % 5) * 2}px`,
+              "--confetti-delay": `${delayMs - elapsedOnMount + (index % 7) * 24}ms`,
+              "--confetti-duration": `${2250 + (index % 7) * 180}ms`,
+              "--confetti-spin": `${(index % 2 ? -1 : 1) * (360 + (index % 5) * 96)}deg`,
+            } as CSSProperties
+          }
+        >
+          <i />
+        </span>
+      ))}
+      {themeId === "birthday-spotlight" &&
+        Array.from({ length: 6 }, (_, index) => (
+          <i
+            key={index}
+            className="tdz-winner-balloon"
+            style={
+              {
+                "--balloon-x": `${index < 3 ? 5 + index * 8 : 70 + (index - 3) * 9}%`,
+                "--balloon-color":
+                  FINALE.confettiColors[index % FINALE.confettiColors.length],
+                "--balloon-delay": `${delayMs - elapsedOnMount + (index % 3) * 170}ms`,
+              } as CSSProperties
+            }
+          />
+        ))}
+    </div>
+  )
+}
+
+export function ScoredWinnerStage({
+  names,
+  score,
+  title,
+  subtitle,
+  paused,
+  reducedMotion,
+  elapsedMs,
+  themeId,
+  backdrop,
+  suppliedArt,
+  testId = "tadazz-finale-screen",
+}: WinnerMotionProps & {
+  names: readonly string[]
+  score: string
+  title?: string
+  subtitle?: string
+  elapsedMs?: number
+  themeId?: string
+  backdrop?: ReactNode
+  suppliedArt?: "staff-party"
+  testId?: string | null
+}) {
+  const birthday = themeId === "birthday-spotlight"
+  const perfectPair = isPerfectPairTheme(useOptionalShowTheme()?.definition)
+  const [birthdayPosterUnavailable, setBirthdayPosterUnavailable] =
+    useState(false)
+
+  return (
+    <section
+      className="tdz-scored-winner"
+      data-testid={testId}
+      data-birthday-winner={birthday ? "" : undefined}
+      data-perfect-pair-winner={perfectPair ? "" : undefined}
+      data-supplied-winner-art={suppliedArt}
+    >
+      {perfectPair ? (
+        <PerfectPairMotion
+          clip="winner"
+          paused={paused}
+          reducedMotion={reducedMotion}
+          elapsedMs={elapsedMs}
+          onPosterUnavailable={() => setBirthdayPosterUnavailable(true)}
+          onSweep={(playing) => {
+            if (playing) {
+              setBirthdayPosterUnavailable(false)
+            }
+          }}
+        />
+      ) : birthday ? (
+        <BirthdayMotionLayer
+          clip="winner"
+          paused={paused}
+          reducedMotion={reducedMotion}
+          elapsedMs={elapsedMs}
+          onPosterUnavailable={() => setBirthdayPosterUnavailable(true)}
+          onSweep={(playing) => {
+            if (playing) {
+              setBirthdayPosterUnavailable(false)
+            }
+          }}
+        />
+      ) : (
+        backdrop
+      )}
+      {!perfectPair && (
+        <WinnerConfetti
+          paused={paused}
+          reducedMotion={reducedMotion}
+          elapsedMs={elapsedMs}
+          themeId={themeId}
+        />
+      )}
+      {!suppliedArt &&
+        (!(birthday || perfectPair) || birthdayPosterUnavailable) && (
+          <WinnerTrophy paused={paused} reducedMotion={reducedMotion} />
+        )}
+      <div className="tdz-scored-winner-copy">
+        {title && (
+          <p data-studio-element="title" dir="auto">
+            {title}
+          </p>
+        )}
+        <h1 data-testid="tadazz-winner-name" dir="auto">
+          {names.join(" & ")}
+        </h1>
+        <strong>{score}</strong>
+        {subtitle && (
+          <p data-studio-element="subtitle" dir="auto">
+            {subtitle}
+          </p>
+        )}
+      </div>
+    </section>
+  )
+}

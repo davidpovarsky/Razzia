@@ -80,7 +80,7 @@ describe("original celebration cover identity", () => {
       expect(editable.posterUrl).toBe(cover.url)
       expect(editable.defaults?.showTheme).toMatchObject({
         id: game.id,
-        version: CELEBRATION_COVER_VERSION,
+        version: game.id === "perfect-pair" ? "1.2.0" : CELEBRATION_COVER_VERSION,
       })
       expect(
         editable.cards.filter(

@@ -1,3 +1,8 @@
+import {
+  birthdayPersonSchema,
+  birthdayTransitionSchema,
+} from "./birthday-scene"
+import { perfectPairTransitionSchema } from "./perfect-pair-scene"
 import { z } from "zod"
 import { gamePosterUrlSchema } from "./game-poster"
 import { applicationCompositionPinSchema } from "./show-library/application-composition-pin"
@@ -169,6 +174,9 @@ export const transitionSceneSchema = z.strictObject({
   kind: z.literal("transition"),
   title: z.string().max(120).optional(),
   description: z.string().max(500).optional(),
+  birthday: birthdayTransitionSchema.optional(),
+  perfectPair: perfectPairTransitionSchema.optional(),
+  round: z.number().int().min(1).max(10).optional(),
   durationMs: z.number().int().min(500).max(60000).default(5000),
   advance: z.enum(SCENE_ADVANCE_MODES).default("auto"),
   ...sceneAppearanceFields,
@@ -330,6 +338,7 @@ export const openingSceneSchema = z
     kind: z.literal("opening"),
     title: z.string().min(1).max(120),
     subtitle: z.string().max(200).optional(),
+    birthday: birthdayPersonSchema.optional(),
     mediaUrl: z.string().optional(),
     durationMs: z.number().int().min(500).max(300000).default(5000),
     advance: z.enum(SCENE_ADVANCE_MODES).default("auto"),
@@ -494,6 +503,10 @@ export const lobbyPresentationSchema = z.strictObject({
   /** Public stage: names are never exposed unless explicitly enabled. */
   playerDisplay: z.enum(["hidden", "connected", "registered"]).optional(),
   animateConnections: z.boolean().optional(),
+  lobbyTitle: z.string().trim().max(120).optional(),
+  instructions: z.array(z.string().trim().min(1).max(500)).max(8).optional(),
+  showConnectionStrip: z.boolean().optional(),
+  showRecentPlayers: z.boolean().optional(),
 })
 
 export type LobbyPresentation = z.infer<typeof lobbyPresentationSchema>
@@ -673,7 +686,10 @@ export interface PublicFullShowData {
   showQr?: boolean
   playerDisplay?: "hidden" | "connected" | "registered"
   animateConnections?: boolean
+  lobbyTitle?: string
   instructions?: string[]
+  showConnectionStrip?: boolean
+  recentPlayers?: string[]
   isLive?: boolean
   tieCandidates?: PublicInterimOption[]
   tieResolvedIndex?: number | null
@@ -704,10 +720,6 @@ export const studioDefaultsSchema = z.strictObject({
   /** Public lobby presentation is an explicit per-show choice. */
   lobby: lobbyPresentationSchema
     .extend({
-      instructions: z
-        .array(z.string().trim().min(1).max(500))
-        .max(8)
-        .optional(),
       showRoster: z.boolean().default(false),
     })
     .optional(),

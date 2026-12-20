@@ -1,0 +1,139 @@
+{
+  "format": "tadazz-package",
+  "formatVersion": 1,
+  "id": "staff-party-original",
+  "version": "1.2.0",
+  "displayName": "Staff Party — Out of Office",
+  "author": "Tadazz / Goldy, owner-authorized",
+  "requires": {
+    "packageApi": 1,
+    "runtimeApi": 1
+  },
+  "contents": [
+    {
+      "kind": "sandboxed-react-theme",
+      "id": "staff-party-original",
+      "path": "theme/theme.json",
+      "demo": false
+    }
+  ],
+  "files": [
+    {
+      "path": "shared/art/backdrop.webp",
+      "kind": "image",
+      "bytes": 90882,
+      "sha256": "a135d2eb7f8e395546ff536067af40540693cfcd6acf1d32a70233f0bdecbf26",
+      "rights": "owner-authorized",
+      "provenance": "Staff Party redesign owner-supplied staffroom-background.png, source SHA-256 0b7cf9f8d3e17a8031d72ed89d4ba33318a9cc38586875ab921829fc923a0f2e. Staffroom backdrop, encoded at its original 1672x941 dimensions as WebP.",
+      "exportable": true
+    },
+    {
+      "path": "shared/art/desk-timer.webp",
+      "kind": "image",
+      "bytes": 33252,
+      "sha256": "6765c330e15524fe0ec43d2f73acabd160e6bdc75b11745ff05ae11321ea3894",
+      "rights": "owner-authorized",
+      "provenance": "Staff Party redesign owner-supplied desk-timer.png, source SHA-256 06c331436cdb7874ace46ab88a8fefd42a839d88928bda5fc7c3d551554d0e91. Red desk clock, alpha-trimmed and resized to 355x420 as WebP.",
+      "exportable": true
+    },
+    {
+      "path": "shared/art/folder-blue.webp",
+      "kind": "image",
+      "bytes": 31586,
+      "sha256": "bc0ef261d68b2113d9827847e45f6aabc00f594d9626ca053fbf4a9cf8061c89",
+      "rights": "owner-authorized",
+      "provenance": "Staff Party redesign owner-supplied folder-blue.png, source SHA-256 741c9f59be7fdcd8a43da8cb1c915c453596d892c92cc7f4db4c8d2b45839960. Blue folder shell, alpha-trimmed and fitted to 480x652 as WebP.",
+      "exportable": true
+    },
+    {
+      "path": "shared/art/folder-red.webp",
+      "kind": "image",
+      "bytes": 24014,
+      "sha256": "91a26169bf1ec40e1630626d7338a1ed1275396481b57b223968d3978e08cd63",
+      "rights": "owner-authorized",
+      "provenance": "Staff Party redesign owner-supplied folder-red.png, source SHA-256 5741e37fe9533bfd025d1c383aca18027bb89a2e383809ab2e86c7d98008a797. Red folder shell, alpha-trimmed and fitted to 480x652 as WebP.",
+      "exportable": true
+    },
+    {
+      "path": "shared/art/poster.webp",
+      "kind": "image",
+      "bytes": 400318,
+      "sha256": "aa2c6b6bb8ee9c653b2a3515892552fabd21603b76bd7df442a110dd62d7d409",
+      "rights": "owner-authorized",
+      "provenance": "Approved original Out of Office cover. Same 1672x941 pixels, WebP quality93; original PNG retained outside installable version, SHA eafeed9ed64ca13686759de22bcfe62ba627bc6089618fa1768dfcfc72927c19.",
+      "exportable": true
+    },
+    {
+      "path": "shared/art/tadazz-logo.webp",
+      "kind": "image",
+      "bytes": 151654,
+      "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672",
+      "rights": "owner-authorized",
+      "provenance": "Unchanged original native Tadazz motion/logo.webp.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/entry.tsx",
+      "kind": "source",
+      "bytes": 27328,
+      "sha256": "8245ce6dbe608532a1d1ece0ffc983c86c824edf38bc652b94cd03b5cb52faa8",
+      "rights": "owner-authorized",
+      "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/messages.ts",
+      "kind": "source",
+      "bytes": 10495,
+      "sha256": "08dc9db64bca56c85a68e05c5577b43e57bb4e3d2c537b291ba565e35689430c",
+      "rights": "owner-authorized",
+      "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/original-artwork.provenance.json",
+      "kind": "descriptor",
+      "bytes": 2203,
+      "sha256": "97b6104b221665aba25b92c9dc27d6e3f91cf0549949323df6ab618bcfefa6c1",
+      "rights": "owner-authorized",
+      "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/original-artwork.tsx",
+      "kind": "source",
+      "bytes": 16359,
+      "sha256": "38e6f5930dc9fa87431509f2f6c0e8737eea810819cc0a1439156f385a0c36e3",
+      "rights": "owner-authorized",
+      "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/scene-model.ts",
+      "kind": "source",
+      "bytes": 3529,
+      "sha256": "9271d9474c1148416a77df0f8a740be3a5e0042863ad9265babf03577964b66b",
+      "rights": "owner-authorized",
+      "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/style.css",
+      "kind": "style",
+      "bytes": 31974,
+      "sha256": "dfd79e4110ee5f0df8fce5be8e2e24210be451c054e2954310416e7b940f276f",
+      "rights": "owner-authorized",
+      "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
+      "exportable": true
+    },
+    {
+      "path": "theme/theme.json",
+      "kind": "descriptor",
+      "bytes": 35867,
+      "sha256": "85e86eaafb8d3ae59449d8886cf86793fbd3f305f044dc744f69d72833c71ba7",
+      "rights": "owner-authorized",
+      "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
+      "exportable": true
+    }
+  ]
+}

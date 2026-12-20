@@ -1,4 +1,6 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
+import { isPerfectPairSceneEnabled } from "../core/perfect-pair-scene"
+import { isBirthdaySceneEnabled } from "../core/birthday-scene"
 import type { TimelineItem, SceneConfig } from "../core/studio-timeline-schema"
 import { sceneMediaCompletionSource } from "../core/media-completion"
 
@@ -105,7 +107,7 @@ export function computeSceneSafetyTimeoutMs(
  * - Isolated question index mapping so question numbering is independent of non-question scene placement.
  */
 export class TimelineRunner {
-  private currentIndex = 0
+  private currentIndex: number
   private readonly timeline: TimelineItem[]
   private readonly scenes: Record<string, SceneConfig>
 
@@ -115,6 +117,7 @@ export class TimelineRunner {
   ) {
     this.timeline = timeline
     this.scenes = scenes
+    this.currentIndex = this.findEnabledIndex(0, 1) ?? timeline.length
   }
 
   get length(): number {
@@ -147,18 +150,45 @@ export class TimelineRunner {
     return this.timeline[index]
   }
 
+  private isEnabled(item: TimelineItem): boolean {
+    return (
+      item.kind === "question" ||
+      (isBirthdaySceneEnabled(this.scenes[item.sceneId]) &&
+        isPerfectPairSceneEnabled(this.scenes[item.sceneId]))
+    )
+  }
+
+  private findEnabledIndex(
+    from: number,
+    direction: 1 | -1,
+  ): number | undefined {
+    for (
+      let index = from;
+      index >= 0 && index < this.timeline.length;
+      index += direction
+    ) {
+      if (this.isEnabled(this.timeline[index])) {
+        return index
+      }
+    }
+
+    return undefined
+  }
+
+  peekNextItem(): TimelineItem | undefined {
+    const index = this.findEnabledIndex(this.currentIndex + 1, 1)
+
+    return index === undefined ? undefined : this.timeline[index]
+  }
+
   peekPrevious(): TimelineStepState | null {
-    if (this.currentIndex <= 0) {
+    const prevIndex = this.findEnabledIndex(this.currentIndex - 1, -1)
+
+    if (prevIndex === undefined) {
       return null
     }
 
-    const prevIndex = this.currentIndex - 1
     const item = this.timeline[prevIndex]
-
-    if (!item) {
-      return null
-    }
-
     const scene =
       item.kind === "question" ? undefined : this.scenes[item.sceneId]
     const advanceMode = resolveSceneAdvanceMode(scene)
@@ -229,31 +259,37 @@ export class TimelineRunner {
   }
 
   advance(): { step: TimelineStepState | null; done: boolean } {
-    if (this.currentIndex + 1 >= this.timeline.length) {
+    const next = this.findEnabledIndex(this.currentIndex + 1, 1)
+
+    if (next === undefined) {
       return { step: null, done: true }
     }
 
-    this.currentIndex += 1
+    this.currentIndex = next
 
     return { step: this.getCurrentStep(), done: false }
   }
 
   canPrevious(): boolean {
-    return this.currentIndex > 0
+    return this.findEnabledIndex(this.currentIndex - 1, -1) !== undefined
   }
 
   previous(): { step: TimelineStepState | null; done: boolean } {
-    if (this.currentIndex <= 0) {
+    const previous = this.findEnabledIndex(this.currentIndex - 1, -1)
+
+    if (previous === undefined) {
       return { step: null, done: true }
     }
 
-    this.currentIndex -= 1
+    this.currentIndex = previous
 
     return { step: this.getCurrentStep(), done: false }
   }
 
   jumpTo(index: number): TimelineStepState | null {
-    if (index < 0 || index >= this.timeline.length) {
+    const item = this.timeline[index]
+
+    if (!item || !this.isEnabled(item)) {
       return null
     }
 

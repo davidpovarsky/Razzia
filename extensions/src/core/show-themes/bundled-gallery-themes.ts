@@ -1,4 +1,7 @@
+import storyMedia from "./story-media.json" with { type: "json" }
 import { openingCoverLayoutSchema } from "./opening-cover-schema"
+import perfectPairAssets from "./perfect-pair-assets.json" with { type: "json" }
+import { PERFECT_PAIR_THEME_VERSION } from "./perfect-pair-theme"
 import celebrationContent from "../show-library/celebration-game-content.json" with { type: "json" }
 import {
   numberQuestCoverArt,
@@ -685,6 +688,35 @@ const celebrationCoverThemes = legacyCelebrations.map((previous) => {
   return showThemeDefinitionSchema.parse(theme)
 })
 
+const perfectPairTheme = (() => {
+  const previous = celebrationCoverThemes.find((theme) => theme.id === "perfect-pair")
+  if (!previous) {
+    throw new Error("Missing Perfect Pair cover theme")
+  }
+
+  const theme = structuredClone(previous)
+  theme.version = PERFECT_PAIR_THEME_VERSION
+  theme.assets.push(...perfectPairAssets.map((asset) => ({
+    ...asset,
+    kind: asset.kind === "video" ? "video" as const : "image" as const,
+    rights: "owner-authorized" as const,
+    preload: "slot" as const,
+  })))
+  const gameplay = "perfect-pair.gameplay-emerald"
+  theme.adapterAssets.questionBackdrop = gameplay
+  theme.adapterAssets.showBackdrop = gameplay
+  for (const [id, slot] of Object.entries(theme.slots)) {
+    if (id === "opening") {
+      continue
+    }
+    for (const variant of slot.variants) {
+      variant.backgroundAssetId = id === "lobby" ? "perfect-pair.join-emerald" : gameplay
+    }
+  }
+
+  return showThemeDefinitionSchema.parse(theme)
+})()
+
 const galleryThemes = styles.map(makeGalleryTheme)
 
 // A new immutable revision updates the cover without rewriting existing pins.
@@ -851,6 +883,19 @@ for (const [i, screen] of screens.entries()) {
 
 storyBookTheme.posterAssetId = "story.screen-1"
 
+const photoStory = structuredClone(storyBookTheme)
+photoStory.version = "1.3.0"
+for (const asset of storyMedia) {
+  photoStory.assets.push({
+    ...asset,
+    kind: asset.url.endsWith(".mp4") ? "video" : "image",
+    rights: "owner-authorized",
+    provenance: "Story Builder supplied handover, December 19 2026",
+    preload: "slot",
+  })
+}
+photoStory.posterAssetId = "story.cover"
+
 export const bundledGalleryThemes = Object.freeze([
   ...galleryThemes,
   numberQuestCoverTheme,
@@ -859,8 +904,10 @@ export const bundledGalleryThemes = Object.freeze([
   worldTheme,
   ...legacyCelebrations,
   ...celebrationCoverThemes,
+  perfectPairTheme,
   storyBuilderTheme,
   storyCoverTheme,
   storyBookTheme,
+  photoStory,
   staffTheme,
 ])

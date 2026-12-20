@@ -1,4 +1,6 @@
 import { supportsSceneSubtitle } from "./studio-element-model"
+import { PerfectPairSceneFields } from "./perfect-pair-scene-fields"
+import { BirthdaySceneFields } from "./birthday-scene-fields"
 import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import {
   DndContext,
@@ -50,7 +52,8 @@ import {
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import { StudioCardKindBar } from "./header-controls"
-import { useStudioEditor } from "./studio-editor-context"
+import { useActiveStudioTheme, useStudioEditor } from "./studio-editor-context"
+import { isOfficeRoundTransition } from "./studio-element-model"
 import { StudioQuestionShuffleControls } from "./studio-question-shuffle-controls"
 import { useStudioNextUi } from "./studio-next-ui"
 import { useStudioPreviewSource } from "./studio-preview-source"
@@ -201,6 +204,8 @@ function SimpleQuestionFields() {
 
 function SimpleSceneFields({ scene }: { scene: SceneConfig }) {
   const { updateSceneConfig } = useStudioEditor()
+  const activeTheme = useActiveStudioTheme()
+  const officeRound = isOfficeRoundTransition(scene, activeTheme?.id)
   const { t, label } = useSimpleLabels()
   const [mediaOpen, setMediaOpen] = useState(false)
   const hasMedia =
@@ -278,7 +283,21 @@ function SimpleSceneFields({ scene }: { scene: SceneConfig }) {
       )}
       {scene.kind === "transition" && (
         <label className="studio-simple-field">
-          <span>{label("Text", "טקסט")}</span>
+          <span>
+            {officeRound
+              ? t(
+                  "extensions:studio.scene.officeRoundSubtitle",
+                  "Round subtitle (pink brushstroke)",
+                )
+              : scene.birthday?.kind === "round"
+                ? t("extensions:studio.scene.subtitleLabel", "Subtitle")
+                : scene.birthday?.kind === "tribute"
+                  ? t(
+                      "extensions:studio.scene.birthdayTributeMessage",
+                      "Birthday message",
+                    )
+                  : label("Text", "טקסט")}
+          </span>
           <textarea
             dir="auto"
             rows={2}
@@ -291,6 +310,8 @@ function SimpleSceneFields({ scene }: { scene: SceneConfig }) {
           />
         </label>
       )}
+      <BirthdaySceneFields key={scene.id} scene={scene} />
+      <PerfectPairSceneFields key={`perfect-pair:${scene.id}`} scene={scene} />
       <label className="studio-simple-field studio-simple-duration">
         <span>{label("Duration", "משך")}</span>
         <span className="studio-simple-number">

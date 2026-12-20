@@ -9,12 +9,16 @@ import {
   type TimelineStepState,
 } from "../../gameplay/timeline-runner"
 import { sceneMediaCompletionSource } from "../../core/media-completion"
+import { isAuthoredTadazzOutro } from "../../core/platform-opening"
 
 export interface StudioCoordinatorCallbacks {
   onStartQuestion: (questionIndex: number) => Promise<void> | void
   onReopenQuestion?: (questionIndex: number) => Promise<void> | void
   onShowCompletedQuestionResults?: (questionIndex: number) => void
-  onFinish: (authoredClosingStartedAt?: number) => void
+  onFinish: (
+    authoredClosingStartedAt?: number,
+    alreadyPresentedOutro?: boolean,
+  ) => void
   onBroadcastState: () => void
   minimumSceneHoldMs?: (scene: SceneConfig | undefined) => number
 }
@@ -219,8 +223,8 @@ export class StudioShowCoordinator {
    * right before an authored opening scene.
    */
   hasAuthoredOpeningAtStart(): boolean {
-    const first = this.runner.getItem(0)
-    const firstScene = this.runner.getCurrentStep()?.scene
+    const { item: first, scene: firstScene } =
+      this.runner.getCurrentStep() ?? {}
 
     return (
       first?.kind === "opening" ||
@@ -252,19 +256,7 @@ export class StudioShowCoordinator {
       return false
     }
 
-    const nextIndex = this.runner.index + 1
-
-    if (nextIndex >= this.runner.length) {
-      return false
-    }
-
-    const nextItem = this.runner.getItem(nextIndex)
-
-    if (!nextItem) {
-      return false
-    }
-
-    return nextItem.kind === "interimResults"
+    return this.runner.peekNextItem()?.kind === "interimResults"
   }
 
   getQuestionOrdinal(): number {
@@ -304,6 +296,15 @@ export class StudioShowCoordinator {
 
   private scheduleAutoAdvance(durationMs: number, expectedEpoch: number): void {
     this.clearTimer()
+    const step = this.runner.getCurrentStep()
+
+    if (
+      step?.index === this.runner.length - 1 &&
+      isAuthoredTadazzOutro(step.scene)
+    ) {
+      return
+    }
+
     this.timerRemainingMs = durationMs
 
     if (this.paused) {
@@ -448,6 +449,9 @@ export class StudioShowCoordinator {
     }
 
     const activeStep = this.runner.getCurrentStep()
+    const alreadyPresentedOutro =
+      activeStep?.index === this.runner.length - 1 &&
+      isAuthoredTadazzOutro(activeStep.scene)
 
     if (mediaId !== undefined) {
       const media = sceneMediaCompletionSource(activeStep?.scene)
@@ -479,6 +483,10 @@ export class StudioShowCoordinator {
       return false
     }
 
+    if (mediaId !== undefined && alreadyPresentedOutro) {
+      return true
+    }
+
     if (mediaId !== undefined && activeStep) {
       const remainingHoldMs =
         this.minimumSceneHoldMs(activeStep) - this.getSceneElapsedMs()
@@ -507,7 +515,11 @@ export class StudioShowCoordinator {
       this.phase = "finished"
       this.epoch += 1
       this.seq += 1
-      this.callbacks.onFinish(authoredClosingStartedAt)
+      if (alreadyPresentedOutro) {
+        this.callbacks.onFinish(undefined, true)
+      } else {
+        this.callbacks.onFinish(authoredClosingStartedAt)
+      }
 
       return true
     }
@@ -554,7 +566,7 @@ export class StudioShowCoordinator {
       return { can: false, reason: "Show not in active timeline" }
     }
 
-    if (this.runner.index <= 0) {
+    if (!this.runner.canPrevious()) {
       return { can: false, reason: "At start of show" }
     }
 

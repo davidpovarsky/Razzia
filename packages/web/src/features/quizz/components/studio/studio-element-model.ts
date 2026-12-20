@@ -13,6 +13,7 @@ import {
   createDefaultShowTheme,
   resolveSequenceTheme,
   type ThemeElementStyle,
+  type SceneConfig,
   type QuizExtrasV2,
   type SceneConfig,
 } from "@razzia/extensions/core"
@@ -37,6 +38,14 @@ export interface StudioElementField {
   max?: number
   step?: number
   maxLength?: number
+}
+
+export function isOfficeRoundTransition(scene: SceneConfig, themeId?: string) {
+  return (
+    themeId === "office-plot-twist-atelier" &&
+    scene.kind === "transition" &&
+    (scene.round !== undefined || /^round\s+[1-4]\b/iu.test(scene.title ?? ""))
+  )
 }
 
 export function selectedStudioCard(snapshot: StudioSnapshot) {

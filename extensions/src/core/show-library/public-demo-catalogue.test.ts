@@ -127,12 +127,10 @@ describe("published gallery games", () => {
       expect(questions.length).toBeGreaterThanOrEqual(5)
 
       if (metadata.id === "story") {
-        expect(show.posterUrl).toBe(
-          "/tadazz-show/story-20261213/01-opening-cover.png",
-        )
+        expect(show.posterUrl).toBe("/tadazz-show/story-20261219/cover.jpg")
         expect(show.defaults?.showTheme).toMatchObject({
           id: "story-builder",
-          version: "1.2.0",
+          version: "1.3.0",
         })
         expect(show.cards[0]).toMatchObject({
           kind: "animation",
@@ -151,7 +149,23 @@ describe("published gallery games", () => {
         ).toMatchObject([{ round: 1 }, { round: 2 }])
       } else {
         expect(show.cards[0].kind).toBe("opening")
-        expect(show.cards.at(-1)?.kind).toBe("closing")
+        if (metadata.id === "birthday-spotlight") {
+          expect(show.cards.at(-1)).toMatchObject({
+            key: "tribute",
+            kind: "transition",
+            birthday: { kind: "tribute", enabled: false },
+          })
+          expect(show.cards.some((card) => card.kind === "closing")).toBe(false)
+        } else if (metadata.id === "perfect-pair") {
+          expect(show.cards.at(-1)).toMatchObject({
+            key: "tribute",
+            kind: "transition",
+            perfectPair: { kind: "tribute", enabled: true },
+          })
+          expect(show.cards.some((card) => card.kind === "closing")).toBe(false)
+        } else {
+          expect(show.cards.at(-1)?.kind).toBe("closing")
+        }
       }
 
       expect(show.settings).toEqual([])
@@ -227,13 +241,16 @@ describe("published gallery games", () => {
       expect(
         show.cards.filter((card) => card.kind === "leaderboard"),
       ).toHaveLength(4)
-      expect(show.cards.slice(-5).map((card) => card.key)).toEqual([
+      const finalKeys = [
         "results-are-in",
         "final-podium",
         "celebration-finale",
         "tribute",
-        "closing",
-      ])
+        ...(["birthday-spotlight", "perfect-pair"].includes(game.id) ? [] : ["closing"]),
+      ]
+      expect(
+        show.cards.slice(-finalKeys.length).map((card) => card.key),
+      ).toEqual(finalKeys)
     },
   )
 
@@ -267,6 +284,14 @@ describe("published gallery games", () => {
   })
 
   it("keeps great-guessoff demo captions concise without non-JSON undefined values", () => {
+    const poster = getPublicDemo("great-guessoff")?.show.posterUrl
+    expect(poster).toBe("/tadazz-show/great-guessoff/cover.webp")
+    const cover = readFileSync(
+      join(import.meta.dirname, "../../../../packages/web/public", poster!),
+    )
+    expect(createHash("sha256").update(cover).digest("hex")).toBe(
+      "2cbe73868b5a6a0f67039ccf6603b73cb2d6abf6d48d75d2760ef1d6d21960b6",
+    )
     const show = getPublicDemo("great-guessoff")?.show
     expect(show).toBeDefined()
     const opening = show?.cards.find((card) => card.kind === "opening")

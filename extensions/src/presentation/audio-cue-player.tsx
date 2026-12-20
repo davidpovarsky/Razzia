@@ -1,3 +1,7 @@
+import {
+  beginBackgroundFade,
+  canContinueBackgroundBed,
+} from "./background-music-fade"
 import { useFinaleMix, type FinaleMix } from "./atelier-finale"
 import { PlatformButton } from "./platform-controls"
 import type { AudioPlaybackContext } from "../core/audio-playback-context"
@@ -291,9 +295,22 @@ export interface AudioCuePlayerProps {
   onError?: (_error: unknown) => void
 }
 
+const BACKGROUND_FADE_MS = 400
+
+interface BackgroundChannel {
+  audio: HTMLAudioElement
+  track: DesiredTrack
+}
+
+type BackgroundRamp = ReturnType<typeof beginBackgroundFade> & {
+  outgoing?: BackgroundChannel
+}
+
 interface DesiredTrack {
   /** The chosen authored recording owns music without an inferred phase effect. */
   sceneOwned?: true
+  /** Clock-bound reference recordings retain their exact cut and offset. */
+  timed?: true
   completionScope?: string
   identity: string
   url: string
@@ -503,7 +520,9 @@ export const AudioCuePlayer = ({
   const [timerEnding, setTimerEnding] = useState(false)
   const activeIndexRef = useRef(0)
   const generationRef = useRef(0)
-  const rampRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const rampRef = useRef<BackgroundRamp | null>(null)
+  const startingBackgroundRef = useRef<symbol | null>(null)
+  const stopFadeRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const stopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const stopDeadlineRef = useRef<number | null>(null)
   const stopRemainingRef = useRef<number | null>(null)
@@ -680,7 +699,7 @@ export const AudioCuePlayer = ({
     : null
   const soundtrack = resolveSoundtrack(selectedSoundtrackSlot, audioExtras)
   const desired = useMemo<DesiredTrack | null>(() => {
-    if (eventOnly || (platformClosed && selectedSoundtrackSlot !== "finale")) {
+    if (eventOnly || platformClosed) {
       return null
     }
 
@@ -739,6 +758,7 @@ export const AudioCuePlayer = ({
         volume: showTrack.volume,
         loop: showTrack.loop ?? false,
         fadeMs: 0,
+        timed: true,
         startOffsetSeconds: resolveTimedAudioOffset({
           elapsedMs: elapsed,
           startOffsetSeconds: showTrack.startOffsetSeconds,
@@ -880,7 +900,7 @@ export const AudioCuePlayer = ({
         url: resolvedCue.url,
         volume: resolvedCue.volume,
         loop: resolvedCue.loop,
-        fadeMs: 0,
+        fadeMs: BACKGROUND_FADE_MS,
         startOffsetSeconds: 0,
         fallbackUrl:
           audioExtras.cues.answersMusic.url !== resolvedCue.url
@@ -977,40 +997,158 @@ export const AudioCuePlayer = ({
     stageKey,
   ])
   const finaleGain = useRef(1)
+  const backgroundLevelRef = useRef(0)
+  backgroundLevelRef.current = muted
+    ? 0
+    : masterVolume *
+      (hasCompetingMedia ? 0.22 : 1) *
+      (timerEnding ? 0.15 : ducked ? 0.3 : 1)
   const effectiveVolume = useCallback(
     (track: DesiredTrack) =>
-      muted
-        ? 0
-        : calibratedMusicVolume(track.url, track.volume) *
-          masterVolume *
-          finaleGain.current *
-          (hasCompetingMedia ? 0.22 : 1) *
-          (() => {
-            if (timerEnding) {
-              return 0.15
-            }
-
-            if (ducked) {
-              return 0.3
-            }
-
-            return 1
-          })(),
-    [hasCompetingMedia, masterVolume, muted, ducked, timerEnding],
+      calibratedMusicVolume(track.url, track.volume) *
+      backgroundLevelRef.current *
+      finaleGain.current,
+    [],
   )
+  const refreshBackgroundGain = useCallback(() => {
+    if (rampRef.current) {
+      rampRef.current.refresh()
+
+      return
+    }
+
+    const active = backgroundsRef.current?.[activeIndexRef.current]
+
+    if (active && currentRef.current && !startingBackgroundRef.current) {
+      active.volume = effectiveVolume(currentRef.current)
+    }
+  }, [effectiveVolume])
+  const fadeBackground = useCallback(
+    (
+      durationMs: number,
+      incoming?: BackgroundChannel,
+      outgoing?: BackgroundChannel,
+    ) => {
+      const outgoingLevel = outgoing ? effectiveVolume(outgoing.track) : 0
+      const outgoingGain =
+        outgoing && outgoingLevel > 0
+          ? Math.min(1, outgoing.audio.volume / outgoingLevel)
+          : 1
+      rampRef.current?.cancel()
+      rampRef.current = null
+
+      if (durationMs <= 0) {
+        if (incoming) {
+          incoming.audio.volume = effectiveVolume(incoming.track)
+        }
+
+        outgoing?.audio.pause()
+
+        return
+      }
+
+      const fade = beginBackgroundFade(
+        durationMs,
+        (progress) => {
+          if (incoming) {
+            const latest = currentRef.current
+            incoming.audio.volume =
+              effectiveVolume(
+                latest?.identity === incoming.track.identity
+                  ? latest
+                  : incoming.track,
+              ) * progress
+          }
+
+          if (outgoing) {
+            outgoing.audio.volume =
+              effectiveVolume(outgoing.track) * outgoingGain * (1 - progress)
+          }
+        },
+        () => {
+          outgoing?.audio.pause()
+          rampRef.current = null
+        },
+      )
+      rampRef.current = { ...fade, outgoing }
+    },
+    [effectiveVolume],
+  )
+  const cancelBackgroundEnd = useCallback(() => {
+    if (stopTimerRef.current !== null) {
+      clearTimeout(stopTimerRef.current)
+      stopTimerRef.current = null
+    }
+
+    if (stopFadeRef.current !== null) {
+      clearTimeout(stopFadeRef.current)
+      stopFadeRef.current = null
+    }
+  }, [])
+  const finishBackground = useCallback(
+    (channel: BackgroundChannel, reason: "ended" | "duration") => {
+      cancelBackgroundEnd()
+      rampRef.current?.outgoing?.audio.pause()
+      rampRef.current?.cancel()
+      rampRef.current = null
+
+      if (reason === "duration") {
+        channel.audio.pause()
+      }
+
+      stopRemainingRef.current = null
+      stopDeadlineRef.current = null
+      finishedIdentityRef.current = channel.track.identity
+      onEnded(channel.track, reason)
+    },
+    [cancelBackgroundEnd, onEnded],
+  )
+  const scheduleBackgroundEnd = useCallback(
+    (
+      channel: BackgroundChannel,
+      remainingMs: number,
+      stillActive: () => boolean,
+    ) => {
+      stopRemainingRef.current = remainingMs
+      stopDeadlineRef.current = Date.now() + remainingMs
+
+      if (!channel.track.timed) {
+        const fadeMs = Math.min(BACKGROUND_FADE_MS, remainingMs / 2)
+        stopFadeRef.current = setTimeout(() => {
+          if (stillActive()) {
+            rampRef.current?.outgoing?.audio.pause()
+            fadeBackground(fadeMs, undefined, channel)
+          }
+        }, remainingMs - fadeMs)
+      }
+
+      stopTimerRef.current = setTimeout(() => {
+        if (stillActive()) {
+          finishBackground(channel, "duration")
+        }
+      }, remainingMs)
+    },
+    [fadeBackground, finishBackground],
+  )
+  useLayoutEffect(() => {
+    refreshBackgroundGain()
+  }, [
+    hasCompetingMedia,
+    masterVolume,
+    muted,
+    ducked,
+    timerEnding,
+    refreshBackgroundGain,
+  ])
   useFinaleMix(
     atelierFinale,
     { paused: paused || userPaused, level: muted ? 0 : masterVolume },
     (gain) => {
       finaleGain.current = gain
-      const active = backgroundsRef.current?.[activeIndexRef.current]
+      refreshBackgroundGain()
 
-      if (active && currentRef.current && !rampRef.current) {
-        active.volume = effectiveVolume(currentRef.current)
-
-        if (gain === 0) {
-          active.pause()
-        }
+      if (gain === 0 && !rampRef.current) {
+        backgroundsRef.current?.[activeIndexRef.current].pause()
       }
     },
   )
@@ -1063,13 +1201,10 @@ export const AudioCuePlayer = ({
       effectAttemptsRef.current = new WeakMap()
       generationRef.current += 1
 
-      if (rampRef.current) {
-        clearInterval(rampRef.current)
-      }
-
-      if (stopTimerRef.current) {
-        clearTimeout(stopTimerRef.current)
-      }
+      rampRef.current?.cancel()
+      rampRef.current = null
+      startingBackgroundRef.current = null
+      cancelBackgroundEnd()
 
       if (duckTimerRef.current) {
         clearTimeout(duckTimerRef.current)
@@ -1107,7 +1242,7 @@ export const AudioCuePlayer = ({
       epicWarmRef.current = null
       tickRef.current = null
     }
-  }, [])
+  }, [cancelBackgroundEnd])
   useEffect(() => {
     const elements = backgroundsRef.current
 
@@ -1115,61 +1250,78 @@ export const AudioCuePlayer = ({
       return
     }
 
-    const generation = generationRef.current + 1
-    generationRef.current = generation
+    const { current } = currentRef
+    const old = elements[activeIndexRef.current]
+    const retiring = rampRef.current?.outgoing
+    const sameIdentity = Boolean(
+      current && desired && current.identity === desired.identity,
+    )
+    const continuingFade =
+      (sameIdentity && (rampRef.current || startingBackgroundRef.current)) ||
+      (!current && !desired && rampRef.current)
 
-    if (rampRef.current) {
-      clearInterval(rampRef.current)
-      rampRef.current = null
-    }
+    if (
+      continuingFade &&
+      autoPlay &&
+      !paused &&
+      !userPaused &&
+      !audioBlocked &&
+      !eventOnly
+    ) {
+      currentRef.current = desired
 
-    if (stopTimerRef.current) {
-      clearTimeout(stopTimerRef.current)
-      stopTimerRef.current = null
-
-      if (stopDeadlineRef.current !== null) {
-        stopRemainingRef.current = Math.max(
-          0,
-          stopDeadlineRef.current - Date.now(),
-        )
+      if (desired) {
+        old.loop = desired.loop
       }
 
-      stopDeadlineRef.current = null
+      refreshBackgroundGain()
+
+      return
     }
 
-    const { current } = currentRef
+    const generation = generationRef.current + 1
+    generationRef.current = generation
+    startingBackgroundRef.current = null
+    rampRef.current?.cancel()
+    rampRef.current = null
+    cancelBackgroundEnd()
 
-    if (current && desired && current.identity === desired.identity) {
-      const active = elements[activeIndexRef.current]
+    if (stopDeadlineRef.current !== null) {
+      stopRemainingRef.current = Math.max(
+        0,
+        stopDeadlineRef.current - Date.now(),
+      )
+    }
 
-      if (!synchronizeShowTrack(active, desired)) {
+    stopDeadlineRef.current = null
+
+    const continueBed =
+      current &&
+      desired &&
+      old.getAttribute("src") === desired.url &&
+      canContinueBackgroundBed(current, desired)
+
+    if (desired && (sameIdentity || continueBed)) {
+      if (!synchronizeShowTrack(old, desired)) {
         return
       }
 
       elements[activeIndexRef.current === 0 ? 1 : 0].pause()
-      active.onended = () => {
-        if (
-          desired.loop ||
-          paused ||
-          userPaused ||
-          generationRef.current !== generation ||
-          finishedIdentityRef.current === desired.identity
-        ) {
-          return
-        }
-
-        if (stopTimerRef.current) {
-          clearTimeout(stopTimerRef.current)
-        }
-
-        stopTimerRef.current = null
-        stopRemainingRef.current = null
-        stopDeadlineRef.current = null
-        finishedIdentityRef.current = desired.identity
-        onEnded(desired, "ended")
+      if (continueBed && !sameIdentity) {
+        finishedIdentityRef.current = null
       }
-      active.loop = desired.loop
-      active.volume = effectiveVolume(desired)
+
+      const stillCurrent = () =>
+        generationRef.current === generation &&
+        currentRef.current?.identity === desired.identity &&
+        finishedIdentityRef.current !== desired.identity
+      old.onended = () => {
+        if (!desired.loop && !paused && !userPaused && stillCurrent()) {
+          finishBackground({ audio: old, track: desired }, "ended")
+        }
+      }
+      old.loop = desired.loop
+      old.volume = effectiveVolume(desired)
       currentRef.current = desired
 
       if (
@@ -1178,44 +1330,56 @@ export const AudioCuePlayer = ({
         stopRemainingRef.current !== null &&
         stopRemainingRef.current > 0
       ) {
-        const remaining = stopRemainingRef.current
-        stopDeadlineRef.current = Date.now() + remaining
-        stopTimerRef.current = setTimeout(() => {
-          elements[activeIndexRef.current].pause()
-          stopTimerRef.current = null
-          stopRemainingRef.current = null
-          stopDeadlineRef.current = null
-          finishedIdentityRef.current = desired.identity
-          onEnded(desired, "duration")
-        }, remaining)
+        scheduleBackgroundEnd(
+          { audio: old, track: desired },
+          stopRemainingRef.current,
+          stillCurrent,
+        )
       }
 
       return
     }
 
-    const old = elements[activeIndexRef.current]
-
-    if (
-      current?.completionScope &&
-      current.completionScope !== desired?.completionScope
-    ) {
-      old.pause()
-    }
-
-    if (showTrack !== undefined) {
-      old.pause()
-    }
+    const oldTrack =
+      current ?? (retiring?.audio === old ? retiring.track : null)
 
     if (!desired) {
-      elements.forEach((element) => {
-        element.pause()
-      })
-      old.currentTime = 0
+      const inactive = elements[activeIndexRef.current === 0 ? 1 : 0]
+      inactive.pause()
+      old.onended = null
       currentRef.current = null
       stopRemainingRef.current = null
-      stopDeadlineRef.current = null
+
+      if (
+        oldTrack &&
+        !oldTrack.timed &&
+        !old.paused &&
+        autoPlay &&
+        !paused &&
+        !userPaused &&
+        !eventOnly
+      ) {
+        fadeBackground(BACKGROUND_FADE_MS, undefined, {
+          audio: old,
+          track: oldTrack,
+        })
+      } else {
+        old.pause()
+        old.currentTime = 0
+      }
 
       return
+    }
+
+    // A clock-bound source or a restart of the same recording must never be
+    // layered over itself. Outgoing one-shot completions already lose ownership.
+    old.onended = null
+    if (
+      desired.timed ||
+      oldTrack?.timed ||
+      old.getAttribute("src") === desired.url
+    ) {
+      old.pause()
     }
 
     const nextIndex = activeIndexRef.current === 0 ? 1 : 0
@@ -1289,26 +1453,14 @@ export const AudioCuePlayer = ({
     }
     next.loop = desired.loop
     next.volume = desired.fadeMs > 0 ? 0 : effectiveVolume(desired)
+    const stillCurrent = () =>
+      generationRef.current === generation &&
+      currentRef.current?.identity === desired.identity &&
+      finishedIdentityRef.current !== desired.identity
     next.onended = () => {
-      if (
-        desired.loop ||
-        paused ||
-        userPaused ||
-        generationRef.current !== generation ||
-        finishedIdentityRef.current === desired.identity
-      ) {
-        return
+      if (!desired.loop && !paused && !userPaused && stillCurrent()) {
+        finishBackground({ audio: next, track: desired }, "ended")
       }
-
-      if (stopTimerRef.current) {
-        clearTimeout(stopTimerRef.current)
-      }
-
-      stopTimerRef.current = null
-      stopRemainingRef.current = null
-      stopDeadlineRef.current = null
-      finishedIdentityRef.current = desired.identity
-      onEnded(desired, "ended")
     }
     next.onerror = () => {
       // Same-track state updates legitimately advance the generation while an
@@ -1335,8 +1487,13 @@ export const AudioCuePlayer = ({
                 return
               }
 
-              next.volume = effectiveVolume(desired)
-              old.pause()
+              fadeBackground(
+                desired.fadeMs,
+                { audio: next, track: desired },
+                oldTrack && !old.paused
+                  ? { audio: old, track: oldTrack }
+                  : undefined,
+              )
               setAudioBlocked(false)
               onPlaybackStarted(desired.identity)
             })
@@ -1345,11 +1502,13 @@ export const AudioCuePlayer = ({
                 return
               }
 
+              old.pause()
               setAudioBlocked(true)
               onError(error)
             })
         }
       } else {
+        old.pause()
         setFailedTrackUrls((urls) =>
           urls.has(desired.url) ? urls : new Set([...urls, desired.url]),
         )
@@ -1379,9 +1538,17 @@ export const AudioCuePlayer = ({
       return
     }
 
+    const attempt = Symbol("background-play")
+    startingBackgroundRef.current = attempt
+    const clearAttempt = () => {
+      if (startingBackgroundRef.current === attempt) {
+        startingBackgroundRef.current = null
+      }
+    }
     void next
       .play()
       .then(() => {
+        clearAttempt()
         if (finishedIdentityRef.current === desired.identity) {
           next.pause()
 
@@ -1398,49 +1565,22 @@ export const AudioCuePlayer = ({
 
         setAudioBlocked(false)
         onPlaybackStarted(desired.identity)
-        const target = effectiveVolume(desired)
-        const started = Date.now()
-        const fromOld = old.volume
-        const duration = Math.max(0, desired.fadeMs)
-
-        if (duration === 0) {
-          next.volume = target
-          old.pause()
-        } else {
-          rampRef.current = setInterval(() => {
-            const progress = Math.min(1, (Date.now() - started) / duration)
-            next.volume = target * progress
-            old.volume = fromOld * (1 - progress)
-
-            if (progress >= 1 && rampRef.current) {
-              clearInterval(rampRef.current)
-              rampRef.current = null
-              old.pause()
-            }
-          }, 40)
-        }
-
-        activeIndexRef.current = nextIndex
-        currentRef.current = desired
+        const channel = { audio: next, track: desired }
+        const transitionMs = desired.maxDurationMs
+          ? Math.min(desired.fadeMs, desired.maxDurationMs / 2)
+          : desired.fadeMs
+        fadeBackground(
+          transitionMs,
+          channel,
+          oldTrack && !old.paused ? { audio: old, track: oldTrack } : undefined,
+        )
 
         if (desired.maxDurationMs) {
-          stopRemainingRef.current = desired.maxDurationMs
-          stopDeadlineRef.current = Date.now() + desired.maxDurationMs
-          stopTimerRef.current = setTimeout(() => {
-            if (generationRef.current !== generation) {
-              return
-            }
-
-            next.pause()
-            stopTimerRef.current = null
-            stopRemainingRef.current = null
-            stopDeadlineRef.current = null
-            finishedIdentityRef.current = desired.identity
-            onEnded(desired, "duration")
-          }, desired.maxDurationMs)
+          scheduleBackgroundEnd(channel, desired.maxDurationMs, stillCurrent)
         }
       })
       .catch((error: unknown) => {
+        clearAttempt()
         if (
           generationRef.current !== generation ||
           finishedIdentityRef.current === desired.identity
@@ -1470,12 +1610,17 @@ export const AudioCuePlayer = ({
   }, [
     autoPlay,
     audioBlocked,
+    cancelBackgroundEnd,
     desired,
     effectiveVolume,
-    onEnded,
+    eventOnly,
+    fadeBackground,
+    finishBackground,
     onError,
     onPlaybackStarted,
     paused,
+    refreshBackgroundGain,
+    scheduleBackgroundEnd,
     userPaused,
     synchronizeShowTrack,
   ])
@@ -1558,7 +1703,7 @@ export const AudioCuePlayer = ({
       currentRef.current?.identity === current.identity &&
       finishedIdentityRef.current !== current.identity &&
       elements[activeIndexRef.current] === active
-    active.volume = effectiveVolume(current)
+    refreshBackgroundGain()
 
     if (paused || userPaused) {
       elements.forEach((element) => {
@@ -1567,6 +1712,7 @@ export const AudioCuePlayer = ({
     } else if (
       autoPlay &&
       !audioBlocked &&
+      !startingBackgroundRef.current &&
       active.paused &&
       finishedIdentityRef.current !== current.identity
     ) {
@@ -1592,20 +1738,11 @@ export const AudioCuePlayer = ({
             stopTimerRef.current === null &&
             stopRemainingRef.current === null
           ) {
-            stopRemainingRef.current = current.maxDurationMs
-            stopDeadlineRef.current = Date.now() + current.maxDurationMs
-            stopTimerRef.current = setTimeout(() => {
-              if (!stillCurrent()) {
-                return
-              }
-
-              active.pause()
-              stopTimerRef.current = null
-              stopRemainingRef.current = null
-              stopDeadlineRef.current = null
-              finishedIdentityRef.current = current.identity
-              onEnded(current, "duration")
-            }, current.maxDurationMs)
+            scheduleBackgroundEnd(
+              { audio: active, track: current },
+              current.maxDurationMs,
+              stillCurrent,
+            )
           }
         })
         .catch((error: unknown) => {
@@ -1626,11 +1763,11 @@ export const AudioCuePlayer = ({
     }
   }, [
     autoPlay,
-    effectiveVolume,
-    onEnded,
     onError,
     onPlaybackStarted,
     paused,
+    refreshBackgroundGain,
+    scheduleBackgroundEnd,
     userPaused,
     synchronizeShowTrack,
   ])
@@ -2037,20 +2174,11 @@ export const AudioCuePlayer = ({
           finishedIdentityRef.current !== current.identity
         ) {
           const remaining = stopRemainingRef.current ?? current.maxDurationMs
-          stopRemainingRef.current = remaining
-          stopDeadlineRef.current = Date.now() + remaining
-          stopTimerRef.current = setTimeout(() => {
-            if (!stillCurrent()) {
-              return
-            }
-
-            active.pause()
-            stopTimerRef.current = null
-            stopRemainingRef.current = null
-            stopDeadlineRef.current = null
-            finishedIdentityRef.current = current.identity
-            onEnded(current, "duration")
-          }, remaining)
+          scheduleBackgroundEnd(
+            { audio: active, track: current },
+            remaining,
+            stillCurrent,
+          )
         }
       })
       .catch((error: unknown) => {
@@ -2063,10 +2191,10 @@ export const AudioCuePlayer = ({
       })
   }, [
     effectiveVolume,
-    onEnded,
     onError,
     onPlaybackStarted,
     paused,
+    scheduleBackgroundEnd,
     synchronizeShowTrack,
   ])
   useEffect(() => {

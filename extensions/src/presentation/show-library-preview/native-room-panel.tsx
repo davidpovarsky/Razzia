@@ -36,6 +36,8 @@ export function NativeRazziaRoomPanel({
     playerDisplay?: "hidden" | "connected" | "registered"
     roster?: LobbyPlayerRow[]
     animateConnections?: boolean
+    lobbyTitle?: string
+    instructions?: string[]
   }
 }) {
   const { locked } = join
@@ -47,6 +49,11 @@ export function NativeRazziaRoomPanel({
 
   return (
     <section className="tds-native-room relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-2">
+      {publicRoster?.lobbyTitle && (
+        <h1 dir="auto" className="mb-2 text-3xl font-bold">
+          {publicRoster.lobbyTitle}
+        </h1>
+      )}
       <div className="tdz-native-join-panel" data-has-qr={join.showQr}>
         <RoomJoinStack join={join} native />
         {join.showQr &&
@@ -90,6 +97,18 @@ export function NativeRazziaRoomPanel({
           ))}
       </div>
       <RoomJoinMetadata join={join} includePhone={false} />
+      {publicRoster?.instructions?.length ? (
+        <ol
+          data-testid="tadazz-lobby-instructions"
+          className="list-decimal ps-6"
+        >
+          {publicRoster.instructions.map((line, index) => (
+            <li dir="auto" key={index}>
+              {line}
+            </li>
+          ))}
+        </ol>
+      ) : null}
       {publicRoster?.playerDisplay &&
         publicRoster.playerDisplay !== "hidden" && (
           <LiveLobbyPlayers
@@ -99,26 +118,22 @@ export function NativeRazziaRoomPanel({
                 : (publicRoster.roster ?? [])
             }
             theme="classic"
+            connectedCount={join.connectedCount}
             animate={publicRoster.animateConnections !== false}
-            tx={(_key, fallback, variables) => {
-              const connected =
-                typeof variables?.connected === "number"
-                  ? String(variables.connected)
-                  : ""
-              const total =
-                typeof variables?.total === "number"
-                  ? String(variables.total)
-                  : ""
-
-              return fallback
-                .replace("{{connected}}", connected)
-                .replace("{{total}}", total)
-            }}
+            tx={(key, fallback, variables) =>
+              t(`extensions:tadazzShow.${key}`, {
+                defaultValue: fallback,
+                ...variables,
+              })
+            }
           />
         )}
-      <h2 className="mb-6 text-4xl font-bold text-white drop-shadow-lg">
-        {t(text)}
-      </h2>
+      {!publicRoster?.playerDisplay ||
+      publicRoster.playerDisplay === "hidden" ? (
+        <h2 className="mb-6 text-4xl font-bold text-white drop-shadow-lg">
+          {t(text)}
+        </h2>
+      ) : null}
 
       {children}
     </section>
@@ -140,6 +155,7 @@ export function NativeClassicLobbyPanel({
   text?: string
   fullShowData?: {
     dialNumber?: string
+    lobbyTitle?: string
     instructions?: string[]
     roster?: Array<{ id: string; label: string; connected: boolean }>
     playerDisplay?: "hidden" | "connected" | "registered"
@@ -182,6 +198,7 @@ export function NativeClassicLobbyPanel({
     mode && mode !== "hidden" ? (
       <LiveLobbyPlayers
         players={publicPlayers}
+        connectedCount={join.connectedCount}
         animate={fullShowData?.animateConnections !== false}
         theme={theme?.definition.id === "family-mixup" ? "family" : "classic"}
         tx={tx}
@@ -196,9 +213,10 @@ export function NativeClassicLobbyPanel({
         isManager={isManager}
         onKick={onKick}
         text={text}
+        title={fullShowData?.lobbyTitle}
         playerBoard={playerBoard}
         instructions={instructions}
-        hasRoster={publicPlayers.length > 0}
+        hasRoster={Boolean(playerBoard)}
       />
     )
   }
@@ -352,7 +370,7 @@ export function NativeClassicLobbyPanel({
   }
 
   const hasDetails =
-    publicPlayers.length > 0 ||
+    Boolean(playerBoard) ||
     instructions.length > 0 ||
     (isManager && mode === undefined && list.length > 0)
 
@@ -361,8 +379,11 @@ export function NativeClassicLobbyPanel({
       className="tz-x-fill tz-unified-lobby"
       data-testid="tadazz-screen-lobby"
       data-has-details={hasDetails}
+      data-has-public-board={Boolean(playerBoard)}
     >
-      <div className="tz-x-eyebrow">{tx("lobbyEyebrow", "JOIN THE SHOW")}</div>
+      <div className="tz-x-eyebrow" dir="auto">
+        {fullShowData?.lobbyTitle || tx("lobbyEyebrow", "JOIN THE SHOW")}
+      </div>
       <div className="tz-x-title">
         TADA<span>ZZ!</span>
       </div>
@@ -435,7 +456,9 @@ export function NativeClassicLobbyPanel({
               <h2>{tx("lobbyInstructions", "HOW TO PLAY")}</h2>
               <ol data-testid="tadazz-lobby-instructions">
                 {instructions.map((line, index) => (
-                  <li key={index}>{line}</li>
+                  <li key={index} dir="auto">
+                    {line}
+                  </li>
                 ))}
               </ol>
             </section>

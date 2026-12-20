@@ -9,9 +9,14 @@ import {
 const posterPath =
   /^(?:\/media\/[A-Za-z0-9_-]+\.(?:png|jpg|jpeg|webp|gif)|\/tadazz-show\/(?:family-mixup\/poster\.webp|gallery\/[a-z0-9-]+-backdrop\.png|originals\/[a-z0-9-]+\/poster\.png|v4\/show-stage\.webp))$/u
 
+export const GREAT_GUESS_OFF_COVER_URL =
+  "/tadazz-show/great-guessoff/cover.webp"
+
 const approvedPosterPaths = new Set([
+  GREAT_GUESS_OFF_COVER_URL,
   numberQuestCoverArt.url,
   "/tadazz-show/office-plot-twist/poster.webp",
+  "/tadazz-show/story-20261219/cover.jpg",
   "/tadazz-show/gallery/story-builder-original.png",
   "/tadazz-show/story-20261213/01-opening-cover.png",
   "/tadazz-show/gallery/around-the-world-original.png",

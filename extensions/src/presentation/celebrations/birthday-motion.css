@@ -1,0 +1,468 @@
+.tdz-birthday-scene {
+  --birthday-copy-left: 50%;
+  --birthday-copy-top: 47%;
+  --birthday-copy-width: 64%;
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 48% 45%, #395da5, transparent 72%),
+    linear-gradient(150deg, #14266a, #0e1838);
+  color: #fff3d7;
+}
+.tdz-birthday-scene[data-birthday-scene="memory-album"] {
+  --birthday-copy-left: 66%;
+  --birthday-copy-top: 70%;
+  --birthday-copy-width: 50%;
+}
+.tdz-birthday-scene[data-birthday-scene="through-the-years"] {
+  --birthday-copy-top: 46%;
+  --birthday-copy-width: 51%;
+}
+.tdz-birthday-scene[data-birthday-scene="personal-memories"] {
+  --birthday-copy-top: 23%;
+  --birthday-copy-left: 44%;
+  --birthday-copy-width: 61%;
+}
+.tdz-birthday-scene[data-birthday-scene="tribute"] {
+  --birthday-copy-top: 48%;
+  --birthday-copy-width: 52%;
+}
+.tdz-birthday-copy {
+  z-index: 1;
+  position: absolute;
+  left: var(--birthday-copy-left);
+  top: var(--birthday-copy-top);
+  width: var(--birthday-copy-width);
+  max-height: 70%;
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  padding: 0.22em 0.46em;
+  border-radius: 0.43em;
+  background: radial-gradient(
+    ellipse at 50%,
+    #131d36e0 18%,
+    #131d3680 74%,
+    #131d3600 100%
+  );
+  text-align: center;
+  text-shadow: 0 0.06em 0.11em #101b41;
+  font-size: clamp(24px, min(5.3cqw, 12cqh), 100px);
+  overflow-wrap: anywhere;
+  animation: tdz-birthday-copy-reveal 720ms cubic-bezier(0.22, 0.7, 0.24, 1)
+    760ms backwards;
+}
+.tdz-birthday-copy :is(h1, h2, p) {
+  margin: 0.12em 0;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.tdz-birthday-copy h1 {
+  font-weight: 900;
+  font-size: 1em;
+}
+.tdz-birthday-copy h2 {
+  font-size: 0.64em;
+}
+.tdz-birthday-copy p {
+  font-size: 0.4em;
+  line-height: 1.3;
+}
+.tdz-birthday-copy strong {
+  display: inline-block;
+  color: #ffde89;
+  font-size: 1.12em;
+  line-height: 1;
+  font-weight: 950;
+}
+.tdz-birthday-photo {
+  z-index: 1;
+  position: absolute;
+  inset-inline-end: 4%;
+  inset-block-end: 8%;
+  width: 19%;
+  height: 39%;
+  object-fit: contain;
+  border: 5px solid #ffdc8a;
+  border-radius: 14px;
+  background: #131d36;
+  box-shadow: 0 8px 25px #120f37aa;
+}
+.tdz-birthday-scene:has(.tdz-birthday-photo) .tdz-birthday-copy {
+  left: 42%;
+  width: min(56%, var(--birthday-copy-width));
+}
+.tdz-birthday-scene[data-birthday-sweep="true"]
+  :is(.tdz-birthday-copy, .tdz-birthday-photo) {
+  visibility: hidden;
+}
+.tdz-birthday-scene:is(
+    [data-birthday-scene="static"],
+    [data-birthday-scene="tribute"]
+  )
+  .tdz-birthday-copy,
+.tdz-birthday-scene[data-birthday-reduced="true"] .tdz-birthday-copy {
+  animation: none;
+}
+.tdz-birthday-scene[data-birthday-paused="true"] .tdz-birthday-copy {
+  animation-play-state: paused;
+}
+@keyframes tdz-birthday-copy-reveal {
+  from {
+    opacity: 0;
+    translate: 0 0.2em;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.tdz-scored-winner[data-birthday-winner] {
+  display: block;
+  padding: 0;
+  background: #101c46;
+}
+.tdz-scored-winner[data-birthday-winner] .tdz-birthday-motion {
+  z-index: -2;
+}
+.tdz-scored-winner[data-birthday-winner]::before {
+  background: linear-gradient(
+    90deg,
+    transparent 15%,
+    #101c481a 40%,
+    #10152f98 71%,
+    #10152fd9
+  );
+}
+.tdz-scored-winner[data-birthday-winner] .tdz-scored-winner-copy {
+  position: absolute;
+  left: 68%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  max-height: 85%;
+}
+.tdz-scored-winner[data-birthday-winner] .tdz-winner-trophy {
+  position: absolute;
+  left: 7%;
+  top: 13%;
+  width: 37%;
+  height: 65%;
+}
+.tdz-birthday-podium {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+.tdz-birthday-podium .tdz-birthday-motion {
+  z-index: -1;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium]
+  .leader-head {
+  z-index: 1;
+  top: 17%;
+  width: 61%;
+  margin: 0 auto;
+  text-align: center;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium]
+  .leader-head
+  h2 {
+  color: #fff3d6;
+  text-shadow: 0 3px 10px #0c1437;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium]
+  .leader-board {
+  inset: 0;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium]
+  .team-row {
+  position: absolute;
+  left: var(--birthday-rank-x);
+  top: var(--birthday-rank-y);
+  width: 24%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  translate: -50% -50%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16em 0.35em;
+  text-align: center;
+  padding: 0.42em;
+  color: #13214a;
+  background: linear-gradient(180deg, #fff1cf, #ffdb89);
+  border: 2px solid #ffe5ac;
+  border-radius: 1em;
+  box-shadow: 0 8px 15px #0c143755;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium]
+  .team-row[data-place="1"] {
+  --birthday-rank-x: 50%;
+  --birthday-rank-y: 46%;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium]
+  .team-row[data-place="2"] {
+  --birthday-rank-x: 25%;
+  --birthday-rank-y: 53%;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium]
+  .team-row[data-place="3"] {
+  --birthday-rank-x: 74%;
+  --birthday-rank-y: 55%;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium]
+  .team-icon {
+  display: none;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium]
+  :is(.team-name, .team-score) {
+  color: inherit;
+  font-size: clamp(24px, 3cqw, 54px);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium]
+  .team-name {
+  flex: 1 1 66%;
+  min-width: 0;
+  text-align: center;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium]
+  .team-score {
+  flex-basis: 100%;
+  text-align: center;
+  white-space: normal;
+}
+@container (max-aspect-ratio: 1/1) {
+  .tdz-birthday-scene .tdz-birthday-copy {
+    left: 50%;
+    width: 84%;
+    top: 45%;
+    font-size: clamp(30px, 8.5cqw, 90px);
+  }
+  .tdz-birthday-scene:has(.tdz-birthday-photo) .tdz-birthday-copy {
+    left: 50%;
+    top: 32%;
+    width: 84%;
+  }
+  .tdz-birthday-photo {
+    inset-inline-end: 22%;
+    inset-block-end: 8%;
+    width: 56%;
+    height: 38%;
+  }
+  .tdz-scored-winner[data-birthday-winner]
+    .tdz-birthday-motion
+    :is(img, video) {
+    object-position: 22% 50%;
+  }
+  .tdz-scored-winner[data-birthday-winner]::before {
+    background: linear-gradient(
+      0deg,
+      #10152fe9,
+      #10152f88 42%,
+      transparent 75%
+    );
+  }
+  .tdz-scored-winner[data-birthday-winner] .tdz-scored-winner-copy {
+    left: 50%;
+    top: 77%;
+    width: 87%;
+    max-height: 40%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdz-birthday-copy {
+    animation: none;
+  }
+  .tdz-birthday-motion video {
+    transition: none;
+  }
+}
+/* Preserve the native card surface, answers, photo and result clock. */
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  .tzv4-scene-root
+  :is(.q-frame .q-text, .choice-slot .answer-title) {
+  font-family: Georgia, "Times New Roman", serif;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-v4-choice]
+  .answer-index {
+  border-radius: 48% 48% 51% 51%;
+  border: 2px solid #ffdc83;
+  background:
+    radial-gradient(
+      ellipse at 28% 27%,
+      #fff7d9 0,
+      #fff7d94a 18%,
+      transparent 40%
+    ),
+    linear-gradient(135deg, #ffcf59 12%, #f49a28 52%, #c56622 94%);
+  box-shadow:
+    inset -2px -3px 8px #88401252,
+    0 4px 8px #03133d5c;
+  color: #202145;
+  font-weight: 900;
+  overflow: visible;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-v4-choice]
+  .answer-index::after {
+  content: "";
+  position: absolute;
+  inset: 95% auto auto 45%;
+  width: 12%;
+  height: 12%;
+  background: #e6a13e;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"][data-theme-slot="voting"]
+  [data-v4-choice]
+  .answer-index {
+  animation: tdz-birthday-balloon-sway 4.1s ease-in-out infinite;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"][data-theme-slot="voting"]
+  [data-v4-choice]:nth-child(3n + 2)
+  .answer-index {
+  animation-delay: -1.35s;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"][data-theme-slot="voting"]
+  [data-v4-choice]:nth-child(3n + 3)
+  .answer-index {
+  animation-delay: -2.7s;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"][data-scene-paused="true"]
+  [data-v4-choice]
+  .answer-index {
+  animation-play-state: paused;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"][data-reduced-motion="true"]
+  [data-v4-choice]
+  .answer-index {
+  animation: none;
+}
+@keyframes tdz-birthday-balloon-sway {
+  50% {
+    translate: 0 -4px;
+    rotate: 4deg;
+  }
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"] [data-v4-choice] {
+  --result-card-accent: #4289e0;
+  --result-card-strength: 40%;
+  --result-card-verdict-strength: 45%;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-v4-choice].is-correct {
+  --result-card-accent: #168442;
+  --result-card-strength: var(--result-card-verdict-strength);
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-v4-choice].is-incorrect {
+  --result-card-accent: #be2636;
+  --result-card-strength: var(--result-card-verdict-strength);
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-v4-choice].is-correct
+  .answer-card {
+  scale: 1.035;
+  transform-origin: center;
+  outline: 3px solid #a2f2b1;
+  outline-offset: 1px;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-v4-choice].is-incorrect
+  .answer-card {
+  filter: brightness(0.94);
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-v4-choice][data-answer-layout="image"]
+  [data-full-card-result-fill] {
+  z-index: 0 !important;
+  --result-card-strength: 22%;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-v4-choice][data-answer-layout="image"]
+  :is(.answer-title, .result-percentage) {
+  z-index: 1;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-v4-choice]
+  :is(.result-percentage, .photo-choice-result) {
+  white-space: nowrap;
+  min-inline-size: 3.4ch;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-standings]
+  .team-row[data-place="1"] {
+  background: linear-gradient(140deg, #fff0c1, #e8b55f);
+  color: #18264d;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-standings]
+  .team-row[data-place="1"]
+  :is(.team-name, .team-rank, .team-score) {
+  color: #18264d;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tzv4-stage[data-theme-palette="birthday-spotlight"]
+    [data-v4-choice]
+    .answer-index {
+    animation: none;
+  }
+}
+
+.tdz-birthday-podium {
+  container-type: size;
+}
+@container (max-aspect-ratio: 1/1) {
+  .tzv4-stage[data-theme-palette="birthday-spotlight"]
+    [data-birthday-podium]
+    .leader-head {
+    top: 12%;
+    width: 87%;
+  }
+  .tzv4-stage[data-theme-palette="birthday-spotlight"]
+    [data-birthday-podium]
+    .team-row[data-place] {
+    --birthday-rank-x: 50%;
+    width: 87%;
+  }
+  .tzv4-stage[data-theme-palette="birthday-spotlight"]
+    [data-birthday-podium]
+    .team-row[data-place="1"] {
+    --birthday-rank-y: 36%;
+  }
+  .tzv4-stage[data-theme-palette="birthday-spotlight"]
+    [data-birthday-podium]
+    .team-row[data-place="2"] {
+    --birthday-rank-y: 55%;
+  }
+  .tzv4-stage[data-theme-palette="birthday-spotlight"]
+    [data-birthday-podium]
+    .team-row[data-place="3"] {
+    --birthday-rank-y: 74%;
+  }
+}

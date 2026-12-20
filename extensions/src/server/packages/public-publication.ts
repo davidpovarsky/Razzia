@@ -80,6 +80,7 @@ const publicationIndexSchema = z
             "number-quest",
             "time-travellers",
             "office-plot-twist",
+            "staff-party",
           ]),
           publicationDigest: packageDigestSchema,
           enabled: z.boolean(),

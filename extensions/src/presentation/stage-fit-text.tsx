@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, type CSSProperties } from "react"
+import { registerSharedAnswerFont } from "./shared-answer-font"
 
 /** Fit the text inside its reserved stage slot, independent of viewport scaling. */
 export function StageFitText({
@@ -7,15 +8,19 @@ export function StageFitText({
   className,
   style,
   tabIndex,
+  testId,
   minFontSize = 24,
+  sharedAnswer,
 }: {
-  as?: "div" | "h2" | "span"
+  as?: "div" | "h2" | "span" | "p"
   text: string
   className: string
   style?: CSSProperties
   tabIndex?: number
+  testId?: string
   /** Logical stage pixels; answer captions may use smaller sizes for long copy. */
   minFontSize?: number
+  sharedAnswer?: true | "flow"
 }) {
   const frame = useRef<HTMLElement | null>(null)
   const content = useRef<HTMLSpanElement>(null)
@@ -25,6 +30,16 @@ export function StageFitText({
 
     if (!box || !child) {
       return
+    }
+
+    const group =
+      sharedAnswer && box.closest<HTMLElement>("[data-stage-answer-group]")
+    if (group) {
+      return registerSharedAnswerFont(group, {
+        frame: box,
+        content: child,
+        flow: sharedAnswer === "flow",
+      })
     }
 
     let stopped = false
@@ -106,7 +121,7 @@ export function StageFitText({
       observer.disconnect()
       document.fonts.removeEventListener("loadingdone", forceFit)
     }
-  }, [text, className, style?.fontSize, minFontSize])
+  }, [text, className, style?.fontSize, minFontSize, sharedAnswer])
 
   return (
     <Tag
@@ -117,10 +132,12 @@ export function StageFitText({
       dir="auto"
       style={style}
       tabIndex={tabIndex}
+      data-testid={testId}
     >
       <span
         ref={content}
         className="stage-fit-text"
+        data-stage-answer-copy={sharedAnswer ? "" : undefined}
         style={{
           display: "block",
           width: "100%",

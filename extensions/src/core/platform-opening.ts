@@ -3,6 +3,9 @@ export const PLATFORM_CURTAIN_DURATION_MS = 2180
 
 export const PLATFORM_OPENING_VIDEO_DURATION_MS = 7933
 
+/** A read-only rehearsal shows the themed lobby before starting its chapters. */
+export const PLATFORM_PREVIEW_LOBBY_MS = 3000
+
 export const PLATFORM_OPENING_DURATION_MS =
   PLATFORM_CURTAIN_DURATION_MS + PLATFORM_OPENING_VIDEO_DURATION_MS
 
@@ -101,6 +104,28 @@ export const PLATFORM_CLOSING_HOLD_MS = 6500
 
 export const PLATFORM_CLOSING_DURATION_MS =
   PLATFORM_CLOSING_HOLD_MS + PLATFORM_CURTAIN_DURATION_MS
+
+/** A saved brand outro can keep its existing art, media and timing. */
+export function isAuthoredTadazzOutro(
+  scene:
+    | {
+        kind: string
+        title?: string
+        mediaUrl?: string
+      }
+    | undefined,
+): boolean {
+  if (!scene || !["closing", "media", "animation"].includes(scene.kind)) {
+    return false
+  }
+
+  const [mediaPath] = scene.mediaUrl?.split(/[?#]/u) ?? []
+
+  return (
+    mediaPath === "/media/brush-with-chaos-outro-thank-you-x07TCxtL.mp4" ||
+    scene.title?.trim().toLowerCase() === "tadazz.com"
+  )
+}
 
 /** Only the final built-in finale hands its curtain to the platform owner. */
 export function readTerminalFinaleStartedAt(value: unknown): number | null {

@@ -8,14 +8,17 @@ export function LiveParticipation({
   voting,
   inline = false,
   hostRegistered,
+  translate,
 }: {
   connected: number
   answered: number
   voting: boolean
   inline?: boolean
   hostRegistered?: number
+  translate?: ReturnType<typeof useTranslation>["t"]
 }) {
-  const { t } = useTranslation()
+  const translation = useTranslation()
+  const t = translate ?? translation.t
 
   return (
     <div

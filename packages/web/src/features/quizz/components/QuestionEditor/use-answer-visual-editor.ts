@@ -17,39 +17,21 @@ export function useAnswerVisualEditor() {
   } = useQuizzEditor()
   const { answers } = currentQuestion
   const [pickingAnswerIdx, setPickingAnswerIdx] = useState<number | null>(null)
-  // A display choice without media is an editor interaction, not a valid
-  // persisted answer. Keep it out of extras until the image is selected so
-  // saving and the theme's native preview always receive complete answers.
-  const [pendingVisuals, setPendingVisuals] = useState<
-    Record<string, Record<number, AnswerVisual>>
-  >({})
-  const setPendingVisual = (idx: number, visual: AnswerVisual | null) => {
-    if (!currentQuestionId) {
-      return
-    }
-
-    setPendingVisuals((prev) => {
-      const question = { ...prev[currentQuestionId] }
-
-      if (visual) {
-        question[idx] = visual
-      } else {
-        Reflect.deleteProperty(question, idx)
-      }
-
-      return { ...prev, [currentQuestionId]: question }
-    })
-  }
-  const currentPerQ =
-    currentQuestionId && extras?.perQuestion
-      ? extras.perQuestion[currentQuestionId]
-      : undefined
-  const answerVisuals: AnswerVisual[] = currentPerQ?.answerVisuals ?? []
-
+  // Both editor modes key this component by question ID. The pending mode is
+  // only a picker intent until an image can be saved with it.
+  const [pendingVisual, setPendingVisual] = useState<AnswerVisual | null>(null)
+  const answerVisuals =
+    extras?.perQuestion?.[currentQuestionId]?.answerVisuals ?? []
   const getVisualForAnswer = (idx: number): AnswerVisual | undefined =>
-    (currentQuestionId
-      ? pendingVisuals[currentQuestionId]?.[idx]
-      : undefined) ?? answerVisuals.find((v) => v.answerIndex === idx)
+    pendingVisual?.answerIndex === idx
+      ? pendingVisual
+      : answerVisuals.find((visual) => visual.answerIndex === idx)
+
+  const clearPendingVisual = (idx: number) => {
+    setPendingVisual((pending) =>
+      pending?.answerIndex === idx ? null : pending,
+    )
+  }
 
   const upsertAnswerVisual = (
     idx: number,
@@ -66,7 +48,7 @@ export function useAnswerVisualEditor() {
 
       const existingPerQ = prev.perQuestion ?? {}
       const existingItem = existingPerQ[currentQuestionId] ?? {}
-      const currentList = [...(existingItem.answerVisuals ?? [])]
+      const currentList = existingItem.answerVisuals ?? []
       const foundIdx = currentList.findIndex((v) => v.answerIndex === idx)
       const baseVisual: AnswerVisual =
         foundIdx >= 0
@@ -83,6 +65,10 @@ export function useAnswerVisualEditor() {
       let nextList: AnswerVisual[] = []
 
       if (!nextVisual || (nextVisual.display === "text" && !nextVisual.url)) {
+        if (foundIdx < 0) {
+          return prev
+        }
+
         nextList = currentList.filter((v) => v.answerIndex !== idx)
       } else if (foundIdx >= 0) {
         nextList = currentList.map((v, i) => (i === foundIdx ? nextVisual : v))
@@ -103,6 +89,14 @@ export function useAnswerVisualEditor() {
         },
       }
     })
+  }
+
+  const closeAnswerMedia = () => {
+    if (pickingAnswerIdx !== null) {
+      clearPendingVisual(pickingAnswerIdx)
+    }
+
+    setPickingAnswerIdx(null)
   }
 
   const handleSelectAnswerMedia = (item: UploadedMedia) => {
@@ -131,22 +125,18 @@ export function useAnswerVisualEditor() {
     upsertAnswerVisual(idx, (prev) => ({
       ...prev,
       answerIndex: idx,
-      display:
-        requested?.display && requested.display !== "text"
-          ? requested.display
-          : "both",
+      display: requested?.display ?? "both",
       url: item.url,
       alt: requested?.alt?.trim() ? requested.alt : fallbackLabel,
     }))
-    setPendingVisual(idx, null)
-    setPickingAnswerIdx(null)
+    closeAnswerMedia()
   }
 
   const handleDisplayModeChange = (idx: number, mode: AnswerDisplay) => {
     const visual = getVisualForAnswer(idx)
 
     if (mode !== "text" && !visual?.url) {
-      setPendingVisual(idx, {
+      setPendingVisual({
         answerIndex: idx,
         display: mode,
         alt:
@@ -158,7 +148,7 @@ export function useAnswerVisualEditor() {
       return
     }
 
-    setPendingVisual(idx, null)
+    clearPendingVisual(idx)
 
     if (mode === "image" && !(answers[idx] ?? "").trim()) {
       // oxlint-disable-next-line typescript/prefer-nullish-coalescing -- Blank alt text must fall back to the option label.
@@ -182,49 +172,28 @@ export function useAnswerVisualEditor() {
   }
 
   const handleRemoveAnswerImage = (idx: number) => {
-    const visual = getVisualForAnswer(idx)
-    setPendingVisual(idx, visual ? { ...visual, url: undefined } : null)
-    upsertAnswerVisual(idx, (prev) => ({
-      ...prev,
-      display: "text",
-      url: undefined,
-    }))
+    clearPendingVisual(idx)
+    upsertAnswerVisual(idx, () => null)
   }
 
   const handleAltChange = (idx: number, nextAlt: string) => {
-    const visual = getVisualForAnswer(idx)
-
-    if (visual && !visual.url && visual.display !== "text") {
-      setPendingVisual(idx, { ...visual, alt: nextAlt })
-
-      return
-    }
-
-    upsertAnswerVisual(idx, (prev) => ({
-      ...prev,
-      alt: nextAlt,
-    }))
+    upsertAnswerVisual(idx, (prev) =>
+      prev.url ? { ...prev, alt: nextAlt } : prev,
+    )
   }
 
   // Persisted visuals are remapped in the same history transaction as the
   // answers. Remap only transient media-picker state here.
   const remapPendingAnswerVisuals = (removedIndex: number) => {
-    if (currentQuestionId) {
-      setPendingVisuals((prev) => ({
-        ...prev,
-        [currentQuestionId]: Object.fromEntries(
-          Object.entries(prev[currentQuestionId] ?? {})
-            .filter(([index]) => Number(index) !== removedIndex)
-            .map(([index, visual]) => {
-              const oldIndex = Number(index)
-              const answerIndex =
-                oldIndex > removedIndex ? oldIndex - 1 : oldIndex
+    setPendingVisual((pending) => {
+      if (!pending || pending.answerIndex === removedIndex) {
+        return null
+      }
 
-              return [answerIndex, { ...visual, answerIndex }]
-            }),
-        ),
-      }))
-    }
+      return pending.answerIndex > removedIndex
+        ? { ...pending, answerIndex: pending.answerIndex - 1 }
+        : pending
+    })
 
     setPickingAnswerIdx((prev) => {
       if (prev === null || prev === removedIndex) {
@@ -237,7 +206,8 @@ export function useAnswerVisualEditor() {
 
   return {
     pickingAnswerIdx,
-    setPickingAnswerIdx,
+    openAnswerMedia: setPickingAnswerIdx,
+    closeAnswerMedia,
     getVisualForAnswer,
     handleSelectAnswerMedia,
     handleDisplayModeChange,

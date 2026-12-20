@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { createHash } from "node:crypto"
 import { sandboxDocument } from "./runtime-access"
+import { sandboxAnswerTypography } from "./sandbox-answer-typography"
 
 describe("isolated renderer style nonce", () => {
   it("permits generated style elements while retaining exact script hashes and blocked network", () => {
@@ -17,11 +18,15 @@ describe("isolated renderer style nonce", () => {
         .update(css)
         .digest("base64")}' 'nonce-${nonce}';`,
     )
-    expect(result.csp).toContain(
-      `script-src 'sha256-${createHash("sha256")
-        .update(js)
-        .digest("base64")}';`,
+    const scriptPolicy = result.csp
+      .split(";")
+      .find((entry) => entry.trim().startsWith("script-src"))
+    const digest = (source: string) =>
+      `'sha256-${createHash("sha256").update(source).digest("base64")}'`
+    expect(scriptPolicy).toBe(
+      ` script-src ${digest(js)} ${digest(sandboxAnswerTypography)}`,
     )
+    expect(result.html).toContain(`<script>${sandboxAnswerTypography}</script>`)
     expect(result.csp).toContain("connect-src 'none'")
     expect(result.csp).toContain("media-src 'none'")
     expect(result.csp).toContain("frame-src 'none'")

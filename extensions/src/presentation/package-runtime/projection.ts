@@ -181,6 +181,9 @@ export function projectPackageScene(
       ? scene.activeSceneData?.interimResults
       : undefined
   const title = (() => {
+    if (scene.kind === "lobby") {
+      return input.lobby?.lobbyTitle ?? ""
+    }
     if (scene.kind === "scene") {
       return scene.scene.title ?? ""
     }
@@ -197,11 +200,17 @@ export function projectPackageScene(
     question?.number ??
     (scene.kind === "prepared" ? scene.questionNumber : input.questionNumber)
   const questionCount = question ? question.totalQuestions : input.questionCount
+  const scoredGrandFinale =
+    scene.kind === "scene" &&
+    scene.scene.kind === "animation" &&
+    scene.scene.preset === "grand-finale"
   const finalLeaderboard =
-    input.finalLeaderboard ??
-    (scene.kind === "scene" && scene.scene.kind === "leaderboard"
+    scoredGrandFinale && scene.kind === "scene"
       ? scene.activeSceneData?.leaderboard?.isFinal
-      : undefined)
+      : (input.finalLeaderboard ??
+        (scene.kind === "scene" && scene.scene.kind === "leaderboard"
+          ? scene.activeSceneData?.leaderboard?.isFinal
+          : undefined))
   const phaseElapsedMs = (() => {
     if (input.phaseElapsedMs !== undefined) {
       return input.phaseElapsedMs
@@ -292,7 +301,9 @@ export function projectPackageScene(
 
     if (
       scene.kind === "scene" &&
-      (scene.scene.kind === "leaderboard" || scene.scene.kind === "closing")
+      (scene.scene.kind === "leaderboard" ||
+        scene.scene.kind === "closing" ||
+        (scoredGrandFinale && finalLeaderboard === true))
     ) {
       return (scene.activeSceneData?.leaderboard?.entries ?? [])
         .slice(0, 100)

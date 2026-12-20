@@ -1,5 +1,6 @@
 import { answerImageTreatmentStyle } from "./answer-image-treatment"
 import { PlatformButton } from "../presentation/platform-controls"
+import { StageFitText } from "../presentation/stage-fit-text"
 import {
   answerVisualSchema,
   isSafeMediaUrl,
@@ -113,7 +114,7 @@ export const RichAnswerCard = ({
         <span
           aria-hidden="true"
           className={clsx(
-            "col-start-1 row-start-1 flex shrink-0 items-center justify-center rounded bg-black/20 font-bold text-white",
+            "col-start-1 row-start-1 flex shrink-0 items-center justify-center rounded bg-[#21122f] font-bold text-[#fff8ec]",
             large
               ? "size-7 text-base md:size-9 md:text-lg"
               : "size-5 text-sm sm:size-7 sm:rounded-md md:size-8 md:text-base",
@@ -123,7 +124,7 @@ export const RichAnswerCard = ({
         </span>
 
         {/* Content area: image, text, or both */}
-        <div className="col-span-3 row-start-2 flex flex-col items-start gap-2 wrap-break-word drop-shadow-md sm:col-span-1 sm:col-start-2 sm:row-start-1">
+        <div className="col-span-3 row-start-2 flex flex-col items-start gap-2 wrap-break-word sm:col-span-1 sm:col-start-2 sm:row-start-1">
           {showImage && (
             <div className="relative max-h-36 w-auto overflow-hidden rounded-lg bg-black/10">
               <img
@@ -138,14 +139,15 @@ export const RichAnswerCard = ({
           )}
 
           {showVisibleText ? (
-            <p
+            <StageFitText
+              as="p"
               className={clsx(
-                "font-semibold text-white",
+                "w-full font-semibold",
                 large ? "text-lg md:text-2xl" : "text-sm md:text-lg",
               )}
-            >
-              {text}
-            </p>
+              text={text}
+              sharedAnswer="flow"
+            />
           ) : (
             // Accessible underlying text preserved for screen readers even in image-only display
             <span className="sr-only" data-testid="accessible-answer-text">
@@ -158,7 +160,7 @@ export const RichAnswerCard = ({
         {correct !== undefined && (
           <CorrectIcon
             aria-hidden="true"
-            className="col-start-3 row-start-1 size-4 stroke-6 text-white md:size-6"
+            className="col-start-3 row-start-1 size-4 stroke-6 text-current md:size-6"
           />
         )}
 

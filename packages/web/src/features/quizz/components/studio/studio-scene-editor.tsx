@@ -1,4 +1,6 @@
 import { supportsSceneSubtitle } from "./studio-element-model"
+import { PerfectPairSceneFields } from "./perfect-pair-scene-fields"
+import { BirthdaySceneFields } from "./birthday-scene-fields"
 import { buildStudioScenePreviewContext } from "./studio-scene-preview-model"
 import {
   overlayOpacityFromPercent,
@@ -79,6 +81,7 @@ import { useFormContext, useWatch } from "react-hook-form"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
 import { useActiveStudioTheme, useStudioEditor } from "./studio-editor-context"
+import { isOfficeRoundTransition } from "./studio-element-model"
 import { StudioSelect } from "./studio-select"
 import { EditorCanvasFrame } from "./EditorCanvasFrame"
 import { StudioWorkspaceContent } from "./studio-persistent-workspace"
@@ -500,7 +503,19 @@ export const StudioSceneEditor = () => {
     role: "manager",
     registry,
   })
+  const officeRound = isOfficeRoundTransition(scene, activeThemeSelection?.id)
+  const birthdayOpening =
+    scene.kind === "opening" &&
+    (activeThemeSelection?.id === "birthday-spotlight" ||
+      scene.birthday !== undefined)
+  const birthdayTransition =
+    scene.kind === "transition" ? scene.birthday : undefined
   const maxRecapItems = recapPageLimit(activeTheme.definition.rendererId)
+  const photoStory =
+    activeTheme.definition.id === "story-builder" &&
+    activeTheme.definition.version === "1.3.0" &&
+    scene.kind === "animation"
+  const bookOpening = photoStory && scene.preset === "grand-opening"
   const usesNativeOpeningPreset =
     !defaults.showComposition &&
     activeTheme.definition.rendererId === "tadazz-classic-stage" &&
@@ -1155,18 +1170,44 @@ export const StudioSceneEditor = () => {
       {/* Title Field */}
       <div className="flex flex-col gap-1.5">
         <label className="text-foreground text-xs font-bold">
-          {usesNativeOpeningPreset
-            ? t("extensions:studio.scene.cardNameLabel", "Card name")
-            : t("extensions:studio.scene.titleLabel", "Title")}
+          {bookOpening
+            ? t("extensions:studio.scene.storyHeader", "Opening header")
+            : photoStory && scene.preset === "top-pick"
+              ? t("extensions:studio.scene.storyRole", "Story role")
+              : usesNativeOpeningPreset
+                ? t("extensions:studio.scene.cardNameLabel", "Card name")
+                : t("extensions:studio.scene.titleLabel", "Title")}
         </label>
         <Input
           data-testid="scene-title-input"
           value={scene.title ?? ""}
-          onChange={(e) =>
+          onChange={(e) => {
             updateSceneConfig(sceneId, {
               title: e.target.value,
             })
-          }
+            if (photoStory && scene.preset === "top-pick") {
+              const group = timeline
+                .flatMap((item) =>
+                  item.kind === "question" ? [] : [scenes[item.sceneId]],
+                )
+                .filter(
+                  (s) => s?.kind === "animation" && s.round === scene.round,
+                )
+              const slot = group
+                .filter(
+                  (s) => s.kind === "animation" && s.preset === "top-pick",
+                )
+                .findIndex((s) => s.id === sceneId)
+              for (const part of group) {
+                if (part.kind === "animation" && part.storyRoles && slot >= 0)
+                  updateSceneConfig(part.id, {
+                    storyRoles: part.storyRoles.map((role, i) =>
+                      i === slot ? e.target.value : role,
+                    ),
+                  })
+              }
+            }
+          }}
           placeholder={t(
             "extensions:studio.scene.titlePlaceholder",
             "Card title...",
@@ -1177,18 +1218,55 @@ export const StudioSceneEditor = () => {
 
       {/* Subtitle / Description */}
       {!usesNativeOpeningPreset &&
-        (supportsSceneSubtitle(scene) || scene.kind === "transition") && (
-          <div className="flex flex-col gap-1.5">
-            <label className="text-foreground text-xs font-bold">
-              {supportsSceneSubtitle(scene)
-                ? t("extensions:studio.scene.subtitleLabel", "Subtitle")
-                : t("extensions:studio.scene.descriptionLabel", "Description")}
+        (supportsSceneSubtitle(scene) ||
+          scene.kind === "transition" ||
+          birthdayOpening || scene.kind === "opening") && (
+          <div
+            className="flex flex-col gap-1.5"
+            data-studio-edit-target="subtitle"
+          >
+            <label
+              htmlFor="studio-scene-subtitle"
+              className="text-foreground text-xs font-bold"
+            >
+              {officeRound
+                ? t(
+                    "extensions:studio.scene.officeRoundSubtitle",
+                    "Round subtitle (pink brushstroke)",
+                  )
+                : birthdayTransition?.kind === "tribute"
+                  ? t(
+                      "extensions:studio.scene.birthdayTributeMessage",
+                      "Birthday message",
+                    )
+                  : birthdayTransition?.kind === "round" || birthdayOpening
+                    ? t("extensions:studio.scene.subtitleLabel", "Subtitle")
+                    : bookOpening
+                      ? t(
+                          "extensions:studio.scene.storyRibbon",
+                          "Opening ribbon subtitle",
+                        )
+                      : supportsSceneSubtitle(scene)
+                        ? t("extensions:studio.scene.subtitleLabel", "Subtitle")
+                        : t(
+                            "extensions:studio.scene.descriptionLabel",
+                            "Description",
+                          )}
             </label>
             <Input
+              id="studio-scene-subtitle"
+              data-testid="scene-subtitle-input"
+              dir="auto"
+              maxLength={
+                scene.kind === "transition"
+                  ? 500
+                  : scene.kind === "answerRecap"
+                    ? 300
+                    : 200
+              }
               value={subtitleOrDesc}
-              maxLength={scene.kind === "transition" ? 500 : subtitleLimit}
               onChange={(e) => {
-                if (supportsSceneSubtitle(scene)) {
+                if (supportsSceneSubtitle(scene) || scene.kind === "opening") {
                   updateSceneConfig(sceneId, {
                     subtitle: e.target.value,
                   })
@@ -1206,6 +1284,9 @@ export const StudioSceneEditor = () => {
             />
           </div>
         )}
+
+      <BirthdaySceneFields key={scene.id} scene={scene} />
+      <PerfectPairSceneFields key={`perfect-pair:${scene.id}`} scene={scene} />
 
       {/* Duration */}
       {isCountdown ? (

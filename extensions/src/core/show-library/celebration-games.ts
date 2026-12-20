@@ -1,3 +1,5 @@
+import { PERFECT_PAIR_THEME_VERSION } from "../show-themes/perfect-pair-theme"
+import type { BirthdayTransition } from "../birthday-scene"
 import type { TadaShowV1 } from "../show-authoring-schema"
 import content from "./celebration-game-content.json" with { type: "json" }
 import { poll, quiz } from "./public-demo-authoring"
@@ -13,6 +15,15 @@ type CelebrationShow = TadaShowV1 & {
   }
 }
 
+const birthdayRoundMotions = [
+  "memory-album",
+  "through-the-years",
+  "personal-memories",
+] as const satisfies readonly Extract<
+  BirthdayTransition,
+  { kind: "round" }
+>["motion"][]
+
 export const celebrationGames = content
 
 export function celebrationGame(id: string) {
@@ -24,13 +35,22 @@ export function celebrationShow(
   { editable = false }: { editable?: boolean } = {},
 ): CelebrationShow {
   const pause = { durationMs: 5000, advance: "manual" } as const
+  const birthday = game.id === "birthday-spotlight"
+  const perfectPair = game.id === "perfect-pair"
   const cards: TadaShowV1["cards"] = [
     {
       ...pause,
       key: "welcome",
       kind: "opening",
       title: game.title,
-      subtitle: `${game.subtitle} · ${game.headline}`,
+      ...(!perfectPair
+        ? {
+            subtitle: birthday
+              ? game.headline
+              : `${game.subtitle} · ${game.headline}`,
+          }
+        : {}),
+      ...(birthday ? { birthday: {} } : {}),
       logoPosition: "hidden",
     },
     {
@@ -49,6 +69,17 @@ export function celebrationShow(
       kind: "transition",
       title,
       description,
+      ...(perfectPair
+        ? { round: round + 1, perfectPair: { kind: "round", motion: "album" } }
+        : {}),
+      ...(birthday
+        ? {
+            birthday: {
+              kind: "round",
+              motion: birthdayRoundMotions.at(round) ?? "static",
+            },
+          }
+        : {}),
     })
 
     const first = round * 5
@@ -147,16 +178,29 @@ export function celebrationShow(
       ...pause,
       key: "tribute",
       kind: "transition",
-      title: game.tribute,
-      description: game.wish,
+      ...(birthday
+        ? {
+            title: "Happy Birthday!",
+            birthday: { kind: "tribute", enabled: false },
+          }
+        : {
+            title: game.tribute,
+            description: game.wish,
+            ...(perfectPair
+              ? { perfectPair: { kind: "tribute", enabled: true } }
+              : {}),
+          }),
     },
-    {
+  )
+
+  if (!birthday && !perfectPair) {
+    cards.push({
       ...pause,
       key: "closing",
       kind: "closing",
       title: "Thanks for celebrating with Tadazz!",
-    },
-  )
+    })
+  }
 
   return {
     format: "tada-show",
@@ -169,7 +213,9 @@ export function celebrationShow(
     defaults: {
       showTheme: {
         id: game.id,
-        version: CELEBRATION_COVER_VERSION,
+        version: perfectPair
+          ? PERFECT_PAIR_THEME_VERSION
+          : CELEBRATION_COVER_VERSION,
         overrides: {},
       },
     },

@@ -34,6 +34,7 @@ import {
 } from "../tadazz-v4/types"
 import type { SceneDescriptor } from "../tadazz-show/presentation-scene"
 import { GoldTrophy } from "../tadazz-show/GoldTrophy"
+import { WinnerConfetti, WinnerTrophy } from "../tadazz-show/WinnerCelebration"
 import interimArtwork from "./family-interim-assets.json" with { type: "json" }
 import { familyLeaderboardPages } from "./leaderboard-reveal"
 import { FamilyRoundStars } from "./FamilyRoundStars"
@@ -207,6 +208,7 @@ function FamilyAnswers({
     <div
       className={`fm-answers answers ${data.questionImage ? "photo-options" : ""}`}
       data-v4="answer-cards"
+      data-stage-answer-group=""
       data-studio-element={recap ? "results" : "answers"}
       data-count={answers.length}
       data-images={hasImages ? "true" : "false"}
@@ -272,6 +274,7 @@ function FamilyAnswers({
                   as="span"
                   className="fm-answer-title answer-title"
                   text={label}
+                  sharedAnswer
                   minFontSize={data.questionImage && !hasImages ? 24 : 12}
                 />
               )}
@@ -476,15 +479,21 @@ function FamilyFeatureArt({
   art,
   paused = false,
   celebrate = false,
+  reducedMotion = false,
 }: {
   art: FamilyInterimArt | "leaderboard" | "winner"
   paused?: boolean
   celebrate?: boolean
+  reducedMotion?: boolean
 }) {
   const trophy = art === "winner" || art === "leaderboard"
   const editable = useThemeEditableElement(
     trophy ? "theme:trophy" : "theme:interim-art",
   )
+
+  if (art === "winner" && !celebrate) {
+    return null
+  }
 
   if (art === "winner" || art === "leaderboard") {
     return (
@@ -495,31 +504,17 @@ function FamilyFeatureArt({
         data-winner-paused={paused}
         aria-hidden="true"
       >
-        {editable.style?.imageUrl ? (
+        {celebrate ? (
+          <WinnerTrophy
+            paused={paused}
+            reducedMotion={reducedMotion}
+            className="fm-gold-trophy tdz-family-winner-trophy"
+          />
+        ) : editable.style?.imageUrl ? (
           <img src={editable.style.imageUrl} alt="" />
-        ) : (
+        ) : art === "leaderboard" ? (
           <GoldTrophy paused={paused} polished className="fm-gold-trophy" />
-        )}
-        {celebrate && (
-          <div className="fm-trophy-burst" aria-hidden="true">
-            {Array.from({ length: 28 }, (_, index) => (
-              <i
-                className="fm-trophy-spark"
-                key={index}
-                style={
-                  {
-                    "--fm-spark-start": `${36 + ((index * 17) % 29)}%`,
-                    "--fm-spark-x": `${Math.round(Math.sin(index * 2.4) * 210)}px`,
-                    "--fm-spark-rise": `${160 + (index % 7) * 25}px`,
-                    "--fm-spark-delay": `${(index % 9) * 130}ms`,
-                    "--fm-spark-duration": `${1700 + (index % 5) * 180}ms`,
-                    "--fm-spark-size": `${5 + (index % 4) * 2}px`,
-                  } as CSSProperties
-                }
-              />
-            ))}
-          </div>
-        )}
+        ) : null}
       </div>
     )
   }
@@ -807,14 +802,6 @@ export function FamilyMixupScene({
 
 /** Deterministic foreground-only celebration, replayable and pause-aware. */
 function FamilyWinnerCelebration({ paused }: { paused: boolean }) {
-  const colors = [
-    "#ffc44d",
-    "#ffedac",
-    "#8548c6",
-    "#286ce4",
-    "#f59338",
-    "#e9b5f3",
-  ]
   const stars = [
     { left: 4, top: 12, size: 280, delay: 150, duration: 6200, tilt: -8 },
     { left: 18, top: 66, size: 210, delay: 450, duration: 7100, tilt: 7 },
@@ -872,24 +859,6 @@ function FamilyWinnerCelebration({ paused }: { paused: boolean }) {
             <FamilyRoundStars />
           </div>
         ))}
-        {Array.from({ length: 72 }, (_, index) => (
-          <i
-            key={index}
-            className="fm-winner-confetti"
-            style={
-              {
-                left: `${(index * 137.507764) % 100}%`,
-                background: colors[index % colors.length],
-                width: 9 + (index % 4) * 3,
-                height: 14 + (index % 5) * 3,
-                "--fm-fall-delay": `${400 + (index % 19) * 115}ms`,
-                "--fm-fall-duration": `${2700 + (index % 8) * 190}ms`,
-                "--fm-fall-drift": `${Math.round(Math.sin(index * 2.4) * 120)}px`,
-                "--fm-fall-spin": `${(index % 2 ? -1 : 1) * (180 + (index % 7) * 100)}deg`,
-              } as CSSProperties
-            }
-          />
-        ))}
       </div>
     </>
   )
@@ -905,6 +874,7 @@ export function FamilyMixupWinner({
   winnerLabel = "WINNER!",
   thanksLabel,
   paused = false,
+  reducedMotion = false,
 }: {
   name?: string
   score?: number
@@ -915,6 +885,7 @@ export function FamilyMixupWinner({
   winnerLabel?: string
   thanksLabel: string
   paused?: boolean
+  reducedMotion?: boolean
 }) {
   const showTitle = useContext(FamilyShowTitle)
   const brandTitle =
@@ -982,9 +953,15 @@ export function FamilyMixupWinner({
       <FamilyFeatureArt
         art="winner"
         paused={paused}
+        reducedMotion={reducedMotion}
         celebrate={Boolean(name)}
       />
-      {name && <FamilyWinnerCelebration paused={paused} />}
+      {name && (
+        <>
+          <FamilyWinnerCelebration paused={paused || reducedMotion} />
+          <WinnerConfetti paused={paused} reducedMotion={reducedMotion} />
+        </>
+      )}
     </FamilyFrame>
   )
 }

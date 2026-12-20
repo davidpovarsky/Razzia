@@ -401,6 +401,18 @@ export const collectQuizMediaReferences = (
         addRef(sceneId, "scene", sLabel, "scene.media", scene.mediaUrl)
       }
 
+      if (
+        scene.kind === "transition" &&
+        scene.birthday?.kind === "tribute" &&
+        scene.birthday.imageUrl
+      ) {
+        addRef(sceneId, "scene", sLabel, "scene.media", scene.birthday.imageUrl)
+      }
+
+      if (scene.kind === "transition" && scene.perfectPair?.kind === "tribute" && scene.perfectPair.imageUrl) {
+        addRef(sceneId, "scene", sLabel, "scene.media", scene.perfectPair.imageUrl)
+      }
+
       if ("lottieUrl" in scene && typeof scene.lottieUrl === "string") {
         addRef(sceneId, "scene", sLabel, "scene.lottie", scene.lottieUrl)
       }
@@ -878,6 +890,26 @@ export const detachMediaFromShowData = <
           ).overlayAnimations = filtered
           modified = true
         }
+      }
+
+      if (
+        scene.kind === "transition" &&
+        scene.birthday?.kind === "tribute" &&
+        scene.birthday.imageUrl &&
+        matchesTarget(scene.birthday.imageUrl)
+      ) {
+        delete scene.birthday.imageUrl
+        modified = true
+      }
+
+      if (
+        scene.kind === "transition" &&
+        scene.perfectPair?.kind === "tribute" &&
+        scene.perfectPair.imageUrl &&
+        matchesTarget(scene.perfectPair.imageUrl)
+      ) {
+        delete scene.perfectPair.imageUrl
+        modified = true
       }
 
       if (scene.background?.url && matchesTarget(scene.background.url)) {

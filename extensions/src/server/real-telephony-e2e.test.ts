@@ -752,10 +752,13 @@ describe("GATE 1: Real Local Telephony End-to-End Acceptance (Real Hono + Real S
     expect(playerMatches[0].connected).toBe(true)
 
     // Verify participant cannot answer the already-closed question
-    reconnectedSocket.emit(EVENTS.PLAYER.SELECTED_ANSWER, {
-      gameId,
-      data: { answerKeys: [2] },
-    })
+    const lateAnswer = await reconnectedSocket
+      .timeout(3000)
+      .emitWithAck(EVENTS.PLAYER.SELECTED_ANSWER, {
+        gameId,
+        data: { answerKeys: [2] },
+      })
+    expect(lateAnswer).toMatchObject({ accepted: false })
 
     const roundManager = (game as unknown as InternalGame | undefined)?.round
 
@@ -789,29 +792,31 @@ describe("GATE 1: Real Local Telephony End-to-End Acceptance (Real Hono + Real S
       clearInterval(advanceToQuestion2)
     }
 
-    // Reconnected player successfully answers Question 2 (Index 2: "Paris" -> Correct)
-    reconnectedSocket.emit(EVENTS.PLAYER.SELECTED_ANSWER, {
-      gameId,
-      data: { answerKeys: [2] },
-    })
+    const secondAnswer = await reconnectedSocket
+      .timeout(3000)
+      .emitWithAck(EVENTS.PLAYER.SELECTED_ANSWER, {
+        gameId,
+        data: { answerKeys: [2] },
+      })
+    expect(secondAnswer).toEqual({ accepted: true })
 
-    // Confirm answer was recorded in the server's second round
+    // The sole answer ends voting. Scoring archives it and clears the live list.
     await waitForCondition(
-      () => {
-        const curRound = (game as unknown as InternalGame | undefined)?.round
-
-        return Boolean(
-          curRound?.playersAnswers.length && curRound.playersAnswers.length > 0,
-        )
-      },
+      () => roundManager?.questionsHistory?.[1] !== undefined,
       5000,
-      "Timeout waiting for Question 2 answer",
+      "Timeout waiting for Question 2 result",
     )
-
-    expect(
-      (game as unknown as InternalGame | undefined)?.round.playersAnswers
-        .length,
-    ).toBe(1)
+    expect(roundManager?.questionsHistory?.[1]).toMatchObject({
+      playerAnswersCount: 1,
+      playerAnswers: [
+        {
+          playerName: reconnectPayload.player.username,
+          answerIds: [2],
+          correct: true,
+        },
+      ],
+    })
+    expect(getPhonePlayer()?.points).toBeGreaterThan(scoredPoints)
 
     reconnectedSocket.disconnect()
     managerSocket.disconnect()

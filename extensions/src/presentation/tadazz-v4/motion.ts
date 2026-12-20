@@ -97,6 +97,8 @@ function all<T extends Element = HTMLElement>(
   return Array.from(root.querySelectorAll<T>(selector))
 }
 
+const QUESTION_SETTLE_MS = 970
+
 export class TadazzV4Motion {
   private active: Animation[] = []
   private enteredAnswerCards = new Set<HTMLElement>()
@@ -491,57 +493,37 @@ export class TadazzV4Motion {
   }
   private questionMotion(delay = 80) {
     const root = this.root()
-    const q = query(root, ".q-frame")
+    const question = query(root, ".q-frame, .photo-question-panel, .sb-plaque")
+    const clock = query(
+      root,
+      ".countdown-floater, [data-question-entrance-clock]",
+    )
+
     this.animate(
-      q,
+      question,
       [
-        {
-          opacity: 0,
-          transform: "translate3d(0,95px,0) scale(.96)",
-        },
+        { opacity: 0, transform: "translate3d(0,35px,0) scale(1.16)" },
         {
           opacity: 1,
-          transform: "translate3d(0,0,0) scale(1)",
+          transform: "translate3d(0,18px,0) scale(1.13)",
+          offset: 0.3,
         },
+        { opacity: 1, transform: "none" },
       ],
-      {
-        duration: 970,
-        delay,
-      },
+      { duration: QUESTION_SETTLE_MS, delay, exactFrames: true },
     )
     this.animate(
-      query(root, ".q-frame .eyebrow"),
+      clock,
       [
-        {
-          opacity: 0,
-          transform: "translate3d(0,18px,0)",
-        },
+        { opacity: 0, transform: "translate3d(-18%,22%,0) scale(1.6)" },
         {
           opacity: 1,
-          transform: "none",
+          transform: "translate3d(-12%,15%,0) scale(1.45)",
+          offset: 0.3,
         },
+        { opacity: 1, transform: "none" },
       ],
-      {
-        duration: 730,
-        delay: delay + 360,
-      },
-    )
-    this.animate(
-      query(root, ".q-text"),
-      [
-        {
-          opacity: 0,
-          transform: "translate3d(0,22px,0)",
-        },
-        {
-          opacity: 1,
-          transform: "none",
-        },
-      ],
-      {
-        duration: 760,
-        delay: delay + 500,
-      },
+      { duration: QUESTION_SETTLE_MS, delay, exactFrames: true },
     )
   }
   private sharedCardsMotion(baseDelay: number): boolean {
@@ -585,32 +567,35 @@ export class TadazzV4Motion {
       return
     }
 
-    all(this.root(), ".choice-slot").forEach((slot, i) => {
-      const side = i % 2 ? 1 : -1
-      this.animate(
-        slot,
-        [
+    all(this.root(), ".choice-slot, .sb-photo")
+      .filter((slot) => !this.enteredAnswerCards.has(slot))
+      .forEach((slot, i) => {
+        this.enteredAnswerCards.add(slot)
+        const side = i % 2 ? 1 : -1
+        this.animate(
+          slot,
+          [
+            {
+              opacity: 0,
+              transform: `translate3d(${side * 48}px,168px,0) rotate(${side * 5}deg) scale(.78)`,
+            },
+            {
+              opacity: 1,
+              transform: `translate3d(0,-9px,0) rotate(${side * -1.2}deg) scale(1.02)`,
+              offset: 0.78,
+            },
+            {
+              opacity: 1,
+              transform: "translate3d(0,0,0) rotate(0deg) scale(1)",
+            },
+          ],
           {
-            opacity: 0,
-            transform: `translate3d(${side * 48}px,168px,0) rotate(${side * 5}deg) scale(.78)`,
+            duration: 1180,
+            delay: baseDelay + i * 105,
+            easing: V4_EASE_DRAMATIC,
           },
-          {
-            opacity: 1,
-            transform: `translate3d(0,-9px,0) rotate(${side * -1.2}deg) scale(1.02)`,
-            offset: 0.78,
-          },
-          {
-            opacity: 1,
-            transform: "translate3d(0,0,0) rotate(0deg) scale(1)",
-          },
-        ],
-        {
-          duration: 1180,
-          delay: baseDelay + i * 105,
-          easing: V4_EASE_DRAMATIC,
-        },
-      )
-    })
+        )
+      })
   }
   private impact(delay = 0, style: "big" | "small" = "big") {
     const fx = this.fx()
@@ -746,12 +731,14 @@ export class TadazzV4Motion {
   private voting(locked: boolean, data: TadazzV4Data = {}) {
     const keepCards = Boolean(data.cardsAlreadyOnStage)
 
-    if (!keepCards) {
+    if (!keepCards && (!data.photoLayout || locked)) {
       if (!data.questionAlreadyOnStage) {
         this.questionMotion(40)
       }
 
-      this.cardsMotion(data.questionAlreadyOnStage ? 0 : 230)
+      this.cardsMotion(
+        data.questionAlreadyOnStage ? 0 : 40 + QUESTION_SETTLE_MS,
+      )
     }
 
     const status = query(this.root(), ".vote-status")
@@ -818,16 +805,15 @@ export class TadazzV4Motion {
   private countdown(data: TadazzV4Data) {
     const keepCards = Boolean(data.cardsAlreadyOnStage)
 
-    if (!keepCards) {
+    if (!keepCards && !data.photoLayout) {
       if (!data.questionAlreadyOnStage) {
         this.questionMotion(0)
       }
 
-      this.cardsMotion(data.questionAlreadyOnStage ? 0 : 75)
+      this.cardsMotion(data.questionAlreadyOnStage ? 0 : QUESTION_SETTLE_MS)
     }
 
     const wrap = query(this.root(), ".countdown-floater")
-    const label = query(this.root(), ".countdown-label")
     const ring = query<SVGCircleElement>(
       this.root(),
       ".countdown-ring .timer-progress",
@@ -840,50 +826,18 @@ export class TadazzV4Motion {
       ring.style.strokeDashoffset = "0"
     }
 
-    this.animate(
-      wrap,
-      [
-        {
-          opacity: 0,
-          transform: "translate3d(-790px,305px,0) scale(2.55)",
-          offset: 0,
-        },
-        {
-          opacity: 1,
-          transform: "translate3d(-790px,305px,0) scale(2.55)",
-          offset: 0.14,
-        },
-        {
-          opacity: 1,
-          transform: "translate3d(-300px,125px,0) scale(1.48)",
-          offset: 0.61,
-        },
-        {
-          opacity: 1,
-          transform: "translate3d(0,0,0) scale(1)",
-          offset: 1,
-        },
-      ],
-      {
-        duration: 1120,
-        easing: "cubic-bezier(.15,.78,.24,1)",
-      },
-    )
-    this.animate(
-      label,
-      [
-        {
-          opacity: 0,
-        },
-        {
-          opacity: 1,
-        },
-      ],
-      {
-        duration: 550,
-        delay: 720,
-      },
-    )
+    // The reading phase already parked this clock. Starting the authoritative
+    // sweep must not move it back into the entrance or reset its countdown.
+    if (!data.floaterAlreadyOnStage && data.questionAlreadyOnStage) {
+      this.animate(
+        wrap,
+        [
+          { opacity: 0, transform: "translate3d(-18%,22%,0) scale(1.6)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: QUESTION_SETTLE_MS, exactFrames: true },
+      )
+    }
     const rawSeconds = data.seconds ?? data.remainingSeconds ?? 0
     const totalSeconds = Math.max(0, rawSeconds || 0)
     const duration = Math.max(1, totalSeconds * 1000)
@@ -1452,26 +1406,30 @@ export class TadazzV4Motion {
 
     const root = this.root()
 
-    if (!this.sharedCardsMotion(data.questionAlreadyOnStage ? 0 : 740)) {
-      all(root, ".photo-option").forEach((option, i) => {
-        this.animate(
-          option,
-          [
+    const cardsDelay = data.questionAlreadyOnStage ? 0 : QUESTION_SETTLE_MS
+    if (!this.sharedCardsMotion(cardsDelay)) {
+      all(root, ".photo-option, .sb-photo")
+        .filter((option) => !this.enteredAnswerCards.has(option))
+        .forEach((option, i) => {
+          this.enteredAnswerCards.add(option)
+          this.animate(
+            option,
+            [
+              {
+                opacity: 0,
+                transform: "translate3d(75px,35px,0)",
+              },
+              {
+                opacity: 1,
+                transform: "none",
+              },
+            ],
             {
-              opacity: 0,
-              transform: "translate3d(75px,35px,0)",
+              duration: 850,
+              delay: cardsDelay + i * 90,
             },
-            {
-              opacity: 1,
-              transform: "none",
-            },
-          ],
-          {
-            duration: 850,
-            delay: data.questionAlreadyOnStage ? i * 90 : 740 + i * 90,
-          },
-        )
-      })
+          )
+        })
     }
 
     if (data.questionAlreadyOnStage) {
@@ -1495,27 +1453,7 @@ export class TadazzV4Motion {
       },
     )
 
-    if (data.questionAlreadyOnStage) {
-      return
-    }
-
-    this.animate(
-      query(root, ".photo-question-panel"),
-      [
-        {
-          opacity: 0,
-          transform: "translate3d(120px,0,0) scale(.94)",
-        },
-        {
-          opacity: 1,
-          transform: "none",
-        },
-      ],
-      {
-        duration: 1200,
-        delay: 270,
-      },
-    )
+    this.questionMotion(0)
   }
   private leaderboard() {
     const root = this.root()
@@ -2112,7 +2050,9 @@ export class TadazzV4Motion {
         }
 
         if (!data.cardsAlreadyOnStage) {
-          this.cardsMotion(370)
+          this.cardsMotion(
+            data.questionAlreadyOnStage ? 0 : 70 + QUESTION_SETTLE_MS,
+          )
         }
 
         break

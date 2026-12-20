@@ -57,6 +57,7 @@ import { observeQuestionPresentation } from "../question-lead-in"
 import "./source-layout.css"
 import "./tadazz-v4.css"
 import "./full-card-result.css"
+import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import "../perfect-pair-instructions/perfect-pair-scenes.css"
 import celebrationStageCss from "./celebration-stage.css?inline"
 import originalThemeCss from "../original-themes/original-themes.css?inline"
@@ -182,7 +183,7 @@ export const TadazzV4Stage = forwardRef<
     !customScreenActive
   const story =
     theme?.definition.id === "story-builder" &&
-    theme.definition.version === "1.2.0" &&
+    ["1.2.0", "1.3.0"].includes(theme.definition.version) &&
     !customScreenActive &&
     (!data.backgroundUrl ||
       theme.definition.assets.some(
@@ -194,12 +195,25 @@ export const TadazzV4Stage = forwardRef<
     !theme.scopeOverrides.slots?.[visualSlot] &&
     storyScreen(scene, data)
   const isBook = Boolean(story)
+  const photoEdition = isBook && theme?.definition.version === "1.3.0"
   useEffect(() => {
     if (!isBook) {
       return
     }
 
     let stopped = false
+    if (photoEdition) {
+      const media = theme.definition.assets.filter(
+        (a) => a.kind === "image" && a.url.includes("/story-20261219/"),
+      )
+      void media.reduce<Promise<void>>(
+        (queue, asset) =>
+          queue.then(() =>
+            stopped ? undefined : prepareStoryImage(asset.url),
+          ),
+        Promise.resolve(),
+      )
+    }
     // Decode one image at a time to avoid competing with the active scene.
     const preload = (index: number) =>
       stopped ? undefined : prepareStoryImage(storyArt[index].url)
@@ -211,7 +225,7 @@ export const TadazzV4Stage = forwardRef<
     return () => {
       stopped = true
     }
-  }, [isBook])
+  }, [isBook, photoEdition, theme?.definition])
   const nativePortraitSupported =
     !story &&
     supportsNativeStagePortrait(theme, visualSlot, {
@@ -776,6 +790,15 @@ export const TadazzV4Stage = forwardRef<
   if (view) {
     const sceneData = {
       ...data,
+      ...(photoEdition && scene === "countdown" && livePlayback?.paused
+        ? {
+            scenePaused: true,
+            remainingSeconds:
+              livePlayback.countdownRemainingMs != null
+                ? livePlayback.countdownRemainingMs / 1000
+                : data.remainingSeconds,
+          }
+        : {}),
       ...(view.scene === "grand-opening" &&
       !data.eventArtworkUrl &&
       theme?.definition.id === "story-builder" &&
@@ -791,7 +814,13 @@ export const TadazzV4Stage = forwardRef<
 
     if (story) {
       sceneContent = (
-        <StoryBook scene={scene} screen={story} data={sceneData} motionOwned />
+        <StoryBook
+          photoEdition={photoEdition}
+          scene={scene}
+          screen={story}
+          data={sceneData}
+          motionOwned
+        />
       )
     } else {
       sceneContent = originalFamily ? (
@@ -851,6 +880,7 @@ export const TadazzV4Stage = forwardRef<
             .join(" ")}
           data-book-stage={story ? "true" : undefined}
           data-theme-palette={paletteTheme?.definition.id}
+          data-perfect-pair-theme={isPerfectPairTheme(paletteTheme?.definition) ? "" : undefined}
           data-theme-inheritance={inheritance}
           data-theme-slot={visualSlot}
           data-original-family={originalFamily}

@@ -10,7 +10,7 @@ import type {
 } from "../components/game-preview/contracts"
 
 describe("chapter input, no fictional elapsed-time conversion", () => {
-  it("jumps to voting in public demos and preserves the editor's exact phases", () => {
+  it("exposes the exact stages in the catalogue and the editor", () => {
     const chapters: PreviewChapter[] = [
       ["intro", "opening"],
       ["q1", "question"],
@@ -35,15 +35,10 @@ describe("chapter input, no fictional elapsed-time conversion", () => {
     }
     const publicNavigation = previewNavigation({ chapters, source: demo })
 
-    expect(publicNavigation.stops.map(({ id }) => id)).toEqual([
-      "intro:opening",
-      "q1:voting",
-      "q1:results",
-      "q2:voting",
-    ])
+    expect(publicNavigation.stops).toBe(chapters)
     expect(publicNavigation.indexOf("q1:question")).toBe(1)
-    expect(publicNavigation.indexOf("q2:answerCards")).toBe(3)
-    expect(publicNavigation.indexOf("q1:results")).toBe(2)
+    expect(publicNavigation.indexOf("q2:answerCards")).toBe(6)
+    expect(publicNavigation.indexOf("q1:results")).toBe(4)
 
     const ownerNavigation = previewNavigation({
       chapters,

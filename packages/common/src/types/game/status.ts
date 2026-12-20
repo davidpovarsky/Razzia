@@ -33,6 +33,8 @@ export interface CommonStatusDataMap {
     questionType?: QuestionType
     questionMediaType?: QuestionMedia["type"]
     totalAnswers?: number
+    /** Configured duration shown during the question entrance; the clock is not running. */
+    answerTimerSeconds?: number
     questionNumber?: number
     questionId?: string
     question: string

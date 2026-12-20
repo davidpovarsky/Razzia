@@ -401,6 +401,47 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     expect(revealStatus.name).toBe(STATUS.SHOW_RESPONSES)
     expect(revealStatus.data.responses[4]).toBe(1)
   })
+  it("phone multiselect submits an atomic scored answer and rejects stale or malformed selections", async () => {
+    const q = createQuestion({
+      type: "multi",
+      answers: ["One", "Two", "Three", "Four"],
+      solutions: [0, 2],
+      options: { scoringMode: "strict" },
+      time: 20,
+    })
+    const { id: quizzId } = saveQuizz(createQuizz([q]))
+    const { gameId, inviteCode } = await json<{ gameId: string; inviteCode: string }>(
+      await request("/games", { method: "POST", token: managerToken, body: { quizzId } }),
+    )
+    const game = Registry.getInstance().getGameById(gameId)!
+    const caller = { callId: "multi-test-1", phone: "+972501234567" }
+    const joined = await json<{ rosterPlayerId: string }>(
+      await request("/games/pilot-phone", {
+        method: "POST", body: { action: "join_or_poll", inviteCode, ...caller },
+      }),
+    )
+    await startPersistedGame(game, q)
+    const identity = { gameId, rosterPlayerId: joined.rosterPlayerId, ...caller }
+    const poll = await json<{ state: { epoch: number; isSupportedOnPstn: boolean; isMultipleSelection: boolean } }>(
+      await request("/games/pilot-phone", {
+        method: "POST", body: { action: "join_or_poll", ...identity },
+      }),
+    )
+    expect(poll.state).toMatchObject({ isSupportedOnPstn: true, isMultipleSelection: true })
+    const epoch = poll.state.epoch
+    const vote = async (body: Record<string, unknown>) =>
+      json(await request("/games/pilot-phone", {
+        method: "POST", body: { action: "answer", ...identity, ...body },
+      }))
+    expect(await vote({ epoch, answerIndex: 0 })).toMatchObject({ accepted: false })
+    expect(await vote({ epoch, answerIndexes: [0, 0] })).toMatchObject({ accepted: false })
+    expect(await vote({ epoch: epoch - 1, answerIndexes: [0, 2] })).toMatchObject({ accepted: false, reason: "stale_question_epoch" })
+    expect(await vote({ epoch, answerIndexes: [0, 2] })).toMatchObject({ accepted: true })
+    expect(await vote({ epoch, answerIndexes: [0, 2] })).toMatchObject({ accepted: false })
+    ;(game as unknown as { round: { endTimer(): void } }).round.endTimer()
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(game.players[0]?.points).toBeGreaterThan(0)
+  })
   it("A02: bounds validation (2..5), rejects invalid indices, unsupported types, and enforces phone limits", async () => {
     const q5 = createQuestion({
       answers: ["Option 1", "Option 2", "Option 3", "Option 4", "Option 5"],
@@ -431,6 +472,8 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       inviteCode: string
     }>(createRes)
     const game = Registry.getInstance().getGameById(gameId)!
+    // Keep voting open after this sole caller votes so duplicate detection is exercised.
+    game.updateSettings({ endOnAllAnswered: false })
     // Join caller
     const joinRes = await request("/games/pilot-phone", {
       method: "POST",
@@ -735,6 +778,8 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       inviteCode: string
     }>(createRes)
     const game = Registry.getInstance().getGameById(gameId)!
+    // This scenario advances manually and submits a second vote in the same epoch.
+    game.updateSettings({ endOnAllAnswered: false })
     // Join phone participant
     const joinRes = await request("/games/pilot-phone", {
       method: "POST",

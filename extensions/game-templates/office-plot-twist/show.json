@@ -22,7 +22,7 @@
     },
     "showTheme": {
       "id": "office-plot-twist-atelier",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "overrides": {}
     }
   },
@@ -69,6 +69,7 @@
       "key": "r1-intro",
       "kind": "transition",
       "title": "Round 1",
+      "round": 1,
       "advance": "manual",
       "durationMs": 900,
       "description": "The Big Pitch"
@@ -299,6 +300,7 @@
       "key": "r2-intro",
       "kind": "transition",
       "title": "Round 2",
+      "round": 2,
       "advance": "manual",
       "durationMs": 900,
       "description": "Snack Attack"
@@ -529,6 +531,7 @@
       "key": "r3-intro",
       "kind": "transition",
       "title": "Round 3",
+      "round": 3,
       "advance": "manual",
       "durationMs": 900,
       "description": "The Big Reveal"

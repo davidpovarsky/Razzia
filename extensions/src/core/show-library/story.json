@@ -1,0 +1,501 @@
+{
+  "format": "Tadazz content handover (neutral schema; map into current supported template/import format)",
+  "version": "1.0",
+  "catalogueTitle": "Story Builder",
+  "subtitle": "Expect the Unexpected!",
+  "description": "Choose unlikely characters, strange worlds and hilarious twists to create two stories together.",
+  "preparation": "None; no personalisation required.",
+  "suggestedDurationMinutes": {
+    "min": 15,
+    "max": 20,
+    "note": "Estimate for a host-led event including storytelling; test actual timing before publishing metadata."
+  },
+  "mode": "unscored audience-choice survey / picture voting",
+  "votingSeconds": 20,
+  "coverImageCandidates": [
+    "images/r1-q1-a1.webp",
+    "images/r1-q2-a1.webp",
+    "images/r1-q4-a4.webp",
+    "images/r2-q3-a5.webp"
+  ],
+  "copy": {
+    "welcome": "The story starts with you!",
+    "howToPlay": [
+      "Vote for your favourite picture using the number shown.",
+      "The most popular choice becomes part of your story.",
+      "After five choices, invent a story using all five winning pictures."
+    ],
+    "recapTitle": "Your story starts here!",
+    "recapPrompt": "Use all five winning choices to tell the funniest story you can.",
+    "finaleTitle": "Two unforgettable stories. One brilliant audience!",
+    "finaleSubtitle": "Thanks for creating worlds together!"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "title": "The Day Everything Went Wrong",
+      "setup": "It was supposed to be a perfectly ordinary day. Unfortunately, nobody told the universe.",
+      "storyPrompt": "Every winning picture must appear in your story. Make the connections as surprising and funny as possible.",
+      "questions": [
+        {
+          "id": "r1-q1",
+          "storyRole": "Main Character",
+          "prompt": "Who is our main character?",
+          "type": "picture-survey",
+          "seconds": 20,
+          "scored": false,
+          "options": [
+            {
+              "id": "r1-q1-a1",
+              "number": 1,
+              "label": "Overconfident inventor",
+              "image": "images/r1-q1-a1.webp",
+              "alt": "An inventor proudly posing beside a tiny brass machine."
+            },
+            {
+              "id": "r1-q1-a2",
+              "number": 2,
+              "label": "Unflappable grandmother",
+              "image": "images/r1-q1-a2.webp",
+              "alt": "A smiling, composed elderly woman with folded arms in a kitchen."
+            },
+            {
+              "id": "r1-q1-a3",
+              "number": 3,
+              "label": "Rushed delivery driver",
+              "image": "images/r1-q1-a3.webp",
+              "alt": "A delivery driver struggling to balance a stack of parcels."
+            },
+            {
+              "id": "r1-q1-a4",
+              "number": 4,
+              "label": "Overprepared explorer",
+              "image": "images/r1-q1-a4.webp",
+              "alt": "An explorer carrying an enormous backpack and expedition supplies."
+            },
+            {
+              "id": "r1-q1-a5",
+              "number": 5,
+              "label": "Reluctant volunteer",
+              "image": "images/r1-q1-a5.webp",
+              "alt": "A hesitant volunteer holding a clipboard."
+            }
+          ]
+        },
+        {
+          "id": "r1-q2",
+          "storyRole": "Second Character",
+          "prompt": "Who joins the adventure?",
+          "type": "picture-survey",
+          "seconds": 20,
+          "scored": false,
+          "options": [
+            {
+              "id": "r1-q2-a1",
+              "number": 1,
+              "label": "Bossy goose",
+              "image": "images/r1-q2-a1.webp",
+              "alt": "A proud white goose with an imperious expression."
+            },
+            {
+              "id": "r1-q2-a2",
+              "number": 2,
+              "label": "Know-it-all robot",
+              "image": "images/r1-q2-a2.webp",
+              "alt": "A tiny teal and brass robot pointing a mechanical finger."
+            },
+            {
+              "id": "r1-q2-a3",
+              "number": 3,
+              "label": "Sleepy cat",
+              "image": "images/r1-q2-a3.webp",
+              "alt": "An orange cat sprawled on a cushion."
+            },
+            {
+              "id": "r1-q2-a4",
+              "number": 4,
+              "label": "Confused magician",
+              "image": "images/r1-q2-a4.webp",
+              "alt": "A puzzled stage magician holding a hat and a long scroll."
+            },
+            {
+              "id": "r1-q2-a5",
+              "number": 5,
+              "label": "Dramatic goat",
+              "image": "images/r1-q2-a5.webp",
+              "alt": "A goat posing majestically on a mountain rock."
+            }
+          ]
+        },
+        {
+          "id": "r1-q3",
+          "storyRole": "Era",
+          "prompt": "When does it happen?",
+          "type": "picture-survey",
+          "seconds": 20,
+          "scored": false,
+          "options": [
+            {
+              "id": "r1-q3-a1",
+              "number": 1,
+              "label": "Ancient Egypt",
+              "image": "images/r1-q3-a1.webp",
+              "alt": "An imagined Nile-side palace garden with palm trees, a sailboat and golden Egyptian pyramids."
+            },
+            {
+              "id": "r1-q3-a2",
+              "number": 2,
+              "label": "Medieval times",
+              "image": "images/r1-q3-a2.webp",
+              "alt": "A market courtyard in front of a medieval castle."
+            },
+            {
+              "id": "r1-q3-a3",
+              "number": 3,
+              "label": "1920s",
+              "image": "images/r1-q3-a3.webp",
+              "alt": "An old-fashioned motorcar on an Art Deco city street."
+            },
+            {
+              "id": "r1-q3-a4",
+              "number": 4,
+              "label": "Present day",
+              "image": "images/r1-q3-a4.webp",
+              "alt": "A contemporary pedestrian street with bikes and flower displays."
+            },
+            {
+              "id": "r1-q3-a5",
+              "number": 5,
+              "label": "Distant future",
+              "image": "images/r1-q3-a5.webp",
+              "alt": "A futuristic city with bright towers and floating transport."
+            }
+          ]
+        },
+        {
+          "id": "r1-q4",
+          "storyRole": "Crisis",
+          "prompt": "What suddenly goes wrong?",
+          "type": "picture-survey",
+          "seconds": 20,
+          "scored": false,
+          "options": [
+            {
+              "id": "r1-q4-a1",
+              "number": 1,
+              "label": "Everything starts floating",
+              "image": "images/r1-q4-a1.webp",
+              "alt": "Books, fruit, a chair and teacups float over a town square."
+            },
+            {
+              "id": "r1-q4-a2",
+              "number": 2,
+              "label": "A giant cake rolls away",
+              "image": "images/r1-q4-a2.webp",
+              "alt": "An enormous decorated cake on a wheeled trolley rolls down a cobbled street."
+            },
+            {
+              "id": "r1-q4-a3",
+              "number": 3,
+              "label": "Every door leads to the same room",
+              "image": "images/r1-q4-a3.webp",
+              "alt": "Multiple colorful doors open toward a single cozy armchair."
+            },
+            {
+              "id": "r1-q4-a4",
+              "number": 4,
+              "label": "It rains rubber ducks",
+              "image": "images/r1-q4-a4.webp",
+              "alt": "Yellow rubber ducks rain over a town square."
+            },
+            {
+              "id": "r1-q4-a5",
+              "number": 5,
+              "label": "The whole town falls asleep",
+              "image": "images/r1-q4-a5.webp",
+              "alt": "Three people peacefully fall asleep on a town bench."
+            }
+          ]
+        },
+        {
+          "id": "r1-q5",
+          "storyRole": "Ending",
+          "prompt": "How does the story end?",
+          "type": "picture-survey",
+          "seconds": 20,
+          "scored": false,
+          "options": [
+            {
+              "id": "r1-q5-a1",
+              "number": 1,
+              "label": "They receive an undeserved trophy",
+              "image": "images/r1-q5-a1.webp",
+              "alt": "A baffled person gestures toward an oversized golden trophy."
+            },
+            {
+              "id": "r1-q5-a2",
+              "number": 2,
+              "label": "A holiday is named after them",
+              "image": "images/r1-q5-a2.webp",
+              "alt": "A festive town square with bunting, happy people and balloons."
+            },
+            {
+              "id": "r1-q5-a3",
+              "number": 3,
+              "label": "They accidentally become royalty",
+              "image": "images/r1-q5-a3.webp",
+              "alt": "A surprised person wears an enormous royal crown and red velvet cape."
+            },
+            {
+              "id": "r1-q5-a4",
+              "number": 4,
+              "label": "They open a ridiculous business",
+              "image": "images/r1-q5-a4.webp",
+              "alt": "A storefront displays impossible umbrellas, teacup hats and slippers with propellers."
+            },
+            {
+              "id": "r1-q5-a5",
+              "number": 5,
+              "label": "It was all a surprise party",
+              "image": "images/r1-q5-a5.webp",
+              "alt": "An astonished guest is welcomed by friends and family at a party."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "title": "The Great Delivery Mix-Up",
+      "setup": "A mysterious parcel has arrived at completely the wrong address. Opening it turns out to be a spectacularly bad idea.",
+      "storyPrompt": "Every winning picture must appear in your story. Make the connections as surprising and funny as possible.",
+      "questions": [
+        {
+          "id": "r2-q1",
+          "storyRole": "Main Character",
+          "prompt": "Who receives the parcel?",
+          "type": "picture-survey",
+          "seconds": 20,
+          "scored": false,
+          "options": [
+            {
+              "id": "r2-q1-a1",
+              "number": 1,
+              "label": "Amateur detective",
+              "image": "images/r2-q1-a1.webp",
+              "alt": "A detective examines a sealed envelope through a magnifying glass."
+            },
+            {
+              "id": "r2-q1-a2",
+              "number": 2,
+              "label": "Forgetful professor",
+              "image": "images/r2-q1-a2.webp",
+              "alt": "A professor holds a notebook and has a second pair of spectacles on his head."
+            },
+            {
+              "id": "r2-q1-a3",
+              "number": 3,
+              "label": "Enthusiastic baker",
+              "image": "images/r2-q1-a3.webp",
+              "alt": "A cheerful baker holds a tray of fresh rolls."
+            },
+            {
+              "id": "r2-q1-a4",
+              "number": 4,
+              "label": "Overexcited party planner",
+              "image": "images/r2-q1-a4.webp",
+              "alt": "A smiling party planner holds balloons and ribbon."
+            },
+            {
+              "id": "r2-q1-a5",
+              "number": 5,
+              "label": "Grandpa in a hurry",
+              "image": "images/r2-q1-a5.webp",
+              "alt": "A grandfather checks his wristwatch while holding a shopping bag."
+            }
+          ]
+        },
+        {
+          "id": "r2-q2",
+          "storyRole": "Second Character",
+          "prompt": "Who tries to help?",
+          "type": "picture-survey",
+          "seconds": 20,
+          "scored": false,
+          "options": [
+            {
+              "id": "r2-q2-a1",
+              "number": 1,
+              "label": "Messenger pigeon",
+              "image": "images/r2-q2-a1.webp",
+              "alt": "A pigeon carries a tiny envelope on its leg."
+            },
+            {
+              "id": "r2-q2-a2",
+              "number": 2,
+              "label": "Dog in a bow tie",
+              "image": "images/r2-q2-a2.webp",
+              "alt": "A proud terrier wearing a navy bow tie."
+            },
+            {
+              "id": "r2-q2-a3",
+              "number": 3,
+              "label": "Shy giant",
+              "image": "images/r2-q2-a3.webp",
+              "alt": "A bashful giant crouches beside a small cottage."
+            },
+            {
+              "id": "r2-q2-a4",
+              "number": 4,
+              "label": "Wind-up penguin",
+              "image": "images/r2-q2-a4.webp",
+              "alt": "A vintage mechanical toy penguin with a winding key."
+            },
+            {
+              "id": "r2-q2-a5",
+              "number": 5,
+              "label": "Very serious security guard",
+              "image": "images/r2-q2-a5.webp",
+              "alt": "A uniformed guard crosses his arms with a stern expression."
+            }
+          ]
+        },
+        {
+          "id": "r2-q3",
+          "storyRole": "Era",
+          "prompt": "When does it happen?",
+          "type": "picture-survey",
+          "seconds": 20,
+          "scored": false,
+          "options": [
+            {
+              "id": "r2-q3-a1",
+              "number": 1,
+              "label": "Fairytale times",
+              "image": "images/r2-q3-a1.webp",
+              "alt": "An enchanting village of flower-covered cottages beside a stream, with a fanciful castle on a green hill."
+            },
+            {
+              "id": "r2-q3-a2",
+              "number": 2,
+              "label": "Age of sail",
+              "image": "images/r2-q3-a2.webp",
+              "alt": "A wooden sailing ship is moored at a historical port."
+            },
+            {
+              "id": "r2-q3-a3",
+              "number": 3,
+              "label": "Age of steam",
+              "image": "images/r2-q3-a3.webp",
+              "alt": "A steam locomotive stands at a vintage station."
+            },
+            {
+              "id": "r2-q3-a4",
+              "number": 4,
+              "label": "1980s",
+              "image": "images/r2-q3-a4.webp",
+              "alt": "A cassette player, corded telephone and colorful retro decor."
+            },
+            {
+              "id": "r2-q3-a5",
+              "number": 5,
+              "label": "Moon colony in 3026",
+              "image": "images/r2-q3-a5.webp",
+              "alt": "Glass domes and lunar explorers on the moon with Earth above."
+            }
+          ]
+        },
+        {
+          "id": "r2-q4",
+          "storyRole": "Crisis",
+          "prompt": "What goes wrong?",
+          "type": "picture-survey",
+          "seconds": 20,
+          "scored": false,
+          "options": [
+            {
+              "id": "r2-q4-a1",
+              "number": 1,
+              "label": "The parcel keeps multiplying",
+              "image": "images/r2-q4-a1.webp",
+              "alt": "Identical parcels multiply magically in a hallway."
+            },
+            {
+              "id": "r2-q4-a2",
+              "number": 2,
+              "label": "Every sign points the wrong way",
+              "image": "images/r2-q4-a2.webp",
+              "alt": "A field of direction signs with conflicting arrows."
+            },
+            {
+              "id": "r2-q4-a3",
+              "number": 3,
+              "label": "The map keeps changing",
+              "image": "images/r2-q4-a3.webp",
+              "alt": "Glowing paths shift across an unfolded paper map."
+            },
+            {
+              "id": "r2-q4-a4",
+              "number": 4,
+              "label": "The parcel grows legs",
+              "image": "images/r2-q4-a4.webp",
+              "alt": "A cardboard box runs across the floor on small mechanical legs."
+            },
+            {
+              "id": "r2-q4-a5",
+              "number": 5,
+              "label": "A tornado of packing paper appears",
+              "image": "images/r2-q4-a5.webp",
+              "alt": "A harmless whirl of brown packing paper floats in a storeroom."
+            }
+          ]
+        },
+        {
+          "id": "r2-q5",
+          "storyRole": "Ending",
+          "prompt": "What is the surprising ending?",
+          "type": "picture-survey",
+          "seconds": 20,
+          "scored": false,
+          "options": [
+            {
+              "id": "r2-q5-a1",
+              "number": 1,
+              "label": "A chicken was the real recipient",
+              "image": "images/r2-q5-a1.webp",
+              "alt": "A proud white hen stands beside a parcel on a doorstep."
+            },
+            {
+              "id": "r2-q5-a2",
+              "number": 2,
+              "label": "The parcel contained one sock",
+              "image": "images/r2-q5-a2.webp",
+              "alt": "An open parcel contains packing paper and a single striped sock."
+            },
+            {
+              "id": "r2-q5-a3",
+              "number": 3,
+              "label": "They start an impossible delivery service",
+              "image": "images/r2-q5-a3.webp",
+              "alt": "A courier poses beside a cargo bike carrying a huge parcel and upside-down chair."
+            },
+            {
+              "id": "r2-q5-a4",
+              "number": 4,
+              "label": "They discover a tiny world inside",
+              "image": "images/r2-q5-a4.webp",
+              "alt": "A miniature village and mountain landscape are inside an open cardboard box."
+            },
+            {
+              "id": "r2-q5-a5",
+              "number": 5,
+              "label": "The parcel comes back the next morning",
+              "image": "images/r2-q5-a5.webp",
+              "alt": "A parcel sits on a doorstep at dawn with little looping footprints."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

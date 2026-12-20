@@ -1,6 +1,7 @@
 import { hostFooterCount } from "./tadazz-show/host-footer-count"
 import { useRoomJoin } from "@razzia/extensions/presentation/room-join"
 import { RoomFooter } from "./tadazz-show/RoomJoinLine"
+import { readPublicLobbyDirectory } from "./tadazz-show/lobby-directory"
 import { useTadazzRawStatus } from "./tadazz-show/raw-status-context"
 import { PlayerAnswerProvider } from "./player-answer-provider"
 import { NativePublicContent } from "./tadazz-show/NativePublicContent"
@@ -168,8 +169,13 @@ const GameWrapperView = ({
   const usesCinematicStage = cinematicSurface && usesTadazzCanvas
 
   const nativeAudience = !usesCinematicStage && effectiveRole !== "player"
+  const nativeLobby =
+    extensionState?.gameId === roomId
+      ? readPublicLobbyDirectory(extensionState?.extras.lobbyFullShow)
+      : undefined
   const nativeFooter =
     nativeAudience &&
+    nativeLobby?.showConnectionStrip !== false &&
     Boolean(statusName) &&
     statusName !== STATUS.SHOW_ROOM &&
     statusName !== STATUS.FINISHED
@@ -465,15 +471,16 @@ const GameWrapperView = ({
     extensionState &&
     platformOpening &&
     effectiveRole !== "player" &&
-    (platformOpening.stage === "standby" ||
-      (platformOpening.stage === "opening" && !atelierLaunch))
+    (platformOpening.stage === "standby" || platformOpening.stage === "opening")
   ) {
     return withPlayerAnswerOwner(
       <ExtensionStateProvider value={extensionState}>
         <ViewRoleContext.Provider value={effectiveRole}>
           <PlatformGameOpening
             launch={platformOpening}
-            atelierStandby={atelierLaunch}
+            atelierStandby={
+              atelierLaunch && platformOpening.stage === "standby"
+            }
             extensionState={extensionState}
             manager={Boolean(manager)}
             isHostPresenting={isHostPresenting}
@@ -487,7 +494,15 @@ const GameWrapperView = ({
 
   if (usesCinematicStage) {
     return withPlayerAnswerOwner(
-      <PlatformGameClosing extensionState={extensionState} role={effectiveRole}>
+      <PlatformGameClosing
+        extensionState={extensionState}
+        themeId={theme.definition.id}
+        themeVersion={theme.definition.version}
+        legacyFinished={
+          statusName === STATUS.FINISHED || statusName === STATUS.SUMMARY
+        }
+        role={effectiveRole}
+      >
         <ShowThemeRenderer
           envelope={extensionState}
           role={effectiveRole}
@@ -520,7 +535,13 @@ const GameWrapperView = ({
   }
 
   return withPlayerAnswerOwner(
-    <PlatformGameClosing extensionState={extensionState} role={effectiveRole}>
+    <PlatformGameClosing
+      extensionState={extensionState}
+      legacyFinished={
+        statusName === STATUS.FINISHED || statusName === STATUS.SUMMARY
+      }
+      role={effectiveRole}
+    >
       <NativeGameFrame
         onRoot={() => undefined}
         theme={theme}
@@ -619,6 +640,8 @@ const GameWrapperView = ({
                     hostPresence,
                   )}
                   stageJoin={nativeJoin}
+                  theme={theme.definition.tokens}
+                  recentPlayers={nativeLobby?.recentPlayers}
                   connected={counts?.connected ?? totalPlayers ?? 0}
                   answered={counts?.answered ?? 0}
                   voting={

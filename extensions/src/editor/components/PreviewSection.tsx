@@ -36,7 +36,10 @@ export const PreviewSection = ({
     <div className="flex flex-col gap-4 rounded-xl bg-neutral-900 p-6 text-white shadow-inner">
       <h2 className="text-center text-2xl font-bold">{currentQuestionTitle}</h2>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div
+        className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+        data-stage-answer-group=""
+      >
         {currentQuestionAnswers.map((ans, idx) => {
           const visual = currentPerQuestion?.answerVisuals?.find(
             (v) => v.answerIndex === idx,

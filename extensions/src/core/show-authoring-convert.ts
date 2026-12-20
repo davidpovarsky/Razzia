@@ -212,6 +212,9 @@ export function authoredShowToNativeBundleDraft(
             kind: "transition",
             title: card.title,
             description: card.description,
+            ...(card.birthday ? { birthday: card.birthday } : {}),
+            ...(card.perfectPair ? { perfectPair: card.perfectPair } : {}),
+            ...(card.round === undefined ? {} : { round: card.round }),
             durationMs: card.durationMs,
             advance: card.advance,
             ...sceneAppearance,
@@ -224,6 +227,8 @@ export function authoredShowToNativeBundleDraft(
             id: sceneId,
             kind: "animation",
             preset: card.preset,
+            ...(card.subtitle !== undefined ? { subtitle: card.subtitle } : {}),
+            ...(card.storyRoles ? { storyRoles: card.storyRoles } : {}),
             round: card.round,
             title: card.title,
             durationMs: card.durationMs,
@@ -402,6 +407,7 @@ export function authoredShowToNativeBundleDraft(
             kind: "opening",
             title: card.title,
             subtitle: card.subtitle,
+            ...(card.birthday ? { birthday: card.birthday } : {}),
             mediaUrl: card.mediaUrl,
             ...(card.mediaType
               ? {
@@ -971,6 +977,9 @@ export function nativeBundleToAuthoredShow(
             kind: "transition",
             title: scene.title,
             description: scene.description,
+            ...(scene.birthday ? { birthday: scene.birthday } : {}),
+            ...(scene.perfectPair ? { perfectPair: scene.perfectPair } : {}),
+            ...(scene.round === undefined ? {} : { round: scene.round }),
             durationMs: scene.durationMs,
             advance: scene.advance,
             ...sceneAppearance,
@@ -983,6 +992,10 @@ export function nativeBundleToAuthoredShow(
             key: sKey,
             kind: "animation",
             preset: scene.preset,
+            ...(scene.subtitle !== undefined
+              ? { subtitle: scene.subtitle }
+              : {}),
+            ...(scene.storyRoles ? { storyRoles: scene.storyRoles } : {}),
             round: scene.round,
             title: scene.title,
             durationMs: scene.durationMs,
@@ -1161,6 +1174,7 @@ export function nativeBundleToAuthoredShow(
             kind: "opening",
             title: scene.title,
             subtitle: scene.subtitle,
+            ...(scene.birthday ? { birthday: scene.birthday } : {}),
             mediaUrl: scene.mediaUrl,
             ...(scene.mediaType
               ? {

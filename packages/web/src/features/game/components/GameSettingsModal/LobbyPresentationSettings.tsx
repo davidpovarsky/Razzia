@@ -45,6 +45,36 @@ export default function LobbyPresentationSettings({
         {t("extensions:lobbyJoin.title")}
       </legend>
       <label className="grid gap-1">
+        {t("extensions:lobbyJoin.lobbyTitle", "Join screen title")}
+        <input
+          className={inputClass}
+          dir="auto"
+          maxLength={120}
+          value={value.lobbyTitle ?? ""}
+          onChange={(event) =>
+            change({ lobbyTitle: event.currentTarget.value })
+          }
+        />
+      </label>
+      <label className="grid gap-1">
+        {t("extensions:lobbyJoin.instructions", "Join instructions")}
+        <textarea
+          className="border-input bg-background min-h-20 rounded-md border p-2 text-sm"
+          dir="auto"
+          maxLength={4007}
+          defaultValue={value.instructions?.join("\n")}
+          onChange={(event) =>
+            change({
+              instructions: event.currentTarget.value
+                .split("\n")
+                .map((line) => line.trim().slice(0, 500))
+                .filter(Boolean)
+                .slice(0, 8),
+            })
+          }
+        />
+      </label>
+      <label className="grid gap-1">
         {t("extensions:lobbyJoin.channels")}
         <select
           className={inputClass}
@@ -202,6 +232,33 @@ export default function LobbyPresentationSettings({
           </option>
         </select>
       </label>
+      <label className="flex items-center gap-2">
+        <input
+          type="checkbox"
+          checked={value.showConnectionStrip !== false}
+          onChange={(event) =>
+            change({ showConnectionStrip: event.currentTarget.checked })
+          }
+        />
+        {t("extensions:lobbyJoin.showConnectionStrip", "Show connection strip")}
+      </label>
+      {value.showConnectionStrip !== false &&
+        value.playerDisplay &&
+        value.playerDisplay !== "hidden" && (
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={value.showRecentPlayers === true}
+              onChange={(event) =>
+                change({ showRecentPlayers: event.currentTarget.checked })
+              }
+            />
+            {t(
+              "extensions:lobbyJoin.showRecentPlayers",
+              "Show recent players in the strip",
+            )}
+          </label>
+        )}
       {value.playerDisplay !== undefined &&
         value.playerDisplay !== "hidden" && (
           <label className="flex items-center gap-2">

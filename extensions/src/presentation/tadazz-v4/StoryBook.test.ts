@@ -35,31 +35,74 @@ describe("Creating Worlds native scene contract", () => {
       ])
     }
   })
-  it("retains ten surveys, original keys, automatic opening and separate rounds", () => {
+  it("retains ten surveys, approved keys, held opening and separate rounds", () => {
     const show = getPublicDemo("story")?.show
     expect(
       show?.cards.filter((c) => c.kind === "survey").map((c) => c.key),
     ).toEqual([
-      "hero",
-      "world",
-      "mission",
-      "tool",
-      "obstacle",
-      "helper",
-      "solution",
-      "surprise",
-      "discovery",
-      "ending",
+      ...Array.from(
+        { length: 10 },
+        (_, i) => "r" + (1 + Math.floor(i / 5)) + "-q" + (1 + (i % 5)),
+      ),
     ])
     expect(show?.cards[0]).toMatchObject({
-      advance: "auto",
-      durationMs: 4000,
+      advance: "manual",
+      durationMs: 8000,
       title: show?.title,
     })
     expect(show?.defaults.showTheme).toMatchObject({
       id: "story-builder",
-      version: "1.2.0",
+      version: "1.3.0",
     })
+  })
+  it("renders the classic book with editable event copy and all five authored photos", () => {
+    const opening = renderToStaticMarkup(
+      createElement(StoryBook, {
+        scene: "grand-opening",
+        screen: 1,
+        photoEdition: true,
+        data: { title: "Winter evening", subtitle: "" },
+      }),
+    )
+    expect(opening).toContain(screens[0].url)
+    expect(opening).toContain("Winter evening")
+    expect(opening).not.toContain("Let the story begin")
+    const answers = Array.from({ length: 5 }, (_, i) => ({
+      title: `Photo ${i}`,
+      imageUrl: `/media/custom-${i}.jpg`,
+      display: "both" as const,
+    }))
+    const panel = renderToStaticMarkup(
+      createElement(StoryBook, {
+        scene: "countdown",
+        screen: 3,
+        photoEdition: true,
+        data: { question: "Which one?", answers, remainingSeconds: 17 },
+      }),
+    )
+    expect(panel).toContain(screens[2].url)
+    expect(panel).toContain("0:17")
+    for (const answer of answers) {
+      expect(panel).toContain(answer.title)
+      expect(panel).toContain(answer.imageUrl)
+    }
+  })
+  it("keeps the authored second round on a reconstructed photo winner", () => {
+    const html = renderToStaticMarkup(
+      createElement(StoryBook, {
+        scene: "top-pick",
+        screen: 6,
+        photoEdition: true,
+        data: {
+          round: 1,
+          storyWinnerRound: 2,
+          answers: [{ title: "Right choice" }],
+          counts: [1],
+        },
+      }),
+    )
+    expect(html).toContain("ROUND 2")
+    expect(html).toContain("Right choice")
   })
   it("preserves answer media and supports more than four choices", () => {
     const answers = Array.from({ length: 6 }, (_, i) => ({

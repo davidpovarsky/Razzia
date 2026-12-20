@@ -49,8 +49,9 @@ describe("shared Family winner presentation", () => {
     expect(html).toContain('data-model="rotating-gold-cup"')
     expect(html.match(/data-winner-star-art="faceted-svg"/g)).toHaveLength(4)
     expect(html.match(/class="fm-stars-illustration"/g)).toHaveLength(4)
-    expect(html.match(/class="fm-winner-confetti"/g)).toHaveLength(72)
-    expect(html.match(/class="fm-trophy-spark"/g)).toHaveLength(28)
+    expect(html.match(/data-model="rotating-gold-cup"/g)).toHaveLength(1)
+    expect(html.match(/data-winner-confetti=""/g)).toHaveLength(1)
+    expect(html).not.toContain('class="fm-winner-confetti"')
     expect(
       html.match(/class="fm-winner-spotlight fm-winner-spotlight-/g),
     ).toHaveLength(2)
@@ -74,10 +75,12 @@ describe("shared Family winner presentation", () => {
     expect(paused).toContain("fm-winner-active")
     expect(paused.match(/data-winner-star-art="faceted-svg"/g)).toHaveLength(4)
     expect(
-      paused.replaceAll(
-        'data-winner-paused="true"',
-        'data-winner-paused="false"',
-      ),
+      paused
+        .replaceAll('data-winner-paused="true"', 'data-winner-paused="false"')
+        .replaceAll(
+          'data-celebration-paused="true"',
+          'data-celebration-paused="false"',
+        ),
     ).toBe(active)
   })
 
@@ -91,7 +94,8 @@ describe("shared Family winner presentation", () => {
     expect(html).not.toContain("fm-winner-active")
     expect(html).not.toContain("fm-winner-stars")
     expect(html).not.toContain("fm-winner-celebration")
-    expect(html).not.toContain("fm-trophy-spark")
+    expect(html).not.toContain("data-winner-confetti")
+    expect(html).not.toContain("rotating-gold-cup")
     expect(html).not.toContain("fm-champion-score")
     expect(html).not.toContain("יהודה שטרלינג")
   })

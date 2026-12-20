@@ -159,6 +159,7 @@ class Game {
   private readonly isCreatingWorldsShow: boolean
   private readonly hasMixedThemes: boolean
   private readonly presentationLaunch: PresentationLaunch | null
+  private completedAuthoredOutro = false
   private readonly temporaryGuestsAllowed: boolean
   private lastCompletedDistribution: RevealDistributionSnapshot | null = null
   private managerGraceTimer: NodeJS.Timeout | null = null
@@ -378,8 +379,11 @@ class Game {
           this.round.showCompletedQuestionResults(qIdx)
           this.syncExtensionStatus(STATUS.SHOW_RESPONSES)
         },
-        onFinish: (authoredClosingStartedAt) => {
-          this.presentationLaunch?.close(authoredClosingStartedAt)
+        onFinish: (authoredClosingStartedAt, alreadyPresentedOutro = false) => {
+          this.completedAuthoredOutro = alreadyPresentedOutro
+          if (!alreadyPresentedOutro) {
+            this.presentationLaunch?.close(authoredClosingStartedAt)
+          }
           this.round.finish()
         },
         onBroadcastState: () => this.broadcastExtensionState(),
@@ -437,6 +441,7 @@ class Game {
       onAnswerTimerChanged: (timer) => this.refreshAnswerTimerStatus(timer),
       send: this.sendStatus.bind(this),
       onNewQuestion: () => {
+        this.completedAuthoredOutro = false
         this.presentationLaunch?.resumeRunning()
         this.recordActivityStarted()
         this.playerStatus.clear()
@@ -457,7 +462,9 @@ class Game {
           : saveResult(savedResult)
       },
       onGameFinished: () => {
-        this.presentationLaunch?.close()
+        if (!this.completedAuthoredOutro) {
+          this.presentationLaunch?.close()
+        }
         this.syncRoomLaunchOwnership()
         this.recordActivityEnded("none")
       },

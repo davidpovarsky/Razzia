@@ -1,0 +1,307 @@
+.pp-motion {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff6dc;
+  background: #103c2e;
+  font-family: var(--show-theme-font, "Rubik Variable", Rubik, sans-serif);
+  text-shadow: 0 2px 12px #071b12;
+}
+
+.pp-motion__copy {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  inset: 25% 10% 22% 40%;
+  text-align: center;
+  animation: pp-motion-rise 550ms both;
+}
+
+.pp-motion__title,
+.pp-motion__subtitle {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  overflow: hidden;
+  font: 650 88px/1.12
+    var(--show-theme-font, "Rubik Variable", Rubik, sans-serif);
+}
+
+.pp-motion__title {
+  max-block-size: 230px;
+}
+.pp-motion__subtitle {
+  font-size: 42px;
+  font-weight: 450;
+  max-block-size: 168px;
+}
+.pp-motion__title,
+.pp-motion__subtitle,
+.pp-podium__heading h2 {
+  margin: 0;
+}
+
+.pp-motion[data-perfect-pair-scene="opening"] .pp-motion__copy {
+  inset: 18% 32% 51%;
+  color: #15382c;
+  text-shadow: 0 1px 10px #fff2cf;
+  gap: 12px;
+  animation-delay: 2.5s;
+}
+
+.pp-motion[data-perfect-pair-scene="opening"] .pp-motion__title {
+  font-size: 68px;
+}
+.pp-motion[data-perfect-pair-scene="opening"] .pp-motion__subtitle {
+  font-size: 34px;
+}
+
+.pp-motion[data-perfect-pair-scene="round"] .pp-motion__copy {
+  animation-delay: 1.5s;
+}
+
+.pp-motion[data-perfect-pair-scene="tribute"] .pp-motion__copy {
+  inset: 23% 25% 22%;
+  animation-delay: 600ms;
+}
+
+.pp-motion[data-has-photo] .pp-motion__copy {
+  inset-block: 18% 16%;
+}
+
+.pp-motion__photo {
+  display: block;
+  inline-size: min(55%, 400px);
+  max-block-size: 280px;
+  min-block-size: 0;
+  object-fit: contain;
+  background: #f8f2e4;
+  border: 6px solid #dcba78;
+  border-radius: 26px;
+}
+
+.pp-podium__heading {
+  position: absolute;
+  inset: 6% 22% auto;
+  max-height: 18%;
+  font-size: 66px;
+  text-align: center;
+}
+
+.pp-podium__entry {
+  position: absolute;
+  --rank-x: 50%;
+  --rank-y: 73%;
+  --name-bottom: 55%;
+  --delay: 4300ms;
+  inset: 0;
+  text-align: center;
+  pointer-events: none;
+  animation: pp-motion-rise 360ms var(--delay) both;
+}
+
+.pp-podium__entry[data-rank="2"] {
+  --rank-x: 23%;
+  --rank-y: 76%;
+  --name-bottom: 61%;
+  --delay: 3900ms;
+}
+
+.pp-podium__entry[data-rank="3"] {
+  --rank-x: 76%;
+  --rank-y: 81%;
+  --name-bottom: 67%;
+  --delay: 3500ms;
+}
+
+.pp-podium__rank,
+.pp-podium__score,
+.pp-podium__name {
+  position: absolute;
+  left: var(--rank-x);
+  transform: translateX(-50%);
+}
+
+.pp-podium__rank {
+  top: var(--rank-y);
+  transform: translate(-50%, -50%);
+  color: #103c2e;
+  font-size: 62px;
+  font-weight: 650;
+  text-shadow: 0 1px 4px #fff2cb;
+}
+
+.pp-podium__score {
+  bottom: calc(100% - var(--name-bottom));
+  font-size: 39px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-podium__name {
+  bottom: calc(106% - var(--name-bottom));
+  width: 24%;
+  max-height: 115px;
+  font-size: 50px;
+}
+
+.pp-motion[data-paused] :is(.pp-motion__copy, .pp-podium__entry),
+[data-scene-paused="true"] .pp-motion :is(.pp-motion__copy, .pp-podium__entry) {
+  animation-play-state: paused;
+}
+
+.pp-motion[data-static] :is(.pp-motion__copy, .pp-podium__entry),
+[data-reduced-motion="true"]
+  .pp-motion
+  :is(.pp-motion__copy, .pp-podium__entry) {
+  animation: none;
+}
+
+.tdz-scored-winner[data-perfect-pair-winner] {
+  background: #103c2e;
+}
+
+.tdz-scored-winner[data-perfect-pair-winner]::before {
+  background: none;
+}
+
+.tdz-scored-winner[data-perfect-pair-winner] .tdz-winner-trophy {
+  position: absolute;
+  inset: 25% auto 25% 12%;
+  width: 35%;
+  height: 50%;
+}
+
+.tdz-scored-winner[data-perfect-pair-winner] .tdz-scored-winner-copy {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  inset: 20% 7% 20% 48%;
+  inline-size: auto;
+  max-inline-size: none;
+  color: #fff6dc;
+  overflow-wrap: anywhere;
+}
+
+@keyframes pp-motion-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-motion :is(.pp-motion__copy, .pp-podium__entry) {
+    animation: none;
+  }
+}
+
+.tdz-scored-winner[data-perfect-pair-winner] .tdz-scored-winner-copy h1 {
+  font-weight: 650;
+  font-size: clamp(24px, min(6.2cqw, 12cqh), 106px);
+}
+
+.tdz-scored-winner[data-perfect-pair-winner] .tdz-scored-winner-copy strong {
+  color: #103c2e;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.pp-motion__petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pp-motion__petals i {
+  position: absolute;
+  inset: -4% auto auto var(--petal-x, 8%);
+  inline-size: 16px;
+  aspect-ratio: 1.45;
+  border-radius: 70% 20%;
+  background: #f8edd0;
+  opacity: 0;
+  animation: pp-petal-fall var(--petal-duration, 11s) var(--petal-delay, 4s)
+    linear infinite;
+}
+
+.pp-motion__petals i:nth-child(2) {
+  --petal-x: 15%;
+  --petal-delay: 6s;
+  --petal-duration: 13s;
+}
+
+.pp-motion__petals i:nth-child(3) {
+  --petal-x: 20%;
+  --petal-delay: 8s;
+}
+
+.pp-motion__petals i:nth-child(4) {
+  --petal-x: 76%;
+  --petal-delay: 5s;
+  --petal-duration: 13s;
+}
+
+.pp-motion__petals i:nth-child(5) {
+  --petal-x: 83%;
+  --petal-delay: 9s;
+}
+
+.pp-motion__petals i:nth-child(6) {
+  --petal-x: 91%;
+  --petal-delay: 7s;
+  --petal-duration: 15s;
+}
+
+.pp-motion[data-paused] .pp-motion__petals i,
+[data-scene-paused="true"] .pp-motion__petals i {
+  animation-play-state: paused;
+}
+
+[data-reduced-motion="true"] .pp-motion__petals {
+  display: none;
+}
+
+@keyframes pp-petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  12%,
+  82% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(56px, 1080px) rotate(290deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-motion__petals {
+    display: none;
+  }
+}
+
+.pp-motion__names {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  max-block-size: 115px;
+  margin: 0;
+  font-size: 58px;
+  font-weight: 600;
+}

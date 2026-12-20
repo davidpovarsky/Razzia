@@ -1,3 +1,6 @@
+import { hasPerfectPairPodium, PerfectPairPodium } from "../perfect-pair-instructions/PerfectPairMotion"
+import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
+import { BirthdayMotionLayer } from "../celebrations/BirthdayMotion"
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { QuestBlocks } from "./CatalogueStageArt"
 import { useAnswerImageLayout } from "../answer-image-layout"
@@ -307,17 +310,14 @@ export function AnswerSlotV4({
               data-has-caption="true"
               dir="auto"
             >
-              {portrait ? (
-                <span className="answer-text-fit native-answer-text">
-                  {displayTitle}
-                </span>
-              ) : (
-                <StageFitText
-                  className="answer-text-fit"
-                  text={displayTitle}
-                  minFontSize={12}
-                />
-              )}
+              <StageFitText
+                className={
+                  portrait ? "answer-text-fit native-answer-text" : "answer-text-fit"
+                }
+                text={displayTitle}
+                sharedAnswer={portrait ? "flow" : true}
+                minFontSize={12}
+              />
             </figcaption>
           )}
         </figure>
@@ -421,6 +421,7 @@ export function FivePictureAnswersV4({
       data-answer-layout={hasImages ? "image" : "text"}
       data-count={answers.length}
       data-v4="answer-cards"
+      data-stage-answer-group=""
       data-studio-element={recap ? "results" : "answers"}
       role={canSelect || portrait ? "group" : undefined}
       tabIndex={portrait ? 0 : undefined}
@@ -696,6 +697,7 @@ export function QuestionImageV4({
         data-result={result ? "true" : "false"}
         data-studio-element="answers"
         data-v4="answer-cards"
+        data-stage-answer-group=""
         data-count={options.length}
         data-answer-layout={hasImages ? "image" : "text"}
         role={canSelect ? "group" : undefined}
@@ -757,19 +759,23 @@ export function QuestionImageV4({
                   as="span"
                   className="photo-option-label"
                   text={title}
+                  sharedAnswer
                   minFontSize={12}
                 />
               )}
-              {result && data.showPercentages !== false && (
-                <span
-                  className="photo-choice-result"
-                  data-target-percentage={Math.round(percentages[i])}
-                  dir="ltr"
-                  data-studio-element="results"
-                >
-                  {Math.round(percentages[i])}%
-                </span>
-              )}
+              <span
+                className="photo-choice-result"
+                aria-hidden={!result || data.showPercentages === false}
+                data-target-percentage={Math.round(percentages[i])}
+                dir="ltr"
+                data-studio-element="results"
+                style={{
+                  visibility:
+                    result && data.showPercentages !== false ? "visible" : "hidden",
+                }}
+              >
+                {Math.round(percentages[i])}%
+              </span>
               <ResultCardFill result={result} percentage={percentages[i]} />
               <AnswerResultBadge label={resultLabel} visible={winner} />
             </PlatformButton>
@@ -783,11 +789,32 @@ export function QuestionImageV4({
 export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
   const tx = labelsFor(data)
   const layout = useNativeStageLayout()
-  const big12 = useOptionalShowTheme()?.definition.id === "the-big-12"
+  const definition = useOptionalShowTheme()?.definition
+  const themeId = definition?.id
+  const perfectPair = isPerfectPairTheme(definition)
+  const big12 = themeId === "the-big-12"
+  const birthday = themeId === "birthday-spotlight"
   const allTeams = data.teams ?? []
+  if (perfectPair && !layout.portrait && data.revealFromRank === 3 && hasPerfectPairPodium(allTeams)) {
+    return (
+      <PerfectPairPodium
+        teams={allTeams}
+        paused={data.scenePaused}
+        title={data.title || tx.leaderboard}
+        points={tx.points}
+      />
+    )
+  }
+
+  const birthdayPodium =
+    birthday &&
+    data.revealFromRank === 3 &&
+    allTeams.some((team) => team.score > 0)
+
   const page = Math.max(0, data.page ?? 0)
-  const visibleTeams =
-    !data.revealFromRank && allTeams.length > 4
+  const visibleTeams = birthdayPodium
+    ? allTeams.slice(0, 3)
+    : !data.revealFromRank && allTeams.length > 4
       ? allTeams.slice(page * 4, (page + 1) * 4)
       : allTeams
   const rankOffset = !data.revealFromRank && allTeams.length > 4 ? page * 4 : 0
@@ -796,13 +823,20 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
     <div
       data-testid="tadazz-leaderboard-screen"
       data-studio-element="leaderboard"
-      className="is-visible"
+      className={
+        birthdayPodium ? "is-visible tdz-birthday-podium" : "is-visible"
+      }
       style={{ position: "absolute", inset: 0 }}
+      data-birthday-podium={birthdayPodium ? "" : undefined}
+      data-birthday-standings={birthday ? "" : undefined}
       data-total-entries={allTeams.length}
       data-reveal-from-rank={data.revealFromRank}
       data-big12-podium={big12 && data.revealFromRank === 3 ? "" : undefined}
     >
       <Big12StarListArt data={data} />
+      {birthdayPodium && (
+        <BirthdayMotionLayer clip="podium" paused={data.scenePaused} />
+      )}
       <header className="leader-head">
         <h2 data-studio-element="title">
           {data.title ||
@@ -812,6 +846,11 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       <div className="leader-board">
         {visibleTeams.map((team, i) => {
           const rank = rankOffset + i + 1
+          const place = birthday || perfectPair
+            ? allTeams.findIndex(
+                (candidate) => candidate.score === team.score,
+              ) + 1
+            : rank
 
           return (
             <div
@@ -820,7 +859,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
               data-id={team.id ?? String(rank)}
               data-place={rank}
             >
-              <div className="team-rank tz-rank">{id2(rank)}</div>
+              <div className="team-rank tz-rank">{id2(place)}</div>
               <div
                 className="team-icon"
                 style={
@@ -834,7 +873,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
               >
                 {team.icon || team.name[0] || ""}
               </div>
-              {big12 ? (
+              {big12 || birthday || perfectPair ? (
                 <StageFitText
                   as="div"
                   className="team-name tz-team-name"
@@ -1004,6 +1043,11 @@ export function StageSceneV4({
 
   const usePhotoLayout =
     scene === "question-image" || Boolean(data.photoLayout && showFrame)
+  const showEntranceClock =
+    (scene === "question" ||
+      scene === "picture-answers" ||
+      scene === "question-image") &&
+    (data.entranceSeconds ?? 0) > 0
 
   return (
     <>
@@ -1069,10 +1113,20 @@ export function StageSceneV4({
         </div>
       )}
       {scene === "chosen" && <VoteStatusV4 data={data} chosen />}
-      {scene === "countdown" && (
+      {(scene === "countdown" || showEntranceClock) && (
         <CountdownFloaterV4
-          data={data}
-          motionOwnsCountdownText={motionOwnsCountdownText}
+          data={
+            showEntranceClock
+              ? {
+                  ...data,
+                  seconds: data.entranceSeconds,
+                  remainingSeconds: data.entranceSeconds,
+                }
+              : data
+          }
+          motionOwnsCountdownText={
+            !showEntranceClock && motionOwnsCountdownText
+          }
         />
       )}
       {scene === "top-pick" && <TopPickV4 data={data} />}

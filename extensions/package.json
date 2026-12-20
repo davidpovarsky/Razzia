@@ -43,6 +43,7 @@
     "./presentation/show-themes/context": "./src/presentation/show-themes/context.tsx",
     "./presentation/poll-ranking": "./src/presentation/poll-ranking.ts",
     "./presentation/stage-fit": "./src/presentation/stage-fit.tsx",
+    "./presentation/scene-handoff": "./src/presentation/scene-handoff.tsx",
     "./presentation/media-completion-command": "./src/presentation/media-completion-command.ts",
     "./presentation/background/BackgroundTreatmentLayers": "./src/presentation/background/BackgroundTreatmentLayers.tsx",
     "./presentation/tadazz-show/labels": "./src/presentation/tadazz-show/labels.ts",

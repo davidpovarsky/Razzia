@@ -1,3 +1,4 @@
+import { readableTextColor } from "./text-contrast"
 import {
   themeElementStyleSchema,
   customThemeEffectSchema,
@@ -70,8 +71,12 @@ export function elementStyleCss(
             .join(";"),
         )
         .join(";")
+      const ink =
+        v.backgroundColor && v.color
+          ? readableTextColor(v.color, v.backgroundColor)
+          : v.color
       const text = [
-        v.color ? `color:${v.color}` : "",
+        ink ? `color:${ink}` : "",
         v.fontSize !== undefined ? `font-size:${v.fontSize}px` : "",
         v.fontWeight ? `font-weight:${v.fontWeight}` : "",
         v.textAlign ? `text-align:${v.textAlign}` : "",

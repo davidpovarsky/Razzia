@@ -1,7 +1,12 @@
 import {
+  birthdayPersonSchema,
+  birthdayTransitionSchema,
+} from "./birthday-scene"
+import {
   scopedThemeOverridesSchema,
   sequenceThemeAssignmentSchema,
 } from "./show-themes/selection"
+import { perfectPairTransitionSchema } from "./perfect-pair-scene"
 import { z } from "zod"
 import { gamePosterUrlSchema } from "./game-poster"
 import {
@@ -250,6 +255,9 @@ export const authoredTransitionCardSchema = z
     kind: z.literal("transition"),
     title: z.string().max(120).optional(),
     description: z.string().max(500).optional(),
+    birthday: birthdayTransitionSchema.optional(),
+    perfectPair: perfectPairTransitionSchema.optional(),
+    round: z.number().int().min(1).max(10).optional(),
     durationMs: z.number().int().min(500).max(60000).default(5000),
     advance: z.enum(SCENE_ADVANCE_MODES).default("auto"),
     background: cardBackgroundOverrideSchema.optional(),
@@ -279,6 +287,8 @@ export const authoredAnimationCardSchema = z
     kind: z.literal("animation"),
     round: z.number().int().min(1).max(10).optional(),
     preset: z.string().max(64).default("spotlight"),
+    subtitle: z.string().max(200).optional(),
+    storyRoles: z.array(z.string()).optional(),
     title: z.string().max(120).optional(),
     durationMs: z.number().int().min(500).max(60000).default(3000),
     advance: z.enum(SCENE_ADVANCE_MODES).default("auto"),
@@ -502,6 +512,7 @@ export const authoredOpeningCardSchema = z
     kind: z.literal("opening"),
     title: z.string().min(1).max(120),
     subtitle: z.string().max(200).optional(),
+    birthday: birthdayPersonSchema.optional(),
     mediaUrl: z.string().optional(),
     durationMs: z.number().int().min(500).max(300000).default(5000),
     advance: z.enum(SCENE_ADVANCE_MODES).default("auto"),

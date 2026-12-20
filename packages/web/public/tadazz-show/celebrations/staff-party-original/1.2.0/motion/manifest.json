@@ -1,0 +1,107 @@
+{
+  "theme": "staff-party-original",
+  "version": "1.2.0",
+  "source": "Owner-supplied Staff Party Out of Office Animation Implementation archive, 20 December 2026",
+  "clips": {
+    "opening": {
+      "video": {
+        "file": "01-Opening-Stationery.mp4",
+        "sha256": "ae741ff282cb288e5d1e116c7ae2ffca277dbc37a40936c401b230e5fd339d6f",
+        "bytes": 1759667
+      },
+      "poster": {
+        "file": "01-Opening-Stationery.jpg",
+        "sha256": "df3ffedc8910d4c2fe88b50c783b43b846626e8ffb25e61a12b910f9ace67f75",
+        "bytes": 164319
+      },
+      "durationSeconds": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "frameRate": "24/1",
+      "audio": false,
+      "playback": "once"
+    },
+    "round": {
+      "video": {
+        "file": "02-Round-Folder-Reveal.mp4",
+        "sha256": "ef0ba35593ad78a56bcdb6119ff6f3ba3d3a40a987a8c22381278979bf47c2bc",
+        "bytes": 1998854
+      },
+      "poster": {
+        "file": "02-Round-Folder-Reveal.jpg",
+        "sha256": "4a7a99992f11e406554c5217013c4d2d0d88d835e3c445ebab2c868cca32bba6",
+        "bytes": 117753
+      },
+      "durationSeconds": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "frameRate": "24/1",
+      "audio": false,
+      "playback": "once, if configured"
+    },
+    "leaderboard": {
+      "video": {
+        "file": "03-Leaderboard-Podium.mp4",
+        "sha256": "d0c52a74d2784ab7cac1b47d5c2254876434c8e77fed931382b16c02d8b1c616",
+        "bytes": 1358973
+      },
+      "poster": {
+        "file": "03-Leaderboard-Podium.jpg",
+        "sha256": "25fd73dfd3aefafabd9b331fc86f74ab07e126c86cc5c98e71a95c9a570593ed",
+        "bytes": 134800
+      },
+      "durationSeconds": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "frameRate": "24/1",
+      "audio": false,
+      "playback": "once, if scored and enabled"
+    },
+    "winner": {
+      "video": {
+        "file": "04-Winner-Golden-Goblet.mp4",
+        "sha256": "430368a6f2dc150e8acb26f1eb280b3d60c3a8d860fcc9af472dbd6f6c0ece43",
+        "bytes": 1906511
+      },
+      "poster": {
+        "file": "04-Winner-Golden-Goblet.jpg",
+        "sha256": "d09a4b1d9416b2e00616fabdfbf3e6a81a981afb759656c3e3245157602c73a6",
+        "bytes": 180873
+      },
+      "durationSeconds": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "frameRate": "24/1",
+      "audio": false,
+      "playback": "loop while active, if scored and eligible"
+    },
+    "outro": {
+      "video": {
+        "file": "05-Outro-Rubber-Stamp.mp4",
+        "sha256": "df23f48bf565c34e718214fc38cf493acf2030bf0ff334502168dce0f90e65e5",
+        "bytes": 2187187
+      },
+      "poster": {
+        "file": "05-Outro-Rubber-Stamp.jpg",
+        "sha256": "38daf48b82a205f60cb5e0a8e85230156ddfd3956beb52fc57949f3a9f1e18fd",
+        "bytes": 96554
+      },
+      "durationSeconds": 4.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "frameRate": "24/1",
+      "audio": false,
+      "playback": "once, optional theme transition before standard curtain"
+    }
+  }
+}

@@ -96,7 +96,12 @@ export function installPublicCatalogueGame(
       : example.show
   }
 
-  const show = publication?.show ?? editableExample()
+  // The public show omits authoring notes. Keep them on new editable copies
+  // while binding the same reviewed theme as the public preview.
+  const show =
+    publication && catalogueId === "staff-party"
+      ? { ...staffEditableShow(), defaults: publication.show.defaults }
+      : (publication?.show ?? editableExample())
   const templateRevision = publication
     ? publication.context.publicationDigest
     : createHash("sha256").update(JSON.stringify(show)).digest("hex")

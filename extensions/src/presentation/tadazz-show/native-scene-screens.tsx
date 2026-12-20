@@ -1,3 +1,6 @@
+import { PerfectPairScene } from "../perfect-pair-instructions/PerfectPairMotion"
+import { perfectPairClip } from "../../core/perfect-pair-scene"
+import { BirthdayScene } from "../celebrations/BirthdayMotion"
 // oxlint-disable typescript/no-unnecessary-condition -- Native recap snapshots may have empty option arrays; preserve existing runtime guards.
 import { CatalogueOpening, QuestBlocks } from "../tadazz-v4/CatalogueStageArt"
 import { useEffect, useState, type ReactNode, type CSSProperties } from "react"
@@ -402,7 +405,17 @@ export function TadazzRecapScreen({
   )
 }
 
-export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
+export function TadazzSceneTitleScreen({
+  scene,
+  elapsedMs,
+  paused,
+  reducedMotion,
+}: {
+  scene: SceneDescriptor
+  elapsedMs?: number
+  paused?: boolean
+  reducedMotion?: boolean
+}) {
   const theme = useOptionalShowTheme()
   const boundedArtwork = useThemeEditableElement("theme:interim-art")
   const layeredArtwork = useThemeEditableElement("theme:interim-layer")
@@ -425,6 +438,22 @@ export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
       : undefined
 
   if (
+    theme?.definition.id === "birthday-spotlight" &&
+    scene.birthday &&
+    (scene.kind === "opening" || scene.kind === "transition")
+  ) {
+    return (
+      <BirthdayScene
+        key={scene.id}
+        scene={scene}
+        elapsedMs={elapsedMs}
+        paused={paused}
+        reducedMotion={reducedMotion}
+      />
+    )
+  }
+
+  if (
     scene.kind === "opening" &&
     (theme?.definition.id === "time-travellers" ||
       theme?.definition.id === "around-the-world" ||
@@ -438,6 +467,23 @@ export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
         id={theme.definition.id}
         title={scene.title}
         subtitle={scene.subtitle ?? scene.description}
+      />
+    )
+  }
+
+  const perfectPair = perfectPairClip(theme?.definition, scene)
+  if (perfectPair && (perfectPair !== "opening" || cover)) {
+    return (
+      <PerfectPairScene
+        key={scene.id}
+        clip={perfectPair}
+        title={scene.title}
+        subtitle={scene.subtitle ?? scene.description}
+        names={scene.perfectPair?.kind === "tribute" ? scene.perfectPair.names : undefined}
+        imageUrl={scene.perfectPair?.kind === "tribute" ? scene.perfectPair.imageUrl : undefined}
+        elapsedMs={elapsedMs}
+        paused={paused}
+        reducedMotion={reducedMotion}
       />
     )
   }

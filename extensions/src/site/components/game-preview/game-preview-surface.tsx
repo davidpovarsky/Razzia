@@ -407,58 +407,16 @@ export function GamePreviewSurface({
   ])
   const publishedDemo = session?.source.kind === "published-demo"
   const stops = session ? previewNavigation(session).stops : []
-  // Previous and Next choose the first useful stop for each authored card.
-  const authoredKeys = new Set<string>()
-  const cardChapters = stops.filter((chapter) => {
-    if (authoredKeys.has(chapter.authoredKey)) {
-      return false
-    }
-
-    authoredKeys.add(chapter.authoredKey)
-
-    return true
-  })
+  const accountRehearsal = session?.source.kind === "account-owned"
   const selectedChapter =
     snapshot?.screenPhase === "lobby"
       ? undefined
       : session?.chapters.find((chapter) => chapter.id === snapshot?.chapterId)
-  const cardIndex = selectedChapter
-    ? cardChapters.findIndex(
-        (chapter) => chapter.authoredKey === selectedChapter.authoredKey,
-      )
-    : -1
-  const accountRehearsal = session?.source.kind === "account-owned"
   const phaseIndex = selectedChapter
     ? stops.findIndex((chapter) => chapter.id === selectedChapter.id)
     : -1
-  let previous: (typeof stops)[number] | undefined = undefined
-
-  if (accountRehearsal) {
-    previous = phaseIndex > 0 ? stops[phaseIndex - 1] : undefined
-  } else {
-    previous = cardIndex > 0 ? cardChapters[cardIndex - 1] : undefined
-  }
-
-  const timedVote =
-    publishedDemo &&
-    selectedChapter?.phase === "voting" &&
-    selectedChapter.duration.kind === "known"
-  const votingResult = timedVote
-    ? stops.find(
-        (chapter) =>
-          chapter.authoredKey === selectedChapter.authoredKey &&
-          chapter.phase === "results",
-      )
-    : undefined
-  let next: (typeof stops)[number] | undefined = undefined
-
-  if (accountRehearsal) {
-    next = phaseIndex >= 0 ? stops[phaseIndex + 1] : undefined
-  } else {
-    next =
-      votingResult ?? (cardIndex >= 0 ? cardChapters[cardIndex + 1] : undefined)
-  }
-
+  const previous = phaseIndex > 0 ? stops[phaseIndex - 1] : undefined
+  const next = phaseIndex >= 0 ? stops[phaseIndex + 1] : undefined
   const pausedState =
     publishedDemo &&
     selectedChapter === stops[0] &&
@@ -473,7 +431,7 @@ export function GamePreviewSurface({
         // Seeking stops the session. Keep paused previews paused while
         // the next question and its artwork are loading.
         const resume =
-          current.source.kind === "published-demo" &&
+          chapter.phase !== "platformClosing" &&
           !current.snapshot().clock.paused
         await current.seekChapter(chapter.id, signal)
         signal.throwIfAborted()
@@ -609,7 +567,7 @@ export function GamePreviewSurface({
                             !next ||
                             !canSeekChapter(session, next),
                           onClick: () => seek(next),
-                          state: votingResult ? "endTimer" : "next",
+                          state: "next",
                           testId: "game-preview-next",
                         }
                       : undefined
@@ -679,6 +637,21 @@ export function GamePreviewSurface({
                       : undefined
                   }
                 />
+                {accountRehearsal && session?.previewLobby && (
+                  <SiteButton
+                    disabled={
+                      controller.pending || snapshot.screenPhase === "lobby"
+                    }
+                    onClick={() => {
+                      setQuickRunning(false)
+                      void controller.run((current, signal) =>
+                        requireLibraryValue(current.previewLobby)(signal),
+                      )
+                    }}
+                  >
+                    {text("joinStage")}
+                  </SiteButton>
+                )}
                 <div
                   className="game-preview-timeline-region"
                   onPointerDownCapture={() => setQuickRunning(false)}

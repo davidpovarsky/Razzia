@@ -375,6 +375,7 @@ function Answers({
       data-images={hasImages ? "true" : "false"}
       data-results={results ? "true" : "false"}
       data-v4="answer-cards"
+      data-stage-answer-group=""
       data-studio-element={recap ? "results" : "answers"}
       role={interactive ? "group" : undefined}
     >
@@ -459,6 +460,7 @@ function Answers({
                   as="span"
                   className="og-choice-title answer-title"
                   text={label}
+                  sharedAnswer
                   minFontSize={approved ? 24 : 12}
                 />
               )}
@@ -507,13 +509,23 @@ function Clock({
   motionOwnsCountdownText?: boolean
   approved?: boolean
 }) {
-  if (scene !== "countdown") {
+  const showEntranceClock =
+    (scene === "question" ||
+      scene === "picture-answers" ||
+      scene === "question-image") &&
+    (data.entranceSeconds ?? 0) > 0
+  if (scene !== "countdown" && !showEntranceClock) {
     return null
   }
 
   const labels = labelsFor(data)
   const remaining = Math.ceil(
-    Math.max(0, data.remainingSeconds ?? data.seconds ?? 0),
+    Math.max(
+      0,
+      (showEntranceClock
+        ? data.entranceSeconds
+        : (data.remainingSeconds ?? data.seconds)) ?? 0,
+    ),
   )
   const value = approved
     ? [Math.floor(remaining / 60), remaining % 60].map(pad).join(":")
@@ -551,7 +563,7 @@ function Clock({
       <CountdownValue
         as="span"
         value={value}
-        motionOwned={motionOwnsCountdownText}
+        motionOwned={!showEntranceClock && motionOwnsCountdownText}
       />
     </div>
   )

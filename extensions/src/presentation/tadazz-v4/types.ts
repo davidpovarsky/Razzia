@@ -105,6 +105,7 @@ export interface TadazzV4Data {
   interactive?: boolean
   multiSelect?: boolean
   onSelectOption?: (index: number) => void
+  entranceSeconds?: number
   seconds?: number | null
   remainingSeconds?: number | null
   deadlineMs?: number
@@ -126,6 +127,8 @@ export interface TadazzV4Data {
   recapPageDurationMs?: number
   /** Winners of a real question-range, in chronological order (not demo fixtures). */
   winners?: TadazzV4Answer[]
+  /** Winner scenes can be entered without a preceding question on reconnect. */
+  storyWinnerRound?: number
   topIndex?: number | null
   title?: string
   subtitle?: string

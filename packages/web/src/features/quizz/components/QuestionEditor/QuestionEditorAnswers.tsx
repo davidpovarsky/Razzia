@@ -123,7 +123,8 @@ const QuestionEditorAnswers = () => {
 
   const {
     pickingAnswerIdx,
-    setPickingAnswerIdx,
+    openAnswerMedia,
+    closeAnswerMedia,
     getVisualForAnswer,
     handleSelectAnswerMedia,
     handleDisplayModeChange,
@@ -181,6 +182,10 @@ const QuestionEditorAnswers = () => {
           const isSelected =
             !isSurvey && (currentQuestion.solutions?.includes(i) ?? false)
           const visual = getVisualForAnswer(i)
+          const optionLabel = t("extensions:visuals.optionLabel", {
+            index: i + 1,
+          })
+          const captionLabel = t("extensions:visuals.caption")
 
           return (
             <Controller
@@ -234,12 +239,23 @@ const QuestionEditorAnswers = () => {
                         <X size={16} aria-hidden="true" />
                       </button>
                     </div>
+                    {visual?.display === "both" && (
+                      <label
+                        htmlFor={field.name}
+                        className="text-xs font-semibold"
+                      >
+                        {captionLabel}
+                      </label>
+                    )}
                     <GrowingAnswer
+                      id={field.name}
                       {...field}
                       dir="auto"
-                      aria-label={t("extensions:visuals.optionLabel", {
-                        index: i + 1,
-                      })}
+                      aria-label={
+                        visual?.display === "both"
+                          ? [captionLabel, optionLabel].join(" ")
+                          : optionLabel
+                      }
                       data-testid={`answer-text-${i}`}
                       aria-invalid={fieldState.invalid}
                       aria-describedby={
@@ -252,8 +268,9 @@ const QuestionEditorAnswers = () => {
                     <AnswerVisualControls
                       i={i}
                       visual={visual}
+                      fallbackAlt={answers[i]?.trim() || optionLabel}
                       handleDisplayModeChange={handleDisplayModeChange}
-                      setPickingAnswerIdx={setPickingAnswerIdx}
+                      openAnswerMedia={openAnswerMedia}
                       handleRemoveAnswerImage={handleRemoveAnswerImage}
                       handleAltChange={handleAltChange}
                     />
@@ -290,7 +307,7 @@ const QuestionEditorAnswers = () => {
         open={pickingAnswerIdx !== null}
         onOpenChange={(nextOpen) => {
           if (!nextOpen) {
-            setPickingAnswerIdx(null)
+            closeAnswerMedia()
           }
         }}
         onSelect={handleSelectAnswerMedia}

@@ -79,3 +79,161 @@
   text-shadow: none;
   font-variant-numeric: tabular-nums;
 }
+
+.tzv4-stage[data-perfect-pair-theme] {
+  --pp-gold: #dcba78;
+  --pp-ivory: #f8f2e4;
+  --pp-forest: #103c2e;
+}
+
+.tzv4-stage[data-perfect-pair-theme]
+  :is(
+    .q-text,
+    .photo-question-head,
+    .stage-round-pill,
+    .interlude-title,
+    .interlude-sub,
+    .interlude-mini,
+    .team-name,
+    .team-score,
+    .team-rank
+  ) {
+  font-family: var(--show-theme-font, "Rubik Variable", Rubik, sans-serif);
+}
+
+.tzv4-stage[data-perfect-pair-theme] .countdown-floater {
+  background: url("/tadazz-show/celebrations/perfect-pair/1.2.0/timer-clock.webp")
+    center / contain no-repeat;
+  border: 0;
+  box-shadow: none;
+}
+
+.tzv4-stage[data-perfect-pair-theme] .countdown-floater::before,
+.tzv4-stage[data-perfect-pair-theme] .countdown-floater::after,
+.tzv4-stage[data-perfect-pair-theme] .countdown-label {
+  display: none;
+}
+
+.tzv4-stage[data-perfect-pair-theme] .countdown-ring {
+  inset: 21% 19% 15%;
+}
+
+.tzv4-stage[data-perfect-pair-theme] :is(.timer-track, .timer-progress) {
+  stroke-width: 7;
+}
+
+.tzv4-stage[data-perfect-pair-theme] .countdown-floater .countdown-value {
+  color: var(--pp-ivory);
+  font-family: var(--show-theme-font, "Rubik Variable", Rubik, sans-serif);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  font-size: 38px;
+  margin-block-start: 12px;
+}
+
+.tzv4-stage[data-perfect-pair-theme]
+  .countdown-floater
+  .countdown-value.timer-low {
+  color: #ff847d;
+}
+
+.tzv4-stage[data-perfect-pair-theme]
+  .countdown-floater:has(.timer-low)
+  .timer-progress {
+  stroke: #ff847d;
+}
+
+.tzv4-stage[data-perfect-pair-theme]
+  :is(.choice-slot .answer-card, .photo-options .photo-option) {
+  border: 4px solid #c7a46b;
+  box-shadow:
+    inset 0 0 0 2px #ffe8aa88,
+    0 6px 0 #876335,
+    0 12px 18px #09241959;
+  border-radius: 14px;
+}
+
+.tzv4-stage[data-perfect-pair-theme] .choice-slot .answer-card .answer-index,
+.tzv4-stage[data-perfect-pair-theme] .photo-option .photo-choice-label {
+  color: var(--pp-forest);
+  background: linear-gradient(145deg, #fff5ce, #dcba78 55%, #c1984d);
+  border: 3px solid #ad8446;
+  box-shadow:
+    inset 0 0 0 2px #fdecc1,
+    0 4px 7px #10201770;
+  border-radius: 13px 7px 13px 7px;
+  font-family: var(--show-theme-font, "Rubik Variable", Rubik, sans-serif);
+  font-weight: 650;
+}
+
+.tzv4-stage[data-perfect-pair-theme] [data-v4-choice] {
+  --result-card-accent: #dcba78;
+  --result-card-verdict-strength: 82%;
+  --result-label-surface: #103c2e;
+  --result-label-ink: #fff9eb;
+}
+
+.tzv4-stage[data-perfect-pair-theme] [data-v4-choice].is-correct {
+  --result-card-accent: #32b665;
+  --result-label-surface: #0d4d2c;
+}
+
+.tzv4-stage[data-perfect-pair-theme] [data-v4-choice].is-incorrect {
+  --result-card-accent: #db4e4a;
+  --result-label-surface: #631d21;
+}
+
+.tzv4-stage[data-perfect-pair-theme]
+  [data-v4-choice]
+  :is(.result-percentage, .photo-choice-result) {
+  font-weight: 650;
+  color: var(--result-label-ink);
+  background: var(--result-label-surface);
+  text-shadow: none;
+}
+
+.tzv4-stage[data-perfect-pair-theme] .team-row {
+  border: 3px solid var(--pp-gold);
+  background: linear-gradient(110deg, #1b5544, var(--pp-forest));
+  box-shadow:
+    inset 0 0 0 2px #e3c58555,
+    0 6px 14px #03180d80;
+  color: var(--pp-ivory);
+}
+
+.tzv4-stage[data-perfect-pair-theme] .team-rank {
+  color: var(--pp-forest);
+  background: radial-gradient(
+    circle at 34% 28%,
+    #fff4c7,
+    var(--pp-gold) 65%,
+    #ac7d3f
+  );
+}
+
+.tzv4-stage[data-perfect-pair-theme] .team-score {
+  color: var(--pp-ivory);
+  font-variant-numeric: tabular-nums;
+}
+
+.tzv4-stage[data-perfect-pair-theme] .wipe,
+.tzv4-stage[data-perfect-pair-theme] .wipe.second {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #967344a0,
+    #f3d89a,
+    #103c2eef,
+    transparent
+  );
+  box-shadow: 0 0 55px #d4af6240;
+}
+
+.tzv4-stage[data-perfect-pair-theme] .tzv4-screen-flash {
+  background: radial-gradient(
+    ellipse at center,
+    #fff4dd85,
+    #ddbd6650 22%,
+    transparent 65%
+  );
+}

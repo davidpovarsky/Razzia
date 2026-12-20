@@ -25,6 +25,7 @@ interface TweenTask {
  */
 export class MotionEngine {
   reducedMotion = false
+  private paused = false
   private sequence = 0
   private fastForwardSeq = -1
   private readonly active = new Set<Animation>()
@@ -75,6 +76,20 @@ export class MotionEngine {
       }
     }
   }
+  pause(): void {
+    this.paused = true
+    this.active.forEach((animation) => animation.pause())
+  }
+
+  resume(): void {
+    this.paused = false
+    this.active.forEach((animation) => {
+      if (animation.playState === "paused") {
+        animation.play()
+      }
+    })
+  }
+
   isStale(token: number): boolean {
     return token !== this.sequence
   }
@@ -118,6 +133,9 @@ export class MotionEngine {
       fill: "both",
     })
     this.active.add(anim)
+    if (this.paused) {
+      anim.pause()
+    }
 
     return new Promise((resolve) => {
       let settled = false

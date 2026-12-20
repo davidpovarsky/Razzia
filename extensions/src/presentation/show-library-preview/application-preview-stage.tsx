@@ -1,3 +1,11 @@
+import { isStaffClosingPrelude } from "../../core/staff-scene-motion"
+import { StaffPartyClosingSweep } from "../package-runtime/staff-party-motion"
+import { SceneHandoff, useWarmNextMedia } from "../scene-handoff"
+import { authoredPerfectPairRound } from "../../core/perfect-pair-scene"
+import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
+import { isManualBirthdayTribute } from "../../core/birthday-scene"
+import { BirthdayTributeSweep } from "../celebrations/BirthdayMotion"
+import { StoryPreviewClock } from "../tadazz-v4/StoryOpening"
 import { applicationCardThemeScope } from "../../core/show-library/application-composition-pin"
 import {
   resolveSequenceTheme,
@@ -6,13 +14,13 @@ import {
 import { authoredQuestionSolutions } from "../../core/authored-question-values"
 import { TadazzEstimationResultScreen } from "../../../../packages/web/src/features/game/components/tadazz-show/TadazzEstimationResultScreen"
 import { TadazzEstimationPad } from "../../../../packages/web/src/features/game/components/tadazz-show/TadazzAnswerPad"
-import { projectLobbyJoin } from "../../core/studio-timeline-schema"
 import NativeButton from "../../../../packages/web/src/components/Button"
 import { flushSync } from "react-dom"
 import { I18nextProvider } from "react-i18next"
 import { NativeClassicLobbyPanel } from "./native-room-panel"
+import { previewRoom } from "./preview-room"
+import { RoomFooter } from "../../../../packages/web/src/features/game/components/tadazz-show/RoomJoinLine"
 import { NativeClassicPlayerResult } from "./native-player-result"
-import { resolveRoomJoin } from "../room-join/contract"
 // oxlint-disable typescript/no-unnecessary-condition -- Sparse chapter arrays and asynchronous stage completion require runtime guards.
 import {
   useLayoutEffect,
@@ -42,7 +50,8 @@ import { NativeClassicScene } from "./native-classic-scene"
 import { usesAuthoredNativeInterim } from "../../core/show-themes/native-interim"
 import { themeSlotForSceneKind } from "../show-themes/scene"
 import { TadazzV4StageAdapter } from "../tadazz-show/TadazzV4StageAdapter"
-import { TadazzOpening } from "../tadazz-show/TadazzOpening"
+import { PlatformOpeningIdent } from "../platform-opening-ident"
+import { createPlatformAudioExtras } from "../../core/platform-audio-defaults"
 import type {
   StageQuestion,
   TadazzStageHandle,
@@ -82,6 +91,8 @@ import { previewCountdownRemainingMs } from "./preview-clock"
 import { previewSampleSceneData } from "./preview-sample-scene-data"
 import { AtelierBrush } from "../package-runtime/AtelierBrush"
 import { TadazzQuestionTransition } from "../tadazz-show/question-transition"
+import { PLATFORM_CLOSING_HOLD_MS, PLATFORM_OPENING_DURATION_MS } from "../../core/platform-opening"
+import { PlatformClosingBoundary } from "../platform-closing"
 
 // First-party native stage only. The host admits exact built bytes and account assets
 // before mounting. This component has no room/socket/score/telephone transport.
@@ -96,13 +107,54 @@ interface ApplicationPreviewStageProps {
   onUnavailable: () => void
 }
 
+const platformOpeningAudio = createPlatformAudioExtras()
+
+function PreviewPlatformOpening({
+  frame,
+  onCommitted,
+}: Pick<ApplicationPreviewStageProps, "frame" | "onCommitted">) {
+  useLayoutEffect(onCommitted, [onCommitted])
+  const track = platformOpeningAudio.soundtrack?.openingIntro
+  const showTrack = track?.url ? {
+    key: "platform-opening:" + frame.clock.epoch,
+    url: track.url,
+    volume: track.volume,
+    startOffsetSeconds: track.startOffsetSeconds,
+    elapsedMs: frame.clock.elapsedMs,
+    durationMs: Math.min(track.maxDurationMs ?? PLATFORM_OPENING_DURATION_MS, PLATFORM_OPENING_DURATION_MS),
+    loop: track.loop,
+  } : null
+
+  return (
+    <>
+      <PlatformOpeningIdent
+        elapsedMs={frame.clock.elapsedMs}
+        paused={frame.clock.paused}
+        reducedMotion={frame.reducedMotion}
+      />
+      <AudioCuePlayer
+        audioContext={frame.audioContext}
+        audioExtras={platformOpeningAudio}
+        showTrack={showTrack}
+        soundtrackSlot="openingIntro"
+        gameId="read-only-preview"
+        phase="platform-opening"
+        epoch={frame.clock.epoch}
+        muted={!frame.soundEnabled}
+        paused={frame.clock.paused || !frame.soundEnabled}
+        autoPlay={frame.soundEnabled}
+      />
+    </>
+  )
+}
+
 export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
   const { frame, themeRegistry } = props
   const chapters = useMemo(
     () => compileFullShowPreviewTimeline(frame.show),
     [frame.show],
   )
-  const index = frame.stagePhase
+  const index = frame.stagePhase || frame.platformOpening
     ? -1
     : (chapters[frame.chapterIndex]?.cardIndex ?? -1)
   const registry = useMemo(
@@ -119,7 +171,13 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
     ? registry.get(selection.id, selection.version)
     : registry.classic()
 
-  return frame.packageContext && definition?.kind === "sandboxed-react" ? (
+  useWarmNextMedia(frame.show.cards[index + 1])
+
+  if (frame.platformOpening === "active") {
+    return <PreviewPlatformOpening frame={frame} onCommitted={props.onCommitted} />
+  }
+
+  const stage = frame.packageContext && definition?.kind === "sandboxed-react" ? (
     <PackageApplicationPreviewStage
       {...props}
       renderNative={(nativeFrame) => (
@@ -128,6 +186,63 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
     />
   ) : (
     <NativeApplicationPreviewStage {...props} themeRegistry={registry} />
+  )
+
+  const preview = frame.lobbyPreview && frame.role !== "player" &&
+    !frame.stagePhase && frame.platformClosing !== "active" &&
+    (frame.lobbyPreview.showStrip ?? frame.show.defaults?.lobby?.showConnectionStrip ?? true)
+    ? previewRoom(frame)
+    : undefined
+  const previewVoting = chapters[frame.chapterIndex]?.phase === "voting"
+  const outgoingCard = frame.show.cards[index]
+  const birthdaySweep =
+    frame.platformClosing === "active" &&
+    definition?.id === "birthday-spotlight" &&
+    isManualBirthdayTribute(outgoingCard)
+  const staffSweep =
+    frame.platformClosing === "active" &&
+    isStaffClosingPrelude(definition, outgoingCard)
+
+  return (
+    <PlatformClosingBoundary
+      elapsedMs={
+        frame.platformClosing === "active"
+          ? (birthdaySweep || staffSweep ? 0 : PLATFORM_CLOSING_HOLD_MS) +
+            frame.clock.elapsedMs
+          : null
+      }
+      prelude={
+        staffSweep ? (
+          <StaffPartyClosingSweep
+            elapsedMs={frame.clock.elapsedMs}
+            paused={frame.clock.paused}
+          />
+        ) : birthdaySweep ? (
+          <BirthdayTributeSweep
+            elapsedMs={frame.clock.elapsedMs}
+            paused={frame.clock.paused}
+          />
+        ) : undefined
+      }
+      suppressAuthoredCurtain={frame.platformClosing === "upcoming"}
+      reducedMotion={frame.reducedMotion}
+    >
+      <SceneHandoff identity={JSON.stringify([frame.stagePhase, frame.chapterIndex, frame.platformClosing])} reduced={frame.reducedMotion} />
+      {preview ? (
+        <div className="tdz-preview-with-strip">
+          <div>{stage}</div>
+          <RoomFooter
+            connected={preview.count}
+            answered={0}
+            voting={previewVoting}
+            stageJoin={preview.join}
+            theme={definition?.tokens}
+            recentPlayers={preview.recentPlayers}
+            translate={previewNativeLabels(frame.locale).i18n.t}
+          />
+        </div>
+      ) : stage}
+    </PlatformClosingBoundary>
   )
 }
 
@@ -227,11 +342,8 @@ function NativeApplicationPreviewStage({
     frame.appearance?.document.editableElements,
   ])
   const celebrationResult = useMemo(() => {
-    if (
-      frame.show.defaults?.showTheme?.id !== "the-big-12" ||
-      !chapter ||
-      !card
-    ) {
+    const themeId = frame.show.defaults?.showTheme?.id
+    if ((themeId !== "the-big-12" && themeId !== "birthday-spotlight") || !chapter || !card) {
       return undefined
     }
 
@@ -268,8 +380,9 @@ function NativeApplicationPreviewStage({
       previewSampleSceneData(card?.kind, suppliedSceneData, {
         locale: frame.locale,
         celebration: celebrationResult,
+        scored: frame.show.cards.some((item) => item.kind === "quiz"),
       }),
-    [card?.kind, suppliedSceneData, frame.locale, celebrationResult],
+    [card?.kind, suppliedSceneData, frame.locale, frame.show.cards, celebrationResult],
   )
   const labels = useMemo(
     () => previewNativeLabels(frame.locale),
@@ -380,12 +493,39 @@ function NativeApplicationPreviewStage({
         : undefined,
     [config, card?.key, frame.soundEnabled],
   )
+  const storyPreview =
+    theme.definition.id === "story-builder" &&
+    theme.definition.version === "1.3.0" &&
+    card?.kind === "animation"
+  const sampleChoices =
+    storyPreview && chapter
+      ? frame.show.cards
+          .slice(0, chapter.cardIndex)
+          .flatMap((c) => (c.kind === "survey" ? [c] : []))
+          .slice(-5)
+      : []
+  const sampleDeck =
+    storyPreview &&
+    (card.preset === "story-live" || card.preset === "story-assembly")
+      ? {
+          winners: sampleChoices.map((c) => {
+            const a = c.answers[0]
+            return {
+              title: a?.text ?? "",
+              imageUrl: a?.display === "text" ? undefined : a?.imageUrl,
+              alt: a?.alt,
+              imageTreatment: a?.imageTreatment,
+            }
+          }),
+          subtitle: "Preview · Sample choices",
+        }
+      : {}
   const previewScene: ShowScene | undefined =
     card && card.kind !== "quiz" && card.kind !== "survey"
       ? {
           kind: "scene",
           key: card.key,
-          scene: { ...card, id: card.key },
+          scene: { ...card, ...sampleDeck, id: card.key },
           activeSceneData: activeSceneData ?? undefined,
           elapsedMs: frame.clock.elapsedMs,
           paused: frame.clock.paused,
@@ -483,15 +623,12 @@ function NativeApplicationPreviewStage({
       />
     )
   } else if (frame.stagePhase === "lobby") {
+    const preview = previewRoom(frame)
     auxiliary = (
       <NativeClassicLobbyPanel
-        join={resolveRoomJoin({
-          origin: "",
-          role: frame.role,
-          directory: projectLobbyJoin(frame.show.defaults?.lobby),
-        })}
+        join={preview.join}
         isManager={frame.role === "manager"}
-        fullShowData={frame.show.defaults?.lobby}
+        fullShowData={frame.role === "player" ? { ...preview.directory, playerDisplay: "hidden" } : preview.directory}
         tx={(name, fallback, vars) =>
           labels.i18n.t(`extensions:tadazzShow.${name}`, {
             defaultValue: fallback,
@@ -548,6 +685,7 @@ function NativeApplicationPreviewStage({
     } else if (card.kind === "quiz" || card.kind === "survey") {
       const question: StageQuestion = {
         key: card.key,
+        entranceSeconds: card.timeSeconds > 0 ? card.timeSeconds : undefined,
         answerCount:
           card.questionType === "estimation" ? 0 : card.answers.length,
         hasAnswerImages:
@@ -556,6 +694,9 @@ function NativeApplicationPreviewStage({
             (answer) => Boolean(answer.imageUrl) && answer.display !== "text",
           ),
         question: card.question,
+        round: isPerfectPairTheme(theme.definition)
+          ? authoredPerfectPairRound(frame.show.cards.slice(0, chapter.cardIndex))
+          : undefined,
         number:
           questionPosition?.number ??
           frame.show.cards
@@ -946,69 +1087,63 @@ function NativeApplicationPreviewStage({
                       minWidth: 0,
                     }}
                   >
-                    <TadazzV4StageAdapter
-                      key={stageIdentity}
-                      ref={stage}
-                      direction={frame.locale === "he" ? "rtl" : "ltr"}
-                      themeSlot={slot}
-                      authoredInterim={usesAuthoredNativeInterim(
-                        theme,
-                        safeConfig?.kind,
-                      )}
-                      labels={labels.labels}
-                      v4Labels={
-                        guessOffLook
-                          ? {
-                              ...labels.v4Labels,
-                              teamLeaderboard: "LEADERBOARD",
-                            }
-                          : labels.v4Labels
-                      }
-                      guessOffLook={guessOffLook}
-                      reducedMotion={frame.reducedMotion || frame.clock.paused}
-                      interactive={false}
-                      backdropUrl={backdrop.url}
-                      backdropFit={rootFit ?? backdrop.fit}
-                      backdropPosition={backdrop.position}
-                      backdropOverlayOpacity={backdrop.overlayOpacity}
-                      backdropTreatment={backdrop.treatment}
-                      backdropFill={backdrop.fill}
-                      underlay={
-                        questionMedia?.type === "audio"
-                          ? undefined
-                          : nativeMedia
-                      }
-                      overlay={
-                        theme.definition.id === "family-mixup" &&
-                        chapter.cardIndex === 0 &&
-                        phase === "opening" &&
-                        scenePlan.some((step) => step.op === "showIntro") &&
-                        !frame.reducedMotion ? (
-                          <TadazzOpening
-                            key={stageIdentity}
-                            elapsedMs={frame.clock.elapsedMs}
-                            paused={frame.clock.paused}
-                            onFinished={() => {
-                              // The preview clock owns scene advancement.
-                            }}
-                          />
-                        ) : undefined
-                      }
-                      customScreen={
-                        auxiliary ??
-                        (safeConfig &&
-                        (scenePlan.some((step) => step.op === "custom") ||
-                          usesAuthoredNativeInterim(theme, safeConfig.kind)) ? (
-                          <NativeClassicScene
-                            scene={safeConfig}
-                            activeSceneData={activeSceneData}
-                            epoch={frame.clock.epoch}
-                            elapsedMs={frame.clock.elapsedMs}
-                            paused={frame.clock.paused}
-                          />
-                        ) : undefined)
-                      }
-                    />
+                    <StoryPreviewClock.Provider
+                      value={storyPreview ? frame.clock : undefined}
+                    >
+                      <TadazzV4StageAdapter
+                        key={stageIdentity}
+                        ref={stage}
+                        direction={frame.locale === "he" ? "rtl" : "ltr"}
+                        themeSlot={slot}
+                        authoredInterim={usesAuthoredNativeInterim(
+                          theme,
+                          safeConfig?.kind,
+                        )}
+                        labels={labels.labels}
+                        v4Labels={
+                          guessOffLook
+                            ? {
+                                ...labels.v4Labels,
+                                teamLeaderboard: "LEADERBOARD",
+                              }
+                            : labels.v4Labels
+                        }
+                        guessOffLook={guessOffLook}
+                        reducedMotion={
+                          frame.reducedMotion || frame.clock.paused
+                        }
+                        interactive={false}
+                        backdropUrl={backdrop.url}
+                        backdropFit={rootFit ?? backdrop.fit}
+                        backdropPosition={backdrop.position}
+                        backdropOverlayOpacity={backdrop.overlayOpacity}
+                        backdropTreatment={backdrop.treatment}
+                        backdropFill={backdrop.fill}
+                        underlay={
+                          questionMedia?.type === "audio"
+                            ? undefined
+                            : nativeMedia
+                        }
+                        customScreen={
+                          auxiliary ??
+                          (safeConfig &&
+                          (scenePlan.some((step) => step.op === "custom") ||
+                            usesAuthoredNativeInterim(
+                              theme,
+                              safeConfig.kind,
+                            )) ? (
+                            <NativeClassicScene
+                              scene={safeConfig}
+                              activeSceneData={activeSceneData}
+                              epoch={frame.clock.epoch}
+                              elapsedMs={frame.clock.elapsedMs}
+                              paused={frame.clock.paused}
+                              reducedMotion={frame.reducedMotion}
+                            />
+                          ) : undefined)
+                        }
+                      />
+                    </StoryPreviewClock.Provider>
                   </div>
                   {showEstimationPad && estimationCard ? (
                     <TadazzEstimationPad

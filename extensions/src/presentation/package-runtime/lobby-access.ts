@@ -6,20 +6,25 @@ export function projectPackageLobbyAccess({
   joinMode,
   showPin,
   pinRequired,
+  locked = false,
+  showQr = true,
   origin,
 }: {
   inviteCode?: string
   joinMode?: string
   showPin?: boolean
   pinRequired?: boolean
+  locked?: boolean
+  showQr?: boolean
   origin: string
 }) {
   const webJoining = joinMode !== undefined && joinMode !== "phone-only"
 
   return {
-    joinCode: shouldShowLobbyPin({ showPin, pinRequired })
-      ? (inviteCode ?? "")
-      : "",
-    ...(webJoining ? { joinUrl: `${origin}/game` } : {}),
+    joinCode:
+      !locked && shouldShowLobbyPin({ showPin, pinRequired })
+        ? (inviteCode ?? "")
+        : "",
+    ...(webJoining && !locked && showQr ? { joinUrl: `${origin}/game` } : {}),
   }
 }

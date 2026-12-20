@@ -1,3 +1,4 @@
+import { previewRoom } from "./preview-room"
 import type { BackgroundFill } from "../../core/background-fill"
 import type { BackgroundTreatment } from "../../core/background-treatment"
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
@@ -5,7 +6,6 @@ import { authoredQuestionSolutions } from "../../core/authored-question-values"
 import { NativeRazziaQuestion, NativeQuestionHeading } from "./native-question"
 import { NativeRazziaRoomPanel } from "./native-room-panel"
 import { NativeRazziaPlayerResult } from "./native-player-result"
-import { resolveRoomJoin } from "../room-join/contract"
 import Wait from "../../../../packages/web/src/features/game/components/states/Wait"
 import {
   useLayoutEffect,
@@ -31,10 +31,7 @@ import {
   resolveCardStageAnimations,
 } from "../../core/card-appearance"
 import type { ResolvedShowTheme } from "../../core/show-themes/resolve"
-import {
-  projectLobbyJoin,
-  type SceneConfig,
-} from "../../core/studio-timeline-schema"
+import { type SceneConfig } from "../../core/studio-timeline-schema"
 import type { ApplicationPreviewFrame } from "../../core/show-library/application-preview-schema"
 import type { AuthoredPreviewChapter } from "../../core/show-library/full-show-preview-timeline"
 import { previewNativeLabels } from "./i18n"
@@ -193,14 +190,16 @@ export function RazziaApplicationStage({
   let heading: ReactNode = null
 
   if (frame.stagePhase === "lobby") {
+    const preview = previewRoom(frame)
     content = (
       <NativeRazziaRoomPanel
-        join={resolveRoomJoin({
-          origin: "",
-          role: frame.role,
-          directory: projectLobbyJoin(frame.show.defaults?.lobby),
-        })}
+        join={preview.join}
         text="game:waitingForPlayers"
+        publicRoster={
+          frame.role === "player"
+            ? { ...preview.directory, playerDisplay: "hidden" }
+            : preview.directory
+        }
       />
     )
   } else if (

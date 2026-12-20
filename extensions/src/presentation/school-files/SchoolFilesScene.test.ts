@@ -303,7 +303,8 @@ describe("original School Files composition on native controls", () => {
     expect(html).toContain("Team Maple")
     expect(html).toContain("1,732")
     expect(html).toContain("bms-rosette")
-    expect(html).toContain('data-school-trophy="true"')
+    expect(html.match(/data-model="rotating-gold-cup"/g)).toHaveLength(1)
+    expect(html.match(/data-winner-confetti=""/g)).toHaveLength(1)
     const closing = visible(
       render(
         createElement(TadazzSceneTitleScreen, {

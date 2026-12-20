@@ -225,3 +225,78 @@
     max-width: 300px;
   }
 }
+
+.tds-scope .two-ways-to-play {
+  margin-block-start: clamp(1.75rem, 4vw, 3rem);
+}
+
+.tds-scope .two-ways-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.tds-scope .two-ways-card {
+  min-inline-size: 0;
+  padding: clamp(0.875rem, 2.5vw, 1.5rem);
+  background: var(--tds-panel, #28143e);
+  border: 1px solid var(--tds-border, #63418b);
+  border-radius: var(--tds-radius-card, 1.25rem);
+}
+
+.tds-scope .two-ways-visual {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(6rem, 16vw, 10.5rem);
+  border-radius: calc(var(--tds-radius-card, 1.25rem) / 2);
+  background: var(--tds-color-midnight, #0b0718);
+  overflow: hidden;
+}
+
+.tds-scope .two-ways-quiz {
+  object-fit: contain;
+}
+
+.tds-scope .two-ways-story {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.2rem, 0.8vw, 0.5rem);
+  align-content: center;
+  padding: clamp(0.25rem, 1vw, 0.75rem);
+  background: #102449;
+}
+
+.tds-scope .two-ways-story img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid #dbb766;
+  border-radius: 0.3rem;
+}
+
+.tds-scope .two-ways-card h3 {
+  margin-block: 0.9rem 0.45rem;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
+.tds-scope .two-ways-card p {
+  margin: 0;
+  color: var(--tds-muted-text, #d7c4e8);
+  line-height: 1.6;
+}
+
+.tds-scope .two-ways-card .two-ways-story-tagline {
+  margin-block-start: 0.5rem;
+  color: var(--tds-text, #fbf7ff);
+}
+
+@media (max-width: 600px) {
+  .tds-scope .two-ways-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tds-scope .two-ways-visual {
+    block-size: clamp(6rem, 34vw, 9rem);
+  }
+}

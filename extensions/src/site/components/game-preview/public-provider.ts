@@ -175,6 +175,7 @@ export function createPublicPreviewProvider(): GamePreviewProvider {
         return {
           status: "ready",
           session: createApplicationPreviewSession({
+            platformOpening: true,
             source: draft.source,
             show: draft.show,
             plan,
