@@ -1,3 +1,4 @@
+import { SceneHandoff, useWarmNextMedia } from "../scene-handoff"
 import { isManualBirthdayTribute } from "../../core/birthday-scene"
 import { BirthdayTributeSweep } from "../celebrations/BirthdayMotion"
 import { StoryPreviewClock } from "../tadazz-v4/StoryOpening"
@@ -124,6 +125,7 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
     ? registry.get(selection.id, selection.version)
     : registry.classic()
 
+  useWarmNextMedia(frame.show.cards[index + 1])
   const stage = frame.packageContext && definition?.kind === "sandboxed-react" ? (
     <PackageApplicationPreviewStage
       {...props}
@@ -156,6 +158,7 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
       suppressAuthoredCurtain={frame.platformClosing === "upcoming"}
       reducedMotion={frame.reducedMotion}
     >
+      <SceneHandoff identity={JSON.stringify([frame.stagePhase, frame.chapterIndex, frame.platformClosing])} reduced={frame.reducedMotion} />
       {stage}
     </PlatformClosingBoundary>
   )

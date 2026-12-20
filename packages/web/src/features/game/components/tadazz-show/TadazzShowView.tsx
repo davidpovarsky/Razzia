@@ -1,3 +1,4 @@
+import { SceneHandoff } from "@razzia/extensions/presentation/scene-handoff"
 import { atelierOutroUrl, isAtelierOutro } from "./atelier-outro"
 import { PackageNativeSceneMedia } from "@razzia/extensions/presentation/package-runtime/native-scene-media"
 import { usesAuthoredNativeInterim } from "@razzia/extensions/core/show-themes/native-interim"
@@ -653,7 +654,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
       busyRef.current = false
     }
   }, [reduced])
-  useEffect(() => {
+  useLayoutEffect(() => {
     // Keep the painted scene and director history until status content and its
     // separately delivered counter/extension envelope describe one question.
     if (isShowSceneContentPending(scene)) {
@@ -1710,6 +1711,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
           data-voting-ends-at={votingEndsAt}
           aria-label={isHostPresenting ? "Public game presentation" : undefined}
         >
+          <SceneHandoff identity={sceneIdentity} reduced={reduced || role === "player"} />
           {manager && !isHostPresenting && theme.diagnostics.length > 0 && (
             <p
               role="status"
