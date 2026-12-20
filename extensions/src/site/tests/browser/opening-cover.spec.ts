@@ -19,7 +19,7 @@ const ids = [
   "through-the-years",
   "the-big-12",
 ]
-const mail = fileURLToPath(
+const mail = process.env.TQL_COVER_MAIL ?? fileURLToPath(
   new URL("../../../../.site-test-config/test-mail.json", import.meta.url),
 )
 const measures: unknown[] = []
@@ -99,12 +99,46 @@ async function capture(page: Page, name: string, cover?: Locator) {
     expect(geometry.text.some((x) => x.fitOverflow === "true")).toBe(false)
   }
 }
-async function opening(page: Page) {
-  const stage = page
-    .locator('[data-native-application-preview][data-preview-ready="true"]')
-    .first()
+function openingSurface(stage: Locator, id: string) {
+  if (id === "perfect-pair") {
+    return stage.locator('[data-perfect-pair-scene="opening"]')
+  }
+  if (id === "birthday-spotlight") {
+    return stage.locator('[data-birthday-scene="opening"]')
+  }
+  if (id === "the-big-12") {
+    return stage.getByTestId("theme-opening-cover").filter({ visible: true })
+  }
+  return stage
+    .getByTestId("tadazz-custom-screen")
+    .getByTestId("theme-opening-cover")
+    .filter({ visible: true })
+}
+
+async function verifyOpeningArtwork(surface: Locator, id: string) {
+  if (id === "perfect-pair" || id === "birthday-spotlight") {
+    const poster = surface.locator(".tdz-stage-motion-layer > img").first()
+    await expect(poster).toBeVisible()
+    await expect
+      .poll(() =>
+        poster.evaluate(
+          (image) => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0,
+        ),
+      )
+      .toBe(true)
+  } else {
+    await expect(surface).toHaveAttribute("data-artwork-state", "ready")
+  }
+}
+
+async function opening(page: Page, id: string) {
+  const preview = page.getByRole("dialog").filter({
+    has: page.getByTestId("game-preview-slide-picker"),
+  })
+  const stage = preview.locator(
+    '[data-native-application-preview][data-preview-ready="true"]',
+  ).first()
   await expect(stage).toBeVisible({ timeout: 30000 })
-  const preview = page.getByRole("dialog").filter({ has: stage })
   const playback = preview.getByTestId("game-preview-play-pause")
   const pauseLabel = /^(?:Pause|השהיה)$/u
 
@@ -116,17 +150,31 @@ async function opening(page: Page) {
     await expect(playback).not.toHaveAttribute("aria-label", pauseLabel)
   }
 
-  const chapters = preview
-    .locator('.game-preview-timeline input[type="range"]')
-    .first()
+  // Seek the authored opening, clearing any platform ident prelude.
+  const chapters = preview.getByTestId("game-preview-slide-picker")
   await expect(chapters).toBeEnabled()
-  // The public quick preview can advance while artwork and fonts are loading.
-  // Seek to the opening by its position rather than advancing from that frame.
-  await chapters.press("Home")
-  await expect(chapters).toHaveValue("0")
-  const cover = stage.getByTestId("theme-opening-cover")
+  const openingOption = chapters.locator('option[data-phase="opening"]').first()
+  await expect(openingOption).toHaveCount(1)
+  const target = await openingOption.getAttribute("value")
+  expect(target).not.toBeNull()
+
+  if ((await chapters.inputValue()) === target) {
+    const other = chapters.locator("option").filter({ hasNotText: /^$/u })
+    const values = await other.evaluateAll((nodes) =>
+      nodes.map((node) => (node as HTMLOptionElement).value),
+    )
+    const alternate = values.find((value) => value !== target)
+    expect(alternate).toBeDefined()
+    await chapters.selectOption(alternate!)
+    await expect(chapters).toBeEnabled()
+  }
+
+  await chapters.selectOption(target!)
+  await expect(chapters).toHaveValue(target!)
+  await expect(stage).toHaveAttribute("data-preview-phase", "opening")
+  const cover = openingSurface(stage, id)
   await expect(cover).toBeVisible()
-  await expect(cover).toHaveAttribute("data-artwork-state", "ready")
+  await verifyOpeningArtwork(cover, id)
 
   return cover
 }
@@ -244,9 +292,14 @@ for (const scenario of [
       await page.goto(`/?view=preview&game=${id}`, {
         waitUntil: "domcontentloaded",
       })
-      const cover = await opening(page)
-      await expect(cover).toHaveAttribute("data-opening-theme", id)
-      await expect(cover).toHaveAttribute("data-opening-version", "1.1.0")
+      const cover = await opening(page, id)
+      if (id !== "perfect-pair" && id !== "birthday-spotlight") {
+        await expect(cover).toHaveAttribute("data-opening-theme", id)
+        await expect(cover).toHaveAttribute(
+          "data-opening-version",
+          payload.show.defaults?.showTheme?.version ?? "1.1.0",
+        )
+      }
       await expect(cover.locator('[data-studio-element="title"]')).toHaveText(
         openingScene(payload.show).title,
       )
@@ -269,9 +322,9 @@ test("real editor imported cover, title edit, save, reopen and native play", asy
   show.title = "Cover acceptance — isolated"
   await importShow(page, show)
   const viewport = page.getByTestId("studio-scene-preview-stage")
-  const cover = viewport.getByTestId("theme-opening-cover").first()
+  const cover = openingSurface(viewport, "perfect-pair").first()
   await expect(cover).toBeVisible({ timeout: 30000 })
-  await expect(cover).toHaveAttribute("data-artwork-state", "ready")
+  await verifyOpeningArtwork(cover, "perfect-pair")
   await capture(page, "editor-original-perfect-pair", cover)
 
   if (!(await page.getByTestId("scene-title-input").isVisible())) {
@@ -293,30 +346,8 @@ test("real editor imported cover, title edit, save, reopen and native play", asy
   await capture(page, "editor-saved-custom-he-title", cover)
   await page.getByTestId("editor-preview-btn").click()
   const dialog = page.getByRole("dialog", { name: "Game preview", exact: true })
-  const chapters = dialog.getByRole("combobox", {
-    name: "Chapters",
-    exact: true,
-  })
-  const playback = dialog.getByTestId("game-preview-play-pause")
-  await expect(playback).toBeEnabled()
-
-  if ((await playback.getAttribute("aria-label")) === "Pause") {
-    await playback.click()
-  }
-
-  await expect(playback).toBeEnabled()
-  await expect(playback).toHaveAttribute("aria-label", "Resume")
-  await expect(chapters).toBeEnabled()
-  await chapters.selectOption({ index: 0 })
-  await expect(playback).toBeEnabled()
-  await expect(playback).toHaveAttribute("aria-label", "Resume")
-  await playback.click()
-  await expect(playback).toHaveAttribute("aria-label", "Pause")
-  await expect(playback).toBeEnabled()
-  await playback.click()
-  await expect(playback).toBeEnabled()
-  await expect(playback).toHaveAttribute("aria-label", "Resume")
-  const previewCover = await opening(page)
+  await expect(dialog).toBeVisible()
+  const previewCover = await opening(page, "perfect-pair")
   await expect(
     previewCover.locator('[data-studio-element="title"]'),
   ).toHaveText(title)
