@@ -1,6 +1,8 @@
 import { isStaffClosingPrelude } from "../../core/staff-scene-motion"
 import { StaffPartyClosingSweep } from "../package-runtime/staff-party-motion"
 import { SceneHandoff, useWarmNextMedia } from "../scene-handoff"
+import { authoredPerfectPairRound } from "../../core/perfect-pair-scene"
+import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import { isManualBirthdayTribute } from "../../core/birthday-scene"
 import { BirthdayTributeSweep } from "../celebrations/BirthdayMotion"
 import { StoryPreviewClock } from "../tadazz-v4/StoryOpening"
@@ -12,13 +14,13 @@ import {
 import { authoredQuestionSolutions } from "../../core/authored-question-values"
 import { TadazzEstimationResultScreen } from "../../../../packages/web/src/features/game/components/tadazz-show/TadazzEstimationResultScreen"
 import { TadazzEstimationPad } from "../../../../packages/web/src/features/game/components/tadazz-show/TadazzAnswerPad"
-import { projectLobbyJoin } from "../../core/studio-timeline-schema"
 import NativeButton from "../../../../packages/web/src/components/Button"
 import { flushSync } from "react-dom"
 import { I18nextProvider } from "react-i18next"
 import { NativeClassicLobbyPanel } from "./native-room-panel"
+import { previewRoom } from "./preview-room"
+import { RoomFooter } from "../../../../packages/web/src/features/game/components/tadazz-show/RoomJoinLine"
 import { NativeClassicPlayerResult } from "./native-player-result"
-import { resolveRoomJoin } from "../room-join/contract"
 // oxlint-disable typescript/no-unnecessary-condition -- Sparse chapter arrays and asynchronous stage completion require runtime guards.
 import {
   useLayoutEffect,
@@ -186,6 +188,12 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
     <NativeApplicationPreviewStage {...props} themeRegistry={registry} />
   )
 
+  const preview = frame.lobbyPreview && frame.role !== "player" &&
+    !frame.stagePhase && frame.platformClosing !== "active" &&
+    (frame.lobbyPreview.showStrip ?? frame.show.defaults?.lobby?.showConnectionStrip ?? true)
+    ? previewRoom(frame)
+    : undefined
+  const previewVoting = chapters[frame.chapterIndex]?.phase === "voting"
   const outgoingCard = frame.show.cards[index]
   const birthdaySweep =
     frame.platformClosing === "active" &&
@@ -220,7 +228,20 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
       reducedMotion={frame.reducedMotion}
     >
       <SceneHandoff identity={JSON.stringify([frame.stagePhase, frame.chapterIndex, frame.platformClosing])} reduced={frame.reducedMotion} />
-      {stage}
+      {preview ? (
+        <div className="tdz-preview-with-strip">
+          <div>{stage}</div>
+          <RoomFooter
+            connected={preview.count}
+            answered={0}
+            voting={previewVoting}
+            stageJoin={preview.join}
+            theme={definition?.tokens}
+            recentPlayers={preview.recentPlayers}
+            translate={previewNativeLabels(frame.locale).i18n.t}
+          />
+        </div>
+      ) : stage}
     </PlatformClosingBoundary>
   )
 }
@@ -602,15 +623,12 @@ function NativeApplicationPreviewStage({
       />
     )
   } else if (frame.stagePhase === "lobby") {
+    const preview = previewRoom(frame)
     auxiliary = (
       <NativeClassicLobbyPanel
-        join={resolveRoomJoin({
-          origin: "",
-          role: frame.role,
-          directory: projectLobbyJoin(frame.show.defaults?.lobby),
-        })}
+        join={preview.join}
         isManager={frame.role === "manager"}
-        fullShowData={frame.show.defaults?.lobby}
+        fullShowData={frame.role === "player" ? { ...preview.directory, playerDisplay: "hidden" } : preview.directory}
         tx={(name, fallback, vars) =>
           labels.i18n.t(`extensions:tadazzShow.${name}`, {
             defaultValue: fallback,
@@ -676,6 +694,9 @@ function NativeApplicationPreviewStage({
             (answer) => Boolean(answer.imageUrl) && answer.display !== "text",
           ),
         question: card.question,
+        round: isPerfectPairTheme(theme.definition)
+          ? authoredPerfectPairRound(frame.show.cards.slice(0, chapter.cardIndex))
+          : undefined,
         number:
           questionPosition?.number ??
           frame.show.cards

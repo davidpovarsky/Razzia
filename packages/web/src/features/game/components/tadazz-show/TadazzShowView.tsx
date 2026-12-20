@@ -51,6 +51,7 @@ import {
   isShowSceneContentPending,
   isTadazzV4Active,
   planTransition,
+  hasAuthoredCinematicContent,
   usesSharedScenePresenter,
   showSceneTransitionIdentity,
   resolveStageBackdrop,
@@ -112,6 +113,7 @@ import { TadazzAnswerPad } from "./TadazzAnswerPad"
 import { usePlayerAnswer } from "../use-player-answer"
 import { useRoomJoin } from "@razzia/extensions/presentation/room-join"
 import { RoomFooter } from "./RoomJoinLine"
+import { LiveLobbyPlayers } from "@razzia/extensions/presentation/room-join"
 import { LiveParticipation } from "./LiveParticipation"
 import {
   TadazzConnectingScreen,
@@ -1024,6 +1026,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
             }
             isManager={manager}
             fullShowData={extensionState?.extras.lobbyFullShow}
+            connectedCount={(extensionState?.extras.participation as { connected?: number } | undefined)?.connected}
             text={scene.text}
             players={manager ? managerState.players : undefined}
           />
@@ -1131,6 +1134,21 @@ function TadazzShowContent(props: TadazzShowViewProps) {
           theme.definition.id === "birthday-spotlight" &&
           (s.kind === "opening" || s.kind === "transition") &&
           s.birthday
+        ) {
+          return (
+            <TadazzSceneTitleScreen
+              scene={s}
+              elapsedMs={scene.elapsedMs}
+              paused={isPaused}
+              reducedMotion={reduced}
+            />
+          )
+        }
+
+        if (
+          theme.definition.id === "perfect-pair" &&
+          (s.kind === "opening" || s.kind === "transition") &&
+          !hasAuthoredCinematicContent(s)
         ) {
           return (
             <TadazzSceneTitleScreen
@@ -1501,15 +1519,25 @@ function TadazzShowContent(props: TadazzShowViewProps) {
       theme.definition.id === "office-plot-twist-atelier") &&
     packageHasCustomControls &&
     role !== "player"
-  const showRoomFooter = role !== "player" && scene.kind !== "lobby"
+  const publicLobby = readPublicLobbyDirectory(extensionState?.extras.lobbyFullShow)
+  const showRoomFooter =
+    role !== "player" && scene.kind !== "lobby" && scene.kind !== "connecting" &&
+    publicLobby?.showConnectionStrip !== false
+  const showPackageRoster =
+    role !== "player" && scene.kind === "lobby" &&
+    packageRuntimeState === "active" && !atelier &&
+    Boolean(publicLobby?.playerDisplay && publicLobby.playerDisplay !== "hidden")
   const stageJoin = useRoomJoin({
-    inviteCode: showRoomFooter ? (lobbyCode ?? invitation) : undefined,
+    inviteCode:
+      role !== "player" && (showRoomFooter || packageHasCustomControls)
+        ? (lobbyCode ?? invitation)
+        : undefined,
     managerLocked:
       manager && managerState.gameId === showGameId
         ? managerState.locked
         : undefined,
     role: manager ? "manager" : "spectator",
-    envelope: showRoomFooter ? extensionState : undefined,
+    envelope: extensionState,
   })
   const showPad =
     isPlayer &&
@@ -1808,9 +1836,8 @@ function TadazzShowContent(props: TadazzShowViewProps) {
               <PackageStage
                 scene={scene}
                 invitation={invitation}
-                lobbyData={readPublicLobbyDirectory(
-                  extensionState?.extras.lobbyFullShow,
-                )}
+                lobbyData={publicLobby}
+                joiningLocked={stageJoin.locked}
                 roomId={extensionState?.gameId ?? ""}
                 backgroundUrl={backdrop?.url}
                 backgroundFill={backdrop?.fill}
@@ -2000,7 +2027,9 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                 )}
               </PackageStage>
             </NativeCompositionBoundary>
-            {role !== "player" && !atelier && scene.kind === "lobby" && (
+            {role !== "player" && !atelier && scene.kind === "lobby" &&
+            (!publicLobby?.playerDisplay || publicLobby.playerDisplay === "hidden") &&
+            !publicLobby?.representatives?.length && (
               <LiveParticipation
                 connected={publicConnected}
                 answered={publicAnswered}
@@ -2076,11 +2105,24 @@ function TadazzShowContent(props: TadazzShowViewProps) {
               </div>
             )}
 
+          {showPackageRoster && (
+            <div className="tdz-package-lobby-board">
+              <LiveLobbyPlayers
+                players={publicLobby?.roster ?? []}
+                animate={publicLobby?.animateConnections !== false}
+                connectedCount={publicConnected}
+                theme="classic"
+                tx={tx}
+              />
+            </div>
+          )}
           {/* Audio controls change width at the voting boundary. Keep the
               room controls on the same row so the stage cannot recenter. */}
           {showRoomFooter && (
             <RoomFooter
               atelier={atelier}
+              theme={theme.definition.tokens}
+              recentPlayers={publicLobby?.recentPlayers}
               connected={publicConnected}
               answered={publicAnswered}
               voting={scene.kind === "voting" && votingOpen}
