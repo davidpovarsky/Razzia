@@ -23,6 +23,7 @@ import {
   packageSceneImageUrls,
   projectPackageClock,
 } from "../../presentation/package-runtime/projection.ts"
+import { shouldLoopSceneVideo } from "../../presentation/scene-video-playback.ts"
 import { projectFullShowAudioV3 } from "./full-show-audio.ts"
 import {
   fullShowFrameV3Schema,
@@ -318,6 +319,19 @@ export async function projectPackageFullShowFrame(input: {
       })
     } else if (scene.kind === "scene") {
       const descriptor = scene.scene
+      const video = snapshot.media.type === "video"
+      const advancesOnMediaEnd =
+        descriptor.advance === "onMediaEnd" ||
+        (descriptor.advance !== "manual" &&
+          descriptor.endBehavior === "advanceNext")
+      // Older widgets accept the existing fields only. Project the effective
+      // playback behavior into them instead of adding a wire property.
+      const endBehavior =
+        video && advancesOnMediaEnd
+          ? "advanceNext"
+          : video && descriptor.endBehavior === "advanceNext"
+            ? "holdFrame"
+            : descriptor.endBehavior
       const sceneUrls = [
         descriptor.mediaUrl,
         descriptor.lottieUrl,
@@ -341,10 +355,12 @@ export async function projectPackageFullShowFrame(input: {
           mediaType: descriptor.mediaType,
           mediaFit: descriptor.mediaFit,
           volume: descriptor.volume,
-          loop: descriptor.loop,
+          loop: video
+            ? shouldLoopSceneVideo(descriptor.kind, advancesOnMediaEnd)
+            : descriptor.loop,
           muted: descriptor.muted,
           showControls: descriptor.showControls,
-          endBehavior: descriptor.endBehavior,
+          endBehavior,
           lottieUrl: descriptor.lottieUrl
             ? url(descriptor.lottieUrl)
             : undefined,

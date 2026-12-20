@@ -371,6 +371,48 @@ describe("external current-frame MCP projection", () => {
       /^https:\/\/tadazz.example\/scoped\//u,
     )
   })
+  it.each([
+    {
+      advance: "onMediaEnd",
+      endBehavior: "holdFrame",
+      authoredLoop: true,
+      expected: { endBehavior: "advanceNext", loop: false },
+    },
+    {
+      advance: "manual",
+      endBehavior: "advanceNext",
+      authoredLoop: false,
+      expected: { endBehavior: "holdFrame", loop: true },
+    },
+  ])(
+    "projects effective video behavior for $advance without changing the wire schema",
+    async (entry) => {
+      const f = fixture("theme", (data) => {
+        const cards = data.cards as Array<Record<string, unknown>>
+        cards.unshift({
+          key: "video-scene",
+          kind: "media",
+          mediaType: "video",
+          mediaUrl: "/media/intro.mp4",
+          advance: entry.advance,
+          endBehavior: entry.endBehavior,
+          loop: entry.authoredLoop,
+        })
+      })
+      const frame = await chapter(f, 1, "media")
+
+      if (frame.content.kind !== "runtime") {
+        throw new Error("runtime")
+      }
+
+      const video = frame.content.media.find(
+        (entry) => entry.kind === "scene",
+      )?.scene
+      expect(video).toMatchObject(entry.expected)
+      expect(fullShowFrameV3Schema.safeParse(frame).success).toBe(true)
+    },
+  )
+
   it("delivers typed video, legacy Lottie and authored overlay layers through the same native scene contract", async () => {
     const f = fixture("theme", (data) => {
       const cards = data.cards as Array<Record<string, unknown>>
@@ -387,6 +429,7 @@ describe("external current-frame MCP projection", () => {
           title: "Layered",
           mediaType: "video",
           mediaUrl: "/media/intro.mp4",
+          loop: true,
           showControls: true,
           volume: 0.25,
           overlayAnimations: [
@@ -426,6 +469,7 @@ describe("external current-frame MCP projection", () => {
     )?.scene
     expect(layers).toMatchObject({
       mediaType: "video",
+      loop: false,
       showControls: true,
       volume: 0.25,
     })
