@@ -14,6 +14,6 @@ for (const language of ["ja", "tr"]) {
     await page.goto(`/game?lng=${language}`)
     await expect(page).toHaveTitle(`${dictionary["Join game"]} | Tadazz`)
     await expect(page.locator("html")).toHaveAttribute("lang", language)
-    expect(await page.locator("html").getAttribute("dir")).toBeNull()
+    await expect(page.locator("html")).toHaveAttribute("dir", "ltr")
   })
 }
