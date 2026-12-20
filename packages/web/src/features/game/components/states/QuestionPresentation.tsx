@@ -145,7 +145,7 @@ export function NativeRazziaQuestion({
               })(),
             )}
           >
-            <QuestionMedia
+            <QuestionMedia loopVideo
               media={media}
               alt={question}
               reveal={reveal}
