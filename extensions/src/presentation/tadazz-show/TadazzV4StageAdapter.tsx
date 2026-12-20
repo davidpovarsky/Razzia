@@ -316,6 +316,7 @@ export const TadazzV4StageAdapter = forwardRef<
       return {
         questionKey: q.key,
         question: q.question,
+        entranceSeconds: q.entranceSeconds,
         note: q.note,
         number: q.number,
         round:
@@ -417,6 +418,8 @@ export const TadazzV4StageAdapter = forwardRef<
                 ...input,
                 questionImage: input.questionImage ?? current.questionImage,
                 answerCount: input.answerCount ?? current.answerCount,
+                entranceSeconds:
+                  input.entranceSeconds ?? current.entranceSeconds,
                 hasAnswerImages:
                   input.hasAnswerImages ?? current.hasAnswerImages,
               }
@@ -530,6 +533,8 @@ export const TadazzV4StageAdapter = forwardRef<
             seconds,
             remainingSeconds: remaining,
             deadlineMs,
+            floaterAlreadyOnStage:
+              questionAlreadyOnStage && (previous?.entranceSeconds ?? 0) > 0,
             cardsAlreadyOnStage: alreadyOnStage,
             questionAlreadyOnStage,
           }),

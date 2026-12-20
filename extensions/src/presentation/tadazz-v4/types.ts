@@ -105,6 +105,7 @@ export interface TadazzV4Data {
   interactive?: boolean
   multiSelect?: boolean
   onSelectOption?: (index: number) => void
+  entranceSeconds?: number
   seconds?: number | null
   remainingSeconds?: number | null
   deadlineMs?: number

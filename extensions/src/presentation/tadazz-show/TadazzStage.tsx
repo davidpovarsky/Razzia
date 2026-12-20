@@ -75,6 +75,8 @@ export interface StageQuestion {
   options: StageOption[]
   /** Layout metadata is safe before answer text is disclosed. */
   answerCount?: number
+  /** Configured vote duration for a static clock during the reading phase. */
+  entranceSeconds?: number
   hasAnswerImages?: boolean
   note?: string
   /** Optional question image URL for question-image (photo-question) layout when options are text-only. */

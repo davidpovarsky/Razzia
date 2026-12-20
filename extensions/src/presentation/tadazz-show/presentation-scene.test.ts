@@ -46,6 +46,32 @@ const base = (over: Partial<ShowInput>): ShowInput => ({
   questionStates: { current: 4, total: 10 },
   ...over,
 })
+it.each([
+  [20, 20],
+  [0, undefined],
+  [-1, undefined],
+  [undefined, undefined],
+])(
+  "previews a configured duration %s without publishing answers or a ticking clock",
+  (answerTimerSeconds, expected) => {
+    const scene = computeShowScene(
+      base({
+        status: {
+          name: "SHOW_QUESTION",
+          data: { question: "Who will lead the story?", answerTimerSeconds },
+        },
+      }),
+    )
+
+    expect(scene).toMatchObject({
+      kind: "question",
+      question: { entranceSeconds: expected, options: [] },
+    })
+    expect(scene).not.toHaveProperty("votingStartsAt")
+    expect(scene).not.toHaveProperty("votingEndsAt")
+  },
+)
+
 const visuals = [
   "Pirate",
   "Shadchan",

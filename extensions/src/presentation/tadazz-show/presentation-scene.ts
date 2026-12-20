@@ -624,7 +624,15 @@ export function computeShowScene(input: ShowInput): ShowScene {
       return {
         kind: "question",
         key: `question:${question.key}`,
-        question,
+        question: {
+          ...question,
+          entranceSeconds:
+            typeof data.answerTimerSeconds === "number" &&
+            Number.isFinite(data.answerTimerSeconds) &&
+            data.answerTimerSeconds > 0
+              ? data.answerTimerSeconds
+              : undefined,
+        },
         questionType:
           typeof data.questionType === "string" ? data.questionType : undefined,
         questionMediaType:

@@ -606,6 +606,7 @@ function NativeApplicationPreviewStage({
     } else if (card.kind === "quiz" || card.kind === "survey") {
       const question: StageQuestion = {
         key: card.key,
+        entranceSeconds: card.timeSeconds > 0 ? card.timeSeconds : undefined,
         answerCount:
           card.questionType === "estimation" ? 0 : card.answers.length,
         hasAnswerImages:

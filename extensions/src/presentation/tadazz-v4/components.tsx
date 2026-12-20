@@ -1025,6 +1025,11 @@ export function StageSceneV4({
 
   const usePhotoLayout =
     scene === "question-image" || Boolean(data.photoLayout && showFrame)
+  const showEntranceClock =
+    (scene === "question" ||
+      scene === "picture-answers" ||
+      scene === "question-image") &&
+    (data.entranceSeconds ?? 0) > 0
 
   return (
     <>
@@ -1090,10 +1095,20 @@ export function StageSceneV4({
         </div>
       )}
       {scene === "chosen" && <VoteStatusV4 data={data} chosen />}
-      {scene === "countdown" && (
+      {(scene === "countdown" || showEntranceClock) && (
         <CountdownFloaterV4
-          data={data}
-          motionOwnsCountdownText={motionOwnsCountdownText}
+          data={
+            showEntranceClock
+              ? {
+                  ...data,
+                  seconds: data.entranceSeconds,
+                  remainingSeconds: data.entranceSeconds,
+                }
+              : data
+          }
+          motionOwnsCountdownText={
+            !showEntranceClock && motionOwnsCountdownText
+          }
         />
       )}
       {scene === "top-pick" && <TopPickV4 data={data} />}

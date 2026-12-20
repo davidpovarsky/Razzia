@@ -17,6 +17,7 @@ function Timer({ data, limit }: { data: FullShowInput; limit: number }) {
     deadlineMs,
     remainingSeconds,
     seconds,
+    entranceSeconds,
   } = data
   const read = () =>
     limit
@@ -34,7 +35,7 @@ function Timer({ data, limit }: { data: FullShowInput; limit: number }) {
         )
       : deadlineMs && !scenePaused
         ? Math.max(0, (deadlineMs - Date.now()) / 1000)
-        : (remainingSeconds ?? seconds)
+        : (remainingSeconds ?? seconds ?? entranceSeconds)
   const [remaining, set] = useState(read)
   useEffect(() => {
     set(read())
@@ -49,12 +50,17 @@ function Timer({ data, limit }: { data: FullShowInput; limit: number }) {
     deadlineMs,
     remainingSeconds,
     seconds,
+    entranceSeconds,
   ])
   if (remaining == null) return null
   const s = Math.ceil(remaining)
   return (
     <>
-      <div className="sb-digits" dir="ltr">
+      <div
+        className="sb-digits"
+        data-question-entrance-clock={limit === 0 ? "" : undefined}
+        dir="ltr"
+      >
         {Math.floor(s / 60)}:{String(s % 60).padStart(2, "0")}
       </div>
       {limit > 0 && (
@@ -74,9 +80,11 @@ function Timer({ data, limit }: { data: FullShowInput; limit: number }) {
 export function StoryPhotos({
   data: d,
   scene,
+  motionOwned = false,
 }: {
   data: FullShowInput
   scene: TadazzV4Scene
+  motionOwned?: boolean
 }) {
   const labels = labelsFor(d)
   const limit =
@@ -147,6 +155,7 @@ export function StoryPhotos({
         dir="ltr"
         data-winner={winner && options.length === 1}
         data-enter={
+          (!motionOwned || limit > 0 || winner || tie) &&
           !d.cardsAlreadyOnStage &&
           !result &&
           scene !== "story-live" &&

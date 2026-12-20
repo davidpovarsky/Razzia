@@ -1019,6 +1019,8 @@ export class RoundManager {
     this.opts.broadcast(STATUS.SHOW_QUESTION, {
       questionType: this.question.type,
       questionMediaType: this.question.media?.type,
+      answerTimerSeconds:
+        this.opts.getSettings().answerTimerSeconds ?? this.question.time,
       totalAnswers: this.question.answers.length,
       questionNumber: this.currentQuestion + 1,
       questionId: this.opts.getQuestionId?.(this.currentQuestion),

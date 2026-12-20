@@ -440,6 +440,7 @@ function CataloguePlayer({
 
     return {
       key: card.key,
+      entranceSeconds: Math.max(5, card.timeSeconds),
       answerCount: card.answers.length,
       hasAnswerImages: card.answers.some((answer) => Boolean(answer.imageUrl)),
       question: card.question,

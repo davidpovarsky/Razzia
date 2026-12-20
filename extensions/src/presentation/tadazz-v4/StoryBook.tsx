@@ -244,7 +244,7 @@ export function StoryBook({
         data-story-screen={screen}
         data-studio-element="animation"
       >
-        <StoryPhotos scene={scene} data={d} />
+        <StoryPhotos scene={scene} data={d} motionOwned={motionOwned} />
       </div>
     )
   }

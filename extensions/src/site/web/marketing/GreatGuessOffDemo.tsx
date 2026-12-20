@@ -147,6 +147,7 @@ const nativeStageCss = [
 
 const stageQuestion = (q: Question, index: number): StageQuestion => ({
   key: q.key,
+  entranceSeconds: VOTING_SECONDS,
   question: q.heading,
   number: index + 1,
   totalQuestions: QUESTIONS.length,
