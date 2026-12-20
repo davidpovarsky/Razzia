@@ -1,0 +1,396 @@
+@font-face {
+  font-family: "Nunito Sans Big 12";
+  src: url("/tadazz-show/celebrations/the-big-12/1.4.0/fonts/nunito-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 650;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Nunito Sans Big 12";
+  src: url("/tadazz-show/celebrations/the-big-12/1.4.0/fonts/nunito-sans-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 400 650;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Heebo Big 12";
+  src: url("/tadazz-show/celebrations/through-the-years/1.2.0/fonts/heebo-hebrew-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"],
+.big12-native-cinematic,
+.tdz-live-lobby[data-big12-lobby] {
+  --big12-paper: #fff5e8;
+  --big12-plum: #482a54;
+  --big12-font: "Nunito Sans Big 12", "Heebo Big 12", sans-serif;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"] {
+  --big12-card-art: url("/tadazz-show/celebrations/the-big-12/1.4.0/assets/16-Answer-Card.png");
+  --big12-star-art: url("/tadazz-show/celebrations/the-big-12/1.4.0/assets/rank-star.png");
+}
+.tzv4-stage[data-theme-palette="the-big-12"] :is(
+  .q-text, .eyebrow, .stage-round-pill, .q-note, .answer-title,
+  .photo-option-label, .answer-index, .photo-choice-label,
+  .countdown-value, .result-percentage, .photo-choice-result,
+  .leader-head h2, .team-rank, .team-name, .team-score, .game-guide
+) {
+  font-family: var(--big12-font);
+  color: var(--big12-plum);
+  font-weight: 600;
+  text-shadow: none;
+  letter-spacing: normal;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] :is(.q-frame, .photo-question-panel) {
+  background: #fff9f1;
+  border: 3px solid #edc7d6;
+  border-radius: 32px;
+  box-shadow: 0 7px #ebced6, 0 16px 24px #482a5416;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] :is(.q-frame, .photo-question-panel)::before,
+.tzv4-stage[data-theme-palette="the-big-12"] :is(.q-frame, .photo-question-panel)::after {
+  content: none;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-native-layout="portrait"]) :is(.q-frame, .photo-question-panel) {
+  inset: 123px 341px auto 96px;
+  width: auto;
+  height: 171px;
+  padding: 14px 48px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .q-text {
+  font-size: 64px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .stage-round-pill {
+  background: var(--big12-paper);
+  border: 2px solid #e7bbd1;
+  box-shadow: none;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .countdown-floater {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-native-layout="portrait"]) .countdown-floater {
+  inset: 88px 79px auto auto;
+  width: 250px;
+  height: 250px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .big12-clock-art {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  inset: 0;
+  pointer-events: none;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .countdown-ring {
+  inset: 35% 23% 20%;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .countdown-ring circle {
+  stroke-width: 3;
+  filter: none;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .countdown-ring .timer-track {
+  stroke: #c8afc1;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .countdown-ring .timer-progress {
+  stroke: #9c385e;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .countdown-value {
+  top: 57%;
+  width: 100%;
+  transform: translateY(-50%);
+  font-size: 54px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .countdown-value.timer-low {
+  color: #a44743;
+  text-shadow: none;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .countdown-floater:has(.countdown-value.timer-low) .big12-clock-art {
+  animation: big12-clock-wiggle 1s ease-in-out infinite;
+}
+@keyframes big12-clock-wiggle {
+  12% { rotate: -1.5deg; }
+  24% { rotate: 1.5deg; }
+  36%, 100% { rotate: 0deg; }
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-native-layout="portrait"]) .answers:not(.recap-answers) {
+  inset: 375px 96px auto !important;
+  gap: 36px;
+  width: auto;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-native-layout="portrait"]) .answers.text-answers:not(.recap-answers) {
+  inset: 346px 160px 130px !important;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .answers:not(.recap-answers) .answer-card,
+.tzv4-stage[data-theme-palette="the-big-12"] .photo-options .photo-option {
+  background: var(--big12-card-art) center / 100% 100% no-repeat, #fff4e2;
+  border: 3px solid #e5b8cc;
+  border-radius: 28px;
+  box-shadow: 0 7px #bc89a3, 0 16px 25px #482a5420;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .answers:not(.recap-answers) .answer-card::before,
+.tzv4-stage[data-theme-palette="the-big-12"] .answers:not(.recap-answers) .answer-card::after {
+  content: none;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .answers[data-answer-layout="image"] .answer-card {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: 544px;
+  padding: 31px 22px 68px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .answers[data-answer-layout="image"] .answer-figure {
+  height: 100%;
+  min-height: 0;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .answer-card .tz-photo-frame {
+  flex: 1 1 0;
+  min-height: 0;
+  aspect-ratio: auto;
+  border: 3px solid #fffdf8;
+  border-radius: 20px;
+  background: #f5e2ed;
+  box-shadow: 0 3px 0 #ae779b77;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .answer-card .tz-photo-frame img {
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .answers[data-answer-layout="image"] .answer-title {
+  flex: 0 0 96px;
+  padding: 10px 4px 0;
+  font-size: 44px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .choice-slot.is-text-answer .answer-card {
+  padding: 26px 114px 60px 112px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .choice-slot.is-text-answer .answer-title {
+  font-size: 62px;
+  line-height: 1.1;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .choice-slot.is-selected .answer-card,
+.tzv4-stage[data-theme-palette="the-big-12"] .photo-option.is-selected {
+  border-color: #8f356b;
+  outline: 7px solid #c385ad;
+  outline-offset: 1px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] :is(.answer-index, .photo-choice-label):has(.big12-choice-mark) {
+  position: absolute;
+  inset: -32px auto auto 11px;
+  z-index: 8;
+  width: 117px;
+  height: 152px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+.big12-choice-mark,
+.big12-choice-mark :is(.big12-balloon, .big12-rosette),
+.big12-choice-mark img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: contain;
+}
+.big12-choice-mark :is(.big12-balloon, .big12-rosette) > span {
+  position: absolute;
+  left: 50%;
+  top: 35%;
+  transform: translate(-50%, -50%);
+  color: var(--big12-plum);
+  font: 650 52px/1 var(--big12-font);
+}
+.big12-choice-mark .big12-rosette {
+  opacity: 0;
+}
+.big12-choice-mark .big12-rosette > span {
+  top: 46%;
+  font-size: 47px;
+}
+.big12-choice-mark .big12-rosette svg {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  bottom: 25%;
+  left: calc(50% - 12px);
+  fill: none;
+  stroke: #36734d;
+  stroke-width: 3;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:is(
+  [data-v4-scene="voting-open"], [data-v4-scene="countdown"], [data-v4-scene="picture-answers"]
+) { --big12-balloon-motion: big12-balloon-bob 3.7s ease-in-out infinite; }
+.tzv4-stage[data-theme-palette="the-big-12"] .big12-balloon {
+  animation: var(--big12-balloon-motion, none);
+}
+.tzv4-stage[data-theme-palette="the-big-12"] [data-index="1"] .big12-balloon { animation-delay: -1s; }
+.tzv4-stage[data-theme-palette="the-big-12"] [data-index="2"] .big12-balloon { animation-delay: -2s; }
+.tzv4-stage[data-theme-palette="the-big-12"] [data-index="3"] .big12-balloon { animation-delay: -3s; }
+@keyframes big12-balloon-bob {
+  0%, 100% { transform: translateY(0) rotate(-1.3deg); }
+  50% { transform: translateY(-5px) rotate(1.3deg); }
+}
+.tzv4-stage[data-theme-palette="the-big-12"] [data-v4-choice].is-correct .big12-balloon {
+  animation: big12-balloon-pop 365ms ease-out both;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] [data-v4-choice].is-correct .big12-rosette {
+  animation: big12-rosette-reveal 230ms 235ms ease-out both;
+}
+@keyframes big12-balloon-pop {
+  0% { opacity: 1; scale: 1; }
+  38% { opacity: 1; scale: 1.12; }
+  70%, 100% { opacity: 0; scale: 1.26; }
+}
+@keyframes big12-rosette-reveal {
+  from { opacity: 0; scale: .68; }
+  to { opacity: 1; scale: 1; }
+}
+.tzv4-stage[data-theme-palette="the-big-12"] [data-v4-choice] {
+  --result-card-accent: #aa638a;
+  --result-card-strength: 58%;
+  --result-label-surface: #fff5e8;
+  --result-label-ink: #482a54;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] [data-v4-choice].is-correct {
+  --result-card-accent: #36734d;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] [data-v4-choice].is-incorrect {
+  --result-card-accent: #a44743;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] [data-v4-choice] [data-full-card-result-fill] > .result-track-fill {
+  background: color-mix(in srgb, var(--result-card-accent) var(--result-card-strength), transparent) !important;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] [data-v4-choice] :is(.result-percentage, .photo-choice-result) {
+  position: absolute;
+  inset: auto 19px 12px auto;
+  width: auto;
+  color: var(--big12-plum);
+  background: #fff9f1;
+  border: 2px solid #d9a3bd;
+  border-radius: 16px;
+  padding: 3px 13px;
+  font-size: 36px;
+  font-weight: 650;
+  box-shadow: none;
+  line-height: 1;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .photo-options .photo-option {
+  overflow: visible;
+  padding: 17px 116px 17px 106px !important;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .photo-options[data-answer-layout="text"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .photo-options[data-answer-layout="text"] .photo-option:last-child {
+  grid-column: auto;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .photo-option .photo-choice-label {
+  width: 86px;
+  height: 113px;
+  top: 50%;
+  transform: translateY(-48%);
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .photo-option .big12-choice-mark :is(.big12-balloon, .big12-rosette) > span {
+  font-size: 39px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .photo-question-img {
+  top: 340px;
+  left: 96px;
+  width: 745px;
+  height: 590px;
+  background: #fff9f1;
+  border: 3px solid #e5b8cc;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .photo-options {
+  inset: 340px 96px 145px 909px;
+  gap: 20px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .photo-question[data-big12-no-main-photo] .photo-options {
+  left: 260px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .photo-option-label {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] [data-big12-rank] {
+  background: var(--big12-star-art) center / contain no-repeat !important;
+  color: var(--big12-plum) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .team-score {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  text-align: right;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .game-guide[data-game="the-big-12"] .guide-object img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .game-guide[data-game="the-big-12"] .guide-steps li {
+  animation: big12-guide-item 420ms ease-out both;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .game-guide[data-game="the-big-12"] .guide-steps li:nth-child(2) {
+  animation-delay: 350ms;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .game-guide[data-game="the-big-12"] .guide-steps li:nth-child(3) {
+  animation-delay: 700ms;
+}
+@keyframes big12-guide-item {
+  from { opacity: 0; transform: translateY(23px) scale(.9); }
+  to { opacity: 1; transform: none; }
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"] .q-text {
+  font-size: clamp(39px, 5.4cqi, 61px);
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"] .answers[data-answer-layout="image"] .answer-card {
+  height: auto;
+  min-height: 330px;
+  padding: 24px 19px 55px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"] .choice-slot.is-text-answer .answer-card {
+  padding: 25px 95px 44px 95px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"] .answer-index:has(.big12-choice-mark) {
+  width: 88px;
+  height: 112px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"] .big12-choice-mark :is(.big12-balloon, .big12-rosette) > span {
+  font-size: 40px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"] .photo-options {
+  inset: auto;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-scene-paused="true"] :is(.big12-balloon, .big12-rosette, .big12-clock-art, .guide-steps li) {
+  animation-play-state: paused !important;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-reduced-motion="true"] :is(.big12-balloon, .big12-rosette, .big12-clock-art, .guide-steps li) {
+  animation: none !important;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-reduced-motion="true"] .is-correct .big12-balloon {
+  opacity: 0;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-reduced-motion="true"] .is-correct .big12-rosette {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tzv4-stage[data-theme-palette="the-big-12"] :is(.big12-balloon, .big12-rosette, .big12-clock-art, .guide-steps li) {
+    animation: none !important;
+  }
+  .tzv4-stage[data-theme-palette="the-big-12"] .is-correct .big12-balloon { opacity: 0; }
+  .tzv4-stage[data-theme-palette="the-big-12"] .is-correct .big12-rosette { opacity: 1; }
+}

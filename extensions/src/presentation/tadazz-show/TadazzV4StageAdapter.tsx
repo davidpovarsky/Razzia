@@ -1126,7 +1126,7 @@ export const TadazzV4StageAdapter = forwardRef<
               reducedMotion={staticFinale}
             />
           )}
-          {(((birthdayFinale || perfectPairFinale) && winner) ||
+          {(((birthdayFinale || perfectPairFinale || big12Winner) && winner) ||
             throughYearsFinale) && (
             <ScoredWinnerStage
               key={winnerSequence}
@@ -1147,14 +1147,10 @@ export const TadazzV4StageAdapter = forwardRef<
             !familyMixup &&
             !birthdayFinale &&
             !perfectPairFinale &&
+            !big12Winner &&
             !throughYearsFinale && (
               <>
                 {guessOffLook && <GuessOffWinnerDecoration />}
-                {big12Winner && (
-                  <div className="big12-winner-rosette" aria-hidden="true">
-                    <span>★</span>
-                  </div>
-                )}
                 {scoredFinale && (
                   <>
                     <WinnerConfetti

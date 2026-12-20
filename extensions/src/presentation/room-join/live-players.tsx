@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { useOptionalShowTheme } from "../show-themes/context"
+import { BIG12_DESIGN_ID } from "../../core/big12-scene"
 import "./live-players.css"
 
 export interface LobbyPlayerRow {
@@ -176,6 +177,7 @@ export function LiveLobbyPlayers({
     <section
       ref={board}
       data-compact={compact || undefined}
+      data-big12-lobby={inferredTheme?.definition.id === BIG12_DESIGN_ID ? "" : undefined}
       className={`tdz-live-lobby td-z-${theme}`}
       style={
         colors && theme !== "family"
