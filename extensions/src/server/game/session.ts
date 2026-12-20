@@ -789,8 +789,11 @@ export class ExtensionGameSession {
           const afterLastQuestion = !remaining.some(
             (item) => item.kind === "question",
           )
+          const staffMotion =
+            activeTheme?.id === "staff-party-original" &&
+            activeTheme.version === "1.2.0"
           const celebrationWinner =
-            Boolean(celebration) &&
+            (Boolean(celebration) || staffMotion) &&
             afterLastQuestion &&
             activeScene?.kind === "animation" &&
             activeScene.preset === "grand-finale"

@@ -27,6 +27,7 @@ export class SceneHandoff extends Component<HandoffProps, object, boolean> {
         !film.videoWidth ||
         !film.videoHeight ||
         film.error ||
+        film.closest("[data-own-dissolve]") ||
         film.currentTime === 0 ||
         !film.checkVisibility?.({
           opacityProperty: true,

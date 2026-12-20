@@ -29,8 +29,16 @@ import { useOptionalShowTheme } from "../show-themes/context"
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { ScoredWinnerStage } from "../tadazz-show/WinnerCelebration"
 import { scoredWinnerFromSnapshot } from "../tadazz-show/scored-winner"
+import {
+  StaffPartyMotionLayer,
+  staffMotionFor,
+  usesStaffPartyMotion,
+} from "./staff-party-motion"
 
-type ThemeSandboxHostProps = Parameters<typeof ThemeSandboxFrame>[0]
+type ThemeSandboxHostProps = Omit<
+  Parameters<typeof ThemeSandboxFrame>[0],
+  "motionPlate"
+>
 type PackageWinner = NonNullable<ReturnType<typeof scoredWinnerFromSnapshot>>
 
 function PackageWinnerStage({
@@ -38,8 +46,10 @@ function PackageWinnerStage({
   winner,
   overlay,
   onReady,
+  staffMotion,
 }: Pick<ThemeSandboxHostProps, "snapshot" | "overlay" | "onReady"> & {
   winner: PackageWinner
+  staffMotion: boolean
 }) {
   const theme = useOptionalShowTheme()
   const ready = useRef(onReady)
@@ -48,6 +58,8 @@ function PackageWinnerStage({
     ready.current?.()
   }, [])
   const backdrop = snapshot.presentation?.background
+  const [staffPosterUnavailable, setStaffPosterUnavailable] = useState(false)
+  const suppliedStaffArt = staffMotion && !staffPosterUnavailable
 
   return (
     <>
@@ -60,17 +72,26 @@ function PackageWinnerStage({
         reducedMotion={snapshot.reducedMotion}
         elapsedMs={snapshot.phaseElapsedMs}
         themeId={theme?.definition.id}
+        suppliedArt={suppliedStaffArt ? "staff-party" : undefined}
         backdrop={
-          <div style={{ position: "absolute", inset: 0, zIndex: -2 }}>
-            <BackgroundTreatmentLayers
-              url={snapshot.backgroundImage}
-              fit={backdrop?.fit}
-              position={backdrop?.position}
-              treatment={backdrop?.treatment}
-              overlayOpacity={backdrop?.overlayOpacity}
-              reducedMotion={snapshot.reducedMotion}
+          suppliedStaffArt ? (
+            <StaffPartyMotionLayer
+              clip="winner"
+              snapshot={snapshot}
+              onPosterUnavailable={() => setStaffPosterUnavailable(true)}
             />
-          </div>
+          ) : (
+            <div style={{ position: "absolute", inset: 0, zIndex: -2 }}>
+              <BackgroundTreatmentLayers
+                url={snapshot.backgroundImage}
+                fit={backdrop?.fit}
+                position={backdrop?.position}
+                treatment={backdrop?.treatment}
+                overlayOpacity={backdrop?.overlayOpacity}
+                reducedMotion={snapshot.reducedMotion}
+              />
+            </div>
+          )
         }
       />
       {overlay}
@@ -83,6 +104,8 @@ function PackageWinnerStage({
 export function ThemeSandboxHost(props: ThemeSandboxHostProps) {
   const { snapshot, overlay, onReady } = props
   const winner = !props.outroFilm && scoredWinnerFromSnapshot(snapshot)
+  const definition = useOptionalShowTheme()?.definition
+  const staffMotion = usesStaffPartyMotion(definition)
 
   if (winner) {
     return (
@@ -92,11 +115,72 @@ export function ThemeSandboxHost(props: ThemeSandboxHostProps) {
         winner={winner}
         overlay={overlay}
         onReady={onReady}
+        staffMotion={staffMotion}
       />
     )
   }
 
+  if (staffMotion && !props.outroFilm) {
+    return <StaffMotionFrame {...props} />
+  }
+
   return <ThemeSandboxFrame {...props} />
+}
+
+function StaffMotionFrame(props: ThemeSandboxHostProps) {
+  const { snapshot } = props
+  const container = useRef<HTMLDivElement>(null)
+  const [wide, setWide] = useState(false)
+  const [missingPoster, setMissingPoster] = useState<string | null>(null)
+  const candidate = staffMotionFor(snapshot)
+  const motionKey = `${snapshot.questionId}:${candidate}`
+  const clip = wide && missingPoster !== motionKey ? candidate : undefined
+
+  useLayoutEffect(() => {
+    const element = container.current
+    if (!element) {
+      return
+    }
+
+    const measure = () =>
+      setWide(element.clientWidth / element.clientHeight >= 1.34)
+    measure()
+    const resize = new ResizeObserver(measure)
+    resize.observe(element)
+
+    return () => resize.disconnect()
+  }, [])
+
+  const presentation: RuntimeSnapshot = clip
+    ? {
+        ...snapshot,
+        mediaSlots: [
+          ...(snapshot.mediaSlots ?? []),
+          { key: `staff-motion:${clip}`, type: "video", fit: "cover" },
+        ],
+      }
+    : snapshot
+
+  return (
+    <div ref={container} className="tdz-staff-motion-host">
+      <ThemeSandboxFrame
+        {...props}
+        snapshot={presentation}
+        motionPlate={
+          clip ? (
+            <div className="tdz-staff-motion-bed" data-own-dissolve="">
+              <StaffPartyMotionLayer
+                key={motionKey}
+                clip={clip}
+                snapshot={snapshot}
+                onPosterUnavailable={() => setMissingPoster(motionKey)}
+              />
+            </div>
+          ) : undefined
+        }
+      />
+    </div>
+  )
 }
 
 function ThemeSandboxFrame({
@@ -118,6 +202,7 @@ function ThemeSandboxFrame({
   onFallback,
   fallback,
   overlay,
+  motionPlate,
   title,
 }: {
   officeCanvas?: boolean
@@ -144,6 +229,7 @@ function ThemeSandboxFrame({
   onReady?: () => void
   fallback: ReactNode
   overlay?: ReactNode
+  motionPlate?: ReactNode
   title: string
   onFallback?: () => void
 }) {
@@ -593,7 +679,7 @@ function ThemeSandboxFrame({
       send()
     }
   }, [atelierScene, snapshot, send, outroFilm])
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (atelierScene === undefined && connection.current?.ready) {
       send()
     }
@@ -672,6 +758,7 @@ function ThemeSandboxFrame({
 
   return (
     <>
+      {motionPlate}
       <iframe
         ref={frame}
         src={url}

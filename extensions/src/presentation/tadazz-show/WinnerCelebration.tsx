@@ -51,6 +51,7 @@ export function WinnerConfetti({
     <div
       className="tdz-winner-confetti"
       data-winner-confetti=""
+      data-winner-theme={themeId}
       data-celebration-paused={paused}
       data-celebration-static={reducedMotion}
       aria-hidden="true"
@@ -105,6 +106,7 @@ export function ScoredWinnerStage({
   elapsedMs,
   themeId,
   backdrop,
+  suppliedArt,
   testId = "tadazz-finale-screen",
 }: WinnerMotionProps & {
   names: readonly string[]
@@ -114,6 +116,7 @@ export function ScoredWinnerStage({
   elapsedMs?: number
   themeId?: string
   backdrop?: ReactNode
+  suppliedArt?: "staff-party"
   testId?: string | null
 }) {
   const birthday = themeId === "birthday-spotlight"
@@ -125,6 +128,7 @@ export function ScoredWinnerStage({
       className="tdz-scored-winner"
       data-testid={testId}
       data-birthday-winner={birthday ? "" : undefined}
+      data-supplied-winner-art={suppliedArt}
     >
       {birthday ? (
         <BirthdayMotionLayer
@@ -148,7 +152,7 @@ export function ScoredWinnerStage({
         elapsedMs={elapsedMs}
         themeId={themeId}
       />
-      {(!birthday || birthdayPosterUnavailable) && (
+      {!suppliedArt && (!birthday || birthdayPosterUnavailable) && (
         <WinnerTrophy paused={paused} reducedMotion={reducedMotion} />
       )}
       <div className="tdz-scored-winner-copy">
