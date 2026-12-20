@@ -149,7 +149,16 @@ describe("published gallery games", () => {
         ).toMatchObject([{ round: 1 }, { round: 2 }])
       } else {
         expect(show.cards[0].kind).toBe("opening")
-        expect(show.cards.at(-1)?.kind).toBe("closing")
+        if (metadata.id === "birthday-spotlight") {
+          expect(show.cards.at(-1)).toMatchObject({
+            key: "tribute",
+            kind: "transition",
+            birthday: { kind: "tribute", enabled: false },
+          })
+          expect(show.cards.some((card) => card.kind === "closing")).toBe(false)
+        } else {
+          expect(show.cards.at(-1)?.kind).toBe("closing")
+        }
       }
 
       expect(show.settings).toEqual([])
@@ -225,13 +234,16 @@ describe("published gallery games", () => {
       expect(
         show.cards.filter((card) => card.kind === "leaderboard"),
       ).toHaveLength(4)
-      expect(show.cards.slice(-5).map((card) => card.key)).toEqual([
+      const finalKeys = [
         "results-are-in",
         "final-podium",
         "celebration-finale",
         "tribute",
-        "closing",
-      ])
+        ...(game.id === "birthday-spotlight" ? [] : ["closing"]),
+      ]
+      expect(
+        show.cards.slice(-finalKeys.length).map((card) => card.key),
+      ).toEqual(finalKeys)
     },
   )
 

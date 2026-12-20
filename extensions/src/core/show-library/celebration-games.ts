@@ -176,13 +176,16 @@ export function celebrationShow(
           }
         : { title: game.tribute, description: game.wish }),
     },
-    {
+  )
+
+  if (!birthday) {
+    cards.push({
       ...pause,
       key: "closing",
       kind: "closing",
       title: "Thanks for celebrating with Tadazz!",
-    },
-  )
+    })
+  }
 
   return {
     format: "tada-show",

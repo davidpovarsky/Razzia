@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useId, useRef } from "react"
 import { ArrowRight } from "lucide-react"
 import { HowItWorksIllustration } from "./HowItWorksIllustrations"
 import { WalkthroughVideo } from "./WalkthroughVideo"
@@ -6,6 +6,7 @@ import walkthroughStyles from "./walkthrough.css?inline"
 import { useSiteText } from "../../locales"
 import { SiteLink } from "../shared/SiteLink"
 import { faqGroups, type Faq } from "./customer-faq"
+import { gameExperienceLabels } from "./game-experience"
 
 const homeSteps = [
   {
@@ -65,6 +66,61 @@ function FaqItem({ question, answer, link }: Faq) {
         </p>
       )}
     </details>
+  )
+}
+
+const storyChoiceArt = [
+  "/tadazz-show/story-20261219/images/r1-q1-a1.webp",
+  "/tadazz-show/story-20261219/images/r1-q1-a2.webp",
+  "/tadazz-show/story-20261219/images/r1-q1-a3.webp",
+  "/tadazz-show/story-20261219/images/r1-q1-a4.webp",
+  "/tadazz-show/story-20261219/images/r1-q1-a5.webp",
+] as const
+
+function TwoWaysToPlay() {
+  const t = useSiteText()
+  const headingId = useId()
+
+  return (
+    <section className="two-ways-to-play" aria-labelledby={headingId}>
+      <h2 className="section-title" id={headingId}>
+        {t("Two ways to play")}
+      </h2>
+      <div className="two-ways-grid">
+        <article className="two-ways-card">
+          <img
+            className="two-ways-visual two-ways-quiz"
+            src="/tadazz-show/catalogue-previews/great-guessoff.webp"
+            width={800}
+            height={450}
+            alt=""
+            loading="lazy"
+          />
+          <h3>{t(gameExperienceLabels["quiz-party"])}</h3>
+          <p>
+            {t(
+              "Everyone votes or answers questions using their phone. Watch the live results unfold, discover surprising answers and compete for the winning spot in scored games.",
+            )}
+          </p>
+        </article>
+        <article className="two-ways-card">
+          <div className="two-ways-visual two-ways-story" aria-hidden="true">
+            {storyChoiceArt.map((src) => (
+              <img key={src} src={src} alt="" loading="lazy" />
+            ))}
+          </div>
+          <h3>{t(gameExperienceLabels.story)}</h3>
+          <p>
+            {t(
+              "Everyone votes to decide who the characters are, what goes wrong and what happens next. Using the winning choices, your group creates and tells its own hilarious, unpredictable story.",
+            )}
+          </p>
+          <p className="two-ways-story-tagline">
+            <em>{t("Same game. A different story every time.")}</em>
+          </p>
+        </article>
+      </div>
+    </section>
   )
 }
 
@@ -128,6 +184,7 @@ export function HowToPlay({ compact = false }: { compact?: boolean }) {
           </article>
         ))}
       </div>
+      {!compact && <TwoWaysToPlay />}
       <WalkthroughVideo t={t} />
       <div className="ux-faq" ref={faq}>
         <h2 className="section-title">{t("Frequently asked questions")}</h2>
