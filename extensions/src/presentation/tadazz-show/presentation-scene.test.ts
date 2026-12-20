@@ -72,6 +72,24 @@ it.each([
   },
 )
 
+it("carries the authored Big 12 round and one-main-photo layout to the live stage", () => {
+  const scene = computeShowScene(base({
+    envelope: envelope({
+      defaults: { showTheme: { id: "the-big-12", version: "1.0.0" } },
+      big12Round: 3,
+    }),
+    status: {
+      name: "SHOW_QUESTION",
+      data: { question: "Which memory?", totalAnswers: 3, media: { type: "image", url: "/custom.png" } },
+    },
+  }))
+
+  expect(scene).toMatchObject({
+    kind: "question",
+    question: { round: 3, questionImage: "/custom.png" },
+  })
+})
+
 const visuals = [
   "Pirate",
   "Shadchan",

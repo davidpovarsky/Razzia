@@ -1,3 +1,4 @@
+import { BIG12_DESIGN_ID } from "../../core/big12-scene"
 import { useOptionalShowTheme } from "../show-themes/context"
 import { FamilyMixupLobby } from "../family-mixup/FamilyMixupLobby"
 import NativeButton from "../../../../packages/web/src/components/Button"
@@ -380,6 +381,8 @@ export function NativeClassicLobbyPanel({
       data-testid="tadazz-screen-lobby"
       data-has-details={hasDetails}
       data-has-public-board={Boolean(playerBoard)}
+      data-big12-screen-lobby={theme?.definition.id === BIG12_DESIGN_ID ? "" : undefined}
+      data-has-phone={join.showPhone && Boolean(join.dialNumber)}
     >
       <div className="tz-x-eyebrow" dir="auto">
         {fullShowData?.lobbyTitle || tx("lobbyEyebrow", "JOIN THE SHOW")}

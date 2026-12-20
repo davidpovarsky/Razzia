@@ -471,8 +471,9 @@ export function computeShowScene(input: ShowInput): ShowScene {
     perfectPair && typeof extras.perfectPairRound === "number"
       ? extras.perfectPairRound
       : undefined
+  const big12 = selection.id === BIG12_DESIGN_ID
   const authoredRound =
-    selection.id === BIG12_DESIGN_ID && typeof extras.big12Round === "number"
+    big12 && typeof extras.big12Round === "number"
       ? extras.big12Round
       : perfectPairRound
   const originalQuestionImages =
@@ -630,7 +631,7 @@ export function computeShowScene(input: ShowInput): ShowScene {
         visuals,
         questionImage:
           media.type === "image" &&
-          (perfectPair || originalQuestionImages || (answerCount === 4 && !hasAnswerImages)) &&
+          (big12 || perfectPair || originalQuestionImages || (answerCount === 4 && !hasAnswerImages)) &&
           typeof media.url === "string"
             ? media.url
             : undefined,
@@ -684,7 +685,7 @@ export function computeShowScene(input: ShowInput): ShowScene {
       )
       const hasStageQuestionImage =
         mediaRef?.type.toLowerCase() === "image" &&
-        (perfectPair || originalQuestionImages
+        (big12 || perfectPair || originalQuestionImages
           ? !(role === "player" && answersOnly)
           : !hasAnswerImages && answers.length === 4)
       const question = buildStageQuestion({
@@ -766,7 +767,7 @@ export function computeShowScene(input: ShowInput): ShowScene {
         round: authoredRound,
         note,
         questionImage:
-          (perfectPair || originalQuestionImages) &&
+          (big12 || perfectPair || originalQuestionImages) &&
           media.type === "image" &&
           typeof media.url === "string"
             ? media.url
