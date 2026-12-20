@@ -43,7 +43,11 @@ export function NativeQuestionMedia({
     }
 
     const synchronize = () => {
-      const time = Math.max(0, controlledTimeMs / 1000)
+      const elapsed = Math.max(0, controlledTimeMs / 1000)
+      const time =
+        node.loop && Number.isFinite(node.duration) && node.duration > 0
+          ? elapsed % node.duration
+          : elapsed
 
       if (
         Number.isFinite(node.duration) &&
@@ -116,6 +120,7 @@ export function NativeQuestionMedia({
           src={media.url}
           autoPlay={playing}
           playsInline
+          loop
           muted={muted}
           style={{ objectFit: "contain" }}
         />

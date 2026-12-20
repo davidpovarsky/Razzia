@@ -1229,6 +1229,11 @@ function CataloguePlayer({
                         loop={false}
                         muted
                         endBehavior={familyMedia.endBehavior}
+                        advanceOnMediaEnd={
+                          familyMedia.advance === "onMediaEnd" ||
+                          (familyMedia.advance !== "manual" &&
+                            familyMedia.endBehavior === "advanceNext")
+                        }
                         contrastOverlayOpacity={0}
                         titleSlotVisible={false}
                         controlledPaused={mediaProblem}

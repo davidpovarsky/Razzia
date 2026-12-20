@@ -143,6 +143,10 @@ export function NativeClassicScene({
             loop={descriptor.loop}
             muted={descriptor.muted}
             endBehavior={descriptor.endBehavior}
+            advanceOnMediaEnd={
+              descriptor.advance === "onMediaEnd" ||
+              (descriptor.advance !== "manual" && descriptor.endBehavior === "advanceNext")
+            }
             contrastOverlayOpacity={0}
             lottieUrl={descriptor.lottieUrl}
             lottieFit={descriptor.lottieFit}

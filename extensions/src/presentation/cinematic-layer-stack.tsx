@@ -11,6 +11,7 @@ import {
 } from "./cinematic-clock"
 import { clampNormalizedStagePoint } from "./cinematic-geometry"
 import { CinematicOverlay } from "./cinematic-overlay"
+import { shouldLoopSceneVideo } from "./scene-video-playback"
 
 export interface CinematicLayerStackProps {
   sceneId: string
@@ -22,6 +23,7 @@ export interface CinematicLayerStackProps {
   mediaFit?: "contain" | "cover"
   volume?: number
   loop?: boolean
+  advanceOnMediaEnd?: boolean
   muted?: boolean
   showControls?: boolean
   endBehavior?: "holdFrame" | "advanceNext" | "fadeToTitle"
@@ -80,6 +82,7 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
   mediaFit = "cover",
   volume = 0.8,
   loop = false,
+  advanceOnMediaEnd,
   muted = false,
   showControls = false,
   endBehavior = "holdFrame",
@@ -143,6 +146,12 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
     /^\/media\/(?:atelier-intro-bc8883c2|brush-with-chaos-outro-thank-you-x07TCxtL)\.mp4(?:[?#]|$)/u.test(
       trimmedMediaUrl,
     )
+  const videoLoop = interactiveEditorMode
+    ? loop
+    : !atelierFilm && shouldLoopSceneVideo(
+        sceneKind,
+        advanceOnMediaEnd ?? endBehavior === "advanceNext",
+      )
   const [videoTimeMs, setVideoTimeMs] = useState(0)
   const [isVideoPaused, setIsVideoPaused] = useState(
     interactiveEditorMode && (controlledPaused ?? true),
@@ -411,7 +420,7 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
           const seekSec = computeLateJoinVideoSeekSeconds({
             serverStartedAt,
             videoDurationSeconds: vid.duration,
-            loop,
+            loop: videoLoop,
           })
 
           if (seekSec > 0) {
@@ -429,7 +438,7 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
       interactiveEditorMode,
       serverStartedAt,
       stageIdentityKey,
-      loop,
+      videoLoop,
       onVideoDurationDetected,
     ],
   )
@@ -674,7 +683,7 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
                   !interactiveEditorMode && !(controlledPaused ?? false)
                 }
                 playsInline
-                loop={loop}
+                loop={videoLoop}
                 muted={muted}
                 controls={showControls}
                 onLoadedMetadata={handleVideoLoadedMetadata}

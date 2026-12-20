@@ -37,7 +37,7 @@ export function BirthdayMotionLayer({
       posterUrl={`${path}.jpg`}
       birthdayClip={clip}
       className="tdz-birthday-motion"
-      loop={clip === "winner"}
+      loop={clip !== "opening" && clip !== "tribute"}
       closingPrelude={clip === "tribute"}
     />
   )

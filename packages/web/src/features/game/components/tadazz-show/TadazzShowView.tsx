@@ -1459,6 +1459,10 @@ function TadazzShowContent(props: TadazzShowViewProps) {
           loop={s.loop}
           muted={s.muted}
           endBehavior={s.endBehavior}
+          advanceOnMediaEnd={
+            s.advance === "onMediaEnd" ||
+            (s.advance !== "manual" && s.endBehavior === "advanceNext")
+          }
           contrastOverlayOpacity={0}
           lottieUrl={s.lottieUrl}
           lottieFit={s.lottieFit}
@@ -1499,6 +1503,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
           serverStartedAt={scene.startedAt}
           mediaUrl={scene.interlude.url}
           mediaType={scene.interlude.kind}
+          advanceOnMediaEnd={scene.interlude.advance === "onMediaEnd"}
           onForegroundMediaEnded={() => {
             if (!extensionState) {
               return

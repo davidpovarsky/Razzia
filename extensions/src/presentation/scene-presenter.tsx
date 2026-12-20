@@ -31,6 +31,7 @@ import { useStageFit } from "./stage-fit"
 import { StageFitText } from "./stage-fit-text"
 import { LottiePlayer } from "./lottie-player"
 import { CinematicLayerStack } from "./cinematic-layer-stack"
+import { shouldLoopSceneVideo } from "./scene-video-playback"
 import { TadazzLeaderboard } from "./tadazz-leaderboard"
 import {
   AlertTriangle,
@@ -452,22 +453,21 @@ export const ScenePresenter = ({
           }
         | undefined
     )?.endBehavior ?? "holdFrame"
-  const isLoopingMedia = Boolean(
-    activeScene &&
-    "loop" in activeScene &&
-    (
-      activeScene as {
-        loop?: boolean
-      }
-    ).loop === true,
-  )
+  const advancesOnMediaEnd =
+    advanceMode === "onMediaEnd" ||
+    (advanceMode !== "manual" && endBehavior === "advanceNext")
+  const videoLoop = shouldLoopSceneVideo(kind, advancesOnMediaEnd)
+
   const handleForegroundMediaEnded = () => {
     setMediaFinished(true)
-    const shouldAdvanceOnEnd =
-      advanceMode === "onMediaEnd" ||
-      (advanceMode !== "manual" && endBehavior === "advanceNext")
+    const authoredAudioLoop =
+      activeScene &&
+      "mediaType" in activeScene &&
+      activeScene.mediaType === "audio" &&
+      "loop" in activeScene &&
+      activeScene.loop === true
 
-    if (shouldAdvanceOnEnd && !isLoopingMedia && !mediaEndFiredRef.current) {
+    if (advancesOnMediaEnd && !authoredAudioLoop && !mediaEndFiredRef.current) {
       mediaEndFiredRef.current = true
       onMediaEnded?.(
         activeScene && "mediaUrl" in activeScene
@@ -855,6 +855,7 @@ export const ScenePresenter = ({
                   : false
               }
               endBehavior={endBehavior}
+              advanceOnMediaEnd={advancesOnMediaEnd}
               lottieUrl={
                 activeScene && "lottieUrl" in activeScene
                   ? activeScene.lottieUrl
@@ -2358,7 +2359,7 @@ export const ScenePresenter = ({
                           ? true
                           : !controlledPaused
                       }
-                      loop={loop}
+                      loop={videoLoop}
                       muted={muted}
                       controls={showControls}
                       playsInline
