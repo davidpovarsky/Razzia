@@ -349,7 +349,7 @@ export function RazziaApplicationStage({
         <>
           <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-2 overflow-hidden sm:gap-4">
             {card.media?.type === "image" && (
-              <QuestionMedia
+              <QuestionMedia loopVideo
                 media={card.media}
                 alt={card.question}
                 reveal={

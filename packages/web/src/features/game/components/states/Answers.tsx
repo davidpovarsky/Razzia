@@ -287,7 +287,7 @@ const Answers = ({
 
             {media?.type === MEDIA_TYPES.AUDIO && (
               <div className="mt-1 flex justify-center">
-                <QuestionMedia media={media} alt={question} />
+                <QuestionMedia loopVideo media={media} alt={question} />
               </div>
             )}
           </>
@@ -307,7 +307,7 @@ const Answers = ({
                 )}
               </QuestionDialog>
             ) : (
-              <QuestionMedia
+              <QuestionMedia loopVideo
                 media={media}
                 alt={question}
                 reveal={

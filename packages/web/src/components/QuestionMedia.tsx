@@ -7,6 +7,7 @@ interface Props {
   media?: QuestionMediaType
   alt?: string
   autoPlay?: boolean
+  loopVideo?: boolean
   reveal?: QuestionReveal
   serverStartedAt?: number
   currentEpoch?: number
@@ -19,6 +20,7 @@ const QuestionMedia = ({
   media,
   alt = "",
   autoPlay = true,
+  loopVideo = false,
   reveal,
   serverStartedAt,
   currentEpoch,
@@ -59,6 +61,7 @@ const QuestionMedia = ({
         className="m-1 aspect-video max-h-36 w-auto max-w-full rounded-md object-contain px-2 sm:m-2 sm:max-h-56 md:max-h-72"
         src={media.url}
         autoPlay={autoPlay}
+        loop={loopVideo}
         controls
       />
     )
