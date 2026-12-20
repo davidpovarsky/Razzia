@@ -25,7 +25,9 @@ if (
   !dependencyPath.startsWith(`..${path.sep}`) &&
   !path.isAbsolute(dependencyPath)
 ) {
-  throw new Error("Use a dependency workspace outside the candidate source tree")
+  throw new Error(
+    "Use a dependency workspace outside the candidate source tree",
+  )
 }
 
 const require = createRequire(path.join(deps, "extensions/package.json"))
@@ -879,6 +881,8 @@ try {
     { attempts: customStart },
   )
   await page.evaluate(() => {
+    // Restore the legacy start cue after testing the owner's recording.
+    window.handoff.audioMix({ source: "default", url: undefined, volume: 0.27 })
     window.handoff.openingOverride({ volume: 0.61 })
     window.handoff.audioState({ seconds: 1 })
   })
@@ -1357,17 +1361,21 @@ try {
           status: document
             .querySelector('.tzv4-sr-status[data-testid="tadazz-status"]')
             ?.textContent?.trim(),
-          tags: [...document.querySelectorAll(".choice-slot .winner-tag")]
+          tags: [...document.querySelectorAll(".answer-result-badge")]
             .filter(visible)
-            .map((node) => ({
-              text: node.textContent.trim(),
-              correct: node
-                .closest(".choice-slot")
-                .classList.contains("is-correct"),
-              favourite: node
-                .closest(".choice-slot")
-                .classList.contains("is-favourite"),
-            })),
+            .map((node) => {
+              const card = node.closest(".choice-slot, .photo-option")
+              const label = node.querySelector(".answer-result-label")
+
+              return {
+                text: label?.textContent.trim(),
+                readable:
+                  visible(label) &&
+                  node.getAttribute("aria-hidden") === "false",
+                correct: card?.classList.contains("is-correct"),
+                favourite: card?.classList.contains("is-favourite"),
+              }
+            }),
           retainedQuestion:
             question === window.choiceQuestionNode &&
             question.textContent === before.text,
@@ -1380,14 +1388,18 @@ try {
         }
       })
       const expectedHeading =
-        resultMode === "quiz" ? "CORRECT ANSWER" : "AUDIENCE RESULTS"
+        resultMode === "quiz" ? "Correct answer" : "AUDIENCE RESULTS"
       const expectedTag =
-        resultMode === "quiz" ? "CORRECT ANSWER" : "AUDIENCE FAVOURITE"
+        resultMode === "quiz" ? "Correct answer" : "Audience favourite"
       check(
         `${guessOff ? "Guess-off" : "native"} ${count}${images ? " image" : ""} ${resultMode} results keep the question stable and use the correct labels`,
-        resultLabels.heading === expectedHeading &&
+        // The question stays in place. Results are announced by the live
+        // status and shown on the winning card, without a duplicate heading.
+        (resultLabels.heading === undefined ||
+          resultLabels.heading === expectedHeading) &&
           resultLabels.status === expectedHeading &&
           resultLabels.tags.length === 1 &&
+          resultLabels.tags[0].readable &&
           resultLabels.tags[0].text === expectedTag &&
           (resultMode === "quiz"
             ? resultLabels.tags[0].correct
