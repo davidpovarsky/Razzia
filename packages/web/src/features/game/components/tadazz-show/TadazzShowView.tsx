@@ -1021,6 +1021,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
       case "lobby":
         return (
           <TadazzLobbyScreen
+            hideRoster={role === "player"}
             inviteCode={
               scene.inviteCode ?? managerState.inviteCode ?? undefined
             }
