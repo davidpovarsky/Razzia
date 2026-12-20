@@ -7,7 +7,11 @@ import { PlatformButton } from "./platform-controls"
 import type { AudioPlaybackContext } from "../core/audio-playback-context"
 import type { ResolvedShowTheme } from "../core/show-themes/resolve"
 import { resolveGameAudioEffect } from "./game-audio-effects"
-import { PLATFORM_SFX_BY_CUE } from "../core/show-themes/platform-audio"
+import {
+  PLATFORM_SFX_BY_CUE,
+  platformThemeAudio,
+} from "../core/show-themes/platform-audio"
+import { PLATFORM_SOUNDTRACK_DEFAULTS } from "../core/platform-audio-base"
 import {
   DEFAULT_CUE_URLS,
   SOUNDTRACK_SLOT_IDS,
@@ -398,7 +402,9 @@ export const AudioCuePlayer = ({
   onError: onErrorProp,
 }: AudioCuePlayerProps) => {
   const theme = useOptionalShowTheme()
-  const { closed: platformClosed } = usePlatformClosingState()
+  const { closed: platformClosed, signatureClosing } =
+    usePlatformClosingState()
+  const witnessedCurtain = useRef(false)
   const audioExtras = useMemo(
     () =>
       theme
@@ -699,7 +705,25 @@ export const AudioCuePlayer = ({
     : null
   const soundtrack = resolveSoundtrack(selectedSoundtrackSlot, audioExtras)
   const desired = useMemo<DesiredTrack | null>(() => {
-    if (eventOnly || (platformClosed && selectedSoundtrackSlot !== "finale")) {
+    if (eventOnly) {
+      return null
+    }
+
+    // The original Creating Worlds recording belongs to the signature curtain.
+    // The game keeps its selected music through its own finale or blessing.
+    const signatureBed = PLATFORM_SOUNDTRACK_DEFAULTS.finale
+    if (signatureClosing && signatureBed?.url) {
+      return {
+        identity: `${gameId ?? "g"}:platform-signature:closing`,
+        url: signatureBed.url,
+        volume: signatureBed.volume,
+        loop: signatureBed.loop,
+        fadeMs: signatureBed.fadeMs,
+        startOffsetSeconds: signatureBed.startOffsetSeconds,
+      }
+    }
+
+    if (platformClosed && selectedSoundtrackSlot !== "finale") {
       return null
     }
 
@@ -971,6 +995,7 @@ export const AudioCuePlayer = ({
   }, [
     eventOnly,
     platformClosed,
+    signatureClosing,
     cardAudioCues,
     theme,
     showTrack,
@@ -1001,7 +1026,7 @@ export const AudioCuePlayer = ({
   backgroundLevelRef.current = muted
     ? 0
     : masterVolume *
-      (hasCompetingMedia ? 0.22 : 1) *
+      (hasCompetingMedia && !signatureClosing ? 0.22 : 1) *
       (timerEnding ? 0.15 : ducked ? 0.3 : 1)
   const effectiveVolume = useCallback(
     (track: DesiredTrack) =>
@@ -1134,6 +1159,7 @@ export const AudioCuePlayer = ({
     refreshBackgroundGain()
   }, [
     hasCompetingMedia,
+    signatureClosing,
     masterVolume,
     muted,
     ducked,
@@ -1847,22 +1873,33 @@ export const AudioCuePlayer = ({
         return
       }
 
-      const effect = resolveGameAudioEffect({
-        name: detail.name ?? "",
-        audioContext: cueAudioContext,
-        audio: cueAudioExtras,
-        cardAudioCues: cuePhase === "scene" ? undefined : cueCardAudioCues,
-        sceneEffects: cueSceneAudio?.effects,
-        theme:
-          cueInteractionTheme &&
-          (detail.name === "answer-selected" ||
-            detail.name === "answer-submitted" ||
-            detail.name?.startsWith("personal-"))
-            ? cueInteractionTheme
-            : cueTheme,
-        fallbackUrl: detail.url,
-        fallbackVolume: detail.volume,
-      })
+      if (signatureClosing && detail.name === "curtains-closed") {
+        return
+      }
+
+      const platformCue = detail.name === "platform-curtains-closed"
+      if (platformCue && !signatureClosing) {
+        return
+      }
+
+      const effect = platformCue
+        ? platformThemeAudio("zzTransition", "curtains-closed")
+        : resolveGameAudioEffect({
+            name: detail.name ?? "",
+            audioContext: cueAudioContext,
+            audio: cueAudioExtras,
+            cardAudioCues: cuePhase === "scene" ? undefined : cueCardAudioCues,
+            sceneEffects: cueSceneAudio?.effects,
+            theme:
+              cueInteractionTheme &&
+              (detail.name === "answer-selected" ||
+                detail.name === "answer-submitted" ||
+                detail.name?.startsWith("personal-"))
+                ? cueInteractionTheme
+                : cueTheme,
+            fallbackUrl: detail.url,
+            fallbackVolume: detail.volume,
+          })
       const url = effect?.url
 
       const { identity } = detail
@@ -2055,6 +2092,7 @@ export const AudioCuePlayer = ({
     paused,
     userPaused,
     eventOnly,
+    signatureClosing,
     audioBlocked,
     theme,
     suppliedAudioExtras,
@@ -2063,6 +2101,43 @@ export const AudioCuePlayer = ({
     phase,
     audioContext,
   ])
+
+  useEffect(() => {
+    if (!signatureClosing) {
+      witnessedCurtain.current = false
+      return
+    }
+
+    if (!platformClosed) {
+      witnessedCurtain.current = true
+      return
+    }
+
+    // A static poster, late reconnect or preview seek must not replay the cue.
+    if (eventOnly || paused || !witnessedCurtain.current) {
+      return
+    }
+
+    witnessedCurtain.current = false
+    const events = eventTarget ?? window
+    events.dispatchEvent(
+      new CustomEvent("tadazz:sfx", {
+        detail: {
+          name: "platform-curtains-closed",
+          identity: `${gameId ?? "show"}:${epoch ?? 0}:platform-curtains-closed`,
+        },
+      }),
+    )
+  }, [
+    epoch,
+    eventOnly,
+    eventTarget,
+    gameId,
+    paused,
+    platformClosed,
+    signatureClosing,
+  ])
+
   useEffect(() => {
     if (
       desired?.sceneOwned ||

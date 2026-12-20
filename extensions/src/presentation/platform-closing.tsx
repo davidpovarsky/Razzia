@@ -20,6 +20,7 @@ import { TADAZZ_PRODUCT_LOGO_URL } from "../core/product-branding"
 const PlatformClosingContext = createContext({
   ownsCurtain: false,
   closed: false,
+  signatureClosing: false,
   preludeActive: false,
 })
 
@@ -46,11 +47,14 @@ export function PlatformClosingBoundary({
   const frame = elapsedMs === null ? null : platformClosingFrame(elapsedMs)
   const ownsCurtain = elapsedMs !== null || suppressAuthoredCurtain
   const closed = frame?.closed ?? false
+  const signatureClosing = Boolean(
+    frame && (frame.curtainProgress > 0 || closed),
+  )
   const preludeActive =
     frame !== null && !closed && !reducedMotion && Boolean(prelude)
   const state = useMemo(
-    () => ({ ownsCurtain, closed, preludeActive }),
-    [ownsCurtain, closed, preludeActive],
+    () => ({ ownsCurtain, closed, signatureClosing, preludeActive }),
+    [ownsCurtain, closed, signatureClosing, preludeActive],
   )
   const getCurtainProgress = () => {
     if (frame) {
