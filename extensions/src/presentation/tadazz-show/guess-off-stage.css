@@ -314,9 +314,53 @@
   width: calc((100% - 28px) / 2);
   justify-self: center;
 }
-[data-guess-off-stage][data-guess-off-media="text"]
-  .answers:has(> .choice-slot:nth-child(5)) {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+/* Five text answers need three compact rows above the voting status. */
+:is(
+    .ggo-native[data-ggo-media="text"],
+    [data-guess-off-stage][data-guess-off-media="text"]
+  )
+  .tzv4-stage
+  .answers.text-answers[data-count="5"]:not(.recap-answers) {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(3, 146px) !important;
+  gap: 18px 28px !important;
+}
+:is(
+    .ggo-native[data-ggo-media="text"],
+    [data-guess-off-stage][data-guess-off-media="text"]
+  )
+  .tzv4-stage
+  .answers.text-answers[data-count="5"]:not(.recap-answers)
+  > .choice-slot,
+:is(
+    .ggo-native[data-ggo-media="text"],
+    [data-guess-off-stage][data-guess-off-media="text"]
+  )
+  .tzv4-stage
+  .answers.text-answers[data-count="5"]:not(.recap-answers)
+  .answer-card {
+  height: 146px !important;
+  min-height: 0 !important;
+}
+:is(
+    .ggo-native[data-ggo-media="text"],
+    [data-guess-off-stage][data-guess-off-media="text"]
+  )
+  .tzv4-stage
+  .answers.text-answers[data-count="5"]:not(.recap-answers)
+  > .choice-slot:last-child {
+  grid-column: 1 / -1 !important;
+  width: calc((100% - 28px) / 2);
+  justify-self: center;
+}
+:is(
+    .ggo-native[data-ggo-media="text"],
+    [data-guess-off-stage][data-guess-off-media="text"]
+  )
+  .tzv4-stage
+  .answers.text-answers[data-count="5"]:not(.recap-answers)
+  .answer-title {
+  font-size: 50px !important;
 }
 [data-guess-off-stage] .ggo-winner-z {
   font-size: 148px;
