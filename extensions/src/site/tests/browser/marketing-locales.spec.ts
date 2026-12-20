@@ -41,7 +41,7 @@ for (const language of ["en", "fr", "de", "es", "it", "ja", "tr", "vi", "he"]) {
     const search = page.getByRole("searchbox", {
       name: dictionary["Search games"],
     })
-    await search.fill(dictionary["The Crowd Decides"])
+    await search.fill(dictionary["The Great Guess-off"])
     await expect(page.locator("article.game-card")).toHaveCount(1)
     await expect(
       page.getByText(dictionary["No games found"], { exact: true }),
@@ -55,8 +55,8 @@ for (const language of ["en", "fr", "de", "es", "it", "ja", "tr", "vi", "he"]) {
 }
 
 for (const [language, key] of [
-  ["tr", "The Crowd Decides"],
-  ["de", "The Big Quiz"],
+  ["tr", "The Great Guess-off"],
+  ["de", "The Great Guess-off"],
 ] as const) {
   test(`${language} search matches locale uppercase catalogue titles`, async ({
     page,
@@ -133,13 +133,13 @@ test("metadata follows the actual fallback view and product", async ({
     /\?view=store$/,
   )
 
-  await page.goto("/?view=product&game=crowd&lng=en")
-  await expect(page).toHaveTitle("The Crowd Decides | Tadazz")
+  await page.goto("/?view=product&game=great-guessoff&lng=en")
+  await expect(page).toHaveTitle("The Great Guess-off | Tadazz")
   await expect(
-    page.getByText("The Crowd Decides", { exact: true }).first(),
+    page.getByText("The Great Guess-off", { exact: true }).first(),
   ).toBeVisible()
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    /\?view=product&game=crowd$/,
+    /\?view=product&game=great-guessoff$/,
   )
 })
