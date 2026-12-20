@@ -104,21 +104,27 @@ async function opening(page: Page) {
     .locator('[data-native-application-preview][data-preview-ready="true"]')
     .first()
   await expect(stage).toBeVisible({ timeout: 30000 })
-  const pause = page.getByTestId("game-preview-play-pause")
+  const preview = page.getByRole("dialog").filter({ has: stage })
+  const playback = preview.getByTestId("game-preview-play-pause")
+  const pauseLabel = /^(?:Pause|השהיה)$/u
 
-  if (await pause.count()) {
-    const label = await pause.getAttribute("aria-label")
-
-    if (label === "Pause" || label === "השהיה") {
-      await pause.click()
-    }
+  if (
+    (await playback.count()) &&
+    pauseLabel.test((await playback.getAttribute("aria-label")) ?? "")
+  ) {
+    await playback.click()
+    await expect(playback).not.toHaveAttribute("aria-label", pauseLabel)
   }
 
+  const chapters = preview
+    .locator('.game-preview-timeline input[type="range"]')
+    .first()
+  await expect(chapters).toBeEnabled()
+  // The public quick preview can advance while artwork and fonts are loading.
+  // Seek to the opening by its position rather than advancing from that frame.
+  await chapters.press("Home")
+  await expect(chapters).toHaveValue("0")
   const cover = stage.getByTestId("theme-opening-cover")
-  for (let n = 0; n < 5 && !(await cover.count()); n += 1) {
-    await page.getByTestId("game-preview-next").click()
-    await expect(stage).toHaveAttribute("data-preview-ready", "true")
-  }
   await expect(cover).toBeVisible()
   await expect(cover).toHaveAttribute("data-artwork-state", "ready")
 
