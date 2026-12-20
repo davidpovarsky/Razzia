@@ -1,3 +1,4 @@
+import { GREAT_GUESS_OFF_COVER_URL } from "../game-poster"
 import office from "../../../game-templates/office-plot-twist/show.json" with { type: "json" }
 import { findBuiltinMediaCatalogItem } from "../media-library-catalog"
 import { z } from "zod"
@@ -175,6 +176,7 @@ export function normalizeApplicationPreviewDraft(
     if (
       typeof value === "string" &&
       ((/url$/iu.test(key) && value !== "") || value.startsWith("/media/")) &&
+      !(key === "posterUrl" && value === GREAT_GUESS_OFF_COVER_URL) &&
       !permitted.has(value) &&
       !findBuiltinMediaCatalogItem(value)
     ) {

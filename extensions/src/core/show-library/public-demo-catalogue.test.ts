@@ -277,6 +277,14 @@ describe("published gallery games", () => {
   })
 
   it("keeps great-guessoff demo captions concise without non-JSON undefined values", () => {
+    const poster = getPublicDemo("great-guessoff")?.show.posterUrl
+    expect(poster).toBe("/tadazz-show/great-guessoff/cover.webp")
+    const cover = readFileSync(
+      join(import.meta.dirname, "../../../../packages/web/public", poster!),
+    )
+    expect(createHash("sha256").update(cover).digest("hex")).toBe(
+      "2cbe73868b5a6a0f67039ccf6603b73cb2d6abf6d48d75d2760ef1d6d21960b6",
+    )
     const show = getPublicDemo("great-guessoff")?.show
     expect(show).toBeDefined()
     const opening = show?.cards.find((card) => card.kind === "opening")

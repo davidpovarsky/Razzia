@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">The Great Guess-off</title>
+  <defs>
+    <radialGradient id="stage" cx=".49" cy=".46" r=".72">
+      <stop stop-color="#440d88"/>
+      <stop offset=".54" stop-color="#34056f"/>
+      <stop offset="1" stop-color="#08001d"/>
+    </radialGradient>
+    <radialGradient id="cyan">
+      <stop stop-color="#00baff" stop-opacity=".53"/>
+      <stop offset="1" stop-color="#2e70ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pink">
+      <stop stop-color="#ef48df" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#8b20f4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#00baff"/>
+      <stop offset=".48" stop-color="#8b20f4"/>
+      <stop offset="1" stop-color="#ef48df"/>
+    </linearGradient>
+    <linearGradient id="spotlight" x2="0" y2="1">
+      <stop stop-color="#00baff" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#8b20f4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pink-light" x2="0" y2="1">
+      <stop stop-color="#ef48df" stop-opacity=".31"/>
+      <stop offset="1" stop-color="#8b20f4" stop-opacity="0"/>
+    </linearGradient>
+
+    <path id="g" d="M53 14Q43 5 29 5 5 5 5 30v20Q5 74 29 74q14 0 25-10V42H34"/>
+    <path id="u" d="M5 5v46q0 23 24 23t24-23V5"/>
+    <path id="e" d="M52 5H6v69h46M7 39h37"/>
+    <path id="s" d="M52 13Q43 5 28 5 7 5 7 23q0 13 21 17t24 17q0 17-24 17-14 0-24-10"/>
+    <path id="o" d="M5 31Q5 5 29 5t24 26v17q0 26-24 26T5 48Z"/>
+    <path id="f" d="M6 74V5h47M7 40h37"/>
+    <g id="guess">
+      <use href="#g"/>
+      <use href="#u" x="75"/>
+      <use href="#e" x="151"/>
+      <use href="#s" x="222"/>
+      <use href="#s" x="292"/>
+    </g>
+    <g id="off">
+      <path d="M364 45h27"/>
+      <use href="#o" x="415"/>
+      <use href="#f" x="491"/>
+      <use href="#f" x="560"/>
+    </g>
+    <path id="spark" d="M0-18Q2-2 18 0 2 2 0 18-2 2-18 0-2-2 0-18Z"/>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#stage)"/>
+  <ellipse cx="99" cy="424" rx="490" ry="372" fill="url(#cyan)"/>
+  <ellipse cx="1158" cy="404" rx="483" ry="402" fill="url(#pink)"/>
+  <path d="m106 0 720 720H393L61 0Z" fill="url(#spotlight)"/>
+  <path d="m1188 0-695 720h430L1237 0Z" fill="url(#pink-light)"/>
+
+  <g fill="none">
+    <path d="M-68 565 317 149a70 70 0 0 1 51-22h775a29 29 0 0 1 21 49L790 576a58 58 0 0 1-43 19H168"
+          stroke="#2e70ff" stroke-width="22" opacity=".19"/>
+    <path d="M-68 565 317 149a70 70 0 0 1 51-22h775a29 29 0 0 1 21 49L790 576a58 58 0 0 1-43 19H168"
+          stroke="url(#ribbon)" stroke-width="3" opacity=".78"/>
+    <path d="M-58 486 296 102a62 62 0 0 1 45-20h822M1291 302 946 667a61 61 0 0 1-44 19H191"
+          stroke="#ef48df" stroke-width="2" opacity=".25"/>
+    <path d="M-66 671 116 472m1003-25 186-201M104 613l59-64m954-305 78-84"
+          stroke="#00baff" stroke-width="3" stroke-linecap="round" opacity=".58"/>
+  </g>
+
+  <g opacity=".84">
+    <use href="#spark" transform="translate(190 211) scale(1.1)" fill="#00baff"/>
+    <use href="#spark" transform="translate(1099 258) scale(.73)" fill="#fff5db"/>
+    <use href="#spark" transform="translate(1002 514) scale(1.2)" fill="#ef48df"/>
+    <use href="#spark" transform="translate(280 510) scale(.61)" fill="#ffbe53"/>
+    <use href="#spark" transform="translate(932 197) scale(.47)" fill="#e5ff37"/>
+    <circle cx="223" cy="186" r="3" fill="#00baff"/>
+    <circle cx="1059" cy="494" r="4" fill="#ef48df"/>
+    <circle cx="308" cy="547" r="3" fill="#ffbe53"/>
+    <circle cx="98" cy="373" r="4" fill="#2e70ff"/>
+    <circle cx="1170" cy="374" r="3" fill="#ef48df"/>
+  </g>
+
+  <path d="M450 280h-78m458 0h78" fill="none" stroke="url(#ribbon)" stroke-width="3" stroke-linecap="round"/>
+  <text x="643" y="296" text-anchor="middle" fill="#fff5db" font-family="Arial, sans-serif" font-size="50"
+        font-weight="900" letter-spacing="9" paint-order="stroke" stroke="#130423" stroke-width="4">THE GREAT</text>
+
+  <g transform="translate(178 334) scale(1.50)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0 8)" stroke="#130423" stroke-width="28" opacity=".76">
+      <use href="#guess"/>
+      <use href="#off"/>
+    </g>
+    <g stroke="#130423" stroke-width="22">
+      <use href="#guess"/>
+      <use href="#off"/>
+    </g>
+    <use href="#guess" stroke="#fff5db" stroke-width="15"/>
+    <use href="#off" stroke="#e5ff37" stroke-width="15"/>
+  </g>
+
+  <g transform="translate(595 494)" opacity=".92">
+    <rect width="13" height="13" rx="3" transform="rotate(17 6 6)" fill="#00baff"/>
+    <rect x="26" width="13" height="13" rx="3" transform="rotate(-14 32 6)" fill="#ffbe53"/>
+    <rect x="52" width="13" height="13" rx="3" transform="rotate(16 58 6)" fill="#ef48df"/>
+    <rect x="78" width="13" height="13" rx="3" transform="rotate(-15 84 6)" fill="#e5ff37"/>
+  </g>
+</svg>

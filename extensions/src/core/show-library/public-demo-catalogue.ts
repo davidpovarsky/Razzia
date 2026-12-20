@@ -6,6 +6,7 @@ import {
   RESULT_CORRECT_EMPHASIS_MS,
 } from "../result-reveal-timing"
 import { tadaShowV1Schema, type TadaShowV1 } from "../show-authoring-schema"
+import { GREAT_GUESS_OFF_COVER_URL } from "../game-poster"
 import {
   numberQuestCoverArt,
   numberQuestTemplateThemeVersion,
@@ -728,7 +729,7 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
       } else if (item.id === "the-big-12") {
         coverUrl = "/tadazz-show/gallery/the-big-12-poster.webp"
       } else if (item.id === "great-guessoff") {
-        coverUrl = "/tadazz-show/v4/show-stage.webp"
+        coverUrl = GREAT_GUESS_OFF_COVER_URL
       }
 
       return Object.freeze({

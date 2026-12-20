@@ -1,4 +1,5 @@
 // Native game-frame previews and approved theme artwork.
+import { GREAT_GUESS_OFF_COVER_URL } from "../../../core/game-poster"
 import { numberQuestCoverArt } from "../../../core/show-themes/number-quest-cover-art"
 import { celebrationCover } from "../../../core/show-themes/celebration-cover-art"
 import { staffPartyTemplate } from "./staff-party-template"
@@ -10,7 +11,6 @@ const covers = new Set<string>([
   "family-files",
   "family-generations",
   "family-mixup",
-  "great-guessoff",
   "magic-storybook",
   "mystery-noir",
   "neon-arcade",
@@ -28,6 +28,10 @@ const covers = new Set<string>([
 ])
 
 export function gamePreviewCover(id: string): string | undefined {
+  if (id === "great-guessoff") {
+    return GREAT_GUESS_OFF_COVER_URL
+  }
+
   if (id === "office-plot-twist")
     return "/tadazz-show/office-plot-twist/poster.webp"
   if (id === "story") {
