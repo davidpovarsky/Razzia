@@ -535,7 +535,11 @@ export function TadazzSceneTitleScreen({
         key={scene.id}
         clip={perfectPair}
         animate={scene.perfectPair?.kind !== "round" || scene.perfectPair.motion !== "static"}
-        repeat={perfectPair === "round" && scene.advance === "manual"}
+        repeat={
+          perfectPair === "round" &&
+          scene.advance !== "onMediaEnd" &&
+          (scene.advance === "manual" || scene.endBehavior !== "advanceNext")
+        }
         title={perfectPair === "tribute" ? perfectPairTributeTitle(scene.title) : scene.title}
         subtitle={scene.subtitle ?? scene.description}
         names={scene.perfectPair?.kind === "tribute" ? scene.perfectPair.names : undefined}
