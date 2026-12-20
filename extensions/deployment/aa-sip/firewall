@@ -22,6 +22,16 @@ if [[ -n "$fastagi_uid" ]]; then
 fi
 asterisk_to_local=(-m owner --uid-owner "$TADA_AA_ASTERISK_UID" -o lo -p tcp -d 127.0.0.1 --dport "$asterisk_local_port" -j ACCEPT)
 
+# The adapter still dials 127.0.0.1:3000. After room-aware admission,
+# OUTPUT sees the translated port, while existing connections retain 3000.
+# Match the original tuple too so direct connections to 3100 stay blocked.
+adapter_to_edge=(
+    -m owner --uid-owner "$TADA_AA_ADAPTER_UID" -o lo -p tcp -d 127.0.0.1 --dport 3100
+    -m conntrack --ctstate DNAT --ctdir ORIGINAL --ctproto tcp
+    --ctorigdst 127.0.0.1 --ctorigdstport 3000
+    -m comment --comment tadazz-aa-sip-room-edge -j ACCEPT
+)
+
 block_ipv6_egress() {
     local comment=tadazz-aa-sip-adapter
     if [[ "$2" == "$TADA_AA_ASTERISK_UID" ]]; then comment=tadazz-aa-sip-asterisk; fi
@@ -86,6 +96,7 @@ case "${1:-}" in
         done
         "${ipt[@]}" -A "$outgoing" "${asterisk_to_local[@]}"
         "${ipt[@]}" -A "$outgoing" -m owner --uid-owner "$TADA_AA_ADAPTER_UID" -o lo -p tcp -d 127.0.0.1 --dport 3000 -j ACCEPT
+        "${ipt[@]}" -A "$outgoing" "${adapter_to_edge[@]}"
         "${ipt[@]}" -A "$outgoing" -m owner --uid-owner "$TADA_AA_ADAPTER_UID" -o lo -p tcp -d 127.0.0.1 --sport 3187 -m conntrack --ctstate ESTABLISHED -j ACCEPT
         if [[ -n "$fastagi_uid" ]]; then
             "${ipt[@]}" -A "$outgoing" "${fastagi_to_adapter[@]}"
@@ -111,6 +122,7 @@ case "${1:-}" in
         done
         for uid in "${ipv6_blocked_uids[@]}"; do block_ipv6_egress -C "$uid"; done
         "${ipt[@]}" -C "$outgoing" "${asterisk_to_local[@]}"
+        "${ipt[@]}" -C "$outgoing" "${adapter_to_edge[@]}"
         if [[ -n "$fastagi_uid" ]]; then
             "${ipt[@]}" -C "$outgoing" "${fastagi_to_adapter[@]}"
             "${ipt[@]}" -C "$outgoing" "${fastagi_reply[@]}"

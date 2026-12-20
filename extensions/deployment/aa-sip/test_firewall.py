@@ -138,6 +138,26 @@ class FirewallTest(unittest.TestCase):
         self.run_firewall("verify")
         self.assert_baseline_only(self.run_firewall("remove"))
 
+    def test_adapter_only_reaches_room_edge_after_legacy_loopback_translation(self):
+        self.environment["TADA_AA_FASTAGI_UID"] = "5103"
+        state = self.run_firewall("apply")
+        rules = state["ipv4"]["TADA_AA_SIP_OUT"]
+        adapter = ["-m", "owner", "--uid-owner", "5102", "-o", "lo", "-p", "tcp",
+                   "-d", "127.0.0.1", "--dport"]
+        edge = adapter + [
+            "3100", "-m", "conntrack", "--ctstate", "DNAT", "--ctdir", "ORIGINAL",
+            "--ctproto", "tcp", "--ctorigdst", "127.0.0.1", "--ctorigdstport", "3000",
+            "-m", "comment", "--comment", "tadazz-aa-sip-room-edge", "-j", "ACCEPT",
+        ]
+        self.assertIn(adapter + ["3000", "-j", "ACCEPT"], rules)
+        self.assertEqual([rule for rule in rules if "3100" in rule], [edge])
+        self.assertLess(rules.index(edge), rules.index(["-j", "DROP"]))
+        self.run_firewall("verify")
+        rules.remove(edge)
+        self.state.write_text(json.dumps(state))
+        self.run_firewall("verify", expected=1)
+        self.assert_baseline_only(self.run_firewall("remove"))
+
     def test_verify_rejects_missing_asterisk_ipv6_rule(self):
         self.run_firewall("apply")
         state = json.loads(self.state.read_text())
