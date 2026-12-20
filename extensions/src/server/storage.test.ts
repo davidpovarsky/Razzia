@@ -174,7 +174,7 @@ describe("Server-Side Composite Storage & Journals (CORE01-06, MEDIA02)", () => 
 
     for (const id of [quizId, copy.quizId]) {
       const bundle = service.exportEnhancedBundle(id)
-      expect(bundle.quizz.questions).toEqual(draft.quizz.questions)
+      expect(bundle.quizz).toHaveProperty("questions", draft.quizz.questions)
 
       if (bundle.extras.schemaVersion !== 2) {
         throw new Error("Office Studio sidecar unavailable")
@@ -313,12 +313,12 @@ describe("Server-Side Composite Storage & Journals (CORE01-06, MEDIA02)", () => 
       quizz,
     })
     const reopened = service.exportEnhancedBundle(quizId)
-    expect(reopened.quizz.questions).toEqual(quizz.questions)
+    expect(reopened.quizz).toHaveProperty("questions", quizz.questions)
     const show = tadaShowV1Schema.parse(nativeBundleToAuthoredShow(reopened))
     const { quizId: copyId } = service.importEnhancedBundle(show)
     const copied = service.exportEnhancedBundle(copyId)
     expect(copyId).not.toBe(quizId)
-    expect(copied.quizz.questions).toEqual(quizz.questions)
+    expect(copied.quizz).toHaveProperty("questions", quizz.questions)
 
     if (copied.extras.schemaVersion !== 2) {
       throw new Error("Copied Birthday Studio extras unavailable")

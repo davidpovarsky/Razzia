@@ -33,7 +33,7 @@ describe("scored winner scene", () => {
         cardKind: "closing",
         media: {
           key: "outro",
-          url: "https://example.test/outro.mp4",
+          assetId: "outro.mp4",
           type: "video",
           fit: "cover",
         },
