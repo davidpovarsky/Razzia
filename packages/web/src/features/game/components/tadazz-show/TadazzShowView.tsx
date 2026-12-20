@@ -1,3 +1,4 @@
+import { hostFooterCount } from "./host-footer-count"
 import { atelierOutroUrl, isAtelierOutro } from "./atelier-outro"
 import { PackageNativeSceneMedia } from "@razzia/extensions/presentation/package-runtime/native-scene-media"
 import { usesAuthoredNativeInterim } from "@razzia/extensions/core/show-themes/native-interim"
@@ -2049,6 +2050,11 @@ function TadazzShowContent(props: TadazzShowViewProps) {
           {showRoomFooter && (
             <RoomFooter
               atelier={atelier}
+              hostCount={hostFooterCount(
+                Boolean(manager && !isHostPresenting),
+                extensionState?.gameId ?? showGameId,
+                managerState.hostPresence,
+              )}
               connected={publicConnected}
               answered={publicAnswered}
               voting={scene.kind === "voting" && votingOpen}
