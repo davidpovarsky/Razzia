@@ -77,6 +77,10 @@ function legacyRoundFor(scene: PerfectPairSceneConfig) {
   return number ? Number(number) : undefined
 }
 
+export function perfectPairTributeTitle(title?: string) {
+  return title === "Mazel Tov, [Chosson] & [Kallah]!" ? "Mazal Tov!" : title
+}
+
 export function authoredPerfectPairRound(
   scenes: Iterable<Pick<PerfectPairSceneConfig, "kind" | "round" | "id" | "key"> | undefined>,
 ): number | undefined {

@@ -230,6 +230,7 @@ export function AnswerSlotV4({
   const throughYears = isThroughTheYearsTheme(
     useOptionalShowTheme()?.definition,
   )
+  const perfectPair = isPerfectPairTheme(useOptionalShowTheme()?.definition)
   const big12 = useOptionalShowTheme()?.definition.id === BIG12_DESIGN_ID && !recap
   const displayTitle =
     answer.title ||
@@ -349,7 +350,7 @@ export function AnswerSlotV4({
         className="answer-index"
         data-studio-element={recap ? "results" : `answer-badge:${index}`}
       >
-        {big12 ? <Big12ChoiceMark digit={index + 1} /> : throughYears ? index + 1 : id2(index + 1)}
+        {big12 ? <Big12ChoiceMark digit={index + 1} /> : perfectPair || throughYears ? index + 1 : id2(index + 1)}
       </div>
     </PlatformButton>
   )

@@ -1,7 +1,7 @@
 import { BIG12_DESIGN_ID, big12SceneRound } from "../../core/big12-scene"
 import { Big12Cinematic } from "../celebrations/Big12Motion"
 import { PerfectPairScene } from "../perfect-pair-instructions/PerfectPairMotion"
-import { perfectPairClip } from "../../core/perfect-pair-scene"
+import { perfectPairClip, perfectPairTributeTitle } from "../../core/perfect-pair-scene"
 import { BirthdayScene } from "../celebrations/BirthdayMotion"
 import { ThroughTheYearsScene } from "../celebrations/ThroughTheYearsMotion"
 import { throughTheYearsClip } from "../../core/show-themes/through-the-years"
@@ -536,7 +536,7 @@ export function TadazzSceneTitleScreen({
         clip={perfectPair}
         animate={scene.perfectPair?.kind !== "round" || scene.perfectPair.motion !== "static"}
         repeat={perfectPair === "round" && scene.advance === "manual"}
-        title={scene.title}
+        title={perfectPair === "tribute" ? perfectPairTributeTitle(scene.title) : scene.title}
         subtitle={scene.subtitle ?? scene.description}
         names={scene.perfectPair?.kind === "tribute" ? scene.perfectPair.names : undefined}
         imageUrl={scene.perfectPair?.kind === "tribute" ? scene.perfectPair.imageUrl : undefined}
