@@ -15,8 +15,12 @@ for (const width of [390, 820, 1363]) {
     const cards = experience.getByRole("article")
 
     await expect(cards).toHaveCount(2)
-    await expect(cards.nth(0)).toHaveText(new RegExp(quizCopy.replaceAll(".", "\\."), "u"))
-    await expect(cards.nth(1)).toHaveText(new RegExp(storyCopy.replaceAll(".", "\\."), "u"))
+    await expect(cards.nth(0)).toHaveText(
+      new RegExp(quizCopy.replaceAll(".", "\\."), "u"),
+    )
+    await expect(cards.nth(1)).toHaveText(
+      new RegExp(storyCopy.replaceAll(".", "\\."), "u"),
+    )
     await expect(cards.nth(1)).toContainText(
       "Same game. A different story every time.",
     )
@@ -29,7 +33,9 @@ for (const width of [390, 820, 1363]) {
       await instructions.evaluate((lastStep) =>
         Boolean(
           lastStep.compareDocumentPosition(
-            document.querySelector(".two-ways-to-play")!,
+            (lastStep.getRootNode() as Document | ShadowRoot).querySelector(
+              ".two-ways-to-play",
+            )!,
           ) & Node.DOCUMENT_POSITION_FOLLOWING,
         ),
       ),
@@ -54,9 +60,9 @@ for (const width of [390, 820, 1363]) {
     for (let index = 0; index < 6; index += 1) {
       const image = images.nth(index)
       await image.scrollIntoViewIfNeeded()
-      await expect.poll(() =>
-        image.evaluate((img: HTMLImageElement) => img.naturalWidth),
-      ).toBeGreaterThan(0)
+      await expect
+        .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0)
     }
     await expect(experience.getByRole("link")).toHaveCount(0)
   })
