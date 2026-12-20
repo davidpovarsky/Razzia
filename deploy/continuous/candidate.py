@@ -187,7 +187,8 @@ def checked_manifest(state, receipt, manifest, state_path):
     return {
         "slot": slot, "id": name, "host": host, "anchor": anchor, "anchorId": anchor_id,
         "anchorPort": state["slots"][current_name]["port"], "config": config, "runtime": runtime,
-        "anchorSlot": current_name, "reservations": reservations,
+        "anchorSlot": current_name, "anchorGeneration": state["slots"][current_name],
+        "anchorLegacy": current_name == state.get("legacySlot"), "reservations": reservations,
         "retained": {id: item for id, item in state["slots"].items() if id != state.get("legacySlot")},
         "image": image, "env": env, "provisioned": provisioned, "dockerArgs": args,
         "name": name_on_host, "pin": pin,
@@ -209,8 +210,7 @@ def execute(plan, wait_seconds):
             "candidate runtime environment differs from active site settings")
     require(plan["env"].get("TADAZZ_ACTIVITY_OPERATOR_KEY") == key,
             "readiness credential does not match the candidate's operator key")
-    require(release.probe(plan["anchorPort"], "/api/health").get("status") == "ok",
-            "currently routed backend is not healthy")
+    release.ready(plan["anchorSlot"], plan["anchorGeneration"], key, legacy=plan["anchorLegacy"])
     image = inspect("image", plan["image"])
     require((image["Config"].get("Labels") or {}).get("org.opencontainers.image.revision")
             == plan["slot"]["revision"], "local immutable image does not have the qualified source revision")
@@ -243,8 +243,7 @@ def execute(plan, wait_seconds):
             time.sleep(1)
     after = anchor_info(*check)
     require(after["State"]["StartedAt"] == anchor["State"]["StartedAt"], "live backend restarted during preparation")
-    require(release.probe(plan["anchorPort"], "/api/health").get("status") == "ok",
-            "live backend did not remain healthy during preparation")
+    release.ready(plan["anchorSlot"], plan["anchorGeneration"], key, legacy=plan["anchorLegacy"])
 
 
 def main():

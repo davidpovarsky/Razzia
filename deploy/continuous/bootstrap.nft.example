@@ -1,16 +1,12 @@
-# Candidate for the one-time Linux ingress adoption. Qualify on a development
-# network namespace before production use. Existing connection-tracked flows
-# to port 3000 must stay attached to the original backend.
-# Replace 990 with the measured Caddy UID. The gateway must run as another UID.
-# To reverse admission, remove that UID from adopters and keep this table.
+# Install this table once, with admission disabled. Never flush conntrack.
+# Keep the table and NAT base chain in place when withdrawing admission.
+# The edge-admission tool renders the admitted Tadazz listener rules.
 table ip tadazz_continuous_bootstrap {
-  set adopters {
-    typeof meta skuid
-    elements = { 990 }
+  chain admit {
   }
 
-  chain caddy_loopback {
+  chain local_ingress {
     type nat hook output priority -105; policy accept;
-    ip daddr 127.0.0.1 tcp dport 3000 meta skuid @adopters ct state new tcp flags & (syn | ack) == syn redirect to :3100
+    ip daddr 127.0.0.1 tcp dport 3000 ct state new tcp flags & (syn | ack) == syn jump admit
   }
 }

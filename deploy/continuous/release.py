@@ -154,10 +154,16 @@ def probe(port, path, key=None):
 
 
 def ready(name, slot, key, legacy=False):
+    if legacy:
+        require(key, "TADAZZ_RELEASE_KEY is required for the direct legacy health relay")
+        info = probe(3100, "/_tadazz_deploy/legacy-health", key)
+        require(info.get("status") == "ok" and info.get("generation") == name
+                and info.get("revision") == slot["revision"] and info.get("port") == slot["port"],
+                "legacy backend did not report healthy")
+        return
+
     info = probe(slot["port"], "/api/health")
     require(info.get("status") == "ok", "candidate did not report healthy")
-    if legacy:
-        return
     status = probe(slot["port"], "/api/internal/activity-release/rooms", key)
     require(status.get("generation") == name and status.get("revision") == slot["revision"],
             "running backend identity differs from the qualified candidate")

@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 
 const control = '/_tadazz_deploy/status';
+const legacyHealth = '/_tadazz_deploy/legacy-health';
 const roomsPath = '/api/internal/activity-release/rooms';
 const enginePaths = new Set(['/ws', '/ws/', '/socket.io', '/socket.io/']);
 const invitePaths = new Set([
@@ -160,19 +161,19 @@ class EngineSessions {
   }
 }
 
-function backendRegistry(slot, key) {
+function backendJson(slot, path, { key, maxBytes }) {
   return new Promise((resolve, reject) => {
     const request = http.get({
-      hostname: '127.0.0.1', port: slot.port, path: roomsPath,
-      headers: { 'x-tadazz-release-key': key },
+      hostname: '127.0.0.1', port: slot.port, path,
+      headers: key ? { 'x-tadazz-release-key': key } : {},
     }, async (response) => {
       try {
-        if (response.statusCode !== 200) throw new Error('Room registry unavailable');
+        if (response.statusCode !== 200) throw new Error('Backend probe unavailable');
         const chunks = [];
         let size = 0;
         for await (const chunk of response) {
           size += chunk.length;
-          if (size > 8 * 1024 * 1024) throw new Error('Room registry exceeds size limit');
+          if (size > maxBytes) throw new Error('Backend probe exceeds size limit');
           chunks.push(chunk);
         }
         resolve(JSON.parse(Buffer.concat(chunks)));
@@ -181,7 +182,7 @@ function backendRegistry(slot, key) {
         reject(error);
       }
     });
-    const deadline = setTimeout(() => request.destroy(new Error('Room registry deadline elapsed')), 1500);
+    const deadline = setTimeout(() => request.destroy(new Error('Backend probe deadline elapsed')), 1500);
     request.once('error', reject);
     request.once('close', () => clearTimeout(deadline));
   });
@@ -192,7 +193,7 @@ async function roomOwner(state, key, gameId, invite) {
     .filter(([id]) => id !== state.legacySlot)
     .map(async ([id, slot]) => {
       try {
-        const value = await backendRegistry(slot, key);
+        const value = await backendJson(slot, roomsPath, { key, maxBytes: 8 * 1024 * 1024 });
         if (value.revision !== slot.revision || !Array.isArray(value.rooms)) {
           throw new Error('Unexpected room registry revision');
         }
@@ -309,6 +310,19 @@ export function createGateway({ statePath, key }) {
           slots, engineSessions: sessions.counts() }));
         return;
       }
+      if (url.pathname === legacyHealth) {
+        if (request.method !== 'GET' || url.search || !secretMatches(request.headers['x-tadazz-release-key'], key)) {
+          throw new RouteError(404, 'Not found');
+        }
+        const generation = state.legacySlot;
+        const slot = generation && state.slots[generation];
+        if (!slot) throw new RouteError(404, 'Not found');
+        const health = await backendJson(slot, '/api/health', { maxBytes: 4096 });
+        if (health?.status !== 'ok') throw new RouteError(503, 'Legacy backend unavailable');
+        response.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+        response.end(JSON.stringify({ status: 'ok', generation, revision: slot.revision, port: slot.port }));
+        return;
+      }
       if (url.pathname.startsWith('/api/internal/activity-release')) throw new RouteError(404, 'Not found');
       const invite = request.method === 'POST' && invitePaths.has(url.pathname) ? await readInvite(request) : {};
       const id = await select(state, url, request.method, invite);
@@ -344,7 +358,7 @@ export function createGateway({ statePath, key }) {
     try {
       downstream.on('error', () => {});
       const url = new URL(request.url, 'http://localhost');
-      if (url.pathname === control || url.pathname.startsWith('/api/internal/activity-release')) {
+      if (url.pathname === control || url.pathname === legacyHealth || url.pathname.startsWith('/api/internal/activity-release')) {
         throw new RouteError(404, 'Not found');
       }
       const state = currentState();
