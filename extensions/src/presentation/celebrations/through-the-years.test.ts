@@ -11,6 +11,9 @@ import {
   celebrationGame,
   celebrationShow,
 } from "../../core/show-library/celebration-games"
+import { TimelineRunner } from "../../gameplay/timeline-runner"
+import { compileFullShowPreviewTimeline } from "../../core/show-library/full-show-preview-timeline"
+import { collectQuizMediaReferences } from "../../core/card-media-references"
 import { showThemeRegistry } from "../../core/show-themes/registry"
 import { resolveShowTheme } from "../../core/show-themes/resolve"
 import assets from "../../core/show-themes/through-the-years-assets.json" with { type: "json" }
@@ -99,6 +102,80 @@ describe("Through the Years native celebration", () => {
         { mode: "idle", questionKey: null, theme: selection },
       ),
     ).toEqual([{ op: "custom" }])
+  })
+
+  it("skips only declared empty steps, keeps a photo tribute and binds its uploaded source", () => {
+    const photo = "/media/tribute.jpg"
+    const show = {
+      ...authored,
+      cards: authored.cards.map((card) => {
+        if (card.kind !== "transition") return card
+        if (card.key === "round-1") return { ...card, title: "" }
+        if (card.key === "tribute") {
+          return {
+            ...card,
+            title: "",
+            description: "",
+            throughTheYearsPhoto: photo,
+          }
+        }
+        return card
+      }),
+    }
+    const chapters = compileFullShowPreviewTimeline(show)
+    expect(chapters.some((chapter) => chapter.authoredKey === "round-1")).toBe(
+      false,
+    )
+    expect(chapters.some((chapter) => chapter.authoredKey === "tribute")).toBe(
+      true,
+    )
+    const native = authoredShowToNativeBundleDraft(show).bundleDraft!
+    expect(
+      collectQuizMediaReferences({ id: "fixture", ...native }),
+    ).toContainEqual(expect.objectContaining({ url: photo }))
+    const round = Object.values(native.extras.scenes).find(
+      (scene) =>
+        scene.kind === "transition" &&
+        scene.throughTheYears === "round" &&
+        scene.title === "",
+    )!
+    const runner = new TimelineRunner(
+      native.extras.timeline,
+      native.extras.scenes,
+    )
+    const yielded = []
+    for (let index = 0; index < runner.length; index += 1) {
+      yielded.push(runner.currentScene?.id)
+      if (runner.advance().done) break
+    }
+    expect(yielded).not.toContain(round.id)
+    const tribute = Object.values(native.extras.scenes).find(
+      (scene) =>
+        scene.kind === "transition" && scene.throughTheYears === "tribute",
+    )!
+    expect(throughTheYearsClip(selection, tribute)).toBe("tribute")
+    expect(yielded).toContain(tribute.id)
+    expect(nativeBundleToAuthoredShow(native).cards).toContainEqual(
+      expect.objectContaining({
+        throughTheYears: "tribute",
+        throughTheYearsPhoto: photo,
+      }),
+    )
+    const resolved = resolveShowTheme({ selection, role: "spectator" })
+    const markup = renderToStaticMarkup(
+      createElement(
+        ShowThemeScope,
+        { theme: resolved },
+        createElement(TadazzSceneTitleScreen, {
+          scene: tribute,
+          elapsedMs: 4300,
+          reducedMotion: true,
+        }),
+      ),
+    )
+    expect(markup).toContain('class="through-years-photo"')
+    expect(markup).toContain(photo)
+    expect(markup).toContain("/motion/tribute-end.jpg")
   })
 
   it("renders legacy rounds after UUID conversion and preserves authored backgrounds", () => {

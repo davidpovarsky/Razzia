@@ -891,7 +891,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
                 <div className="team-name tz-team-name">{team.name}</div>
               )}
               <div className="team-score tz-team-score">
-                {data.revealFromRank ? (
+                {data.revealFromRank || throughYears ? (
                   <span className="tz-rolling-score" data-score={team.score}>
                     {team.score.toLocaleString()}
                   </span>

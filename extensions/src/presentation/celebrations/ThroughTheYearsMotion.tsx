@@ -2,6 +2,7 @@ import {
   THROUGH_THE_YEARS_ART_ROOT,
   throughTheYearsSceneCopy,
 } from "../../core/show-themes/through-the-years"
+import { useState, type CSSProperties } from "react"
 import type { OpeningCover as OpeningCoverDefinition } from "../../core/show-themes/opening-cover"
 import type { SceneDescriptor } from "../tadazz-show/presentation-scene"
 import { OpeningCover } from "../show-themes/OpeningCover"
@@ -30,6 +31,9 @@ export function ThroughTheYearsMotion({
       videoUrl={`${path}.mp4`}
       posterUrl={`${path}${useEndFrame ? "-end" : ""}.jpg`}
       loop={clip === "winner"}
+      loopTransitionPosterUrl={
+        clip === "winner" ? `${path}-end.jpg` : undefined
+      }
     />
   )
 }
@@ -45,6 +49,9 @@ export function ThroughTheYearsScene({
   cover?: OpeningCoverDefinition
 }) {
   const { title, subtitle } = throughTheYearsSceneCopy(scene)
+  const [photoFailed, setPhotoFailed] = useState(false)
+  const photo = clip === "tribute" ? scene.throughTheYearsPhoto : undefined
+  const photoDelayMs = Math.max(0, 4000 - (playback.elapsedMs ?? 0))
 
   // Preserve the approved cover in a held opening preview. The supplied
   // introduction begins only when the stage clock starts.
@@ -55,6 +62,18 @@ export function ThroughTheYearsScene({
   return (
     <section className="through-years-scene" data-through-years-clip={clip}>
       <ThroughTheYearsMotion clip={clip} {...playback} />
+      {photo && !photoFailed && (
+        <figure
+          className="through-years-photo"
+          data-paused={playback.paused ? "true" : undefined}
+          data-reduced={playback.reducedMotion ? "true" : undefined}
+          style={
+            { "--years-photo-delay": `${photoDelayMs}ms` } as CSSProperties
+          }
+        >
+          <img src={photo} alt="" onError={() => setPhotoFailed(true)} />
+        </figure>
+      )}
       <div className="through-years-scene-copy">
         {title && (
           <div data-studio-element="title" className="through-years-title">

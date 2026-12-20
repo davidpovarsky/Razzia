@@ -259,6 +259,7 @@ export const authoredTransitionCardSchema = z
     birthday: birthdayTransitionSchema.optional(),
     perfectPair: perfectPairTransitionSchema.optional(),
     throughTheYears: throughTheYearsTransitionRoleSchema.optional(),
+    throughTheYearsPhoto: safeMediaUrlSchema.optional(),
     round: z.number().int().min(1).max(10).optional(),
     durationMs: z.number().int().min(500).max(60000).default(5000),
     advance: z.enum(SCENE_ADVANCE_MODES).default("auto"),

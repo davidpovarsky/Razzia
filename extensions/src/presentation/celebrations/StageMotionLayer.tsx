@@ -13,6 +13,7 @@ export function StageMotionLayer({
   loop = false,
   closingPrelude = false,
   holdPoster = false,
+  loopTransitionPosterUrl,
   clip,
   birthdayClip,
   paused = false,
@@ -28,6 +29,7 @@ export function StageMotionLayer({
   loop?: boolean
   closingPrelude?: boolean
   holdPoster?: boolean
+  loopTransitionPosterUrl?: string
   clip?: string
   birthdayClip?: string
   paused?: boolean
@@ -40,6 +42,8 @@ export function StageMotionLayer({
   const closing = usePlatformClosingState()
   const host = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
+  const seamPoster = useRef<HTMLImageElement>(null)
+  const seamBlend = useRef<Animation | null>(null)
   const [motion, setMotion] = useState({
     ready: false,
     paused: false,
@@ -133,6 +137,58 @@ export function StageMotionLayer({
     }
   }, [enabled, held])
 
+  useEffect(() => {
+    const element = video.current
+    const poster = seamPoster.current
+    if (!enabled || !element || !poster || !loop || !loopTransitionPosterUrl) {
+      return
+    }
+
+    let previous = element.currentTime
+    let frameId: number | undefined
+    const blend = (time: number) => {
+      if (
+        previous - time > element.duration / 2 &&
+        poster.complete &&
+        poster.naturalWidth
+      ) {
+        seamBlend.current?.cancel()
+        seamBlend.current = poster.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 270,
+          easing: "ease-out",
+        })
+      }
+      previous = time
+    }
+    const onTimeUpdate = () => blend(element.currentTime)
+    const onFrame: VideoFrameRequestCallback = (_time, frame) => {
+      blend(frame.mediaTime)
+      frameId = element.requestVideoFrameCallback(onFrame)
+    }
+
+    if (typeof element.requestVideoFrameCallback === "function") {
+      frameId = element.requestVideoFrameCallback(onFrame)
+    } else {
+      element.addEventListener("timeupdate", onTimeUpdate)
+    }
+
+    return () => {
+      if (frameId !== undefined) {
+        element.cancelVideoFrameCallback(frameId)
+      }
+      element.removeEventListener("timeupdate", onTimeUpdate)
+      seamBlend.current?.cancel()
+    }
+  }, [enabled, loop, loopTransitionPosterUrl])
+
+  useEffect(() => {
+    if (held) {
+      seamBlend.current?.pause()
+    } else if (seamBlend.current?.playState === "paused") {
+      seamBlend.current.play()
+    }
+  }, [held])
+
   return (
     <div
       ref={host}
@@ -187,6 +243,14 @@ export function StageMotionLayer({
             onSweep?.(false)
             setFailed(true)
           }}
+        />
+      )}
+      {enabled && loop && loopTransitionPosterUrl && (
+        <img
+          ref={seamPoster}
+          src={loopTransitionPosterUrl}
+          alt=""
+          style={{ opacity: 0 }}
         />
       )}
     </div>

@@ -64,6 +64,7 @@ export interface ShowInput {
 
 export interface SceneDescriptor {
   throughTheYears?: ThroughTheYearsTransitionRole
+  throughTheYearsPhoto?: string
   birthday?: BirthdayPerson | BirthdayTransition
   perfectPair?: PerfectPairTransition
   preset?: string

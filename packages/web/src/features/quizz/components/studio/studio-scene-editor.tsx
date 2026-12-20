@@ -1,4 +1,5 @@
 import { supportsSceneSubtitle } from "./studio-element-model"
+import { ThroughTheYearsSceneFields } from "./through-the-years-scene-fields"
 import { PerfectPairSceneFields } from "./perfect-pair-scene-fields"
 import { BirthdaySceneFields } from "./birthday-scene-fields"
 import { buildStudioScenePreviewContext } from "./studio-scene-preview-model"
@@ -1286,6 +1287,7 @@ export const StudioSceneEditor = () => {
 
       <BirthdaySceneFields key={scene.id} scene={scene} />
       <PerfectPairSceneFields key={`perfect-pair:${scene.id}`} scene={scene} />
+      <ThroughTheYearsSceneFields key={scene.id} scene={scene} />
 
       {/* Duration */}
       {isCountdown ? (

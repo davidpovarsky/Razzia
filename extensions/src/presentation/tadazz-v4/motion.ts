@@ -491,6 +491,24 @@ export class TadazzV4Motion {
 
     return id
   }
+  private anniversaryEntrance(node: HTMLElement | null, scale: number, delay: number) {
+    if (!node || this.config.reducedMotion) {
+      return
+    }
+
+    const root = this.root()
+    const from = (mainScale: number, offsetRatio: number) => {
+      const x = (root.clientWidth / 2 - node.offsetLeft - node.offsetWidth / 2) * offsetRatio
+      const y = (root.clientHeight / 2 - node.offsetTop - node.offsetHeight / 2) * offsetRatio
+      return `translate3d(${x}px,${y}px,0) scale(${mainScale})`
+    }
+    this.animate(node, [
+      { opacity: 0, transform: from(scale * 0.92, 1) },
+      { opacity: 1, transform: from(scale, 1), offset: 0.23 },
+      { opacity: 1, transform: "none" },
+    ], { duration: 640, delay, exactFrames: true })
+  }
+
   private questionMotion(delay = 80) {
     const root = this.root()
     const question = query(root, ".q-frame, .photo-question-panel, .sb-plaque")
@@ -498,6 +516,12 @@ export class TadazzV4Motion {
       root,
       ".countdown-floater, [data-question-entrance-clock]",
     )
+
+    if (this.stage.hasAttribute("data-through-the-years")) {
+      this.anniversaryEntrance(question, 1.04, delay)
+      this.anniversaryEntrance(clock, 1.7, delay + 60)
+      return
+    }
 
     this.animate(
       question,
@@ -1484,12 +1508,15 @@ export class TadazzV4Motion {
     const rows = all(root, ".team-row")
     const bottomUp = Boolean(query(root, "[data-reveal-from-rank]"))
     const podium = Boolean(query(root, "[data-big12-podium]"))
+    const anniversary = this.stage.hasAttribute("data-through-the-years")
     const timing = bottomUp
       ? familyLeaderboardReveal([rows.length]).pages[0]
       : undefined
     const runningScores: RollingScore[] = []
     rows.forEach((row, i) => {
-      const roll = timing?.rows[i]
+      const roll = timing?.rows[i] ?? (anniversary
+        ? { delayMs: 100 + i * 90, entryMs: 400, rollMs: 450 }
+        : undefined)
       this.animate(
         row,
         [

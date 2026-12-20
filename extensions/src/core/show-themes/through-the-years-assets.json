@@ -138,5 +138,12 @@
     "kind": "image",
     "sha256": "1edba8615564174ab075c956847d2dd0754a851fc429b0b2c802dab6c737503c",
     "bytes": 1951530
+  },
+  {
+    "id": "through-the-years.anniversary.winner-end-poster",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/motion/winner-end.jpg",
+    "kind": "image",
+    "sha256": "567e5795535275d9d651bbdaa19870f40bdeccd5ace9fb7eed4271e560490f6a",
+    "bytes": 89653
   }
 ]

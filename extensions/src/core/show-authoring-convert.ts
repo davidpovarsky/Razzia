@@ -217,6 +217,9 @@ export function authoredShowToNativeBundleDraft(
             ...(card.throughTheYears
               ? { throughTheYears: card.throughTheYears }
               : {}),
+            ...(card.throughTheYearsPhoto
+              ? { throughTheYearsPhoto: card.throughTheYearsPhoto }
+              : {}),
             ...(card.round === undefined ? {} : { round: card.round }),
             durationMs: card.durationMs,
             advance: card.advance,
@@ -984,6 +987,9 @@ export function nativeBundleToAuthoredShow(
             ...(scene.perfectPair ? { perfectPair: scene.perfectPair } : {}),
             ...(scene.throughTheYears
               ? { throughTheYears: scene.throughTheYears }
+              : {}),
+            ...(scene.throughTheYearsPhoto
+              ? { throughTheYearsPhoto: scene.throughTheYearsPhoto }
               : {}),
             ...(scene.round === undefined ? {} : { round: scene.round }),
             durationMs: scene.durationMs,

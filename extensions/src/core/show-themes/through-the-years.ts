@@ -30,6 +30,7 @@ interface ThroughTheYearsAuthoredScene {
   subtitle?: string
   description?: string
   throughTheYears?: ThroughTheYearsTransitionRole
+  throughTheYearsPhoto?: string
   mediaUrl?: string
   lottieUrl?: string
   overlayAnimations?: unknown[]
@@ -49,6 +50,29 @@ export function throughTheYearsSceneCopy(scene: ThroughTheYearsAuthoredScene) {
           ? "The Anniversary Edition"
           : subtitle,
   }
+}
+
+export function isThroughTheYearsSceneEnabled(
+  scene?: ThroughTheYearsAuthoredScene,
+): boolean {
+  if (
+    scene?.kind !== "transition" ||
+    !scene.throughTheYears ||
+    scene.background
+  ) {
+    return true
+  }
+
+  if (scene.throughTheYears === "round") {
+    return Boolean(scene.title?.trim())
+  }
+
+  return Boolean(
+    scene.title?.trim() ||
+    scene.subtitle?.trim() ||
+    scene.description?.trim() ||
+    scene.throughTheYearsPhoto,
+  )
 }
 
 export function throughTheYearsClip(
@@ -91,7 +115,10 @@ export function throughTheYearsClip(
 
   if (
     role === "tribute" &&
-    (scene.title?.trim() || scene.subtitle?.trim() || scene.description?.trim())
+    (scene.title?.trim() ||
+      scene.subtitle?.trim() ||
+      scene.description?.trim() ||
+      scene.throughTheYearsPhoto)
   ) {
     return role
   }

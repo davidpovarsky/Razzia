@@ -413,6 +413,10 @@ export const collectQuizMediaReferences = (
         addRef(sceneId, "scene", sLabel, "scene.media", scene.perfectPair.imageUrl)
       }
 
+      if (scene.kind === "transition" && scene.throughTheYearsPhoto) {
+        addRef(sceneId, "scene", sLabel, "scene.media", scene.throughTheYearsPhoto)
+      }
+
       if ("lottieUrl" in scene && typeof scene.lottieUrl === "string") {
         addRef(sceneId, "scene", sLabel, "scene.lottie", scene.lottieUrl)
       }
@@ -909,6 +913,15 @@ export const detachMediaFromShowData = <
         matchesTarget(scene.perfectPair.imageUrl)
       ) {
         delete scene.perfectPair.imageUrl
+        modified = true
+      }
+
+      if (
+        scene.kind === "transition" &&
+        scene.throughTheYearsPhoto &&
+        matchesTarget(scene.throughTheYearsPhoto)
+      ) {
+        delete scene.throughTheYearsPhoto
         modified = true
       }
 

@@ -377,3 +377,64 @@
     transform: translateY(2px) rotate(1deg);
   }
 }
+
+.through-years-photo {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  inset: 21% 42% 20% 9%;
+  padding: 2%;
+  background: var(--years-parchment)
+    url("/tadazz-show/celebrations/through-the-years/1.2.0/art/paper-card.png")
+    center / 100% 100%;
+  box-shadow: 0 18px 40px #34212699;
+  animation: through-years-photo-reveal 350ms var(--years-photo-delay) both
+    ease-out;
+}
+
+.through-years-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.through-years-photo[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.through-years-photo[data-reduced="true"] {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .through-years-photo {
+    animation: none;
+  }
+}
+
+@keyframes through-years-photo-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .q-frame
+  :is(.q-text, .eyebrow),
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout]
+  .answer-index {
+  font-family: var(--show-theme-font);
+  letter-spacing: normal;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette][data-through-the-years]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout]
+  .answer-index {
+  font-size: calc(15px / var(--scale));
+}
