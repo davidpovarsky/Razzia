@@ -75,3 +75,25 @@ test("public catalogue preserves same-visit filters on product and preview retur
   await expect(gallery.getByLabel("Game format")).toHaveValue("")
   expect(errors).toEqual([])
 })
+
+test("returning from a game restores the public gallery's scroll", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 650 })
+  await page.goto("/?view=store&lng=en")
+  const titles = page.locator(".store-grid .catalogue-title-link")
+  const title = titles.last()
+  await title.scrollIntoViewIfNeeded()
+  const before = await page.evaluate(() => window.scrollY)
+  expect(before).toBeGreaterThan(200)
+  await title.click()
+  await expect(page).toHaveURL(/view=product/u)
+  await page.getByRole("button", { name: "Games", exact: true }).click()
+  await expect(page).toHaveURL(/view=store/u)
+  await expect
+    .poll(async () =>
+      Math.abs((await page.evaluate(() => window.scrollY)) - before),
+    )
+    .toBeLessThan(30)
+  await expect(title).toBeInViewport()
+})

@@ -7,7 +7,11 @@ import {
 import { useSiteText } from "../../locales"
 import { SiteButton } from "../shared/SiteButton"
 import { SiteLink } from "../shared/SiteLink"
-import { formatBillingPrice, billingDisplayPrice } from "./pricing-display"
+import {
+  formatBillingPrice,
+  billingDisplayPrice,
+  commonEventLicenceDays,
+} from "./pricing-display"
 
 type CatalogState =
   | { status: "loading" | "error" }
@@ -61,14 +65,7 @@ export function Pricing({ custom }: { custom: () => void }) {
   )
   const available = Boolean(plans?.length)
   const purchasesOpen = Boolean(data?.enabled && data.configured)
-  const policyDays =
-    plans?.length &&
-    plans.every(
-      (plan) =>
-        plan.phoneUnlimited && plan.validityDays === plans[0].validityDays,
-    )
-      ? plans[0].validityDays
-      : undefined
+  const policyDays = commonEventLicenceDays(plans ?? [])
   const locale = i18n.resolvedLanguage ?? i18n.language
   const number = (value: number) => new Intl.NumberFormat(locale).format(value)
 

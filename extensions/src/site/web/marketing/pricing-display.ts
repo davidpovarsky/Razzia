@@ -1,6 +1,21 @@
 import type { BillingPublicCatalog } from "../../../core/billing"
 
-type PublicPrice = BillingPublicCatalog["plans"][number]["prices"][number]
+type PublicPlan = BillingPublicCatalog["plans"][number]
+type PublicPrice = PublicPlan["prices"][number]
+
+export function commonEventLicenceDays(plans: PublicPlan[]) {
+  const days = plans[0]?.validityDays
+
+  return days &&
+    plans.every(
+      (plan) =>
+        plan.kind === "single" &&
+        plan.phoneUnlimited &&
+        plan.validityDays === days,
+    )
+    ? days
+    : undefined
+}
 
 /** Display an actual available offer, without FX estimates or cosmetic rounding. */
 export function billingDisplayPrice(prices: PublicPrice[]): PublicPrice | null {
