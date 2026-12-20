@@ -105,7 +105,7 @@ export function supportsNativeStagePortrait(
     (["perfect-pair", "birthday-spotlight"].includes(theme.definition.id) ||
       (theme.definition.id === "through-the-years" &&
         theme.definition.version === "1.1.0" &&
-        nativeQuestionSlot) ||
+        (nativeQuestionSlot || visualSlot === "lobby")) ||
       (theme.definition.id === "the-big-12" &&
         (visualSlot === "interlude" ||
           (theme.definition.version === "1.1.0" && nativeQuestionSlot) ||
@@ -177,6 +177,7 @@ export type NativeStageCapability =
   | "perfect-pair-instructions"
   | "big12-interlude"
   | "big12-star-list"
+  | "through-years-lobby"
   | "royal-winner"
 
 export type RegisterNativeStageCapability = (
