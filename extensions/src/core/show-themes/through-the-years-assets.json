@@ -159,5 +159,12 @@
     "kind": "image",
     "sha256": "38a33302a97f1a631342836199cdc72cdacfa765955311ee1503a90077fb4d42",
     "bytes": 1923923
+  },
+  {
+    "id": "through-the-years.anniversary.leaderboard-delta",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/leaderboard-20261220.png",
+    "kind": "image",
+    "sha256": "c135ba96c57be0d950860b741dd975ec5b1015d6dfe66d1772fa9a9866cb0507",
+    "bytes": 2663276
   }
 ]

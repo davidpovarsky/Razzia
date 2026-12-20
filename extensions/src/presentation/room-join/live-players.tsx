@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { useOptionalShowTheme } from "../show-themes/context"
 import { BIG12_DESIGN_ID } from "../../core/big12-scene"
+import { isThroughTheYearsTheme } from "../../core/show-themes/through-the-years"
 import "./live-players.css"
 
 export interface LobbyPlayerRow {
@@ -68,6 +69,7 @@ export function LiveLobbyPlayers({
 }) {
   const inferredTheme = useOptionalShowTheme()
   const colors = inferredTheme?.definition.tokens
+  const anniversary = isThroughTheYearsTheme(inferredTheme?.definition)
   const previous = useRef<readonly LobbyPlayerRow[] | null>(null)
   const timeouts = useRef(new Map<string, number>())
   const [highlights, setHighlights] = useState<ReadonlySet<string>>(
@@ -78,7 +80,9 @@ export function LiveLobbyPlayers({
   const [compact, setCompact] = useState(false)
   const [pageIndex, setPageIndex] = useState(0)
   const [latestArrival, setLatestArrival] = useState(0)
-  const pageSize = compact ? COMPACT_LOBBY_PAGE_SIZE : LOBBY_PAGE_SIZE
+  const pageSize = anniversary
+    ? (compact ? 12 : 20)
+    : (compact ? COMPACT_LOBBY_PAGE_SIZE : LOBBY_PAGE_SIZE)
   const { page, pages, start, end, rows } = lobbyPlayerPage(
     current,
     pageIndex,
@@ -177,6 +181,7 @@ export function LiveLobbyPlayers({
     <section
       ref={board}
       data-compact={compact || undefined}
+      data-years-roster={anniversary ? "" : undefined}
       data-big12-lobby={inferredTheme?.definition.id === BIG12_DESIGN_ID ? "" : undefined}
       className={`tdz-live-lobby td-z-${theme}`}
       style={
