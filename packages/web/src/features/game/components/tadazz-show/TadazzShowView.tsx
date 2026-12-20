@@ -2127,6 +2127,17 @@ function TadazzShowContent(props: TadazzShowViewProps) {
               connected={publicConnected}
               answered={publicAnswered}
               voting={scene.kind === "voting" && votingOpen}
+              phoneMultiSelect={
+                scene.kind === "voting" &&
+                votingOpen &&
+                !isPaused &&
+                scene.questionType === "multi" &&
+                !isSurveyGame &&
+                (rawStatus?.name !== STATUS.SELECT_ANSWER ||
+                  rawStatus.data.playMode !== "survey") &&
+                scene.answers.length >= 2 &&
+                scene.answers.length <= 5
+              }
               stageJoin={stageJoin}
             />
           )}

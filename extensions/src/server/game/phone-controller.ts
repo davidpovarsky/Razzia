@@ -172,6 +172,7 @@ export class GamePhoneController {
     reason?: string
     answersCount: number
     maxAnswerIndex: number
+    isMultipleSelection: boolean
     isSurvey: boolean
     epoch: number
   } {
@@ -185,6 +186,7 @@ export class GamePhoneController {
         reason: "no_active_question",
         answersCount: 0,
         maxAnswerIndex: -1,
+        isMultipleSelection: false,
         isSurvey: false,
         epoch,
       }
@@ -198,6 +200,7 @@ export class GamePhoneController {
         reason: "no_active_question",
         answersCount: 0,
         maxAnswerIndex: -1,
+        isMultipleSelection: false,
         isSurvey: false,
         epoch,
       }
@@ -210,6 +213,7 @@ export class GamePhoneController {
       currentQ.type,
       answersCount,
       playMode,
+      true,
     )
 
     return {
@@ -217,6 +221,7 @@ export class GamePhoneController {
       reason: check.reason,
       answersCount,
       maxAnswerIndex: answersCount - 1,
+      isMultipleSelection: currentQ.type === "multi" && !this.round.isSurvey(),
       isSurvey: this.round.isSurvey(),
       epoch,
     }
@@ -282,6 +287,7 @@ export class GamePhoneController {
         maxAnswerIndex: pstn.maxAnswerIndex,
         isSurvey: pstn.isSurvey,
         isSupportedOnPstn: pstn.supported,
+        isMultipleSelection: pstn.isMultipleSelection,
       }
     }
 
@@ -315,6 +321,7 @@ export class GamePhoneController {
       maxAnswerIndex: pstn.maxAnswerIndex,
       isSurvey: pstn.isSurvey,
       isSupportedOnPstn: pstn.supported,
+      isMultipleSelection: pstn.isMultipleSelection,
     }
   }
 
@@ -324,7 +331,7 @@ export class GamePhoneController {
    */
   submitPhoneAnswerByRosterId(
     rosterPlayerId: string,
-    zeroBasedAnswerIndex: number,
+    zeroBasedAnswerIndex: number | number[],
     callId?: string,
   ): {
     accepted: boolean
@@ -361,11 +368,19 @@ export class GamePhoneController {
       }
     }
 
+    const answerIndexes = Array.isArray(zeroBasedAnswerIndex)
+      ? zeroBasedAnswerIndex
+      : [zeroBasedAnswerIndex]
+
     if (
-      typeof zeroBasedAnswerIndex !== "number" ||
-      !Number.isInteger(zeroBasedAnswerIndex) ||
-      zeroBasedAnswerIndex < 0 ||
-      zeroBasedAnswerIndex > pstn.maxAnswerIndex
+      pstn.isMultipleSelection !== Array.isArray(zeroBasedAnswerIndex) ||
+      answerIndexes.length === 0 ||
+      answerIndexes.length > pstn.answersCount ||
+      new Set(answerIndexes).size !== answerIndexes.length ||
+      answerIndexes.some(
+        (index) =>
+          !Number.isInteger(index) || index < 0 || index > pstn.maxAnswerIndex,
+      )
     ) {
       return {
         accepted: false,
@@ -433,7 +448,7 @@ export class GamePhoneController {
       },
     } as unknown as Socket
 
-    this.round.selectAnswer(fakeSocket, [zeroBasedAnswerIndex])
+    this.round.selectAnswer(fakeSocket, [...answerIndexes].sort((a, b) => a - b))
 
     const nowAnswered = this.round.hasPlayerAnswered(player.id)
 
