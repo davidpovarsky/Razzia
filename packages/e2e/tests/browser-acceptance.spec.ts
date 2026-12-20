@@ -57,8 +57,7 @@ import {
 } from "@razzia/extensions/telephony"
 import type { Page } from "@playwright/test"
 
-const ARTIFACT_DIR =
-  "C:/Users/DAVID/.gemini/antigravity/brain/6d40cc89-dc92-44aa-8a69-161ad5015706"
+const ARTIFACT_DIR = process.env.TADAZZ_QA_SCREENSHOT_DIR
 const SCREENSHOT_DIR = join(import.meta.dirname, "../test-results/screenshots")
 
 const saveScreenshots = async (page: Page, filename: string) => {
@@ -67,6 +66,10 @@ const saveScreenshots = async (page: Page, filename: string) => {
   await page.screenshot({ path: p1 })
 
   try {
+    if (!ARTIFACT_DIR) {
+      return
+    }
+
     fs.mkdirSync(ARTIFACT_DIR, { recursive: true })
     const p2 = join(ARTIFACT_DIR, filename)
     fs.copyFileSync(p1, p2)
