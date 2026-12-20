@@ -97,11 +97,12 @@ describe("occasion-first website", () => {
     expect(new Set(ordered.map((x) => x.id))).toEqual(
       new Set(publicDemoCatalogue.map((x) => x.id)),
     )
-    expect(ordered.slice(0, 5).map((x) => x.id)).toEqual([
+    expect(ordered.slice(0, 6).map((x) => x.id)).toEqual([
       "great-guessoff",
       "perfect-pair",
       "birthday-spotlight",
       "through-the-years",
+      "office-plot-twist",
       "the-big-12",
     ])
   })

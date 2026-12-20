@@ -51,6 +51,7 @@ const approvedOrder = [
   "perfect-pair",
   "birthday-spotlight",
   "through-the-years",
+  "office-plot-twist",
   "the-big-12",
   "family-mixup",
 ] as const
