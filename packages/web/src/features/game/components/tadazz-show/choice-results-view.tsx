@@ -172,7 +172,10 @@ export function ChoiceResultsView({
             )}
           </div>
         ) : (
-          <div className="mt-1 grid w-full max-w-5xl grid-cols-1 gap-2 sm:mt-2 sm:gap-3 md:grid-cols-2">
+          <div
+            className="mt-1 grid w-full max-w-5xl grid-cols-1 gap-2 sm:mt-2 sm:gap-3 md:grid-cols-2"
+            data-stage-answer-group=""
+          >
             {answers.map((answer, key) => {
               const pct = timelineState.displayPercentages[key] ?? 0
               const count = responses[key] ?? 0

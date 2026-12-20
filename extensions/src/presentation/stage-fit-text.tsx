@@ -8,14 +8,16 @@ export function StageFitText({
   className,
   style,
   tabIndex,
+  testId,
   minFontSize = 24,
   sharedAnswer,
 }: {
-  as?: "div" | "h2" | "span"
+  as?: "div" | "h2" | "span" | "p"
   text: string
   className: string
   style?: CSSProperties
   tabIndex?: number
+  testId?: string
   /** Logical stage pixels; answer captions may use smaller sizes for long copy. */
   minFontSize?: number
   sharedAnswer?: true | "flow"
@@ -130,6 +132,7 @@ export function StageFitText({
       dir="auto"
       style={style}
       tabIndex={tabIndex}
+      data-testid={testId}
     >
       <span
         ref={content}

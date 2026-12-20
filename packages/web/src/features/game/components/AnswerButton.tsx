@@ -74,7 +74,11 @@ const AnswerButton = ({
       aria-label={accessibleLabel}
       {...otherProps}
     >
-      <AnswerPercentageBar percentage={percentage} correct={correct} />
+      <AnswerPercentageBar
+        percentage={percentage}
+        correct={correct}
+        lightInk={answerIndex === 4 || correct !== undefined}
+      />
 
       <div className="relative z-10 grid w-full min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] content-start items-center gap-x-2.5 gap-y-1.5 sm:content-center sm:gap-x-3">
         <span

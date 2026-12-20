@@ -7,7 +7,11 @@ import type {
   StageAnimationSlot,
 } from "@razzia/extensions/core"
 import { isValidAnswerVisual } from "@razzia/extensions/media"
-import { AnswerPercentageBar } from "@razzia/extensions/media/answer-button"
+import {
+  AnswerOptionText,
+  AnswerPercentageBar,
+  readableTextColor,
+} from "@razzia/extensions/media/answer-button"
 import { answerImageTreatmentStyle } from "@razzia/extensions/media/answer-image-treatment"
 import {
   CANONICAL_ANSWER_COLORS,
@@ -230,6 +234,7 @@ export const PhotoCardGrid = ({
           className,
         )}
         data-testid="photo-card-grid"
+        data-stage-answer-group=""
         data-studio-element="answers"
         data-answers-count={answers.length}
         data-revealed="true"
@@ -251,6 +256,7 @@ export const PhotoCardGrid = ({
             const label = ANSWERS_LABELS[index] ?? String(index + 1)
             const hasError = imageErrors[index]
             const cardBg = getCardColor(index)
+            const cardInk = readableTextColor(undefined, cardBg)
             const cardPreset = activeCardSlot?.preset ?? "none"
             const badgePreset = activeBadgeSlot?.preset ?? "none"
 
@@ -266,6 +272,7 @@ export const PhotoCardGrid = ({
                 }
                 style={buildSlotStyle(activeCardSlot, wIdx, {
                   backgroundColor: cardBg,
+                  color: cardInk,
                 })}
                 className={clsx(
                   "relative flex flex-col items-center justify-between overflow-hidden rounded-xl border-2 border-amber-300 p-2 text-center shadow-2xl ring-2 shadow-amber-500/30 ring-amber-400 transition-all duration-500 sm:rounded-2xl sm:p-3 sm:ring-4",
@@ -277,6 +284,7 @@ export const PhotoCardGrid = ({
               >
                 <AnswerPercentageBar
                   percentage={winner.percentage}
+                  lightInk={cardInk === "#fff8ec" || cardInk === "#ffffff"}
                   leader
                   testId={`photo-card-bar-${index}`}
                 />
@@ -284,7 +292,7 @@ export const PhotoCardGrid = ({
                 <div className="z-10 mb-1 flex w-full shrink-0 flex-wrap items-center justify-between gap-1.5">
                   <span
                     className={clsx(
-                      "flex size-6 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-black/35 text-xs font-black text-white shadow-md sm:size-7 sm:text-sm",
+                      "flex size-6 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-[#21122f] text-xs font-black text-white shadow-md sm:size-7 sm:text-sm",
                       badgePreset !== "none" && `tada-entrance-${badgePreset}`,
                     )}
                     style={buildSlotStyle(activeBadgeSlot, wIdx)}
@@ -313,7 +321,7 @@ export const PhotoCardGrid = ({
                   </span>
 
                   <div
-                    className="flex items-center gap-1 rounded-full bg-black/35 px-2 py-0.5 font-mono text-[10px] font-bold text-white shadow-md sm:text-xs"
+                    className="flex items-center gap-1 rounded-full bg-[#21122f] px-2 py-0.5 font-mono text-[10px] font-bold text-white shadow-md sm:text-xs"
                     data-testid={`photo-card-overlay-${index}`}
                     data-studio-element="results"
                   >
@@ -360,7 +368,7 @@ export const PhotoCardGrid = ({
                     if (showImage) {
                       return (
                         <div
-                          className="flex flex-col items-center justify-center gap-1 p-2 text-white/80"
+                          className="flex flex-col items-center justify-center gap-1 p-2 text-current"
                           data-testid={`photo-card-image-error-${index}`}
                           role="img"
                           aria-label={winner.alt || winner.label}
@@ -379,12 +387,12 @@ export const PhotoCardGrid = ({
                     }
 
                     return (
-                      <p
-                        className="w-full px-2 text-center text-sm leading-tight font-black break-words text-white sm:text-lg md:text-xl"
-                        data-testid={`photo-card-caption-${index}`}
-                      >
-                        {winner.label}
-                      </p>
+                      <AnswerOptionText
+                        text={winner.label}
+                        constrained
+                        className="flex h-full w-full min-w-0 items-center px-1 text-center text-xs leading-tight font-bold sm:text-sm md:text-base"
+                        testId={`photo-card-caption-${index}`}
+                      />
                     )
                   })()}
                 </div>
@@ -397,12 +405,11 @@ export const PhotoCardGrid = ({
 
                   return showText ? (
                     <div className="relative z-10 mt-1 flex w-full flex-col items-center justify-center px-1 sm:mt-1.5">
-                      <p
-                        className="w-full text-center text-[11px] leading-tight font-black break-words text-white sm:text-xs md:text-sm"
-                        data-testid={`photo-card-caption-${index}`}
-                      >
-                        {winner.label}
-                      </p>
+                      <AnswerOptionText
+                        text={winner.label}
+                        className="w-full min-w-0 px-1 text-center text-xs leading-tight font-bold sm:text-sm md:text-base"
+                        testId={`photo-card-caption-${index}`}
+                      />
                     </div>
                   ) : (
                     <span className="sr-only">{winner.label}</span>
@@ -431,6 +438,7 @@ export const PhotoCardGrid = ({
               const label = ANSWERS_LABELS[index] ?? String(index + 1)
               const hasError = imageErrors[index]
               const cardBg = getCardColor(index)
+              const cardInk = readableTextColor(undefined, cardBg)
               const orderIdx = rankedWinners.length + rIdx
               const cardPreset = activeCardSlot?.preset ?? "none"
               const badgePreset = activeBadgeSlot?.preset ?? "none"
@@ -447,6 +455,7 @@ export const PhotoCardGrid = ({
                   }
                   style={buildSlotStyle(activeCardSlot, orderIdx, {
                     backgroundColor: cardBg,
+                    color: cardInk,
                   })}
                   className={clsx(
                     "relative flex flex-col items-center justify-between overflow-hidden rounded-lg border border-black/20 p-1.5 text-center opacity-95 shadow-lg transition-all duration-300 sm:rounded-xl sm:p-2",
@@ -455,13 +464,14 @@ export const PhotoCardGrid = ({
                 >
                   <AnswerPercentageBar
                     percentage={runner.percentage}
+                    lightInk={cardInk === "#fff8ec" || cardInk === "#ffffff"}
                     testId={`photo-card-bar-${index}`}
                   />
                   {/* Top Bar */}
                   <div className="z-10 mb-0.5 flex w-full items-center justify-between gap-1">
                     <span
                       className={clsx(
-                        "flex size-5 shrink-0 items-center justify-center rounded-md border border-white/20 bg-black/35 text-[10px] font-black text-white shadow-md sm:size-6 sm:text-xs",
+                        "flex size-5 shrink-0 items-center justify-center rounded-md border border-white/20 bg-[#21122f] text-[10px] font-black text-white shadow-md sm:size-6 sm:text-xs",
                         badgePreset !== "none" &&
                           `tada-entrance-${badgePreset}`,
                       )}
@@ -475,7 +485,7 @@ export const PhotoCardGrid = ({
                       {label}
                     </span>
                     <span
-                      className="rounded-full bg-black/35 px-1.5 py-0.5 text-[10px] font-bold text-white"
+                      className="rounded-full bg-[#21122f] px-1.5 py-0.5 text-[10px] font-bold text-white"
                       data-testid={`photo-card-overlay-${index}`}
                       data-studio-element="results"
                     >
@@ -519,7 +529,7 @@ export const PhotoCardGrid = ({
                       if (showImage) {
                         return (
                           <div
-                            className="flex flex-col items-center justify-center gap-0.5 p-1 text-white/80"
+                            className="flex flex-col items-center justify-center gap-0.5 p-1 text-current"
                             data-testid={`photo-card-image-error-${index}`}
                             role="img"
                             aria-label={runner.alt || runner.label}
@@ -538,12 +548,12 @@ export const PhotoCardGrid = ({
                       }
 
                       return (
-                        <p
-                          className="w-full px-1 text-center text-xs leading-tight font-bold break-words text-white sm:text-sm"
-                          data-testid={`photo-card-caption-${index}`}
-                        >
-                          {runner.label}
-                        </p>
+                        <AnswerOptionText
+                          text={runner.label}
+                          constrained
+                          className="flex h-full w-full min-w-0 items-center px-1 text-center text-xs leading-tight font-bold sm:text-sm md:text-base"
+                          testId={`photo-card-caption-${index}`}
+                        />
                       )
                     })()}
                   </div>
@@ -556,12 +566,11 @@ export const PhotoCardGrid = ({
 
                     return showText ? (
                       <div className="relative z-10 mt-1 flex w-full flex-col items-center justify-center px-0.5">
-                        <p
-                          className="w-full text-center text-[10px] leading-tight font-bold break-words text-white sm:text-xs"
-                          data-testid={`photo-card-caption-${index}`}
-                        >
-                          {runner.label}
-                        </p>
+                        <AnswerOptionText
+                          text={runner.label}
+                          className="w-full min-w-0 px-1 text-center text-xs leading-tight font-bold sm:text-sm md:text-base"
+                          testId={`photo-card-caption-${index}`}
+                        />
                       </div>
                     ) : (
                       <span className="sr-only">{runner.label}</span>
@@ -601,6 +610,7 @@ export const PhotoCardGrid = ({
           className,
         )}
         data-testid="photo-card-grid"
+        data-stage-answer-group=""
         data-studio-element="answers"
         data-answers-count={answers.length}
       >
@@ -632,6 +642,7 @@ export const PhotoCardGrid = ({
 
             return correct ? "#059669" : "#b91c1c"
           })()
+          const cardInk = readableTextColor(undefined, cardBg)
           const cardPreset = activeCardSlot?.preset ?? "none"
           const badgePreset = activeBadgeSlot?.preset ?? "none"
 
@@ -657,6 +668,7 @@ export const PhotoCardGrid = ({
                 }
                 style={buildSlotStyle(activeCardSlot, index, {
                   backgroundColor: cardBg,
+                  color: cardInk,
                   // A rewind must remove verdict color immediately, even while paused.
                   ...(!isSurvey && solutions !== undefined
                     ? { transitionProperty: "transform, box-shadow" }
@@ -676,6 +688,7 @@ export const PhotoCardGrid = ({
                   <AnswerPercentageBar
                     percentage={pct}
                     correct={correct}
+                    lightInk={cardInk === "#fff8ec" || cardInk === "#ffffff"}
                     testId={`photo-card-bar-${index}`}
                   />
                 )}
@@ -683,7 +696,7 @@ export const PhotoCardGrid = ({
                 <div className="z-10 mb-1 flex w-full shrink-0 items-center justify-between gap-1">
                   <span
                     className={clsx(
-                      "flex size-5 shrink-0 items-center justify-center rounded-md border border-white/20 bg-black/35 text-xs font-black text-white shadow-md sm:size-6 sm:rounded-lg sm:text-sm md:size-7 md:text-base",
+                      "flex size-5 shrink-0 items-center justify-center rounded-md border border-white/20 bg-[#21122f] text-xs font-black text-white shadow-md sm:size-6 sm:rounded-lg sm:text-sm md:size-7 md:text-base",
                       badgePreset !== "none" && `tada-entrance-${badgePreset}`,
                     )}
                     style={buildSlotStyle(activeBadgeSlot, index)}
@@ -699,7 +712,7 @@ export const PhotoCardGrid = ({
                   {/* Keep the distribution legible without covering authored media. */}
                   {hasResults && pct !== undefined && (
                     <div
-                      className="flex min-w-0 flex-wrap items-baseline justify-center gap-x-1 text-white"
+                      className="flex min-w-0 flex-wrap items-baseline justify-center gap-x-1 rounded-md bg-[#21122f] px-1 text-[#fff8ec]"
                       data-testid={`photo-card-overlay-${index}`}
                       data-studio-element="results"
                     >
@@ -773,7 +786,7 @@ export const PhotoCardGrid = ({
                     if (showImage) {
                       return (
                         <div
-                          className="flex flex-col items-center justify-center gap-1 p-1.5 text-white/80"
+                          className="flex flex-col items-center justify-center gap-1 p-1.5 text-current"
                           data-testid={`photo-card-image-error-${index}`}
                           role="img"
                           aria-label={visual?.alt || answer}
@@ -792,12 +805,12 @@ export const PhotoCardGrid = ({
                     }
 
                     return (
-                      <p
-                        className="w-full px-1.5 text-center text-sm leading-tight font-bold break-words text-white sm:text-base md:text-lg"
-                        data-testid={`photo-card-caption-${index}`}
-                      >
-                        {answer}
-                      </p>
+                      <AnswerOptionText
+                        text={answer}
+                        constrained
+                        className="flex h-full w-full min-w-0 items-center px-1 text-center text-xs leading-tight font-bold sm:text-sm md:text-base"
+                        testId={`photo-card-caption-${index}`}
+                      />
                     )
                   })()}
                 </div>
@@ -810,12 +823,11 @@ export const PhotoCardGrid = ({
 
                   return showText ? (
                     <div className="relative z-10 mt-1 flex w-full shrink-0 flex-col items-center justify-center px-0.5 sm:mt-1.5">
-                      <p
-                        className="w-full text-center text-[11px] leading-tight font-bold break-words text-white sm:text-xs md:text-sm"
-                        data-testid={`photo-card-caption-${index}`}
-                      >
-                        {answer}
-                      </p>
+                      <AnswerOptionText
+                        text={answer}
+                        className="w-full min-w-0 px-1 text-center text-xs leading-tight font-bold sm:text-sm md:text-base"
+                        testId={`photo-card-caption-${index}`}
+                      />
                     </div>
                   ) : (
                     <span className="sr-only">{answer}</span>

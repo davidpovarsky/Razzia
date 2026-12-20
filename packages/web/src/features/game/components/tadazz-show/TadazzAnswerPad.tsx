@@ -67,6 +67,7 @@ export function TadazzAnswerPad({
     <div
       className="tz-pad"
       data-testid="tadazz-answer-pad"
+      data-stage-answer-group=""
       role="group"
       aria-label={tx("answerChoices", "Answer choices")}
     >
