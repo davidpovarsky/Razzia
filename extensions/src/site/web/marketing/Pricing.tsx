@@ -101,9 +101,6 @@ export function Pricing({ custom }: { custom: () => void }) {
           aria-label={t("Licence availability")}
         >
           <h2>{t("New licences are not available yet.")}</h2>
-          <SiteLink className="btn btn-outline" href="/studio/account">
-            {t("Account & licences")}
-          </SiteLink>
         </section>
       )}
       {available && (
@@ -168,19 +165,23 @@ export function Pricing({ custom }: { custom: () => void }) {
               )}
             </p>
           )}
+        </>
+      )}
+      <div className="pricing-actions">
+        {catalog.status === "ready" && (
           <SiteLink
-            className={purchasesOpen ? "btn btn-primary" : "btn btn-outline"}
+            className={
+              available && purchasesOpen ? "btn btn-primary" : "btn btn-outline"
+            }
             href="/studio/account"
           >
             {t(
-              purchasesOpen
+              available && purchasesOpen
                 ? "Continue to account & licences"
                 : "Account & licences",
             )}
           </SiteLink>
-        </>
-      )}
-      <div className="full-cta" style={{ margin: "54px 0" }}>
+        )}
         <SiteButton className="btn btn-outline" onClick={custom}>
           {t("Enquire about booking")}
         </SiteButton>
