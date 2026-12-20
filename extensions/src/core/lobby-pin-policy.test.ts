@@ -3,6 +3,7 @@ import {
   defaultLobbyPresentation,
   projectLobbyJoin,
   resolveSavedLobbyPresentation,
+  studioDefaultsSchema,
   type LobbyPhoneRegion,
   type LobbyPresentation,
 } from "./studio-timeline-schema"
@@ -144,5 +145,39 @@ describe("dual regional joining", () => {
       dialNumbers: { il: lines.il },
     })
     expect(result.dialNumbers).toEqual({ il: lines.il, uk: undefined })
+  })
+})
+
+describe("saved join presentation", () => {
+  it("survives serialization and projection without changing legacy defaults", () => {
+    const settings = {
+      joinMode: "both",
+      playerDisplay: "connected",
+      lobbyTitle: "Join the show",
+      instructions: ["Call in.", "Enter the PIN."],
+      showConnectionStrip: false,
+      showRecentPlayers: true,
+      animateConnections: false,
+      showRoster: false,
+    } as const
+    const saved = studioDefaultsSchema.parse({ lobby: settings })
+    const opened = studioDefaultsSchema.parse(JSON.parse(JSON.stringify(saved)))
+    expect(opened.lobby).toEqual(settings)
+    expect(resolveSavedLobbyPresentation(opened.lobby)).toMatchObject({
+      lobbyTitle: settings.lobbyTitle,
+      instructions: settings.instructions,
+      showConnectionStrip: false,
+      showRecentPlayers: true,
+      animateConnections: false,
+    })
+    expect(
+      resolveSavedLobbyPresentation({
+        joinMode: "phone-only",
+        showRoster: true,
+      }),
+    ).toEqual({
+      joinMode: "phone-only",
+      playerDisplay: "registered",
+    })
   })
 })

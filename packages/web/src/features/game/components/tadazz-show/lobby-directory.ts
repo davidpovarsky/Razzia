@@ -19,7 +19,10 @@ export interface PublicLobbyDirectory {
   showQr?: boolean
   playerDisplay?: "hidden" | "connected" | "registered"
   animateConnections?: boolean
+  lobbyTitle?: string
   instructions?: string[]
+  showConnectionStrip?: boolean
+  recentPlayers?: string[]
 }
 
 /** Read only the server's public presentation fields, never a private roster. */
@@ -89,6 +92,24 @@ export function readPublicLobbyDirectory(
       : {}),
     ...(typeof source.animateConnections === "boolean"
       ? { animateConnections: source.animateConnections }
+      : {}),
+    ...(typeof source.lobbyTitle === "string" && source.lobbyTitle.length <= 120
+      ? { lobbyTitle: source.lobbyTitle }
+      : {}),
+    ...(typeof source.showConnectionStrip === "boolean"
+      ? { showConnectionStrip: source.showConnectionStrip }
+      : {}),
+    ...(Array.isArray(source.recentPlayers)
+      ? {
+          recentPlayers: source.recentPlayers
+            .filter(
+              (label): label is string =>
+                typeof label === "string" &&
+                label.length > 0 &&
+                label.length <= 160,
+            )
+            .slice(0, 3),
+        }
       : {}),
     ...(Array.isArray(source.instructions)
       ? {

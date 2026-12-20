@@ -1,5 +1,14 @@
 {
   "lobbyJoin": {
+    "lobbyTitle": "Join screen title",
+    "instructions": "Join instructions",
+    "showConnectionStrip": "Show connection strip",
+    "showRecentPlayers": "Show recent players in the strip",
+    "preview": "Preview join",
+    "previewStage": "Stage",
+    "simulatedPlayers": "Simulated players",
+    "simulateJoin": "Simulate join",
+    "simulateLeave": "Simulate leave",
     "title": "How players join",
     "channels": "Join methods",
     "phoneOnly": "Phone only",
@@ -1037,6 +1046,9 @@
     "sceneSubtitleTooLong": "Scene subtitle ({{current}}/{{max}} chars) exceeds recommended stage length."
   },
   "tadazzShow": {
+    "lobbyTotalConnected": "{{connected}} connected overall",
+    "lobbyPlayerRange": "{{start}}–{{end}} / {{total}}",
+    "lobbyWaiting": "Waiting for players",
     "participation": {
       "connected": "CONNECTED: {{count}}",
       "answered": "ANSWERED: {{answered}} / {{connected}}"

@@ -80,10 +80,12 @@ export function createApplicationPreviewSession(options: {
 }): GamePreviewSession {
   assertApplicationPreviewPlan(options.show, options.plan)
   const clock = createDemoClock()
-  const chapters = compileFullShowPreviewTimeline(options.show).map((chapter) => ({
-    ...chapter,
-    seek: "chapter-only" as const,
-  }))
+  const chapters = compileFullShowPreviewTimeline(options.show).map(
+    (chapter) => ({
+      ...chapter,
+      seek: "chapter-only" as const,
+    }),
+  )
   const finalCard = options.show.cards.at(-1)
   const platformClosingIndex =
     chapters.length > 0 && !isAuthoredTadazzOutro(finalCard)
@@ -291,6 +293,9 @@ export function createApplicationPreviewSession(options: {
           : "gameplay",
       mediaRevealed,
       ...(stagePhase ? { stagePhase } : {}),
+      ...(options.source.kind === "account-owned"
+        ? { lobbyPreview: { count: 0 } }
+        : {}),
       ...(prelude === "opening" ? { platformOpening: "active" as const } : {}),
       ...(audioAudition ? { audioAudition } : {}),
       ...options.preferences,
@@ -816,7 +821,9 @@ export function createApplicationPreviewSession(options: {
       }
 
       const playClosingPrelude =
-        closingPrelude && index === platformClosingIndex && chapterIndex === index - 1
+        closingPrelude &&
+        index === platformClosingIndex &&
+        chapterIndex === index - 1
       chapterIndex = index
       openingPending = false
       ended = atPlatformClosing() && !playClosingPrelude

@@ -93,6 +93,7 @@ describe("reconciled branch seating directory", () => {
       showQr: true,
       playerDisplay: "registered",
       animateConnections: true,
+      instructions: ["Welcome"],
     }
     expect(room.getLobbyPresentation()).toEqual(expected)
     room.setLobbyPresentation({ joinMode: "web-only" })

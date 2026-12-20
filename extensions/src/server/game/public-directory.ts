@@ -97,9 +97,41 @@ function attendanceRows(
 
   return participants.slice(0, 2000).map((entry) => ({
     id: entry.rosterPlayerId,
-    label: entry.displayName,
+    label: publicPlayerLabel(entry.displayName),
     connected: entry.status === "connected",
   }))
+}
+
+/** Display names can themselves contain a caller's phone number. */
+function publicPlayerLabel(name: string): string {
+  return name.replace(
+    /\+?\d(?:[\s().-]*\d){6,}/gu,
+    (number) => `•••• ${number.replace(/\D/gu, "").slice(-4)}`,
+  )
+}
+
+function recentPlayerLabels(
+  entries: readonly RosterEntry[],
+  presentation: LobbyPresentation,
+): string[] | undefined {
+  if (
+    presentation.showConnectionStrip === false ||
+    presentation.showRecentPlayers !== true ||
+    !presentation.playerDisplay ||
+    presentation.playerDisplay === "hidden"
+  ) {
+    return undefined
+  }
+
+  return entries
+    .filter(
+      (entry) =>
+        entry.status === "connected" &&
+        (presentation.playerDisplay !== "registered" || entry.preRegistered),
+    )
+    .sort((a, b) => (b.lastSeenAt ?? 0) - (a.lastSeenAt ?? 0))
+    .slice(0, 3)
+    .map((entry) => publicPlayerLabel(entry.displayName))
 }
 
 /** Public projection only. Explicit roster table identity wins over old name matching. */
@@ -134,6 +166,9 @@ export function buildFullShowDirectory(
       )
     : undefined
 
+  const recentPlayers =
+    options && recentPlayerLabels(entries, options.presentation)
+
   // Ordinary lobby envelopes do not consume table directories. Keep routed
   // join fields and attendance current without constructing discarded arrays.
   if (options?.projection === "lobby") {
@@ -146,6 +181,7 @@ export function buildFullShowDirectory(
         options.getSharedDialNumber,
       ),
       ...(roster ? { roster } : {}),
+      ...(recentPlayers ? { recentPlayers } : {}),
       ...(options.presentation.playerDisplay
         ? { playerDisplay: options.presentation.playerDisplay }
         : {}),
@@ -186,6 +222,7 @@ export function buildFullShowDirectory(
       options?.getSharedDialNumber,
     ),
     ...(roster ? { roster } : {}),
+    ...(recentPlayers ? { recentPlayers } : {}),
     ...(options?.presentation.playerDisplay
       ? { playerDisplay: options.presentation.playerDisplay }
       : {}),
@@ -240,10 +277,18 @@ export function buildLobbyDirectory(
         live?.dialNumber ?? directory?.dialNumber,
       )
 
-  const base = {
+  const settings = policy ?? lobby
+  const lobbyTitle = policy?.lobbyTitle ?? lobby?.lobbyTitle
+  const instructions = policy?.instructions ?? lobby?.instructions
+  const base: PublicFullShowData = {
     isLive: live?.isLive ?? false,
     ...projection,
-    ...(lobby?.instructions ? { instructions: lobby.instructions } : {}),
+    ...(lobbyTitle ? { lobbyTitle } : {}),
+    ...(instructions ? { instructions } : {}),
+    ...(settings?.showConnectionStrip !== undefined
+      ? { showConnectionStrip: settings.showConnectionStrip }
+      : {}),
+    ...(live?.recentPlayers ? { recentPlayers: live.recentPlayers } : {}),
     ...(policy?.playerDisplay === "registered" ||
     policy?.playerDisplay === "connected" ||
     (policy?.playerDisplay === undefined && lobby?.showRoster)

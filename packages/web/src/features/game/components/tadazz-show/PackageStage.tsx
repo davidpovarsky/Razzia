@@ -107,6 +107,7 @@ export function PackageStage({
   answerEntranceKey,
   answerEntranceElapsedMs,
   lobbyData,
+  joiningLocked,
   invitation,
   phaseElapsedMs: incomingPhaseElapsedMs,
   revealStage: incomingRevealStage,
@@ -147,6 +148,7 @@ export function PackageStage({
   answerEntranceElapsedMs?: number
   invitation?: string
   lobbyData?: PublicLobbyDirectory
+  joiningLocked?: boolean
   phaseElapsedMs?: number
   revealStage?: "pending" | "audience" | "correct"
 }) {
@@ -735,7 +737,15 @@ export function PackageStage({
         backgroundUrl,
         backgroundFillImage:
           fillImage.status === "ready" ? fillImage.image : undefined,
-        lobby: lobbyData,
+        lobby:
+          role === "player" && lobbyData
+            ? {
+                ...lobbyData,
+                roster: undefined,
+                representatives: undefined,
+                recentPlayers: undefined,
+              }
+            : lobbyData,
         phaseElapsedMs,
         revealStage,
         reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -747,6 +757,8 @@ export function PackageStage({
               joinMode: lobbyData?.joinMode,
               showPin: lobbyData?.showPin,
               pinRequired: lobbyData?.pinRequired,
+              showQr: lobbyData?.showQr,
+              locked: joiningLocked,
               origin: window.location.origin,
             }),
           }
@@ -758,6 +770,8 @@ export function PackageStage({
               joinMode: lobbyData.joinMode,
               showPin: lobbyData.showPin,
               pinRequired: lobbyData.pinRequired,
+              showQr: lobbyData.showQr,
+              locked: joiningLocked,
               origin: window.location.origin,
             }),
             joinPhoneNumber:
@@ -828,6 +842,7 @@ export function PackageStage({
       backgroundPresentation,
       fillImage,
       lobbyData,
+      joiningLocked,
       invitation,
       joining,
       phaseElapsedMs,

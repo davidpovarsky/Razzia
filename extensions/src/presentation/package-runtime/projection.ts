@@ -181,6 +181,9 @@ export function projectPackageScene(
       ? scene.activeSceneData?.interimResults
       : undefined
   const title = (() => {
+    if (scene.kind === "lobby") {
+      return input.lobby?.lobbyTitle ?? ""
+    }
     if (scene.kind === "scene") {
       return scene.scene.title ?? ""
     }

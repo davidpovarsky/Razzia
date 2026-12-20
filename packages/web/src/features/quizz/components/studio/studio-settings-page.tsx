@@ -46,6 +46,7 @@ import { useTranslation } from "react-i18next"
 import { useId, useState } from "react"
 import { useStudioEditor } from "./studio-editor-context"
 import { StudioSelect } from "./studio-select"
+import { StudioJoinPreview } from "./studio-join-preview"
 import LobbyPresentationSettings from "@razzia/web/features/game/components/GameSettingsModal/LobbyPresentationSettings"
 import SettingRow from "@razzia/web/features/game/components/GameSettingsModal/SettingRow"
 
@@ -283,6 +284,7 @@ export const StudioSettingsPage = () => {
             }
             verifiedLinesOnly
           />
+          <StudioJoinPreview />
         </Card>
         <Card className="flex w-full max-w-none flex-col gap-6 p-6 md:p-8">
           {/* Default Question Mode */}

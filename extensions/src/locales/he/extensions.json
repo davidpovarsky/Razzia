@@ -1,5 +1,14 @@
 {
   "lobbyJoin": {
+    "lobbyTitle": "כותרת מסך ההצטרפות",
+    "instructions": "הוראות הצטרפות",
+    "showConnectionStrip": "הצגת סרגל הצטרפות",
+    "showRecentPlayers": "הצגת המצטרפים האחרונים בסרגל",
+    "preview": "תצוגה מקדימה של ההצטרפות",
+    "previewStage": "שלב",
+    "simulatedPlayers": "מספר שחקנים בהדמיה",
+    "simulateJoin": "הדמיית הצטרפות",
+    "simulateLeave": "הדמיית עזיבה",
     "title": "הצטרפות למשחק",
     "channels": "דרכי הצטרפות",
     "phoneOnly": "טלפון בלבד",
@@ -1037,6 +1046,9 @@
     "sceneSubtitleTooLong": "כותרת המשנה — {{current}} מתוך {{max}} תווים — ארוכה מהמומלץ להצגה."
   },
   "tadazzShow": {
+    "lobbyTotalConnected": "{{connected}} מחוברים בסך הכול",
+    "lobbyPlayerRange": "{{start}}–{{end}} מתוך {{total}}",
+    "lobbyWaiting": "ממתינים לשחקנים",
     "participation": {
       "connected": "מחוברים: {{count}}",
       "answered": "ענו: {{answered}} מתוך {{connected}}"

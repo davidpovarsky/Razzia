@@ -637,6 +637,21 @@ export function GamePreviewSurface({
                       : undefined
                   }
                 />
+                {accountRehearsal && session?.previewLobby && (
+                  <SiteButton
+                    disabled={
+                      controller.pending || snapshot.screenPhase === "lobby"
+                    }
+                    onClick={() => {
+                      setQuickRunning(false)
+                      void controller.run((current, signal) =>
+                        requireLibraryValue(current.previewLobby)(signal),
+                      )
+                    }}
+                  >
+                    {text("joinStage")}
+                  </SiteButton>
+                )}
                 <div
                   className="game-preview-timeline-region"
                   onPointerDownCapture={() => setQuickRunning(false)}

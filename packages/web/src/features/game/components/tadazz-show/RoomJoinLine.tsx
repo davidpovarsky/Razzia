@@ -1,11 +1,18 @@
-import type { useRoomJoin } from "@razzia/extensions/presentation/room-join"
+import type { RoomJoin } from "@razzia/extensions/presentation/room-join"
 import { Hash, Phone } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 import { LiveParticipation } from "./LiveParticipation"
 
-function RoomJoinLine({ join }: { join: ReturnType<typeof useRoomJoin> }) {
-  const { t } = useTranslation()
+function RoomJoinLine({
+  join,
+  translate,
+}: {
+  join: RoomJoin
+  translate?: ReturnType<typeof useTranslation>["t"]
+}) {
+  const translation = useTranslation()
+  const t = translate ?? translation.t
   const phones = join.showPhone ? join.dialNumber?.split(" / ") : undefined
   const pin = !join.pending && join.showPin && join.displayPin
 
@@ -42,12 +49,18 @@ export function RoomFooter({
   answered,
   voting,
   stageJoin,
+  theme,
+  recentPlayers,
+  translate,
 }: {
   atelier?: boolean
   connected: number
   answered: number
   voting: boolean
-  stageJoin: ReturnType<typeof useRoomJoin>
+  stageJoin: RoomJoin
+  theme?: { background: string; accent: string }
+  recentPlayers?: string[]
+  translate?: ReturnType<typeof useTranslation>["t"]
 }) {
   return (
     <div
@@ -61,7 +74,13 @@ export function RoomFooter({
         gap: 8,
         flexWrap: "wrap",
         flexShrink: 0,
-        background: atelier ? "#491633" : "#180e2e",
+        minHeight: "clamp(32px, 3.5vw, 68px)",
+        background: atelier
+          ? "#491633"
+          : theme
+            ? `color-mix(in srgb, ${theme.background} 37%, #111)`
+            : "#180e2e",
+        boxShadow: theme ? `inset 0 2px ${theme.accent}` : undefined,
         color: "#fff",
         padding: "0.16em 1.2vw",
         fontSize: "clamp(12px, min(1.48vw, 2.38vh), 36px)",
@@ -73,8 +92,26 @@ export function RoomFooter({
         connected={connected}
         answered={answered}
         voting={voting}
+        translate={translate}
       />
-      <RoomJoinLine join={stageJoin} />
+      {recentPlayers && recentPlayers.length > 0 && (
+        <div
+          className="flex max-w-full min-w-0 flex-wrap gap-x-3 text-[0.8em]"
+          data-testid="tadazz-recent-players"
+        >
+          {recentPlayers.map((label, index) => (
+            <bdi
+              key={index}
+              dir="auto"
+              title={label}
+              className="max-w-32 truncate"
+            >
+              {label}
+            </bdi>
+          ))}
+        </div>
+      )}
+      <RoomJoinLine join={stageJoin} translate={translate} />
     </div>
   )
 }

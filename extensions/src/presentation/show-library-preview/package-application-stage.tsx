@@ -11,10 +11,7 @@ import {
 import { NativeQuestionMedia } from "../tadazz-show/native-question-media"
 import { PackageNativeSceneMedia } from "../package-runtime/native-scene-media"
 import { createPreviewStageContinuity } from "./preview-stage-continuity"
-import {
-  projectLobbyJoin,
-  type ActiveSceneData,
-} from "../../core/studio-timeline-schema"
+import { type ActiveSceneData } from "../../core/studio-timeline-schema"
 import {
   useEffect,
   useCallback,
@@ -59,6 +56,8 @@ import { AudioCuePlayer } from "../audio-cue-player"
 import { resolveTadazzAudioPolicy } from "../tadazz-audio-policy"
 import { previewNativeLabels } from "./i18n"
 import { packagePreviewScene } from "./package-preview-scene"
+import { previewRoom } from "./preview-room"
+import { LiveLobbyPlayers } from "../room-join/live-players"
 import { packageRevealStage } from "../package-runtime/reveal-clock"
 import { PackagePreviewAudioEffects } from "../package-runtime/use-package-reveal"
 import { usePackageBackgroundFill } from "../package-runtime/use-package-background-fill"
@@ -262,7 +261,9 @@ export function PackageApplicationPreviewStage({
       urls.map(async (url) => {
         const asset =
           context.assets.find((entry) => entry.url === url) ??
-          (office ? officePortraits.find((entry) => entry.url === url) : undefined)
+          (office
+            ? officePortraits.find((entry) => entry.url === url)
+            : undefined)
 
         if (!asset || asset.bytes > 5_000_000) {
           throw new Error("Preview image is not admitted")
@@ -490,10 +491,7 @@ export function PackageApplicationPreviewStage({
     phaseElapsedMs: frame.clock.elapsedMs,
     revealStage,
     reducedMotion: frame.reducedMotion,
-    lobby: {
-      ...projectLobbyJoin(frame.show.defaults?.lobby),
-      instructions: frame.show.defaults?.lobby?.instructions,
-    },
+    lobby: previewRoom(frame).directory,
     finalLeaderboard:
       card.kind === "leaderboard" &&
       !frame.show.cards
@@ -608,6 +606,14 @@ export function PackageApplicationPreviewStage({
     return context.uploadId
   }
 
+  const preview = previewRoom(frame)
+  const showRoster =
+    frame.role !== "player" &&
+    phase === "lobby" &&
+    !atelier &&
+    preview.directory.playerDisplay &&
+    preview.directory.playerDisplay !== "hidden"
+
   return (
     <I18nextProvider i18n={labels.i18n}>
       <ShowThemeScope theme={theme}>
@@ -633,7 +639,9 @@ export function PackageApplicationPreviewStage({
             ...showThemeStyle(theme),
             position: "relative",
             width: "100%",
-            height: "100%",
+            height: showRoster
+              ? "calc(100% - var(--tdz-package-lobby-board-height, 170px))"
+              : "100%",
             overflow: "hidden",
           }}
         >
@@ -795,6 +803,22 @@ export function PackageApplicationPreviewStage({
             reducedMotion={frame.reducedMotion}
           />
         </div>
+        {showRoster && (
+          <div className="tdz-package-lobby-board">
+            <LiveLobbyPlayers
+              players={preview.directory.roster}
+              animate={preview.directory.animateConnections !== false}
+              connectedCount={preview.count}
+              theme="classic"
+              tx={(key, fallback, vars) =>
+                labels.i18n.t(`extensions:tadazzShow.${key}`, {
+                  defaultValue: fallback,
+                  ...vars,
+                })
+              }
+            />
+          </div>
+        )}
       </ShowThemeScope>
     </I18nextProvider>
   )

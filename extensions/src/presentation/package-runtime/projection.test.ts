@@ -1,3 +1,4 @@
+import { projectPackageLobbyAccess } from "./lobby-access"
 import { describe, expect, it } from "vitest"
 import {
   RendererMessageGuard,
@@ -520,5 +521,25 @@ describe("public package scene projection", () => {
         lobby: { roster: lobby.roster },
       }),
     ).not.toHaveProperty("roster")
+  })
+})
+
+describe("package join access", () => {
+  const access = {
+    origin: "https://preview.invalid",
+    inviteCode: "123456",
+    joinMode: "both",
+  }
+
+  it("suppresses actionable PIN and QR for locked or unverified access", () => {
+    expect(projectPackageLobbyAccess({ ...access, locked: true })).toEqual({
+      joinCode: "",
+    })
+    expect(projectPackageLobbyAccess({ ...access, showQr: false })).toEqual({
+      joinCode: "123456",
+    })
+    expect(
+      projectPackageLobbyAccess({ ...access, joinMode: "phone-only" }),
+    ).toEqual({ joinCode: "123456" })
   })
 })

@@ -39,6 +39,7 @@ interface StageProps {
   paused?: boolean
   replay?: number
   mediaRevealed?: boolean
+  lobbyPreview?: ApplicationPreviewFrame["lobbyPreview"]
   /** Static live thumbnails never own animation, sound or a ticking clock. */
   staticPreview?: boolean
   appearance?: ApplicationPreviewFrame["appearance"]
@@ -136,6 +137,7 @@ export function LiveEditorStagePreview({
   paused = true,
   replay = 0,
   mediaRevealed = false,
+  lobbyPreview,
   staticPreview = false,
   appearance: baseAppearance,
   appearances,
@@ -208,10 +210,12 @@ export function LiveEditorStagePreview({
     }
   }, [rawSnapshot, appearance, selectedAppearance.mixed])
   const chapterIndex =
-    snapshot?.chapters.findIndex(
-      (chapter) =>
-        chapter.authoredKey === authoredKey && chapter.phase === phase,
-    ) ?? -1
+    phase === "lobby" && snapshot?.chapters.length
+      ? 0
+      : (snapshot?.chapters.findIndex(
+          (chapter) =>
+            chapter.authoredKey === authoredKey && chapter.phase === phase,
+        ) ?? -1)
   const [language] = locale.split("-")
   const selectedLocale = (
     ["en", "fr", "de", "es", "it", "ja", "tr", "vi", "he"].includes(language)
@@ -296,9 +300,13 @@ export function LiveEditorStagePreview({
     // A stopped editor is a poster, not a freeze of the first (transparent)
     // entrance keyframe. A pause during playback must keep its actual frame.
     reducedMotion:
-      staticPreview || Boolean(reducedMotion) || (paused && elapsedMs === 0),
+      staticPreview ||
+      Boolean(reducedMotion) ||
+      (!lobbyPreview && paused && elapsedMs === 0),
     soundEnabled: false,
     mediaRevealed,
+    ...(phase === "lobby" ? { stagePhase: "lobby" as const } : {}),
+    ...(lobbyPreview ? { lobbyPreview } : {}),
     appearanceRevision: replay,
     scopeIds: snapshot.scopeIds,
     ...(appearance ? { appearance } : {}),
