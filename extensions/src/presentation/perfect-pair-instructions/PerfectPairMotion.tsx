@@ -41,6 +41,7 @@ export function PerfectPairMotion({
       posterUrl={`${url}.jpg`}
       play={animate}
       loop={clip === "winner" || repeat}
+      loopTransitionPosterUrl={repeat ? `${url}.jpg` : undefined}
       closingPrelude={clip === "tribute"}
       holdPoster={clip === "tribute"}
       onPosterUnavailable={onPosterUnavailable}
