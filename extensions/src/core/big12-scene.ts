@@ -50,6 +50,7 @@ interface Big12Scene {
   kind: string
   key?: string
   round?: number
+  preset?: string
 }
 
 export function big12SceneRound(scene: Big12Scene): number | undefined {
@@ -72,4 +73,116 @@ export function authoredBig12Round(
     }
   }
   return round
+}
+
+export function big12TributeTitle(title: string | undefined) {
+  return title === "Mazel Tov, [Name]!" ? "Mazal Tov!" : title
+}
+
+export type Big12TransitionRole =
+  "round" | "envelope" | "last-question" | "tribute"
+
+interface Big12TimelinePresentation {
+  round?: number
+  role?: Big12TransitionRole
+}
+
+function onlyTransition(
+  scenes: readonly Big12Scene[],
+  start: number,
+  end: number,
+): number | undefined {
+  let transition: number | undefined
+  for (let index = start; index < end; index += 1) {
+    if (scenes[index]?.kind !== "transition") {
+      continue
+    }
+    if (transition !== undefined) {
+      return undefined
+    }
+    transition = index
+  }
+  return transition
+}
+
+/** Keep legacy cloned shows working after their authored keys become UUIDs. */
+export function projectBig12Timeline(
+  scenes: readonly Big12Scene[],
+): Big12TimelinePresentation[] {
+  const firstQuestion = scenes.findIndex(({ kind }) => kind === "question")
+  const lastQuestion = scenes.findLastIndex(({ kind }) => kind === "question")
+  const rounds = new Map<number, number>()
+  const specials = new Map<number, Big12TransitionRole>()
+
+  if (firstQuestion >= 0) {
+    const starts = [onlyTransition(scenes, 0, firstQuestion)]
+    scenes.forEach(({ kind }, index) => {
+      if (
+        kind !== "leaderboard" ||
+        index <= firstQuestion ||
+        index >= lastQuestion
+      ) {
+        return
+      }
+      const nextQuestion = scenes.findIndex(
+        (scene, following) => following > index && scene.kind === "question",
+      )
+      starts.push(onlyTransition(scenes, index + 1, nextQuestion))
+    })
+    // The original template has a leaderboard between each of its four rounds.
+    // A structurally ambiguous legacy transition keeps its standard presentation.
+    if (starts.length === big12Art.rounds.length) {
+      starts.forEach((start, index) => {
+        if (start !== undefined) {
+          rounds.set(start, index + 1)
+        }
+      })
+    }
+
+    const previousQuestion = scenes
+      .slice(0, lastQuestion)
+      .findLastIndex(({ kind }) => kind === "question")
+    if (previousQuestion >= 0) {
+      const lastQuestionIntro = onlyTransition(
+        scenes,
+        previousQuestion + 1,
+        lastQuestion,
+      )
+      if (lastQuestionIntro !== undefined) {
+        specials.set(lastQuestionIntro, "last-question")
+      }
+    }
+  }
+
+  const finale = scenes.findIndex(
+    ({ kind, preset }, index) =>
+      index > lastQuestion && kind === "animation" && preset === "grand-finale",
+  )
+  if (finale >= 0) {
+    const suspense = onlyTransition(scenes, lastQuestion + 1, finale)
+    if (suspense !== undefined) {
+      specials.set(suspense, "envelope")
+    }
+    const closing = scenes.findIndex(
+      ({ kind }, index) => index > finale && kind === "closing",
+    )
+    const tribute = onlyTransition(
+      scenes,
+      finale + 1,
+      closing < 0 ? scenes.length : closing,
+    )
+    if (tribute !== undefined) {
+      specials.set(tribute, "tribute")
+    }
+  }
+
+  let round: number | undefined
+  return scenes.map((scene, index) => {
+    const sceneRound = big12SceneRound(scene) ?? rounds.get(index)
+    if (sceneRound !== undefined) {
+      round = sceneRound
+      return { round, role: "round" }
+    }
+    return { round, role: specials.get(index) }
+  })
 }
