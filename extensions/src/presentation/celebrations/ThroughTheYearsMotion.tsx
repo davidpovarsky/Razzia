@@ -21,19 +21,17 @@ export function ThroughTheYearsMotion({
   ...playback
 }: Playback & { clip: Clip }) {
   const path = `${THROUGH_THE_YEARS_ART_ROOT}/motion/${clip}`
-  const complete = (playback.elapsedMs ?? 0) >= 4000
-  const useEndFrame = clip !== "winner" && complete
+  const loop = clip === "round" || clip === "winner"
 
   return (
     <StageMotionLayer
       {...playback}
       className="through-years-motion"
       videoUrl={`${path}.mp4`}
-      posterUrl={`${path}${useEndFrame ? "-end" : ""}.jpg`}
-      loop={clip === "winner"}
-      loopTransitionPosterUrl={
-        clip === "winner" ? `${path}-end.jpg` : undefined
-      }
+      posterUrl={`${path}.jpg`}
+      holdPosterUrl={loop ? undefined : `${path}-end.jpg`}
+      loop={loop}
+      loopTransitionPosterUrl={loop ? `${path}-end.jpg` : undefined}
     />
   )
 }
@@ -44,7 +42,7 @@ export function ThroughTheYearsScene({
   cover,
   ...playback
 }: Playback & {
-  clip: Exclude<Clip, "winner">
+  clip: Exclude<Clip, "winner"> | "results"
   scene: SceneDescriptor
   cover?: OpeningCoverDefinition
 }) {
@@ -61,7 +59,16 @@ export function ThroughTheYearsScene({
 
   return (
     <section className="through-years-scene" data-through-years-clip={clip}>
-      <ThroughTheYearsMotion clip={clip} {...playback} />
+      {clip === "results" ? (
+        <img
+          className="through-years-results-art"
+          src={`${THROUGH_THE_YEARS_ART_ROOT}/art/results-20261220.png`}
+          alt=""
+          fetchPriority="high"
+        />
+      ) : (
+        <ThroughTheYearsMotion clip={clip} {...playback} />
+      )}
       {photo && !photoFailed && (
         <figure
           className="through-years-photo"

@@ -75,11 +75,14 @@
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  background: color-mix(
-    in srgb,
-    color-mix(in srgb, var(--result-card-accent) 52%, var(--result-label-surface))
-      var(--result-card-strength),
-    transparent
+  background: var(
+    --result-card-fill,
+    color-mix(
+      in srgb,
+      color-mix(in srgb, var(--result-card-accent) 52%, var(--result-label-surface))
+        var(--result-card-strength),
+      transparent
+    )
   ) !important;
   transition: none !important;
   transform-origin: left center;

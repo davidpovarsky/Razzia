@@ -284,7 +284,7 @@ export function AnswerSlotV4({
       data-testid={`tadazz-card-${index}`}
       data-multi={multiSelect ? "true" : undefined}
       data-answer-layout={hasImage ? "image" : "text"}
-      data-result-aria-label={big12 && result && (showPercentages || correct)
+      data-result-aria-label={(big12 || throughYears) && result && (showPercentages || correct)
         ? [index + 1, displayTitle, showPercentages ? pctText : undefined, correct ? tx.correctAnswer : undefined].filter(Boolean).join(", ")
         : undefined}
       data-result={result ? "true" : "false"}
@@ -344,7 +344,7 @@ export function AnswerSlotV4({
         </div>
         <ResultCardFill result={Boolean(result)} percentage={percentage} />
       </article>
-      {!big12 && <AnswerResultBadge label={tagText} visible={Boolean(favourite || correct)} /> }
+      {!big12 && !throughYears && <AnswerResultBadge label={tagText} visible={Boolean(favourite || correct)} /> }
       <div
         className="answer-index"
         data-studio-element={recap ? "results" : `answer-badge:${index}`}
@@ -365,6 +365,7 @@ export function FivePictureAnswersV4({
   recap?: boolean
 }) {
   const { portrait } = useNativeStageLayout()
+  const throughYears = isThroughTheYearsTheme(useOptionalShowTheme()?.definition)
   const rawAnswers = (recap ? data.winners : data.answers) ?? []
   const page = Math.max(0, data.page ?? 0)
   const pageSize = recap ? (data.recapPageSize ?? 5) : 5
@@ -421,7 +422,8 @@ export function FivePictureAnswersV4({
         .filter(Boolean)
         .join(" ")}
       style={
-        portrait || !hasImages || (recap && answers.length === 5)
+        (throughYears && answers.length === 4 && !recap) ||
+          portrait || !hasImages || (recap && answers.length === 5)
           ? undefined
           : dynamicStyle
       }
@@ -649,7 +651,9 @@ export function QuestionImageV4({
 }) {
   const tx = labelsFor(data)
   const canSelect = Boolean(data.interactive)
-  const big12 = useOptionalShowTheme()?.definition.id === BIG12_DESIGN_ID
+  const definition = useOptionalShowTheme()?.definition
+  const big12 = definition?.id === BIG12_DESIGN_ID
+  const throughYears = isThroughTheYearsTheme(definition)
   const options: TadazzV4Answer[] = data.answers?.length
     ? data.answers
     : (data.questionOptions ?? []).map((o) => ({
@@ -683,6 +687,7 @@ export function QuestionImageV4({
       className="photo-question"
       data-testid="tadazz-question-image-scene"
       data-photo-count={options.length}
+      data-years-no-main-photo={throughYears && !data.questionImage ? "" : undefined}
       data-big12-no-main-photo={big12 && !data.questionImage ? "" : undefined}
     >
       <div
@@ -704,7 +709,7 @@ export function QuestionImageV4({
           alt={data.photoAlt ?? ""}
         />
       ) : (
-        !big12 && <div className="photo-question-img answer-image-empty" />
+        !big12 && !throughYears && <div className="photo-question-img answer-image-empty" />
       )}
       <div
         className="photo-options"
@@ -715,12 +720,39 @@ export function QuestionImageV4({
         data-count={options.length}
         data-answer-layout={hasImages ? "image" : "text"}
         role={canSelect ? "group" : undefined}
-        style={{ gridTemplateRows: `repeat(${rows}, minmax(0,1fr))` }}
+        style={
+          throughYears && options.length === 4
+            ? undefined
+            : { gridTemplateRows: `repeat(${rows}, minmax(0,1fr))` }
+        }
       >
         {options.map((answer, i) => {
           const title =
             answer.title || answer.alt || `${tx.choiceLabel} ${i + 1}`
           const winner = winners.includes(i)
+          if (throughYears) {
+            return (
+              <AnswerSlotV4
+                key={i}
+                answer={answer}
+                index={i}
+                result={result}
+                percentage={percentages[i]}
+                favourite={winner}
+                correct={quiz && winner}
+                incorrect={quiz && !winner}
+                tie={!quiz && winners.length > 1}
+                selected={selected.has(i)}
+                interactive={canSelect && !result}
+                multiSelect={data.multiSelect}
+                onSelect={data.onSelectOption}
+                showPercentages={data.showPercentages !== false}
+                labels={data.labels}
+                textOnly={!hasImage(answer)}
+                onImageError={fail}
+              />
+            )
+          }
           const cls = [
             "photo-option",
             "tz-card",
@@ -794,7 +826,7 @@ export function QuestionImageV4({
                 {Math.round(percentages[i])}%
               </span>
               <ResultCardFill result={result} percentage={percentages[i]} />
-              {!big12 && <AnswerResultBadge label={resultLabel} visible={winner} />}
+              {!big12 && !throughYears && <AnswerResultBadge label={resultLabel} visible={winner} />}
             </PlatformButton>
           )
         })}

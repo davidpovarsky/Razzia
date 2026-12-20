@@ -37,7 +37,7 @@ describe("Through the Years native celebration", () => {
       false,
     )
     expect(definition.slots.lobby.variants[0].backgroundAssetId).toBe(
-      "through-the-years.anniversary.lobby",
+      "through-the-years.anniversary.lobby-delta",
     )
     expect(assets.filter(({ kind }) => kind === "video")).toHaveLength(4)
     for (const asset of assets) {
@@ -87,6 +87,7 @@ describe("Through the Years native celebration", () => {
       "round",
       "round",
       "round",
+      "results",
       "tribute",
     ])
     expect(native.extras.timeline.at(-1)?.kind).toBe("closing")
