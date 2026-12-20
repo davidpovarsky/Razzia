@@ -1,4 +1,5 @@
 import "../perfect-pair-instructions/perfect-pair-lobby.css"
+import { isThroughTheYearsTheme } from "../../core/show-themes/through-the-years"
 import { BIG12_DESIGN_ID } from "../../core/big12-scene"
 import { useOptionalShowTheme } from "../show-themes/context"
 import { FamilyMixupLobby } from "../family-mixup/FamilyMixupLobby"
@@ -386,6 +387,7 @@ export function NativeClassicLobbyPanel({
       data-big12-screen-lobby={theme?.definition.id === BIG12_DESIGN_ID ? "" : undefined}
       data-perfect-pair-lobby={perfectPair ? "" : undefined}
       data-perfect-pair-custom-lobby={perfectPair && (theme?.slots.lobby.mediaUrl || theme?.slots.lobby.fill || theme?.slots.lobby.treatment) ? "" : undefined}
+      data-years-lobby={isThroughTheYearsTheme(theme?.definition) ? "" : undefined}
       data-has-phone={join.showPhone && Boolean(join.dialNumber)}
     >
       <div className="tz-x-eyebrow" dir="auto">

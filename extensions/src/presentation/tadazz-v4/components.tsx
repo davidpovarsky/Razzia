@@ -1,6 +1,9 @@
 import { hasPerfectPairPodium, PerfectPairPodium } from "../perfect-pair-instructions/PerfectPairMotion"
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
-import { isThroughTheYearsTheme } from "../../core/show-themes/through-the-years"
+import {
+  isThroughTheYearsTheme,
+  THROUGH_THE_YEARS_ART_ROOT,
+} from "../../core/show-themes/through-the-years"
 import { BirthdayMotionLayer } from "../celebrations/BirthdayMotion"
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { QuestBlocks } from "./CatalogueStageArt"
@@ -869,14 +872,15 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
     new Set(topThree.map((team) => team.score)).size === topThree.length &&
     allTeams[3]?.score !== topThree[2].score
   const page = Math.max(0, data.page ?? 0)
+  const pageSize = throughYears ? 5 : 4
   const visibleTeams = birthdayPodium || big12Podium
     ? allTeams.slice(0, 3)
     : (big12 || perfectPair) && data.revealFromRank
       ? allTeams.slice(0, data.revealFromRank)
-      : !data.revealFromRank && allTeams.length > 4
-      ? allTeams.slice(page * 4, (page + 1) * 4)
+      : !data.revealFromRank && allTeams.length > pageSize
+      ? allTeams.slice(page * pageSize, (page + 1) * pageSize)
       : allTeams
-  const rankOffset = !data.revealFromRank && allTeams.length > 4 ? page * 4 : 0
+  const rankOffset = !data.revealFromRank && allTeams.length > pageSize ? page * pageSize : 0
 
   return (
     <div
@@ -892,6 +896,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       data-reveal-from-rank={data.revealFromRank}
       data-big12-podium={big12Podium ? "" : undefined}
       data-perfect-pair-scoreboard={perfectPair && data.revealFromRank === 5 ? "" : undefined}
+      data-years-leaderboard={throughYears ? "" : undefined}
     >
       <Big12StarListArt data={data} />
       {perfectPair && data.revealFromRank === 5 && allTeams.length > 0 && (
@@ -900,6 +905,14 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
           src="/tadazz-show/celebrations/perfect-pair/1.2.0/instructions/trophy.webp"
           alt=""
           draggable={false}
+        />
+      )}
+      {throughYears && !layout.portrait && (
+        <img
+          className="through-years-leader-hero"
+          src={`${THROUGH_THE_YEARS_ART_ROOT}/art/leaderboard-20261220.png`}
+          alt=""
+          fetchPriority="high"
         />
       )}
       {birthdayPodium && (
@@ -929,7 +942,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
               data-place={rank}
             >
               <div className="team-rank tz-rank" data-big12-rank={big12 ? place : undefined}>
-                {big12 ? place : id2(place)}
+                {big12 || throughYears ? place : id2(place)}
               </div>
               <div
                 className="team-icon"

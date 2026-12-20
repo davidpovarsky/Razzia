@@ -608,3 +608,160 @@
   .through-years-scene-copy {
   inset: 22% 9% 24% 51%;
 }
+
+.tzv4-stage[data-through-the-years] .through-years-leader-hero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(0 0, 86% 0, 86% 19%, 27% 19%, 27% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.tzv4-stage[data-through-the-years]:not([data-native-layout="portrait"])
+  [data-years-leaderboard] .leader-head {
+  inset: 54px 120px auto 545px;
+  width: auto;
+}
+
+.tzv4-stage[data-through-the-years]:not([data-native-layout="portrait"])
+  [data-years-leaderboard] .leader-board {
+  inset: 228px 122px 92px 565px;
+  display: grid;
+  grid-auto-rows: minmax(0, 118px);
+  align-content: start;
+  gap: 15px;
+  width: auto;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  [data-years-leaderboard] .team-row {
+  border: 2px solid #b59155;
+  border-radius: 8px;
+  background: #ead1a8
+    url("/tadazz-show/celebrations/through-the-years/1.2.0/art/paper-card.png")
+    center / 100% 100% no-repeat;
+  box-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  [data-years-leaderboard] .team-row[data-place="1"] {
+  border: 4px solid #ae7833;
+}
+
+.tzv4-stage[data-through-the-years] [data-years-leaderboard]
+  .team-score small {
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years] [data-years-lobby]
+  :is(.tz-x-title, .tz-x-underline) {
+  display: none;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years] [data-years-lobby]
+  :is(.tz-x-eyebrow, .tz-lobby-join, .tz-unified-lobby-instructions) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fff2de;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-through-the-years]:not([data-native-layout="portrait"])
+  [data-years-lobby] .tz-x-eyebrow {
+  position: absolute;
+  inset: 100px 400px auto 120px;
+  width: auto;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 72px;
+  line-height: 1.12;
+}
+
+.tzv4-stage[data-through-the-years]:not([data-native-layout="portrait"])
+  [data-years-lobby] .tz-lobby-join {
+  position: absolute;
+  inset: 292px auto auto 165px;
+  width: 1050px;
+  max-width: 57%;
+  min-height: 0;
+  transform: none;
+  padding: 0;
+}
+
+.tzv4-stage[data-through-the-years]:not([data-native-layout="portrait"])
+  [data-years-lobby] :is(.tdz-join-phone, .tdz-join-pin) {
+  color: #fff2de;
+  font-size: clamp(80px, 7cqw, 134px);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-through-the-years]:not([data-native-layout="portrait"])
+  [data-years-lobby] .tz-unified-lobby-details {
+  position: absolute;
+  inset: 319px 154px 165px 1290px;
+  display: block;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  transform: none;
+}
+
+.tzv4-stage[data-through-the-years]:not([data-native-layout="portrait"])
+  [data-years-lobby] .tz-unified-lobby-instructions {
+  position: fixed;
+  inset: auto auto 150px 288px;
+  width: 790px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.tzv4-stage[data-through-the-years] [data-years-roster] {
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #342126;
+  background: transparent;
+  box-shadow: none;
+}
+
+.tzv4-stage[data-through-the-years]
+  [data-years-roster] .tdz-live-lobby__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 12px;
+}
+
+.tzv4-stage[data-through-the-years]
+  [data-years-roster] .tdz-live-lobby__player {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 3px;
+  min-height: 34px;
+  color: inherit;
+  background: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tzv4-stage[data-through-the-years]
+    [data-years-roster][data-lobby-animation="enabled"]
+    .tdz-live-lobby__player[data-just-connected="true"] {
+    animation: through-years-roster-join 1.1s ease-out both;
+  }
+
+  @keyframes through-years-roster-join {
+    from { background: #e9ba52; }
+    to { background: transparent; }
+  }
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-through-the-years]
+  [data-years-roster] {
+  color: #fff2de;
+}
