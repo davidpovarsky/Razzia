@@ -393,3 +393,20 @@
   .leader-board {
   inset: auto;
 }
+
+/* Retain the approved gold frame but use the licensed sans for the live copy.
+   The legacy plaque and question rules load after this bundled stylesheet. */
+.tzv4-stage[data-theme-palette="perfect-pair"][data-perfect-pair-theme]:not(
+    [data-original-family]
+  )
+  :is(
+    .q-frame .q-text,
+    .photo-question-panel .q-text,
+    .q-frame .q-note,
+    .q-frame .eyebrow,
+    .stage-round-pill
+  ) {
+  font-family: var(--pp-font);
+  font-weight: 600;
+  letter-spacing: normal;
+}
