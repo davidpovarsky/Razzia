@@ -1,3 +1,4 @@
+import { nativeThemeInlineCss } from "./native-preview-inline-css.mjs"
 import fs from "node:fs/promises"
 import path from "node:path"
 import http from "node:http"
@@ -270,6 +271,7 @@ window.mountLiveForeground=()=>flushSync(()=>root.render(<LiveForegroundApp/>));
 root.render(<App/>);
 `
 const plugins = [
+  nativeThemeInlineCss(source),
   {
     name: "isolated-native-source",
     setup(builder) {
