@@ -164,6 +164,13 @@ describe("published gallery games", () => {
             perfectPair: { kind: "tribute", enabled: true },
           })
           expect(show.cards.some((card) => card.kind === "closing")).toBe(false)
+        } else if (metadata.id === "through-the-years") {
+          expect(show.cards.at(-1)).toMatchObject({
+            key: "tribute",
+            kind: "transition",
+            throughTheYears: "tribute",
+          })
+          expect(show.cards.some((card) => card.kind === "closing")).toBe(false)
         } else {
           expect(show.cards.at(-1)?.kind).toBe("closing")
         }
