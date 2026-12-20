@@ -156,6 +156,13 @@ describe("published gallery games", () => {
             birthday: { kind: "tribute", enabled: false },
           })
           expect(show.cards.some((card) => card.kind === "closing")).toBe(false)
+        } else if (metadata.id === "perfect-pair") {
+          expect(show.cards.at(-1)).toMatchObject({
+            key: "tribute",
+            kind: "transition",
+            perfectPair: { kind: "tribute", enabled: true },
+          })
+          expect(show.cards.some((card) => card.kind === "closing")).toBe(false)
         } else {
           expect(show.cards.at(-1)?.kind).toBe("closing")
         }
@@ -239,7 +246,7 @@ describe("published gallery games", () => {
         "final-podium",
         "celebration-finale",
         "tribute",
-        ...(game.id === "birthday-spotlight" ? [] : ["closing"]),
+        ...(["birthday-spotlight", "perfect-pair"].includes(game.id) ? [] : ["closing"]),
       ]
       expect(
         show.cards.slice(-finalKeys.length).map((card) => card.key),

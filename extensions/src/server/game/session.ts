@@ -1,3 +1,5 @@
+import { authoredPerfectPairRound } from "../../core/perfect-pair-scene"
+import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 // oxlint-disable eslint/max-params -- Preserve the existing explicit identity, revision, role and abort arguments at this adapter boundary.
 import {
   buildLobbyDirectory,
@@ -535,6 +537,16 @@ export class ExtensionGameSession {
       admittedComposition && !isOriginalComposition
         ? (publicComposition ?? admittedComposition).document.selection
         : activeAppearance.selection
+    if (studio && activeIndex >= 0 && isPerfectPairTheme(activeTheme)) {
+      const round = authoredPerfectPairRound(
+        studio.timeline.slice(0, activeIndex).map((item) =>
+          item.kind === "question" ? undefined : studio.scenes[item.sceneId],
+        ),
+      )
+      if (round !== undefined) {
+        extrasPayload.perfectPairRound = round
+      }
+    }
     const activeDefaults = studio
       ? {
           ...studio.defaults,

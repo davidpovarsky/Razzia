@@ -1,6 +1,9 @@
 import { useState, type CSSProperties, type ReactNode } from "react"
 import { GoldTrophy } from "./GoldTrophy"
 import { FINALE } from "./motion-spec"
+import { PerfectPairMotion } from "../perfect-pair-instructions/PerfectPairMotion"
+import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
+import { useOptionalShowTheme } from "../show-themes/context"
 import { BirthdayMotionLayer } from "../celebrations/BirthdayMotion"
 import "./winner-celebration.css"
 
@@ -120,6 +123,7 @@ export function ScoredWinnerStage({
   testId?: string | null
 }) {
   const birthday = themeId === "birthday-spotlight"
+  const perfectPair = isPerfectPairTheme(useOptionalShowTheme()?.definition)
   const [birthdayPosterUnavailable, setBirthdayPosterUnavailable] =
     useState(false)
 
@@ -128,9 +132,23 @@ export function ScoredWinnerStage({
       className="tdz-scored-winner"
       data-testid={testId}
       data-birthday-winner={birthday ? "" : undefined}
+      data-perfect-pair-winner={perfectPair ? "" : undefined}
       data-supplied-winner-art={suppliedArt}
     >
-      {birthday ? (
+      {perfectPair ? (
+        <PerfectPairMotion
+          clip="winner"
+          paused={paused}
+          reducedMotion={reducedMotion}
+          elapsedMs={elapsedMs}
+          onPosterUnavailable={() => setBirthdayPosterUnavailable(true)}
+          onSweep={(playing) => {
+            if (playing) {
+              setBirthdayPosterUnavailable(false)
+            }
+          }}
+        />
+      ) : birthday ? (
         <BirthdayMotionLayer
           clip="winner"
           paused={paused}
@@ -146,15 +164,18 @@ export function ScoredWinnerStage({
       ) : (
         backdrop
       )}
-      <WinnerConfetti
-        paused={paused}
-        reducedMotion={reducedMotion}
-        elapsedMs={elapsedMs}
-        themeId={themeId}
-      />
-      {!suppliedArt && (!birthday || birthdayPosterUnavailable) && (
-        <WinnerTrophy paused={paused} reducedMotion={reducedMotion} />
+      {!perfectPair && (
+        <WinnerConfetti
+          paused={paused}
+          reducedMotion={reducedMotion}
+          elapsedMs={elapsedMs}
+          themeId={themeId}
+        />
       )}
+      {!suppliedArt &&
+        (!(birthday || perfectPair) || birthdayPosterUnavailable) && (
+          <WinnerTrophy paused={paused} reducedMotion={reducedMotion} />
+        )}
       <div className="tdz-scored-winner-copy">
         {title && (
           <p data-studio-element="title" dir="auto">

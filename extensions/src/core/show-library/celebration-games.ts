@@ -1,3 +1,4 @@
+import { PERFECT_PAIR_THEME_VERSION } from "../show-themes/perfect-pair-theme"
 import type { BirthdayTransition } from "../birthday-scene"
 import type { TadaShowV1 } from "../show-authoring-schema"
 import content from "./celebration-game-content.json" with { type: "json" }
@@ -35,15 +36,20 @@ export function celebrationShow(
 ): CelebrationShow {
   const pause = { durationMs: 5000, advance: "manual" } as const
   const birthday = game.id === "birthday-spotlight"
+  const perfectPair = game.id === "perfect-pair"
   const cards: TadaShowV1["cards"] = [
     {
       ...pause,
       key: "welcome",
       kind: "opening",
       title: game.title,
-      subtitle: birthday
-        ? game.headline
-        : `${game.subtitle} · ${game.headline}`,
+      ...(!perfectPair
+        ? {
+            subtitle: birthday
+              ? game.headline
+              : `${game.subtitle} · ${game.headline}`,
+          }
+        : {}),
       ...(birthday ? { birthday: {} } : {}),
       logoPosition: "hidden",
     },
@@ -63,6 +69,9 @@ export function celebrationShow(
       kind: "transition",
       title,
       description,
+      ...(perfectPair
+        ? { round: round + 1, perfectPair: { kind: "round", motion: "album" } }
+        : {}),
       ...(birthday
         ? {
             birthday: {
@@ -174,11 +183,17 @@ export function celebrationShow(
             title: "Happy Birthday!",
             birthday: { kind: "tribute", enabled: false },
           }
-        : { title: game.tribute, description: game.wish }),
+        : {
+            title: game.tribute,
+            description: game.wish,
+            ...(perfectPair
+              ? { perfectPair: { kind: "tribute", enabled: true } }
+              : {}),
+          }),
     },
   )
 
-  if (!birthday) {
+  if (!birthday && !perfectPair) {
     cards.push({
       ...pause,
       key: "closing",
@@ -198,7 +213,9 @@ export function celebrationShow(
     defaults: {
       showTheme: {
         id: game.id,
-        version: CELEBRATION_COVER_VERSION,
+        version: perfectPair
+          ? PERFECT_PAIR_THEME_VERSION
+          : CELEBRATION_COVER_VERSION,
         overrides: {},
       },
     },

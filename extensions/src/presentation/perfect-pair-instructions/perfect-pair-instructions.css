@@ -366,3 +366,11 @@
   left: 8%;
   right: 47%;
 }
+
+.tzv4-stage
+  .full-show-root
+  .pp-instructions[data-instructions-refreshed]
+  .pp-instructions__header {
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+}

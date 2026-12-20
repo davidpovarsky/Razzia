@@ -1,3 +1,5 @@
+import { PERFECT_PAIR_THEME_VERSION } from "../../core/show-themes/perfect-pair-theme"
+import type { PerfectPairTransition } from "../../core/perfect-pair-scene"
 import type {
   BirthdayPerson,
   BirthdayTransition,
@@ -61,6 +63,7 @@ export interface ShowInput {
 
 export interface SceneDescriptor {
   birthday?: BirthdayPerson | BirthdayTransition
+  perfectPair?: PerfectPairTransition
   preset?: string
   round?: number
   roundNumber?: number
@@ -209,6 +212,7 @@ export function buildStageQuestion(input: {
   note?: string
   questionImage?: string
   photoAlt?: string
+  round?: number
 }): StageQuestion {
   const {
     text,
@@ -222,7 +226,7 @@ export function buildStageQuestion(input: {
   } = input
   const number = questionStates?.current ?? 1
   const roundMatch = /^Round\s+(\d+)\b/i.exec(keyText ?? text)
-  const round = roundMatch ? Number(roundMatch[1]) : null
+  const round = input.round ?? (roundMatch ? Number(roundMatch[1]) : null)
 
   return {
     key: `${keyText ?? text}#${number}`,
@@ -457,6 +461,11 @@ export function computeShowScene(input: ShowInput): ShowScene {
   const { envelope, status, role, questionStates: counter } = input
   const extras = envelope?.extras ?? {}
   const selection = asRecord(asRecord(extras.defaults).showTheme)
+  const perfectPair = selection.id === "perfect-pair" && selection.version === PERFECT_PAIR_THEME_VERSION
+  const perfectPairRound =
+    perfectPair && typeof extras.perfectPairRound === "number"
+      ? extras.perfectPairRound
+      : undefined
   const originalQuestionImages =
     isTadazzV4Active(envelope) &&
     typeof selection.id === "string" &&
@@ -612,13 +621,14 @@ export function computeShowScene(input: ShowInput): ShowScene {
         visuals,
         questionImage:
           media.type === "image" &&
-          (originalQuestionImages || (answerCount === 4 && !hasAnswerImages)) &&
+          (perfectPair || originalQuestionImages || (answerCount === 4 && !hasAnswerImages)) &&
           typeof media.url === "string"
             ? media.url
             : undefined,
         questionId: envelope?.questionId,
         questionStates,
         teams,
+        round: perfectPairRound,
       })
 
       return {
@@ -665,7 +675,7 @@ export function computeShowScene(input: ShowInput): ShowScene {
       )
       const hasStageQuestionImage =
         mediaRef?.type.toLowerCase() === "image" &&
-        (originalQuestionImages
+        (perfectPair || originalQuestionImages
           ? !(role === "player" && answersOnly)
           : !hasAnswerImages && answers.length === 4)
       const question = buildStageQuestion({
@@ -676,6 +686,7 @@ export function computeShowScene(input: ShowInput): ShowScene {
         questionId: envelope?.questionId,
         questionStates,
         teams,
+        round: perfectPairRound,
         questionImage: hasStageQuestionImage ? mediaRef?.url : undefined,
         photoAlt: fullQuestion,
       })
@@ -743,9 +754,10 @@ export function computeShowScene(input: ShowInput): ShowScene {
         questionId: envelope?.questionId,
         questionStates,
         teams,
+        round: perfectPairRound,
         note,
         questionImage:
-          originalQuestionImages &&
+          (perfectPair || originalQuestionImages) &&
           media.type === "image" &&
           typeof media.url === "string"
             ? media.url

@@ -1,5 +1,7 @@
 import storyMedia from "./story-media.json" with { type: "json" }
 import { openingCoverLayoutSchema } from "./opening-cover-schema"
+import perfectPairAssets from "./perfect-pair-assets.json" with { type: "json" }
+import { PERFECT_PAIR_THEME_VERSION } from "./perfect-pair-theme"
 import celebrationContent from "../show-library/celebration-game-content.json" with { type: "json" }
 import {
   numberQuestCoverArt,
@@ -686,6 +688,35 @@ const celebrationCoverThemes = legacyCelebrations.map((previous) => {
   return showThemeDefinitionSchema.parse(theme)
 })
 
+const perfectPairTheme = (() => {
+  const previous = celebrationCoverThemes.find((theme) => theme.id === "perfect-pair")
+  if (!previous) {
+    throw new Error("Missing Perfect Pair cover theme")
+  }
+
+  const theme = structuredClone(previous)
+  theme.version = PERFECT_PAIR_THEME_VERSION
+  theme.assets.push(...perfectPairAssets.map((asset) => ({
+    ...asset,
+    kind: asset.kind === "video" ? "video" as const : "image" as const,
+    rights: "owner-authorized" as const,
+    preload: "slot" as const,
+  })))
+  const gameplay = "perfect-pair.gameplay-emerald"
+  theme.adapterAssets.questionBackdrop = gameplay
+  theme.adapterAssets.showBackdrop = gameplay
+  for (const [id, slot] of Object.entries(theme.slots)) {
+    if (id === "opening") {
+      continue
+    }
+    for (const variant of slot.variants) {
+      variant.backgroundAssetId = id === "lobby" ? "perfect-pair.join-emerald" : gameplay
+    }
+  }
+
+  return showThemeDefinitionSchema.parse(theme)
+})()
+
 const galleryThemes = styles.map(makeGalleryTheme)
 
 // A new immutable revision updates the cover without rewriting existing pins.
@@ -873,6 +904,7 @@ export const bundledGalleryThemes = Object.freeze([
   worldTheme,
   ...legacyCelebrations,
   ...celebrationCoverThemes,
+  perfectPairTheme,
   storyBuilderTheme,
   storyCoverTheme,
   storyBookTheme,

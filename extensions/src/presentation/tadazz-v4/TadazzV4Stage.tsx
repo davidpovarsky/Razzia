@@ -57,6 +57,7 @@ import { observeQuestionPresentation } from "../question-lead-in"
 import "./source-layout.css"
 import "./tadazz-v4.css"
 import "./full-card-result.css"
+import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import "../perfect-pair-instructions/perfect-pair-scenes.css"
 import celebrationStageCss from "./celebration-stage.css?inline"
 import originalThemeCss from "../original-themes/original-themes.css?inline"
@@ -879,6 +880,7 @@ export const TadazzV4Stage = forwardRef<
             .join(" ")}
           data-book-stage={story ? "true" : undefined}
           data-theme-palette={paletteTheme?.definition.id}
+          data-perfect-pair-theme={isPerfectPairTheme(paletteTheme?.definition) ? "" : undefined}
           data-theme-inheritance={inheritance}
           data-theme-slot={visualSlot}
           data-original-family={originalFamily}

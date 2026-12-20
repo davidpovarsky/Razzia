@@ -1,3 +1,5 @@
+import { PerfectPairScene } from "../perfect-pair-instructions/PerfectPairMotion"
+import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import { RoyalWinnerName } from "../original-themes/RoyalWinnerName"
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import { useOptionalShowTheme } from "../show-themes/context"
@@ -964,6 +966,8 @@ export const TadazzV4StageAdapter = forwardRef<
         reducedMotion={staticFinale}
       />
     ) : null
+  const perfectPair = isPerfectPairTheme(theme?.definition)
+  const perfectPairFinale = scoredFinale && perfectPair
   const openingCover = resolveOpeningCover(theme, {
     backgroundUrl: backdropUrl,
     backgroundFill: backdropFill,
@@ -988,6 +992,16 @@ export const TadazzV4StageAdapter = forwardRef<
         id={theme.definition.id}
         title={screenText.title}
         subtitle={screenText.subtitle}
+      />
+    )
+  } else if (openingCover && perfectPair) {
+    introContent = (
+      <PerfectPairScene
+        clip="opening"
+        title={screenText.title ?? stageLabels.introCaption}
+        subtitle={screenText.subtitle}
+        paused={screenMode !== "intro" || Boolean(livePlayback?.paused)}
+        reducedMotion={reducedMotion}
       />
     )
   } else if (openingCover) {
@@ -1109,10 +1123,10 @@ export const TadazzV4StageAdapter = forwardRef<
               reducedMotion={staticFinale}
             />
           )}
-          {birthdayFinale && winner && (
+          {(birthdayFinale || perfectPairFinale) && winner && (
             <ScoredWinnerStage
               key={winnerSequence}
-              themeId="birthday-spotlight"
+              themeId={theme?.definition.id}
               names={[winner.name]}
               score={stageLabels.points(winner.score)}
               title={screenText.title || stageLabels.champion}
@@ -1122,7 +1136,7 @@ export const TadazzV4StageAdapter = forwardRef<
               testId={null}
             />
           )}
-          {!schoolFiles && !familyMixup && !birthdayFinale && (
+          {!schoolFiles && !familyMixup && !birthdayFinale && !perfectPairFinale && (
             <>
               {guessOffLook && <GuessOffWinnerDecoration />}
               {big12Winner && (

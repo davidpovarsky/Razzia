@@ -1,3 +1,4 @@
+import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import type { CSSProperties } from "react"
 import { AnswerDevice } from "../game-instructions/AnswerDevice"
 import { useTranslation } from "react-i18next"
@@ -64,6 +65,7 @@ export function PerfectPairInstructions({
   const { t, i18n } = useTranslation("extensions")
   const theme = useOptionalShowTheme()
   const visualSlot = useThemeVisualSlot()
+  const refreshed = isPerfectPairTheme(theme?.definition)
   const layout = useNativeStageLayout()
   const assetBaseUrl =
     typeof document === "undefined" ? undefined : document.baseURI
@@ -83,6 +85,7 @@ export function PerfectPairInstructions({
   const titleMinimum = layout.portrait ? Math.max(44, 14 / layout.scale) : 64
   const bodyFont = 'var(--show-theme-font, "Rubik Variable", Rubik, sans-serif)'
   const titleFont =
+    !refreshed &&
     theme?.slots.opening.openingCover?.title.font === "celebration-serif"
       ? 'Georgia, "Times New Roman", serif'
       : bodyFont
@@ -110,6 +113,7 @@ export function PerfectPairInstructions({
       className="pp-instructions"
       data-testid="perfect-pair-instructions"
       data-instructions-layout="three-original-panels"
+      data-instructions-refreshed={refreshed ? "" : undefined}
       data-instructions-portrait={layout.portrait ? "true" : "false"}
       data-native-capability={
         portraitCapable ? "perfect-pair-instructions" : undefined
@@ -131,18 +135,20 @@ export function PerfectPairInstructions({
         />
       )}
       <header className="pp-instructions__header">
-        <div className="pp-instructions__brand-plaque">
-          <span
-            className="pp-instructions__sculpted-frame"
-            aria-hidden="true"
-          />
-          <p
-            className="pp-instructions__brand"
-            style={{ fontFamily: titleFont }}
-          >
-            {t("perfectPairInstructions.brand")}
-          </p>
-        </div>
+        {!refreshed && (
+          <div className="pp-instructions__brand-plaque">
+            <span
+              className="pp-instructions__sculpted-frame"
+              aria-hidden="true"
+            />
+            <p
+              className="pp-instructions__brand"
+              style={{ fontFamily: titleFont }}
+            >
+              {t("perfectPairInstructions.brand")}
+            </p>
+          </div>
+        )}
         <h2
           className="pp-instructions__title"
           data-studio-element="title"
@@ -199,9 +205,11 @@ export function PerfectPairInstructions({
           </li>
         ))}
       </ol>
-      <p className="pp-instructions__poll-note" dir="auto">
-        {t("perfectPairInstructions.polls")}
-      </p>
+      {!refreshed && (
+        <p className="pp-instructions__poll-note" dir="auto">
+          {t("perfectPairInstructions.polls")}
+        </p>
+      )}
     </section>
   )
 }

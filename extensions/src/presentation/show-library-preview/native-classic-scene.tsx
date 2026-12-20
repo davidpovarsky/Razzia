@@ -1,3 +1,4 @@
+import { perfectPairClip } from "../../core/perfect-pair-scene"
 import { useOptionalShowTheme } from "../show-themes/context"
 import { useTranslation } from "react-i18next"
 import type { ReactNode } from "react"
@@ -43,7 +44,10 @@ export function NativeClassicScene({
   const descriptor: SceneDescriptor = scene
   const theme = useOptionalShowTheme()
 
-  if (theme?.definition.id === "birthday-spotlight" && descriptor.birthday) {
+  if (
+    (theme?.definition.id === "birthday-spotlight" && descriptor.birthday) ||
+    (perfectPairClip(theme?.definition, descriptor) && !hasAuthoredCinematicContent(descriptor))
+  ) {
     return (
       <TadazzSceneTitleScreen
         scene={descriptor}

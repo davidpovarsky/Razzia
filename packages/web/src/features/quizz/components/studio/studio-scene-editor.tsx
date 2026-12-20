@@ -1,3 +1,4 @@
+import { PerfectPairSceneFields } from "./perfect-pair-scene-fields"
 import { BirthdaySceneFields } from "./birthday-scene-fields"
 import { buildStudioScenePreviewContext } from "./studio-scene-preview-model"
 import {
@@ -1217,7 +1218,7 @@ export const StudioSceneEditor = () => {
       {!usesNativeOpeningPreset &&
         ("subtitle" in scene ||
           scene.kind === "transition" ||
-          birthdayOpening) && (
+          birthdayOpening || scene.kind === "opening") && (
           <div
             className="flex flex-col gap-1.5"
             data-studio-edit-target="subtitle"
@@ -1263,7 +1264,7 @@ export const StudioSceneEditor = () => {
               }
               value={subtitleOrDesc}
               onChange={(e) => {
-                if ("subtitle" in scene || birthdayOpening) {
+                if ("subtitle" in scene || scene.kind === "opening") {
                   updateSceneConfig(sceneId, {
                     subtitle: e.target.value,
                   })
@@ -1283,6 +1284,7 @@ export const StudioSceneEditor = () => {
         )}
 
       <BirthdaySceneFields key={scene.id} scene={scene} />
+      <PerfectPairSceneFields key={`perfect-pair:${scene.id}`} scene={scene} />
 
       {/* Duration */}
       {isCountdown ? (

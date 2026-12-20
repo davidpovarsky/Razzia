@@ -1,3 +1,5 @@
+import { hasPerfectPairPodium, PerfectPairPodium } from "../perfect-pair-instructions/PerfectPairMotion"
+import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import { BirthdayMotionLayer } from "../celebrations/BirthdayMotion"
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { QuestBlocks } from "./CatalogueStageArt"
@@ -787,10 +789,23 @@ export function QuestionImageV4({
 export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
   const tx = labelsFor(data)
   const layout = useNativeStageLayout()
-  const themeId = useOptionalShowTheme()?.definition.id
+  const definition = useOptionalShowTheme()?.definition
+  const themeId = definition?.id
+  const perfectPair = isPerfectPairTheme(definition)
   const big12 = themeId === "the-big-12"
   const birthday = themeId === "birthday-spotlight"
   const allTeams = data.teams ?? []
+  if (perfectPair && !layout.portrait && data.revealFromRank === 3 && hasPerfectPairPodium(allTeams)) {
+    return (
+      <PerfectPairPodium
+        teams={allTeams}
+        paused={data.scenePaused}
+        title={data.title || tx.leaderboard}
+        points={tx.points}
+      />
+    )
+  }
+
   const birthdayPodium =
     birthday &&
     data.revealFromRank === 3 &&
@@ -831,7 +846,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       <div className="leader-board">
         {visibleTeams.map((team, i) => {
           const rank = rankOffset + i + 1
-          const place = birthday
+          const place = birthday || perfectPair
             ? allTeams.findIndex(
                 (candidate) => candidate.score === team.score,
               ) + 1
@@ -858,7 +873,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
               >
                 {team.icon || team.name[0] || ""}
               </div>
-              {big12 || birthday ? (
+              {big12 || birthday || perfectPair ? (
                 <StageFitText
                   as="div"
                   className="team-name tz-team-name"

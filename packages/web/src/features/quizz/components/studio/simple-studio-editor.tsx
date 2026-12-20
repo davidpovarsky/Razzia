@@ -1,3 +1,4 @@
+import { PerfectPairSceneFields } from "./perfect-pair-scene-fields"
 import { BirthdaySceneFields } from "./birthday-scene-fields"
 import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import {
@@ -312,6 +313,7 @@ function SimpleSceneFields({ scene }: { scene: SceneConfig }) {
         </label>
       )}
       <BirthdaySceneFields key={scene.id} scene={scene} />
+      <PerfectPairSceneFields key={`perfect-pair:${scene.id}`} scene={scene} />
       <label className="studio-simple-field studio-simple-duration">
         <span>{label("Duration", "משך")}</span>
         <span className="studio-simple-number">

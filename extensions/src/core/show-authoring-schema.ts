@@ -6,6 +6,7 @@ import {
   scopedThemeOverridesSchema,
   sequenceThemeAssignmentSchema,
 } from "./show-themes/selection"
+import { perfectPairTransitionSchema } from "./perfect-pair-scene"
 import { z } from "zod"
 import { gamePosterUrlSchema } from "./game-poster"
 import {
@@ -255,6 +256,7 @@ export const authoredTransitionCardSchema = z
     title: z.string().max(120).optional(),
     description: z.string().max(500).optional(),
     birthday: birthdayTransitionSchema.optional(),
+    perfectPair: perfectPairTransitionSchema.optional(),
     round: z.number().int().min(1).max(10).optional(),
     durationMs: z.number().int().min(500).max(60000).default(5000),
     advance: z.enum(SCENE_ADVANCE_MODES).default("auto"),

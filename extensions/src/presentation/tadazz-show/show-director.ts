@@ -439,6 +439,9 @@ function planScene(
   stage: StageSnapshot,
 ): StageStep[] {
   const { scene, activeSceneData } = next
+  if (scene.kind === "transition" && scene.perfectPair) {
+    return [{ op: "custom" }]
+  }
   if (
     scene.birthday &&
     (scene.kind === "opening" || scene.kind === "transition")
@@ -662,6 +665,9 @@ function planScene(
           {
             op: "showFinale",
             winner: topWinner(activeSceneData.leaderboard.entries),
+            ...(scene.title || scene.subtitle
+              ? { text: { title: scene.title, subtitle: scene.subtitle } }
+              : {}),
           },
         ]
       }

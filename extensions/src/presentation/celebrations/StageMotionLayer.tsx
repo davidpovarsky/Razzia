@@ -12,6 +12,7 @@ export function StageMotionLayer({
   className,
   loop = false,
   closingPrelude = false,
+  holdPoster = false,
   clip,
   birthdayClip,
   paused = false,
@@ -26,6 +27,7 @@ export function StageMotionLayer({
   className?: string
   loop?: boolean
   closingPrelude?: boolean
+  holdPoster?: boolean
   clip?: string
   birthdayClip?: string
   paused?: boolean
@@ -180,6 +182,7 @@ export function StageMotionLayer({
             setReady(true)
             onSweep?.(true)
           }}
+          onEnded={holdPoster ? () => setReady(false) : undefined}
           onError={() => {
             onSweep?.(false)
             setFailed(true)

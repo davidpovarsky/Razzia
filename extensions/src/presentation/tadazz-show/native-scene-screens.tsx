@@ -1,3 +1,5 @@
+import { PerfectPairScene } from "../perfect-pair-instructions/PerfectPairMotion"
+import { perfectPairClip } from "../../core/perfect-pair-scene"
 import { BirthdayScene } from "../celebrations/BirthdayMotion"
 // oxlint-disable typescript/no-unnecessary-condition -- Native recap snapshots may have empty option arrays; preserve existing runtime guards.
 import { CatalogueOpening, QuestBlocks } from "../tadazz-v4/CatalogueStageArt"
@@ -465,6 +467,23 @@ export function TadazzSceneTitleScreen({
         id={theme.definition.id}
         title={scene.title}
         subtitle={scene.subtitle ?? scene.description}
+      />
+    )
+  }
+
+  const perfectPair = perfectPairClip(theme?.definition, scene)
+  if (perfectPair && (perfectPair !== "opening" || cover)) {
+    return (
+      <PerfectPairScene
+        key={scene.id}
+        clip={perfectPair}
+        title={scene.title}
+        subtitle={scene.subtitle ?? scene.description}
+        names={scene.perfectPair?.kind === "tribute" ? scene.perfectPair.names : undefined}
+        imageUrl={scene.perfectPair?.kind === "tribute" ? scene.perfectPair.imageUrl : undefined}
+        elapsedMs={elapsedMs}
+        paused={paused}
+        reducedMotion={reducedMotion}
       />
     )
   }

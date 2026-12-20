@@ -63,7 +63,7 @@ describe("approved image-based theme revisions", () => {
       ].sort(),
     )
     expect(showThemeRegistry.list()).toHaveLength(
-      41 + 2 * celebrationGames.length,
+      42 + 2 * celebrationGames.length,
     )
     expect(
       showThemeRegistry
@@ -78,6 +78,7 @@ describe("approved image-based theme revisions", () => {
       "time-travellers@1.1.0",
       "around-the-world@1.1.0",
       ...celebrationGames.map((game) => `${game.id}@1.1.0`),
+      "perfect-pair@1.2.0",
       "story-builder@1.1.0",
       "story-builder@1.2.0",
       "story-builder@1.3.0",
@@ -95,7 +96,7 @@ describe("approved image-based theme revisions", () => {
       "school-files",
       "time-travellers",
       "around-the-world",
-      ...celebrationGames.map((game) => game.id),
+      ...celebrationGames.filter((game) => game.id !== "perfect-pair").map((game) => game.id),
       ...families,
     ])
     expect(showThemeRegistry.get("crystal-future", "1.1.0")).toBeUndefined()

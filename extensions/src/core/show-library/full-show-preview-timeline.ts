@@ -1,3 +1,4 @@
+import { isPerfectPairSceneEnabled } from "../perfect-pair-scene"
 import { isBirthdaySceneEnabled } from "../birthday-scene"
 import { QUESTION_LEAD_IN_MS } from "@razzia/common/constants"
 import { tadaShowV1Schema } from "../show-authoring-schema"
@@ -31,7 +32,7 @@ export function compileFullShowPreviewTimeline(input: unknown) {
   const show = tadaShowV1Schema.parse(input)
   const chapters: AuthoredPreviewChapter[] = []
   show.cards.forEach((card, cardIndex) => {
-    if (!isBirthdaySceneEnabled(card)) {
+    if (!isBirthdaySceneEnabled(card) || !isPerfectPairSceneEnabled(card)) {
       return
     }
 
