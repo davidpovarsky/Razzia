@@ -1,3 +1,4 @@
+import { supportsSceneSubtitle } from "./studio-element-model"
 import { buildStudioScenePreviewContext } from "./studio-scene-preview-model"
 import {
   overlayOpacityFromPercent,
@@ -640,6 +641,7 @@ export const StudioSceneEditor = () => {
       ),
     },
   ]
+  const subtitleLimit = scene.kind === "answerRecap" ? 300 : 200
   let subtitleOrDesc = ""
 
   if ("subtitle" in scene && typeof scene.subtitle === "string") {
@@ -1175,21 +1177,22 @@ export const StudioSceneEditor = () => {
 
       {/* Subtitle / Description */}
       {!usesNativeOpeningPreset &&
-        ("subtitle" in scene || "description" in scene) && (
+        (supportsSceneSubtitle(scene) || scene.kind === "transition") && (
           <div className="flex flex-col gap-1.5">
             <label className="text-foreground text-xs font-bold">
-              {"subtitle" in scene
+              {supportsSceneSubtitle(scene)
                 ? t("extensions:studio.scene.subtitleLabel", "Subtitle")
                 : t("extensions:studio.scene.descriptionLabel", "Description")}
             </label>
             <Input
               value={subtitleOrDesc}
+              maxLength={scene.kind === "transition" ? 500 : subtitleLimit}
               onChange={(e) => {
-                if ("subtitle" in scene) {
+                if (supportsSceneSubtitle(scene)) {
                   updateSceneConfig(sceneId, {
                     subtitle: e.target.value,
                   })
-                } else if ("description" in scene) {
+                } else if (scene.kind === "transition") {
                   updateSceneConfig(sceneId, {
                     description: e.target.value,
                   })

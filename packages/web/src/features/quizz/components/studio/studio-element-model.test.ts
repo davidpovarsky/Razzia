@@ -53,6 +53,41 @@ function fixture(): StudioSnapshot {
 }
 
 describe("authored Studio element transactions", () => {
+  it("creates omitted text on imported animation and transition cards", () => {
+    const snapshot = fixture()
+
+    if (snapshot.extras.schemaVersion !== 2) {
+      throw Error("fixture")
+    }
+
+    const { scenes, timeline } = snapshot.extras
+    snapshot.selectedTimelineId = sceneId
+    const base = { id: sceneId, advance: "auto" as const, durationMs: 3000 }
+    scenes[sceneId] = { ...base, kind: "animation", preset: "spotlight" }
+    timeline.push({ id: sceneId, sceneId, kind: "animation" })
+    expect(studioElementField(snapshot, "subtitle")).toMatchObject({
+      value: "",
+      maxLength: 200,
+    })
+    expect(setStudioElementValue(snapshot, "title", "Intro")).toBe(true)
+    expect(setStudioElementValue(snapshot, "subtitle", "סבב ראשון")).toBe(true)
+    expect(scenes[sceneId]).toMatchObject({
+      title: "Intro",
+      subtitle: "סבב ראשון",
+    })
+    expect(setStudioElementValue(snapshot, "subtitle", "x".repeat(201))).toBe(
+      false,
+    )
+    scenes[sceneId] = { ...base, kind: "transition" }
+    timeline.pop()
+    timeline.push({ id: sceneId, sceneId, kind: "transition" })
+    expect(setStudioElementValue(snapshot, "subtitle", "Between rounds")).toBe(
+      true,
+    )
+    expect(scenes[sceneId]).toMatchObject({ description: "Between rounds" })
+    expect(scenes[sceneId]).not.toHaveProperty("subtitle")
+    expect(isStudioSnapshot(snapshot)).toBe(true)
+  })
   it("updates the configured duration and restores it through shared undo/redo", () => {
     const before = fixture(),
       after = structuredClone(before)

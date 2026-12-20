@@ -14,8 +14,21 @@ import {
   resolveSequenceTheme,
   type ThemeElementStyle,
   type QuizExtrasV2,
+  type SceneConfig,
 } from "@razzia/extensions/core"
 import type { StudioSnapshot } from "./studio-snapshot"
+
+// Imported scenes can omit optional text until its first edit.
+export function supportsSceneSubtitle(
+  scene: SceneConfig,
+): scene is Extract<
+  SceneConfig,
+  { kind: "opening" | "closing" | "animation" | "media" | "answerRecap" }
+> {
+  return ["opening", "closing", "animation", "media", "answerRecap"].includes(
+    scene.kind,
+  )
+}
 
 export interface StudioElementField {
   type: "text" | "number" | "url"
@@ -85,11 +98,11 @@ export function studioElementField(
   }
 
   if (scene) {
-    if (id === "title" && "title" in scene) {
+    if (id === "title") {
       return { type: "text", value: scene.title ?? "", maxLength: 120 }
     }
 
-    if (id === "subtitle" && "subtitle" in scene) {
+    if (id === "subtitle" && supportsSceneSubtitle(scene)) {
       return {
         type: "text",
         value: scene.subtitle ?? "",
@@ -97,7 +110,7 @@ export function studioElementField(
       }
     }
 
-    if (id === "subtitle" && "description" in scene) {
+    if (id === "subtitle" && scene.kind === "transition") {
       return { type: "text", value: scene.description ?? "", maxLength: 500 }
     }
 
@@ -208,11 +221,11 @@ export function setStudioElementValue(
       question.answers[Number(answer[1])] = value
     }
   } else if (scene) {
-    if (id === "title" && "title" in scene) {
+    if (id === "title") {
       scene.title = value
-    } else if (id === "subtitle" && "subtitle" in scene) {
+    } else if (id === "subtitle" && supportsSceneSubtitle(scene)) {
       scene.subtitle = value
-    } else if (id === "subtitle" && "description" in scene) {
+    } else if (id === "subtitle" && scene.kind === "transition") {
       scene.description = value
     } else {
       return false

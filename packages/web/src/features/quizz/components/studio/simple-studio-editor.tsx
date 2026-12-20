@@ -1,3 +1,4 @@
+import { supportsSceneSubtitle } from "./studio-element-model"
 import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import {
   DndContext,
@@ -260,10 +261,7 @@ function SimpleSceneFields({ scene }: { scene: SceneConfig }) {
           }
         />
       </label>
-      {("subtitle" in scene ||
-        ["opening", "closing", "animation", "media", "answerRecap"].includes(
-          scene.kind,
-        )) && (
+      {supportsSceneSubtitle(scene) && (
         <label className="studio-simple-field">
           <span>{label("Subtitle", "כותרת משנה")}</span>
           <textarea
@@ -271,7 +269,7 @@ function SimpleSceneFields({ scene }: { scene: SceneConfig }) {
             rows={2}
             maxLength={scene.kind === "answerRecap" ? 300 : 200}
             data-testid="simple-scene-subtitle"
-            value={"subtitle" in scene ? (scene.subtitle ?? "") : ""}
+            value={scene.subtitle ?? ""}
             onChange={(event) =>
               updateSceneConfig(scene.id, { subtitle: event.target.value })
             }
