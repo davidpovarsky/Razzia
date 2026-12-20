@@ -205,7 +205,7 @@ test("Staff template: real review, cancellation, native build, private install a
         true,
       )
       expect(receipt.manifest.contents.at(0)?.themeRef).toBe(
-        "staff-party-original@1.1.0",
+        "staff-party-original@1.2.0",
       )
       await expect(load).toBeEnabled()
       await expect(load).toHaveText(copy.again)
@@ -316,7 +316,7 @@ test("Staff template: real review, cancellation, native build, private install a
     const theme = context.definitions.find(
       (definition) =>
         definition.id === "staff-party-original" &&
-        definition.version === "1.1.0",
+        definition.version === "1.2.0",
     )
     expect(theme?.kind).toBe("sandboxed-react")
     const runtimeUrl = context.runtimeUrls["staff-party-original"]
@@ -368,7 +368,7 @@ test("Staff template: real review, cancellation, native build, private install a
     await seekChapter(slider, votingIndex)
     const runtime = preview.frameLocator("iframe")
     await expect(
-      runtime.locator('[data-staff-party-version="1.1.0"]'),
+      runtime.locator('[data-staff-party-version="1.2.0"]'),
     ).toBeVisible()
     await expect(
       runtime.locator('[data-staff-party-scene="question"]'),
@@ -471,7 +471,7 @@ test("Staff template: real review, cancellation, native build, private install a
       .parse(await themesHttp.json())
     expect(themes.available).toContainEqual({
       id: "staff-party-original",
-      version: "1.1.0",
+      version: "1.2.0",
     })
     await expect(page.getByTestId("package-open-games")).toHaveAttribute(
       "href",
@@ -497,7 +497,7 @@ test("Staff template: real review, cancellation, native build, private install a
     expect(before.extras.authoring?.showNote).toBe(original.note)
     expect(before.extras.defaults.showTheme).toEqual({
       id: "staff-party-original",
-      version: "1.1.0",
+      version: "1.2.0",
       overrides: {},
     })
     const opening = Object.entries(before.extras.scenes).find(
