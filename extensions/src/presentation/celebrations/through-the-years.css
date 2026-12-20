@@ -180,10 +180,10 @@
 
 .tzv4-stage[data-native-layout="portrait"][data-through-the-years]
   .countdown-floater {
-  top: 23px;
-  right: 24px;
-  width: 200px;
-  height: 220px;
+  top: 12px;
+  right: 42px;
+  width: 192px;
+  height: 198px;
 }
 
 .tzv4-stage[data-through-the-years] .countdown-floater::before,
@@ -459,7 +459,7 @@
     [data-native-layout="portrait"]
   )
   .q-frame {
-  left: 98px;
+  left: 132px;
   right: 352px;
   width: auto;
 }
@@ -615,7 +615,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  clip-path: polygon(0 0, 86% 0, 86% 19%, 27% 19%, 27% 100%, 0 100%);
+  mask-image: linear-gradient(90deg, #000 0 26%, transparent 32%);
   pointer-events: none;
 }
 
@@ -650,11 +650,16 @@
   border: 4px solid #ae7833;
 }
 
-.tzv4-stage[data-through-the-years] [data-years-leaderboard]
-  .team-score small {
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  [data-years-leaderboard] .team-score,
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  [data-years-leaderboard] .team-score :is(.tz-rolling-score, small) {
+  color: #342126 !important;
   background: transparent;
   box-shadow: none;
-  text-shadow: none;
+  filter: none;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none !important;
 }
 
 .tzv4-stage[data-theme-palette][data-through-the-years] [data-years-lobby]
@@ -764,4 +769,158 @@
 .tzv4-stage[data-native-layout="portrait"][data-through-the-years]
   [data-years-roster] {
   color: #fff2de;
+}
+
+/* The inherited landscape photo preset is taller than a 2×2 answer slot.
+   Keep its photo and native caption together and leave a result label band. */
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  :is(.answers[data-count="4"], .photo-options[data-count="4"])
+  > .choice-slot[data-answer-layout] {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .choice-slot[data-answer-layout="image"] .answer-card {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  background: transparent
+    url("/tadazz-show/celebrations/through-the-years/1.2.0/art/paper-card.png")
+    center / 100% 100% no-repeat !important;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .choice-slot[data-answer-layout="image"] .answer-figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+  height: 100%;
+  padding: 30px 104px 34px;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .choice-slot[data-answer-layout="image"] .answer-figure:has(.answer-title) {
+  grid-template-rows: minmax(0, 1fr) minmax(45px, 27%);
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .choice-slot[data-answer-layout="image"][data-result-visible="true"] .answer-figure {
+  padding-bottom: 61px;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .choice-slot[data-answer-layout="image"] :is(.tz-photo-frame, .answer-image, .answer-title) {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout="image"] .answer-image {
+  object-fit: contain;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout] .answer-index {
+  color: #342126 !important;
+  opacity: 1;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  [data-full-card-result-fill] {
+  mask: url("/tadazz-show/celebrations/through-the-years/1.2.0/art/paper-card.png")
+    center / 100% 100% no-repeat;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years] .stage-round-pill {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-shadow: none;
+  font-family: var(--show-theme-font);
+  color: var(--years-ink);
+}
+
+.tzv4-stage[data-through-the-years][data-theme-slot="lobby"] .stage-bg {
+  filter: none;
+  opacity: 1;
+  transform: none;
+}
+
+.tzv4-stage[data-through-the-years][data-theme-slot="lobby"] .veil {
+  display: none;
+}
+
+.tzv4-stage[data-through-the-years] [data-years-lobby]
+  [data-phone-unavailable] .tdz-join-phone {
+  font-size: clamp(21px, 2.5cqw, 52px);
+  font-weight: 600;
+}
+
+.tzv4-stage[data-through-the-years] [data-years-lobby] .tdz-join-label {
+  color: #fff2de;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-through-the-years]:not([data-native-layout="portrait"]):not(
+    :has(.stage-bg[style*="join-20261220.png"])
+  )
+  [data-years-roster] {
+  border-radius: 10px;
+  padding: 16px 20px;
+  background: #f1dab4;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette][data-through-the-years]
+  .stage-round-pill {
+  right: 258px;
+  overflow-wrap: anywhere;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout="image"] .answer-card {
+  background: transparent
+    url("/tadazz-show/celebrations/through-the-years/1.2.0/art/paper-card.png")
+    center / 100% 100% no-repeat !important;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout="image"] .answer-index {
+  position: absolute;
+  inset: 4px auto auto 10px !important;
+  width: calc(27px / var(--scale));
+  height: calc(36px / var(--scale));
+  padding: 0 0 calc(5px / var(--scale));
+  background: transparent
+    url("/tadazz-show/celebrations/through-the-years/1.2.0/art/number-tag.png")
+    center / contain no-repeat !important;
+  font-size: calc(16px / var(--scale));
+  z-index: 6;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout="image"] .answer-figure {
+  padding-inline: 13%;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout="image"][data-result-visible="true"] .answer-figure {
+  padding-block-end: 15%;
 }

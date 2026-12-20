@@ -166,5 +166,33 @@
     "kind": "image",
     "sha256": "c135ba96c57be0d950860b741dd975ec5b1015d6dfe66d1772fa9a9866cb0507",
     "bytes": 2663276
+  },
+  {
+    "id": "through-the-years.anniversary.vintage-sewing-machine",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/vintage-sewing-machine.webp",
+    "kind": "image",
+    "sha256": "06950a33e0d75ed2c04f766ae95da79acc73f774b325239383c2b8541c0de64a",
+    "bytes": 80568
+  },
+  {
+    "id": "through-the-years.anniversary.vintage-rotary-telephone",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/vintage-rotary-telephone.webp",
+    "kind": "image",
+    "sha256": "1cfb4fc21d73368a67c645e2b5af9008a01c03b4be49a90349b13eab37a91736",
+    "bytes": 83794
+  },
+  {
+    "id": "through-the-years.anniversary.vintage-radio",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/vintage-radio.webp",
+    "kind": "image",
+    "sha256": "3bf0333a669ed101a625ca6e0dc81631607f9458185f6b89f3fdca83b2138386",
+    "bytes": 107574
+  },
+  {
+    "id": "through-the-years.anniversary.vintage-washing-machine",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/vintage-washing-machine.webp",
+    "kind": "image",
+    "sha256": "80cd628fc19ce48dcdf14d2315735108274edc1b2349cf18f70fd509c2132f02",
+    "bytes": 63698
   }
 ]
