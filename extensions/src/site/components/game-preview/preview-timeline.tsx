@@ -91,13 +91,18 @@ export function PreviewTimeline({
     canSeekChapter(session, chapter) ? [{ chapter, index }] : [],
   )
   const phaseLabel: Record<string, string> = {
-    question: "Question",
-    answerCards: "Answers",
-    voting: "Voting",
-    voteLocked: "Voting closed",
-    results: "Results",
-    leaderboard: "Leaderboard",
-    platformClosing: "Outro",
+    opening: text("phaseOpening"),
+    question: text("phaseQuestion"),
+    answerCards: text("phaseAnswerCards"),
+    voting: text("phaseVoting"),
+    voteLocked: text("phaseVoteLocked"),
+    results: text("phaseResults"),
+    leaderboard: text("phaseLeaderboard"),
+    interimResults: text("phaseInterimResults"),
+    transition: text("phaseTransition"),
+    closing: text("phaseClosing"),
+    platformClosing: text("phasePlatformClosing"),
+    instructions: text("phaseInstructions"),
   }
 
   return (
@@ -111,9 +116,12 @@ export function PreviewTimeline({
           value={inputIndex}
           onChange={(event) => seek(Number(event.currentTarget.value), true)}
         >
-
           {slides.map((entry, position) => (
-            <option key={entry.chapter.id} value={entry.index}>
+            <option
+              key={entry.chapter.id}
+              value={entry.index}
+              data-phase={entry.chapter.phase}
+            >
               {position + 1}. {entry.chapter.title}
               {phaseLabel[entry.chapter.phase]
                 ? ` · ${phaseLabel[entry.chapter.phase]}`

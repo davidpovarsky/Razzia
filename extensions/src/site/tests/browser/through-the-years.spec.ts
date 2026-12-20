@@ -29,7 +29,7 @@ test("Through the Years retains its opening cover and plays a themed round", asy
   page,
 }) => {
   const { viewer, picker, playback } = await openPreview(page)
-  await chooseChapter(picker, /^1\. Through the Years$/u)
+  await chooseChapter(picker, /^1\. Through the Years · Opening$/u)
   const cover = viewer
     .locator('[data-preview-ready="true"][data-preview-phase="opening"]')
     .getByTestId("tadazz-custom-screen")
@@ -41,7 +41,7 @@ test("Through the Years retains its opening cover and plays a themed round", asy
     "Through the Years",
   )
 
-  await chooseChapter(picker, /Where It All Began$/u)
+  await chooseChapter(picker, /Where It All Began · Transition$/u)
   const round = viewer
     .locator('[data-through-years-clip="round"]')
     .filter({ visible: true })
@@ -70,7 +70,7 @@ test("Through the Years keeps the authored mobile cover and uses reduced-motion 
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: "reduce" })
   const { viewer, picker } = await openPreview(page)
-  await chooseChapter(picker, /^1\. Through the Years$/u)
+  await chooseChapter(picker, /^1\. Through the Years · Opening$/u)
   const cover = viewer
     .locator('[data-preview-ready="true"][data-preview-phase="opening"]')
     .getByTestId("tadazz-custom-screen")
@@ -84,7 +84,7 @@ test("Through the Years keeps the authored mobile cover and uses reduced-motion 
     .poll(async () => (await cover.boundingBox())?.height ?? 0)
     .toBeGreaterThan(70)
 
-  await chooseChapter(picker, /Where It All Began$/u)
+  await chooseChapter(picker, /Where It All Began · Transition$/u)
   const round = viewer
     .locator('[data-through-years-clip="round"]')
     .filter({ visible: true })
