@@ -14,6 +14,19 @@ if (!source || !deps || !evidence) {
   throw new Error("Explicit isolated source/deps/evidence required")
 }
 
+// Calling builder.resolve inside the candidate tree re-enters the same resolver.
+const dependencyPath = path.relative(
+  await fs.realpath(source),
+  await fs.realpath(deps),
+)
+if (
+  dependencyPath !== ".." &&
+  !dependencyPath.startsWith(`..${path.sep}`) &&
+  !path.isAbsolute(dependencyPath)
+) {
+  throw new Error("Use a dependency workspace outside the candidate source tree")
+}
+
 const require = createRequire(path.join(deps, "extensions/package.json"))
 const { build } = require("esbuild")
 const dotLottieEntry = createRequire(
