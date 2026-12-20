@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { PLATFORM_CURTAIN_DURATION_MS } from "../../core/platform-opening"
 import { normalizeApplicationPreviewDraft } from "../../core/show-library/application-preview-input"
 import { resolveApplicationPreviewPlan } from "../../core/show-library/application-preview-resolve"
 import { authoredFixture } from "../../core/show-library/preview-fixtures"
@@ -102,7 +103,7 @@ describe("published gallery playback through presenter-controlled milestones", (
     expect(phase()).toBe("results")
     await vi.advanceTimersByTimeAsync(5_000)
     expect(session.snapshot().chapterId).toBe("question-2:question")
-    await vi.advanceTimersByTimeAsync(27_000)
+    await vi.advanceTimersByTimeAsync(27_000 + PLATFORM_CURTAIN_DURATION_MS)
     expect(session.snapshot()).toMatchObject({
       ended: true,
       clock: { paused: true },
@@ -122,6 +123,29 @@ describe("published gallery playback through presenter-controlled milestones", (
     )
     expect(vi.getTimerCount()).toBe(0)
   })
+
+  it.each([true, false])(
+    "jumps to the held branded screen and can leave or replay it (published=%s)",
+    async (published) => {
+      const { session, frames } = fixture(published, true)
+      const signal = new AbortController().signal
+      await session.mount({} as HTMLElement, { muted: true })
+      await session.play(signal)
+      await session.seekChapter("tadazz:platformClosing", signal)
+      expect(session.snapshot()).toMatchObject({
+        chapterId: "tadazz:platformClosing",
+        ended: true,
+        clock: { paused: true, elapsedMs: PLATFORM_CURTAIN_DURATION_MS },
+      })
+      expect(frames.at(-1)?.platformClosing).toBe("active")
+      expect(vi.getTimerCount()).toBe(0)
+      await session.seekChapter("question-1:results", signal)
+      expect(frames.at(-1)?.platformClosing).toBeUndefined()
+      expect(session.snapshot().chapterId).toBe("question-1:results")
+      await session.replay(signal)
+      expect(session.snapshot().chapterId).toBe("intro:transition")
+    },
+  )
 
   it.each([true, false])(
     "keeps the complete result reveal before automatic advance (published=%s)",
@@ -172,7 +196,7 @@ describe("published gallery playback through presenter-controlled milestones", (
     expect(phase()).toBe("results")
     await vi.advanceTimersByTimeAsync(5_000)
     expect(session.snapshot().chapterId).toBe("question-2:question")
-    await vi.advanceTimersByTimeAsync(28_500)
+    await vi.advanceTimersByTimeAsync(28_500 + PLATFORM_CURTAIN_DURATION_MS)
     expect(session.snapshot()).toMatchObject({
       ended: true,
       clock: { paused: true },

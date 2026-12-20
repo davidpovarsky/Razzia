@@ -71,6 +71,14 @@ export function collectEditorMediaUrls(
           urls.add(scene.mediaUrl)
         }
 
+        if (
+          scene.kind === "transition" &&
+          scene.birthday?.kind === "tribute" &&
+          scene.birthday.imageUrl
+        ) {
+          urls.add(scene.birthday.imageUrl)
+        }
+
         if (scene.background?.url) {
           urls.add(scene.background.url)
         }

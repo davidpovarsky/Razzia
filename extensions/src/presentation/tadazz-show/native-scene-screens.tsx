@@ -1,3 +1,4 @@
+import { BirthdayScene } from "../celebrations/BirthdayMotion"
 // oxlint-disable typescript/no-unnecessary-condition -- Native recap snapshots may have empty option arrays; preserve existing runtime guards.
 import { CatalogueOpening, QuestBlocks } from "../tadazz-v4/CatalogueStageArt"
 import { useEffect, useState, type ReactNode, type CSSProperties } from "react"
@@ -402,7 +403,17 @@ export function TadazzRecapScreen({
   )
 }
 
-export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
+export function TadazzSceneTitleScreen({
+  scene,
+  elapsedMs,
+  paused,
+  reducedMotion,
+}: {
+  scene: SceneDescriptor
+  elapsedMs?: number
+  paused?: boolean
+  reducedMotion?: boolean
+}) {
   const theme = useOptionalShowTheme()
   const boundedArtwork = useThemeEditableElement("theme:interim-art")
   const layeredArtwork = useThemeEditableElement("theme:interim-layer")
@@ -423,6 +434,22 @@ export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
           hasAuthoredMedia: hasAuthoredCinematicContent(scene),
         })
       : undefined
+
+  if (
+    theme?.definition.id === "birthday-spotlight" &&
+    scene.birthday &&
+    (scene.kind === "opening" || scene.kind === "transition")
+  ) {
+    return (
+      <BirthdayScene
+        key={scene.id}
+        scene={scene}
+        elapsedMs={elapsedMs}
+        paused={paused}
+        reducedMotion={reducedMotion}
+      />
+    )
+  }
 
   if (
     scene.kind === "opening" &&

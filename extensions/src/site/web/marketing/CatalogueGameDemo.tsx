@@ -1,4 +1,6 @@
 import { celebrationGame } from "../../../core/show-library/celebration-games"
+import { PlatformClosingPlayback } from "../../../presentation/platform-closing"
+import { isAuthoredTadazzOutro } from "../../../core/platform-opening"
 import { resolveOpeningCover } from "../../../core/show-themes/opening-cover"
 import { OpeningCover } from "../../../presentation/show-themes/OpeningCover"
 import { hasAuthoredCinematicContent } from "../../../presentation/tadazz-show/show-director"
@@ -152,6 +154,7 @@ function CataloguePlayer({
   const [leadIn] = useState(() => createQuestionLeadIn())
   const phaseRef = useRef<Phase>("intro")
   const [phase, setPhase] = useState<Phase>("intro")
+  const [closingStartedAt, setClosingStartedAt] = useState<number | null>(null)
   const [index, setIndex] = useState(0)
   const [sceneOffset, setSceneOffset] = useState(-1)
   const [votes, setVotes] = useState<Partial<Record<number, number>>>({})
@@ -356,10 +359,18 @@ function CataloguePlayer({
     0,
   )
   const transition = (next: Phase) => {
+    const previous = phaseRef.current
     phaseRef.current = next
 
     if (mounted.current) {
       setPhase(next)
+      if (previous !== next) {
+        setClosingStartedAt(
+          next === "finish" && !isAuthoredTadazzOutro(show.cards.at(-1))
+            ? Date.now()
+            : null,
+        )
+      }
     }
   }
   const run = (action: () => Promise<void>) => {
@@ -999,7 +1010,6 @@ function CataloguePlayer({
         aria-label={t(demo.metadata.title)}
         style={showThemeStyle(theme)}
       >
-        {audioPlayer}
         <style>{nativeStageCss}</style>
         <GameViewer
           onClose={onClose}
@@ -1139,125 +1149,131 @@ function CataloguePlayer({
             dir="ltr"
             aria-hidden={showMobileQuestion || showMobileRecap || undefined}
           >
-            <TadazzV4StageAdapter
-              ref={stage}
-              customScreen={
-                openingScreen ??
-                (() => {
-                  if (
-                    familyDemo &&
-                    currentAuthoredScene &&
-                    ["opening", "transition", "closing"].includes(
-                      currentAuthoredScene.kind,
-                    )
-                  ) {
-                    return (
-                      <FamilyMixupEvent
-                        scene={{
-                          ...currentAuthoredScene,
-                          id: currentAuthoredScene.key,
-                        }}
-                      />
-                    )
-                  }
-
-                  if (
-                    celebration &&
-                    currentAuthoredScene &&
-                    (currentAuthoredScene.kind === "opening" ||
-                      currentAuthoredScene.kind === "transition" ||
-                      currentAuthoredScene.kind === "closing")
-                  ) {
-                    return (
-                      <section
-                        className="celebration-stage-title"
-                        aria-label={currentAuthoredScene.title}
-                      >
-                        <h2 data-studio-element="title">
-                          {currentAuthoredScene.title}
-                        </h2>
-                        <p data-studio-element="subtitle">
-                          {currentAuthoredScene.kind === "transition"
-                            ? currentAuthoredScene.description
-                            : currentAuthoredScene.subtitle}
-                        </p>
-                      </section>
-                    )
-                  }
-
-                  return familyMedia ? <div /> : undefined
-                })()
-              }
-              overlay={
-                familyMedia ? (
-                  <div
-                    key={`${familyMedia.key}:${authoredEpoch}`}
-                    className="tz-scene-media"
-                    style={{ zIndex: 20 }}
-                    data-testid="catalogue-authored-media"
-                    data-media-state={mediaProblem ? "error" : "playing"}
-                    onErrorCapture={() =>
-                      failAuthoredMedia(familyMedia.key, authoredEpoch)
-                    }
-                    onLoadCapture={() => setMediaReady(true)}
-                    onCanPlayCapture={() => setMediaReady(true)}
-                  >
-                    <CinematicLayerStack
-                      sceneId={familyMedia.key}
-                      sceneKind="media"
-                      epoch={authoredEpoch}
-                      mediaUrl={familyMedia.mediaUrl}
-                      mediaType={familyMedia.mediaType}
-                      mediaFit={familyMedia.mediaFit ?? "contain"}
-                      volume={familyMedia.volume}
-                      loop={false}
-                      muted
-                      endBehavior={familyMedia.endBehavior}
-                      contrastOverlayOpacity={0}
-                      titleSlotVisible={false}
-                      controlledPaused={mediaProblem}
-                      showAutoplayControl={false}
-                      onForegroundMediaEnded={() =>
-                        completeAuthoredScene(familyMedia.key, authoredEpoch)
-                      }
-                    />
-                  </div>
-                ) : undefined
-              }
-              labels={{
-                introCaption: originalDemo
-                  ? t(demo.metadata.title)
-                  : demo.metadata.title,
-                footer: originalDemo
-                  ? t(demo.metadata.title)
-                  : demo.metadata.title,
-                ...(originalDemo && closingCard
-                  ? { champion: t(closingCard.title) }
-                  : {}),
-                correctAnswer: t("Correct answer"),
-                audienceFavourite: t("Your choice"),
-                audienceResults: t("Your choice"),
-              }}
-              v4Labels={{
-                audienceResults:
-                  question.kind === "quiz"
-                    ? t("Correct answer")
-                    : t("Your choice"),
-                mostChosenAnswer: t("Your choice"),
-              }}
-              themeSlot={visualSlot}
-              backdropUrl={visualBackdrop.url}
-              backdropFit={visualBackdrop.fit}
-              backdropPosition={visualBackdrop.position}
-              backdropOverlayOpacity={visualBackdrop.overlayOpacity}
-              backdropTreatment={visualBackdrop.treatment}
-              backdropFill={visualBackdrop.fill}
-              interactive={!showMobileQuestion && !showMobileRecap}
-              onSelectOption={choose}
-              onCue={onCue}
-              onQuestionPresented={onQuestionPresented}
+            <PlatformClosingPlayback
+              startedAt={closingStartedAt}
               reducedMotion={reducedMotion}
-            />
+            >
+              {audioPlayer}
+              <TadazzV4StageAdapter
+                ref={stage}
+                customScreen={
+                  openingScreen ??
+                  (() => {
+                    if (
+                      familyDemo &&
+                      currentAuthoredScene &&
+                      ["opening", "transition", "closing"].includes(
+                        currentAuthoredScene.kind,
+                      )
+                    ) {
+                      return (
+                        <FamilyMixupEvent
+                          scene={{
+                            ...currentAuthoredScene,
+                            id: currentAuthoredScene.key,
+                          }}
+                        />
+                      )
+                    }
+
+                    if (
+                      celebration &&
+                      currentAuthoredScene &&
+                      (currentAuthoredScene.kind === "opening" ||
+                        currentAuthoredScene.kind === "transition" ||
+                        currentAuthoredScene.kind === "closing")
+                    ) {
+                      return (
+                        <section
+                          className="celebration-stage-title"
+                          aria-label={currentAuthoredScene.title}
+                        >
+                          <h2 data-studio-element="title">
+                            {currentAuthoredScene.title}
+                          </h2>
+                          <p data-studio-element="subtitle">
+                            {currentAuthoredScene.kind === "transition"
+                              ? currentAuthoredScene.description
+                              : currentAuthoredScene.subtitle}
+                          </p>
+                        </section>
+                      )
+                    }
+
+                    return familyMedia ? <div /> : undefined
+                  })()
+                }
+                overlay={
+                  familyMedia ? (
+                    <div
+                      key={`${familyMedia.key}:${authoredEpoch}`}
+                      className="tz-scene-media"
+                      style={{ zIndex: 20 }}
+                      data-testid="catalogue-authored-media"
+                      data-media-state={mediaProblem ? "error" : "playing"}
+                      onErrorCapture={() =>
+                        failAuthoredMedia(familyMedia.key, authoredEpoch)
+                      }
+                      onLoadCapture={() => setMediaReady(true)}
+                      onCanPlayCapture={() => setMediaReady(true)}
+                    >
+                      <CinematicLayerStack
+                        sceneId={familyMedia.key}
+                        sceneKind="media"
+                        epoch={authoredEpoch}
+                        mediaUrl={familyMedia.mediaUrl}
+                        mediaType={familyMedia.mediaType}
+                        mediaFit={familyMedia.mediaFit ?? "contain"}
+                        volume={familyMedia.volume}
+                        loop={false}
+                        muted
+                        endBehavior={familyMedia.endBehavior}
+                        contrastOverlayOpacity={0}
+                        titleSlotVisible={false}
+                        controlledPaused={mediaProblem}
+                        showAutoplayControl={false}
+                        onForegroundMediaEnded={() =>
+                          completeAuthoredScene(familyMedia.key, authoredEpoch)
+                        }
+                      />
+                    </div>
+                  ) : undefined
+                }
+                labels={{
+                  introCaption: originalDemo
+                    ? t(demo.metadata.title)
+                    : demo.metadata.title,
+                  footer: originalDemo
+                    ? t(demo.metadata.title)
+                    : demo.metadata.title,
+                  ...(originalDemo && closingCard
+                    ? { champion: t(closingCard.title) }
+                    : {}),
+                  correctAnswer: t("Correct answer"),
+                  audienceFavourite: t("Your choice"),
+                  audienceResults: t("Your choice"),
+                }}
+                v4Labels={{
+                  audienceResults:
+                    question.kind === "quiz"
+                      ? t("Correct answer")
+                      : t("Your choice"),
+                  mostChosenAnswer: t("Your choice"),
+                }}
+                themeSlot={visualSlot}
+                backdropUrl={visualBackdrop.url}
+                backdropFit={visualBackdrop.fit}
+                backdropPosition={visualBackdrop.position}
+                backdropOverlayOpacity={visualBackdrop.overlayOpacity}
+                backdropTreatment={visualBackdrop.treatment}
+                backdropFill={visualBackdrop.fill}
+                interactive={!showMobileQuestion && !showMobileRecap}
+                onSelectOption={choose}
+                onCue={onCue}
+                onQuestionPresented={onQuestionPresented}
+                reducedMotion={reducedMotion}
+              />
+            </PlatformClosingPlayback>
           </div>
         </GameViewer>
       </section>

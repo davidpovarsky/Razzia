@@ -1,3 +1,4 @@
+import { isManualBirthdayTribute } from "../../../core/birthday-scene"
 import {
   resolveSequenceAppearance,
   compositionSelectionKey,
@@ -37,7 +38,12 @@ import type {
 import { isSeekableMediaTime } from "./timeline-input"
 import { demoPlaybackDuration, foregroundPlaybackPolicy } from "./demo-playback"
 import { retryPreviewValidation } from "./preview-validation"
-import { PLATFORM_OPENING_VIDEO_DURATION_MS } from "../../../core/platform-opening"
+import {
+  isAuthoredTadazzOutro,
+  PLATFORM_CURTAIN_DURATION_MS,
+  PLATFORM_CLOSING_DURATION_MS,
+  PLATFORM_OPENING_VIDEO_DURATION_MS,
+} from "../../../core/platform-opening"
 import type {
   ApplicationPreviewMount,
   loadApplicationPreviewRuntime,
@@ -105,6 +111,33 @@ export function createApplicationPreviewSession(options: {
       }
     },
   )
+  const finalCard = options.show.cards.at(-1)
+  const platformClosingIndex =
+    chapters.length > 0 && !isAuthoredTadazzOutro(finalCard)
+      ? chapters.length
+      : -1
+
+  const birthdaySweep =
+    options.show.defaults?.showTheme?.id === "birthday-spotlight" &&
+    isManualBirthdayTribute(
+      options.show.cards[chapters.at(-1)?.cardIndex ?? -1],
+    )
+  const closingDurationMs = birthdaySweep
+    ? PLATFORM_CLOSING_DURATION_MS
+    : PLATFORM_CURTAIN_DURATION_MS
+
+  if (platformClosingIndex >= 0) {
+    chapters.push({
+      id: "tadazz:platformClosing",
+      authoredKey: "tadazz:platformClosing",
+      cardIndex: options.show.cards.length - 1,
+      title: "tadazz.com",
+      phase: "platformClosing",
+      seek: "chapter-only",
+      duration: { kind: "known", milliseconds: closingDurationMs },
+    })
+  }
+
   const listeners = new Set<() => void>()
   const abort = new AbortController()
   let watchedMedia: HTMLMediaElement | null = null,
@@ -118,9 +151,10 @@ export function createApplicationPreviewSession(options: {
     appearance: ApplicationPreviewFrame["appearance"] = undefined,
     appearanceRevision = 0
   let stagePhase: "lobby" | undefined = undefined
+  const atPlatformClosing = () => chapterIndex === platformClosingIndex
   let mediaRevealed = false
   const manualRevealAvailable = () => {
-    if (stagePhase) {
+    if (stagePhase || atPlatformClosing()) {
       return false
     }
 
@@ -202,7 +236,7 @@ export function createApplicationPreviewSession(options: {
   // Explicit foreground clips own their playback position. Never let a wall
   // clock or an unrelated theme video seek them past buffered content.
   const foregroundPolicy = () =>
-    stagePhase
+    stagePhase || atPlatformClosing()
       ? null
       : foregroundPlaybackPolicy(
           show.cards[chapters[chapterIndex].cardIndex],
@@ -210,7 +244,9 @@ export function createApplicationPreviewSession(options: {
           options.fullPlayback,
         )
   const activeMedia = () =>
-    native?.mediaElement(Boolean(foregroundPolicy())) ?? null
+    atPlatformClosing()
+      ? null
+      : (native?.mediaElement(Boolean(foregroundPolicy())) ?? null)
   const playbackDuration = () => {
     const policy = foregroundPolicy()
 
@@ -253,7 +289,15 @@ export function createApplicationPreviewSession(options: {
     return {
       show,
       scopeIds: options.scopeIds ?? {},
-      chapterIndex,
+      chapterIndex: atPlatformClosing() ? chapterIndex - 1 : chapterIndex,
+      ...(atPlatformClosing()
+        ? { platformClosing: "active" as const }
+        : platformClosingIndex >= 0 &&
+            chapterIndex === platformClosingIndex - 1 &&
+            finalCard?.kind === "animation" &&
+            finalCard.preset === "grand-finale"
+          ? { platformClosing: "upcoming" as const }
+          : {}),
       clock: clock.snapshot(),
       role,
       soundEnabled,
@@ -322,6 +366,7 @@ export function createApplicationPreviewSession(options: {
     // A previous scene's late tick cannot consume a new question's reading
     // interval. Carry remains authoritative for voting and all other phases.
     if (
+      !atPlatformClosing() &&
       carryMs > 0 &&
       chapter.phase !== "question" &&
       !foregroundPolicy()?.followsMedia
@@ -758,13 +803,25 @@ export function createApplicationPreviewSession(options: {
         return
       }
 
+      const playBirthdaySweep =
+        birthdaySweep && index === platformClosingIndex && chapterIndex === index - 1
       chapterIndex = index
-      ended = false
+      ended = atPlatformClosing() && !playBirthdaySweep
       beginChapter()
+
+      if (ended) {
+        clock.seek(closingDurationMs)
+      } else if (playBirthdaySweep) {
+        clock.play()
+      }
+
       await render()
 
       if (!disposed && ticket === generation && !signal.aborted) {
         emit()
+        if (playBirthdaySweep) {
+          scheduleTick()
+        }
       }
     },
     async seekMedia(seconds, signal) {

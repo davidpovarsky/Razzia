@@ -95,3 +95,5 @@ export { ownedMediaPath } from "./owned-media-reference"
 export * from "./support-navigation"
 
 export * from "./support-chat"
+
+export * from "./birthday-scene"

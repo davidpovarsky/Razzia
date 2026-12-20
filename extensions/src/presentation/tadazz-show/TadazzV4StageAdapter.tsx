@@ -42,8 +42,13 @@ import { StageSceneCaption, type StageSceneText } from "./stage-scene-caption"
 import { createRecapPager, type RecapPager } from "./recap-playback"
 import { votingPresentation } from "./voting-presentation"
 import type { TadazzV4LivePlayback } from "../tadazz-v4/types"
-import { FINALE, INTRO, confettiBit } from "./motion-spec"
-import { CatalogueOpening, QuestPrize } from "../tadazz-v4/CatalogueStageArt"
+import { FINALE, INTRO } from "./motion-spec"
+import {
+  ScoredWinnerStage,
+  WinnerConfetti,
+  WinnerTrophy,
+} from "./WinnerCelebration"
+import { CatalogueOpening } from "../tadazz-v4/CatalogueStageArt"
 import "./tadazz-motion-kit.css"
 import "./tadazz-show-adaptations.css"
 import "./guess-off-stage.css"
@@ -200,20 +205,33 @@ export const TadazzV4StageAdapter = forwardRef<
   }, [customScreen])
   const [winner, setWinner] = useState<StageWinner | null>(null)
   const [screenText, setScreenText] = useState<StageSceneText>({})
-  const [confettiKey, setConfettiKey] = useState(0)
+  const [winnerSequence, setWinnerSequence] = useState(0)
+  const [winnerPaused, setWinnerPaused] = useState(false)
+  const [winnerSkipped, setWinnerSkipped] = useState(false)
+  const pausedFinale = winnerPaused || Boolean(livePlayback?.paused)
+  const staticFinale = reducedMotion || winnerSkipped
   const introLogoRef = useRef<HTMLImageElement>(null)
   const shockRef = useRef<HTMLDivElement>(null)
   const winLogoRef = useRef<HTMLImageElement>(null)
   const winHeadlineRef = useRef<HTMLDivElement>(null)
   const winNameRef = useRef<HTMLDivElement>(null)
   const winScoreRef = useRef<HTMLDivElement>(null)
-  const confettiRefs = useRef<Array<HTMLSpanElement | null>>([])
   const auxEngineRef = useRef<MotionEngine | null>(null)
   auxEngineRef.current ??= new MotionEngine()
   const auxEngine = auxEngineRef.current
   useEffect(() => {
     auxEngine.reducedMotion = reducedMotion
+    if (reducedMotion) {
+      auxEngine.finishAll()
+    }
   }, [auxEngine, reducedMotion])
+  useEffect(() => {
+    if (pausedFinale) {
+      auxEngine.pause()
+    } else {
+      auxEngine.resume()
+    }
+  }, [auxEngine, pausedFinale])
   useEffect(
     () => () => {
       auxEngine.dispose()
@@ -704,8 +722,9 @@ export const TadazzV4StageAdapter = forwardRef<
         v4Ref.current?.clear()
         cardsOnStageKeyRef.current = null
         setMode("finale")
-        setWinner(win)
-        setConfettiKey((k) => k + 1)
+        setWinner(win && win.score > 0 ? win : null)
+        setWinnerSequence((sequence) => sequence + 1)
+        setWinnerSkipped(false)
         setScreenMode("win")
         await new Promise<void>((r) => {
           requestAnimationFrame(() => r())
@@ -729,19 +748,6 @@ export const TadazzV4StageAdapter = forwardRef<
             delay: FINALE.scoreDelay,
           }),
         ]
-
-        if (!auxEngine.reducedMotion) {
-          confettiRefs.current.forEach((bit, i) => {
-            const spec = confettiBit(i)
-            tasks.push(
-              auxEngine.animate(bit, spec.frames, {
-                duration: spec.duration,
-                delay: spec.delay,
-                easing: spec.easing,
-              }),
-            )
-          })
-        }
 
         await Promise.all(tasks)
       },
@@ -893,10 +899,12 @@ export const TadazzV4StageAdapter = forwardRef<
         return Promise.resolve()
       },
       pauseAnimations(countdownRemainingMs) {
+        setWinnerPaused(true)
         recapPagerRef.current?.pause()
         v4Ref.current?.pause(countdownRemainingMs)
       },
       resumeAnimations() {
+        setWinnerPaused(false)
         recapPagerRef.current?.resume()
         v4Ref.current?.resume()
       },
@@ -905,6 +913,7 @@ export const TadazzV4StageAdapter = forwardRef<
         v4Ref.current?.setPercentagesVisible(visible)
       },
       finishAnimations() {
+        setWinnerSkipped(true)
         v4Ref.current?.skipToEnd()
         auxEngine.finishAll()
       },
@@ -935,17 +944,21 @@ export const TadazzV4StageAdapter = forwardRef<
     theme.definition.version === "1.1.0" &&
     screenMode === "win" &&
     Boolean(winner)
-  const schoolFinale = schoolFiles ? (
-    <SchoolFilesWinner
-      key={confettiKey}
-      name={winner?.name}
-      score={winner?.score}
-      title={screenText.title}
-      subtitle={screenText.subtitle}
-      paused={screenMode !== "win" || Boolean(livePlayback?.paused)}
-      reducedMotion={reducedMotion}
-    />
-  ) : null
+  const scoredFinale = screenMode === "win" && winner !== null
+  const birthdayFinale =
+    scoredFinale && theme?.definition.id === "birthday-spotlight"
+  const schoolFinale =
+    schoolFiles && screenMode === "win" ? (
+      <SchoolFilesWinner
+        key={winnerSequence}
+        name={winner?.name}
+        score={winner?.score}
+        title={screenText.title}
+        subtitle={screenText.subtitle}
+        paused={pausedFinale}
+        reducedMotion={staticFinale}
+      />
+    ) : null
   const openingCover = resolveOpeningCover(theme, {
     backgroundUrl: backdropUrl,
     backgroundFill: backdropFill,
@@ -1068,14 +1081,15 @@ export const TadazzV4StageAdapter = forwardRef<
           .filter(Boolean)
           .join(" ")}
         data-testid="tadazz-finale-screen"
+        data-scored-finale={scoredFinale ? "" : undefined}
         data-big12-winner={big12Winner ? "" : undefined}
         data-royal-winner={royalWinner ? "" : undefined}
       >
         <div className="tz-screen-inner">
           {schoolFinale}
-          {!schoolFiles && familyMixup && (
+          {!schoolFiles && familyMixup && screenMode === "win" && (
             <FamilyMixupWinner
-              key={confettiKey}
+              key={winnerSequence}
               name={winner?.name}
               score={winner?.score}
               title={
@@ -1086,14 +1100,24 @@ export const TadazzV4StageAdapter = forwardRef<
               thanksLabel={stageLabels.finaleNoWinner}
               winnerLabel={stageLabels.champion}
               scoreText={winner ? stageLabels.points(winner.score) : undefined}
-              paused={
-                screenMode !== "win" ||
-                reducedMotion ||
-                Boolean(livePlayback?.paused)
-              }
+              paused={pausedFinale}
+              reducedMotion={staticFinale}
             />
           )}
-          {!schoolFiles && !familyMixup && (
+          {birthdayFinale && winner && (
+            <ScoredWinnerStage
+              key={winnerSequence}
+              themeId="birthday-spotlight"
+              names={[winner.name]}
+              score={stageLabels.points(winner.score)}
+              title={screenText.title || stageLabels.champion}
+              subtitle={screenText.subtitle}
+              paused={pausedFinale}
+              reducedMotion={staticFinale}
+              testId={null}
+            />
+          )}
+          {!schoolFiles && !familyMixup && !birthdayFinale && (
             <>
               {guessOffLook && <GuessOffWinnerDecoration />}
               {big12Winner && (
@@ -1101,34 +1125,23 @@ export const TadazzV4StageAdapter = forwardRef<
                   <span>★</span>
                 </div>
               )}
-              {theme?.definition.id === "number-quest" && <QuestPrize />}
-              <div className="tz-confetti">
-                {confettiKey > 0 &&
-                  Array.from(
-                    {
-                      length: FINALE.confettiCount,
-                    },
-                    (_, i) => {
-                      const spec = confettiBit(i)
-
-                      return (
-                        <span
-                          key={`${confettiKey}:${i}`}
-                          className="tz-confetti-bit"
-                          style={{
-                            background: spec.background,
-                            left: spec.left,
-                            width: spec.width,
-                            height: spec.height,
-                          }}
-                          ref={(node) => {
-                            confettiRefs.current[i] = node
-                          }}
-                        />
-                      )
-                    },
-                  )}
-              </div>
+              {scoredFinale && (
+                <>
+                  <WinnerConfetti
+                    key={winnerSequence}
+                    delayMs={FINALE.nameDelay}
+                    themeId={theme?.definition.id}
+                    paused={pausedFinale}
+                    reducedMotion={staticFinale}
+                  />
+                  <WinnerTrophy
+                    key={`trophy:${winnerSequence}`}
+                    className="tdz-stage-winner-trophy"
+                    paused={pausedFinale}
+                    reducedMotion={staticFinale}
+                  />
+                </>
+              )}
               <img
                 ref={winLogoRef}
                 className="tz-win-logo"

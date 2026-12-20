@@ -102,6 +102,24 @@ export const PLATFORM_CLOSING_HOLD_MS = 6500
 export const PLATFORM_CLOSING_DURATION_MS =
   PLATFORM_CLOSING_HOLD_MS + PLATFORM_CURTAIN_DURATION_MS
 
+/** A saved brand outro can keep its existing art, media and timing. */
+export function isAuthoredTadazzOutro(scene: {
+  kind: string
+  title?: string
+  mediaUrl?: string
+} | undefined): boolean {
+  if (!scene || !["closing", "media", "animation"].includes(scene.kind)) {
+    return false
+  }
+
+  const [mediaPath] = scene.mediaUrl?.split(/[?#]/u) ?? []
+
+  return (
+    mediaPath === "/media/brush-with-chaos-outro-thank-you-x07TCxtL.mp4" ||
+    scene.title?.trim().toLowerCase() === "tadazz.com"
+  )
+}
+
 /** Only the final built-in finale hands its curtain to the platform owner. */
 export function readTerminalFinaleStartedAt(value: unknown): number | null {
   if (!value || typeof value !== "object") {

@@ -41,6 +41,11 @@ export function packagePreviewScene(
       activeSceneData:
         previewSampleSceneData(card.kind, input.activeSceneData, {
           locale: frame.locale,
+          scored: frame.show.cards.some((item) => item.kind === "quiz"),
+          celebration:
+            card.kind === "animation" && card.preset === "grand-finale"
+              ? "winner"
+              : undefined,
         }) ?? undefined,
     }
   }

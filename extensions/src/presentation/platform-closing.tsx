@@ -1,11 +1,16 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useMemo,
+  useState,
   type CSSProperties,
   type PropsWithChildren,
+  type ReactNode,
 } from "react"
+import { motion } from "motion/react"
 import {
+  PLATFORM_CLOSING_DURATION_MS,
   PLATFORM_CURTAIN_LEFT_URL,
   PLATFORM_CURTAIN_RIGHT_URL,
   platformClosingFrame,
@@ -15,6 +20,7 @@ import { TADAZZ_PRODUCT_LOGO_URL } from "../core/product-branding"
 const PlatformClosingContext = createContext({
   ownsCurtain: false,
   closed: false,
+  preludeActive: false,
 })
 
 export const usePlatformClosingState = () => useContext(PlatformClosingContext)
@@ -27,16 +33,25 @@ export function PlatformClosingBoundary({
   children,
   elapsedMs,
   reducedMotion = false,
+  suppressAuthoredCurtain = false,
+  prelude,
 }: PropsWithChildren<{
   /** A null value means an ordinary scene; a number means the product owns the curtain. */
 
   elapsedMs: number | null
   reducedMotion?: boolean
+  suppressAuthoredCurtain?: boolean
+  prelude?: ReactNode
 }>) {
   const frame = elapsedMs === null ? null : platformClosingFrame(elapsedMs)
-  const ownsCurtain = elapsedMs !== null
+  const ownsCurtain = elapsedMs !== null || suppressAuthoredCurtain
   const closed = frame?.closed ?? false
-  const state = useMemo(() => ({ ownsCurtain, closed }), [ownsCurtain, closed])
+  const preludeActive =
+    frame !== null && !closed && !reducedMotion && Boolean(prelude)
+  const state = useMemo(
+    () => ({ ownsCurtain, closed, preludeActive }),
+    [ownsCurtain, closed, preludeActive],
+  )
   const getCurtainProgress = () => {
     if (frame) {
       if (reducedMotion) {
@@ -79,13 +94,21 @@ export function PlatformClosingBoundary({
         data-closing-stage={getClosingStage()}
       >
         {children}
+        {preludeActive && (
+          <div
+            className="pointer-events-none absolute inset-0 z-30"
+            aria-hidden="true"
+          >
+            {prelude}
+          </div>
+        )}
         {frame && (
           <div
             className="pointer-events-none absolute inset-0 z-40 overflow-hidden"
             data-testid="platform-game-closing"
             data-elapsed-ms={Math.round(elapsedMs ?? 0)}
             data-curtain-progress={progress}
-            aria-hidden="true"
+            style={{ backgroundColor: frame.closed ? "#2d1046" : undefined }}
           >
             <img
               src={PLATFORM_CURTAIN_LEFT_URL}
@@ -108,16 +131,68 @@ export function PlatformClosingBoundary({
               }}
             />
             {frame.closed && (
-              <img
-                src={TADAZZ_PRODUCT_LOGO_URL}
-                alt=""
-                className="absolute top-1/2 left-1/2 w-56 max-w-[35%] -translate-x-1/2 -translate-y-1/2"
-                draggable={false}
-              />
+              <motion.div
+                className="absolute inset-0 flex flex-col items-center justify-center gap-[2.5%] px-[8%] text-center text-white"
+                initial={reducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: reducedMotion ? 0 : 0.55 }}
+                data-testid="platform-closing-contact"
+                dir="ltr"
+              >
+                <img
+                  src={TADAZZ_PRODUCT_LOGO_URL}
+                  alt=""
+                  className="w-[24%] max-w-56 object-contain"
+                  draggable={false}
+                />
+                <p className="text-[clamp(1.5rem,6vw,5rem)] leading-none font-bold text-[#ffd35b]">
+                  tadazz.com
+                </p>
+                <p className="text-[clamp(0.75rem,2vw,1.75rem)] font-medium">
+                  Email us for your next gameshow: hello@tadazz.com
+                </p>
+              </motion.div>
             )}
           </div>
         )}
       </div>
     </PlatformClosingContext.Provider>
+  )
+}
+
+/** Locally timed presentation playback for previews and games without a room clock. */
+export function PlatformClosingPlayback({
+  startedAt,
+  reducedMotion,
+  children,
+}: PropsWithChildren<{ startedAt: number | null; reducedMotion?: boolean }>) {
+  const [now, setNow] = useState(Date.now)
+
+  useEffect(() => {
+    if (startedAt === null) {
+      return
+    }
+
+    let animation = 0
+    const tick = () => {
+      const time = Date.now()
+      setNow(time)
+
+      if (time - startedAt < PLATFORM_CLOSING_DURATION_MS) {
+        animation = requestAnimationFrame(tick)
+      }
+    }
+    animation = requestAnimationFrame(tick)
+
+    return () => cancelAnimationFrame(animation)
+  }, [startedAt])
+
+  return (
+    <PlatformClosingBoundary
+      elapsedMs={startedAt === null ? null : Math.max(0, now - startedAt)}
+      reducedMotion={reducedMotion}
+    >
+      {children}
+    </PlatformClosingBoundary>
   )
 }

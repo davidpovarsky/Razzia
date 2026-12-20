@@ -680,7 +680,7 @@ export const AudioCuePlayer = ({
     : null
   const soundtrack = resolveSoundtrack(selectedSoundtrackSlot, audioExtras)
   const desired = useMemo<DesiredTrack | null>(() => {
-    if (eventOnly || (platformClosed && selectedSoundtrackSlot !== "finale")) {
+    if (eventOnly || platformClosed) {
       return null
     }
 

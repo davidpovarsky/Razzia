@@ -1,3 +1,4 @@
+import { BirthdaySceneFields } from "./birthday-scene-fields"
 import { buildStudioScenePreviewContext } from "./studio-scene-preview-model"
 import {
   overlayOpacityFromPercent,
@@ -501,6 +502,12 @@ export const StudioSceneEditor = () => {
     registry,
   })
   const officeRound = isOfficeRoundTransition(scene, activeThemeSelection?.id)
+  const birthdayOpening =
+    scene.kind === "opening" &&
+    (activeThemeSelection?.id === "birthday-spotlight" ||
+      scene.birthday !== undefined)
+  const birthdayTransition =
+    scene.kind === "transition" ? scene.birthday : undefined
   const maxRecapItems = recapPageLimit(activeTheme.definition.rendererId)
   const photoStory =
     activeTheme.definition.id === "story-builder" &&
@@ -1208,7 +1215,9 @@ export const StudioSceneEditor = () => {
 
       {/* Subtitle / Description */}
       {!usesNativeOpeningPreset &&
-        ("subtitle" in scene || scene.kind === "transition") && (
+        ("subtitle" in scene ||
+          scene.kind === "transition" ||
+          birthdayOpening) && (
           <div
             className="flex flex-col gap-1.5"
             data-studio-edit-target="subtitle"
@@ -1222,17 +1231,24 @@ export const StudioSceneEditor = () => {
                     "extensions:studio.scene.officeRoundSubtitle",
                     "Round subtitle (pink brushstroke)",
                   )
-                : bookOpening
+                : birthdayTransition?.kind === "tribute"
                   ? t(
-                      "extensions:studio.scene.storyRibbon",
-                      "Opening ribbon subtitle",
+                      "extensions:studio.scene.birthdayTributeMessage",
+                      "Birthday message",
                     )
-                  : "subtitle" in scene
+                  : birthdayTransition?.kind === "round" || birthdayOpening
                     ? t("extensions:studio.scene.subtitleLabel", "Subtitle")
-                    : t(
-                        "extensions:studio.scene.descriptionLabel",
-                        "Description",
-                      )}
+                    : bookOpening
+                      ? t(
+                          "extensions:studio.scene.storyRibbon",
+                          "Opening ribbon subtitle",
+                        )
+                      : "subtitle" in scene
+                        ? t("extensions:studio.scene.subtitleLabel", "Subtitle")
+                        : t(
+                            "extensions:studio.scene.descriptionLabel",
+                            "Description",
+                          )}
             </label>
             <Input
               id="studio-scene-subtitle"
@@ -1247,7 +1263,7 @@ export const StudioSceneEditor = () => {
               }
               value={subtitleOrDesc}
               onChange={(e) => {
-                if ("subtitle" in scene) {
+                if ("subtitle" in scene || birthdayOpening) {
                   updateSceneConfig(sceneId, {
                     subtitle: e.target.value,
                   })
@@ -1265,6 +1281,8 @@ export const StudioSceneEditor = () => {
             />
           </div>
         )}
+
+      <BirthdaySceneFields key={scene.id} scene={scene} />
 
       {/* Duration */}
       {isCountdown ? (

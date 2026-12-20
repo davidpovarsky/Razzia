@@ -1,4 +1,8 @@
 import {
+  birthdayPersonSchema,
+  birthdayTransitionSchema,
+} from "./birthday-scene"
+import {
   scopedThemeOverridesSchema,
   sequenceThemeAssignmentSchema,
 } from "./show-themes/selection"
@@ -250,6 +254,7 @@ export const authoredTransitionCardSchema = z
     kind: z.literal("transition"),
     title: z.string().max(120).optional(),
     description: z.string().max(500).optional(),
+    birthday: birthdayTransitionSchema.optional(),
     round: z.number().int().min(1).max(10).optional(),
     durationMs: z.number().int().min(500).max(60000).default(5000),
     advance: z.enum(SCENE_ADVANCE_MODES).default("auto"),
@@ -505,6 +510,7 @@ export const authoredOpeningCardSchema = z
     kind: z.literal("opening"),
     title: z.string().min(1).max(120),
     subtitle: z.string().max(200).optional(),
+    birthday: birthdayPersonSchema.optional(),
     mediaUrl: z.string().optional(),
     durationMs: z.number().int().min(500).max(300000).default(5000),
     advance: z.enum(SCENE_ADVANCE_MODES).default("auto"),

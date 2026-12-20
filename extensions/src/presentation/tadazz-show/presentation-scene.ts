@@ -1,3 +1,7 @@
+import type {
+  BirthdayPerson,
+  BirthdayTransition,
+} from "../../core/birthday-scene"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 // Legacy snapshots permit unknown fields; retain their existing text coercion.
 function legacyText(value: unknown): string {
@@ -56,6 +60,7 @@ export interface ShowInput {
 }
 
 export interface SceneDescriptor {
+  birthday?: BirthdayPerson | BirthdayTransition
   preset?: string
   round?: number
   roundNumber?: number

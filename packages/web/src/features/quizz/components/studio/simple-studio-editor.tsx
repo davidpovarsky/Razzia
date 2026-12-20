@@ -1,3 +1,4 @@
+import { BirthdaySceneFields } from "./birthday-scene-fields"
 import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import {
   DndContext,
@@ -289,7 +290,14 @@ function SimpleSceneFields({ scene }: { scene: SceneConfig }) {
                   "extensions:studio.scene.officeRoundSubtitle",
                   "Round subtitle (pink brushstroke)",
                 )
-              : label("Text", "טקסט")}
+              : scene.birthday?.kind === "round"
+                ? t("extensions:studio.scene.subtitleLabel", "Subtitle")
+                : scene.birthday?.kind === "tribute"
+                  ? t(
+                      "extensions:studio.scene.birthdayTributeMessage",
+                      "Birthday message",
+                    )
+                  : label("Text", "טקסט")}
           </span>
           <textarea
             dir="auto"
@@ -303,6 +311,7 @@ function SimpleSceneFields({ scene }: { scene: SceneConfig }) {
           />
         </label>
       )}
+      <BirthdaySceneFields key={scene.id} scene={scene} />
       <label className="studio-simple-field studio-simple-duration">
         <span>{label("Duration", "משך")}</span>
         <span className="studio-simple-number">

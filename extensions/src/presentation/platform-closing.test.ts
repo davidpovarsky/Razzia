@@ -41,10 +41,36 @@ describe("shared product curtain ownership", () => {
     )
     expect(ending).toContain("Final results")
     expect(ending).toContain('data-curtain-progress="1"')
+    expect(ending).toContain('data-testid="platform-closing-contact"')
+    expect(ending).toContain(
+      "Email us for your next gameshow: hello@tadazz.com",
+    )
     const ordinary = renderToStaticMarkup(
       createElement(PlatformClosingBoundary, { elapsedMs: null }, finale()),
     )
     expect(ordinary).toContain("full-curtain left")
     expect(ordinary).not.toContain('data-testid="platform-game-closing"')
+  })
+
+  it("reveals the contact card after the themed finale and holds it closed", () => {
+    const render = (elapsedMs: number) =>
+      renderToStaticMarkup(
+        createElement(
+          PlatformClosingBoundary,
+          { elapsedMs },
+          createElement("section", null, "Themed finale"),
+        ),
+      )
+
+    const transitioning = render(PLATFORM_CLOSING_DURATION_MS - 1)
+    expect(transitioning).toContain("Themed finale")
+    expect(transitioning).not.toContain(
+      'data-testid="platform-closing-contact"',
+    )
+    for (const elapsed of [PLATFORM_CLOSING_DURATION_MS, 180_000]) {
+      expect(render(elapsed)).toContain(
+        'data-testid="platform-closing-contact"',
+      )
+    }
   })
 })

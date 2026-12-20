@@ -212,6 +212,7 @@ export function authoredShowToNativeBundleDraft(
             kind: "transition",
             title: card.title,
             description: card.description,
+            ...(card.birthday ? { birthday: card.birthday } : {}),
             ...(card.round === undefined ? {} : { round: card.round }),
             durationMs: card.durationMs,
             advance: card.advance,
@@ -405,6 +406,7 @@ export function authoredShowToNativeBundleDraft(
             kind: "opening",
             title: card.title,
             subtitle: card.subtitle,
+            ...(card.birthday ? { birthday: card.birthday } : {}),
             mediaUrl: card.mediaUrl,
             ...(card.mediaType
               ? {
@@ -974,6 +976,7 @@ export function nativeBundleToAuthoredShow(
             kind: "transition",
             title: scene.title,
             description: scene.description,
+            ...(scene.birthday ? { birthday: scene.birthday } : {}),
             ...(scene.round === undefined ? {} : { round: scene.round }),
             durationMs: scene.durationMs,
             advance: scene.advance,
@@ -1169,6 +1172,7 @@ export function nativeBundleToAuthoredShow(
             kind: "opening",
             title: scene.title,
             subtitle: scene.subtitle,
+            ...(scene.birthday ? { birthday: scene.birthday } : {}),
             mediaUrl: scene.mediaUrl,
             ...(scene.mediaType
               ? {

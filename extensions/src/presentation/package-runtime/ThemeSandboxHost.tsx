@@ -24,8 +24,82 @@ import {
 
 import { blend, dissolveMs } from "../atelier-finale"
 import { AtelierBrush } from "./AtelierBrush"
+import { themeControlLabels } from "./sdk-labels"
+import { useOptionalShowTheme } from "../show-themes/context"
+import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
+import { ScoredWinnerStage } from "../tadazz-show/WinnerCelebration"
+import { scoredWinnerFromSnapshot } from "../tadazz-show/scored-winner"
 
-export function ThemeSandboxHost({
+type ThemeSandboxHostProps = Parameters<typeof ThemeSandboxFrame>[0]
+type PackageWinner = NonNullable<ReturnType<typeof scoredWinnerFromSnapshot>>
+
+function PackageWinnerStage({
+  snapshot,
+  winner,
+  overlay,
+  onReady,
+}: Pick<ThemeSandboxHostProps, "snapshot" | "overlay" | "onReady"> & {
+  winner: PackageWinner
+}) {
+  const theme = useOptionalShowTheme()
+  const ready = useRef(onReady)
+  ready.current = onReady
+  useEffect(() => {
+    ready.current?.()
+  }, [])
+  const backdrop = snapshot.presentation?.background
+
+  return (
+    <>
+      <ScoredWinnerStage
+        names={winner.names}
+        score={themeControlLabels(snapshot.locale).points(winner.score)}
+        title={snapshot.cardTitle}
+        subtitle={snapshot.scene?.subtitle}
+        paused={snapshot.paused}
+        reducedMotion={snapshot.reducedMotion}
+        elapsedMs={snapshot.phaseElapsedMs}
+        themeId={theme?.definition.id}
+        backdrop={
+          <div style={{ position: "absolute", inset: 0, zIndex: -2 }}>
+            <BackgroundTreatmentLayers
+              url={snapshot.backgroundImage}
+              fit={backdrop?.fit}
+              position={backdrop?.position}
+              treatment={backdrop?.treatment}
+              overlayOpacity={backdrop?.overlayOpacity}
+              reducedMotion={snapshot.reducedMotion}
+            />
+          </div>
+        }
+      />
+      {overlay}
+    </>
+  )
+}
+
+/** Scored finales are platform-owned so existing sandbox themes inherit one
+ * winner reveal even if their published runtime ships older winner artwork. */
+export function ThemeSandboxHost(props: ThemeSandboxHostProps) {
+  const { snapshot, overlay, onReady } = props
+  const winner = !props.outroFilm && scoredWinnerFromSnapshot(snapshot)
+
+  if (winner) {
+    return (
+      <PackageWinnerStage
+        key={`${snapshot.roomId}:${snapshot.epoch}`}
+        snapshot={snapshot}
+        winner={winner}
+        overlay={overlay}
+        onReady={onReady}
+      />
+    )
+  }
+
+  return <ThemeSandboxFrame {...props} />
+}
+
+function ThemeSandboxFrame({
   url,
   officeCanvas,
   atelierScene,

@@ -16,6 +16,8 @@ export * from "./audio-cue-player"
 
 export * from "./platform-closing"
 
+export { BirthdayTributeSweep } from "./celebrations/BirthdayMotion"
+
 export * from "./tadazz-audio-policy"
 
 export * from "./game-audio-effects"

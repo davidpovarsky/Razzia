@@ -65,6 +65,7 @@ export function PreviewTimeline({
       requested.current = target
       setPendingIndex(target)
       const continuePlaying =
+        next.phase !== "platformClosing" &&
         (keepPlaying || session.source.kind === "published-demo") &&
         !session.snapshot().clock.paused
       void run(async (s, signal) => {
@@ -86,18 +87,18 @@ export function PreviewTimeline({
   }
   const inputIndex = pendingIndex ?? index
   const inputChapter = stops[inputIndex] ?? chapter
-  const accountRehearsal = session.source.kind === "account-owned"
-  const slides = accountRehearsal
-    ? stops.flatMap((item, n) =>
-        item.authoredKey !== stops[n - 1]?.authoredKey &&
-        canSeekChapter(session, item)
-          ? [{ chapter: item, index: n }]
-          : [],
-      )
-    : []
-  const activeSlide = slides.find(
-    (entry) => entry.chapter.authoredKey === inputChapter.authoredKey,
+  const slides = stops.flatMap((chapter, index) =>
+    canSeekChapter(session, chapter) ? [{ chapter, index }] : [],
   )
+  const phaseLabel: Record<string, string> = {
+    question: "Question",
+    answerCards: "Answers",
+    voting: "Voting",
+    voteLocked: "Voting closed",
+    results: "Results",
+    leaderboard: "Leaderboard",
+    platformClosing: "Outro",
+  }
 
   return (
     <div className="game-preview-timeline">
@@ -107,13 +108,16 @@ export function PreviewTimeline({
           aria-label={text("chapters")}
           data-testid="game-preview-slide-picker"
           disabled={controller.pending}
-          value={activeSlide?.index ?? ""}
+          value={inputIndex}
           onChange={(event) => seek(Number(event.currentTarget.value), true)}
         >
-          {!activeSlide && <option value="">{text("chapters")}</option>}
+
           {slides.map((entry, position) => (
             <option key={entry.chapter.id} value={entry.index}>
               {position + 1}. {entry.chapter.title}
+              {phaseLabel[entry.chapter.phase]
+                ? ` · ${phaseLabel[entry.chapter.phase]}`
+                : ""}
             </option>
           ))}
         </select>

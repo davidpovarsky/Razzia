@@ -1,3 +1,5 @@
+import { TimelineRunner } from "../gameplay/timeline-runner"
+import { compileFullShowPreviewTimeline } from "../core/show-library/full-show-preview-timeline"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 import fs from "node:fs"
 import os from "node:os"
@@ -247,6 +249,129 @@ describe("Server-Side Composite Storage & Journals (CORE01-06, MEDIA02)", () => 
         }
       }
     }
+  })
+
+  it("persists and copies Birthday Spotlight settings while skipping disabled screens", () => {
+    const demo = getAuthoredDemo("birthday-spotlight")
+
+    if (!demo) {
+      throw new Error("Birthday template unavailable")
+    }
+
+    const { quizId } = service.importEnhancedBundle(demo.show)
+    const opened = service.getCompositeQuiz(quizId)
+    const extras = opened.extras
+
+    if (extras?.schemaVersion !== 2) {
+      throw new Error("Birthday Studio extras unavailable")
+    }
+
+    const opening = Object.values(extras.scenes).find(
+      (scene) => scene.kind === "opening",
+    )
+    const round = Object.values(extras.scenes).find(
+      (scene) =>
+        scene.kind === "transition" && scene.birthday?.kind === "round",
+    )
+    const tribute = Object.values(extras.scenes).find(
+      (scene) =>
+        scene.kind === "transition" && scene.birthday?.kind === "tribute",
+    )
+
+    if (
+      opening?.kind !== "opening" ||
+      round?.kind !== "transition" ||
+      tribute?.kind !== "transition"
+    ) {
+      throw new Error("Birthday template is missing authored cards")
+    }
+
+    expect(tribute.birthday).toMatchObject({ kind: "tribute", enabled: false })
+    expect(
+      compileFullShowPreviewTimeline(JSON.parse(JSON.stringify(demo.show))).map(
+        (chapter) => chapter.authoredKey,
+      ),
+    ).not.toContain("tribute")
+    opening.birthday = { honoree: "חנה", age: 70 }
+    opening.mediaType = "image"
+    opening.mediaUrl = "/media/opening-photo.webp"
+    round.birthday = { kind: "round", motion: "none" }
+    tribute.title = "A special birthday"
+    tribute.description = "A message from the whole family"
+    tribute.birthday = {
+      kind: "tribute",
+      enabled: true,
+      age: 70,
+      imageUrl: "/media/family.webp",
+    }
+
+    const { id: _id, ...quizz } = opened.quizz
+    service.saveCompositeQuiz({
+      quizId,
+      expectedRevision: extras.revision,
+      extras,
+      quizz,
+    })
+    const reopened = service.exportEnhancedBundle(quizId)
+    expect(reopened.quizz.questions).toEqual(quizz.questions)
+    const show = tadaShowV1Schema.parse(nativeBundleToAuthoredShow(reopened))
+    const { quizId: copyId } = service.importEnhancedBundle(show)
+    const copied = service.exportEnhancedBundle(copyId)
+    expect(copyId).not.toBe(quizId)
+    expect(copied.quizz.questions).toEqual(quizz.questions)
+
+    if (copied.extras.schemaVersion !== 2) {
+      throw new Error("Copied Birthday Studio extras unavailable")
+    }
+
+    const persisted = Object.values(copied.extras.scenes)
+    expect(persisted).toContainEqual(
+      expect.objectContaining({
+        kind: "opening",
+        birthday: { honoree: "חנה", age: 70 },
+        mediaUrl: opening.mediaUrl,
+      }),
+    )
+    expect(persisted).toContainEqual(
+      expect.objectContaining({
+        kind: "transition",
+        title: round.title,
+        birthday: { kind: "round", motion: "none" },
+      }),
+    )
+    expect(persisted).toContainEqual(
+      expect.objectContaining({
+        kind: "transition",
+        title: tribute.title,
+        description: tribute.description,
+        birthday: tribute.birthday,
+      }),
+    )
+
+    const chapters = compileFullShowPreviewTimeline(
+      JSON.parse(JSON.stringify(show)),
+    )
+    const transitionTitles = chapters
+      .filter((chapter) => chapter.phase === "transition")
+      .map((chapter) => chapter.title)
+    expect(transitionTitles).not.toContain(round.title)
+    expect(transitionTitles).toContain(tribute.title)
+
+    const runner = new TimelineRunner(
+      copied.extras.timeline,
+      copied.extras.scenes,
+    )
+    const roundIndex = copied.extras.timeline.findIndex(
+      (item) =>
+        item.kind === "transition" &&
+        copied.extras.schemaVersion === 2 &&
+        copied.extras.scenes[item.sceneId]?.title === round.title,
+    )
+    expect(roundIndex).toBeGreaterThan(0)
+    expect(runner.jumpTo(roundIndex)).toBeNull()
+    expect(runner.jumpTo(roundIndex - 1)?.index).toBe(roundIndex - 1)
+    expect(runner.advance().step?.index).toBe(roundIndex + 1)
+    expect(runner.previous().step?.index).toBe(roundIndex - 1)
   })
 
   it("CORE01: reads legacy quiz with no sidecar and never auto-creates sidecar", () => {

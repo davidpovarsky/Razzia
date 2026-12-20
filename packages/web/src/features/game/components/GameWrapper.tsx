@@ -486,7 +486,12 @@ const GameWrapperView = ({
 
   if (usesCinematicStage) {
     return withPlayerAnswerOwner(
-      <PlatformGameClosing extensionState={extensionState} role={effectiveRole}>
+      <PlatformGameClosing
+        extensionState={extensionState}
+        themeId={theme.definition.id}
+        legacyFinished={statusName === STATUS.FINISHED || statusName === STATUS.SUMMARY}
+        role={effectiveRole}
+      >
         <ShowThemeRenderer
           envelope={extensionState}
           role={effectiveRole}
@@ -519,7 +524,11 @@ const GameWrapperView = ({
   }
 
   return withPlayerAnswerOwner(
-    <PlatformGameClosing extensionState={extensionState} role={effectiveRole}>
+    <PlatformGameClosing
+        extensionState={extensionState}
+        legacyFinished={statusName === STATUS.FINISHED || statusName === STATUS.SUMMARY}
+        role={effectiveRole}
+      >
       <NativeGameFrame
         onRoot={() => undefined}
         theme={theme}

@@ -439,6 +439,13 @@ function planScene(
   stage: StageSnapshot,
 ): StageStep[] {
   const { scene, activeSceneData } = next
+  if (
+    scene.birthday &&
+    (scene.kind === "opening" || scene.kind === "transition")
+  ) {
+    return [{ op: "custom" }]
+  }
+
   const recapPlayback: RecapPlayback = {
     key: next.key,
     durationMs: scene.durationMs ?? 8000,

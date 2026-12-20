@@ -492,18 +492,23 @@ export class TadazzV4Motion {
   private questionMotion(delay = 80) {
     const root = this.root()
     const q = query(root, ".q-frame")
+    const birthday = q?.closest?.('[data-theme-palette="birthday-spotlight"]')
     this.animate(
       q,
-      [
-        {
-          opacity: 0,
-          transform: "translate3d(0,95px,0) scale(.96)",
-        },
-        {
-          opacity: 1,
-          transform: "translate3d(0,0,0) scale(1)",
-        },
-      ],
+      birthday
+        ? [
+            { opacity: 0, transform: "translate3d(0,35px,0) scale(1.16)" },
+            {
+              opacity: 1,
+              transform: "translate3d(0,18px,0) scale(1.13)",
+              offset: 0.3,
+            },
+            { opacity: 1, transform: "translate3d(0,0,0) scale(1)" },
+          ]
+        : [
+            { opacity: 0, transform: "translate3d(0,95px,0) scale(.96)" },
+            { opacity: 1, transform: "translate3d(0,0,0) scale(1)" },
+          ],
       {
         duration: 970,
         delay,

@@ -81,3 +81,19 @@ describe("readonly sample scores", () => {
     ).toBeUndefined()
   })
 })
+
+it("does not fabricate leaderboard entries for unscored game previews", () => {
+  expect(
+    previewSampleSceneData("closing", undefined, {
+      locale: "en",
+      scored: false,
+    }),
+  ).toBeUndefined()
+  expect(
+    previewSampleSceneData("animation", undefined, {
+      locale: "he",
+      scored: false,
+      celebration: "winner",
+    }),
+  ).toBeUndefined()
+})

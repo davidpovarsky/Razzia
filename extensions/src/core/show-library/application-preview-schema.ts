@@ -23,6 +23,7 @@ export const applicationPreviewFrameSchema = z.strictObject({
   audioContext: z.enum(AUDIO_PLAYBACK_CONTEXTS).optional(),
   mediaRevealed: z.boolean().default(false),
   stagePhase: z.literal("lobby").optional(),
+  platformClosing: z.enum(["upcoming", "active"]).optional(),
   audioAudition: z
     .strictObject({
       event: z.enum(SHOW_THEME_AUDIO_EVENTS),

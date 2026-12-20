@@ -88,22 +88,6 @@
   color: #e9ff53;
   transform: rotate(17deg);
 }
-.ggo-native .ggo-winner-trophy {
-  position: absolute;
-  z-index: 23;
-  left: 50%;
-  top: 24%;
-  width: 24%;
-  height: 37%;
-  transform: translateX(-50%);
-  pointer-events: none;
-  filter: drop-shadow(0 0 26px #ffce5866);
-}
-.ggo-native .ggo-winner-trophy-icon {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 @keyframes ggo-public-winner-beams {
   from {
     opacity: 0.5;

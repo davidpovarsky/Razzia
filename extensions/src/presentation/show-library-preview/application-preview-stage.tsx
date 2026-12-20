@@ -1,3 +1,5 @@
+import { isManualBirthdayTribute } from "../../core/birthday-scene"
+import { BirthdayTributeSweep } from "../celebrations/BirthdayMotion"
 import { StoryPreviewClock } from "../tadazz-v4/StoryOpening"
 import { applicationCardThemeScope } from "../../core/show-library/application-composition-pin"
 import {
@@ -83,6 +85,8 @@ import { previewCountdownRemainingMs } from "./preview-clock"
 import { previewSampleSceneData } from "./preview-sample-scene-data"
 import { AtelierBrush } from "../package-runtime/AtelierBrush"
 import { TadazzQuestionTransition } from "../tadazz-show/question-transition"
+import { PLATFORM_CLOSING_HOLD_MS } from "../../core/platform-opening"
+import { PlatformClosingBoundary } from "../platform-closing"
 
 // First-party native stage only. The host admits exact built bytes and account assets
 // before mounting. This component has no room/socket/score/telephone transport.
@@ -120,7 +124,7 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
     ? registry.get(selection.id, selection.version)
     : registry.classic()
 
-  return frame.packageContext && definition?.kind === "sandboxed-react" ? (
+  const stage = frame.packageContext && definition?.kind === "sandboxed-react" ? (
     <PackageApplicationPreviewStage
       {...props}
       renderNative={(nativeFrame) => (
@@ -129,6 +133,31 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
     />
   ) : (
     <NativeApplicationPreviewStage {...props} themeRegistry={registry} />
+  )
+
+  const birthdaySweep =
+    frame.platformClosing === "active" &&
+    definition?.id === "birthday-spotlight" &&
+    isManualBirthdayTribute(frame.show.cards[index])
+
+  return (
+    <PlatformClosingBoundary
+      elapsedMs={
+        frame.platformClosing === "active"
+          ? (birthdaySweep ? 0 : PLATFORM_CLOSING_HOLD_MS) + frame.clock.elapsedMs
+          : null
+      }
+      prelude={birthdaySweep ? (
+        <BirthdayTributeSweep
+          elapsedMs={frame.clock.elapsedMs}
+          paused={frame.clock.paused}
+        />
+      ) : undefined}
+      suppressAuthoredCurtain={frame.platformClosing === "upcoming"}
+      reducedMotion={frame.reducedMotion}
+    >
+      {stage}
+    </PlatformClosingBoundary>
   )
 }
 
@@ -228,11 +257,8 @@ function NativeApplicationPreviewStage({
     frame.appearance?.document.editableElements,
   ])
   const celebrationResult = useMemo(() => {
-    if (
-      frame.show.defaults?.showTheme?.id !== "the-big-12" ||
-      !chapter ||
-      !card
-    ) {
+    const themeId = frame.show.defaults?.showTheme?.id
+    if ((themeId !== "the-big-12" && themeId !== "birthday-spotlight") || !chapter || !card) {
       return undefined
     }
 
@@ -269,8 +295,9 @@ function NativeApplicationPreviewStage({
       previewSampleSceneData(card?.kind, suppliedSceneData, {
         locale: frame.locale,
         celebration: celebrationResult,
+        scored: frame.show.cards.some((item) => item.kind === "quiz"),
       }),
-    [card?.kind, suppliedSceneData, frame.locale, celebrationResult],
+    [card?.kind, suppliedSceneData, frame.locale, frame.show.cards, celebrationResult],
   )
   const labels = useMemo(
     () => previewNativeLabels(frame.locale),
@@ -1041,6 +1068,7 @@ function NativeApplicationPreviewStage({
                               epoch={frame.clock.epoch}
                               elapsedMs={frame.clock.elapsedMs}
                               paused={frame.clock.paused}
+                              reducedMotion={frame.reducedMotion}
                             />
                           ) : undefined)
                         }

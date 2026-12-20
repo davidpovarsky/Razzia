@@ -113,6 +113,15 @@ export function reconcileDeletedEditorMedia(
         const nextScene = { ...scene }
         let sChanged = false
 
+        if (
+          nextScene.kind === "transition" &&
+          nextScene.birthday?.kind === "tribute" &&
+          nextScene.birthday.imageUrl === item.url
+        ) {
+          nextScene.birthday = { ...nextScene.birthday, imageUrl: undefined }
+          sChanged = true
+        }
+
         if ("mediaUrl" in nextScene && nextScene.mediaUrl === item.url) {
           if (nextScene.kind === "media") {
             nextScene.mediaUrl = ""

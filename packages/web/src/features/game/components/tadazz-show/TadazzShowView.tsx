@@ -1119,6 +1119,21 @@ function TadazzShowContent(props: TadazzShowViewProps) {
       case "scene": {
         const s = scene.scene
 
+        if (
+          theme.definition.id === "birthday-spotlight" &&
+          (s.kind === "opening" || s.kind === "transition") &&
+          s.birthday
+        ) {
+          return (
+            <TadazzSceneTitleScreen
+              scene={s}
+              elapsedMs={scene.elapsedMs}
+              paused={isPaused}
+              reducedMotion={reduced}
+            />
+          )
+        }
+
         if (usesSharedScenePresenter(s)) {
           return props.nativeContent
         }
@@ -1342,6 +1357,11 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   if (
     scene.kind === "scene" &&
     !usesSharedScenePresenter(scene.scene) &&
+    !(
+      theme.definition.id === "birthday-spotlight" &&
+      (scene.scene.kind === "opening" || scene.scene.kind === "transition") &&
+      scene.scene.birthday
+    ) &&
     isCinematicScene(scene.scene)
   ) {
     const s = scene.scene

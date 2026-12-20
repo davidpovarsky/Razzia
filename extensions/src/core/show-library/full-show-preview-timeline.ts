@@ -1,3 +1,4 @@
+import { isBirthdaySceneEnabled } from "../birthday-scene"
 import { QUESTION_LEAD_IN_MS } from "@razzia/common/constants"
 import { tadaShowV1Schema } from "../show-authoring-schema"
 import {
@@ -30,6 +31,10 @@ export function compileFullShowPreviewTimeline(input: unknown) {
   const show = tadaShowV1Schema.parse(input)
   const chapters: AuthoredPreviewChapter[] = []
   show.cards.forEach((card, cardIndex) => {
+    if (!isBirthdaySceneEnabled(card)) {
+      return
+    }
+
     const add = (phase: string, duration: PreviewDuration) => {
       chapters.push({
         id: `${encodeURIComponent(card.key)}:${phase}`,

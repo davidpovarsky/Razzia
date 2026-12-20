@@ -1,3 +1,4 @@
+import { BirthdayMotionLayer } from "../celebrations/BirthdayMotion"
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { QuestBlocks } from "./CatalogueStageArt"
 import { useAnswerImageLayout } from "../answer-image-layout"
@@ -783,11 +784,19 @@ export function QuestionImageV4({
 export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
   const tx = labelsFor(data)
   const layout = useNativeStageLayout()
-  const big12 = useOptionalShowTheme()?.definition.id === "the-big-12"
+  const themeId = useOptionalShowTheme()?.definition.id
+  const big12 = themeId === "the-big-12"
+  const birthday = themeId === "birthday-spotlight"
   const allTeams = data.teams ?? []
+  const birthdayPodium =
+    birthday &&
+    data.revealFromRank === 3 &&
+    allTeams.some((team) => team.score > 0)
+
   const page = Math.max(0, data.page ?? 0)
-  const visibleTeams =
-    !data.revealFromRank && allTeams.length > 4
+  const visibleTeams = birthdayPodium
+    ? allTeams.slice(0, 3)
+    : !data.revealFromRank && allTeams.length > 4
       ? allTeams.slice(page * 4, (page + 1) * 4)
       : allTeams
   const rankOffset = !data.revealFromRank && allTeams.length > 4 ? page * 4 : 0
@@ -796,13 +805,20 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
     <div
       data-testid="tadazz-leaderboard-screen"
       data-studio-element="leaderboard"
-      className="is-visible"
+      className={
+        birthdayPodium ? "is-visible tdz-birthday-podium" : "is-visible"
+      }
       style={{ position: "absolute", inset: 0 }}
+      data-birthday-podium={birthdayPodium ? "" : undefined}
+      data-birthday-standings={birthday ? "" : undefined}
       data-total-entries={allTeams.length}
       data-reveal-from-rank={data.revealFromRank}
       data-big12-podium={big12 && data.revealFromRank === 3 ? "" : undefined}
     >
       <Big12StarListArt data={data} />
+      {birthdayPodium && (
+        <BirthdayMotionLayer clip="podium" paused={data.scenePaused} />
+      )}
       <header className="leader-head">
         <h2 data-studio-element="title">
           {data.title ||
@@ -812,6 +828,11 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       <div className="leader-board">
         {visibleTeams.map((team, i) => {
           const rank = rankOffset + i + 1
+          const place = birthday
+            ? allTeams.findIndex(
+                (candidate) => candidate.score === team.score,
+              ) + 1
+            : rank
 
           return (
             <div
@@ -820,7 +841,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
               data-id={team.id ?? String(rank)}
               data-place={rank}
             >
-              <div className="team-rank tz-rank">{id2(rank)}</div>
+              <div className="team-rank tz-rank">{id2(place)}</div>
               <div
                 className="team-icon"
                 style={
@@ -834,7 +855,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
               >
                 {team.icon || team.name[0] || ""}
               </div>
-              {big12 ? (
+              {big12 || birthday ? (
                 <StageFitText
                   as="div"
                   className="team-name tz-team-name"

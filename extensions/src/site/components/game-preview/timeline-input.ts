@@ -3,33 +3,12 @@ import type { GamePreviewSession, PreviewSnapshot } from "./contracts"
 export function previewNavigation(
   session: Pick<GamePreviewSession, "chapters" | "source">,
 ) {
-  const { chapters, source } = session
-  const stops =
-    source.kind === "published-demo"
-      ? chapters.filter(
-          (chapter) =>
-            chapter.phase !== "question" && chapter.phase !== "answerCards",
-        )
-      : chapters
+  const { chapters } = session
 
   return {
-    stops,
+    stops: chapters,
     indexOf(chapterId: PreviewSnapshot["chapterId"]) {
-      const direct = stops.findIndex(({ id }) => id === chapterId)
-
-      if (direct >= 0) {
-        return direct
-      }
-
-      const current = chapters.find(({ id }) => id === chapterId)
-
-      // While the lead-in plays, keep the thumb on this question's voting stop.
-      return Math.max(
-        0,
-        stops.findIndex(
-          ({ authoredKey }) => authoredKey === current?.authoredKey,
-        ),
-      )
+      return Math.max(0, chapters.findIndex(({ id }) => id === chapterId))
     },
   }
 }

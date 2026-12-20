@@ -2,6 +2,7 @@ import type { ActiveSceneData } from "../../core/studio-timeline-schema"
 
 interface PreviewSampleSceneOptions {
   locale: string
+  scored?: boolean
   celebration?: "leaderboard" | "podium" | "winner" | "closing"
 }
 
@@ -9,13 +10,14 @@ interface PreviewSampleSceneOptions {
 export function previewSampleSceneData(
   kind: string | undefined,
   supplied: ActiveSceneData | null | undefined,
-  { locale, celebration }: PreviewSampleSceneOptions,
+  { locale, celebration, scored }: PreviewSampleSceneOptions,
 ): ActiveSceneData | null | undefined {
   if (supplied?.leaderboard?.entries.length) {
     return supplied
   }
 
   if (
+    scored === false ||
     celebration === "closing" ||
     (kind !== "leaderboard" && kind !== "closing" && celebration !== "winner")
   ) {
