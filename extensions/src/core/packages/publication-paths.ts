@@ -2,7 +2,7 @@
 export const PUBLIC_PACKAGE_TARGETS = {
   "staff-party": {
     packageId: "staff-party-original",
-    version: "1.1.0",
+    version: "1.2.0",
     themeId: "staff-party-original",
   },
   "office-plot-twist": {
