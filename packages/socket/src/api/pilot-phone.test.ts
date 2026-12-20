@@ -472,6 +472,8 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       inviteCode: string
     }>(createRes)
     const game = Registry.getInstance().getGameById(gameId)!
+    // Keep voting open after this sole caller votes so duplicate detection is exercised.
+    game.updateSettings({ endOnAllAnswered: false })
     // Join caller
     const joinRes = await request("/games/pilot-phone", {
       method: "POST",
@@ -776,6 +778,8 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       inviteCode: string
     }>(createRes)
     const game = Registry.getInstance().getGameById(gameId)!
+    // This scenario advances manually and submits a second vote in the same epoch.
+    game.updateSettings({ endOnAllAnswered: false })
     // Join phone participant
     const joinRes = await request("/games/pilot-phone", {
       method: "POST",
