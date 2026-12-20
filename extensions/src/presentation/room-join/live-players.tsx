@@ -68,6 +68,7 @@ export function LiveLobbyPlayers({
 }) {
   const inferredTheme = useOptionalShowTheme()
   const colors = inferredTheme?.definition.tokens
+  const perfectPair = inferredTheme?.definition.id === "perfect-pair"
   const previous = useRef<readonly LobbyPlayerRow[] | null>(null)
   const timeouts = useRef(new Map<string, number>())
   const [highlights, setHighlights] = useState<ReadonlySet<string>>(
@@ -78,7 +79,7 @@ export function LiveLobbyPlayers({
   const [compact, setCompact] = useState(false)
   const [pageIndex, setPageIndex] = useState(0)
   const [latestArrival, setLatestArrival] = useState(0)
-  const pageSize = compact ? COMPACT_LOBBY_PAGE_SIZE : LOBBY_PAGE_SIZE
+  const pageSize = compact ? COMPACT_LOBBY_PAGE_SIZE : perfectPair ? 32 : LOBBY_PAGE_SIZE
   const { page, pages, start, end, rows } = lobbyPlayerPage(
     current,
     pageIndex,
@@ -118,11 +119,11 @@ export function LiveLobbyPlayers({
 
     const next = window.setTimeout(
       () => setPageIndex((page + 1) % pages),
-      LOBBY_PAGE_MS,
+      perfectPair ? 5000 : LOBBY_PAGE_MS,
     )
 
     return () => window.clearTimeout(next)
-  }, [pageIndex, page, pages, latestArrival])
+  }, [pageIndex, page, pages, latestArrival, perfectPair])
 
   useEffect(() => {
     const pending = timeouts.current
@@ -177,6 +178,7 @@ export function LiveLobbyPlayers({
     <section
       ref={board}
       data-compact={compact || undefined}
+      data-perfect-pair-guest-board={perfectPair ? "" : undefined}
       data-big12-lobby={inferredTheme?.definition.id === BIG12_DESIGN_ID ? "" : undefined}
       className={`tdz-live-lobby td-z-${theme}`}
       style={
@@ -196,7 +198,13 @@ export function LiveLobbyPlayers({
     >
       <div className="tdz-live-lobby__summary">
         <strong>{tx("lobbyRegister", "PLAYERS")}</strong>
-        <span>
+        {perfectPair ? (
+          <span data-testid="tadazz-lobby-total-connected">
+            {tx("lobbyTotalConnected", "{{connected}} connected overall", {
+              connected: connectedCount ?? visibleConnected,
+            })}
+          </span>
+        ) : <span>
           {tx(
             "lobbyRegisteredConnected",
             "{{connected}} / {{total}} CONNECTED",
@@ -207,8 +215,8 @@ export function LiveLobbyPlayers({
               end,
             },
           )}
-        </span>
-        {connectedCount !== undefined &&
+        </span>}
+        {!perfectPair && connectedCount !== undefined &&
           connectedCount !== visibleConnected && (
             <span data-testid="tadazz-lobby-total-connected">
               {tx("lobbyTotalConnected", "{{connected}} connected overall", {

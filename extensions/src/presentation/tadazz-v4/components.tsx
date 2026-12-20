@@ -838,7 +838,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
   const page = Math.max(0, data.page ?? 0)
   const visibleTeams = birthdayPodium || big12Podium
     ? allTeams.slice(0, 3)
-    : big12 && data.revealFromRank
+    : (big12 || perfectPair) && data.revealFromRank
       ? allTeams.slice(0, data.revealFromRank)
       : !data.revealFromRank && allTeams.length > 4
       ? allTeams.slice(page * 4, (page + 1) * 4)
@@ -858,8 +858,17 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       data-total-entries={allTeams.length}
       data-reveal-from-rank={data.revealFromRank}
       data-big12-podium={big12Podium ? "" : undefined}
+      data-perfect-pair-scoreboard={perfectPair && data.revealFromRank === 5 ? "" : undefined}
     >
       <Big12StarListArt data={data} />
+      {perfectPair && data.revealFromRank === 5 && allTeams.length > 0 && (
+        <img
+          className="pp-scoreboard-trophy"
+          src="/tadazz-show/celebrations/perfect-pair/1.2.0/instructions/trophy.webp"
+          alt=""
+          draggable={false}
+        />
+      )}
       {birthdayPodium && (
         <BirthdayMotionLayer clip="podium" paused={data.scenePaused} />
       )}

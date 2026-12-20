@@ -83,7 +83,9 @@ export function PerfectPairInstructions({
     })
   useNativeStageCapability("perfect-pair-instructions", portraitCapable)
   const titleMinimum = layout.portrait ? Math.max(44, 14 / layout.scale) : 64
-  const bodyFont = 'var(--show-theme-font, "Rubik Variable", Rubik, sans-serif)'
+  const bodyFont = refreshed
+    ? 'var(--pp-font, "Heebo Perfect Pair", sans-serif)'
+    : 'var(--show-theme-font, "Rubik Variable", Rubik, sans-serif)'
   const titleFont =
     !refreshed &&
     theme?.slots.opening.openingCover?.title.font === "celebration-serif"

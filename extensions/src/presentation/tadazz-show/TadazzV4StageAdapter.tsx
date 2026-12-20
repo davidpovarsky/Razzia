@@ -264,6 +264,7 @@ export const TadazzV4StageAdapter = forwardRef<
     onModeChangeRef.current?.(m)
   }, [])
   const interactivePropsRef = useRef({
+    perfectPairLeaderboard: isPerfectPairTheme(theme?.definition),
     interactive,
     multiSelect,
     onSelectOption,
@@ -276,6 +277,7 @@ export const TadazzV4StageAdapter = forwardRef<
     backdropFill,
   })
   interactivePropsRef.current = {
+    perfectPairLeaderboard: isPerfectPairTheme(theme?.definition),
     interactive,
     multiSelect,
     onSelectOption,
@@ -657,7 +659,7 @@ export const TadazzV4StageAdapter = forwardRef<
         await v4Ref.current?.play("leaderboard", {
           title,
           revealFromRank,
-          teams: sorted.slice(0, revealFromRank ?? sorted.length).map((e) => ({
+          teams: (p.perfectPairLeaderboard ? sorted : sorted.slice(0, revealFromRank ?? sorted.length)).map((e) => ({
             id: e.id,
             name: e.name,
             score: e.score,

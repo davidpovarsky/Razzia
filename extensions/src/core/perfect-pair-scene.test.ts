@@ -41,6 +41,13 @@ describe("Perfect Pair native scenes", () => {
     }
   })
 
+  it("restores saved default round IDs while honoring hidden round motion", () => {
+    const scene = { kind: "transition", key: "round-2", title: "An authored round" }
+    expect(authoredPerfectPairRound([scene])).toBe(2)
+    expect(perfectPairClip(modern, scene)).toBe("round")
+    expect(perfectPairClip(modern, { ...scene, perfectPair: { kind: "round", motion: "none" } })).toBeUndefined()
+  })
+
   it("omits disabled album intros and empty tributes from preview", () => {
     const show = celebrationShow(celebrationGame("perfect-pair")!)
     show.cards = show.cards.map((card) => {

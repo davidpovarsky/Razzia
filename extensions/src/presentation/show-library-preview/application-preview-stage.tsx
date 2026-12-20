@@ -348,7 +348,11 @@ function NativeApplicationPreviewStage({
   ])
   const celebrationResult = useMemo(() => {
     const themeId = frame.show.defaults?.showTheme?.id
-    if ((themeId !== "the-big-12" && themeId !== "birthday-spotlight") || !chapter || !card) {
+    if (
+      (themeId !== "the-big-12" && themeId !== "birthday-spotlight" &&
+        !isPerfectPairTheme(theme.definition)) ||
+      !chapter || !card
+    ) {
       return undefined
     }
 
@@ -378,7 +382,7 @@ function NativeApplicationPreviewStage({
     }
 
     return undefined
-  }, [card, chapter, frame.show.cards, frame.show.defaults?.showTheme?.id])
+  }, [card, chapter, frame.show.cards, frame.show.defaults?.showTheme?.id, theme.definition])
 
   const activeSceneData = useMemo(
     () =>

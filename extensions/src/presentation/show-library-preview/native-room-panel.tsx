@@ -1,3 +1,4 @@
+import "../perfect-pair-instructions/perfect-pair-lobby.css"
 import { BIG12_DESIGN_ID } from "../../core/big12-scene"
 import { useOptionalShowTheme } from "../show-themes/context"
 import { FamilyMixupLobby } from "../family-mixup/FamilyMixupLobby"
@@ -183,9 +184,10 @@ export function NativeClassicLobbyPanel({
   // The public room never falls back to private manager names: host and
   // projector receive the same server-approved rows.
   const register = fullShowData?.roster ?? []
+  const perfectPair = theme?.definition.id === "perfect-pair"
   const mode =
     fullShowData?.playerDisplay ??
-    (register.length > 0 && !representatives?.length ? "registered" : undefined)
+    ((perfectPair || register.length > 0) && !representatives?.length ? "registered" : undefined)
   const instructions = fullShowData?.instructions ?? []
   let publicPlayers: LobbyPlayerRow[] = []
 
@@ -382,15 +384,21 @@ export function NativeClassicLobbyPanel({
       data-has-details={hasDetails}
       data-has-public-board={Boolean(playerBoard)}
       data-big12-screen-lobby={theme?.definition.id === BIG12_DESIGN_ID ? "" : undefined}
+      data-perfect-pair-lobby={perfectPair ? "" : undefined}
+      data-perfect-pair-custom-lobby={perfectPair && (theme?.slots.lobby.mediaUrl || theme?.slots.lobby.fill || theme?.slots.lobby.treatment) ? "" : undefined}
       data-has-phone={join.showPhone && Boolean(join.dialNumber)}
     >
       <div className="tz-x-eyebrow" dir="auto">
         {fullShowData?.lobbyTitle || tx("lobbyEyebrow", "JOIN THE SHOW")}
       </div>
-      <div className="tz-x-title">
-        TADA<span>ZZ!</span>
-      </div>
-      <div className="tz-x-underline" />
+      {perfectPair ? <div className="pp-lobby-light" aria-hidden="true" /> : (
+        <>
+          <div className="tz-x-title">
+            TADA<span>ZZ!</span>
+          </div>
+          <div className="tz-x-underline" />
+        </>
+      )}
       <div
         className="tz-lobby-join tz-x-panel"
         data-has-qr={join.showQr}

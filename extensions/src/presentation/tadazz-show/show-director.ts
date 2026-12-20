@@ -1,3 +1,4 @@
+import { perfectPairClip } from "../../core/perfect-pair-scene"
 import { BIG12_DESIGN_ID } from "../../core/big12-scene"
 import { throughTheYearsClip } from "../../core/show-themes/through-the-years"
 import { displayLobbyDialNumbers } from "../room-join/contract"
@@ -463,7 +464,10 @@ function planScene(
   if (throughTheYearsClip(stage.theme, scene)) {
     return [{ op: "custom" }]
   }
-  if (scene.kind === "transition" && scene.perfectPair) {
+  if (
+    (perfectPairClip(stage.theme, scene) && !hasAuthoredCinematicContent(scene) && !scene.background) ||
+    (scene.kind === "transition" && scene.perfectPair)
+  ) {
     return [{ op: "custom" }]
   }
   if (
