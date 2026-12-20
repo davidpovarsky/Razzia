@@ -330,7 +330,10 @@ export class TadazzV4Motion {
             .map((part) => String(part).padStart(2, "0"))
             .join(":")
         : String(left).padStart(2, "0")
-    value.classList.toggle("timer-low", left <= 3)
+    value.classList.toggle(
+      "timer-low",
+      left <= (this.root().getAttribute("data-theme-palette") === "the-big-12" ? 5 : 3),
+    )
 
     if (this.config.originalFamily === "family-mixup") {
       query(this.root(), ".fm-buzzer")?.setAttribute(

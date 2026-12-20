@@ -5,7 +5,12 @@
   isolation: isolate;
   background: var(--big12-paper, #fff5e8);
   color: var(--big12-plum, #482a54);
-  font-family: var(--big12-font, "Nunito Sans Big 12", "Heebo Big 12", sans-serif);
+  font-family: var(
+    --big12-font,
+    "Nunito Sans Big 12",
+    "Heebo Big 12",
+    sans-serif
+  );
 }
 .big12-motion,
 .big12-cinematic-art,
@@ -48,25 +53,43 @@
   justify-content: center;
   overflow-wrap: anywhere;
 }
-.big12-cinematic-title { font-size: 96px; }
-.big12-cinematic-message { font-size: 43px; }
+.big12-cinematic-title {
+  font-size: 96px;
+}
+.big12-cinematic-message {
+  font-size: 43px;
+}
 .big12-round-lights {
   background: radial-gradient(ellipse at 30% 36%, #fff8c254, transparent 47%);
   animation: big12-round-light 4s ease-in-out infinite alternate;
 }
 @keyframes big12-title-in {
-  from { opacity: 0; transform: translateY(20px) scale(.97); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes big12-round-light {
-  to { opacity: .28; }
+  to {
+    opacity: 0.28;
+  }
 }
-.big12-native-cinematic[data-big12-still="true"] :is(.big12-cinematic-copy, .big12-round-lights) {
+.big12-native-cinematic[data-big12-still="true"]
+  :is(.big12-cinematic-copy, .big12-round-lights) {
   animation: none;
 }
 .tdz-scored-winner[data-big12-motion-winner] {
   background: #482a54;
-  font-family: var(--big12-font, "Nunito Sans Big 12", "Heebo Big 12", sans-serif);
+  font-family: var(
+    --big12-font,
+    "Nunito Sans Big 12",
+    "Heebo Big 12",
+    sans-serif
+  );
 }
 .tdz-scored-winner[data-big12-motion-winner] .tdz-scored-winner-copy {
   inset: 19% 9% 25% 56%;
@@ -78,7 +101,9 @@
   font-family: inherit;
   color: #fff5e8;
 }
-.tdz-scored-winner[data-big12-motion-winner] .tdz-scored-winner-copy :is(h1, p, strong) {
+.tdz-scored-winner[data-big12-motion-winner]
+  .tdz-scored-winner-copy
+  :is(h1, p, strong) {
   color: inherit;
   font-family: inherit;
   font-weight: 650;
@@ -97,8 +122,12 @@
   right: auto;
   top: 17%;
 }
-.tzv4-stage[data-native-layout="portrait"] .big12-native-cinematic .big12-cinematic-copy,
-.tzv4-stage[data-native-layout="portrait"] .tdz-scored-winner[data-big12-motion-winner] .tdz-scored-winner-copy {
+.tzv4-stage[data-native-layout="portrait"]
+  .big12-native-cinematic
+  .big12-cinematic-copy,
+.tzv4-stage[data-native-layout="portrait"]
+  .tdz-scored-winner[data-big12-motion-winner]
+  .tdz-scored-winner-copy {
   inset: auto 7% 9%;
   min-height: 31%;
 }
@@ -108,5 +137,7 @@
   object-position: center 13%;
 }
 @media (prefers-reduced-motion: reduce) {
-  .big12-native-cinematic :is(.big12-cinematic-copy, .big12-round-lights) { animation: none; }
+  .big12-native-cinematic :is(.big12-cinematic-copy, .big12-round-lights) {
+    animation: none;
+  }
 }

@@ -441,6 +441,16 @@ function planScene(
   stage: StageSnapshot,
 ): StageStep[] {
   const { scene, activeSceneData } = next
+  if (
+    stage.theme?.id === "the-big-12" &&
+    (scene.kind === "opening" || scene.kind === "closing" ||
+      (scene.kind === "transition" &&
+        (scene.big12Role || /^(?:round-[1-4]|results-are-in|one-last-question|tribute)$/u.test(scene.id ?? "")))) &&
+    !hasAuthoredCinematicContent(scene) &&
+    !scene.background
+  ) {
+    return [{ op: "custom" }]
+  }
   if (throughTheYearsClip(stage.theme, scene)) {
     return [{ op: "custom" }]
   }

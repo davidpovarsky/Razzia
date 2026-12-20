@@ -34,7 +34,7 @@
     transparent 61%
   );
   background-size: 340% 100%;
-  mask: url("/tadazz-show/celebrations/the-big-12/1.2.0/star-list-trophy.png")
+  mask: url("/tadazz-show/celebrations/the-big-12/1.4.0/assets/prop-trophy.png")
     center / contain no-repeat;
   animation: big12-star-list-glint 6s ease-in-out infinite;
 }

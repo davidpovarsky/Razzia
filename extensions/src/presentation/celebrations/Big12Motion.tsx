@@ -43,9 +43,14 @@ export function Big12Cinematic({
   cover?: OpeningCoverDefinition
 }) {
   const background = round ? big12Art.rounds[round - 1] : undefined
-  const delay = playback.reducedMotion || playback.paused
-    ? 0
-    : Math.max(0, (clip === "opening" ? 2150 : clip === "tribute" ? 1300 : 260) - (playback.elapsedMs ?? 0))
+  const delay =
+    playback.reducedMotion || playback.paused
+      ? 0
+      : Math.max(
+          0,
+          (clip === "opening" ? 2150 : clip === "tribute" ? 1300 : 260) -
+            (playback.elapsedMs ?? 0),
+        )
 
   if (cover && playback.paused && !playback.elapsedMs) {
     return <OpeningCover cover={cover} title={title} subtitle={subtitle} />
@@ -73,10 +78,20 @@ export function Big12Cinematic({
       {(title || subtitle) && (
         <div className="big12-cinematic-copy">
           {title && (
-            <StageFitText as="h2" className="big12-cinematic-title" text={title} minFontSize={34} />
+            <StageFitText
+              as="h2"
+              className="big12-cinematic-title"
+              text={title}
+              minFontSize={34}
+            />
           )}
           {subtitle && (
-            <StageFitText as="p" className="big12-cinematic-message" text={subtitle} minFontSize={24} />
+            <StageFitText
+              as="p"
+              className="big12-cinematic-message"
+              text={subtitle}
+              minFontSize={24}
+            />
           )}
         </div>
       )}

@@ -945,8 +945,7 @@ export const TadazzV4StageAdapter = forwardRef<
   useImperativeHandle(ref, () => api, [api])
   const big12Winner =
     theme?.definition.id === "the-big-12" &&
-    screenMode === "win" &&
-    Boolean(winner)
+    screenMode === "win"
   const royalWinner =
     theme?.definition.id === "royal-quiz" &&
     theme.definition.version === "1.1.0" &&
@@ -1055,17 +1054,6 @@ export const TadazzV4StageAdapter = forwardRef<
   }
 
   const renderWinnerName = (): ReactNode => {
-    if (big12Winner && winner) {
-      return (
-        <StageFitText
-          as="span"
-          className="big12-winning-name"
-          text={winner.name}
-          minFontSize={40}
-        />
-      )
-    }
-
     if (royalWinner && winner) {
       return <RoyalWinnerName name={winner.name} />
     }
@@ -1126,8 +1114,8 @@ export const TadazzV4StageAdapter = forwardRef<
               reducedMotion={staticFinale}
             />
           )}
-          {(((birthdayFinale || perfectPairFinale || big12Winner) && winner) ||
-            throughYearsFinale) && (
+          {(((birthdayFinale || perfectPairFinale) && winner) ||
+            throughYearsFinale || big12Winner) && (
             <ScoredWinnerStage
               key={winnerSequence}
               themeId={theme?.definition.id}
