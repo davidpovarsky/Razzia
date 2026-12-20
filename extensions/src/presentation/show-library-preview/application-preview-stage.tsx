@@ -348,7 +348,13 @@ function NativeApplicationPreviewStage({
   ])
   const celebrationResult = useMemo(() => {
     const themeId = frame.show.defaults?.showTheme?.id
-    if ((themeId !== "the-big-12" && themeId !== "birthday-spotlight") || !chapter || !card) {
+    if (
+      (themeId !== "the-big-12" &&
+        themeId !== "birthday-spotlight" &&
+        themeId !== "through-the-years") ||
+      !chapter ||
+      !card
+    ) {
       return undefined
     }
 
