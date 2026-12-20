@@ -46,7 +46,7 @@ def run_job(source, job):
         source_paths = [
             "package.json", "tsconfig.json", "node_modules",
             "extensions/package.json", "extensions/tsconfig.json",
-            "extensions/node_modules", "extensions/src",
+            "extensions/node_modules", "extensions/src", "extensions/game-templates",
             "extensions/qa/package-builder.ts", "extensions/qa/package-media-probe.ts",
             "packages/common", "packages/web/package.json", "packages/web/node_modules",
             "packages/web/src/locales",
