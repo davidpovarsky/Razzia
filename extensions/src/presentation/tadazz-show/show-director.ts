@@ -1,3 +1,4 @@
+import { BIG12_DESIGN_ID } from "../../core/big12-scene"
 import { throughTheYearsClip } from "../../core/show-themes/through-the-years"
 import { displayLobbyDialNumbers } from "../room-join/contract"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
@@ -335,6 +336,14 @@ function planTransition(
     }
 
     case "finale":
+      if (
+        stage.theme?.id === BIG12_DESIGN_ID &&
+        prev?.kind === "scene" &&
+        prev.scene.kind === "closing"
+      ) {
+        return []
+      }
+
       // An authored closing may already own this exact winner screen. Keep its
       // painted finale when the server commits FINISHED after the closing hold.
       if (
@@ -442,7 +451,7 @@ function planScene(
 ): StageStep[] {
   const { scene, activeSceneData } = next
   if (
-    stage.theme?.id === "the-big-12" &&
+    stage.theme?.id === BIG12_DESIGN_ID &&
     (scene.kind === "opening" || scene.kind === "closing" ||
       (scene.kind === "transition" &&
         (scene.big12Role || /^(?:round-[1-4]|results-are-in|one-last-question|tribute)$/u.test(scene.id ?? "")))) &&

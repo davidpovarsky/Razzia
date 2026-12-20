@@ -592,3 +592,105 @@
   > span {
   font-size: 32px;
 }
+
+.tzv4-stage[data-theme-palette="the-big-12"] [data-big12-screen-lobby] {
+  background: var(--big12-paper)
+    url("/tadazz-show/celebrations/the-big-12/1.4.0/assets/12-Gameplay-Background.png")
+    center / cover no-repeat;
+  color: var(--big12-plum);
+  font-family: var(--big12-font);
+}
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-big12-screen-lobby]
+  .tz-lobby-join {
+  background: #f5eafa;
+  border: 3px solid #fdf4f4;
+  box-shadow:
+    0 8px 0 #ba8cb5,
+    0 13px 30px #482a5420;
+  --join-label-color: #482a54;
+  --join-phone-color: #482a54;
+  --join-pin-color: #482a54;
+  --join-website-color: #482a54;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-big12-screen-lobby]
+  .tz-x-eyebrow {
+  color: var(--big12-plum);
+  text-shadow: none;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-big12-screen-lobby][data-has-phone="true"]
+  .tdz-join-stack::before {
+  content: "";
+  display: block;
+  width: 156px;
+  height: 137px;
+  flex-shrink: 0;
+  background: url("/tadazz-show/celebrations/the-big-12/1.4.0/assets/prop-phone.png")
+    center / contain no-repeat;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  [data-big12-screen-lobby]
+  .tdz-join-stack::before {
+  width: 96px;
+  height: 92px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]
+  :is([data-big12-screen-lobby], [data-big12-screen-lobby] *)
+  .tdz-join-stack
+  :is(.tdz-join-phone, .tdz-join-pin, .tdz-join-label) {
+  font-family: var(--big12-font);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-big12-screen-lobby]
+  .tdz-live-lobby[data-lobby-animation="enabled"] {
+  position: relative;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-big12-screen-lobby]
+  .tdz-live-lobby[data-lobby-animation="enabled"]:has(
+    [data-just-connected="true"]
+  )::after {
+  content: "";
+  position: absolute;
+  right: -57px;
+  bottom: 6%;
+  width: 57px;
+  height: 79px;
+  pointer-events: none;
+  background: url("/tadazz-show/celebrations/the-big-12/1.4.0/assets/balloon-lilac.png")
+    center / contain no-repeat;
+  animation: big12-lobby-arrival 1050ms ease-out both;
+}
+@keyframes big12-lobby-arrival {
+  0% {
+    transform: translateY(24px) scale(0.82);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-145px) rotate(5deg);
+    opacity: 0;
+  }
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-reduced-motion="true"]
+  [data-big12-screen-lobby]
+  .tdz-live-lobby::after {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tzv4-stage[data-theme-palette="the-big-12"]
+    [data-big12-screen-lobby]
+    .tdz-live-lobby::after {
+    display: none;
+  }
+}

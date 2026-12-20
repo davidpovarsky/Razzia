@@ -79,6 +79,29 @@ describe("authored native scene text", () => {
     },
   )
 
+  it("plays the Big 12 welcome and tribute before closing without reopening the winner", () => {
+    const stage = { ...idle, theme: { id: "the-big-12", version: "1.0.0" } }
+    const opening: ShowScene = {
+      kind: "scene",
+      key: "opening",
+      scene: { kind: "opening", title },
+    }
+    const tribute: ShowScene = {
+      kind: "scene",
+      key: "tribute",
+      scene: { kind: "transition", big12Role: "tribute", title },
+    }
+    const closing: ShowScene = {
+      kind: "scene",
+      key: "closing",
+      scene: { kind: "closing" },
+    }
+    expect(planTransition(null, opening, stage)).toEqual([{ op: "custom" }])
+    expect(planTransition(opening, tribute, stage)).toEqual([{ op: "custom" }])
+    expect(planTransition(tribute, closing, stage)).toEqual([{ op: "custom" }])
+    expect(planTransition(closing, { kind: "finale", key: "finished", winner: { name: "Ada", score: 90 } }, stage)).toEqual([])
+  })
+
   it("shows tied real winners on the authored celebration finale", () => {
     const finale: ShowScene = {
       kind: "scene",
