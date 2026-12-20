@@ -1,0 +1,85 @@
+import {
+  THROUGH_THE_YEARS_ART_ROOT,
+  throughTheYearsSceneCopy,
+} from "../../core/show-themes/through-the-years"
+import type { OpeningCover as OpeningCoverDefinition } from "../../core/show-themes/opening-cover"
+import type { SceneDescriptor } from "../tadazz-show/presentation-scene"
+import { OpeningCover } from "../show-themes/OpeningCover"
+import { StageFitText } from "../stage-fit-text"
+import { StageMotionLayer } from "./StageMotionLayer"
+
+type Clip = "opening" | "round" | "winner" | "tribute"
+
+type Playback = Pick<
+  Parameters<typeof StageMotionLayer>[0],
+  "elapsedMs" | "paused" | "reducedMotion" | "onPosterUnavailable"
+>
+
+export function ThroughTheYearsMotion({
+  clip,
+  ...playback
+}: Playback & { clip: Clip }) {
+  const path = `${THROUGH_THE_YEARS_ART_ROOT}/motion/${clip}`
+  const complete = (playback.elapsedMs ?? 0) >= 4000
+  const useEndFrame = clip !== "winner" && complete
+
+  return (
+    <StageMotionLayer
+      {...playback}
+      className="through-years-motion"
+      videoUrl={`${path}.mp4`}
+      posterUrl={`${path}${useEndFrame ? "-end" : ""}.jpg`}
+      loop={clip === "winner"}
+    />
+  )
+}
+
+export function ThroughTheYearsScene({
+  clip,
+  scene,
+  cover,
+  ...playback
+}: Playback & {
+  clip: Exclude<Clip, "winner">
+  scene: SceneDescriptor
+  cover?: OpeningCoverDefinition
+}) {
+  const { title, subtitle } = throughTheYearsSceneCopy(scene)
+
+  // Preserve the approved cover in a held opening preview. The supplied
+  // introduction begins only when the stage clock starts.
+  if (cover && playback.paused && !playback.elapsedMs) {
+    return <OpeningCover cover={cover} title={title} subtitle={subtitle} />
+  }
+
+  return (
+    <section className="through-years-scene" data-through-years-clip={clip}>
+      <ThroughTheYearsMotion clip={clip} {...playback} />
+      <div className="through-years-scene-copy">
+        {title && (
+          <div data-studio-element="title" className="through-years-title">
+            <StageFitText
+              as="h2"
+              className="through-years-fit"
+              text={title}
+              minFontSize={32}
+            />
+          </div>
+        )}
+        {subtitle && (
+          <div
+            data-studio-element="subtitle"
+            className="through-years-subtitle"
+          >
+            <StageFitText
+              as="p"
+              className="through-years-fit"
+              text={subtitle}
+              minFontSize={21}
+            />
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}

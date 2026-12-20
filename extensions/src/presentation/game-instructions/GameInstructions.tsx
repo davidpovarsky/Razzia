@@ -1,4 +1,8 @@
 import { BIG12_STAR_LIST_ART } from "../celebrations/big12-star-list"
+import {
+  THROUGH_THE_YEARS_ART_ROOT,
+  isThroughTheYearsTheme,
+} from "../../core/show-themes/through-the-years"
 import { OriginalTrophy } from "../tadazz-v4/catalogue-artwork.js"
 import { useTranslation } from "react-i18next"
 import {
@@ -117,6 +121,7 @@ export function GameInstructions({
   const [lang] = (i18n.resolvedLanguage || i18n.language || "en").split("-")
   const quest = game === "number-quest"
   const big = game === "the-big-12"
+  const throughYears = isThroughTheYearsTheme(theme?.definition)
   const webOnly = data.joinMode === "web-only"
   const webAnswer = t("perfectPairInstructions.webAnswer")
   const math = questSteps(lang)
@@ -180,7 +185,16 @@ export function GameInstructions({
               data-object={object}
               aria-hidden="true"
             >
-              <Illustration object={object} />
+              {throughYears && object !== "web" ? (
+                <img
+                  src={`${THROUGH_THE_YEARS_ART_ROOT}/art/${object === "cup" ? "trophy" : object}.png`}
+                  width={724}
+                  height={724}
+                  alt=""
+                />
+              ) : (
+                <Illustration object={object} />
+              )}
             </div>
             <div className="guide-plaque">
               <StageFitText className="guide-label" text={stepLabels[index]} />
@@ -194,13 +208,17 @@ export function GameInstructions({
           </li>
         ))}
       </ol>
-      <div className="guide-note">
-        <StageFitText
-          className="guide-note-text"
-          text={quest ? note : t("perfectPairInstructions.polls")}
-        />
-        {!webOnly && data.dialNumber && <bdi dir="ltr">{data.dialNumber}</bdi>}
-      </div>
+      {!throughYears && (
+        <div className="guide-note">
+          <StageFitText
+            className="guide-note-text"
+            text={quest ? note : t("perfectPairInstructions.polls")}
+          />
+          {!webOnly && data.dialNumber && (
+            <bdi dir="ltr">{data.dialNumber}</bdi>
+          )}
+        </div>
+      )}
     </section>
   )
 }

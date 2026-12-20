@@ -5,6 +5,8 @@ import { PerfectPairMotion } from "../perfect-pair-instructions/PerfectPairMotio
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import { useOptionalShowTheme } from "../show-themes/context"
 import { BirthdayMotionLayer } from "../celebrations/BirthdayMotion"
+import { ThroughTheYearsMotion } from "../celebrations/ThroughTheYearsMotion"
+import { isThroughTheYearsTheme } from "../../core/show-themes/through-the-years"
 import "./winner-celebration.css"
 
 interface WinnerMotionProps {
@@ -113,7 +115,7 @@ export function ScoredWinnerStage({
   testId = "tadazz-finale-screen",
 }: WinnerMotionProps & {
   names: readonly string[]
-  score: string
+  score?: string
   title?: string
   subtitle?: string
   elapsedMs?: number
@@ -123,9 +125,10 @@ export function ScoredWinnerStage({
   testId?: string | null
 }) {
   const birthday = themeId === "birthday-spotlight"
-  const perfectPair = isPerfectPairTheme(useOptionalShowTheme()?.definition)
-  const [birthdayPosterUnavailable, setBirthdayPosterUnavailable] =
-    useState(false)
+  const definition = useOptionalShowTheme()?.definition
+  const perfectPair = isPerfectPairTheme(definition)
+  const throughYears = isThroughTheYearsTheme(definition)
+  const [motionPosterUnavailable, setMotionPosterUnavailable] = useState(false)
 
   return (
     <section
@@ -133,6 +136,7 @@ export function ScoredWinnerStage({
       data-testid={testId}
       data-birthday-winner={birthday ? "" : undefined}
       data-perfect-pair-winner={perfectPair ? "" : undefined}
+      data-through-years-winner={throughYears ? "" : undefined}
       data-supplied-winner-art={suppliedArt}
     >
       {perfectPair ? (
@@ -141,10 +145,10 @@ export function ScoredWinnerStage({
           paused={paused}
           reducedMotion={reducedMotion}
           elapsedMs={elapsedMs}
-          onPosterUnavailable={() => setBirthdayPosterUnavailable(true)}
+          onPosterUnavailable={() => setMotionPosterUnavailable(true)}
           onSweep={(playing) => {
             if (playing) {
-              setBirthdayPosterUnavailable(false)
+              setMotionPosterUnavailable(false)
             }
           }}
         />
@@ -154,17 +158,25 @@ export function ScoredWinnerStage({
           paused={paused}
           reducedMotion={reducedMotion}
           elapsedMs={elapsedMs}
-          onPosterUnavailable={() => setBirthdayPosterUnavailable(true)}
+          onPosterUnavailable={() => setMotionPosterUnavailable(true)}
           onSweep={(playing) => {
             if (playing) {
-              setBirthdayPosterUnavailable(false)
+              setMotionPosterUnavailable(false)
             }
           }}
+        />
+      ) : throughYears ? (
+        <ThroughTheYearsMotion
+          clip="winner"
+          paused={paused}
+          reducedMotion={reducedMotion}
+          elapsedMs={elapsedMs}
+          onPosterUnavailable={() => setMotionPosterUnavailable(true)}
         />
       ) : (
         backdrop
       )}
-      {!perfectPair && (
+      {!perfectPair && (!throughYears || motionPosterUnavailable) && (
         <WinnerConfetti
           paused={paused}
           reducedMotion={reducedMotion}
@@ -173,7 +185,8 @@ export function ScoredWinnerStage({
         />
       )}
       {!suppliedArt &&
-        (!(birthday || perfectPair) || birthdayPosterUnavailable) && (
+        (!(birthday || perfectPair || throughYears) ||
+          motionPosterUnavailable) && (
           <WinnerTrophy paused={paused} reducedMotion={reducedMotion} />
         )}
       <div className="tdz-scored-winner-copy">
@@ -182,10 +195,12 @@ export function ScoredWinnerStage({
             {title}
           </p>
         )}
-        <h1 data-testid="tadazz-winner-name" dir="auto">
-          {names.join(" & ")}
-        </h1>
-        <strong>{score}</strong>
+        {names.length > 0 && (
+          <h1 data-testid="tadazz-winner-name" dir="auto">
+            {names.join(" & ")}
+          </h1>
+        )}
+        {score && <strong>{score}</strong>}
         {subtitle && (
           <p data-studio-element="subtitle" dir="auto">
             {subtitle}

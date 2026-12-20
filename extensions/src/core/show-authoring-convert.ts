@@ -214,6 +214,9 @@ export function authoredShowToNativeBundleDraft(
             description: card.description,
             ...(card.birthday ? { birthday: card.birthday } : {}),
             ...(card.perfectPair ? { perfectPair: card.perfectPair } : {}),
+            ...(card.throughTheYears
+              ? { throughTheYears: card.throughTheYears }
+              : {}),
             ...(card.round === undefined ? {} : { round: card.round }),
             durationMs: card.durationMs,
             advance: card.advance,
@@ -979,6 +982,9 @@ export function nativeBundleToAuthoredShow(
             description: scene.description,
             ...(scene.birthday ? { birthday: scene.birthday } : {}),
             ...(scene.perfectPair ? { perfectPair: scene.perfectPair } : {}),
+            ...(scene.throughTheYears
+              ? { throughTheYears: scene.throughTheYears }
+              : {}),
             ...(scene.round === undefined ? {} : { round: scene.round }),
             durationMs: scene.durationMs,
             advance: scene.advance,

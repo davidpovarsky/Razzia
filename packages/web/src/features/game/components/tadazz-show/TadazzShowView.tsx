@@ -632,6 +632,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
         let steps: StageStep[] = planTransition(prevSceneRef.current, next, {
           questionKey: handle.questionKey,
           mode: handle.mode,
+          theme: theme.definition,
         })
 
         if (next.kind === "results" && next.question.options.length === 0) {
@@ -693,7 +694,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     } finally {
       busyRef.current = false
     }
-  }, [reduced])
+  }, [reduced, theme.definition])
   useLayoutEffect(() => {
     // Keep the painted scene and director history until status content and its
     // separately delivered counter/extension envelope describe one question.
@@ -1252,7 +1253,14 @@ function TadazzShowContent(props: TadazzShowViewProps) {
           )
         }
 
-        return <TadazzSceneTitleScreen scene={s} />
+        return (
+          <TadazzSceneTitleScreen
+            scene={s}
+            elapsedMs={scene.elapsedMs}
+            paused={isPaused}
+            reducedMotion={reduced}
+          />
+        )
       }
 
       default:

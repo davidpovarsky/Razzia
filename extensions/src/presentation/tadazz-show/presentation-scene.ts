@@ -1,3 +1,4 @@
+import type { ThroughTheYearsTransitionRole } from "../../core/show-themes/through-the-years"
 import { PERFECT_PAIR_THEME_VERSION } from "../../core/show-themes/perfect-pair-theme"
 import type { PerfectPairTransition } from "../../core/perfect-pair-scene"
 import type {
@@ -62,6 +63,7 @@ export interface ShowInput {
 }
 
 export interface SceneDescriptor {
+  throughTheYears?: ThroughTheYearsTransitionRole
   birthday?: BirthdayPerson | BirthdayTransition
   perfectPair?: PerfectPairTransition
   preset?: string

@@ -37,6 +37,7 @@ export function celebrationShow(
   const pause = { durationMs: 5000, advance: "manual" } as const
   const birthday = game.id === "birthday-spotlight"
   const perfectPair = game.id === "perfect-pair"
+  const throughTheYears = game.id === "through-the-years"
   const cards: TadaShowV1["cards"] = [
     {
       ...pause,
@@ -69,6 +70,7 @@ export function celebrationShow(
       kind: "transition",
       title,
       description,
+      ...(throughTheYears ? { throughTheYears: "round" as const } : {}),
       ...(perfectPair
         ? { round: round + 1, perfectPair: { kind: "round", motion: "album" } }
         : {}),
@@ -186,6 +188,7 @@ export function celebrationShow(
         : {
             title: game.tribute,
             description: game.wish,
+            ...(throughTheYears ? { throughTheYears: "tribute" as const } : {}),
             ...(perfectPair
               ? { perfectPair: { kind: "tribute", enabled: true } }
               : {}),

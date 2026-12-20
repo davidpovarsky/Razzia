@@ -1,5 +1,6 @@
 import { hasPerfectPairPodium, PerfectPairPodium } from "../perfect-pair-instructions/PerfectPairMotion"
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
+import { isThroughTheYearsTheme } from "../../core/show-themes/through-the-years"
 import { BirthdayMotionLayer } from "../celebrations/BirthdayMotion"
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { QuestBlocks } from "./CatalogueStageArt"
@@ -224,6 +225,9 @@ export function AnswerSlotV4({
     ...labels,
   }
   const { portrait } = useNativeStageLayout()
+  const throughYears = isThroughTheYearsTheme(
+    useOptionalShowTheme()?.definition,
+  )
   const displayTitle =
     answer.title ||
     answer.alt ||
@@ -342,7 +346,7 @@ export function AnswerSlotV4({
         className="answer-index"
         data-studio-element={recap ? "results" : `answer-badge:${index}`}
       >
-        {id2(index + 1)}
+        {throughYears ? index + 1 : id2(index + 1)}
       </div>
     </PlatformButton>
   )
@@ -794,6 +798,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
   const perfectPair = isPerfectPairTheme(definition)
   const big12 = themeId === "the-big-12"
   const birthday = themeId === "birthday-spotlight"
+  const throughYears = isThroughTheYearsTheme(definition)
   const allTeams = data.teams ?? []
   if (perfectPair && !layout.portrait && data.revealFromRank === 3 && hasPerfectPairPodium(allTeams)) {
     return (
@@ -846,11 +851,12 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       <div className="leader-board">
         {visibleTeams.map((team, i) => {
           const rank = rankOffset + i + 1
-          const place = birthday || perfectPair
-            ? allTeams.findIndex(
-                (candidate) => candidate.score === team.score,
-              ) + 1
-            : rank
+          const place =
+            birthday || perfectPair || throughYears
+              ? allTeams.findIndex(
+                  (candidate) => candidate.score === team.score,
+                ) + 1
+              : rank
 
           return (
             <div
@@ -873,7 +879,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
               >
                 {team.icon || team.name[0] || ""}
               </div>
-              {big12 || birthday || perfectPair ? (
+              {big12 || birthday || perfectPair || throughYears ? (
                 <StageFitText
                   as="div"
                   className="team-name tz-team-name"

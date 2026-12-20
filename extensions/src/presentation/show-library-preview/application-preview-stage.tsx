@@ -174,7 +174,9 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
   useWarmNextMedia(frame.show.cards[index + 1])
 
   if (frame.platformOpening === "active") {
-    return <PreviewPlatformOpening frame={frame} onCommitted={props.onCommitted} />
+    return (
+      <PreviewPlatformOpening frame={frame} onCommitted={props.onCommitted} />
+    )
   }
 
   const stage = frame.packageContext && definition?.kind === "sandboxed-react" ? (
@@ -241,7 +243,9 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
             translate={previewNativeLabels(frame.locale).i18n.t}
           />
         </div>
-      ) : stage}
+      ) : (
+        stage
+      )}
     </PlatformClosingBoundary>
   )
 }
@@ -542,9 +546,10 @@ function NativeApplicationPreviewStage({
         ? planTransition(null, previewScene, {
             mode: "idle",
             questionKey: null,
+            theme: theme.definition,
           })
         : [],
-    [card, key, sceneIdentity],
+    [card, key, sceneIdentity, theme.definition],
   )
   // Editor scrubs keep sequence stable; only recap paging needs elapsed updates.
   const recapPreviewTimeMs = scenePlan.some(

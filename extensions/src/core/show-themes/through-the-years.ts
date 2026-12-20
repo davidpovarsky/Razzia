@@ -1,0 +1,102 @@
+import celebrationContent from "../show-library/celebration-game-content.json" with { type: "json" }
+import { z } from "zod"
+
+export const THROUGH_THE_YEARS_THEME_VERSION = "1.1.0"
+export const THROUGH_THE_YEARS_ART_ROOT =
+  "/tadazz-show/celebrations/through-the-years/1.2.0"
+
+export const throughTheYearsTransitionRoleSchema = z.enum(["round", "tribute"])
+export type ThroughTheYearsTransitionRole = z.infer<
+  typeof throughTheYearsTransitionRoleSchema
+>
+
+export function isThroughTheYearsTheme(
+  theme?: { id: string; version: string } | null,
+): boolean {
+  return (
+    theme?.id === "through-the-years" &&
+    theme.version === THROUGH_THE_YEARS_THEME_VERSION
+  )
+}
+
+const catalogue = celebrationContent.find(
+  ({ id }) => id === "through-the-years",
+)
+
+interface ThroughTheYearsAuthoredScene {
+  id?: string
+  kind: string
+  title?: string
+  subtitle?: string
+  description?: string
+  throughTheYears?: ThroughTheYearsTransitionRole
+  mediaUrl?: string
+  lottieUrl?: string
+  overlayAnimations?: unknown[]
+  background?: unknown
+}
+
+export function throughTheYearsSceneCopy(scene: ThroughTheYearsAuthoredScene) {
+  const title = scene.title?.trim()
+  const subtitle = (scene.subtitle ?? scene.description)?.trim()
+
+  return {
+    title: title === catalogue?.tribute ? "Mazel Tov!" : title,
+    subtitle:
+      subtitle === catalogue?.wish
+        ? "Countless memories. Generations of nachas."
+        : subtitle === `${catalogue?.subtitle} · ${catalogue?.headline}`
+          ? "The Anniversary Edition"
+          : subtitle,
+  }
+}
+
+export function throughTheYearsClip(
+  theme: { id: string; version: string } | undefined,
+  scene: ThroughTheYearsAuthoredScene,
+): "opening" | "round" | "tribute" | undefined {
+  if (
+    !isThroughTheYearsTheme(theme) ||
+    scene.mediaUrl ||
+    scene.lottieUrl ||
+    scene.overlayAnimations?.length ||
+    scene.background
+  ) {
+    return
+  }
+
+  if (scene.kind === "opening") {
+    return "opening"
+  }
+
+  if (scene.kind !== "transition") {
+    return
+  }
+
+  // Installed copies have generated UUIDs. Recognize the original catalogue
+  // copy as well as the explicit role used for new and edited games.
+  const legacyTribute =
+    scene.id === "tribute" ||
+    Boolean(scene.title && scene.title === catalogue?.tribute) ||
+    Boolean(scene.description && scene.description === catalogue?.wish)
+  const legacyRound =
+    /^round-[1-9]\d*$/u.test(scene.id ?? "") ||
+    catalogue?.rounds.some(
+      ([title, description]) =>
+        scene.title === title || scene.description === description,
+    )
+  const role =
+    scene.throughTheYears ??
+    (legacyTribute ? "tribute" : legacyRound ? "round" : undefined)
+
+  if (
+    role === "tribute" &&
+    (scene.title?.trim() || scene.subtitle?.trim() || scene.description?.trim())
+  ) {
+    return role
+  }
+
+  if (role === "round" && scene.title?.trim()) {
+    return role
+  }
+}

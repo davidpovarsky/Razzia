@@ -1,6 +1,8 @@
 import { PerfectPairScene } from "../perfect-pair-instructions/PerfectPairMotion"
 import { perfectPairClip } from "../../core/perfect-pair-scene"
 import { BirthdayScene } from "../celebrations/BirthdayMotion"
+import { ThroughTheYearsScene } from "../celebrations/ThroughTheYearsMotion"
+import { throughTheYearsClip } from "../../core/show-themes/through-the-years"
 // oxlint-disable typescript/no-unnecessary-condition -- Native recap snapshots may have empty option arrays; preserve existing runtime guards.
 import { CatalogueOpening, QuestBlocks } from "../tadazz-v4/CatalogueStageArt"
 import { useEffect, useState, type ReactNode, type CSSProperties } from "react"
@@ -467,6 +469,21 @@ export function TadazzSceneTitleScreen({
         id={theme.definition.id}
         title={scene.title}
         subtitle={scene.subtitle ?? scene.description}
+      />
+    )
+  }
+
+  const throughYears = throughTheYearsClip(theme?.definition, scene)
+  if (throughYears && (throughYears !== "opening" || cover)) {
+    return (
+      <ThroughTheYearsScene
+        key={scene.id}
+        scene={scene}
+        clip={throughYears}
+        cover={cover}
+        elapsedMs={elapsedMs}
+        paused={paused}
+        reducedMotion={reducedMotion}
       />
     )
   }

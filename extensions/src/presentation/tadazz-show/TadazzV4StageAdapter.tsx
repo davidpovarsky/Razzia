@@ -1,4 +1,5 @@
 import { PerfectPairScene } from "../perfect-pair-instructions/PerfectPairMotion"
+import { isThroughTheYearsTheme } from "../../core/show-themes/through-the-years"
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import { RoyalWinnerName } from "../original-themes/RoyalWinnerName"
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
@@ -968,6 +969,8 @@ export const TadazzV4StageAdapter = forwardRef<
     ) : null
   const perfectPair = isPerfectPairTheme(theme?.definition)
   const perfectPairFinale = scoredFinale && perfectPair
+  const throughYearsFinale =
+    screenMode === "win" && isThroughTheYearsTheme(theme?.definition)
   const openingCover = resolveOpeningCover(theme, {
     backgroundUrl: backdropUrl,
     backgroundFill: backdropFill,
@@ -1123,70 +1126,78 @@ export const TadazzV4StageAdapter = forwardRef<
               reducedMotion={staticFinale}
             />
           )}
-          {(birthdayFinale || perfectPairFinale) && winner && (
+          {(((birthdayFinale || perfectPairFinale) && winner) ||
+            throughYearsFinale) && (
             <ScoredWinnerStage
               key={winnerSequence}
               themeId={theme?.definition.id}
-              names={[winner.name]}
-              score={stageLabels.points(winner.score)}
-              title={screenText.title || stageLabels.champion}
+              names={winner ? [winner.name] : []}
+              score={winner ? stageLabels.points(winner.score) : undefined}
+              title={
+                screenText.title ||
+                (winner ? stageLabels.champion : stageLabels.finaleNoWinner)
+              }
               subtitle={screenText.subtitle}
               paused={pausedFinale}
               reducedMotion={staticFinale}
               testId={null}
             />
           )}
-          {!schoolFiles && !familyMixup && !birthdayFinale && !perfectPairFinale && (
-            <>
-              {guessOffLook && <GuessOffWinnerDecoration />}
-              {big12Winner && (
-                <div className="big12-winner-rosette" aria-hidden="true">
-                  <span>★</span>
+          {!schoolFiles &&
+            !familyMixup &&
+            !birthdayFinale &&
+            !perfectPairFinale &&
+            !throughYearsFinale && (
+              <>
+                {guessOffLook && <GuessOffWinnerDecoration />}
+                {big12Winner && (
+                  <div className="big12-winner-rosette" aria-hidden="true">
+                    <span>★</span>
+                  </div>
+                )}
+                {scoredFinale && (
+                  <>
+                    <WinnerConfetti
+                      key={winnerSequence}
+                      delayMs={FINALE.nameDelay}
+                      themeId={theme?.definition.id}
+                      paused={pausedFinale}
+                      reducedMotion={staticFinale}
+                    />
+                    <WinnerTrophy
+                      key={`trophy:${winnerSequence}`}
+                      className="tdz-stage-winner-trophy"
+                      paused={pausedFinale}
+                      reducedMotion={staticFinale}
+                    />
+                  </>
+                )}
+                <img
+                  ref={winLogoRef}
+                  className="tz-win-logo"
+                  src={TADAZZ_LOGO_URL}
+                  alt="TADAZZ!"
+                />
+                <StageSceneCaption
+                  text={screenText}
+                  variant="finale"
+                  fallbackTitle={
+                    winner ? stageLabels.champion : stageLabels.finaleNoWinner
+                  }
+                  titleRef={winHeadlineRef}
+                />
+                <div
+                  ref={winNameRef}
+                  className="tz-win-name"
+                  data-testid="tadazz-winner-name"
+                >
+                  {renderWinnerName()}
                 </div>
-              )}
-              {scoredFinale && (
-                <>
-                  <WinnerConfetti
-                    key={winnerSequence}
-                    delayMs={FINALE.nameDelay}
-                    themeId={theme?.definition.id}
-                    paused={pausedFinale}
-                    reducedMotion={staticFinale}
-                  />
-                  <WinnerTrophy
-                    key={`trophy:${winnerSequence}`}
-                    className="tdz-stage-winner-trophy"
-                    paused={pausedFinale}
-                    reducedMotion={staticFinale}
-                  />
-                </>
-              )}
-              <img
-                ref={winLogoRef}
-                className="tz-win-logo"
-                src={TADAZZ_LOGO_URL}
-                alt="TADAZZ!"
-              />
-              <StageSceneCaption
-                text={screenText}
-                variant="finale"
-                fallbackTitle={
-                  winner ? stageLabels.champion : stageLabels.finaleNoWinner
-                }
-                titleRef={winHeadlineRef}
-              />
-              <div
-                ref={winNameRef}
-                className="tz-win-name"
-                data-testid="tadazz-winner-name"
-              >
-                {renderWinnerName()}
-              </div>
-              <div ref={winScoreRef} className="tz-win-score">
-                {renderWinnerScore()}
-              </div>
-            </>
-          )}
+                <div ref={winScoreRef} className="tz-win-score">
+                  {renderWinnerScore()}
+                </div>
+              </>
+            )}
         </div>
       </div>
 

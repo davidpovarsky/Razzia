@@ -1,0 +1,142 @@
+[
+  {
+    "id": "through-the-years.anniversary.opening",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/motion/opening.mp4",
+    "kind": "video",
+    "sha256": "8c48b9cb0aaa4db746ce820c6a7d603d25731c866922f86b815608714fe015b6",
+    "bytes": 2177328
+  },
+  {
+    "id": "through-the-years.anniversary.round",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/motion/round.mp4",
+    "kind": "video",
+    "sha256": "eba1ccab180218d6de4137b99b716b0c197675fbca7cee89c5b4aef294e060fe",
+    "bytes": 2289891
+  },
+  {
+    "id": "through-the-years.anniversary.winner",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/motion/winner.mp4",
+    "kind": "video",
+    "sha256": "5dfee43d7d2a7512398cc40243485bdf5d8b0d7c5be8e5192b1f0f92e6ac6881",
+    "bytes": 3965638
+  },
+  {
+    "id": "through-the-years.anniversary.tribute",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/motion/tribute.mp4",
+    "kind": "video",
+    "sha256": "7fcea73c61857c42b1f253186f703c9ecec579ec7d23c13f134dbbdeaf7ffe88",
+    "bytes": 1723079
+  },
+  {
+    "id": "through-the-years.anniversary.opening-poster",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/motion/opening.jpg",
+    "kind": "image",
+    "sha256": "a47bc24dc0a6395a36ef3261070e1df88c3f959a84be00d6b27f723188b321f2",
+    "bytes": 109627
+  },
+  {
+    "id": "through-the-years.anniversary.round-poster",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/motion/round.jpg",
+    "kind": "image",
+    "sha256": "eb53d04a01485bfae267fbd8719af5068f4624f2d42be450c1b008d9f6c3afda",
+    "bytes": 95847
+  },
+  {
+    "id": "through-the-years.anniversary.winner-poster",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/motion/winner.jpg",
+    "kind": "image",
+    "sha256": "5d4bc4b4100e69739c43d48ab4849545c15f5f26c5caff988c6374df6d4a49d2",
+    "bytes": 88234
+  },
+  {
+    "id": "through-the-years.anniversary.tribute-poster",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/motion/tribute.jpg",
+    "kind": "image",
+    "sha256": "d906d7e9ee93f56dda93aea89d613f37ce9788613e8490609ea7f8afa8014836",
+    "bytes": 63259
+  },
+  {
+    "id": "through-the-years.anniversary.opening-end-poster",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/motion/opening-end.jpg",
+    "kind": "image",
+    "sha256": "92fff9229a6cebf831519ababf79d8170bb7537dfbe50879bec401ac1f7412a4",
+    "bytes": 97605
+  },
+  {
+    "id": "through-the-years.anniversary.round-end-poster",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/motion/round-end.jpg",
+    "kind": "image",
+    "sha256": "df6a7b0bc0028942d016363c0b789954ace7e9b09d62d180b377bb249f3073a1",
+    "bytes": 92470
+  },
+  {
+    "id": "through-the-years.anniversary.tribute-end-poster",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/motion/tribute-end.jpg",
+    "kind": "image",
+    "sha256": "61c5d6defcb45b53ec95f0a8c52e8463d31eae1cf6ca9b59c8e1eba5e4f96a92",
+    "bytes": 63165
+  },
+  {
+    "id": "through-the-years.anniversary.microphone",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/microphone.png",
+    "kind": "image",
+    "sha256": "8b5bc0b9227dc26012414e58ba61a7135eaacff51e07dce2a533961bc0dd9155",
+    "bytes": 397415
+  },
+  {
+    "id": "through-the-years.anniversary.phone",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/phone.png",
+    "kind": "image",
+    "sha256": "0d869b36929e8893a1ceb32672a3c1a9ed1a47e79d30c50a9b15e94c7b2a385d",
+    "bytes": 350083
+  },
+  {
+    "id": "through-the-years.anniversary.trophy",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/trophy.png",
+    "kind": "image",
+    "sha256": "147108d7399162ab042d565d8a5da759e2e6143d7f468cd887ece4572129004e",
+    "bytes": 418947
+  },
+  {
+    "id": "through-the-years.anniversary.number-tag",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/number-tag.png",
+    "kind": "image",
+    "sha256": "1fa21da801d7d20fcfb11d30d17b001ec90cc47806b01eedec8313b8787089d1",
+    "bytes": 623167
+  },
+  {
+    "id": "through-the-years.anniversary.rank-plaque",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/rank-plaque.png",
+    "kind": "image",
+    "sha256": "3b1cffadf655a1f6db0b022be48826551e59e289d6a698aa98fb4ebbc917dbd3",
+    "bytes": 680146
+  },
+  {
+    "id": "through-the-years.anniversary.paper-card",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/paper-card.png",
+    "kind": "image",
+    "sha256": "00219afdd70f2150c30341f331d2408d292eed31d9bbe2f84ccb254e295d3a55",
+    "bytes": 2259555
+  },
+  {
+    "id": "through-the-years.anniversary.gameplay",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/gameplay.png",
+    "kind": "image",
+    "sha256": "98dd03c60c6e1bb5c2d85760bf6cb47c7a8a325cf274e8850db22317ed5890fb",
+    "bytes": 2357778
+  },
+  {
+    "id": "through-the-years.anniversary.stopwatch",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/stopwatch.png",
+    "kind": "image",
+    "sha256": "191ea4448ca7dd95e0985652a4d29f5bb3ec8e5afd03e2ed2227e0189953c63a",
+    "bytes": 1526704
+  },
+  {
+    "id": "through-the-years.anniversary.lobby",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/lobby.png",
+    "kind": "image",
+    "sha256": "1edba8615564174ab075c956847d2dd0754a851fc429b0b2c802dab6c737503c",
+    "bytes": 1951530
+  }
+]

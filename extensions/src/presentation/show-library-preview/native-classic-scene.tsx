@@ -100,7 +100,14 @@ export function NativeClassicScene({
       />
     )
   } else {
-    content = <TadazzSceneTitleScreen scene={descriptor} />
+    content = (
+      <TadazzSceneTitleScreen
+        scene={descriptor}
+        elapsedMs={elapsedMs}
+        paused={paused}
+        reducedMotion={reducedMotion}
+      />
+    )
   }
 
   const cinematic =

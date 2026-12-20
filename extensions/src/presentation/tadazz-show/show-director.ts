@@ -1,3 +1,4 @@
+import { throughTheYearsClip } from "../../core/show-themes/through-the-years"
 import { displayLobbyDialNumbers } from "../room-join/contract"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 // oxlint-disable no-await-in-loop -- Scene choreography and ordered stage operations must complete before the next step starts.
@@ -143,6 +144,7 @@ export type StageStep =
     }
 
 export interface StageSnapshot {
+  theme?: { id: string; version: string }
   questionKey: string | null
   mode: StageMode
 }
@@ -439,6 +441,9 @@ function planScene(
   stage: StageSnapshot,
 ): StageStep[] {
   const { scene, activeSceneData } = next
+  if (throughTheYearsClip(stage.theme, scene)) {
+    return [{ op: "custom" }]
+  }
   if (scene.kind === "transition" && scene.perfectPair) {
     return [{ op: "custom" }]
   }

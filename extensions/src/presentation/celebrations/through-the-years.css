@@ -1,0 +1,379 @@
+/* heebo-hebrew-wght-normal */
+@font-face {
+  font-family: "Heebo Anniversary";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/tadazz-show/celebrations/through-the-years/1.2.0/fonts/heebo-hebrew-wght-normal.woff2)
+    format("woff2-variations");
+  unicode-range:
+    U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+/* heebo-latin-ext-wght-normal */
+@font-face {
+  font-family: "Heebo Anniversary";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/tadazz-show/celebrations/through-the-years/1.2.0/fonts/heebo-latin-ext-wght-normal.woff2)
+    format("woff2-variations");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* heebo-latin-wght-normal */
+@font-face {
+  font-family: "Heebo Anniversary";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/tadazz-show/celebrations/through-the-years/1.2.0/fonts/heebo-latin-wght-normal.woff2)
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+.tzv4-stage[data-through-the-years] {
+  --show-theme-font: "Heebo Anniversary", "Noto Sans Hebrew", sans-serif;
+  --years-ink: #342126;
+  --years-parchment: #f2e7d4;
+  --years-brass: #b99a64;
+  font-family: var(--show-theme-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.tzv4-stage[data-through-the-years]
+  :is(
+    .q-text,
+    .eyebrow,
+    .answer-title,
+    .answer-index,
+    .countdown-floater,
+    .guide-title,
+    .guide-label,
+    .leader-head,
+    .team-row,
+    .team-name,
+    .team-rank,
+    .team-score,
+    .tdz-scored-winner-copy
+  ) {
+  font-family: var(--show-theme-font);
+  letter-spacing: normal;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .tzv4-scene-root:has(.q-frame)::before {
+  display: none;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years] .q-frame .q-text {
+  color: var(--years-ink);
+  font-weight: 600;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years] .q-frame .eyebrow {
+  color: var(--years-ink);
+  background: var(--years-parchment);
+  border: 1px solid var(--years-brass);
+  box-shadow: none;
+  font-weight: 500;
+}
+
+.tzv4-stage[data-through-the-years]
+  .choice-slot[data-answer-layout]
+  .answer-card {
+  --answer-caption-ink: var(--years-ink);
+  color: var(--years-ink);
+  border-color: #ece1c5;
+  background: var(--years-parchment)
+    url("/tadazz-show/celebrations/through-the-years/1.2.0/art/paper-card.png")
+    center / 100% 100% no-repeat;
+}
+
+.tzv4-stage[data-through-the-years]
+  .choice-slot[data-answer-layout]
+  .answer-title {
+  color: var(--years-ink);
+  font-weight: 550;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout]
+  .answer-index {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  box-sizing: border-box;
+  width: 70px;
+  height: 106px;
+  padding: 0 0 12px;
+  border: 0;
+  color: var(--years-ink);
+  background: transparent
+    url("/tadazz-show/celebrations/through-the-years/1.2.0/art/number-tag.png")
+    center / contain no-repeat;
+  box-shadow: none;
+  font-weight: 650;
+  direction: ltr;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-through-the-years]
+  .choice-slot[data-answer-layout]
+  .answer-index {
+  width: calc(25px / var(--scale));
+  height: calc(38px / var(--scale));
+  padding-block-end: calc(4.5px / var(--scale));
+  font-size: calc(15px / var(--scale));
+}
+
+.tzv4-stage[data-through-the-years] [data-v4-choice] {
+  --result-card-accent: #b99a64;
+  --result-card-strength: 46%;
+  --result-card-verdict-strength: 51%;
+  --result-label-surface: #fff6e5;
+  --result-label-ink: #342126;
+}
+
+.tzv4-stage[data-through-the-years] [data-v4-choice].is-correct {
+  --result-card-accent: #36734d;
+  --result-card-strength: var(--result-card-verdict-strength);
+}
+
+.tzv4-stage[data-through-the-years] [data-v4-choice].is-incorrect {
+  --result-card-accent: #a44743;
+  --result-card-strength: var(--result-card-verdict-strength);
+}
+
+.tzv4-stage[data-through-the-years]
+  [data-v4-choice].is-correct[data-result-visible="true"]
+  .result-percentage::after {
+  content: " ✓";
+  color: #36734d;
+}
+
+.tzv4-stage[data-through-the-years]
+  [data-v4-choice].is-incorrect[data-result-visible="true"]
+  .result-percentage::after {
+  content: " ×";
+  color: #a44743;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-original-family]
+  )
+  .countdown-floater {
+  background: transparent
+    url("/tadazz-show/celebrations/through-the-years/1.2.0/art/stopwatch.png")
+    center / contain no-repeat;
+  border: 0;
+  box-shadow: none;
+}
+
+.tzv4-stage[data-through-the-years] .countdown-floater::before,
+.tzv4-stage[data-through-the-years] .countdown-floater::after,
+.tzv4-stage[data-through-the-years] .countdown-label {
+  display: none;
+}
+
+.tzv4-stage[data-through-the-years] .countdown-floater .countdown-ring {
+  position: absolute;
+  inset: 31% 23% 11%;
+  width: auto;
+  height: auto;
+}
+
+.tzv4-stage[data-through-the-years] .countdown-ring .timer-track {
+  stroke: #c6aa79;
+  stroke-width: 7;
+}
+
+.tzv4-stage[data-through-the-years] .countdown-ring .timer-progress {
+  stroke: #642b3b;
+  stroke-width: 7;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-original-family]
+  )
+  .countdown-floater
+  .countdown-value {
+  top: 60%;
+  inset-inline: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--years-ink);
+  font-size: 40px;
+  font-weight: 650;
+  line-height: 1;
+  text-shadow: none;
+  transform: translateY(-50%);
+  direction: ltr;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-original-family]
+  )
+  .countdown-floater
+  .countdown-value.timer-low {
+  color: #a44743;
+}
+
+.tzv4-stage[data-through-the-years] .leader-head h2 {
+  color: var(--years-parchment);
+  font-family: var(--show-theme-font);
+  font-weight: 650;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years] .team-row {
+  color: var(--years-ink);
+  background: var(--years-parchment);
+  border-color: var(--years-brass);
+}
+
+.tzv4-stage[data-through-the-years]
+  .team-row
+  :is(.team-name, .team-score, .team-rank) {
+  color: var(--years-ink);
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-through-the-years] .team-row .team-rank {
+  background: url("/tadazz-show/celebrations/through-the-years/1.2.0/art/rank-plaque.png")
+    center / 100% 100% no-repeat;
+}
+
+.tzv4-stage[data-through-the-years] .team-row .team-score {
+  direction: ltr;
+}
+
+.tzv4-stage[data-through-the-years] .game-guide .guide-object > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tzv4-stage[data-through-the-years] .game-guide li {
+  animation: through-years-instruction-in 400ms both ease-out;
+}
+
+.tzv4-stage[data-through-the-years] .game-guide li:nth-child(2) {
+  animation-delay: 375ms;
+}
+
+.tzv4-stage[data-through-the-years] .game-guide li:nth-child(3) {
+  animation-delay: 750ms;
+}
+
+@keyframes through-years-instruction-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.92);
+  }
+}
+
+.tzv4-stage[data-through-the-years][data-reduced-motion="true"] .game-guide li {
+  animation: none;
+}
+
+.tzv4-stage[data-through-the-years][data-scene-paused="true"] .game-guide li {
+  animation-play-state: paused;
+}
+
+.through-years-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #342126;
+}
+
+.through-years-motion.tdz-stage-motion-layer {
+  background: #342126;
+}
+
+.through-years-scene-copy,
+.tdz-scored-winner[data-through-years-winner] .tdz-scored-winner-copy {
+  position: absolute;
+  z-index: 1;
+  inset: 24% 7% 27% 52%;
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  padding: 24px;
+  color: #fff2de;
+  background: linear-gradient(90deg, transparent, #342126c9);
+  text-shadow: none;
+  text-align: center;
+}
+
+.through-years-scene[data-through-years-clip="tribute"]
+  .through-years-scene-copy {
+  left: 66%;
+}
+
+.through-years-title {
+  height: 200px;
+  font-size: 82px;
+  font-weight: 650;
+}
+
+.through-years-subtitle {
+  height: 120px;
+  font-size: 45px;
+  font-weight: 500;
+}
+
+.through-years-scene-copy :is(h2, p) {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  text-shadow: none;
+}
+
+.tdz-scored-winner[data-through-years-winner] .tdz-scored-winner-copy {
+  left: 55%;
+  width: auto;
+  max-height: none;
+  overflow: hidden;
+}
+
+.tdz-scored-winner[data-through-years-winner]
+  .tdz-scored-winner-copy
+  :is(h1, strong, p) {
+  font-family: inherit;
+  letter-spacing: normal;
+  color: #fff2de;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.tdz-scored-winner[data-through-years-winner] .tdz-scored-winner-copy h1 {
+  font-size: clamp(36px, 5cqw, 88px);
+  font-weight: 650;
+}
+
+.tdz-scored-winner[data-through-years-winner] .tdz-scored-winner-copy strong {
+  justify-self: center;
+  background: #642b3b;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.tzv4-stage[data-through-the-years][data-reduced-motion="false"][data-scene-paused="false"][data-theme-slot="voting"]
+  .answer-index {
+  animation: through-years-tag-sway 2s ease-in-out infinite alternate;
+}
+
+@keyframes through-years-tag-sway {
+  to {
+    transform: translateY(2px) rotate(1deg);
+  }
+}

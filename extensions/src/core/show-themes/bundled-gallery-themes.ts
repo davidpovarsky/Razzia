@@ -3,6 +3,8 @@ import { openingCoverLayoutSchema } from "./opening-cover-schema"
 import perfectPairAssets from "./perfect-pair-assets.json" with { type: "json" }
 import { PERFECT_PAIR_THEME_VERSION } from "./perfect-pair-theme"
 import celebrationContent from "../show-library/celebration-game-content.json" with { type: "json" }
+import throughTheYearsAssets from "./through-the-years-assets.json" with { type: "json" }
+import { isThroughTheYearsTheme } from "./through-the-years"
 import {
   numberQuestCoverArt,
   numberQuestTemplateThemeVersion,
@@ -685,6 +687,39 @@ const celebrationCoverThemes = legacyCelebrations.map((previous) => {
     variant.openingCover = openingCoverLayoutSchema.parse(cover.opening.layout)
   }
 
+  if (isThroughTheYearsTheme(theme)) {
+    theme.assets.push(
+      ...throughTheYearsAssets.map((asset) => ({
+        ...asset,
+        kind: asset.kind === "video" ? ("video" as const) : ("image" as const),
+        rights: "owner-authorized" as const,
+        provenance:
+          "Through the Years supplied animation and artwork, December 20 2026",
+        preload: "slot" as const,
+      })),
+    )
+    const backgrounds = {
+      lobby: "lobby",
+      question: "gameplay",
+      answerCards: "gameplay",
+      voting: "gameplay",
+      voteLock: "gameplay",
+      resultsReveal: "gameplay",
+    } as const
+    for (const slot of Object.keys(
+      backgrounds,
+    ) as (keyof typeof backgrounds)[]) {
+      const definition = theme.slots[slot]
+      const variant = definition.variants.find(
+        ({ id }) => id === definition.defaultVariantId,
+      )
+
+      if (variant) {
+        variant.backgroundAssetId = `through-the-years.anniversary.${backgrounds[slot]}`
+      }
+    }
+  }
+
   return showThemeDefinitionSchema.parse(theme)
 })
 
@@ -696,12 +731,14 @@ const perfectPairTheme = (() => {
 
   const theme = structuredClone(previous)
   theme.version = PERFECT_PAIR_THEME_VERSION
-  theme.assets.push(...perfectPairAssets.map((asset) => ({
-    ...asset,
-    kind: asset.kind === "video" ? "video" as const : "image" as const,
-    rights: "owner-authorized" as const,
-    preload: "slot" as const,
-  })))
+  theme.assets.push(
+    ...perfectPairAssets.map((asset) => ({
+      ...asset,
+      kind: asset.kind === "video" ? ("video" as const) : ("image" as const),
+      rights: "owner-authorized" as const,
+      preload: "slot" as const,
+    })),
+  )
   const gameplay = "perfect-pair.gameplay-emerald"
   theme.adapterAssets.questionBackdrop = gameplay
   theme.adapterAssets.showBackdrop = gameplay

@@ -3,6 +3,7 @@ import {
   birthdayTransitionSchema,
 } from "./birthday-scene"
 import { perfectPairTransitionSchema } from "./perfect-pair-scene"
+import { throughTheYearsTransitionRoleSchema } from "./show-themes/through-the-years"
 import { z } from "zod"
 import { gamePosterUrlSchema } from "./game-poster"
 import { applicationCompositionPinSchema } from "./show-library/application-composition-pin"
@@ -176,6 +177,7 @@ export const transitionSceneSchema = z.strictObject({
   description: z.string().max(500).optional(),
   birthday: birthdayTransitionSchema.optional(),
   perfectPair: perfectPairTransitionSchema.optional(),
+  throughTheYears: throughTheYearsTransitionRoleSchema.optional(),
   round: z.number().int().min(1).max(10).optional(),
   durationMs: z.number().int().min(500).max(60000).default(5000),
   advance: z.enum(SCENE_ADVANCE_MODES).default("auto"),

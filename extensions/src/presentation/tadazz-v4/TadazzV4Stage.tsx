@@ -60,6 +60,8 @@ import "./full-card-result.css"
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import "../perfect-pair-instructions/perfect-pair-scenes.css"
 import celebrationStageCss from "./celebration-stage.css?inline"
+import throughYearsCss from "../celebrations/through-the-years.css?inline"
+import { isThroughTheYearsTheme } from "../../core/show-themes/through-the-years"
 import originalThemeCss from "../original-themes/original-themes.css?inline"
 import familyMixupCss from "../family-mixup/family-mixup.css?inline"
 import {
@@ -880,7 +882,12 @@ export const TadazzV4Stage = forwardRef<
             .join(" ")}
           data-book-stage={story ? "true" : undefined}
           data-theme-palette={paletteTheme?.definition.id}
-          data-perfect-pair-theme={isPerfectPairTheme(paletteTheme?.definition) ? "" : undefined}
+          data-through-the-years={
+            isThroughTheYearsTheme(paletteTheme?.definition) ? "" : undefined
+          }
+          data-perfect-pair-theme={
+            isPerfectPairTheme(paletteTheme?.definition) ? "" : undefined
+          }
           data-theme-inheritance={inheritance}
           data-theme-slot={visualSlot}
           data-original-family={originalFamily}
@@ -910,6 +917,9 @@ export const TadazzV4Stage = forwardRef<
           <style data-big12-scene-styles>{big12SceneCss}</style>
           {nativePortraitSupported && (
             <style data-native-portrait-styles>{nativePortraitCss}</style>
+          )}
+          {isThroughTheYearsTheme(paletteTheme?.definition) && (
+            <style data-through-years-styles>{throughYearsCss}</style>
           )}
           {originalFamily ? (
             <style data-original-theme-styles>
