@@ -14,10 +14,10 @@ test("home hero plays all five scenes and keeps the existing primary actions", a
     page.getByRole("heading", { name: "Make it a show." }),
   ).toBeVisible()
   await expect(
-    page.getByRole("button", { name: "Browse ready-made games" }),
+    page.getByRole("button", { name: "Find a game", exact: true }),
   ).toBeVisible()
   await expect(
-    page.getByRole("button", { name: "Create a game", exact: true }),
+    page.getByRole("button", { name: "Create your own", exact: true }),
   ).toBeVisible()
   await expect(
     page.getByRole("button", { name: "Try a free demo" }),
@@ -86,7 +86,7 @@ test("home hero plays all five scenes and keeps the existing primary actions", a
       ),
     )
     .toBe(true)
-  await page.getByRole("button", { name: "Browse ready-made games" }).click()
+  await page.getByRole("button", { name: "Find a game", exact: true }).click()
   await expect(page).toHaveURL(/view=store/)
   await expect(hero).toHaveCount(0)
 })
