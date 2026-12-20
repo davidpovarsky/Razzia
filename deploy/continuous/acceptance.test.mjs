@@ -153,7 +153,7 @@ async function startBackend(t, { slot, revision, databasePath }) {
       const body = await requestJson(request)
       const room = body.gameId
         ? rooms.get(body.gameId)
-        : [...rooms.values()].find(({ inviteCode }) => inviteCode === body.code)
+        : [...rooms.values()].find(({ inviteCode }) => inviteCode === (body.inviteCode ?? body.code))
       return json(response, room ? 200 : 404, { slot, room, body })
     }
     if (path === asset) {
@@ -450,6 +450,7 @@ test('release preserves website, authenticated activity and room affinity over t
     assert.deepEqual(result, { slot: first.slot, room: { gameId: ids.blue, inviteCode: '153201' }, body })
   }
   for (const [path, body] of [
+    ['/api/games/pilot-phone', { action: 'join_or_poll', inviteCode: '153201', callId: 'first-dial' }],
     ['/api/games/pilot-phone', { gameId: ids.blue, callId: 'old-room' }],
     ['/api/games/pilot-phone/activity', { code: '153201', callId: 'old-room' }],
   ]) {

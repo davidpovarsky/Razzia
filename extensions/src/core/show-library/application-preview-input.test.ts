@@ -1,3 +1,4 @@
+import { publishedPackagePreviewFixture } from "./published-package-preview.fixture"
 import { describe, expect, it } from "vitest"
 import { normalizeApplicationPreviewDraft } from "./application-preview-input"
 import {
@@ -171,7 +172,7 @@ describe("account application preview source binding", () => {
 
     for (const metadata of publicDemoCatalogue) {
       const example = getPublicDemo(metadata.id)!
-      const draft = normalizeApplicationPreviewDraft(
+      const bundled = normalizeApplicationPreviewDraft(
         {
           source: {
             kind: "published-demo",
@@ -183,6 +184,18 @@ describe("account application preview source binding", () => {
         },
         context,
       )
+      const draft =
+        metadata.id === "office-plot-twist"
+          ? normalizeApplicationPreviewDraft(
+              publishedPackagePreviewFixture(metadata.id),
+              context,
+            )
+          : bundled
+      if (draft !== bundled) {
+        expect(resolveApplicationPreviewPlan(bundled).resolution.kind).toBe(
+          "unavailable",
+        )
+      }
       const plan = resolveApplicationPreviewPlan(draft)
       expect(plan.resolution.requested.id).toBe(metadata.themeId)
 
