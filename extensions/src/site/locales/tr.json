@@ -596,6 +596,8 @@
   "Country code": "Ülke kodu",
   "Custom (+...)": "Özel (+...)",
   "Phone number": "Telefon numarası",
+  "Display name": "Görünen ad",
+  "Enter a name, not an email address.": "E-posta adresi içermeyen bir ad girin.",
   "Save": "Save",
   "Remove": "Remove",
   "Saved number": "Saved number",

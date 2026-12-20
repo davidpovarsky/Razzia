@@ -596,6 +596,8 @@
   "Country code": "Ländervorwahl",
   "Custom (+...)": "Benutzerdefiniert (+...)",
   "Phone number": "Telefonnummer",
+  "Display name": "Anzeigename",
+  "Enter a name, not an email address.": "Bitte einen Namen ohne E-Mail-Adresse eingeben.",
   "Save": "Save",
   "Remove": "Remove",
   "Saved number": "Saved number",

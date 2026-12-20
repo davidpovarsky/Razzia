@@ -28,6 +28,7 @@ export class SiteApiError extends Error {
 export interface Account {
   id: string
   email: string
+  displayName?: string | null
   verified: boolean
   supportPhoneE164?: string | null
 }

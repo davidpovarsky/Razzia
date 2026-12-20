@@ -596,6 +596,8 @@
   "Country code": "国番号",
   "Custom (+...)": "その他 (+...)",
   "Phone number": "電話番号",
+  "Display name": "表示名",
+  "Enter a name, not an email address.": "メールアドレスを含まない名前を入力してください。",
   "Save": "Save",
   "Remove": "Remove",
   "Saved number": "Saved number",

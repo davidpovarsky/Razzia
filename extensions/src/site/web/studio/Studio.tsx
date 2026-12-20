@@ -17,6 +17,7 @@ import {
   Search,
   Settings2,
   Store,
+  UserRound,
   Users,
   Wrench,
   X,
@@ -304,6 +305,15 @@ export function Studio() {
 }
 
 function StudioWorkspace({ account }: { account: Account }) {
+  const name = account.displayName?.trim()
+  const displayName = name && !name.includes("@") ? name : ""
+  const initials = displayName
+    .split(/\s+/u)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0])
+    .join("")
+    .toUpperCase()
   const { i18n } = useTranslation()
   const previewProvider = useMemo(
     () => createAccountPreviewProvider(account.id),
@@ -635,12 +645,6 @@ function StudioWorkspace({ account }: { account: Account }) {
                 ))}
             </details>
             <div className="side-bottom">
-              <div className="side-identity">
-                <span className="avatar">
-                  {account.email.slice(0, 2).toUpperCase()}
-                </span>
-                <span>{account.email}</span>
-              </div>
               <SiteButton
                 className="side-account"
                 onClick={() => void logout()}
@@ -709,11 +713,18 @@ function StudioWorkspace({ account }: { account: Account }) {
                   {t("Create game")}
                 </SiteLink>
                 <SiteLink
-                  className="avatar"
+                  className="studio-profile"
                   href="/studio/account"
-                  aria-label={t("My account")}
+                  aria-label={
+                    displayName
+                      ? `${t("My account")} · ${displayName}`
+                      : t("My account")
+                  }
                 >
-                  {account.email.slice(0, 2).toUpperCase()}
+                  {displayName && <bdi>{displayName}</bdi>}
+                  <span className="avatar" aria-hidden="true">
+                    {initials || <UserRound size={17} />}
+                  </span>
                 </SiteLink>
               </div>
             </header>

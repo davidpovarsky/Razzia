@@ -596,6 +596,8 @@
   "Country code": "Mã quốc gia",
   "Custom (+...)": "Tùy chỉnh (+...)",
   "Phone number": "Số điện thoại",
+  "Display name": "Tên hiển thị",
+  "Enter a name, not an email address.": "Vui lòng nhập tên không chứa địa chỉ email.",
   "Save": "Save",
   "Remove": "Remove",
   "Saved number": "Saved number",

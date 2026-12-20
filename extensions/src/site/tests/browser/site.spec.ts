@@ -899,3 +899,52 @@ test("failed deletion stays in the dialog and can be retried without a false suc
     page.getByRole("heading", { name: "Delete retry fixture", exact: true }),
   ).toHaveCount(0)
 })
+
+test("Studio displays only a saved name in the top corner", async ({
+  page,
+}, testInfo) => {
+  const address = email()
+  await register(page, address)
+  const profile = page.locator(".topbar .studio-profile")
+  await expect(profile).toBeVisible()
+  await expect(profile).toHaveText("")
+  await expect(page.locator(".sidebar")).not.toContainText(address)
+  await profile.click()
+  const input = page.locator('input[name="displayName"]')
+  const save = page.locator(".profile-name-form button[type=submit]")
+  await input.fill(address)
+  await expect(save).toBeDisabled()
+  await input.fill("דוד לוי")
+  await save.click()
+  await expect(profile.locator("bdi")).toHaveText("דוד לוי")
+  for (const [locale, width] of [
+    ["he", 1440],
+    ["en", 1280],
+    ["he", 820],
+    ["he", 390],
+    ["en", 320],
+  ] as const) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto("/studio?lng=" + locale)
+    await expect(profile.locator("bdi")).toHaveText("דוד לוי")
+    await expect(profile).toBeVisible()
+    await expect(page.locator(".topbar")).not.toContainText(address)
+    await expect(page.locator(".sidebar")).not.toContainText(address)
+    const box = (await profile.boundingBox())!
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(width + 1)
+    if (width >= 820) {
+      await expect(profile.locator("bdi")).toBeVisible()
+      expect(locale === "he" ? box.x : width - box.x - box.width).toBeLessThan(
+        90,
+      )
+    }
+    await page.screenshot({
+      path: testInfo.outputPath("profile-" + width + ".png"),
+    })
+  }
+  await profile.click()
+  await input.fill("")
+  await save.click()
+  await expect(profile).toHaveText("")
+})

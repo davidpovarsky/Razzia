@@ -324,6 +324,73 @@ function SupportPhoneSection({ account }: { account: Account }) {
   )
 }
 
+function DisplayNameForm({ account }: { account: Account }) {
+  const t = useSiteText()
+  const queryClient = useQueryClient()
+  const [name, setName] = useState(account.displayName ?? "")
+  const [pending, setPending] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const trimmed = name.trim()
+  const invalid = trimmed.includes("@")
+
+  async function save(event: SyntheticEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (pending || invalid || trimmed === (account.displayName ?? "")) return
+    setPending(true)
+    setFailed(false)
+    try {
+      const result = await siteRequest<{ displayName: string | null }>(
+        "/api/accounts/me/display-name",
+        {
+          method: "PATCH",
+          body: JSON.stringify({ displayName: trimmed || null }),
+        },
+        account.id,
+      )
+      queryClient.setQueryData<Account>(
+        siteKey(account.id, "profile"),
+        (old) =>
+          old?.id === account.id
+            ? { ...old, displayName: result.displayName }
+            : old,
+      )
+      setName(result.displayName ?? "")
+    } catch {
+      setFailed(true)
+    } finally {
+      setPending(false)
+    }
+  }
+
+  return (
+    <form className="profile-name-form" onSubmit={save}>
+      <Input
+        label={t("Display name")}
+        name="displayName"
+        autoComplete="name"
+        dir="auto"
+        value={name}
+        maxLength={60}
+        disabled={pending}
+        onChange={(event) => {
+          setFailed(false)
+          setName(event.target.value)
+        }}
+      />
+      <Button
+        type="submit"
+        disabled={pending || invalid || trimmed === (account.displayName ?? "")}
+      >
+        {t("Save")}
+      </Button>
+      {invalid && (
+        <p role="alert">{t("Enter a name, not an email address.")}</p>
+      )}
+      {failed && <p role="alert">{t("Save failed. Try again.")}</p>}
+    </form>
+  )
+}
+
 export function AccountPanel({
   account,
   games,
@@ -391,6 +458,7 @@ export function AccountPanel({
       <div className="site-account-grid">
         <Card className="site-account-card">
           <h2>{t("My account")}</h2>
+          <DisplayNameForm key={account.id} account={account} />
           <>
             <p>{account.email}</p>
             <Badge tone={account.verified ? "success" : "warning"}>

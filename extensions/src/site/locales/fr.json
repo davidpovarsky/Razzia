@@ -596,6 +596,8 @@
   "Country code": "Indicatif pays",
   "Custom (+...)": "Personnalisé (+...)",
   "Phone number": "Numéro de téléphone",
+  "Display name": "Nom affiché",
+  "Enter a name, not an email address.": "Saisissez un nom sans adresse e-mail.",
   "Save": "Save",
   "Remove": "Remove",
   "Saved number": "Saved number",
