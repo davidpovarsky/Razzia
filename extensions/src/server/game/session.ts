@@ -1,3 +1,8 @@
+import {
+  BIG12_DESIGN_ID,
+  big12TributeTitle,
+  projectBig12Timeline,
+} from "../../core/big12-scene"
 import { authoredPerfectPairRound } from "../../core/perfect-pair-scene"
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 // oxlint-disable eslint/max-params -- Preserve the existing explicit identity, revision, role and abort arguments at this adapter boundary.
@@ -126,6 +131,7 @@ export class ExtensionGameSession {
   private readonly compositionMediaNames: ReadonlySet<string>
 
   private lobbyPresentation: LobbyPresentation | undefined
+  private big12Timeline?: ReturnType<typeof projectBig12Timeline>
   private seq = 0
   private lastControlSnapshot?: { revision: number; seq: number }
   private epoch = 0
@@ -565,6 +571,19 @@ export class ExtensionGameSession {
         extrasPayload.perfectPairRound = round
       }
     }
+    const big12Presentation =
+      studio && activeIndex >= 0 && activeTheme?.id === BIG12_DESIGN_ID
+        ? (this.big12Timeline ??= projectBig12Timeline(
+            studio.timeline.map((item) =>
+              item.kind === "question"
+                ? item
+                : (studio.scenes[item.sceneId] ?? item),
+            ),
+          ))[activeIndex]
+        : undefined
+    if (big12Presentation?.round !== undefined) {
+      extrasPayload.big12Round = big12Presentation.round
+    }
     const activeDefaults = studio
       ? {
           ...studio.defaults,
@@ -764,7 +783,20 @@ export class ExtensionGameSession {
         const activeStepEnvelope =
           this.showCoordinator.getAuthoritativeStepEnvelope(forRole)
         extrasPayload.activeTimelineStep = activeStepEnvelope
-        extrasPayload.currentScene = this.showCoordinator.currentScene
+        const currentScene = this.showCoordinator.currentScene
+        extrasPayload.currentScene =
+          currentScene?.kind === "transition" && big12Presentation?.role
+            ? {
+                ...currentScene,
+                big12Role: big12Presentation.role,
+                ...(big12Presentation.role === "round"
+                  ? { round: big12Presentation.round }
+                  : {}),
+                ...(big12Presentation.role === "tribute"
+                  ? { title: big12TributeTitle(currentScene.title) }
+                  : {}),
+              }
+            : currentScene
 
         if (this.showCoordinator.isSceneActive()) {
           extrasPayload.sceneElapsedMs =
