@@ -2,6 +2,7 @@ import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
+import { authoredBig12Round } from "../big12-scene"
 import { tadaShowV1Schema } from "../show-authoring-schema"
 import {
   showThemeRegistry,
@@ -253,6 +254,28 @@ describe("published gallery games", () => {
       ).toEqual(finalKeys)
     },
   )
+
+  it("preserves the native Bas Mitzvah round sequence and legacy authored keys", () => {
+    const show = tadaShowV1Schema.parse(getPublicDemo("the-big-12")!.show)
+    const questions = show.cards.flatMap((card, index) =>
+      card.kind === "quiz" || card.kind === "survey"
+        ? [authoredBig12Round(show.cards.slice(0, index))]
+        : [],
+    )
+    expect(questions).toEqual(
+      [1, 2, 3, 4].flatMap((round) => Array<number>(5).fill(round)),
+    )
+    expect(
+      authoredBig12Round([
+        { kind: "transition", key: "round-2" },
+        { kind: "transition", key: "one-last-question" },
+      ]),
+    ).toBe(2)
+    expect(show.cards.find((card) => card.key === "tribute")).toMatchObject({
+      kind: "transition",
+      title: "Mazal Tov!",
+    })
+  })
 
   it("keeps Bas Mitzvah Torah answers accurate and personal facts editable", () => {
     const game = celebrationGame("the-big-12")!
