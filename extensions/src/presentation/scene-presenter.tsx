@@ -28,6 +28,7 @@ import {
   type InterludeSkipState,
 } from "./interlude-state"
 import { useStageFit } from "./stage-fit"
+import { StageFitText } from "./stage-fit-text"
 import { LottiePlayer } from "./lottie-player"
 import { CinematicLayerStack } from "./cinematic-layer-stack"
 import { TadazzLeaderboard } from "./tadazz-leaderboard"
@@ -45,6 +46,29 @@ import {
   Sparkles,
   Trophy,
 } from "lucide-react"
+
+function ResultCardTint({
+  percentage,
+  leader = false,
+}: {
+  percentage: number
+  leader?: boolean
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      data-full-card-result-fill=""
+      className="pointer-events-none absolute inset-0 z-[1] overflow-hidden rounded-[inherit]"
+    >
+      <span
+        className={
+          leader ? "block h-full bg-amber-300/35" : "block h-full bg-white/25"
+        }
+        style={{ width: String(Math.max(0, Math.min(100, percentage))) + "%" }}
+      />
+    </span>
+  )
+}
 
 export interface ScenePresenterLabels {
   kinds?: Partial<Record<string, string>>
@@ -1515,6 +1539,7 @@ export const ScenePresenter = ({
                       {/* Results Composition: Dominant Hero + Ranked Runners-up */}
                       {!isZeroVotes ? (
                         <div
+                          data-stage-answer-group=""
                           className={clsx(
                             "flex min-h-0 w-full flex-col items-center justify-center overflow-hidden",
                             isUltraCompact || availableHeight <= 600
@@ -1560,9 +1585,9 @@ export const ScenePresenter = ({
                                     },
                                   )}
                                   className={clsx(
-                                    "relative min-h-0 w-full items-center justify-between overflow-hidden rounded-xl border-2 border-amber-300 text-center shadow-2xl ring-2 shadow-amber-500/30 ring-amber-400 transition-all duration-500 sm:rounded-2xl",
+                                    "relative isolate min-h-0 w-full items-center justify-between overflow-hidden rounded-xl border-2 border-amber-300 text-center shadow-2xl ring-2 shadow-amber-500/30 ring-amber-400 transition-all duration-500 sm:rounded-2xl",
                                     useCompactRows
-                                      ? "grid grid-cols-[56px_minmax(0,1fr)] grid-rows-[auto_auto_4px] gap-x-2 gap-y-0.5"
+                                      ? "grid grid-cols-[56px_minmax(0,1fr)] grid-rows-[auto_auto] gap-x-2 gap-y-0.5"
                                       : "flex flex-col",
                                     isUltraCompact || availableHeight <= 600
                                       ? "p-1 sm:p-1.5"
@@ -1578,6 +1603,10 @@ export const ScenePresenter = ({
                                       "col-start-2",
                                   )}
                                 >
+                                  <ResultCardTint
+                                    percentage={winner.percentage}
+                                    leader
+                                  />
                                   <div
                                     className={clsx(
                                       "z-10 flex w-full shrink-0 items-center justify-between gap-1",
@@ -1631,7 +1660,7 @@ export const ScenePresenter = ({
                                     className={clsx(
                                       "relative flex min-h-0 w-full shrink items-center justify-center overflow-hidden rounded-lg border border-black/20 shadow-inner sm:rounded-xl",
                                       useCompactRows &&
-                                        "col-start-1 row-span-3 row-start-1",
+                                        "col-start-1 row-span-2 row-start-1",
                                     )}
                                     style={{
                                       backgroundColor: cardBg,
@@ -1685,27 +1714,12 @@ export const ScenePresenter = ({
                                         loading="lazy"
                                       />
                                     )}
-
-                                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-0.5 text-center sm:p-1">
-                                      <div className="flex items-baseline justify-center gap-1 text-white">
-                                        <span className="text-sm font-black drop-shadow-md sm:text-base md:text-xl">
-                                          {winner.percentage}%
-                                        </span>
-                                        <span className="text-[9px] font-semibold text-white/90 sm:text-[10px]">
-                                          ({winner.count}{" "}
-                                          {winner.count === 1
-                                            ? "vote"
-                                            : "votes"}
-                                          )
-                                        </span>
-                                      </div>
-                                    </div>
                                   </div>
 
                                   <span
                                     data-testid="winner-caption"
                                     className={clsx(
-                                      "w-full shrink-0 text-center leading-tight font-black break-words text-white drop-shadow-md",
+                                      "relative z-10 w-full shrink-0 text-center leading-tight font-black break-words text-white drop-shadow-md",
                                       useCompactRows
                                         ? "col-start-2 row-start-2 min-w-0"
                                         : "mt-0.5",
@@ -1714,24 +1728,14 @@ export const ScenePresenter = ({
                                         : "text-xs sm:text-sm md:text-base",
                                     )}
                                   >
-                                    {winner.label}
-                                  </span>
-
-                                  <div
-                                    className={clsx(
-                                      "h-1 w-full shrink-0 overflow-hidden rounded-full bg-white/25 sm:h-1.5",
-                                      useCompactRows
-                                        ? "col-start-2 row-start-3 self-end"
-                                        : "mt-0.5",
-                                    )}
-                                  >
-                                    <div
-                                      className="h-full rounded-full bg-amber-400 transition-all duration-700 ease-out"
-                                      style={{
-                                        width: `${Math.min(100, Math.max(0, winner.percentage))}%`,
-                                      }}
+                                    <StageFitText
+                                      as="span"
+                                      className="block w-full"
+                                      text={winner.label}
+                                      sharedAnswer="flow"
+                                      minFontSize={12}
                                     />
-                                  </div>
+                                  </span>
                                 </div>
                               )
                             })}
@@ -1775,7 +1779,7 @@ export const ScenePresenter = ({
                                     className={clsx(
                                       "relative min-h-0 items-center justify-between overflow-hidden rounded-lg border border-black/20 text-center opacity-95 shadow-lg transition-all duration-300 sm:rounded-xl",
                                       useCompactRows
-                                        ? "grid grid-cols-[40px_minmax(0,1fr)] grid-rows-[auto_auto_4px] gap-x-1 gap-y-0.5"
+                                        ? "grid grid-cols-[40px_minmax(0,1fr)] grid-rows-[auto_auto] gap-x-1 gap-y-0.5"
                                         : "flex flex-col",
                                       isUltraCompact || availableHeight <= 600
                                         ? "p-1"
@@ -1784,6 +1788,9 @@ export const ScenePresenter = ({
                                         `tada-entrance-${resultsSlot.preset}`,
                                     )}
                                   >
+                                    <ResultCardTint
+                                      percentage={runner.percentage}
+                                    />
                                     <div
                                       className={clsx(
                                         "z-10 flex w-full shrink-0 items-center justify-between gap-1",
@@ -1810,6 +1817,7 @@ export const ScenePresenter = ({
                                         {index + 1}
                                       </span>
                                       <span className="rounded-full bg-black/35 px-1 py-0.5 font-mono text-[9px] font-bold text-white sm:text-[10px]">
+                                        {runner.percentage}% ·{" "}
                                         {voteLabel(runner.count)}
                                       </span>
                                     </div>
@@ -1818,7 +1826,7 @@ export const ScenePresenter = ({
                                       className={clsx(
                                         "relative flex min-h-0 w-full shrink items-center justify-center overflow-hidden rounded-md border border-black/15 shadow-inner sm:rounded-lg",
                                         useCompactRows &&
-                                          "col-start-1 row-span-3 row-start-1",
+                                          "col-start-1 row-span-2 row-start-1",
                                       )}
                                       style={{
                                         backgroundColor: cardBg,
@@ -1871,39 +1879,24 @@ export const ScenePresenter = ({
                                           loading="lazy"
                                         />
                                       )}
-                                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-0.5 text-center">
-                                        <span className="text-[10px] font-black text-white drop-shadow-md sm:text-xs">
-                                          {runner.percentage}%
-                                        </span>
-                                      </div>
                                     </div>
 
                                     <span
                                       className={clsx(
-                                        "w-full shrink-0 text-center text-[10px] leading-tight font-bold break-words text-white drop-shadow-md sm:text-[11px]",
+                                        "relative z-10 w-full shrink-0 text-center text-[10px] leading-tight font-bold break-words text-white drop-shadow-md sm:text-[11px]",
                                         useCompactRows
                                           ? "col-start-2 row-start-2 min-w-0"
                                           : "mt-0.5",
                                       )}
                                     >
-                                      {runner.label}
-                                    </span>
-
-                                    <div
-                                      className={clsx(
-                                        "h-1 w-full shrink-0 overflow-hidden rounded-full bg-white/20",
-                                        useCompactRows
-                                          ? "col-start-2 row-start-3 self-end"
-                                          : "mt-0.5",
-                                      )}
-                                    >
-                                      <div
-                                        className="h-full rounded-full bg-white transition-all duration-700 ease-out"
-                                        style={{
-                                          width: `${Math.min(100, Math.max(0, runner.percentage))}%`,
-                                        }}
+                                      <StageFitText
+                                        as="span"
+                                        className="block w-full"
+                                        text={runner.label}
+                                        sharedAnswer="flow"
+                                        minFontSize={12}
                                       />
-                                    </div>
+                                    </span>
                                   </div>
                                 )
                               })}
@@ -1989,21 +1982,18 @@ export const ScenePresenter = ({
                                 </div>
 
                                 <span className="mt-1 line-clamp-1 w-full text-center text-xs font-bold text-white drop-shadow-md sm:text-sm">
-                                  {opt.label}
+                                  <StageFitText
+                                    as="span"
+                                    className="block w-full"
+                                    text={opt.label}
+                                    sharedAnswer="flow"
+                                    minFontSize={12}
+                                  />
                                 </span>
 
                                 <div className="mt-0.5 flex items-center justify-center gap-1 font-mono text-[10px] font-bold text-white/90">
                                   <span>{voteLabel(0)}</span>
                                   <span>(0%)</span>
-                                </div>
-
-                                <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/20">
-                                  <div
-                                    className="h-full rounded-full bg-white"
-                                    style={{
-                                      width: "0%",
-                                    }}
-                                  />
                                 </div>
                               </div>
                             )

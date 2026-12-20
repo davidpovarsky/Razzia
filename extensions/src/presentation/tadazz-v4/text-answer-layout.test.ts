@@ -105,7 +105,18 @@ describe("answer layout uses real content, never numeral artwork", () => {
       ).toHaveLength(1)
       expect(html).toContain("Correct answer")
       expect(html).toContain('src="/question.png"')
-      expect(/class="photo-choice-result"/u.test(html)).toBe(showPercentages)
+      const labels = [
+        ...html.matchAll(/class="photo-choice-result"[^>]*>/gu),
+      ].map((match) => match[0])
+      expect(labels).toHaveLength(4)
+      for (const label of labels) {
+        expect(label).toContain(
+          'aria-hidden="' + String(!showPercentages) + '"',
+        )
+        expect(label).toContain(
+          "visibility:" + (showPercentages ? "visible" : "hidden"),
+        )
+      }
       for (const result of html.matchAll(
         /class="photo-choice-result"[^>]*>(.*?)<\/span>/gu,
       )) {
@@ -128,7 +139,12 @@ describe("answer layout uses real content, never numeral artwork", () => {
     )
     expect(html).not.toContain("is-correct")
     expect(html).not.toContain("is-incorrect")
-    expect(html).not.toContain('class="photo-choice-result"')
+    const labels = [...html.matchAll(/class="photo-choice-result"[^>]*>/gu)]
+    expect(labels).toHaveLength(4)
+    for (const [label] of labels) {
+      expect(label).toContain('aria-hidden="true"')
+      expect(label).toContain("visibility:hidden")
+    }
     expect(
       html.match(
         /data-full-card-result-fill="" aria-hidden="true" style="opacity:0"/g,

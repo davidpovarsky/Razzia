@@ -6,6 +6,7 @@ import type { AnswerImageTreatment } from "../../core/media"
 import type { RecapPlayback } from "./recap-playback"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
 import { PlatformButton } from "../platform-controls"
+import { StageFitText } from "../stage-fit-text"
 import { TADAZZ_PRODUCT_LOGO_URL } from "../../core/product-branding"
 import {
   forwardRef,
@@ -1290,6 +1291,7 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
               <div
                 ref={cardsRowRef}
                 className="tz-cards"
+                data-stage-answer-group=""
                 style={cardsStyle}
                 role={canSelect ? "group" : undefined}
                 aria-label={canSelect ? labels.answerChoices : undefined}
@@ -1334,6 +1336,21 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
                       data-multi={multiSelect ? "true" : undefined}
                     >
                       <div
+                        className="tz-result-track"
+                        data-full-card-result-fill=""
+                        aria-hidden="true"
+                        ref={(node) => {
+                          trackRefs.current[i] = node
+                        }}
+                      >
+                        <div
+                          className="tz-result-fill"
+                          ref={(node) => {
+                            fillRefs.current[i] = node
+                          }}
+                        />
+                      </div>
+                      <div
                         className={`tz-photo-frame${opt.image ? "" : "tz-photo-empty"}`}
                       >
                         {opt.image ? (
@@ -1363,20 +1380,12 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
                         }}
                       />
                       <div className="tz-card-caption">
-                        <div className="tz-card-label">{opt.label}</div>
-                        <div
-                          className="tz-result-track"
-                          ref={(node) => {
-                            trackRefs.current[i] = node
-                          }}
-                        >
-                          <div
-                            className="tz-result-fill"
-                            ref={(node) => {
-                              fillRefs.current[i] = node
-                            }}
-                          />
-                        </div>
+                        <StageFitText
+                          className="tz-card-label"
+                          text={opt.label}
+                          sharedAnswer="flow"
+                          minFontSize={12}
+                        />
                       </div>
                       <div className="tz-winner-tag">{model.winnerTag}</div>
                     </PlatformButton>
