@@ -3,6 +3,8 @@ import { GoldTrophy } from "./GoldTrophy"
 import { FINALE } from "./motion-spec"
 import { PerfectPairMotion } from "../perfect-pair-instructions/PerfectPairMotion"
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
+import { BIG12_DESIGN_ID } from "../../core/big12-scene"
+import { Big12Motion } from "../celebrations/Big12Motion"
 import { useOptionalShowTheme } from "../show-themes/context"
 import { BirthdayMotionLayer } from "../celebrations/BirthdayMotion"
 import { ThroughTheYearsMotion } from "../celebrations/ThroughTheYearsMotion"
@@ -125,9 +127,11 @@ export function ScoredWinnerStage({
   testId?: string | null
 }) {
   const birthday = themeId === "birthday-spotlight"
+  const big12 = themeId === BIG12_DESIGN_ID
   const definition = useOptionalShowTheme()?.definition
   const perfectPair = isPerfectPairTheme(definition)
   const throughYears = isThroughTheYearsTheme(definition)
+  const [big12VideoPlaying, setBig12VideoPlaying] = useState(false)
   const [motionPosterUnavailable, setMotionPosterUnavailable] = useState(false)
 
   return (
@@ -135,11 +139,20 @@ export function ScoredWinnerStage({
       className="tdz-scored-winner"
       data-testid={testId}
       data-birthday-winner={birthday ? "" : undefined}
+      data-big12-motion-winner={big12 ? "" : undefined}
       data-perfect-pair-winner={perfectPair ? "" : undefined}
       data-through-years-winner={throughYears ? "" : undefined}
       data-supplied-winner-art={suppliedArt}
     >
-      {perfectPair ? (
+      {big12 ? (
+        <Big12Motion
+          clip="winner"
+          paused={paused}
+          elapsedMs={elapsedMs}
+          reducedMotion={reducedMotion}
+          onSweep={setBig12VideoPlaying}
+        />
+      ) : perfectPair ? (
         <PerfectPairMotion
           clip="winner"
           paused={paused}
@@ -176,7 +189,7 @@ export function ScoredWinnerStage({
       ) : (
         backdrop
       )}
-      {!perfectPair && (!throughYears || motionPosterUnavailable) && (
+      {!big12 && !perfectPair && (!throughYears || motionPosterUnavailable) && (
         <WinnerConfetti
           paused={paused}
           reducedMotion={reducedMotion}
@@ -185,8 +198,9 @@ export function ScoredWinnerStage({
         />
       )}
       {!suppliedArt &&
-        (!(birthday || perfectPair || throughYears) ||
-          motionPosterUnavailable) && (
+        ((big12 && !big12VideoPlaying && !reducedMotion && !paused) ||
+          (!big12 && (!(birthday || perfectPair || throughYears) ||
+            motionPosterUnavailable))) && (
           <WinnerTrophy paused={paused} reducedMotion={reducedMotion} />
         )}
       <div className="tdz-scored-winner-copy">

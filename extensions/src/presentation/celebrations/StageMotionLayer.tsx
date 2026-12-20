@@ -13,6 +13,8 @@ export function StageMotionLayer({
   loop = false,
   closingPrelude = false,
   holdPoster = false,
+  holdPosterUrl,
+  durationMs = 4000,
   loopTransitionPosterUrl,
   clip,
   birthdayClip,
@@ -29,6 +31,8 @@ export function StageMotionLayer({
   loop?: boolean
   closingPrelude?: boolean
   holdPoster?: boolean
+  holdPosterUrl?: string
+  durationMs?: number
   loopTransitionPosterUrl?: string
   clip?: string
   birthdayClip?: string
@@ -51,6 +55,7 @@ export function StageMotionLayer({
   })
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [ended, setEnded] = useState(false)
   const [posterMissing, setPosterMissing] = useState(false)
   const started = useRef(false)
   const [coldElapsedMs] = useState(elapsedMs)
@@ -62,7 +67,7 @@ export function StageMotionLayer({
     !closing.closed &&
     !(closing.preludeActive && !closingPrelude) &&
     !failed &&
-    (loop || (coldElapsedMs ?? 0) < 4000)
+    (loop || (coldElapsedMs ?? 0) < durationMs)
   const held = paused || motion.paused
 
   useEffect(() => {
@@ -201,7 +206,7 @@ export function StageMotionLayer({
     >
       {!posterMissing && (
         <img
-          src={posterUrl}
+          src={(ended || (!loop && (elapsedMs ?? 0) >= durationMs)) && holdPosterUrl ? holdPosterUrl : posterUrl}
           alt=""
           fetchPriority="high"
           onError={() => {
@@ -238,7 +243,12 @@ export function StageMotionLayer({
             setReady(true)
             onSweep?.(true)
           }}
-          onEnded={holdPoster ? () => setReady(false) : undefined}
+          onEnded={holdPoster || holdPosterUrl
+            ? () => {
+                setEnded(true)
+                setReady(false)
+              }
+            : undefined}
           onError={() => {
             onSweep?.(false)
             setFailed(true)

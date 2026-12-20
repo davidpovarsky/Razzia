@@ -1,4 +1,4 @@
-import { BIG12_STAR_LIST_ART } from "../celebrations/big12-star-list"
+import { big12Art } from "../../core/big12-scene"
 import {
   THROUGH_THE_YEARS_ART_ROOT,
   isThroughTheYearsTheme,
@@ -49,17 +49,6 @@ function Keypad() {
 
 function Illustration({ object }: { object: string }) {
   switch (object) {
-    case "big12-cup":
-      return (
-        <img
-          className="guide-original-cup"
-          src={BIG12_STAR_LIST_ART.url}
-          alt=""
-          width={BIG12_STAR_LIST_ART.width}
-          height={BIG12_STAR_LIST_ART.height}
-        />
-      )
-
     case "web":
       return <AnswerDevice />
 
@@ -153,10 +142,9 @@ export function GameInstructions({
     ]
   }
   const stepLabels = labels()
-  const trophy = big ? "big12-cup" : "cup"
   const objects = quest
     ? ["bulb", "tiles", "quest-cup"]
-    : ["microphone", webOnly ? "web" : "phone", trophy]
+    : ["microphone", webOnly ? "web" : "phone", "cup"]
   const deviceNote = data.teamMode ? math.team : math.classroom
   const phoneEnabled =
     data.joinMode === "phone-only" ||
@@ -185,7 +173,14 @@ export function GameInstructions({
               data-object={object}
               aria-hidden="true"
             >
-              {throughYears && object !== "web" ? (
+              {big && object !== "web" ? (
+                <img
+                  src={big12Art.props[object === "cup" ? "trophy" : object === "phone" ? "phone" : "microphone"]}
+                  width={724}
+                  height={724}
+                  alt=""
+                />
+              ) : throughYears && object !== "web" ? (
                 <img
                   src={`${THROUGH_THE_YEARS_ART_ROOT}/art/${object === "cup" ? "trophy" : object}.png`}
                   width={724}
@@ -208,7 +203,7 @@ export function GameInstructions({
           </li>
         ))}
       </ol>
-      {!throughYears && (
+      {!big && !throughYears && (
         <div className="guide-note">
           <StageFitText
             className="guide-note-text"

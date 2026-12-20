@@ -1,3 +1,5 @@
+import { BIG12_DESIGN_ID, big12SceneRound } from "../../core/big12-scene"
+import { Big12Cinematic } from "../celebrations/Big12Motion"
 import { PerfectPairScene } from "../perfect-pair-instructions/PerfectPairMotion"
 import { perfectPairClip } from "../../core/perfect-pair-scene"
 import { BirthdayScene } from "../celebrations/BirthdayMotion"
@@ -471,6 +473,41 @@ export function TadazzSceneTitleScreen({
         subtitle={scene.subtitle ?? scene.description}
       />
     )
+  }
+
+  if (theme?.definition.id === BIG12_DESIGN_ID && !scene.background && !hasAuthoredCinematicContent(scene)) {
+    const title = scene.title?.trim()
+    const rawSubtitle = (scene.subtitle ?? scene.description)?.trim()
+    const subtitle = rawSubtitle && !/\[(Name|Photo)\]/iu.test(rawSubtitle) ? rawSubtitle : undefined
+    const round = big12SceneRound({ kind: scene.kind, key: scene.id, round: scene.round })
+    const clip = scene.kind === "opening"
+      ? "opening"
+      : scene.kind === "transition" && title
+        ? round
+          ? "round"
+          : scene.id === "results-are-in" || title === "The Results Are In…"
+            ? "envelope"
+            : scene.id === "one-last-question" || title === "One Last Question!"
+              ? "last-question"
+              : scene.id === "tribute" || /^(?:mazel|mazal) tov[!.]?$/iu.test(title)
+                ? "tribute"
+                : undefined
+        : undefined
+    if (clip) {
+      return (
+        <Big12Cinematic
+          key={scene.id}
+          clip={clip}
+          round={round}
+          cover={cover}
+          title={title && !/\[(Name|Photo)\]/iu.test(title) ? title : clip === "tribute" ? "Mazal Tov!" : undefined}
+          subtitle={subtitle}
+          elapsedMs={elapsedMs}
+          paused={paused}
+          reducedMotion={reducedMotion}
+        />
+      )
+    }
   }
 
   const throughYears = throughTheYearsClip(theme?.definition, scene)

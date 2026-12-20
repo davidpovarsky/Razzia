@@ -12,6 +12,8 @@ import {
   useNativeStageLayout,
 } from "./native-stage-layout"
 import { Big12StarListArt } from "../celebrations/Big12StarListArt"
+import { Big12ChoiceMark } from "../celebrations/Big12ChoiceMark"
+import { BIG12_DESIGN_ID, big12Art } from "../../core/big12-scene"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
 import { PlatformButton } from "../platform-controls"
 import { FullShowSceneView, isFullShowScene } from "./FullShowScenes"
@@ -228,6 +230,7 @@ export function AnswerSlotV4({
   const throughYears = isThroughTheYearsTheme(
     useOptionalShowTheme()?.definition,
   )
+  const big12 = useOptionalShowTheme()?.definition.id === BIG12_DESIGN_ID && !recap
   const displayTitle =
     answer.title ||
     answer.alt ||
@@ -338,15 +341,12 @@ export function AnswerSlotV4({
         </div>
         <ResultCardFill result={Boolean(result)} percentage={percentage} />
       </article>
-      <AnswerResultBadge
-        label={tagText}
-        visible={Boolean(favourite || correct)}
-      />
+      {!big12 && <AnswerResultBadge label={tagText} visible={Boolean(favourite || correct)} /> }
       <div
         className="answer-index"
         data-studio-element={recap ? "results" : `answer-badge:${index}`}
       >
-        {throughYears ? index + 1 : id2(index + 1)}
+        {big12 ? <Big12ChoiceMark digit={index + 1} /> : throughYears ? index + 1 : id2(index + 1)}
       </div>
     </PlatformButton>
   )
@@ -519,6 +519,7 @@ export function CountdownFloaterV4({
   motionOwnsCountdownText?: boolean
 }) {
   const tx = labelsFor(data)
+  const big12 = useOptionalShowTheme()?.definition.id === BIG12_DESIGN_ID
   const total = Math.max(
     0,
     Math.ceil(data.remainingSeconds ?? data.seconds ?? 0),
@@ -532,7 +533,11 @@ export function CountdownFloaterV4({
       data-v4="countdown-floater"
       data-studio-element="timer"
     >
-      <div className="countdown-label">{tx.timeLeft}</div>
+      {big12 ? (
+        <img className="big12-clock-art" src={big12Art.clock} alt="" draggable={false} />
+      ) : (
+        <div className="countdown-label">{tx.timeLeft}</div>
+      )}
       <div className="countdown-ring">
         <svg viewBox="0 0 170 170" aria-hidden="true">
           <circle className="timer-track" cx="85" cy="85" r="73" />
@@ -641,6 +646,7 @@ export function QuestionImageV4({
 }) {
   const tx = labelsFor(data)
   const canSelect = Boolean(data.interactive)
+  const big12 = useOptionalShowTheme()?.definition.id === BIG12_DESIGN_ID
   const options: TadazzV4Answer[] = data.answers?.length
     ? data.answers
     : (data.questionOptions ?? []).map((o) => ({
@@ -674,6 +680,7 @@ export function QuestionImageV4({
       className="photo-question"
       data-testid="tadazz-question-image-scene"
       data-photo-count={options.length}
+      data-big12-no-main-photo={big12 && !data.questionImage ? "" : undefined}
     >
       <div
         className="photo-question-panel"
@@ -694,7 +701,7 @@ export function QuestionImageV4({
           alt={data.photoAlt ?? ""}
         />
       ) : (
-        <div className="photo-question-img answer-image-empty" />
+        !big12 && <div className="photo-question-img answer-image-empty" />
       )}
       <div
         className="photo-options"
@@ -743,7 +750,7 @@ export function QuestionImageV4({
                 className="photo-choice-label"
                 data-studio-element={`answer-badge:${i}`}
               >
-                {i + 1}
+                {big12 ? <Big12ChoiceMark digit={i + 1} /> : i + 1}
               </span>
               {hasImage(answer) && answer.imageUrl && (
                 <img
@@ -781,7 +788,7 @@ export function QuestionImageV4({
                 {Math.round(percentages[i])}%
               </span>
               <ResultCardFill result={result} percentage={percentages[i]} />
-              <AnswerResultBadge label={resultLabel} visible={winner} />
+              {!big12 && <AnswerResultBadge label={resultLabel} visible={winner} />}
             </PlatformButton>
           )
         })}
@@ -819,7 +826,9 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
   const page = Math.max(0, data.page ?? 0)
   const visibleTeams = birthdayPodium
     ? allTeams.slice(0, 3)
-    : !data.revealFromRank && allTeams.length > 4
+    : big12 && data.revealFromRank
+      ? allTeams.slice(0, data.revealFromRank)
+      : !data.revealFromRank && allTeams.length > 4
       ? allTeams.slice(page * 4, (page + 1) * 4)
       : allTeams
   const rankOffset = !data.revealFromRank && allTeams.length > 4 ? page * 4 : 0
@@ -852,7 +861,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
         {visibleTeams.map((team, i) => {
           const rank = rankOffset + i + 1
           const place =
-            birthday || perfectPair || throughYears
+            big12 || birthday || perfectPair || throughYears
               ? allTeams.findIndex(
                   (candidate) => candidate.score === team.score,
                 ) + 1
@@ -865,7 +874,9 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
               data-id={team.id ?? String(rank)}
               data-place={rank}
             >
-              <div className="team-rank tz-rank">{id2(place)}</div>
+              <div className="team-rank tz-rank" data-big12-rank={big12 ? place : undefined}>
+                {big12 ? place : id2(place)}
+              </div>
               <div
                 className="team-icon"
                 style={
@@ -1168,10 +1179,12 @@ export function StageBackdropV4({
   const theme = useOptionalShowTheme()
   const slot = useThemeVisualSlot() ?? themeSlotForStageScene(scene)
   const isShow = TADAZZ_V4_SHOW_SCENES.has(scene)
+  const big12Question = theme?.definition.id === BIG12_DESIGN_ID &&
+    ["question", "question-image", "picture-answers", "voting-open", "countdown", "vote-locked", "chosen", "survey-results"].includes(scene)
   const independent = theme?.slots[slot].inheritance === "independent"
-  const defaultUrl = theme
-    ? themeSlotAsset(theme, slot, "backgroundAssetId")
-    : undefined
+  const defaultUrl = big12Question && !independent
+    ? big12Art.gameplayBackground
+    : theme && themeSlotAsset(theme, slot, "backgroundAssetId")
   const fallback = independent
     ? defaultUrl
     : (defaultUrl ??

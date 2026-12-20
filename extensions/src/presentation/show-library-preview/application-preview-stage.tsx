@@ -45,6 +45,7 @@ import {
   showThemeStyle,
   themeAdapterAsset,
 } from "../show-themes/context"
+import { authoredBig12Round, BIG12_DESIGN_ID } from "../../core/big12-scene"
 import type { ScenePresenterProps } from "../scene-presenter"
 import { NativeClassicScene } from "./native-classic-scene"
 import { usesAuthoredNativeInterim } from "../../core/show-themes/native-interim"
@@ -701,7 +702,9 @@ function NativeApplicationPreviewStage({
         question: card.question,
         round: isPerfectPairTheme(theme.definition)
           ? authoredPerfectPairRound(frame.show.cards.slice(0, chapter.cardIndex))
-          : undefined,
+          : theme.definition.id === BIG12_DESIGN_ID
+            ? authoredBig12Round(frame.show.cards.slice(0, chapter.cardIndex))
+            : undefined,
         number:
           questionPosition?.number ??
           frame.show.cards

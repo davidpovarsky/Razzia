@@ -43,6 +43,7 @@ import {
 import { CatalogueArt } from "./CatalogueStageArt"
 import nativePortraitCss from "./native-portrait.css?inline"
 import big12SceneCss from "../celebrations/big12-scene.css?inline"
+import big12RedesignCss from "../celebrations/big12-redesign.css?inline"
 import "./full-show.css"
 import "../legacy-effects.css"
 import { TadazzV4Motion } from "./motion"
@@ -915,6 +916,9 @@ export const TadazzV4Stage = forwardRef<
             <style data-celebration-stage-styles>{celebrationStageCss}</style>
           )}
           <style data-big12-scene-styles>{big12SceneCss}</style>
+          {paletteTheme?.definition.id === "the-big-12" && (
+            <style data-big12-redesign-styles>{big12RedesignCss}</style>
+          )}
           {nativePortraitSupported && (
             <style data-native-portrait-styles>{nativePortraitCss}</style>
           )}

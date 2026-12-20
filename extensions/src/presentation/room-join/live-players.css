@@ -471,3 +471,17 @@
 .tdz-live-lobby[data-compact="true"] .tdz-live-lobby__summary {
   flex-wrap: wrap;
 }
+
+.tdz-live-lobby[data-big12-lobby] {
+  color: #482a54;
+  background: #fff5e8;
+  border-color: #daa8be;
+  box-shadow: 0 6px #c585a4, 0 12px 24px #482a5426;
+}
+.tdz-live-lobby[data-big12-lobby] .tdz-live-lobby__player {
+  color: #482a54;
+  border-color: #dfbdd1;
+  background: linear-gradient(155deg, #fff9ed, #f6e6ef);
+  border-radius: .8em .45em .7em .45em;
+  box-shadow: 0 2px #d9adc4;
+}
