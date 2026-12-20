@@ -102,7 +102,10 @@ export function PreviewTimeline({
     transition: text("phaseTransition"),
     closing: text("phaseClosing"),
     platformClosing: text("phasePlatformClosing"),
-    instructions: text("phaseInstructions"),
+    animation: text("phaseAnimation"),
+    media: text("phaseMedia"),
+    countdown: text("phaseCountdown"),
+    answerRecap: text("phaseAnswerRecap"),
   }
 
   return (
