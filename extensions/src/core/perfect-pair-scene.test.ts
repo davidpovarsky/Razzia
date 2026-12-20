@@ -3,6 +3,7 @@ import {
   authoredPerfectPairRound,
   isPerfectPairSceneEnabled,
   perfectPairClip,
+  perfectPairTributeTitle,
 } from "./perfect-pair-scene"
 import {
   celebrationGame,
@@ -46,6 +47,12 @@ describe("Perfect Pair native scenes", () => {
     expect(authoredPerfectPairRound([scene])).toBe(2)
     expect(perfectPairClip(modern, scene)).toBe("round")
     expect(perfectPairClip(modern, { ...scene, perfectPair: { kind: "round", motion: "none" } })).toBeUndefined()
+  })
+
+  it("replaces only the stock unused names and keeps edited tribute text", () => {
+    expect(perfectPairTributeTitle("Mazel Tov, [Chosson] & [Kallah]!")).toBe("Mazal Tov!")
+    expect(perfectPairTributeTitle("Mazal Tov, Sara and Yosef!")).toBe("Mazal Tov, Sara and Yosef!")
+    expect(perfectPairTributeTitle(undefined)).toBeUndefined()
   })
 
   it("omits disabled album intros and empty tributes from preview", () => {

@@ -188,7 +188,7 @@ export function celebrationShow(
             birthday: { kind: "tribute", enabled: false },
           }
         : {
-            title: big12 ? "Mazal Tov!" : game.tribute,
+            title: big12 || perfectPair ? "Mazal Tov!" : game.tribute,
             description: game.wish,
             ...(throughTheYears ? { throughTheYears: "tribute" as const } : {}),
             ...(perfectPair
