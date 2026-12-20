@@ -22,7 +22,10 @@ import {
   getAccountDb,
 } from "@razzia/socket/services/account-db"
 import { mintToken } from "@razzia/socket/services/auth"
-import { closeThemeInstallationStore } from "@razzia/socket/services/theme-installation"
+import {
+  closeThemeInstallationStore,
+  installedThemeForSelection,
+} from "@razzia/socket/services/theme-installation"
 import { readRoomMedia } from "./media-routes"
 import { themeRoutes } from "./theme-routes"
 
@@ -427,109 +430,138 @@ it("enforces verified HTTP auth, tenant-private upload, independent review, sign
     ).status,
   ).toBe(404)
   const platformBase = "/themes/workspaces/platform/drafts"
-  const platformDefinition = createInstallationFixture(
-    "1.0.0",
-    "declarative",
-    "qa-platform",
-  )
-  expect(
-    (await jsonRequest(platformBase, stranger.token, platformDefinition))
-      .status,
-  ).toBe(404)
-  const platformDraft = await jsonRequest(
-    platformBase,
-    author.token,
-    platformDefinition,
-  )
-  expect(platformDraft.status).toBe(201)
-  const platformId = ((await platformDraft.json()) as { artifactId: string })
-    .artifactId
-  const platformPath = `${platformBase}/${platformId}`
-  for (const [assetId, bytes] of [
-    ["picture", picture],
-    ["sound", sound],
-  ] as const) {
+  async function publishPlatform(id: string) {
+    const platformDefinition = createInstallationFixture(
+      "1.0.0",
+      "declarative",
+      id,
+    )
+    expect(
+      (await jsonRequest(platformBase, stranger.token, platformDefinition))
+        .status,
+    ).toBe(404)
+    const platformDraft = await jsonRequest(
+      platformBase,
+      author.token,
+      platformDefinition,
+    )
+    expect(platformDraft.status).toBe(201)
+    const platformId = ((await platformDraft.json()) as { artifactId: string })
+      .artifactId
+    const platformPath = `${platformBase}/${platformId}`
+    for (const [assetId, bytes] of [
+      ["picture", picture],
+      ["sound", sound],
+    ] as const) {
+      expect(
+        (
+          await httpFetch(`${url}${platformPath}/assets/${assetId}`, {
+            method: "PUT",
+            headers: headers(author.token),
+            body: new Uint8Array(bytes),
+          })
+        ).status,
+      ).toBe(200)
+    }
     expect(
       (
-        await httpFetch(`${url}${platformPath}/assets/${assetId}`, {
-          method: "PUT",
-          headers: headers(author.token),
-          body: new Uint8Array(bytes),
+        await jsonRequest(`${platformPath}/actions`, author.token, {
+          action: "validate",
         })
       ).status,
     ).toBe(200)
+    const platformPreview = await httpFetch(`${url}${platformPath}/preview`, {
+      headers: headers(author.token),
+    })
+    const platformReceipt = (await platformPreview.json()) as {
+      revision: number
+      manifestSha256: string
+      definition: ReturnType<typeof createInstallationFixture>
+    }
+    expect(
+      (
+        await jsonRequest(`${platformPath}/actions`, author.token, {
+          action: "request-review",
+        })
+      ).status,
+    ).toBe(200)
+    expect(
+      (
+        await jsonRequest(`${platformPath}/approval`, reviewer.token, {
+          ...approval,
+          expectedRevision: platformReceipt.revision,
+          manifestSha256: platformReceipt.manifestSha256,
+        })
+      ).status,
+    ).toBe(200)
+    expect(
+      (
+        await jsonRequest(`${platformPath}/actions`, author.token, {
+          action: "stage",
+        })
+      ).status,
+    ).toBe(403)
+    expect(
+      (
+        await jsonRequest(`${platformPath}/actions`, reviewer.token, {
+          action: "stage",
+        })
+      ).status,
+    ).toBe(200)
+    expect(
+      (
+        await jsonRequest(`${platformPath}/actions`, reviewer.token, {
+          action: "publish",
+        })
+      ).status,
+    ).toBe(200)
+    expect(
+      (await jsonRequest(base, author.token, platformDefinition)).status,
+    ).toBe(409)
+
+    return {
+      name: platformReceipt.definition.assets[0].url.split("/").at(-1)!,
+      platformPath,
+    }
   }
-  expect(
-    (
-      await jsonRequest(`${platformPath}/actions`, author.token, {
-        action: "validate",
-      })
-    ).status,
-  ).toBe(200)
-  const platformPreview = await httpFetch(`${url}${platformPath}/preview`, {
-    headers: headers(author.token),
-  })
-  const platformReceipt = (await platformPreview.json()) as {
-    revision: number
-    manifestSha256: string
-    definition: ReturnType<typeof createInstallationFixture>
-  }
-  expect(
-    (
-      await jsonRequest(`${platformPath}/actions`, author.token, {
-        action: "request-review",
-      })
-    ).status,
-  ).toBe(200)
-  expect(
-    (
-      await jsonRequest(`${platformPath}/approval`, reviewer.token, {
-        ...approval,
-        expectedRevision: platformReceipt.revision,
-        manifestSha256: platformReceipt.manifestSha256,
-      })
-    ).status,
-  ).toBe(200)
-  expect(
-    (
-      await jsonRequest(`${platformPath}/actions`, author.token, {
-        action: "stage",
-      })
-    ).status,
-  ).toBe(403)
-  expect(
-    (
-      await jsonRequest(`${platformPath}/actions`, reviewer.token, {
-        action: "stage",
-      })
-    ).status,
-  ).toBe(200)
-  expect(
-    (
-      await jsonRequest(`${platformPath}/actions`, reviewer.token, {
-        action: "publish",
-      })
-    ).status,
-  ).toBe(200)
+  const office = await publishPlatform("office-plot-twist-atelier")
+  const privateTheme = await publishPlatform("yhs-atelier")
   const shared = await httpFetch(`${url}/themes/catalog`, {
     headers: headers(stranger.token),
   })
+  const result = (await shared.json()) as {
+    definitions: Array<{ id: string }>
+    available: Array<{ id: string }>
+  }
+  expect(result.definitions.map((item) => item.id)).toEqual([
+    "office-plot-twist-atelier",
+  ])
+  expect(result.available.map((item) => item.id)).toEqual([
+    "office-plot-twist-atelier",
+  ])
+  expect(JSON.stringify(result)).not.toContain(privateTheme.name)
+  const pin = { id: "yhs-atelier", version: "1.0.0" }
+  expect(installedThemeForSelection(stranger.id, pin)).toBeNull()
+  expect(installedThemeForSelection("platform", pin)).toMatchObject(pin)
   expect(
     (
-      (await shared.json()) as { definitions: Array<{ id: string }> }
-    ).definitions.map((item) => item.id),
-  ).toEqual(["qa-platform"])
-  const sharedName = platformReceipt.definition.assets[0].url.split("/").at(-1)!
-  expect(
-    (
-      await httpFetch(`${url}/media/raw/${sharedName}`, {
-        headers: { Cookie: `tdz_media_auth=${stranger.token}` },
+      await httpFetch(`${url}${privateTheme.platformPath}/preview`, {
+        headers: headers(stranger.token),
       })
     ).status,
-  ).toBe(200)
-  expect(
-    (await jsonRequest(base, author.token, platformDefinition)).status,
-  ).toBe(409)
+  ).toBe(404)
+  for (const [name, status] of [
+    [office.name, 200],
+    [privateTheme.name, 404],
+  ] as const) {
+    expect(
+      (
+        await httpFetch(`${url}/media/raw/${name}`, {
+          headers: { Cookie: `tdz_media_auth=${stranger.token}` },
+        })
+      ).status,
+    ).toBe(status)
+  }
   process.env.TADAZZ_THEME_INSTALLER_ENABLED = "false"
   expect(
     (

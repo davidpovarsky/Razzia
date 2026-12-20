@@ -1466,7 +1466,11 @@ export class ThemeInstallationStore {
 
     return { asset, bytes }
   }
-  readPublishedMedia(tenantId: string, name: string) {
+  readPublishedMedia(
+    tenantId: string,
+    name: string,
+    allowed?: (theme: { id: string }) => boolean,
+  ) {
     const match =
       /^theme_([a-f0-9]{32})_[a-f0-9]{64}\.(png|jpg|jpeg|webp|gif|mp4|webm|mp3|wav|ogg|json)$/u.exec(
         name,
@@ -1482,7 +1486,7 @@ export class ThemeInstallationStore {
       )
       .get(tenantId, match[1]) as unknown as StoredArtifact | undefined
 
-    if (!row) {
+    if (!row || (allowed && !allowed({ id: row.theme_id }))) {
       return null
     }
 

@@ -8,7 +8,10 @@ import {
 } from "@razzia/extensions/core"
 import { useActiveStudioTheme, useStudioEditor } from "./studio-editor-context"
 import { StudioSelect } from "./studio-select"
-import { useInstalledThemeCatalog } from "./installed-theme-catalog"
+import {
+  useAvailableShowThemes,
+  useInstalledThemeCatalog,
+} from "./installed-theme-catalog"
 import { PublishedCompositionSelect } from "@razzia/extensions/presentation"
 
 const identity = (choice?: SequenceThemeChoice) => {
@@ -28,6 +31,7 @@ export function StudioCardThemeControls() {
   const he = i18n.dir() === "rtl"
   const { selectedTimelineItem, editStudioContent } = useStudioEditor()
   const registry = useInstalledThemeCatalog()
+  const available = useAvailableShowThemes()
   const selected = useActiveStudioTheme() ?? createDefaultShowTheme()
   const definition = registry.get(selected.id, selected.version)
   const name = definition
@@ -41,7 +45,7 @@ export function StudioCardThemeControls() {
   }
 
   const assignment = selectedTimelineItem.themeAssignment
-  const definitions = [...registry.listLatest()]
+  const definitions = [...available]
   // Keep a saved older version visible and selectable.
   for (const choice of [assignment?.round, assignment?.card]) {
     if (

@@ -8,6 +8,8 @@ import {
 } from "react"
 import {
   createShowThemeRegistry,
+  publicDesignIds,
+  canOfferInstalledDesign,
   showThemeRegistry,
   type ShowThemeRegistry,
   type ShowThemeDefinition,
@@ -24,24 +26,7 @@ interface CatalogState extends Catalog {
   retry: () => void
 }
 
-export const standardDesigns = [
-  "tadazz-classic",
-  "family-mixup",
-  "royal-quiz",
-  "neon-arcade",
-  "magic-storybook",
-  "sports-arena",
-  "mystery-noir",
-  "school-files",
-  "story-builder",
-  "number-quest",
-  "time-travellers",
-  "around-the-world",
-  "perfect-pair",
-  "birthday-spotlight",
-  "through-the-years",
-  "the-big-12",
-]
+export const standardDesigns = publicDesignIds
 
 const bundled: Catalog = {
   registry: showThemeRegistry,
@@ -134,6 +119,7 @@ export function InstalledThemeCatalogProvider({
               .list()
               .filter(
                 (value) =>
+                  canOfferInstalledDesign(value) &&
                   !showThemeRegistry.get(value.id, value.version) &&
                   !latestBundledPins.has(`${value.id}@${value.version}`) &&
                   offered.has(`${value.id}@${value.version}`),

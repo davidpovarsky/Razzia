@@ -18,10 +18,15 @@ import {
   admitApplicationComposition,
   themeApprovalSchema,
 } from "@razzia/extensions/server"
-import { showThemeDefinitionSchema } from "@razzia/extensions/core"
+import {
+  showThemeDefinitionSchema,
+  isPublicDesign,
+  canOfferInstalledDesign,
+} from "@razzia/extensions/core"
 import {
   demoCatalogEnabled,
   enabledDemoThemes,
+  installedThemeDefinitions,
   themeInstallerEnabled,
   themeInstallationStore,
   themeWorkspaceAssignments,
@@ -357,10 +362,7 @@ export const themeRoutes = apiFactory
     const demos = enabledDemoThemes()
 
     return c.json({
-      definitions: demos.concat(
-        store ? store.catalog(owner).concat(store.catalog("platform")) : [],
-        installedPackageThemes(owner),
-      ),
+      definitions: installedThemeDefinitions(owner),
       available: demos
         .filter((theme) => theme.version === "2.0.0")
         .map(({ id, version }) => ({ id, version }))
@@ -368,7 +370,9 @@ export const themeRoutes = apiFactory
           store
             ? store
                 .availableVersions(owner)
-                .concat(store.availableVersions("platform"))
+                .concat(
+                  store.availableVersions("platform").filter(isPublicDesign),
+                )
             : [],
         )
         .concat(
@@ -376,7 +380,8 @@ export const themeRoutes = apiFactory
             id,
             version,
           })),
-        ),
+        )
+        .filter(canOfferInstalledDesign),
     })
   })
   .route(
@@ -386,14 +391,7 @@ export const themeRoutes = apiFactory
       principal: (claims, tenantId) =>
         themeWorkspacePrincipal(claims.sub, tenantId),
       store: themeInstallationStore,
-      catalog: (principal) =>
-        enabledDemoThemes().concat(
-          themeInstallationStore().catalog(principal.tenantId),
-          principal.tenantId === "platform"
-            ? []
-            : themeInstallationStore().catalog("platform"),
-          installedPackageThemes(principal.tenantId),
-        ),
+      catalog: (principal) => installedThemeDefinitions(principal.tenantId),
       admitPublication: (principal, document) =>
         withAccount(principal.tenantId, () =>
           admitApplicationComposition(
@@ -403,13 +401,7 @@ export const themeRoutes = apiFactory
               readInstalledMedia: (name) =>
                 readInstalledThemeMedia(principal.tenantId, name),
             },
-            enabledDemoThemes().concat(
-              themeInstallationStore().catalog(principal.tenantId),
-              principal.tenantId === "platform"
-                ? []
-                : themeInstallationStore().catalog("platform"),
-              installedPackageThemes(principal.tenantId),
-            ),
+            installedThemeDefinitions(principal.tenantId),
           ),
         ),
     }),

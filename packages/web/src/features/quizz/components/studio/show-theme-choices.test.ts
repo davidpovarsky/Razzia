@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import {
   createDefaultShowTheme,
+  publicDesignIds,
   createShowThemeRegistry,
   showThemeRegistry,
   showThemeDefinitionSchema,
@@ -9,24 +10,9 @@ import {
 import { showThemeFamilyChoices } from "./show-theme-choices"
 
 // Latest curated offerings, not every definition retained for saved-game compatibility.
-const offeredIds = [
-  "tadazz-classic",
-  "family-mixup",
-  "royal-quiz",
-  "neon-arcade",
-  "magic-storybook",
-  "sports-arena",
-  "mystery-noir",
-  "school-files",
-  "story-builder",
-  "number-quest",
-  "time-travellers",
-  "around-the-world",
-  "perfect-pair",
-  "birthday-spotlight",
-  "through-the-years",
-  "the-big-12",
-]
+const offeredIds = publicDesignIds.filter((id) =>
+  showThemeRegistry.listLatest().some((theme) => theme.id === id),
+)
 const available = offeredIds.flatMap((id) =>
   showThemeRegistry.listLatest().filter((definition) => definition.id === id),
 )

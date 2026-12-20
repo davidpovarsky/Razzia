@@ -82,6 +82,12 @@ export * from "./platform-opening"
 
 export * from "./packages/index"
 
+export {
+  publicDesignIds,
+  isPublicDesign,
+  canOfferInstalledDesign,
+} from "./show-library/public-designs"
+
 export * from "./show-library/application-composition-pin"
 
 export * from "./show-library/application-package-preview"
@@ -97,4 +103,5 @@ export * from "./support-navigation"
 export * from "./support-chat"
 
 export * from "./birthday-scene"
+
 export * from "./staff-scene-motion"

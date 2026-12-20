@@ -21,6 +21,7 @@ import {
 } from "@razzia/extensions/server"
 import {
   applicationCompositionPinSchema,
+  isPublicDesign,
   hasThemeSequence,
   sequenceAppearanceReferences,
   themeSelectionKey,
@@ -83,13 +84,7 @@ export function publishedCompositionForPin(
         readInstalledMedia: (name) =>
           readInstalledThemeMedia(pin.workspaceId, name),
       },
-      enabledDemoThemes().concat(
-        themeInstallationStore().catalog(pin.workspaceId),
-        pin.workspaceId === "platform"
-          ? []
-          : themeInstallationStore().catalog("platform"),
-        installedPackageThemes(pin.workspaceId),
-      ),
+      installedThemeDefinitions(pin.workspaceId),
     )
 
     if (JSON.stringify(admission) !== JSON.stringify(publication.admission)) {
@@ -206,7 +201,9 @@ export function installedThemeDefinitions(
   const definitions = enabledDemoThemes().concat(
     themeInstallerEnabled() ? themeInstallationStore().catalog(tenantId) : [],
     installedPackageThemes(tenantId),
-    themeInstallerEnabled() ? themeInstallationStore().catalog("platform") : [],
+    themeInstallerEnabled() && tenantId !== "platform"
+      ? themeInstallationStore().catalog("platform").filter(isPublicDesign)
+      : [],
   )
   const unique = new Map<string, ShowThemeDefinition>()
   for (const definition of definitions) {
@@ -257,7 +254,7 @@ export function readInstalledThemeMedia(ownerId: string, name: string) {
 
   return (
     installation.readPublishedMedia(ownerId, name) ??
-    installation.readPublishedMedia("platform", name)
+    installation.readPublishedMedia("platform", name, isPublicDesign)
   )
 }
 
