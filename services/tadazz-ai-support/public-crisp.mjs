@@ -178,12 +178,12 @@ const messages = {
     he: "אפשר לעזור בשאלות על משחקי Tadazz, ייבוא מ־Excel או הצטרפות למשחק.",
   },
   human: {
-    en: "I’m transferring you to a human support agent.",
-    he: "אני מעביר אותך לנציג תמיכה אנושי",
+    en: "I’m transferring you to a human agent.",
+    he: "אני מעביר אותך לנציג אנושי",
   },
   inputLimit: {
-    en: "This message is too long for the assistant. I’m transferring you to a human support agent.",
-    he: "ההודעה ארוכה מדי לעוזר האוטומטי. אני מעביר אותך לנציג תמיכה אנושי",
+    en: "This message is too long for the assistant. I’m transferring you to a human agent.",
+    he: "ההודעה ארוכה מדי לעוזר האוטומטי. אני מעביר אותך לנציג אנושי",
   },
 }
 
