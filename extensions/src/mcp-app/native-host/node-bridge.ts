@@ -7,6 +7,8 @@ import { extractRawPathname } from "./consent-routes.ts"
 
 const DEFAULT_MAX_NON_MCP_BODY_BYTES = 16 * 1024 * 1024
 const MAX_NATIVE_MEDIA_BODY_BYTES = MAX_MEDIA_SIZE + 64 * 1024
+// Activity streams independently reauthorize and close after 120 seconds.
+const ACTIVITY_STREAM_RESPONSE_LIMIT_MS = 125_000
 const mediaRequests = new WeakMap<Set<Promise<void>>, number>()
 const nativeRequests = new WeakMap<Request, IncomingMessage>()
 
@@ -279,12 +281,14 @@ export function runNativeNodeRequest(options: {
       { once: true },
     )
   })
-  const timer = setTimeout(
-    () => {
-      controller.abort(new Error("RESPONSE_TIMEOUT"))
-      req.destroy()
-      res.destroy()
-    },
+  const started = Date.now()
+  const expire = () => {
+    controller.abort(new Error("RESPONSE_TIMEOUT"))
+    req.destroy()
+    res.destroy()
+  }
+  let timer = setTimeout(
+    expire,
     isPackageUpload ? Math.max(timeoutMs, 120000) : timeoutMs,
   )
   timer.unref()
@@ -326,6 +330,24 @@ export function runNativeNodeRequest(options: {
     if (controller.signal.aborted) {
       await response.body?.cancel().catch(() => undefined)
       controller.signal.throwIfAborted()
+    }
+
+    // Keep the ordinary dispatch deadline. Extend only an established,
+    // successful activity SSE response, whose router owns authentication,
+    // revocation checks and its 120-second lifetime.
+    if (
+      req.method === "GET" &&
+      pathname === "/api/activity/stream" &&
+      response.status === 200 &&
+      response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() ===
+        "text/event-stream"
+    ) {
+      clearTimeout(timer)
+      timer = setTimeout(
+        expire,
+        Math.max(1, ACTIVITY_STREAM_RESPONSE_LIMIT_MS - (Date.now() - started)),
+      )
+      timer.unref()
     }
 
     if (!req.complete) {
