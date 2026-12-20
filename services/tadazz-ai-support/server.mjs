@@ -63,13 +63,14 @@ export function createSupportServer({
 }) {
   const nativeChat = createNativeChat(runtime)
   const echoTracker = createEchoTracker({ clock })
-  const sendReply = async (channel, actor, text) => {
+  const sendReply = async (channel, actor, text, rich) => {
     if (channel === "web") {
       echoTracker.remember({ actor, content: text })
     }
 
     return Boolean(
       await send[channel]?.(actor, text, {
+        ...(channel === "web" && rich ? { picker:rich.picker, carousel:rich.carousel } : {}),
         onSent: (info) => {
           if (channel === "web") {
             echoTracker.remember(info)
@@ -571,6 +572,7 @@ export function createSupportServer({
               j.event.channel,
               j.event.actor,
               answer.text,
+              answer.publicCrisp ? answer : undefined,
             )
             store.finish(j, sent ? "done" : "uncertain")
           } catch {

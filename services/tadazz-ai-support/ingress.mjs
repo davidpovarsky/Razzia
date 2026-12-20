@@ -305,7 +305,7 @@ export function metaEvents(raw, headers, { config, now = Date.now() } = {}) {
   return events
 }
 
-async function post(fetcher, url, { headers, body } = {}) {
+async function post(fetcher, url, { headers, body, rejected } = {}) {
   try {
     const r = await fetcher(url, {
       method: "POST",
@@ -316,6 +316,7 @@ async function post(fetcher, url, { headers, body } = {}) {
     })
 
     if (!r.ok) {
+      if ([400, 422].includes(r.status)) rejected?.()
       return false
     }
 
@@ -424,7 +425,7 @@ export function crispOwnership(config, fetcher = fetch) {
 export function crispReply(config, fetcher = fetch) {
   const tier = config?.tier === "website" ? "website" : "plugin"
 
-  return async (actor, text, { onSent } = {}) => {
+  return async (actor, text, { onSent, picker, carousel } = {}) => {
     if (
       config.enabled !== true ||
       !crispSession(actor) ||
@@ -432,34 +433,48 @@ export function crispReply(config, fetcher = fetch) {
       !config.key ||
       !/^[a-f0-9-]{36}$/i.test(config.websiteId ?? "") ||
       typeof text !== "string" ||
-      text.length > 1000
+      text.length > 2000
     ) {
       return false
     }
 
-    const fingerprint = Date.now() * 1000 + randomInt(0, 1000)
-    onSent?.({ actor, content: text, fingerprint })
-
     const url = `https://api.crisp.chat/v1/website/${config.websiteId}/conversation/${actor}/message`
-    const r = await post(fetcher, url, {
-      headers: {
-        Authorization: `Basic ${Buffer.from(`${config.identifier}:${config.key}`).toString("base64")}`,
-        "X-Crisp-Tier": tier,
-      },
-      body: {
-        type: "text",
-        from: "operator",
-        origin: "urn:tadazz:support-ai",
-        content: text,
-        fingerprint,
-      },
-    })
-
-    if (r?.error === false && validFingerprint(r?.data?.fingerprint)) {
-      onSent?.({ actor, content: text, fingerprint: r.data.fingerprint })
+    const headers = {
+      Authorization: `Basic ${Buffer.from(`${config.identifier}:${config.key}`).toString("base64")}`,
+      "X-Crisp-Tier": tier,
     }
-
-    return r?.error === false
+    const deliver = async (type, content, rejected) => {
+      const fingerprint = Date.now() * 1000 + randomInt(0, 1000)
+      onSent?.({actor, content: text, fingerprint})
+      const r = await post(fetcher, url, {
+        headers, rejected,
+        body: {type, from: "operator", origin: "urn:tadazz:support-ai", content, fingerprint},
+      })
+      if (r?.error === false && validFingerprint(r?.data?.fingerprint)) {
+        onSent?.({actor, content:text, fingerprint:r.data.fingerprint})
+      }
+      return r?.error === false
+    }
+    if (carousel && typeof carousel.text === "string" && text.startsWith(carousel.text + "\n") &&
+        Array.isArray(carousel.targets) && carousel.targets.length && carousel.targets.length <= 2 &&
+        carousel.targets.every(t => t.image?.startsWith("https://tadazz.com/tadazz-show/") &&
+          t.actions?.length === 1 && t.actions[0].url?.startsWith("https://tadazz.com/") &&
+          text.includes(`[${t.title}](${t.actions[0].url})`))) {
+      let rejected = false
+      const sent = await deliver("carousel", carousel, () => { rejected = true })
+      if (!rejected) return sent
+    }
+    if (picker && typeof picker.text === "string" && text.startsWith(picker.text + "\n") &&
+        Array.isArray(picker.choices) && picker.choices.length && picker.choices.length <= 2 &&
+        picker.choices.every(c => c.action?.type === "link" &&
+          c.action.target?.startsWith("https://tadazz.com/") &&
+          text.includes(`[${c.label}](${c.action.target})`))) {
+      let rejected = false
+      const sent = await deliver("picker", {id: "support-" + Date.now(), ...picker}, () => { rejected = true })
+      // Only an explicit validation failure is safe to retry as Markdown.
+      if (!rejected) return sent
+    }
+    return deliver("text", text)
   }
 }
 

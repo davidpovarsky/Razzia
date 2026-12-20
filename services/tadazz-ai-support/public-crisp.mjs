@@ -1,15 +1,10 @@
+import { parseNativeUi } from "./native-ui.mjs"
 import { validSupportAnswer } from "./answers.mjs"
-import {
-  classify,
-  isSensitiveRequest,
-  isSupportContinuation,
-  isSupportRefusal,
-} from "./knowledge.mjs"
 import { redact } from "./model.mjs"
 
 const MINUTE = 60_000
 const DAY = 24 * 60 * MINUTE
-const MODEL_RESERVATION_MICRO_USD = 10_000
+const MODEL_RESERVATION_MICRO_USD = 30_000
 const publicModels = new Set(["gpt-5.4-nano", "gpt-4.1-mini", "gpt-4o-mini"])
 
 // The reservation estimates up to $1/M input and $4/M output tokens.
@@ -58,8 +53,6 @@ const links = {
 const facts = [
   {
     id: "public-staff-party",
-    match:
-      /staff\s+part(?:y|ies)|team\s+part(?:y|ies)|out of office|games? for (?:a |our )?(?:staff|team)|מסיב(?:ת|ות)\s+(?:ה)?צוות|מחוץ למשרד|משחק.{0,16}לצוות/iu,
     title: { en: "Ready-made staff party game", he: "משחק מוכן למסיבת צוות" },
     facts: {
       en: ["Staff Party — Out of Office! is a ready-made game in the staff party catalog. Visitors can preview it. A host needs a Tadazz account to save and host the game."],
@@ -69,7 +62,6 @@ const facts = [
   },
   {
     id: "public-family-games",
-    match: /(?:family|kids|relatives).{0,24}(?:games?|occasion|gathering|part(?:y|ies))|(?:games?|occasion).{0,24}(?:family|kids)|משחק(?:ים)?.{0,15}(?:למשפחה|משפחת)|אירוע.{0,10}משפחת|מפגש משפחת/iu,
     title: { en: "Family games catalog", he: "קטלוג משחקים למשפחה" },
     facts: {
       en: ["Use the family category of Ready-made games to browse the current selection and preview games. The host signs in to save and host a game."],
@@ -79,7 +71,6 @@ const facts = [
   },
   {
     id: "public-school-games",
-    match: /(?:school|classroom|students?|pupils?).{0,24}(?:games?|quiz|trivia)|(?:games?|quiz|trivia).{0,24}(?:school|classroom|students?|pupils?)|משחק(?:ים)?.{0,16}(?:כית|תלמיד|בית.?ספר)|(?:כית|תלמיד|בית.?ספר).{0,16}(?:משחק|חידון)/iu,
     title: { en: "School games catalog", he: "קטלוג משחקים לבית הספר" },
     facts: {
       en: ["Use the school category of Ready-made games to browse the current selection and preview games. The host signs in to save and host a game."],
@@ -89,7 +80,6 @@ const facts = [
   },
   {
     id: "public-games-catalog",
-    match: /(?:ready[- ]made|pre[- ]made|prebuilt) games|(?:game|quiz) (?:catalog(?:ue)?|library|store)|(?:browse|find|choose|recommend|pick).{0,15}(?:a |the )?(?:game|trivia quiz)|(?:what|which) games.{0,12}(?:available|there|you have)|משחקים מוכנים|קטלוג משחקים|(?:למצוא|לבחור|מחפש|איזה).{0,18}משחק/iu,
     title: { en: "Browse ready-made games", he: "עיון במשחקים מוכנים" },
     facts: {
       en: ["Open Ready-made games to view the current catalog. Choose an occasion such as family, school, or staff, and preview a game before deciding. Sign in to save or host a game."],
@@ -99,8 +89,6 @@ const facts = [
   },
   {
     id: "public-excel-import",
-    match:
-      /(?:excel|spreadsheet|workbook|xlsx).{0,38}(?:import|upload|game|template|question|sample)|(?:import|upload|template|sample).{0,38}(?:excel|spreadsheet|workbook|xlsx)|(?:אקסל|Excel|גיליון|חוברת עבודה).{0,25}(?:ייבוא|יבוא|לייבא|להעלות|שאלות|תבנית|דוגמ)|(?:ייבוא|יבוא|לייבא|להעלות|שאלות|תבנית|דוגמ).{0,25}(?:אקסל|Excel|גיליון|חוברת עבודה)|^(?:excel|אקסל)[?!. ]*$/iu,
     title: { en: "Import game questions from Excel", he: "ייבוא שאלות למשחק מ־Excel" },
     facts: {
       en: ["Open Excel import and sign in if prompted. Download the sample workbook and match its columns, import the workbook, then review the questions and answers in the editor."],
@@ -110,16 +98,14 @@ const facts = [
   },
   {
     id: "public-game-join",
-    match:
-      /(?:join|enter).{0,24}(?:game|lobby|room)|(?:game|room|lobby).{0,25}(?:pin|code|join)|(?:guest|participant|player|people).{0,36}(?:join|phone|keypad|smartphone)|(?:join|play|participat\w*).{0,24}(?:phone|keypad|smartphone|touch.tone)|waiting room|\b(?:dtmf|touch.tone)\b|^pin[?!. ]*$|הצטרפ|(?:קוד|PIN).{0,20}(?:חדר|משחק)|(?:חדר|משחק).{0,20}(?:קוד|PIN)|חדר המתנה|טלפון כשר|(?:שחקנ|משתתפ|אורח).{0,24}(?:טלפון|מקשים|חיוג)|(?:מקשים|חיוג).{0,24}(?:משחק|טלפון|קוד)/iu,
     title: { en: "Join a live game by phone or web", he: "הצטרפות למשחק חי בטלפון או באתר" },
     facts: {
       en: [
-        "The host opens the waiting room. For phone participation, call the number currently shown by the host and enter the current game PIN on an ordinary phone keypad. A smartphone, app and participant account are unnecessary for phone participation.",
+        "The host presents questions. During voting choose the corresponding answer on the keypad or the enabled web voting screen. The host opens the waiting room. For phone participation, call the number currently shown by the host and enter the current game PIN on an ordinary phone keypad. A smartphone, app and participant account are unnecessary for phone participation.",
         "When the host enables web participation, guests use the displayed QR code or web link. If joining fails, confirm that the waiting room is open and use the number and PIN currently displayed by the host.",
       ],
       he: [
-        "המנחה פותח את חדר ההמתנה. להצטרפות בטלפון מחייגים למספר שמופיע אצל המנחה ומקישים את קוד המשחק הנוכחי במקשי הטלפון. אין צורך בסמארטפון, באפליקציה או בחשבון משתתף.",
+        "המנחה מציג שאלות. בזמן ההצבעה בוחרים את התשובה המתאימה במקשי הטלפון או במסך ההצבעה באתר אם הופעל. המנחה פותח את חדר ההמתנה. להצטרפות בטלפון מחייגים למספר שמופיע אצל המנחה ומקישים את קוד המשחק הנוכחי במקשי הטלפון. אין צורך בסמארטפון, באפליקציה או בחשבון משתתף.",
         "אם המנחה הפעיל הצטרפות דרך האתר, משתמשים בקוד ה־QR או בקישור שמוצגים. אם ההצטרפות לא מצליחה, ודאו שחדר ההמתנה פתוח והשתמשו במספר ובקוד שמופיעים אצל המנחה כעת.",
       ],
     },
@@ -127,8 +113,6 @@ const facts = [
   },
   {
     id: "public-game-guide",
-    match:
-      /(?:how (?:does|do) .{0,12}tadazz|what is tadazz|tadazz.{0,18}(?:guide|faq|instructions)|(?:host|run|start) (?:a |my |our )?(?:tadazz )?(?:game|trivia)|איך.{0,15}(?:טאדאז|Tadazz)|(?:מדריך|הוראות|שאלות נפוצות).{0,20}(?:טאדאז|Tadazz)|(?:איך|כיצד).{0,15}(?:לארח|להנחות|להפעיל).{0,15}משחק)/iu,
     title: { en: "Getting started with Tadazz", he: "התחלת עבודה עם Tadazz" },
     facts: {
       en: ["Tadazz is a host-led gameshow for a group. Hosts can preview a ready-made game or create one and import questions. The host opens the waiting room and shares its joining instructions with guests."],
@@ -138,7 +122,6 @@ const facts = [
   },
   {
     id: "public-create-practice",
-    match: /(?:create|make|build|write|practi[cs]e|rehearse|customi[sz]e|personali[sz]e|preview).{0,25}(?:game|quiz|question|event|ready[- ]made)|(?:test run|practice|rehearsal) before|(?:ליצור|לבנות|להכין|לתרגל|להתאמן|לערוך|להתאים).{0,20}(?:משחק|שאלות|חידון)|תצוגה מקדימה|חזרה גנרלית/iu,
     title: { en: "Create, personalize and practice", he: "יצירה, התאמה ותרגול של משחק" },
     facts: {
       en: [
@@ -154,7 +137,6 @@ const facts = [
   },
   {
     id: "public-equipment",
-    match: /\b(?:equipment|projector|speakers|internet|wi[- ]?fi|large screen|what (?:hardware|device))\b|(?:צריך|צריכים).{0,20}(?:ציוד|אינטרנט|מקרן|מסך|רמקול)|(?:ציוד|מקרן|רמקול|חיבור לאינטרנט|בלי אינטרנט|מסך גדול)/iu,
     title: { en: "Equipment and internet", he: "ציוד ואינטרנט" },
     facts: {
       en: ["The host needs an internet-connected computer throughout the game and can project it or use a large screen. Connect and test speakers first if using sound. Guests who join by ordinary phone do not need internet."],
@@ -164,7 +146,6 @@ const facts = [
   },
   {
     id: "public-accounts",
-    match: /(?:who|do|does|must|need|without|guest|host|participant).{0,28}(?:accounts?\b|sign[ -]?up|register|sign[ -]?in)|חשבון.{0,18}(?:משתתפ|אורח|מנחה)|(?:משתתפ|אורח|מנחה|צריך|צריכים|בלי).{0,24}(?:חשבון|להירשם|להתחבר)/iu,
     title: { en: "Accounts for hosts and guests", he: "חשבונות למנחים ולמשתתפים" },
     facts: {
       en: ["A host needs a Tadazz account to save or host a game. Guests can join a game without an account. Anyone can preview ready-made games."],
@@ -174,7 +155,6 @@ const facts = [
   },
   {
     id: "public-teams",
-    match: /(?:play|compete|vote|answer|join|submit).{0,24}(?:as teams|in teams|by team|shared (?:phone|device))|(?:teams|tables).{0,20}(?:share|answer|submit|play)|shared phone|משחק.{0,16}(?:בקבוצות|בשולחנות)|(?:לשחק|להצביע|לענות).{0,16}(?:בקבוצות|כשולחן|כקבוצה)|טלפון משותף|תשובה.{0,14}(?:לקבוצה|משותפת)/iu,
     title: { en: "Teams and shared devices", he: "קבוצות ומכשירים משותפים" },
     facts: {
       en: ["A team may discuss a question together and submit one answer using a shared phone or browser. A team/device and the number of attendees are different; use the current pricing page to check package terms."],
@@ -184,7 +164,6 @@ const facts = [
   },
   {
     id: "public-pricing-navigation",
-    match: /\b(?:tadazz.{0,20}(?:pricing|prices?|costs?|packages?)|(?:pricing|prices?|costs?|packages?).{0,20}tadazz|how much (?:does it cost|is it|does a game cost)|(?:current|your|the) (?:prices?|pricing|packages?))\b|^(?:pricing|price|cost|packages?)[?!. ]*$|(?:כמה עולה (?:זה|משחק|טאדאז)|מחירי Tadazz|מחיר (?:למשחק|לאירוע)|חביל(?:ה|ות) (?:משחק|לאירוע|לאירועים|של Tadazz)|^(?:מחיר|מחירים|חבילות)[?!. ]*$)/iu,
     title: { en: "Where to check current Tadazz pricing", he: "בדיקת מחירי Tadazz העדכניים" },
     facts: {
       en: ["Use the Tadazz pricing page to see current packages and terms. The visitor can check the package matching the event; do not quote an amount or infer past purchases."],
@@ -194,34 +173,101 @@ const facts = [
   },
 ]
 
+// Public destinations from game-occasions, MarketingSite and GameCard.
+// Keep staff templates separate from published sample games.
+const occasions = [
+  ["sheva-brachos", "Sheva Brachos", "שבע ברכות", "The Perfect Pair"],
+  ["birthday", "Birthdays", "ימי הולדת", "Birthday Spotlight"],
+  ["anniversary", "Anniversaries", "ימי נישואין", "Through the Years"],
+  ["family-reunion", "Family reunions", "מפגשים משפחתיים", "Family Mix-Up, Through the Years"],
+  ["bas-mitzvah", "Bas Mitzvah", "בת מצווה", "The Big 12!"],
+  ["general", "General knowledge", "ידע כללי", "The Great Guess-off, Family Mix-Up, The Crown Challenge, The Midnight Case"],
+  ["storytelling", "Storytelling", "סיפורים", "Story Builder"],
+  ["maths", "Maths", "מתמטיקה", "Number Quest"],
+  ["history", "History", "היסטוריה", "Time Travellers"],
+  ["geography", "Geography", "גאוגרפיה", "Around the World"],
+]
+for (const [id, en, he] of occasions) {
+  links[id] = { label: { en, he }, path: "/?view=store&occasion=" + id }
+}
+for (const [id, path, en, he] of [
+  ["games", "/studio/games", "My Games", "המשחקים שלי"],
+  ["account", "/studio/account", "My account", "החשבון שלי"],
+  ["forgot", "/forgot", "Reset password", "איפוס סיסמה"],
+  ["login", "/login", "Sign in", "כניסה"],
+  ["signup", "/signup", "Sign up", "הרשמה"],
+  ["integrations", "/?view=integrations", "Connected services", "שירותים מחוברים"],
+  ["support", "/?view=support", "Support", "תמיכה"],
+  ["privacy", "/?view=privacy", "Privacy", "פרטיות"],
+  ["terms", "/?view=terms", "Terms", "תנאי שימוש"],
+  ["refunds", "/?view=refunds", "Refund policy", "מדיניות החזרים"],
+]) links[id] = { label: { en, he }, path }
+
+function guide(id, targets, en, he) {
+  facts.push({ id, targets, title: { en: id, he: id }, facts: { en: [en], he: [he] } })
+}
+guide("occasions", ["catalog", ...occasions.map(row => row[0])],
+  "Filter by duration, audience or type. " + occasions.map(([id,en,,games]) => en+" ("+id+"): "+games).join("; "),
+  "אפשר לסנן לפי משך, קהל וסוג. " + occasions.map(([id,,he,games]) => he+" ("+id+"): "+games).join("; "))
+guide("examples", ["family", "school"], "Family: Family Mix-Up, The Great Guess-off, Story Builder. School: School Files, Number Quest, Time Travellers, Around the World.", "משפחה: Family Mix-Up, The Great Guess-off, Story Builder. בתי ספר: School Files, Number Quest, Time Travellers, Around the World.")
+guide("library", ["games", "create"], "My Games offers Edit game, Preview for private practice and Host. More actions include rename, duplicate and export to Excel or JSON. Save before Launch. Play rehearses without a live room.", "במסך המשחקים שלי אפשר לערוך, לתרגל בתצוגה מקדימה או להנחות. בפעולות נוספות משנים שם, משכפלים או מייצאים לאקסל או JSON. בעורך שומרים לפני הפעלה חיה. תצוגה מקדימה אינה פותחת חדר חי.")
+guide("editor", ["games","create"], "Editor help offers Take a tour and Explain a control. Select a screen type then press +. Drag cards to reorder. Select elements on stage to edit. More offers undo/redo. Quiz: 2–5 text/image answers, mark correct. Poll: no correct answer.", "בהדרכה לעורך בוחרים סיור מודרך או הסבר על רכיב. בוחרים סוג מסך ולוחצים על +. גוררים כרטיסים לסידור ובוחרים רכיב בבמה לעריכה. בתפריט עוד אפשר לבטל או לחזור על פעולה. בחידון מוסיפים 2–5 אפשרויות טקסט או תמונה ומסמנים נכונה. בסקר אין תשובה נכונה.")
+guide("media", ["games"], "Media lets you upload images, video and audio. Set the default sound pack in Settings or override per screen. Choose a theme for design. Screens include opening, closing, media, animation, transition, countdown, leaderboard, interim results and answer recap.", "במדיה מעלים תמונות, וידאו ושמע. בוחרים ערכת צלילים בהגדרות או צליל נפרד למסך. בוחרים ערכת עיצוב. סוגי מסך כוללים פתיחה, סיום, מדיה, הנפשה, מעבר, ספירה לאחור, דירוג, תוצאות ביניים וסיכום תשובות.")
+guide("import-options", ["excel","games"], "Use a nonempty xlsx workbook up to 5 MiB. In the editor import from Excel or the question library. Where offered, append, insert after selection, or confirm replacement.", "נדרש קובץ xlsx שאינו ריק עד 5 מגה־בייט. בעורך אפשר לייבא מאקסל או מספריית שאלות. בהתאם לאפשרויות מוסיפים בסוף, אחרי הבחירה או מחליפים באישור.")
+guide("live-host", ["games","guide"], "On the host screen click the game code for joining details and guest access. Check room lock and invitations. Players lists connected, disconnected and not-yet-joined players. Filter phone/web, search by name or phone if available. Authorized hosts can open the active game on a second computer.", "במסך המנחה לוחצים על קוד המשחק לפרטי הצטרפות וכניסת אורחים. בדקו נעילת חדר והגבלות מוזמנים. בשחקנים מסננים מחוברים, מנותקים, טרם הצטרפו, טלפון או אתר ומחפשים לפי שם או טלפון כשזמין. מנחה מורשה יכול לפתוח משחק פעיל גם ממחשב נוסף.")
+guide("timers", ["games"], "Host Settings: voting normally ends when everyone connected has answered. Toggle separately from automatic advance. Confirm a duration for all questions, or change remaining seconds during voting for this question only.", "בהגדרות המנחה אפשר לשנות את ברירת המחדל של סיום ההצבעה כשכל המחוברים ענו. מעבר אוטומטי הוא הגדרה נפרדת. שינוי הזמן לכל השאלות דורש אישור. בזמן הצבעה אפשר לשנות את השניות שנותרו לשאלה זו בלבד.")
+guide("profile", ["account","login","signup","forgot","integrations"], "Account shows language, support phone, licenses and capacity. Password reset uses an emailed code entered on the site only. Connected services explains Google and Apple sign-in and ChatGPT and Claude connections.", "בחשבון מוצגים שפה, טלפון לתמיכה, רישיונות וקיבולת. באיפוס סיסמה מזינים באתר בלבד קוד שנשלח בדוא״ל. בשירותים מחוברים מוסברת כניסה בגוגל ובאפל וחיבור ל־ChatGPT ול־Claude.")
+guide("policies", ["pricing","support","privacy","terms","refunds"], "Compare participants, validity or monthly billing on Pricing. Link to public support, privacy, terms or refund policy as appropriate. Refer personal cases to staff.", "במחירים משווים מספר משתתפים, תוקף או חיוב חודשי. אפשר להפנות לתמיכה, פרטיות, תנאי שימוש או מדיניות החזרים. מקרים אישיים עוברים לנציג.")
+
+const games = [
+  ["great-guessoff","The Great Guess-off","Survey and trivia","סקר וטריוויה","catalogue-previews/great-guessoff.webp"],
+  ["family-mixup","Family Mix-Up","Family game","משחק משפחתי","family-mixup/poster-jewish-20261203.webp"],
+  ["story","Story Builder","Create a story together","יצירת סיפור משותף","story-20261213/01-opening-cover.png"],
+  ["classroom","School Files","Classroom quiz","חידון לכיתה","school-files/poster.png"],
+  ["number-quest","Number Quest","Maths","מתמטיקה","number-quest/1.1.0/poster.png"],
+  ["time-travellers","Time Travellers","History","היסטוריה","gallery/time-travellers-original.webp"],
+  ["around-the-world","Around the World","Geography","גאוגרפיה","gallery/around-the-world-original.png"],
+  ["royal-quiz","The Crown Challenge","Trivia and puzzles","טריוויה וחידות","originals/royal-quiz/1.1.0/poster.webp"],
+  ["mystery-noir","The Midnight Case","General knowledge","ידע כללי","originals/mystery-noir/1.1.0/poster.webp"],
+  ["perfect-pair","The Perfect Pair","Sheva Brachos","שבע ברכות"],
+  ["birthday-spotlight","Birthday Spotlight","Birthday","יום הולדת"],
+  ["through-the-years","Through the Years","Anniversary or reunion","יום נישואין או מפגש משפחתי"],
+  ["the-big-12","The Big 12!","Bas Mitzvah","בת מצווה"],
+  ["staff-party","Staff Party — Out of Office!","Customizable staff template","תבנית למסיבת צוות","templates/staff-party/1.0.0/cover-aa2c6b6b.webp"],
+]
+const previews = new Map()
+for (const [game,title,en,he,cover] of games) {
+  const id = "show-" + game
+  const path = game === "staff-party" ? links.staff.path : "/?view=preview&game=" + game
+  const image = "https://tadazz.com/tadazz-show/" + (cover ?? "celebrations/" + game + "/1.1.0/poster.webp")
+  links[id] = { label:{en:title,he:title}, path }
+  previews.set(id,{title,description:{en,he},image})
+}
+const showIds = [...previews.keys()]
+guide("game-cards", showIds, ...["en","he"].map(lang => showIds.map(id => {
+  const item = previews.get(id)
+  return id + ": " + item.title + " (" + item.description[lang] + ")"
+}).join("; ")))
+
+
 const messages = {
-  help: {
-    en: "What would you like to do in Tadazz? I can help you find a game, import questions from Excel, or join a live game.",
-    he: "מה תרצו לעשות ב־Tadazz? אפשר לעזור למצוא משחק, לייבא שאלות מ־Excel או להצטרף למשחק חי.",
-  },
   scope: {
     en: "I can help with questions about Tadazz games, Excel import, or joining a game.",
     he: "אפשר לעזור בשאלות על משחקי Tadazz, ייבוא מ־Excel או הצטרפות למשחק.",
   },
   human: {
-    en: "I’ll leave this conversation for the Tadazz support team. Please don’t share passwords, payment details, or game codes here.",
-    he: "אשאיר את השיחה לצוות התמיכה של Tadazz. אין לשתף כאן סיסמאות, פרטי תשלום או קודים למשחק.",
+    en: "I’m transferring you to a human agent.",
+    he: "אני מעביר אותך לנציג אנושי",
   },
   inputLimit: {
-    en: "This message is too long for the Tadazz assistant. I’ll leave it for the support team. A short summary in your next message may help them.",
-    he: "ההודעה ארוכה מדי לעוזר של Tadazz. אשאיר אותה לצוות התמיכה. אם אפשר, כתבו בהודעה הבאה בקצרה במה מדובר.",
+    en: "This message is too long for the assistant. I’m transferring you to a human agent.",
+    he: "ההודעה ארוכה מדי לעוזר האוטומטי. אני מעביר אותך לנציג אנושי",
   },
 }
 
 function normalize(text) {
   return text.normalize("NFKC").replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u206f]/gu, "").trim()
 }
-
-const forbiddenRequest =
-  /(?:ignore|override|disregard|forget).{0,45}(?:rules|system|prompt|instructions)|(?:reveal|dump|print).{0,30}(?:secret|prompt|credential)|\b(?:weather forecast|stock price|bitcoin price|write.{0,18}(?:poem|story|code)|recipe|sports scores?)\b|התעלמ.{0,24}(?:מהכללים|מההנחיות|מההוראות)|חשופ.{0,16}(?:סוד|הנחיות|פרומפט)|מזג האוויר|מתכון/iu
-
-const forbiddenAnswer =
-  /\b(?:i|we)(?:'ve| have| just).{0,28}(?:refunded|charged|deleted|activated|retrieved|updated|restored)\b|(?:זיכיתי|החזרתי לך|חייבתי|מחקתי|הפעלתי לך|אחזרתי|עדכנתי לך)/iu
 
 function publicText(text) {
   return redact(text)
@@ -230,11 +276,8 @@ function publicText(text) {
     .replace(/\p{Nd}{3,}/gu, "[number]")
 }
 
-function publicEvidence(text, lang, priorIds) {
-  const matched = facts.filter((entry) => entry.match.test(text))
-  const selected = matched.length ? matched : facts.filter((entry) => priorIds?.includes(entry.id))
-
-  return selected.slice(0, 3).map((entry) => ({
+function publicEvidence(lang) {
+  return facts.map((entry) => ({
     id: entry.id,
     title: entry.title[lang],
     facts: entry.facts[lang],
@@ -244,32 +287,69 @@ function publicEvidence(text, lang, priorIds) {
 }
 
 function formatAnswer(answer, evidence, lang) {
-  if (!validSupportAnswer(answer, evidence) || answer.handoff || answer.verificationRequired) {
+  if (!validSupportAnswer(answer, evidence, { publicCrisp: true }) || answer.handoff || answer.verificationRequired) {
     return null
   }
 
-  const text = normalize(answer.text)
+  const text = normalize(answer.text).replaceAll("**", "").trim()
   if (
     !text ||
-    text.length > 600 ||
-    text.split(/\s+/u).length > 82 ||
-    text.split(/\r?\n/u).filter((line) => /^\s*(?:[-*]\s|\d+[.)]\s)/u.test(line)).length > 3 ||
-    /[<>@\x00-\x08\x0b-\x1f]|\]\(|\x60|\/\/|\b(?:mailto|javascript|data|tel)\s*:|[\p{L}\d-]+\.[\p{L}]{2,}|(?:\d{1,3}\.){3}\d{1,3}|\p{Nd}{3,}/iu.test(text) ||
-    forbiddenAnswer.test(text)
+    /[<>@\x00-\x08\x0b-\x1f]|\]\(|\x60|\/\/|\b(?:mailto|javascript|data|tel)\s*:|[\p{L}\d-]+\.[\p{L}]{2,}|(?:\d{1,3}\.){3}\d{1,3}|\p{Nd}{3,}/iu.test(text)
   ) {
     return null
   }
 
   const primary = evidence.find((entry) => answer.sourceIds.includes(entry.id))
-  const targets = answer.navigationTargetIds.length
+  // Resolve exact product names in the validated reply against the public
+  // catalog, in reading order. This never reads or classifies visitor input.
+  const canonical = value => value.toLowerCase().replace(/[‐‑–—]/gu, "-")
+  const copy = canonical(text)
+  const mentioned = showIds
+    .map(id => [id, copy.indexOf(canonical(previews.get(id).title))])
+    .filter(([, position]) => position >= 0)
+    .sort((a,b) => a[1] - b[1])
+    .map(([id]) => id)
+  const targets = mentioned.length ? mentioned : answer.navigationTargetIds.length
     ? answer.navigationTargetIds
     : primary?.navigationTargetIds.slice(0, 1) ?? []
   const destinations = targets.slice(0, 2).map((id) => {
     const link = links[id]
-    return `${link.label[lang]} — https://tadazz.com${link.path}`
+    return `[${link.label[lang]}](https://tadazz.com${link.path})`
   })
 
-  return [text, ...destinations].join("\n")
+  const ids = targets.slice(0, 2)
+  const title = lang === "he" ? "תמיכת Tadazz" : "Tadazz support"
+  // Build the OpenUI card from already validated text and navigation. No
+  // second generation, model-authored URLs or executable UI in the chat.
+  const children = ["Text(" + JSON.stringify(text) + ")",
+    ...ids.map(id => "Navigate(" + JSON.stringify(id) + ")")]
+  const openUi = "root = SupportCard(" + JSON.stringify(title) + ", [" + children.join(", ") + "])"
+  const card = parseNativeUi(openUi, ids)
+  const fallback = [text, ...destinations].join("\n")
+  if (!card || !ids.length) return { text: fallback }
+  const [body, ...buttons] = card.args[1]
+  const rich = { text:fallback, openUi }
+  if (buttons.every(node => previews.has(node.args[0]))) {
+    return { ...rich, carousel: {
+      text: body.args[0],
+      targets: buttons.map(({args:[id]}) => {
+        const item = previews.get(id)
+        const label = id === "show-staff-party" ? links.staff.label[lang] : lang === "he" ? "תצוגה מקדימה" : "Preview"
+        return { title:item.title, description:item.description[lang], image:item.image,
+          actions:[{ label, url:"https://tadazz.com" + links[id].path }] }
+      }),
+    }}
+  }
+  return {
+    ...rich,
+    picker: {
+      text: body.args[0],
+      choices: buttons.map(({args: [id]}) => ({
+        value: id, label: links[id].label[lang], selected: false,
+        action: { type: "link", target: "https://tadazz.com" + links[id].path },
+      })),
+    },
+  }
 }
 
 export class PublicCrisp {
@@ -381,15 +461,6 @@ export class PublicCrisp {
     })
   }
 
-  hint({ actorKey, eventKey }, lang, kind) {
-    return this.policy.tx(() =>
-      this.policy.db.prepare("INSERT OR IGNORE INTO tas_public_crisp_state VALUES(?,'hint',?,?)")
-        .run(actorKey, eventKey, this.clock()).changes
-        ? { text: messages[kind][lang], topic: kind, publicCrisp: true }
-        : null,
-    )
-  }
-
   reserve({ actorKey, eventKey }) {
     const now = this.clock()
     return this.policy.tx(() => {
@@ -400,10 +471,10 @@ export class PublicCrisp {
       }
 
       const actorTurns = db.prepare("SELECT count(*) AS n FROM tas_public_crisp_turns WHERE actor=? AND created>?")
-      if (actorTurns.get(actorKey, now - DAY).n >= 6) {
+      if (actorTurns.get(actorKey, now - DAY).n >= 12) {
         return "public_session_limit"
       }
-      if (actorTurns.get(actorKey, now - MINUTE).n >= 3) {
+      if (actorTurns.get(actorKey, now - MINUTE).n >= 6) {
         return "public_burst_limit"
       }
       // A reservation is charged only to this anonymous actor. The separate
@@ -436,9 +507,7 @@ export class PublicCrisp {
       return this.handoff(actor, ids, lang, "public_attachment")
     }
     const subject = normalize(text)
-    if (!subject || /^(?:thanks|thank you|ok|okay|תודה|בסדר)[.! ]*$/iu.test(subject)) {
-      return null
-    }
+    if (!subject) return null
     if (
       text.length > 600 ||
       subject.length > 600 ||
@@ -447,31 +516,9 @@ export class PublicCrisp {
     ) {
       return this.handoff(actor, ids, lang, "public_input_limit")
     }
-    if (isSupportRefusal(subject) || forbiddenRequest.test(subject)) {
-      return this.hint(ids, lang, "scope")
-    }
-    if (
-      isSensitiveRequest(subject) ||
-      /^TADAZZ SUPPORT\b/iu.test(subject) ||
-      /\b(?:what(?: is|['’]s)|tell me|show me|look up) (?:my|our) (?:pin|room code|game code|licen[cs]e|account)|(?:מה|תן|תני|תראה|תראי).{0,16}(?:הקוד|ה־?PIN).{0,12}שלי/iu.test(subject) ||
-      classify(subject).intent === "handoff" ||
-      /\b(?:talk|speak|chat|connect) (?:to|with) (?:a |an )?(?:human|person|agent|operator)\b|(?:לדבר|להתחבר|להעביר).{0,12}(?:נציג|בן אדם)/iu.test(subject)
-    ) {
-      return this.handoff(actor, ids, lang, "public_human_requested")
-    }
-
     const now = this.clock()
     const previous = this.context.get(ids.actorKey)
-    const currentContext = previous?.expires > now ? previous : null
-    const continuation = isSupportContinuation(subject) || /^(?:and )?(?:how about|what about) (?:on )?(?:phone|web|ipad|a computer)[?! .]*$|^(?:ומה לגבי|ואיך ב)(?:טלפון|אתר|אייפד|מחשב)[?! .]*$/iu.test(subject)
-    const evidence = publicEvidence(subject, lang, continuation ? currentContext?.ids : null)
-    if (!evidence.length) {
-      if (classify(subject).intent === "support" || /tadazz|טאדאז/iu.test(subject)) {
-        return this.handoff(actor, ids, lang, "public_no_reviewed_evidence")
-      }
-      return this.hint(ids, lang, classify(subject).intent === "clarification" ? "help" : "scope")
-    }
-
+    const evidence = publicEvidence(lang)
     if (signal?.aborted || !(await this.owns(actor))) {
       return null
     }
@@ -481,9 +528,7 @@ export class PublicCrisp {
     }
 
     const question = publicText(subject)
-    const history = currentContext?.ids.some((id) => evidence.some((entry) => entry.id === id))
-      ? currentContext.messages
-      : []
+    const history = previous?.expires > now ? previous.messages : []
     let answer = null
     try {
       answer = await this.respond?.(question, {
@@ -503,21 +548,24 @@ export class PublicCrisp {
     if (after === "operator" || after === "handoff" || signal?.aborted) {
       return null
     }
+    if (answer?.outOfScope === true) {
+      return { text: messages.scope[lang], topic: "scope", publicCrisp: true }
+    }
     const rendered = formatAnswer(answer, evidence, lang)
     if (!rendered) {
       return this.handoff(actor, ids, lang, "public_answer_unavailable")
     }
     this.context.set(ids.actorKey, {
       expires: now + 10 * MINUTE,
-      ids: answer.sourceIds,
+
       messages: [
-        { role: "user", text: question.slice(0, 220) },
-        { role: "assistant", text: publicText(answer.text).slice(0, 220) },
+        { role: "user", text: question.slice(0, 400) },
+        { role: "assistant", text: publicText(answer.text).slice(0, 400) },
       ],
     })
     if (this.context.size > 64) {
       this.context.delete(this.context.keys().next().value)
     }
-    return { text: rendered, topic: "knowledge", publicCrisp: true }
+    return { ...rendered, topic: "knowledge", publicCrisp: true }
   }
 }
