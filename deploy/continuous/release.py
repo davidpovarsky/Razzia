@@ -142,7 +142,7 @@ def probe(port, path, key=None):
         with build_opener(ProxyHandler({}), NoRedirect()).open(request, timeout=5) as response:
             require(response.status == 200, f"loopback readiness failed for {path}")
             body = response.read(8 * 1024 * 1024 + 1)
-    except URLError as error:
+    except (URLError, ConnectionError, TimeoutError) as error:
         raise ReleaseError(f"loopback readiness failed for {path}") from error
     require(len(body) <= 8 * 1024 * 1024, "probe response exceeds safety limit")
     try:
