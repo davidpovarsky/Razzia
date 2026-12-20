@@ -100,17 +100,21 @@
   border: 2px solid #e7bbd1;
   box-shadow: none;
 }
+/* The alarm illustration owns the clock body; suppress the classic ring and
+   stem geometry only when this art is actually present. */
 .tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
-  .countdown-floater {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
+  .countdown-floater:has(.big12-clock-art) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
   border-radius: 0;
   padding: 0 !important;
 }
-.tzv4-stage[data-theme-palette="the-big-12"] .countdown-floater::before,
-.tzv4-stage[data-theme-palette="the-big-12"] .countdown-floater::after {
-  content: none;
+.tzv4-stage[data-theme-palette="the-big-12"]
+  .countdown-floater:has(.big12-clock-art)::before,
+.tzv4-stage[data-theme-palette="the-big-12"]
+  .countdown-floater:has(.big12-clock-art)::after {
+  content: none !important;
 }
 .tzv4-stage[data-theme-palette="the-big-12"]:not(
     [data-native-layout="portrait"]
@@ -801,4 +805,12 @@
   .answer-index:has(.big12-choice-mark) {
   width: 82px;
   height: 103px;
+}
+
+/* The shared card shell paints a rainbow highlight above each photo slot.
+   The stationery frame already supplies the edge treatment. */
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .answers:not(.recap-answers)
+  > .choice-slot.tz-card::before {
+  content: none !important;
 }
