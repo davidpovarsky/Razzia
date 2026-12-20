@@ -2,12 +2,14 @@ import {
   PLATFORM_CLOSING_DURATION_MS,
   birthdayTransitionSchema,
   isManualBirthdayTribute,
+  isStaffClosingPrelude,
   readPlatformOpening,
   readTerminalFinaleStartedAt,
   type ExtensionStateEnvelope,
 } from "@razzia/extensions/core"
 import {
   BirthdayTributeSweep,
+  StaffPartyClosingSweep,
   PlatformClosingBoundary,
   PlatformClosingPlayback,
 } from "@razzia/extensions/presentation"
@@ -28,6 +30,7 @@ type Props = PropsWithChildren<{
   role: "manager" | "spectator" | "player"
   legacyFinished?: boolean
   themeId?: string
+  themeVersion?: string
 }>
 
 export function PlatformGameClosing(props: Props) {
@@ -39,6 +42,7 @@ function HostClosing({
   extensionState,
   legacyFinished,
   themeId,
+  themeVersion,
 }: Props) {
   const launch = readPlatformOpening(extensionState?.extras.presentationLaunch)
   const ending = launch?.stage === "closing" || launch?.stage === "closed"
@@ -53,39 +57,66 @@ function HostClosing({
   }, [needsLocalClosing])
   const enabled = ending || authoredStartedAt !== null
   const step = extensionState?.extras.activeTimelineStep
-  const manualTribute = useMemo(() => {
-    if (themeId !== "birthday-spotlight" || !step || typeof step !== "object") {
-      return false
+  const closingPrelude = useMemo(() => {
+    if (!step || typeof step !== "object") {
+      return null
     }
 
     const scene = (step as { scene?: Record<string, unknown> }).scene
-    if (!scene || scene.kind !== "transition") {
-      return false
+    if (!scene || typeof scene.kind !== "string") {
+      return null
+    }
+
+    const caption = {
+      kind: scene.kind,
+      title: typeof scene.title === "string" ? scene.title : undefined,
+      subtitle: typeof scene.subtitle === "string" ? scene.subtitle : undefined,
+      description:
+        typeof scene.description === "string" ? scene.description : undefined,
+    }
+    if (
+      isStaffClosingPrelude(
+        themeId && themeVersion
+          ? { id: themeId, version: themeVersion }
+          : undefined,
+        {
+          ...caption,
+          mediaUrl:
+            typeof scene.mediaUrl === "string" ? scene.mediaUrl : undefined,
+        },
+      )
+    ) {
+      return "staff"
+    }
+
+    if (themeId !== "birthday-spotlight" || scene.kind !== "transition") {
+      return null
     }
 
     const birthday = birthdayTransitionSchema.safeParse(scene.birthday)
-    return (
-      birthday.success &&
+    return birthday.success &&
       isManualBirthdayTribute({
-        kind: scene.kind,
+        ...caption,
         advance: typeof scene.advance === "string" ? scene.advance : undefined,
-        title: typeof scene.title === "string" ? scene.title : undefined,
-        description:
-          typeof scene.description === "string" ? scene.description : undefined,
         birthday: birthday.data,
       })
-    )
-  }, [step, themeId])
-  const heldTribute = useRef(false)
+      ? "birthday"
+      : null
+  }, [step, themeId, themeVersion])
+  const heldPrelude = useRef<"birthday" | "staff" | null>(null)
   const phase = extensionState?.phase
   useLayoutEffect(() => {
-    // The terminal envelope may release its timeline step before the closing
-    // clock arrives. Keep the tribute only across that terminal handoff.
-    if (!enabled && (step || (phase !== "scene" && phase !== "finished"))) {
-      heldTribute.current = manualTribute
+    // Preserve the outgoing caption while the terminal envelope hands off to
+    // the curtain clock, even if the timeline step is already gone.
+    if (
+      closingPrelude ||
+      (!enabled && (step || (phase !== "scene" && phase !== "finished")))
+    ) {
+      heldPrelude.current = closingPrelude
     }
-  }, [enabled, manualTribute, phase, step])
+  }, [enabled, closingPrelude, phase, step])
 
+  const prelude = closingPrelude ?? heldPrelude.current
   const paused = extensionState?.pause?.paused ?? false
   const { now } = usePlatformClock(
     (ending || authoredStartedAt !== null) && launch?.stage !== "closed",
@@ -127,9 +158,9 @@ function HostClosing({
       elapsedMs={elapsedMs}
       reducedMotion={reducedMotion}
       prelude={
-        themeId === "birthday-spotlight" &&
-        heldTribute.current &&
-        elapsedMs !== null ? (
+        elapsedMs === null ? undefined : prelude === "staff" ? (
+          <StaffPartyClosingSweep elapsedMs={elapsedMs} paused={paused} />
+        ) : prelude === "birthday" ? (
           <BirthdayTributeSweep elapsedMs={elapsedMs} paused={paused} />
         ) : undefined
       }

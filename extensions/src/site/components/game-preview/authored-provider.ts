@@ -120,6 +120,7 @@ export function createAuthoredPreviewProvider(
           : undefined
         const runtime = await loadApplicationPreviewRuntime(signal)
         const session = createApplicationPreviewSession({
+          platformOpening: true,
           fullPlayback: true,
           source,
           show: draft.show,

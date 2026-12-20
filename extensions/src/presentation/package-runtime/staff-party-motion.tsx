@@ -1,3 +1,4 @@
+import { hasStaffClosingCopy } from "../../core/staff-scene-motion"
 import type { RuntimeSnapshot } from "../../core/packages/protocol"
 import { StageMotionLayer } from "../celebrations/StageMotionLayer"
 import "./staff-party-motion.css"
@@ -13,12 +14,6 @@ const staffMotion = {
 const base = "/tadazz-show/celebrations/staff-party-original/1.2.0/motion"
 
 type StaffMotion = keyof typeof staffMotion
-
-export const usesStaffPartyMotion = (definition?: {
-  id: string
-  version: string
-}) =>
-  definition?.id === "staff-party-original" && definition.version === "1.2.0"
 
 export function staffMotionFor(
   snapshot: RuntimeSnapshot,
@@ -47,14 +42,13 @@ export function staffMotionFor(
     return "leaderboard"
   }
   if (snapshot.phase === "closing" && snapshot.cardKind === "closing") {
-    const caption = snapshot.cardTitle?.trim()
-    const customClosing = Boolean(
-      snapshot.scene?.subtitle?.trim() ||
-      snapshot.scene?.description?.trim() ||
-      (caption && !/^thanks for playing[.!]?$/iu.test(caption)),
-    )
-
-    if (!customClosing) {
+    if (
+      !hasStaffClosingCopy({
+        title: snapshot.cardTitle,
+        subtitle: snapshot.scene?.subtitle,
+        description: snapshot.scene?.description,
+      })
+    ) {
       return "outro"
     }
   }
@@ -85,6 +79,22 @@ export function StaffPartyMotionLayer({
       reducedMotion={snapshot.reducedMotion}
       elapsedMs={snapshot.phaseElapsedMs}
       onPosterUnavailable={onPosterUnavailable}
+    />
+  )
+}
+
+/** A trusted film in the existing platform curtain hold, after a custom caption. */
+export function StaffPartyClosingSweep({
+  elapsedMs,
+  paused = false,
+}: {
+  elapsedMs: number
+  paused?: boolean
+}) {
+  return (
+    <StaffPartyMotionLayer
+      clip="outro"
+      snapshot={{ paused, reducedMotion: false, phaseElapsedMs: elapsedMs }}
     />
   )
 }

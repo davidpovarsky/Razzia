@@ -1,5 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { PLATFORM_CURTAIN_DURATION_MS } from "../../core/platform-opening"
+import {
+  PLATFORM_CURTAIN_DURATION_MS,
+  PLATFORM_OPENING_DURATION_MS,
+  PLATFORM_PREVIEW_LOBBY_MS,
+} from "../../core/platform-opening"
 import { normalizeApplicationPreviewDraft } from "../../core/show-library/application-preview-input"
 import { resolveApplicationPreviewPlan } from "../../core/show-library/application-preview-resolve"
 import { authoredFixture } from "../../core/show-library/preview-fixtures"
@@ -25,7 +29,11 @@ afterEach(async () => {
   vi.useRealTimers()
 })
 
-function fixture(published = true, fullPlayback = false) {
+function fixture(
+  published = true,
+  fullPlayback = false,
+  platformOpening = false,
+) {
   const authored = authoredFixture(4, 2)
   const source = published
     ? {
@@ -61,6 +69,7 @@ function fixture(published = true, fullPlayback = false) {
   const session = createApplicationPreviewSession({
     source: draft.source,
     fullPlayback,
+    platformOpening,
     show: draft.show,
     plan: resolveApplicationPreviewPlan(draft),
     preferences: { locale: "en", reducedMotion: false },
@@ -89,6 +98,51 @@ function fixture(published = true, fullPlayback = false) {
 }
 
 describe("published gallery playback through presenter-controlled milestones", () => {
+  it("starts a whole-show preview with the product ident, then the themed lobby and actual first authored card", async () => {
+    const { session, frames } = fixture(true, false, true)
+    await session.mount({} as HTMLElement, { muted: true })
+    expect(frames.at(-1)?.platformOpening).toBeUndefined()
+    await session.play()
+    expect(frames.at(-1)?.platformOpening).toBe("active")
+
+    await vi.advanceTimersByTimeAsync(1200)
+    await session.pause()
+    const paused = session.snapshot().clock.elapsedMs
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(session.snapshot().clock.elapsedMs).toBe(paused)
+    expect(frames.at(-1)?.platformOpening).toBe("active")
+    await session.play()
+    await vi.advanceTimersByTimeAsync(
+      PLATFORM_OPENING_DURATION_MS - paused + 100,
+    )
+    expect(frames.at(-1)?.platformOpening).toBeUndefined()
+    expect(frames.at(-1)?.stagePhase).toBe("lobby")
+    await vi.advanceTimersByTimeAsync(PLATFORM_PREVIEW_LOBBY_MS)
+    expect(frames.at(-1)?.stagePhase).toBeUndefined()
+    expect(session.snapshot().chapterId).toBe("intro:transition")
+
+    await session.seekChapter("question-2:voting", new AbortController().signal)
+    await session.play()
+    expect(frames.at(-1)?.platformOpening).toBeUndefined()
+    expect(session.snapshot().chapterId).toBe("question-2:voting")
+    expect(
+      session.chapters.some((chapter) => chapter.phase === "platformOpening"),
+    ).toBe(false)
+  })
+
+  it("keeps direct chapter and lobby previews out of the opening prelude", async () => {
+    const signal = new AbortController().signal
+    const { session, frames } = fixture(false, true, true)
+    await session.mount({} as HTMLElement, { muted: true })
+    await session.seekChapter("question-1:question", signal)
+    await session.play()
+    expect(frames.at(-1)?.platformOpening).toBeUndefined()
+
+    await session.previewLobby?.(signal)
+    expect(frames.at(-1)?.stagePhase).toBe("lobby")
+    expect(frames.at(-1)?.platformOpening).toBeUndefined()
+  })
+
   it("plays a manual intro, both questions, their timers and results to the end with one start", async () => {
     const { session, frames, phase } = fixture()
     await session.mount({} as HTMLElement, { muted: true })

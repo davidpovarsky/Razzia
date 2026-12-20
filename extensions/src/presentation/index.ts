@@ -18,6 +18,8 @@ export * from "./platform-closing"
 
 export { BirthdayTributeSweep } from "./celebrations/BirthdayMotion"
 
+export { StaffPartyClosingSweep } from "./package-runtime/staff-party-motion"
+
 export * from "./tadazz-audio-policy"
 
 export * from "./game-audio-effects"
@@ -169,3 +171,5 @@ export {
   type StudioElementRect,
   type StudioElementAction,
 } from "./show-library-preview/studio-element-selection"
+
+export * from "./platform-opening-ident"

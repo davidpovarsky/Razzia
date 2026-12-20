@@ -29,11 +29,8 @@ import { useOptionalShowTheme } from "../show-themes/context"
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { ScoredWinnerStage } from "../tadazz-show/WinnerCelebration"
 import { scoredWinnerFromSnapshot } from "../tadazz-show/scored-winner"
-import {
-  StaffPartyMotionLayer,
-  staffMotionFor,
-  usesStaffPartyMotion,
-} from "./staff-party-motion"
+import { StaffPartyMotionLayer, staffMotionFor } from "./staff-party-motion"
+import { usesStaffPartyMotion } from "../../core/staff-scene-motion"
 
 type ThemeSandboxHostProps = Omit<
   Parameters<typeof ThemeSandboxFrame>[0],
@@ -103,9 +100,37 @@ function PackageWinnerStage({
  * winner reveal even if their published runtime ships older winner artwork. */
 export function ThemeSandboxHost(props: ThemeSandboxHostProps) {
   const { snapshot, overlay, onReady } = props
-  const winner = !props.outroFilm && scoredWinnerFromSnapshot(snapshot)
   const definition = useOptionalShowTheme()?.definition
   const staffMotion = usesStaffPartyMotion(definition)
+  const staffClosing =
+    staffMotion &&
+    snapshot.phase === "closing" &&
+    snapshot.cardKind === "closing"
+  const priorStaffClosing = useRef<RuntimeSnapshot | null>(null)
+
+  useLayoutEffect(() => {
+    if (staffClosing) {
+      priorStaffClosing.current = snapshot
+    } else if (!staffMotion || snapshot.phase !== "closing") {
+      priorStaffClosing.current = null
+    }
+  }, [snapshot, staffMotion, staffClosing])
+
+  // The authored Staff closing follows its separate scored finale. Retain
+  // that closing during terminal status updates without restarting the goblet.
+  const retained = priorStaffClosing.current
+  const terminalStaffClosing =
+    staffMotion &&
+    snapshot.phase === "closing" &&
+    snapshot.cardKind === "finale" &&
+    retained?.roomId === snapshot.roomId
+      ? retained
+      : null
+  const winner =
+    !props.outroFilm &&
+    !staffClosing &&
+    !terminalStaffClosing &&
+    scoredWinnerFromSnapshot(snapshot)
 
   if (winner) {
     return (
@@ -121,7 +146,25 @@ export function ThemeSandboxHost(props: ThemeSandboxHostProps) {
   }
 
   if (staffMotion && !props.outroFilm) {
-    return <StaffMotionFrame {...props} />
+    const closingSnapshot =
+      terminalStaffClosing ?? (staffClosing ? snapshot : null)
+    return (
+      <StaffMotionFrame
+        {...props}
+        snapshot={
+          closingSnapshot
+            ? {
+                ...closingSnapshot,
+                epoch: snapshot.epoch,
+                sequence: snapshot.sequence,
+                paused: snapshot.paused,
+                reducedMotion: snapshot.reducedMotion,
+                finalLeaderboard: false,
+              }
+            : snapshot
+        }
+      />
+    )
   }
 
   return <ThemeSandboxFrame {...props} />

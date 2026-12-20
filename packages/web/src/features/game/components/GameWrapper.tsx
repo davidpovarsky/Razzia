@@ -464,15 +464,14 @@ const GameWrapperView = ({
     extensionState &&
     platformOpening &&
     effectiveRole !== "player" &&
-    (platformOpening.stage === "standby" ||
-      (platformOpening.stage === "opening" && !atelierLaunch))
+    (platformOpening.stage === "standby" || platformOpening.stage === "opening")
   ) {
     return withPlayerAnswerOwner(
       <ExtensionStateProvider value={extensionState}>
         <ViewRoleContext.Provider value={effectiveRole}>
           <PlatformGameOpening
             launch={platformOpening}
-            atelierStandby={atelierLaunch}
+            atelierStandby={atelierLaunch && platformOpening.stage === "standby"}
             extensionState={extensionState}
             manager={Boolean(manager)}
             isHostPresenting={isHostPresenting}
@@ -489,6 +488,7 @@ const GameWrapperView = ({
       <PlatformGameClosing
         extensionState={extensionState}
         themeId={theme.definition.id}
+        themeVersion={theme.definition.version}
         legacyFinished={statusName === STATUS.FINISHED || statusName === STATUS.SUMMARY}
         role={effectiveRole}
       >

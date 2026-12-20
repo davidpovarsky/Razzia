@@ -351,6 +351,7 @@ export function createStoredGamePreviewProvider(
         const runtime = await loadApplicationPreviewRuntime(signal, runtimeMode)
         signal.throwIfAborted()
         const session = createApplicationPreviewSession({
+          platformOpening: true,
           fullPlayback: true,
           source: source.source,
           show: draft.show,

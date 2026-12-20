@@ -129,6 +129,7 @@ export function createPackagePreviewProvider(options: {
         return {
           status: "ready",
           session: createApplicationPreviewSession({
+            platformOpening: true,
             source,
             show: draft.show,
             plan,

@@ -1,3 +1,5 @@
+import { isStaffClosingPrelude } from "../../core/staff-scene-motion"
+import { StaffPartyClosingSweep } from "../package-runtime/staff-party-motion"
 import { SceneHandoff, useWarmNextMedia } from "../scene-handoff"
 import { isManualBirthdayTribute } from "../../core/birthday-scene"
 import { BirthdayTributeSweep } from "../celebrations/BirthdayMotion"
@@ -46,7 +48,8 @@ import { NativeClassicScene } from "./native-classic-scene"
 import { usesAuthoredNativeInterim } from "../../core/show-themes/native-interim"
 import { themeSlotForSceneKind } from "../show-themes/scene"
 import { TadazzV4StageAdapter } from "../tadazz-show/TadazzV4StageAdapter"
-import { TadazzOpening } from "../tadazz-show/TadazzOpening"
+import { PlatformOpeningIdent } from "../platform-opening-ident"
+import { createPlatformAudioExtras } from "../../core/platform-audio-defaults"
 import type {
   StageQuestion,
   TadazzStageHandle,
@@ -86,7 +89,7 @@ import { previewCountdownRemainingMs } from "./preview-clock"
 import { previewSampleSceneData } from "./preview-sample-scene-data"
 import { AtelierBrush } from "../package-runtime/AtelierBrush"
 import { TadazzQuestionTransition } from "../tadazz-show/question-transition"
-import { PLATFORM_CLOSING_HOLD_MS } from "../../core/platform-opening"
+import { PLATFORM_CLOSING_HOLD_MS, PLATFORM_OPENING_DURATION_MS } from "../../core/platform-opening"
 import { PlatformClosingBoundary } from "../platform-closing"
 
 // First-party native stage only. The host admits exact built bytes and account assets
@@ -102,13 +105,54 @@ interface ApplicationPreviewStageProps {
   onUnavailable: () => void
 }
 
+const platformOpeningAudio = createPlatformAudioExtras()
+
+function PreviewPlatformOpening({
+  frame,
+  onCommitted,
+}: Pick<ApplicationPreviewStageProps, "frame" | "onCommitted">) {
+  useLayoutEffect(onCommitted, [onCommitted])
+  const track = platformOpeningAudio.soundtrack?.openingIntro
+  const showTrack = track?.url ? {
+    key: "platform-opening:" + frame.clock.epoch,
+    url: track.url,
+    volume: track.volume,
+    startOffsetSeconds: track.startOffsetSeconds,
+    elapsedMs: frame.clock.elapsedMs,
+    durationMs: Math.min(track.maxDurationMs ?? PLATFORM_OPENING_DURATION_MS, PLATFORM_OPENING_DURATION_MS),
+    loop: track.loop,
+  } : null
+
+  return (
+    <>
+      <PlatformOpeningIdent
+        elapsedMs={frame.clock.elapsedMs}
+        paused={frame.clock.paused}
+        reducedMotion={frame.reducedMotion}
+      />
+      <AudioCuePlayer
+        audioContext={frame.audioContext}
+        audioExtras={platformOpeningAudio}
+        showTrack={showTrack}
+        soundtrackSlot="openingIntro"
+        gameId="read-only-preview"
+        phase="platform-opening"
+        epoch={frame.clock.epoch}
+        muted={!frame.soundEnabled}
+        paused={frame.clock.paused || !frame.soundEnabled}
+        autoPlay={frame.soundEnabled}
+      />
+    </>
+  )
+}
+
 export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
   const { frame, themeRegistry } = props
   const chapters = useMemo(
     () => compileFullShowPreviewTimeline(frame.show),
     [frame.show],
   )
-  const index = frame.stagePhase
+  const index = frame.stagePhase || frame.platformOpening
     ? -1
     : (chapters[frame.chapterIndex]?.cardIndex ?? -1)
   const registry = useMemo(
@@ -126,6 +170,11 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
     : registry.classic()
 
   useWarmNextMedia(frame.show.cards[index + 1])
+
+  if (frame.platformOpening === "active") {
+    return <PreviewPlatformOpening frame={frame} onCommitted={props.onCommitted} />
+  }
+
   const stage = frame.packageContext && definition?.kind === "sandboxed-react" ? (
     <PackageApplicationPreviewStage
       {...props}
@@ -137,24 +186,36 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
     <NativeApplicationPreviewStage {...props} themeRegistry={registry} />
   )
 
+  const outgoingCard = frame.show.cards[index]
   const birthdaySweep =
     frame.platformClosing === "active" &&
     definition?.id === "birthday-spotlight" &&
-    isManualBirthdayTribute(frame.show.cards[index])
+    isManualBirthdayTribute(outgoingCard)
+  const staffSweep =
+    frame.platformClosing === "active" &&
+    isStaffClosingPrelude(definition, outgoingCard)
 
   return (
     <PlatformClosingBoundary
       elapsedMs={
         frame.platformClosing === "active"
-          ? (birthdaySweep ? 0 : PLATFORM_CLOSING_HOLD_MS) + frame.clock.elapsedMs
+          ? (birthdaySweep || staffSweep ? 0 : PLATFORM_CLOSING_HOLD_MS) +
+            frame.clock.elapsedMs
           : null
       }
-      prelude={birthdaySweep ? (
-        <BirthdayTributeSweep
-          elapsedMs={frame.clock.elapsedMs}
-          paused={frame.clock.paused}
-        />
-      ) : undefined}
+      prelude={
+        staffSweep ? (
+          <StaffPartyClosingSweep
+            elapsedMs={frame.clock.elapsedMs}
+            paused={frame.clock.paused}
+          />
+        ) : birthdaySweep ? (
+          <BirthdayTributeSweep
+            elapsedMs={frame.clock.elapsedMs}
+            paused={frame.clock.paused}
+          />
+        ) : undefined
+      }
       suppressAuthoredCurtain={frame.platformClosing === "upcoming"}
       reducedMotion={frame.reducedMotion}
     >
@@ -1041,22 +1102,6 @@ function NativeApplicationPreviewStage({
                           questionMedia?.type === "audio"
                             ? undefined
                             : nativeMedia
-                        }
-                        overlay={
-                          theme.definition.id === "family-mixup" &&
-                          chapter.cardIndex === 0 &&
-                          phase === "opening" &&
-                          scenePlan.some((step) => step.op === "showIntro") &&
-                          !frame.reducedMotion ? (
-                            <TadazzOpening
-                              key={stageIdentity}
-                              elapsedMs={frame.clock.elapsedMs}
-                              paused={frame.clock.paused}
-                              onFinished={() => {
-                                // The preview clock owns scene advancement.
-                              }}
-                            />
-                          ) : undefined
                         }
                         customScreen={
                           auxiliary ??

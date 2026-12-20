@@ -164,3 +164,37 @@ file/symbol/rationale/test decisions are recorded in
 No changes to scoring, server clock, game transport, telephony or common wire.
 No production enablement/deployment. All executable verification stays in private
 Oracle QA.
+
+## 2026-12-20 • Goldy presentation and Studio integration
+
+The following ranges are relative to f6c20cb9 plus the production artwork and playback fixes. Generated assets are excluded. This inventory was reconciled during integration.
+
+* The shared status and round manager carry the selected timer duration before voting begins. The animation cannot infer an authoritative duration from a client clock. Review protocol compatibility when merging changes to question status.
+* The game lifecycle and presentation wrappers coordinate a single shared opening and ending and retain an authored finale. A theme cannot coordinate transitions between a running room and the terminal game screen. Merge risk is highest near reconnects, scene clocks and the manager toolbar.
+* Studio answer controls and scene editors persist answer presentation, captions and birthday fields through the native model. Rendering these only in a theme would lose edits on reopen. Check merge conflicts around conversion and copy behavior.
+* Room launch errors retain the game id using erasable TypeScript syntax. Low merge risk. The Staff template fixtures cover the revised card layouts.
+
+Verification includes the storage and public catalogue suites, presentation scene tests, stage motion browser fixtures, and the authenticated editor promotion and rollback fixture. Physical telephone and production adoption validation remain separate.
+
+| File | Changed lines in the integrated file |
+| --- | --- |
+| `packages/common/src/types/game/status.ts` | 36–37 |
+| `packages/e2e/tests/staff-template-flow.spec.ts` | 21–24, 40–44, 66–70, 77, 208, 319, 371, 474, 492, 500, 593–776 |
+| `packages/e2e/utils/staff-template-acceptance.ts` | 217 |
+| `packages/socket/src/services/game/index.ts` | 162, 382–386, 444, 465–467 |
+| `packages/socket/src/services/game/round-manager.ts` | 1022–1023 |
+| `packages/socket/src/services/room-launch-affinity.ts` | 14–16, 18 |
+| `packages/web/src/features/game/components/GameWrapper.tsx` | 467, 474, 488–494, 527–531 |
+| `packages/web/src/features/game/components/PlatformGameClosing.tsx` | 3–5, 10–15, 17–24, 31–33, 40–46, 52–57, 59–119, 122, 145–155, 160–166 |
+| `packages/web/src/features/game/components/PlatformGameOpening.tsx` | 5, 12, 25, 35, 69, 79–80, 142–146, 149, 171–194 |
+| `packages/web/src/features/game/components/platform-game-opening.css` | 18, 24 |
+| `packages/web/src/features/game/components/states/Podium.tsx` | 3, 5, 15–16, 37–40, 43, 52, 97, 99–121, 124, 135–139, 187, 192 |
+| `packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx` | 1–5, 410–412, 664, 1130–1144, 1368–1372, 1721–1724 |
+| `packages/web/src/features/quizz/components/QuestionEditor/AnswerVisualControls.tsx` | 10, 13, 20, 23, 29, 40, 51, 60, 67, 72, 89, 93, 108–112 |
+| `packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorAnswers.tsx` | 126–127, 185–188, 242–249, 251, 254–258, 271, 273, 310 |
+| `packages/web/src/features/quizz/components/QuestionEditor/use-answer-visual-editor.ts` | 20–24, 26–34, 51, 68–71, 94–101, 128, 132, 139, 151, 175–176, 180–182, 188–196, 209–210 |
+| `packages/web/src/features/quizz/components/studio/birthday-scene-fields.tsx` | 1–229 |
+| `packages/web/src/features/quizz/components/studio/simple-studio-editor.tsx` | 1, 53–54, 205–206, 287–301, 314 |
+| `packages/web/src/features/quizz/components/studio/studio-element-model.ts` | 16, 30–37, 109, 224 |
+| `packages/web/src/features/quizz/components/studio/studio-next.css` | 1414–1415 |
+| `packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx` | 1, 82, 504–510, 512–516, 1170–1176, 1181, 1185–1207, 1218–1251, 1254–1263, 1266, 1270, 1285–1286 |
