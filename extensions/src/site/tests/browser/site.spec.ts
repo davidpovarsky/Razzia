@@ -933,12 +933,9 @@ test("Studio displays only a saved name in the top corner", async ({
     const box = (await profile.boundingBox())!
     expect(box.x).toBeGreaterThanOrEqual(0)
     expect(box.x + box.width).toBeLessThanOrEqual(width + 1)
-    if (width >= 820) {
-      await expect(profile.locator("bdi")).toBeVisible()
-      expect(locale === "he" ? box.x : width - box.x - box.width).toBeLessThan(
-        90,
-      )
-    }
+    await expect(profile.locator("bdi")).toBeVisible()
+    expect(locale === "he" ? box.x : width - box.x - box.width).toBeLessThan(90)
+    expect(box.y).toBeLessThan(60)
     await page.screenshot({
       path: testInfo.outputPath("profile-" + width + ".png"),
     })

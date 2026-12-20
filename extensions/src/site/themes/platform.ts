@@ -55,7 +55,7 @@ export const sitePlatformStyle = `
 .tds-scope .profile-name-form>:first-child{flex:1 1 10rem;min-width:0}
 .tds-scope .profile-name-form [role=alert]{flex-basis:100%}
 @container tds-studio-main (max-width:42rem){.tds-scope .studio-profile bdi{max-width:10ch}.tds-scope .top-actions{margin-inline-start:auto}}
-@container tds-studio-main (max-width:32rem){.tds-scope .topbar .top-left{min-width:0;flex:1}.tds-scope .top-left strong{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.tds-scope .topbar .top-actions{flex-wrap:nowrap}.tds-scope .studio-profile bdi{display:none}}
+@container tds-studio-main (max-width:32rem){.tds-scope .topbar .top-left{min-width:0;flex:1}.tds-scope .top-left strong{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.tds-scope .topbar .top-actions{flex-wrap:nowrap}.tds-scope .studio-profile bdi{max-width:min(10ch,21cqi)}}
 .tds-scope .main{container-name:tds-studio-main;container-type:inline-size}
 @container tds-studio-main (max-width:${PRIMITIVE_TOKENS.breakpoint.desktop}px){.tds-scope .top-actions .search-mini{display:none}}
 @container tds-studio-main (max-width:${PRIMITIVE_TOKENS.breakpoint.phone}px){.tds-scope .topbar{height:auto;min-height:4.25rem;flex-wrap:wrap;padding:var(--tds-space-4);gap:var(--tds-space-2)}.tds-scope .top-actions{flex-wrap:wrap;gap:var(--tds-space-2)}.tds-scope .games-grid,.tds-scope .site-account-grid,.tds-scope .site-game-list .game-card{grid-template-columns:minmax(0,1fr)}}
