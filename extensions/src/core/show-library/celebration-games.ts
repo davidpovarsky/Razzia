@@ -1,5 +1,6 @@
 import { PERFECT_PAIR_THEME_VERSION } from "../show-themes/perfect-pair-theme"
 import type { BirthdayTransition } from "../birthday-scene"
+import { BIG12_DESIGN_ID } from "../big12-scene"
 import type { TadaShowV1 } from "../show-authoring-schema"
 import content from "./celebration-game-content.json" with { type: "json" }
 import { poll, quiz } from "./public-demo-authoring"
@@ -35,6 +36,7 @@ export function celebrationShow(
   { editable = false }: { editable?: boolean } = {},
 ): CelebrationShow {
   const pause = { durationMs: 5000, advance: "manual" } as const
+  const big12 = game.id === BIG12_DESIGN_ID
   const birthday = game.id === "birthday-spotlight"
   const perfectPair = game.id === "perfect-pair"
   const throughTheYears = game.id === "through-the-years"
@@ -44,7 +46,7 @@ export function celebrationShow(
       key: "welcome",
       kind: "opening",
       title: game.title,
-      ...(!perfectPair
+      ...(!perfectPair && !big12
         ? {
             subtitle: birthday
               ? game.headline
@@ -69,7 +71,7 @@ export function celebrationShow(
       key: `round-${round + 1}`,
       kind: "transition",
       title,
-      description,
+      ...(big12 ? { round: round + 1 } : { description }),
       ...(throughTheYears ? { throughTheYears: "round" as const } : {}),
       ...(perfectPair
         ? { round: round + 1, perfectPair: { kind: "round", motion: "album" } }
@@ -186,7 +188,7 @@ export function celebrationShow(
             birthday: { kind: "tribute", enabled: false },
           }
         : {
-            title: game.tribute,
+            title: big12 ? "Mazal Tov!" : game.tribute,
             description: game.wish,
             ...(throughTheYears ? { throughTheYears: "tribute" as const } : {}),
             ...(perfectPair
@@ -201,7 +203,7 @@ export function celebrationShow(
       ...pause,
       key: "closing",
       kind: "closing",
-      title: "Thanks for celebrating with Tadazz!",
+      title: big12 ? "Tadazz" : "Thanks for celebrating with Tadazz!",
     })
   }
 
