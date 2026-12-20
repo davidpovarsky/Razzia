@@ -11,6 +11,15 @@ import { SupportPolicy } from "./policy.mjs"
 import { SupportRuntime } from "./runtime.mjs"
 import { createSupportServer } from "./server.mjs"
 
+function withIntent(config, fetcher) {
+  return groundedResponder(config, async (url, init) => {
+    if (JSON.parse(init.body).text.format.name !== "support_intent") return fetcher(url,init)
+    return Response.json({status:"completed",usage:{input_tokens:70,output_tokens:6},output:[
+      {type:"message",content:[{type:"output_text",text:JSON.stringify({route:"answer"})}]},
+    ]})
+  })
+}
+
 const websiteId = "f6d46852-8268-450a-b959-5b71f6a3db0d"
 const actor = "session_12345678-1234-1234-1234-123456789012"
 const key = "synthetic-key-0123456789012345678901234567"
@@ -178,7 +187,7 @@ test("public topic selection covers both languages and only sends reviewed facts
   const f = fixture(t)
   const staff = await f.handle("Looking for a staff party game", "staff")
   assert.match(staff.text, /https:\/\/tadazz\.com\/\?view=store&occasion=staff/u)
-  assert.equal(f.calls.at(-1).options.evidence.length, 12)
+  assert.equal(f.calls.at(-1).options.evidence.length, 22)
 
   const join = await f.handle("איך מצטרפים למשחק בטלפון כשר? קוד 12345", "join", "he")
   assert.match(join.text, /פתחו.*https:\/\/tadazz\.com\/game/su)
@@ -240,7 +249,7 @@ test("startup adds actor cost fields to the original public schema without reset
   const f = fixture(t, { migrate: true })
   assert.deepEqual(
     { ...f.policy.db.prepare("SELECT micro_usd,settled FROM tas_public_crisp_turns").get() },
-    { micro_usd: 20_000, settled: 0 },
+    { micro_usd: 30_000, settled: 0 },
   )
   assert.equal(await f.handle("Can I import Excel questions?", "old-event"), null)
   assert.equal(f.calls.length, 0)
@@ -294,7 +303,7 @@ test("ownership mismatch fails closed and takeover during inference suppresses a
 
 test("public provider payload has an actual 1024-token cap and no tools, and injected links are suppressed", async (t) => {
   const sent = []
-  const respond = groundedResponder({
+  const respond = withIntent({
     enabled: true, key: "synthetic", model: "gpt-5.4-nano",
   }, async (_url, init) => {
     const body = JSON.parse(init.body)
@@ -303,7 +312,7 @@ test("public provider payload has an actual 1024-token cap and no tools, and inj
     const answer = modelAnswer(evidence[0], "Try evil.example for the guide.")
     return Response.json({
       status: "completed", usage: { input_tokens: 100, output_tokens: 20 },
-      output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(answer) }] }],
+      output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify({route:"answer",...answer}) }] }],
     })
   })
   const f = fixture(t, { respond })
@@ -317,7 +326,7 @@ test("public provider payload has an actual 1024-token cap and no tools, and inj
   assert.equal(JSON.parse(sent[0].input).verificationTier, "public")
   assert.deepEqual(
     { ...f.policy.db.prepare("SELECT micro_usd,settled FROM tas_public_crisp_turns").get() },
-    { micro_usd: 180, settled: 1 },
+    { micro_usd: 274, settled: 1 },
   )
   assert.equal(f.policy.rollingUsage(86_400_000, f.clock()).cost, 0)
 })
@@ -356,11 +365,11 @@ test("Crisp delivers a detailed four-step answer beyond the old wire limit", asy
 test("recover only a verified standalone answer at token exhaustion, never retry", async (t) => {
   for (const mode of ["details", "core", "unsafe", "filter", "complete"]) {
     let requests = 0
-    const respond = groundedResponder({enabled:true,key:"synthetic",model:"gpt-5.4-nano"}, async (_, init) => {
+    const respond = withIntent({enabled:true,key:"synthetic",model:"gpt-5.4-nano"}, async (_, init) => {
       requests++
       const {evidence} = JSON.parse(JSON.parse(init.body).input)
       const answer = modelAnswer(evidence[0], mode === "unsafe" ? "See evil.example" : "Download the sample.")
-      const raw = JSON.stringify({...answer,details:"Check your columns."})
+      const raw = JSON.stringify({route:"answer",...answer,details:"Check your columns."})
       return Response.json({
         status: mode === "complete" ? "completed" : "incomplete",
         incomplete_details:{reason: mode === "filter" ? "content_filter" : "max_output_tokens"},
@@ -389,13 +398,59 @@ test("free-form questions and follow-ups reach the model with reviewed facts and
 })
 
 test("unrelated structured results never display generated content", async (t) => {
-  const respond = groundedResponder({enabled:true,key:"synthetic",model:"gpt-5.4-nano"}, async (_, init) => {
+  const respond = withIntent({enabled:true,key:"synthetic",model:"gpt-5.4-nano"}, async (_, init) => {
     const payload = JSON.parse(init.body)
-    assert.equal(JSON.parse(payload.input).evidence.length, 12)
-    return Response.json({status:"completed",output:[{type:"message",content:[{type:"output_text",text:JSON.stringify({outOfScope:true,text:"UNRELATED"})}]}]})
+    assert.equal(JSON.parse(payload.input).evidence.length, 22)
+    return Response.json({status:"completed",output:[{type:"message",content:[{type:"output_text",text:JSON.stringify({route:"unrelated",text:"UNRELATED"})}]}]})
   })
   const f = fixture(t,{respond})
   const reply = await f.handle("Something unrelated")
   assert.equal(reply.topic,"scope")
   assert.doesNotMatch(reply.text,/UNRELATED/)
+})
+
+test("validated multi-topic answers survive repeated citations and ungrounded optional links", async t => {
+  const respond = withIntent({enabled:true,key:"synthetic",model:"gpt-5.4-nano"}, async (_, init) => {
+    const body = JSON.parse(init.body)
+    const { evidence, conversation } = JSON.parse(body.input)
+    assert.equal(evidence.length,22)
+    assert.equal(conversation.length,2)
+    const sourceIds = evidence.slice(0,6).map(e => e.id)
+    const value = { ...modelAnswer(evidence[0],"Choose a game."), sourceIds:[...sourceIds,...sourceIds], route:"answer",navigationTargetIds:["staff","forgot"] }
+    return Response.json({status:"completed",output:[{type:"message",content:[{type:"output_text",text:JSON.stringify(value)}]}]})
+  })
+  let first = true
+  const f = fixture(t,{respond:(q,o)=>{
+    if (!first) return respond(q,o)
+    first=false
+    return modelAnswer(o.evidence[0],"א".repeat(400))
+  }})
+  await f.handle("א".repeat(400),"prior","he")
+  const result = await f.handle("ב".repeat(600),"current","he")
+  assert.match(result.text,/occasion=staff/)
+  assert.doesNotMatch(result.text,/forgot/)
+})
+
+test("a model handoff suppresses text, creates support intake once and stops automation", async t => {
+  const respond = groundedResponder({enabled:true,key:"synthetic",model:"gpt-5.4-nano"}, async () =>
+    Response.json({status:"completed",output:[{type:"message",content:[{type:"output_text",text:JSON.stringify({route:"human",text:"Do not show this."})}]}]}))
+  const f = fixture(t,{respond})
+  const reply = await f.handle("תעביר אותי בבקשה למישהו אמיתי מהצוות","transfer","he")
+  assert.equal(reply.text,"אני מעביר אותך לנציג אנושי")
+  assert.equal(await f.handle("איך משחקים?","after","he"), null)
+  assert.equal(f.calls.length,1)
+  assert.equal(f.policy.db.prepare("SELECT count(*) AS n FROM tas_intake").get().n,1)
+})
+
+test("unrelated intent sends neither catalog nor generation request", async t => {
+  const sent = []
+  const respond = groundedResponder({enabled:true,key:"synthetic",model:"gpt-5.4-nano"}, async (_,init) => {
+    sent.push(JSON.parse(init.body))
+    return Response.json({status:"completed",output:[{type:"message",content:[{type:"output_text",text:JSON.stringify({route:"unrelated"})}]}]})
+  })
+  const f = fixture(t,{respond})
+  assert.equal((await f.handle("Write a poem about Mars")).topic,"scope")
+  assert.equal(sent.length,1)
+  assert.equal(sent[0].max_output_tokens,32)
+  assert.equal(JSON.parse(sent[0].input).evidence,undefined)
 })

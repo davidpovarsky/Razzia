@@ -3,7 +3,7 @@ import { redact } from "./model.mjs"
 
 const MINUTE = 60_000
 const DAY = 24 * 60 * MINUTE
-const MODEL_RESERVATION_MICRO_USD = 20_000
+const MODEL_RESERVATION_MICRO_USD = 30_000
 const publicModels = new Set(["gpt-5.4-nano", "gpt-4.1-mini", "gpt-4o-mini"])
 
 // The reservation estimates up to $1/M input and $4/M output tokens.
@@ -171,6 +171,52 @@ const facts = [
     targets: ["pricing"],
   },
 ]
+
+// Public destinations from game-occasions, MarketingSite and GameCard.
+// Keep staff templates separate from published sample games.
+const occasions = [
+  ["sheva-brachos", "Sheva Brachos", "שבע ברכות", "The Perfect Pair"],
+  ["birthday", "Birthdays", "ימי הולדת", "Birthday Spotlight"],
+  ["anniversary", "Anniversaries", "ימי נישואין", "Through the Years"],
+  ["family-reunion", "Family reunions", "מפגשים משפחתיים", "Family Mix-Up, Through the Years"],
+  ["bas-mitzvah", "Bas Mitzvah", "בת מצווה", "The Big 12!"],
+  ["general", "General knowledge", "ידע כללי", "The Great Guess-off, Family Mix-Up, The Crown Challenge, The Midnight Case"],
+  ["storytelling", "Storytelling", "סיפורים", "Story Builder"],
+  ["maths", "Maths", "מתמטיקה", "Number Quest"],
+  ["history", "History", "היסטוריה", "Time Travellers"],
+  ["geography", "Geography", "גאוגרפיה", "Around the World"],
+]
+for (const [id, en, he] of occasions) {
+  links[id] = { label: { en, he }, path: "/?view=store&occasion=" + id }
+}
+for (const [id, path, en, he] of [
+  ["games", "/studio/games", "My Games", "המשחקים שלי"],
+  ["account", "/studio/account", "My account", "החשבון שלי"],
+  ["forgot", "/forgot", "Reset password", "איפוס סיסמה"],
+  ["login", "/login", "Sign in", "כניסה"],
+  ["signup", "/signup", "Sign up", "הרשמה"],
+  ["integrations", "/?view=integrations", "Connected services", "שירותים מחוברים"],
+  ["support", "/?view=support", "Support", "תמיכה"],
+  ["privacy", "/?view=privacy", "Privacy", "פרטיות"],
+  ["terms", "/?view=terms", "Terms", "תנאי שימוש"],
+  ["refunds", "/?view=refunds", "Refund policy", "מדיניות החזרים"],
+]) links[id] = { label: { en, he }, path }
+
+function guide(id, targets, en, he) {
+  facts.push({ id, targets, title: { en: id, he: id }, facts: { en: [en], he: [he] } })
+}
+guide("occasions", ["catalog", ...occasions.map(row => row[0])],
+  "Filter by duration, audience or type. " + occasions.map(([id,en,,games]) => en+" ("+id+"): "+games).join("; "),
+  "אפשר לסנן לפי משך, קהל וסוג. " + occasions.map(([id,,he,games]) => he+" ("+id+"): "+games).join("; "))
+guide("examples", ["family", "school"], "Family: Family Mix-Up, The Great Guess-off, Story Builder. School: School Files, Number Quest, Time Travellers, Around the World.", "משפחה: Family Mix-Up, The Great Guess-off, Story Builder. בתי ספר: School Files, Number Quest, Time Travellers, Around the World.")
+guide("library", ["games", "create"], "My Games offers Edit game, Preview for private practice and Host. More actions include rename, duplicate and export to Excel or JSON. Save before Launch. Play rehearses without a live room.", "במסך המשחקים שלי אפשר לערוך, לתרגל בתצוגה מקדימה או להנחות. בפעולות נוספות משנים שם, משכפלים או מייצאים לאקסל או JSON. בעורך שומרים לפני הפעלה חיה. תצוגה מקדימה אינה פותחת חדר חי.")
+guide("editor", ["games","create"], "Editor help offers Take a tour and Explain a control. Select a screen type then press +. Drag cards to reorder. Select elements on stage to edit. More offers undo/redo. Quiz: 2–5 text/image answers, mark correct. Poll: no correct answer.", "בהדרכה לעורך בוחרים סיור מודרך או הסבר על רכיב. בוחרים סוג מסך ולוחצים על +. גוררים כרטיסים לסידור ובוחרים רכיב בבמה לעריכה. בתפריט עוד אפשר לבטל או לחזור על פעולה. בחידון מוסיפים 2–5 אפשרויות טקסט או תמונה ומסמנים נכונה. בסקר אין תשובה נכונה.")
+guide("media", ["games"], "Media lets you upload images, video and audio. Set the default sound pack in Settings or override per screen. Choose a theme for design. Screens include opening, closing, media, animation, transition, countdown, leaderboard, interim results and answer recap.", "במדיה מעלים תמונות, וידאו ושמע. בוחרים ערכת צלילים בהגדרות או צליל נפרד למסך. בוחרים ערכת עיצוב. סוגי מסך כוללים פתיחה, סיום, מדיה, הנפשה, מעבר, ספירה לאחור, דירוג, תוצאות ביניים וסיכום תשובות.")
+guide("import-options", ["excel","games"], "Use a nonempty xlsx workbook up to 5 MiB. In the editor import from Excel or the question library. Where offered, append, insert after selection, or confirm replacement.", "נדרש קובץ xlsx שאינו ריק עד 5 מגה־בייט. בעורך אפשר לייבא מאקסל או מספריית שאלות. בהתאם לאפשרויות מוסיפים בסוף, אחרי הבחירה או מחליפים באישור.")
+guide("live-host", ["games","guide"], "On the host screen click the game code for joining details and guest access. Check room lock and invitations. Players lists connected, disconnected and not-yet-joined players. Filter phone/web, search by name or phone if available. Authorized hosts can open the active game on a second computer.", "במסך המנחה לוחצים על קוד המשחק לפרטי הצטרפות וכניסת אורחים. בדקו נעילת חדר והגבלות מוזמנים. בשחקנים מסננים מחוברים, מנותקים, טרם הצטרפו, טלפון או אתר ומחפשים לפי שם או טלפון כשזמין. מנחה מורשה יכול לפתוח משחק פעיל גם ממחשב נוסף.")
+guide("timers", ["games"], "Host Settings: voting normally ends when everyone connected has answered. Toggle separately from automatic advance. Confirm a duration for all questions, or change remaining seconds during voting for this question only.", "בהגדרות המנחה אפשר לשנות את ברירת המחדל של סיום ההצבעה כשכל המחוברים ענו. מעבר אוטומטי הוא הגדרה נפרדת. שינוי הזמן לכל השאלות דורש אישור. בזמן הצבעה אפשר לשנות את השניות שנותרו לשאלה זו בלבד.")
+guide("profile", ["account","login","signup","forgot","integrations"], "Account shows language, support phone, licenses and capacity. Password reset uses an emailed code entered on the site only. Connected services explains Google and Apple sign-in and ChatGPT and Claude connections.", "בחשבון מוצגים שפה, טלפון לתמיכה, רישיונות וקיבולת. באיפוס סיסמה מזינים באתר בלבד קוד שנשלח בדוא״ל. בשירותים מחוברים מוסברת כניסה בגוגל ובאפל וחיבור ל־ChatGPT ול־Claude.")
+guide("policies", ["pricing","support","privacy","terms","refunds"], "Compare participants, validity or monthly billing on Pricing. Link to public support, privacy, terms or refund policy as appropriate. Refer personal cases to staff.", "במחירים משווים מספר משתתפים, תוקף או חיוב חודשי. אפשר להפנות לתמיכה, פרטיות, תנאי שימוש או מדיניות החזרים. מקרים אישיים עוברים לנציג.")
 
 const messages = {
   scope: {
