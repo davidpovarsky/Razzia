@@ -434,9 +434,9 @@ describe("public package scene projection", () => {
         },
       })
     const phone = projectLobby("phone-only")
-    expect(phone.joinPhoneNumber).toBe("+972 77 226 3533 / +44 330 613 1984")
+    expect(phone.joinPhoneNumber).toBe("+972 77 226 3533 / +44 333 112 4923")
     expect(phone.lobby?.dialNumbers).toEqual({
-      uk: "+44 330 613 1984",
+      uk: "+44 333 112 4923",
       il: "+972 77 226 3533",
     })
     const single = projectPackageScene({
@@ -445,8 +445,8 @@ describe("public package scene projection", () => {
       paused: false,
       lobby: { joinMode: "both", dialNumbers: { uk: "+443306131984" } },
     })
-    expect(single.joinPhoneNumber).toBe("0330 613 1984")
-    expect(single.lobby?.dialNumbers).toEqual({ uk: "0330 613 1984" })
+    expect(single.joinPhoneNumber).toBe("0333 112 4923")
+    expect(single.lobby?.dialNumbers).toEqual({ uk: "0333 112 4923" })
     const web = projectLobby("web-only")
     expect(web.joinPhoneNumber).toBeUndefined()
     expect(web.lobby?.dialNumbers).toBeUndefined()
