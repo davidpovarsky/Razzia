@@ -1,4 +1,11 @@
 import { expect, test, type Page } from "@playwright/test"
+import { randomUUID } from "node:crypto"
+import { readFileSync } from "node:fs"
+import { fileURLToPath } from "node:url"
+
+const mail = fileURLToPath(
+  new URL("../../../../.site-test-config/test-mail.json", import.meta.url),
+)
 
 async function expectReturnedFilters(page: Page) {
   const gallery = page.getByRole("region", { name: "Ready-made games" })
@@ -138,3 +145,79 @@ for (const viewport of [
     await expect(gallery.locator("[data-catalogue-card]")).toHaveCount(1)
   })
 }
+
+test("public and Studio galleries share the order, experience filters and dedicated cover", async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 820, height: 1180 })
+  const gallery = page.getByRole("region", { name: "Ready-made games" })
+  const cards = gallery.locator("[data-catalogue-card]")
+  const ids = () =>
+    cards.evaluateAll((entries) =>
+      entries.map((entry) => entry.getAttribute("data-catalogue-card")),
+    )
+  const cover = gallery.locator('[data-catalogue-cover="great-guessoff"] img')
+  const coverUrl = "/tadazz-show/great-guessoff/cover.webp"
+
+  await page.goto("/?view=store&lng=en")
+  await expect(
+    gallery.getByRole("button", { name: "All games", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true")
+  await expect(cover).toHaveAttribute("src", coverUrl)
+  await expect
+    .poll(() => cover.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0)
+  const publicOrder = await ids()
+  const throughYears = publicOrder.indexOf("through-the-years")
+  expect(throughYears).toBeGreaterThanOrEqual(0)
+  expect(publicOrder.slice(throughYears, throughYears + 3)).toEqual([
+    "through-the-years",
+    "office-plot-twist",
+    "the-big-12",
+  ])
+
+  const email = `catalogue-layout-${randomUUID()}@example.invalid`
+  const password = "Local-only-catalogue-password-2026"
+  const account = { email, password }
+  const registration = await request.post("/api/accounts/register", {
+    data: account,
+  })
+  expect(registration.ok()).toBe(true)
+  const { code } = (
+    JSON.parse(readFileSync(mail, "utf8")) as Record<string, { code: string }>
+  )[email]
+  const verification = await request.post("/api/accounts/verify", {
+    data: { ...account, code },
+  })
+  expect(verification.ok()).toBe(true)
+  const login = await request.post("/api/accounts/login", { data: account })
+  expect(login.ok()).toBe(true)
+  const { token } = (await login.json()) as { token: string }
+  await page.addInitScript(
+    (value) => localStorage.setItem("token", value),
+    token,
+  )
+
+  await page.goto("/studio/create?lng=en")
+  await page
+    .getByRole("link", { name: "Story-Building Games", exact: true })
+    .click()
+  await expect(page).toHaveURL(/\/studio\/explore\?experience=story$/u)
+  await expect(
+    gallery.getByRole("button", { name: "Story-Building Games", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true")
+  await expect(cards).toHaveCount(2)
+  expect(new Set(await ids())).toEqual(new Set(["story", "office-plot-twist"]))
+  await expect(cards.locator('[data-game-experience="story"]')).toHaveText([
+    "Story-Building Games",
+    "Story-Building Games",
+  ])
+
+  await gallery.getByRole("button", { name: "All games", exact: true }).click()
+  await expect.poll(ids).toEqual(publicOrder)
+  await expect(cover).toHaveAttribute("src", coverUrl)
+  await expect
+    .poll(() => cover.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0)
+})
