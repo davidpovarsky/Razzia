@@ -6,6 +6,7 @@ import {
   audienceChoices,
   formatChoices,
 } from "../web/marketing/catalogue-filters"
+import { gameExperienceLabels } from "../web/marketing/game-experience"
 import { gameOccasions } from "../web/marketing/game-occasions"
 
 // Independent UI requirement: public catalogue controls must resolve in the
@@ -24,13 +25,13 @@ const literalFilterKeys = [
   "Game format",
   "All formats",
   "Search games",
-  "All games",
   "Clear filters",
   "No games found",
 ] as const
 const renderedKeys = [
   heading,
   ...literalFilterKeys,
+  ...Object.values(gameExperienceLabels),
   ...gameOccasions.map(({ title }) => title),
   ...audienceChoices.filter(Boolean),
   ...formatChoices.filter(Boolean),
@@ -61,6 +62,12 @@ describe("public catalogue rendered locale resolution", () => {
     for (const key of literalFilterKeys) {
       expect(filters, key).toContain(JSON.stringify(key))
     }
+    expect(filters).toContain("gameExperienceLabels[")
+    expect(Object.values(gameExperienceLabels)).toEqual([
+      "All games",
+      "Quiz & Party Games",
+      "Story-Building Games",
+    ])
     expect([...siteLanguages]).toEqual(Object.keys(expectedVisibleHeading))
   })
 
