@@ -41,7 +41,7 @@
       ],
       "frameRate": "24/1",
       "audio": false,
-      "playback": "once, if configured"
+      "playback": "loop while active, if configured"
     },
     "leaderboard": {
       "video": {
@@ -61,7 +61,7 @@
       ],
       "frameRate": "24/1",
       "audio": false,
-      "playback": "once, if scored and enabled"
+      "playback": "loop while active, if scored and enabled"
     },
     "winner": {
       "video": {

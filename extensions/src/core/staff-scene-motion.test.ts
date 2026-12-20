@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import {
   hasStaffClosingCopy,
   isStaffClosingPrelude,
+  staffMotionLoops,
 } from "./staff-scene-motion"
 
 const definition = { id: "staff-party-original", version: "1.2.0" }
@@ -42,5 +43,15 @@ describe("Staff Party themed closing", () => {
         mediaUrl: "/media/closing.mp4",
       }),
     ).toBe(false)
+  })
+})
+
+describe("Staff Party native scene playback", () => {
+  it("loops the active round, scoreboard and champion but plays bookends once", () => {
+    expect(staffMotionLoops("round")).toBe(true)
+    expect(staffMotionLoops("leaderboard")).toBe(true)
+    expect(staffMotionLoops("winner")).toBe(true)
+    expect(staffMotionLoops("opening")).toBe(false)
+    expect(staffMotionLoops("outro")).toBe(false)
   })
 })
