@@ -1,3 +1,4 @@
+import { sceneAdvancesOnMediaEnd } from "../../core/media-completion"
 import type { ShowScene } from "../tadazz-show/presentation-scene"
 import {
   CinematicLayerStack,
@@ -56,8 +57,7 @@ export function PackageNativeSceneMedia({
       endBehavior={descriptor?.endBehavior}
       advanceOnMediaEnd={
         descriptor
-          ? descriptor.advance === "onMediaEnd" ||
-            (descriptor.advance !== "manual" && descriptor.endBehavior === "advanceNext")
+          ? sceneAdvancesOnMediaEnd(descriptor)
           : interlude?.advance === "onMediaEnd"
       }
       lottieUrl={descriptor?.lottieUrl}

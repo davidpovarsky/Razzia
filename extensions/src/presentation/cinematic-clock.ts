@@ -6,6 +6,8 @@ export interface CinematicClockInput {
   hasVideoBackdrop: boolean
   /** Current video playback position in milliseconds (from video.currentTime * 1000) */
   videoTimeMs: number
+  /** Exit/entrance overlays keep elapsed playback time after the video wraps. */
+  videoElapsedMs?: number
   /** Whether the foreground video is currently paused or buffering */
   isVideoPaused: boolean
   /** Elapsed scene time in milliseconds (derived from serverStartedAt or local preview clock) */
@@ -66,7 +68,9 @@ export function evaluateOverlayPlaybackState(
   const useVideoClock = overlay.timeBase === "video" && clock.hasVideoBackdrop
   const activeClockMs = Math.max(
     0,
-    useVideoClock ? clock.videoTimeMs : clock.sceneTimeMs,
+    useVideoClock
+      ? (overlay.loop ? clock.videoTimeMs : clock.videoElapsedMs ?? clock.videoTimeMs)
+      : clock.sceneTimeMs,
   )
   const isClockPaused = useVideoClock
     ? clock.isVideoPaused

@@ -41,7 +41,7 @@ function video(file: string, durationMs: number, loop = false) {
 
 export const big12VideoScenes = {
   opening: video("01-Opening", 8000),
-  envelope: video("02-Round-Transition", 8000),
+  envelope: video("02-Round-Transition", 8000, true),
   winner: video("03-Winner", 4583, true),
   tribute: video("04-Mazal-Tov", 8000),
 } as const

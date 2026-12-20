@@ -64,9 +64,9 @@ export function computeSceneSafetyTimeoutMs(
   }
 
   // AdvanceMode === "onMediaEnd"
-  const media = sceneMediaCompletionSource(scene)
+  const media = sceneMediaCompletionSource(scene, true)
 
-  // Contradictory loop:true + onMediaEnd or non-video/audio scene falls back to bounded durationMs
+  // Looping audio and a missing timed source still use the bounded visual duration.
   if (!media || media.loop) {
     return durationMs
   }

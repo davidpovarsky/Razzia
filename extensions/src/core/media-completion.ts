@@ -26,9 +26,20 @@ function source(
   }
 }
 
+export function sceneAdvancesOnMediaEnd(scene: {
+  advance?: string
+  endBehavior?: string
+}): boolean {
+  return (
+    scene.advance === "onMediaEnd" ||
+    (scene.advance !== "manual" && scene.endBehavior === "advanceNext")
+  )
+}
+
 /** Foreground video/audio owns completion; a separate backing song cannot finish it early. */
 export function sceneMediaCompletionSource(
   scene: SceneConfig | undefined,
+  advancesOnMediaEnd?: boolean,
 ): MediaCompletionSource | null {
   if (!scene) {
     return null
@@ -43,7 +54,19 @@ export function sceneMediaCompletionSource(
         /\.(mp4|webm|mov|m4v|mp3|wav|ogg|m4a)$/iu.test(scene.mediaUrl)))
   ) {
     return source("foreground", scene.mediaUrl, {
-      loop: "loop" in scene && scene.loop === true,
+      loop:
+        "loop" in scene &&
+        scene.loop === true &&
+        !(
+          ("mediaType" in scene
+            ? scene.mediaType === "video"
+            : /\.(mp4|webm|mov|m4v)$/iu.test(scene.mediaUrl)) &&
+          (advancesOnMediaEnd ??
+            sceneAdvancesOnMediaEnd({
+              advance: "advance" in scene ? scene.advance : undefined,
+              endBehavior: "endBehavior" in scene ? scene.endBehavior : undefined,
+            }))
+        ),
     })
   }
 

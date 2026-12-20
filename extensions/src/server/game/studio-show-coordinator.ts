@@ -454,7 +454,10 @@ export class StudioShowCoordinator {
       isAuthoredTadazzOutro(activeStep.scene)
 
     if (mediaId !== undefined) {
-      const media = sceneMediaCompletionSource(activeStep?.scene)
+      const media = sceneMediaCompletionSource(
+        activeStep?.scene,
+        activeStep?.advanceMode === "onMediaEnd",
+      )
 
       if (
         epoch === undefined ||

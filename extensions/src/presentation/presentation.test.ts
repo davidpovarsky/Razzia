@@ -774,6 +774,28 @@ describe("PRESENTATION & AUDIO Acceptance Cases & Unit Tests", () => {
 
     it("evaluates Overlay A, B, and C visibility, holdLastFrame, loop, and fade at 0s, 1.5s, 3s, 5.8s, 6.5s, 8s", () => {
       // 0.0s (0ms): B visible, A and C hidden
+      const loopedVideo = {
+        ...makeClock(500),
+        hasVideoBackdrop: true,
+        videoTimeMs: 500,
+        videoElapsedMs: 6500,
+      }
+      const videoOverlay = { ...overlayA, timeBase: "video" as const }
+      expect(
+        evaluateOverlayPlaybackState(
+          { ...videoOverlay, loop: false, finish: "hide" },
+          loopedVideo,
+          3000,
+        ).visible,
+      ).toBe(false)
+      expect(
+        evaluateOverlayPlaybackState(
+          { ...videoOverlay, loop: true, startMs: 0 },
+          loopedVideo,
+          3000,
+        ).seekTimeMs,
+      ).toBe(500)
+
       const a0 = evaluateOverlayPlaybackState(overlayA, makeClock(0), 3000)
       const b0 = evaluateOverlayPlaybackState(overlayB, makeClock(0), 2000)
       const c0 = evaluateOverlayPlaybackState(overlayC, makeClock(0), 2000)

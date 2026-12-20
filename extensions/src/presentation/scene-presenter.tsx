@@ -1,4 +1,5 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
+import { sceneAdvancesOnMediaEnd } from "../core/media-completion"
 import { useTranslation } from "react-i18next"
 import { PlatformButton } from "./platform-controls"
 import { answerImageTreatmentStyle } from "../media/answer-image-treatment"
@@ -454,8 +455,7 @@ export const ScenePresenter = ({
         | undefined
     )?.endBehavior ?? "holdFrame"
   const advancesOnMediaEnd =
-    advanceMode === "onMediaEnd" ||
-    (advanceMode !== "manual" && endBehavior === "advanceNext")
+    sceneAdvancesOnMediaEnd({ advance: advanceMode, endBehavior })
   const videoLoop = shouldLoopSceneVideo(kind, advancesOnMediaEnd)
 
   const handleForegroundMediaEnded = () => {

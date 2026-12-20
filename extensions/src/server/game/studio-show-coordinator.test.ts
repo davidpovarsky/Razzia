@@ -1,3 +1,4 @@
+import { sceneMediaCompletionSource } from "../../core/media-completion"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import {
@@ -736,7 +737,7 @@ describe("StudioShowCoordinator", () => {
     expect(coordinator.currentPhase).toBe("question")
     expect(startedQuestions).toEqual([0])
   })
-  it("honors explicit mediaEndFallbackMs when video ended event is blocked and resolves loop:true + onMediaEnd safely", () => {
+  it("uses a safety timeout for blocked video and honors explicit onMediaEnd on a saved video marked loop", () => {
     const startedQuestions: number[] = []
     const fallbackSceneId = "97777777-7777-4777-8777-777777777777"
     const loopConflictSceneId = "96666666-6666-4666-8666-666666666666"
@@ -799,8 +800,18 @@ describe("StudioShowCoordinator", () => {
     vi.advanceTimersByTime(200)
     expect(coordinator.currentIndex).toBe(1)
 
-    // Step 1 has loop:true + onMediaEnd -> safely falls back to durationMs (4000ms) instead of hanging forever
     vi.advanceTimersByTime(4000)
+    expect(coordinator.currentPhase).toBe("scene")
+    const media = sceneMediaCompletionSource(coordinator.currentScene)
+    expect(media?.loop).toBe(false)
+    expect(
+      coordinator.advanceScene(
+        loopConflictSceneId,
+        coordinator.currentEpoch,
+        1,
+        media?.mediaId,
+      ),
+    ).toBe(true)
     expect(coordinator.currentPhase).toBe("question")
     expect(startedQuestions).toEqual([0])
   })
