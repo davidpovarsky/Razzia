@@ -423,7 +423,9 @@ function StudioWorkspace({ account }: { account: Account }) {
     retry: 1,
     refetchOnWindowFocus: true,
     staleTime: 0,
-    enabled: ["dashboard", "games", "prepare", "themes"].includes(section),
+    enabled: ["dashboard", "games", "prepare", "themes", "account"].includes(
+      section,
+    ),
   })
   const results = useQuery({
     queryKey: siteKey(account.id, "results"),
@@ -912,7 +914,12 @@ function StudioWorkspace({ account }: { account: Account }) {
                   <StudioPublicGallery search={search} />
                 )}
                 {section === "account" && (
-                  <AccountPanel account={account} games={games} />
+                  <AccountPanel
+                    account={account}
+                    games={games}
+                    gamesError={quizzes.isError}
+                    retryGames={refreshGames}
+                  />
                 )}
                 {section === "clients" && (
                   <ManagedClients accountId={account.id} />

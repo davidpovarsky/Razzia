@@ -7,7 +7,11 @@ import {
 import { useSiteText } from "../../locales"
 import { SiteButton } from "../shared/SiteButton"
 import { SiteLink } from "../shared/SiteLink"
-import { formatBillingPrice, billingDisplayPrice } from "./pricing-display"
+import {
+  formatBillingPrice,
+  billingDisplayPrice,
+  commonEventLicenceDays,
+} from "./pricing-display"
 
 type CatalogState =
   | { status: "loading" | "error" }
@@ -61,14 +65,7 @@ export function Pricing({ custom }: { custom: () => void }) {
   )
   const available = Boolean(plans?.length)
   const purchasesOpen = Boolean(data?.enabled && data.configured)
-  const policyDays =
-    plans?.length &&
-    plans.every(
-      (plan) =>
-        plan.phoneUnlimited && plan.validityDays === plans[0].validityDays,
-    )
-      ? plans[0].validityDays
-      : undefined
+  const policyDays = commonEventLicenceDays(plans ?? [])
   const locale = i18n.resolvedLanguage ?? i18n.language
   const number = (value: number) => new Intl.NumberFormat(locale).format(value)
 
@@ -104,9 +101,6 @@ export function Pricing({ custom }: { custom: () => void }) {
           aria-label={t("Licence availability")}
         >
           <h2>{t("New licences are not available yet.")}</h2>
-          <SiteLink className="btn btn-outline" href="/studio/account">
-            {t("Account & licences")}
-          </SiteLink>
         </section>
       )}
       {available && (
@@ -171,19 +165,23 @@ export function Pricing({ custom }: { custom: () => void }) {
               )}
             </p>
           )}
+        </>
+      )}
+      <div className="pricing-actions">
+        {catalog.status === "ready" && (
           <SiteLink
-            className={purchasesOpen ? "btn btn-primary" : "btn btn-outline"}
+            className={
+              available && purchasesOpen ? "btn btn-primary" : "btn btn-outline"
+            }
             href="/studio/account"
           >
             {t(
-              purchasesOpen
+              available && purchasesOpen
                 ? "Continue to account & licences"
                 : "Account & licences",
             )}
           </SiteLink>
-        </>
-      )}
-      <div className="full-cta" style={{ margin: "54px 0" }}>
+        )}
         <SiteButton className="btn btn-outline" onClick={custom}>
           {t("Enquire about booking")}
         </SiteButton>

@@ -38,12 +38,14 @@ function RoomJoinLine({ join }: { join: ReturnType<typeof useRoomJoin> }) {
 
 export function RoomFooter({
   atelier = false,
+  hostCount,
   connected,
   answered,
   voting,
   stageJoin,
 }: {
   atelier?: boolean
+  hostCount?: { connected: number; registered: number }
   connected: number
   answered: number
   voting: boolean
@@ -70,7 +72,8 @@ export function RoomFooter({
     >
       <LiveParticipation
         inline
-        connected={connected}
+        connected={hostCount?.connected ?? connected}
+        hostRegistered={hostCount?.registered}
         answered={answered}
         voting={voting}
       />

@@ -400,3 +400,11 @@
     align-items: flex-start;
   }
 }
+
+.tds-scope[data-platform-scope="platform.marketing"] .pricing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-block: 24px 40px;
+}

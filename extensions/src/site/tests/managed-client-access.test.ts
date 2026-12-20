@@ -101,6 +101,7 @@ describe("managed client access adapter", () => {
     expect(url).toBe("/api/client-access/games/canonical-game/launch")
     expect(JSON.parse(options.body as string)).toEqual({
       requestId: "same-request",
+      resumeActive: true,
     })
     await expect(closeManagedClientSession()).rejects.toBeInstanceOf(
       ManagedClientApiError,

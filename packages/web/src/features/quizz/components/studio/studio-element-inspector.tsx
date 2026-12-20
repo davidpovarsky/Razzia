@@ -22,6 +22,7 @@ import { useStudioEditor } from "./studio-editor-context"
 import {
   applyStudioElementStyle,
   selectedStudioCard,
+  supportsSceneSubtitle,
   setStudioElementValue,
   studioElementField,
   studioElementLabel,
@@ -270,8 +271,8 @@ export function StudioElementInspector({
             ...(question.media ? ["media"] : []),
           ]
         : []),
-      ...(scene && "subtitle" in scene ? ["subtitle"] : []),
-      ...(scene && "description" in scene ? ["subtitle"] : []),
+      ...(scene && supportsSceneSubtitle(scene) ? ["subtitle"] : []),
+      ...(scene?.kind === "transition" ? ["subtitle"] : []),
       ...(scene && (scene.kind === "countdown" || "durationMs" in scene)
         ? ["timer"]
         : []),

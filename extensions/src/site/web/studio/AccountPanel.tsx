@@ -327,9 +327,13 @@ function SupportPhoneSection({ account }: { account: Account }) {
 export function AccountPanel({
   account,
   games,
+  gamesError,
+  retryGames,
 }: {
   account: Account
   games: QuizMeta[]
+  gamesError: boolean
+  retryGames: () => Promise<unknown>
 }) {
   const t = useSiteText()
   const { t: upstream } = useTranslation()
@@ -350,8 +354,6 @@ export function AccountPanel({
     notice = "Please wait…"
   } else if (failed) {
     notice = "Could not load your plans."
-  } else if (availableCapacity) {
-    notice = "Manage your plans below."
   }
 
   return (
@@ -359,6 +361,12 @@ export function AccountPanel({
       <div className="pagehead">
         <h1>{t("Account & licences")}</h1>
       </div>
+      {gamesError && Boolean(capacity.data?.eventLicences?.length) && (
+        <Card className="site-account-card">
+          <p role="alert">{t("Could not load your games")}</p>
+          <Button onClick={() => void retryGames()}>{t("Retry")}</Button>
+        </Card>
+      )}
       {capacity.data?.eventLicences && (
         <EventLicenceCards
           accountId={account.id}
@@ -407,7 +415,9 @@ export function AccountPanel({
         </Card>
         <Card className="site-account-card">
           <h2>{t("Licences & capacity")}</h2>
-          <p role={failed ? "alert" : "status"}>{t(notice)}</p>
+          {(!availableCapacity || failed) && (
+            <p role={failed ? "alert" : "status"}>{t(notice)}</p>
+          )}
           {availableCapacity &&
             availableCapacity.grants
               .filter((grant) => !isEventLicence(grant.planId))

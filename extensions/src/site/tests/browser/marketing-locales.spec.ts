@@ -12,13 +12,26 @@ for (const language of ["en", "fr", "de", "es", "it", "ja", "tr", "vi", "he"]) {
       ),
     ) as Record<string, string>
     await page.goto(`/?lng=${language}`)
-    for (const key of ["Ready to play", "Create your own"]) {
-      await expect(
-        page
-          .getByRole("heading", { name: dictionary[key], exact: true })
-          .first(),
-      ).toBeVisible()
-    }
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: `${dictionary["Make it a"]} ${dictionary["show."]}`,
+        exact: true,
+      }),
+    ).toBeVisible()
+    await expect(
+      page.getByRole("heading", {
+        level: 2,
+        name: dictionary["Find the perfect game for your occasion"],
+        exact: true,
+      }),
+    ).toBeVisible()
+    await expect(
+      page.getByRole("button", {
+        name: dictionary["Create your own"],
+        exact: true,
+      }),
+    ).toBeVisible()
     await expect(page.locator("html")).toHaveAttribute("lang", language)
     await expect(page.locator("html")).toHaveAttribute(
       "dir",
@@ -28,7 +41,7 @@ for (const language of ["en", "fr", "de", "es", "it", "ja", "tr", "vi", "he"]) {
     const search = page.getByRole("searchbox", {
       name: dictionary["Search games"],
     })
-    await search.fill(dictionary["The Crowd Decides"])
+    await search.fill(dictionary["The Great Guess-off"])
     await expect(page.locator("article.game-card")).toHaveCount(1)
     await expect(
       page.getByText(dictionary["No games found"], { exact: true }),
@@ -42,8 +55,8 @@ for (const language of ["en", "fr", "de", "es", "it", "ja", "tr", "vi", "he"]) {
 }
 
 for (const [language, key] of [
-  ["tr", "The Crowd Decides"],
-  ["de", "The Big Quiz"],
+  ["tr", "The Great Guess-off"],
+  ["de", "The Great Guess-off"],
 ] as const) {
   test(`${language} search matches locale uppercase catalogue titles`, async ({
     page,
@@ -77,7 +90,10 @@ test("site metadata follows navigation, reload and history", async ({
 }) => {
   await page.goto("/?lng=en")
   await expect(page).toHaveTitle("Tadazz")
-  await page.getByRole("button", { name: "Games", exact: true }).first().click()
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByRole("button", { name: "Ready-made games", exact: true })
+    .click()
   await expect(page).toHaveTitle("Games | Tadazz")
   await expect(
     page.locator('head meta[name="application-name"]'),
@@ -103,17 +119,27 @@ test("metadata follows the actual fallback view and product", async ({
   await page.goto("/?view=unknown&lng=en")
   expect((await session).ok()).toBe(true)
   await expect(
-    page.getByRole("heading", { name: "Ready to play", exact: true }).first(),
+    page.getByRole("heading", { name: "Make it a show.", exact: true }),
   ).toBeVisible()
   await expect(page).toHaveTitle("Tadazz")
   await page.goto("/?view=product&game=unknown&lng=en")
   await expect(page).toHaveURL(/\?view=product&game=unknown&lng=en$/)
-  await expect(page).toHaveTitle("The Crowd Decides | Tadazz")
   await expect(
-    page.getByText("The Crowd Decides", { exact: true }).first(),
+    page.getByRole("region", { name: "Ready-made games", exact: true }),
+  ).toBeVisible()
+  await expect(page).toHaveTitle("Games | Tadazz")
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    /\?view=store$/,
+  )
+
+  await page.goto("/?view=product&game=great-guessoff&lng=en")
+  await expect(page).toHaveTitle("The Great Guess-off | Tadazz")
+  await expect(
+    page.getByText("The Great Guess-off", { exact: true }).first(),
   ).toBeVisible()
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    /\?view=product&game=crowd$/,
+    /\?view=product&game=great-guessoff$/,
   )
 })

@@ -37,7 +37,7 @@ import { GamePreviewSurface } from "../../components/game-preview/game-preview-s
 import { useRouter, useRouterState } from "@tanstack/react-router"
 import { siteText as t } from "../../locales"
 import { useTranslation } from "react-i18next"
-import { ReadyMadeGames, type ReadyMadeFilters } from "./ReadyMadeGames"
+import { ReadyMadeGames, type ReadyMadeReturn } from "./ReadyMadeGames"
 import { HowToPlay } from "./HowToPlay"
 import { OccasionCards } from "./OccasionCards"
 import { InlineGamePreviewBoundary } from "../../components/game-preview/boundary"
@@ -115,7 +115,7 @@ export function MarketingSite() {
   const [menu, setMenu] = useState(false)
   const [galleryReturn, setGalleryReturn] = useState<{
     occasion: string | null
-    filters: ReadyMadeFilters
+    visit: ReadyMadeReturn
   }>()
   const menuTriggerRef = useRef<HTMLButtonElement>(null)
   const currentNavView = ["product", "preview", "demo"].includes(view)
@@ -521,13 +521,13 @@ export function MarketingSite() {
               <ReadyMadeGames
                 key={searchString}
                 occasion={galleryOccasion}
-                initialFilters={
+                previousVisit={
                   galleryReturn && galleryReturn.occasion === galleryOccasion
-                    ? galleryReturn.filters
+                    ? galleryReturn.visit
                     : undefined
                 }
-                rememberFilters={(filters) =>
-                  setGalleryReturn({ occasion: galleryOccasion, filters })
+                rememberVisit={(visit) =>
+                  setGalleryReturn({ occasion: galleryOccasion, visit })
                 }
                 open={open}
                 preview={openPreview}

@@ -27,7 +27,11 @@ test("keeps the answers reachable on phones when the question has an image", asy
   page: manager,
   newPage,
 }) => {
-  const pin = await createGame(manager, REVEAL_QUIZZ)
+  const subject = `Mobile reveal ${crypto.randomUUID()}`
+  const original = readQuizz(REVEAL_QUIZZ)
+  expect(original).toBeDefined()
+  seedQuizz(subject, { questions: original!.questions })
+  const pin = await createGame(manager, subject)
   const player = await newPage({
     viewport: { width: 390, height: 664 },
     isMobile: true,

@@ -36,6 +36,35 @@ afterEach(() => {
 })
 
 describe("joining a game", () => {
+  it("counts all 100 lobby players and delivers each player their own scored result", async () => {
+    const names = Array.from({ length: 100 }, (_, i) => `Player${i}`)
+    const { game, sockets, start, lastStatus } = setup(
+      createQuizz([createQuestion({ maxPoints: 1000 })]),
+      names,
+    )
+
+    try {
+      expect(game.getHostPresenceSnapshot().connectedNow).toBe(names.length)
+      await start()
+      for (const [index, socket] of sockets.entries()) {
+        game.selectAnswer(socket, [index % 2])
+      }
+      game.advance()
+      await vi.advanceTimersByTimeAsync(TICK_MS)
+      expect(game.players.filter((player) => player.points > 0)).toHaveLength(
+        50,
+      )
+      for (const [index, socket] of sockets.entries()) {
+        expect(lastStatus(socket.id)).toMatchObject({
+          name: STATUS.SHOW_RESULT,
+          data: { correct: index % 2 === 0 },
+        })
+      }
+    } finally {
+      game.dispose()
+    }
+  })
+
   it.each([false, true])(
     "declares actual presentation capability on join and reconnect (extensions=%s)",
     (enhanced) => {
@@ -738,21 +767,24 @@ describe("reconnection", () => {
     expect(status("alice-new")?.data).toMatchObject({ correct: true })
   })
 
-  it("hands the game over to the latest manager connection", () => {
-    const { game, createSocket, lastEvent, disconnected } = setup(
+  it("keeps both host tabs connected and promotes the second when the first leaves", () => {
+    const { game, manager, createSocket, lastEvent, disconnected } = setup(
       createQuizz([createQuestion()]),
     )
 
     game.reconnect(createSocket("manager-tab-2", MANAGER))
 
-    expect(game.manager).toMatchObject({ id: "manager-tab-2", connected: true })
+    expect(game.manager).toMatchObject({ id: MANAGER, connected: true })
     expect(
       lastEvent("manager-tab-2", EVENTS.MANAGER.SUCCESS_RECONNECT),
     ).toBeDefined()
-    expect(lastEvent(MANAGER, EVENTS.GAME.RESET)?.data).toBe(
-      "errors:game.managerAlreadyConnected",
-    )
-    expect(disconnected).toEqual([MANAGER])
+    expect(lastEvent(MANAGER, EVENTS.GAME.RESET)).toBeUndefined()
+    expect(disconnected).toEqual([])
+
+    manager.disconnect()
+    expect(game.setManagerDisconnected(manager.id)).toBe(false)
+    expect(game.manager).toMatchObject({ id: "manager-tab-2", connected: true })
+    game.dispose()
   })
 })
 

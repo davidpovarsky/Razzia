@@ -148,6 +148,7 @@ export class RoundManager {
       emitAutoAdvance: (state) => {
         const managers =
           this.opts.getManagerRecipients?.() ?? this.opts.getManagerId()
+
         if (managers.length > 0) {
           this.opts.io.to(managers).emit(EVENTS.MANAGER.AUTO_ADVANCE, state)
         }
@@ -276,11 +277,12 @@ export class RoundManager {
   }
   getRemainingSeconds(): number {
     const timer = this.getAnswerTimerSnapshot()
+
     return timer ? Math.ceil(timer.remainingMs / SECOND_MS) : 0
   }
   getAnswerTimerSnapshot(): AnswerTimerSnapshot | null {
     const { cooldown } = this.opts
-    const remainingMs = cooldown.remainingMs
+    const { remainingMs } = cooldown
     const startsAt = this.votingStartsAt
 
     if (
@@ -540,6 +542,7 @@ export class RoundManager {
       this.opts.cooldown.deadlineAt ??
       (this.pausedAt ?? Date.now()) + remainingSeconds * SECOND_MS
     const timer = this.getAnswerTimerSnapshot()
+
     if (timer) {
       this.opts.onAnswerTimerChanged?.(timer)
     }
@@ -1137,6 +1140,7 @@ export class RoundManager {
       questionIndex: this.currentQuestion,
       question: this.question,
       answers: [...this.playersAnswers],
+      gameMode: this.opts.quizz.gameMode,
       skipped: false,
     }
     this.questionLedger.set(this.currentQuestion, currentEntry)
@@ -1411,6 +1415,7 @@ export class RoundManager {
     }
 
     const duplicate = this.playersAnswers.some((a) => a.playerId === socket.id)
+
     if (
       duplicate &&
       (this.acceptingAnswers ||

@@ -1,3 +1,4 @@
+import { hostFooterCount } from "./tadazz-show/host-footer-count"
 import { useRoomJoin } from "@razzia/extensions/presentation/room-join"
 import { RoomFooter } from "./tadazz-show/RoomJoinLine"
 import { useTadazzRawStatus } from "./tadazz-show/raw-status-context"
@@ -111,7 +112,7 @@ const GameWrapperView = ({
   const effectiveRole: ViewRole = manager ? "manager" : (viewRole ?? "player")
   const { isConnected } = useSocket()
   const { player, gameMode, gameId: playerGameId } = usePlayerStore()
-  const { status, gameId, inviteCode, locked } = useManagerStore()
+  const { status, gameId, inviteCode, locked, hostPresence } = useManagerStore()
   const { questionStates, setQuestionStates } = useQuestionStore()
   const { isFullscreen, toggle: toggleFullscreen } = useFullscreen()
   const { t } = useTranslation()
@@ -612,6 +613,11 @@ const GameWrapperView = ({
 
               {nativeFooter && (
                 <RoomFooter
+                  hostCount={hostFooterCount(
+                    Boolean(ownRoom && !isHostPresenting),
+                    roomId,
+                    hostPresence,
+                  )}
                   stageJoin={nativeJoin}
                   connected={counts?.connected ?? totalPlayers ?? 0}
                   answered={counts?.answered ?? 0}

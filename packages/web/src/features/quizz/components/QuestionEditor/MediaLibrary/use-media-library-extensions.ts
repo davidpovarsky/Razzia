@@ -1,6 +1,7 @@
 import type { UploadedMedia } from "@razzia/common/types/game"
 import {
   mediaLibraryMetadataSchema,
+  ownedMediaPath,
   type MediaLibraryMetadata,
   resolveSoundPack,
   isLegacyShowRollback,
@@ -10,7 +11,11 @@ import {
   reconcileDeletedEditorMedia,
   collectEditorMediaUrls,
 } from "@razzia/extensions/editor"
-import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
+import { useFormContext } from "react-hook-form"
+import {
+  type QuizzFormValues,
+  useQuizzEditor,
+} from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { useUploadMedia } from "@razzia/web/features/quizz/hooks/useUploadMedia"
 import { deleteMedia, mediaKeys } from "@razzia/web/features/quizz/queries"
 import { ApiError } from "@razzia/web/lib/api"
@@ -26,6 +31,7 @@ export function useMediaLibraryExtensions(
 ) {
   const { quizzId, questions, updateQuestion, extras, setExtras } =
     useQuizzEditor()
+  const { getValues } = useFormContext<QuizzFormValues>()
   const [pendingForceDeleteItem, setPendingForceDeleteItem] =
     useState<UploadedMedia | null>(null)
   const queryClient = useQueryClient()
@@ -125,18 +131,15 @@ export function useMediaLibraryExtensions(
   }, acceptType)
 
   const reconcileDeletedMediaInEditor = (item: UploadedMedia) => {
-    // 1. Clear matching base question media
-    questions.forEach((question, index) => {
-      if (question.media?.url === item.url) {
+    getValues("questions").forEach((question, index) => {
+      const url = question.media?.url
+
+      if (url && (ownedMediaPath(url) ?? url) === item.url) {
         updateQuestion(index, { media: undefined })
       }
     })
 
-    const reconciled = reconcileDeletedEditorMedia(extras, item)
-
-    if (reconciled !== extras) {
-      setExtras(reconciled)
-    }
+    setExtras((current) => reconcileDeletedEditorMedia(current, item))
   }
 
   const { mutate: remove } = useMutation({

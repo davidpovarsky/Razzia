@@ -7,11 +7,13 @@ export function LiveParticipation({
   answered,
   voting,
   inline = false,
+  hostRegistered,
 }: {
   connected: number
   answered: number
   voting: boolean
   inline?: boolean
+  hostRegistered?: number
 }) {
   const { t } = useTranslation()
 
@@ -33,9 +35,16 @@ export function LiveParticipation({
         data-count={connected}
       >
         <Users aria-hidden="true" style={{ width: "1em", height: "1em" }} />
-        {t("extensions:tadazzShow.participation.connected", {
-          count: connected,
-        })}
+        {hostRegistered === undefined ? (
+          t("extensions:tadazzShow.participation.connected", {
+            count: connected,
+          })
+        ) : (
+          <bdi
+            dir="ltr"
+            data-testid="host-connected-counter"
+          >{`${connected} / ${hostRegistered}`}</bdi>
+        )}
       </span>
       {voting && (
         <span data-testid="tadazz-live-answered" data-count={answered}>

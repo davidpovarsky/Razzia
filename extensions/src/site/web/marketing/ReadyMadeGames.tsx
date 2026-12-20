@@ -26,7 +26,10 @@ export interface ReadyMadeFilters extends ExtraFilters {
   query: string
 }
 
-const key = "tadazz-gallery-filters-v1"
+export interface ReadyMadeReturn {
+  filters: ReadyMadeFilters
+  scroll: number
+}
 
 /** Public and account galleries share the real catalogue, filters and cards. */
 export function ReadyMadeGames({
@@ -35,8 +38,8 @@ export function ReadyMadeGames({
   open,
   preview,
   useGame,
-  initialFilters,
-  rememberFilters,
+  previousVisit,
+  rememberVisit,
   installing,
 }: {
   search?: string
@@ -44,8 +47,8 @@ export function ReadyMadeGames({
   open: (game: Game) => void
   preview: (game: Game) => void
   useGame: (game: Game) => void
-  initialFilters?: ReadyMadeFilters
-  rememberFilters?: (filters: ReadyMadeFilters) => void
+  previousVisit?: ReadyMadeReturn
+  rememberVisit?: (visit: ReadyMadeReturn) => void
   installing?: string | null
 }) {
   const t = useSiteText()
@@ -60,41 +63,24 @@ export function ReadyMadeGames({
   // Without an explicit return snapshot, a new visit starts fresh.
   const [filters, setFilters] = useState<ReadyMadeFilters>(
     () =>
-      initialFilters ?? {
+      previousVisit?.filters ?? {
         ...defaultExtraFilters,
         occasion: getOccasion(occasion)?.id ?? "",
         query: "",
       },
   )
+  const [initialScroll] = useState(previousVisit?.scroll)
   useEffect(() => {
-    try {
-      const scroll = Number(sessionStorage.getItem(`${key}-scroll`) ?? 0)
-      sessionStorage.removeItem(`${key}-scroll`)
-      const frame = requestAnimationFrame(() => window.scrollTo(0, scroll))
-
-      return () => cancelAnimationFrame(frame)
-    } catch {
-      /* A blocked store does not prevent browsing. */
-    }
-  }, [])
-  const rememberScroll = () => {
-    try {
-      sessionStorage.setItem(`${key}-scroll`, String(window.scrollY))
-    } catch {
-      /* Optional. */
-    }
-  }
-  const leave = (
-    action: (game: Game) => void,
-    game: Game,
-    remember = false,
-  ) => {
-    rememberScroll()
-
-    if (remember) {
-      rememberFilters?.(filters)
+    if (initialScroll === undefined) {
+      return
     }
 
+    const frame = requestAnimationFrame(() => window.scrollTo(0, initialScroll))
+
+    return () => cancelAnimationFrame(frame)
+  }, [initialScroll])
+  const leave = (action: (game: Game) => void, game: Game) => {
+    rememberVisit?.({ filters, scroll: window.scrollY })
     action(game)
   }
   const games = prioritiseCatalogue(
@@ -292,9 +278,9 @@ export function ReadyMadeGames({
           <GameCard
             key={game.id}
             game={game}
-            open={() => leave(open, game, true)}
-            preview={() => leave(preview, game, true)}
-            useGame={() => leave(useGame, game)}
+            open={() => leave(open, game)}
+            preview={() => leave(preview, game)}
+            useGame={() => useGame(game)}
             busy={installing !== null && installing !== undefined}
           />
         ))}

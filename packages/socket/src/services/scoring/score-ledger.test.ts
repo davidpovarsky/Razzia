@@ -175,3 +175,54 @@ describe("recomputeScoresFromLedger", () => {
     expect(scored[0].points).toBe(650)
   })
 })
+
+describe("mixed survey and quiz replay", () => {
+  it("preserves quiz points and streaks across survey answers, penalties and abstentions", () => {
+    const player = createPlayer({ id: "alice" })
+    const vote = (id: number) => ({
+      playerId: player.id,
+      answerIds: [id],
+      points: 500,
+    })
+    const quiz = createQuestion({ playMode: "quiz" })
+    const survey = createQuestion({ playMode: "survey", penalty: 100 })
+    const ledger: LedgerQuestionEntry[] = [
+      { questionIndex: 0, question: quiz, answers: [vote(0)] },
+      { questionIndex: 1, question: survey, answers: [vote(0)] },
+      { questionIndex: 2, question: survey, answers: [vote(1)] },
+      { questionIndex: 3, question: survey, answers: [] },
+      { questionIndex: 4, question: quiz, answers: [vote(0)] },
+    ]
+
+    const [result] = recomputeScoresFromLedger(
+      [player],
+      ledger,
+      QUESTION_SCORING,
+    )
+    expect(result).toMatchObject({ points: 1000, streak: 2 })
+  })
+
+  it("uses the room survey mode only for cards without an explicit mode", () => {
+    const player = createPlayer()
+    const answers = [{ playerId: player.id, answerIds: [0], points: 500 }]
+    const [result] = recomputeScoresFromLedger(
+      [player],
+      [
+        {
+          questionIndex: 0,
+          gameMode: "survey",
+          question: createQuestion({ playMode: "quiz" }),
+          answers,
+        },
+        {
+          questionIndex: 1,
+          gameMode: "survey",
+          question: createQuestion(),
+          answers,
+        },
+      ],
+      QUESTION_SCORING,
+    )
+    expect(result).toMatchObject({ points: 500, streak: 1 })
+  })
+})

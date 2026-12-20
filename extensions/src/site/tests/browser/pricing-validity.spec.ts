@@ -225,3 +225,28 @@ test("pricing validity follows each plan without changing prices or monthly term
     }
   }
 })
+
+test("monthly plans cannot inherit the shared saved-game terms", async ({
+  page,
+}) => {
+  await page.route("**/api/billing/catalog", (route) =>
+    route.fulfill({
+      json: {
+        ...standardCatalog,
+        plans: [
+          standardCatalog.plans[0],
+          { ...standardCatalog.plans[1], kind: "monthly" },
+        ],
+      },
+    }),
+  )
+
+  await page.goto("/?view=pricing&lng=en")
+  await expect(
+    page.getByText("Valid for 30 days", { exact: true }),
+  ).toBeVisible()
+  await expect(page.getByText("Billed monthly", { exact: true })).toBeVisible()
+  await expect(
+    page.getByText(copy.en.savedGamePolicy, { exact: true }),
+  ).toHaveCount(0)
+})

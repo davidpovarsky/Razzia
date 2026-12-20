@@ -112,3 +112,51 @@
     padding: 8px;
   }
 }
+
+/* Let host team rosters scroll within the stage, above the audio controls. */
+.tds-native-room:has(> .tds-lobby-team-assignment) {
+  min-height: 0;
+  overflow-y: auto;
+  justify-content: safe center;
+}
+.tds-native-room:has(> .tds-lobby-team-assignment) > * {
+  flex-shrink: 0;
+}
+@media (max-height: 50rem) {
+  .tds-native-room:has(> .tds-lobby-team-assignment) {
+    .tdz-native-join-panel {
+      --join-phone-size: clamp(24px, 3.5vw, 44px);
+      --join-pin-size: clamp(28px, 3.5vw, 44px);
+      --join-label-size: 16px;
+      --join-stack-gap: 6px;
+      margin-bottom: 12px;
+      padding: 12px;
+    }
+    > h2 {
+      margin-bottom: 8px;
+      font-size: 1.5rem;
+      line-height: 1.2;
+    }
+    > .tds-lobby-team-assignment {
+      margin-block: 8px;
+      padding: 12px;
+      gap: 8px;
+    }
+  }
+}
+
+.tdz-join-phone-group[data-phone-unavailable] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5em;
+}
+.tdz-join-phone-group[data-phone-unavailable] .tdz-join-label:empty {
+  display: none;
+}
+.tdz-join-phone-group[data-phone-unavailable] .tdz-join-phone {
+  font-size: var(--join-label-size, 24px);
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}

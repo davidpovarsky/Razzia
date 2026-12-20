@@ -15,6 +15,7 @@ export function ContactForm() {
 
   useEffect(() => {
     const controller = new AbortController()
+    let mounted = true
     const deadline = window.setTimeout(() => controller.abort(), 8000)
     void fetch("/api/contact/config", {
       cache: "no-store",
@@ -26,12 +27,19 @@ export function ContactForm() {
         }
 
         const data = (await response.json()) as { available?: boolean }
-        setAvailable(data.available === true)
+        if (mounted) {
+          setAvailable(data.available === true)
+        }
       })
-      .catch(() => setAvailable(false))
+      .catch(() => {
+        if (mounted) {
+          setAvailable(false)
+        }
+      })
       .finally(() => window.clearTimeout(deadline))
 
     return () => {
+      mounted = false
       controller.abort()
       window.clearTimeout(deadline)
       active.current?.abort()

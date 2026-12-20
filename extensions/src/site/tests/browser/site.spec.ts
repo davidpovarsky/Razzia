@@ -6,6 +6,8 @@ import { t as hostText } from "../../../../../packages/e2e/utils/i18n"
 import {
   next as nextQuestion,
   startGame,
+  skipPlatformOpening,
+  getHostRoomPin,
 } from "../../../../../packages/e2e/utils/manager"
 import { answer, joinGame } from "../../../../../packages/e2e/utils/player"
 import { swipePage } from "../../../../qa/site-touch"
@@ -287,9 +289,12 @@ test("split native entry reconnects a real host, display and PIN player and acce
     .getByRole("button", { name: "Open waiting room", exact: true })
     .click()
   await expect(page).toHaveURL(/\/party\/manager\//u)
-  const pin = page.getByText(/^\d{6}$/u)
+  await skipPlatformOpening(page)
+  const pin = getHostRoomPin(page)
   await expect(pin).toBeVisible()
   const inviteCode = (await pin.textContent())!.trim()
+  expect(inviteCode).toMatch(/^\d{6}$/u)
+  await expect(page.getByTestId("room-pin")).toHaveText(inviteCode)
   const gameId = new URL(page.url()).pathname.split("/").at(-1)
   const playerContext = await browser.newContext({ baseURL })
   const displayContext = await browser.newContext({ baseURL })
@@ -434,21 +439,29 @@ test("public routes, catalogue, demo, history, responsive navigation and screens
   await page.getByRole("searchbox", { name: "Search games" }).fill("not-a-game")
   await expect(page.getByText("No games found", { exact: true })).toBeVisible()
   await page.goto("/?view=demo&game=family-mixup")
-  await expect(page.getByTestId("marketing-native-demo")).toBeVisible()
+  const demo = page.getByTestId("marketing-native-demo").getByRole("dialog", {
+    name: "The Great Family Mix-Up!",
+    exact: true,
+  })
+  await expect(demo).toBeVisible()
   await expect(
-    page.getByText("Demonstration only. No audience or votes.", {
-      exact: true,
-    }),
-  ).toBeVisible()
+    demo.getByRole("button", { name: "Start", exact: true }),
+  ).toBeEnabled()
+  await expect(
+    demo.getByRole("button", { name: "Previous", exact: true }),
+  ).toBeDisabled()
   await expect(page.locator(".demo-choice-grid,.sample-results")).toHaveCount(0)
-  await page.getByRole("button", { name: "Back to home" }).click()
-  await page.goBack()
+  await demo.getByRole("button", { name: "Close", exact: true }).click()
+  await expect(page).toHaveURL(/\?view=product&game=family-mixup$/u)
   await expect(
     page.getByRole("heading", {
       name: "The Great Family Mix-Up!",
       exact: true,
     }),
   ).toBeVisible()
+  await page.goBack()
+  await expect(page).toHaveURL(/\?view=demo&game=family-mixup$/u)
+  await expect(demo).toBeVisible()
   await page.goto("/?view=product&game=story")
   await page.reload()
   await expect(
@@ -489,7 +502,9 @@ test("real account → original editor save/edit → duplicate/export/delete →
     .first()
     .click()
   await expect(page).toHaveURL(/\/studio\/create$/u)
-  await page.getByRole("link", { name: /Blank game/u }).click()
+  await page
+    .getByRole("link", { name: "Start with a blank game", exact: true })
+    .click()
   await expect(page).toHaveURL(/\/manager\/quizz\/?$/u)
   await expect(page.locator("[data-tadazz-site]")).toHaveCount(0)
   await page.getByPlaceholder("Quizz title...").fill("Real Studio round")
@@ -563,7 +578,8 @@ test("real account → original editor save/edit → duplicate/export/delete →
     .getByRole("button", { name: "Confirm delete", exact: true })
     .click()
   await expect(page.locator("article[data-game-id]")).toHaveCount(1)
-  await page.getByRole("button", { name: "Import", exact: true }).click()
+  await page.getByRole("link", { name: "Import", exact: true }).click()
+  await expect(page).toHaveURL(/\/studio\/create\?import=1$/u)
   await page.getByLabel("Import game file", { exact: true }).setInputFiles({
     name: "legacy.json",
     mimeType: "application/json",
@@ -598,7 +614,7 @@ test("real account → original editor save/edit → duplicate/export/delete →
   await expect(page.getByRole("dialog")).toHaveCount(0)
   await page.goto("/studio/account")
   await expect(
-    page.getByText("Purchases are currently unavailable.", {
+    page.getByText("Online purchases are currently unavailable.", {
       exact: true,
     }),
   ).toBeVisible()
@@ -651,12 +667,22 @@ test("localized routes and reduced motion keep the reference usable", async ({
     page.locator("button[data-control-source=standalone]"),
   ).toHaveCount(0)
   await page.goto("/?view=pricing")
+  const availability = page.getByRole("region", {
+    name: "Licence availability",
+    exact: true,
+  })
   await expect(
-    page.getByRole("button", { name: "Purchases unavailable" }),
-  ).toHaveCount(2)
+    availability.getByRole("heading", {
+      name: "New licences are not available yet.",
+      exact: true,
+    }),
+  ).toBeVisible()
   await expect(
-    page.getByRole("button", { name: "Purchases unavailable" }).first(),
-  ).toBeDisabled()
+    page
+      .locator(".pricing-actions")
+      .getByRole("link", { name: "Account & licences", exact: true }),
+  ).toHaveAttribute("href", "/studio/account")
+  await expect(page.locator("[data-billing-plan]")).toHaveCount(0)
   const pinCheck = page.waitForRequest(
     (request) =>
       request.url().endsWith("/api/games/check") && request.method() === "POST",

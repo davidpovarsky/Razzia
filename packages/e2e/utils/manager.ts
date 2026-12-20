@@ -92,7 +92,19 @@ export const skipPlatformOpening = async (page: Page) => {
   await expect(pin).toHaveText(/^\d{6}$/u)
 }
 
-export const createGame = async (page: Page, subject = BASIC_QUIZZ) => {
+export const createGame = async (page: Page, subject?: string) => {
+  // Resuming an active room is intentional. Independent cases need distinct game IDs.
+  if (subject === undefined && usesOrdinaryManagerFixture()) {
+    const { readQuizz, seedQuizz } = await import("./editor")
+    const basic = readQuizz(BASIC_QUIZZ)
+    expect(basic).toBeDefined()
+    subject = `Lobby quiz ${crypto.randomUUID()}`
+    seedQuizz(subject, {
+      questions: basic!.questions,
+      gameMode: basic!.gameMode,
+    })
+  }
+  subject ??= BASIC_QUIZZ
   await loginManager(page)
   await page.getByRole("button", { name: subject }).click()
   await page.getByRole("button", { name: t("manager:quizz.startGame") }).click()
