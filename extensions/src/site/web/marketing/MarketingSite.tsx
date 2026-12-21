@@ -18,9 +18,11 @@ import { resolveLegalPolicy } from "./legal-policies"
 import { publishedLegalPolicies } from "./legal-policies.public"
 import { GreatGuessOffDemo } from "./GreatGuessOffDemo"
 import { HomepageShowPreview } from "./HomepageShowPreview"
+import { HomepageRecentGames } from "./HomepageRecentGames"
 import { CatalogueGameDemo } from "./CatalogueGameDemo"
 import catalogueStyles from "./catalogue.css?inline"
 import marketingLayoutStyles from "./marketing-layout.css?inline"
+import homepageRecentGamesStyles from "./homepage-recent-games.css?inline"
 import {
   hasManagerSession,
   installCatalogueCopy,
@@ -265,6 +267,7 @@ export function MarketingSite() {
         <style>{guessOffStyles}</style>
         <style>{catalogueStyles}</style>
         <style>{marketingLayoutStyles}</style>
+        <style>{homepageRecentGamesStyles}</style>
         <header
           className="site-header"
           onKeyDown={(event) => {
@@ -288,7 +291,10 @@ export function MarketingSite() {
               </SiteLink>
               {getRole() === SESSION_ROLES.MANAGER ? (
                 <>
-                  <SiteLink className="text-btn" href="/studio/games">
+                  <SiteLink
+                    className="btn btn-primary header-my-games"
+                    href="/studio/games"
+                  >
                     {t("My Games")}
                   </SiteLink>
                   <SiteLink
@@ -335,7 +341,10 @@ export function MarketingSite() {
               {nav}
               {getRole() === SESSION_ROLES.MANAGER ? (
                 <>
-                  <SiteLink className="text-btn" href="/studio/games">
+                  <SiteLink
+                    className="btn btn-primary header-my-games"
+                    href="/studio/games"
+                  >
                     {t("My Games")}
                   </SiteLink>
                   <SiteLink
@@ -444,6 +453,7 @@ export function MarketingSite() {
                   <div className="hero-light-line" />
                 </div>
               </div>
+              <HomepageRecentGames />
               <OccasionCards />
               <HowToPlay compact />
               <section className="section section-quiet">

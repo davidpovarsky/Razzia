@@ -1,3 +1,0 @@
-Listing tests:
-  [chromium] › quality-lab-golden.spec.ts:51:1 › TQL-07 independent all-type score oracle, host/display agreement and reload recovery
-Total: 1 test in 1 file
