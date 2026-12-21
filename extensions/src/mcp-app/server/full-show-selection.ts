@@ -236,6 +236,7 @@ export function createFullShowSelectionPortV3(
           (chapter) => chapter.id === selection.inventory.selectedChapterId,
         ),
         card,
+        scored: source.show.cards.some((entry) => entry.kind === "quiz"),
         defaults: {
           ...source.native.extras.defaults,
           showTheme: resolveSequenceTheme(

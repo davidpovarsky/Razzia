@@ -16,6 +16,7 @@ export function packagePreviewScene(
   input: {
     activeSceneData?: ActiveSceneData | null
     questionPosition?: { number: number; total: number }
+    scored?: boolean
   } = {},
 ): ShowScene {
   if (frame.stagePhase === "lobby") {
@@ -41,7 +42,8 @@ export function packagePreviewScene(
       activeSceneData:
         previewSampleSceneData(card.kind, input.activeSceneData, {
           locale: frame.locale,
-          scored: frame.show.cards.some((item) => item.kind === "quiz"),
+          scored:
+            input.scored ?? frame.show.cards.some((item) => item.kind === "quiz"),
           celebration:
             card.kind === "animation" && card.preset === "grand-finale"
               ? "winner"

@@ -81,6 +81,7 @@ export async function projectPackageFullShowFrame(input: {
     },
     { cardIndex: 0, phase: chapter.kind },
     {
+      scored: source.scored,
       questionPosition: {
         number: chapter.questionOrdinal ?? 1,
         total: new Set(
