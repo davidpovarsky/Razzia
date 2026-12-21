@@ -1,0 +1,82 @@
+{
+  "createdUtc": "2026-12-11T02:26:34.626916+00:00",
+  "state": "SOURCE_FIXED_CANONICAL_COMPILE_PASSED_RUNTIME_PENDING",
+  "sourceRoot": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f",
+  "sourceCommit": "afcacc73de143f04f189e5549a06bf134d3d870d",
+  "productionBase": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+  "parentStaffCommit": "a999c119e985d5deaa1292f77911640a41318d00",
+  "packages": [
+    {
+      "id": "number-quest-original",
+      "version": "1.2.0",
+      "currentPackageDirectory": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/theme-packages/number-quest-original/1.2.0",
+      "retainedArchive": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-afcacc73/number-quest-original-1.2.0.tadazz",
+      "archiveSha256": "5a8a41778c2dc2eb090bd0ee1e77ad9664811a250641cfdbcacdea9d3f0e795b",
+      "retainedNativeBundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/4b324fcf-43df-485b-8621-561140328302/bundle.json",
+      "nativeBundleSha256": "dc3e13ad729c5bc3fdd129afc99c6e6187df155684ba641bdcae929d5a902fc7",
+      "nativeBundleBytes": 3773852,
+      "sandboxProof": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/4b324fcf-43df-485b-8621-561140328302/qa-sandbox-proof.json",
+      "sandboxProofSha256": "a87a7fa29245fe17cef01e5100f530d916f94b72073d7b972e0d69deef49cbe6",
+      "poster": {
+        "path": "shared/art/poster.png",
+        "sha256": "dbb5ce4ec07beb3a7e0e7b3fd7b3db787b1c4b7f4892ae84e501779e73f8de1a",
+        "bytes": 662759
+      },
+      "archiveContentsMatchCurrentPackage": true,
+      "nativeOutputDigestRechecked": true
+    },
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "currentPackageDirectory": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/theme-packages/time-travellers-original/1.0.0",
+      "retainedArchive": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-afcacc73/time-travellers-original-1.0.0.tadazz",
+      "archiveSha256": "16c23fa7ffc211dac6518f34cd3862ad4160f10c99413e3d5c2aa24b66eb9227",
+      "retainedNativeBundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/e5cc4e00-ad22-4873-861d-83cbed5babfb/bundle.json",
+      "nativeBundleSha256": "0306415a26d17d1b8e1e48c50d68b01e44b73dc23f9b765198d14493e9a5eb9d",
+      "nativeBundleBytes": 2902814,
+      "sandboxProof": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/e5cc4e00-ad22-4873-861d-83cbed5babfb/qa-sandbox-proof.json",
+      "sandboxProofSha256": "f180b8a09c8560ba5057e244f2a5e990ca208f0d9a3f25a28d3cbf74ddf012f6",
+      "poster": {
+        "path": "shared/art/poster.webp",
+        "sha256": "61451f9324e87d9640612c9aa833b52ed21cdae53ed3a754645c84a4ee9609fd",
+        "bytes": 262718
+      },
+      "archiveContentsMatchCurrentPackage": true,
+      "nativeOutputDigestRechecked": true
+    }
+  ],
+  "nativeCompilerEvidence": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-afcacc73/COMPILE_RECEIPT.json",
+  "retainedCompilerRunner": "/mnt/development/projects/tadazz-quality-private-20261207/number-quest-design-494bee86-20261210/native-compile-three-v1/run-native-compile.py",
+  "retainedCompilerRunnerSha256": "5fa277446814c8bb19f7199598aeafe46ef7701ea6f9702068469b3d513bb802",
+  "currentSdkParityReceipt": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/original-packages/sdk-source-comparison.json",
+  "currentSdkIdenticalFileCount": 42,
+  "currentPackageArchiveComparison": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/original-packages/archive-source-equivalence.json",
+  "preferredNextStep": "Use retained native compiler bundles for a finite real-renderer visual pass with current ThemeSandboxHost and native SDK lifecycle; root owns serial runtime.",
+  "scenes": [
+    "opening",
+    "lobby",
+    "round introduction",
+    "question",
+    "answer results",
+    "leaderboard",
+    "winner",
+    "closing"
+  ],
+  "priorBrowserFinding": "NQ old browser journey waited for a nonexistent Play/Pause control in theme-only inspection; 0 scene PNGs. Full-game preview or actual theme inspection controls are required.",
+  "nativeHost": "extensions/src/presentation/package-runtime/ThemeSandboxHost.tsx",
+  "nativeCompiler": "extensions/qa/package-builder.ts",
+  "nativePacker": "extensions/qa/package-authoring.ts",
+  "compilerRepeatIfNeeded": "Reuse existing native package upload/build/status workflow and guarded worker; rebind current source and output paths for the serial wave. No compiler was launched by this recovery.",
+  "pending": [
+    "Actual visual inspection of saved rendered scenes",
+    "Motion/reveal/pause/reduced-motion frame review",
+    "Native private install/select/save/reopen acceptance",
+    "Independent Quality acceptance"
+  ],
+  "publication": "None; no public game or catalogue binding added",
+  "excludedTheme": "around-the-world-original",
+  "newCompilerRun": true,
+  "newBrowserRun": false,
+  "customerDataChanged": false,
+  "baselineSourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181"
+}

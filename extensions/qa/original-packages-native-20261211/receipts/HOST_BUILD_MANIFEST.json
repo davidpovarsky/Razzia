@@ -1,0 +1,1248 @@
+{
+  "source": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f",
+  "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+  "compiler": "esbuild host/factory bridge only; no original theme package compilation",
+  "nativeHost": "extensions/src/presentation/package-runtime/ThemeSandboxHost.tsx",
+  "nativeFactory": "extensions/src/server/packages/runtime-access.ts",
+  "inputs": [
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react@19.3.0/node_modules/react/cjs/react.production.js",
+      "sha256": "6b28feb9dbe9781ab1e1b64dea7b29a7c70f03d2dc10eaa966363053d8a9b4e5",
+      "bytes": 18040
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react@19.3.0/node_modules/react/index.js",
+      "sha256": "60caffdecbdc5db3bc4ec4e83df9488345ccb271d07533b9210bf5750918d97e",
+      "bytes": 186
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/scheduler@0.28.0/node_modules/scheduler/cjs/scheduler.production.js",
+      "sha256": "679adff761d31e9426604f80c0e99be44a3e6f4c6834b0218ecf0312a67c171f",
+      "bytes": 10181
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/scheduler@0.28.0/node_modules/scheduler/index.js",
+      "sha256": "145965504d60007bc25486ab930b0367867dcd5d579ccd343c148d69349a7cfb",
+      "bytes": 194
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom.production.js",
+      "sha256": "fd016e2c887f97b82f466ca435ae259d08cf7d4e7fef37e087963336d4770c01",
+      "bytes": 7326
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/index.js",
+      "sha256": "ba1a3e33489f868371561777607e3ee5091df0f7ea3f1a10f789d6b86e4c1505",
+      "bytes": 1359
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.production.js",
+      "sha256": "8a8147c1cebdb19d82fd11bdb76391be9b20d00edf67cc8e8b30f44e850ce693",
+      "bytes": 625168
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/client.js",
+      "sha256": "00e348ab3d6bc2eef908345d0bc4e008c95bcfecec060dfda5c4967953761396",
+      "bytes": 1373
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/util.cjs",
+      "sha256": "c7fd0ee0303e7344463692d0936d59c982ed28bb1b73dbd97d2b887ae15d80f1",
+      "bytes": 37625
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/core.cjs",
+      "sha256": "0aec383c3aa438289a963c30bcccde1277e7f9657fef9215f74330d2794f0dea",
+      "bytes": 7522
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/errors.cjs",
+      "sha256": "2e00adbc6abd966a2b2c68815e0d0605cd69fbd8b8331a621a4ed1c906034479",
+      "bytes": 12833
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/parse.cjs",
+      "sha256": "e19bfe843aed1844680a014f9a185d17374fe87bcd1676a2d62ed11177c1caa8",
+      "bytes": 11002
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/regexes.cjs",
+      "sha256": "0f597e9323d68371224cf7080d31e87e8f420dae4629e044a88b921470cb03d2",
+      "bytes": 14425
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/checks.cjs",
+      "sha256": "9a2a428602fe9e380ea2a08495a47101a56710d814fe18fb0e6e30f65686a703",
+      "bytes": 21692
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/doc.cjs",
+      "sha256": "920b37602309434c783ecd326141418dbb0e2eff560e42cb1b85a91f4fdd9cc4",
+      "bytes": 2029
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/versions.cjs",
+      "sha256": "9aab15a1df2c39dadeebeac393aa01fe8fff4c9ec68cda8ee4a89ee937f33aa3",
+      "bytes": 796
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/schemas.cjs",
+      "sha256": "7e35563b275bcc457a6d8ae0f5e1354b3c499ddd38401439f16bed1b8f357e41",
+      "bytes": 110831
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/memoizer.cjs",
+      "sha256": "247fe6b5aa9ff57e8c83f984a14dea70b95f8428b15176d1666342a6449aac81",
+      "bytes": 14422
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ar.cjs",
+      "sha256": "18559234f469cde82aafb15077a3765ffe76e8c80f1f7316a4d576edbc963e04",
+      "bytes": 6580
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/az.cjs",
+      "sha256": "0a2110cf7561f599db6b62455791b7a68b57a4c93360a4ff1e6bf5e4e97bfe80",
+      "bytes": 5879
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/be.cjs",
+      "sha256": "d7f97046fd97f51a879d124f860fb094a92a7404c88cc0db5b95f2e81823036f",
+      "bytes": 8174
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/bg.cjs",
+      "sha256": "1cd93984b84ba81302994b085fb67b0c6f88a5eeceb3c45116bf3e6f1e3d49c1",
+      "bytes": 7205
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/bn.cjs",
+      "sha256": "4fe9109396d083d9c2491fb0b19618441899b402807ede53202a50a1227e2984",
+      "bytes": 6933
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ca.cjs",
+      "sha256": "267b91c9833398c8c587316cd53eabac72c5542d159f9079badd50326a2316c7",
+      "bytes": 6084
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ckb.cjs",
+      "sha256": "af0033bd97c2840f0e081e0f7e0dac5ace12ee759abe714506a494ca04d0e518",
+      "bytes": 7124
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/cs.cjs",
+      "sha256": "a0f49a63ded92bb49a3a5f3f4c9302818234ea356716e9a3d1635a4834f1d4c1",
+      "bytes": 6129
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/da.cjs",
+      "sha256": "92bfee7ae9f3e0c3679802925ae770ff7ac38a4f5ee61242a8f3c93736430716",
+      "bytes": 6163
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/de.cjs",
+      "sha256": "c32b1d9445bb790eba1b13645361e1e2f82436d4f4ea7ee5d8cbb638b3268bef",
+      "bytes": 5950
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/el.cjs",
+      "sha256": "e0df8a9b0f6150b304e86536917c2e03bee05ffb1ee9276d605871d4324cf93f",
+      "bytes": 6877
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/en.cjs",
+      "sha256": "14a0588e528ab1797db17fcb3913a5804089e17208330a4e442d21be67d47682",
+      "bytes": 6478
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/eo.cjs",
+      "sha256": "5f527fcc03fbe88932cc5a01ad9bf97348a4259a8694b8b19100a5022437e582",
+      "bytes": 5960
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/es.cjs",
+      "sha256": "a7378a27ab10a2c3f71814a1f5ab59e1882d75f04bf4719cedd46a743ef90bad",
+      "bytes": 6767
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/fa.cjs",
+      "sha256": "9003c50e0b26fe1aa62ba1ecb4bb2eda7f09218e303eb3fb7691bdbb7306710e",
+      "bytes": 6519
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/fi.cjs",
+      "sha256": "f8c8281ab10379a8603b7bd76257f6fa003c33e074a86bc20dfa05bd2e89dc4a",
+      "bytes": 6183
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/fr.cjs",
+      "sha256": "47dbdb2be984c58b78b52642b3cb2d1ca262c5be8f7e6e6110728a34ad6c6e55",
+      "bytes": 6590
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/fr-CA.cjs",
+      "sha256": "19abde712631bf2a3b367ea87a202d4967a89173846804ad4f094a0f12ef427b",
+      "bytes": 5925
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/gu.cjs",
+      "sha256": "9dbafeed1d6b5906414ffd90b605c43fc50342ab9ec5f48a69c4a9319e17fb72",
+      "bytes": 7106
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/he.cjs",
+      "sha256": "cd484340c55aea560e97411c9ae34500a0c9bd4441a1b4c1dc4021dc5af70d71",
+      "bytes": 13587
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/hi.cjs",
+      "sha256": "0b2a995daed1ce721eb63eceef49ce13b5297982cb5fcd7df72659e42947aba5",
+      "bytes": 7116
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/hr.cjs",
+      "sha256": "e680043892f62367fef1b35f3d07de6dd8f4865e5d32d476f493623b96c06bea",
+      "bytes": 6360
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/hu.cjs",
+      "sha256": "f319b7f82012307620dc9010685bd820cdd4f713957f4cfabf504834592634b4",
+      "bytes": 6047
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/hy.cjs",
+      "sha256": "ecf7a657a5d6ca7be0aa15d5e1fdc2608c11cf7d4bd3aa82e1ebc332f0032f95",
+      "bytes": 7896
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/id.cjs",
+      "sha256": "fc95e772d0cc431b01740a75eb9cf42ee6ca24b06b3601772eca71d9d3f3cab2",
+      "bytes": 5935
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/is.cjs",
+      "sha256": "915d8d354fc1b0385238e4a1cea9b409b66172a530e8bd265c758a31135b9f90",
+      "bytes": 5998
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/it.cjs",
+      "sha256": "d66adacf3aa4df9b7c2cf3d92499da41d6b9039eac2b6e909b3d128699a156eb",
+      "bytes": 5951
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ja.cjs",
+      "sha256": "4277e0fa09adaf3d707b78c1d2468937e54dc6ee1350ed4d31ba7585c4258962",
+      "bytes": 6230
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ka.cjs",
+      "sha256": "3421600b01dd66f8ae65ba9a8ab9196737120792cceab431fe5ab90e73d52075",
+      "bytes": 7703
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/km.cjs",
+      "sha256": "64491270f4b931ee972fb11721e36cf5c01e8cfae449f0e94e7dbb59b281653d",
+      "bytes": 7685
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/kh.cjs",
+      "sha256": "5a5f3a63e4e97a25b44692b0910f73cf15e54fc5b03c61f9d87e2a9eb6e2a098",
+      "bytes": 430
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/kn.cjs",
+      "sha256": "1c05195a8a6e803ea732990c7cae61dd0d8162cf58dc0129d00de4f629798be2",
+      "bytes": 7688
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ko.cjs",
+      "sha256": "6a8121c8f38ffd119b4c229f8e22fe2b0115513aa1fd3d3c16970e967b11bebb",
+      "bytes": 6285
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/lt.cjs",
+      "sha256": "e2f1b949cd5cc8b048955db5a85edcdf70ad17b6347bb6de493df53e18e0a9b9",
+      "bytes": 9399
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/mk.cjs",
+      "sha256": "bdb023dd11a5b25d4caba0022491581f99264c12827146d2df3c2fb3b1a677d9",
+      "bytes": 6575
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ms.cjs",
+      "sha256": "fd5fa183bf0c2de256b12aa2a552bc6060d6e338a568f70eb2c53d508550c730",
+      "bytes": 5850
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ne.cjs",
+      "sha256": "dbbb0fbd17e5add4aa5552acf1fe880e4a884318b5476699f514e24a74be647f",
+      "bytes": 6995
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/nl.cjs",
+      "sha256": "07cd7721ec51b7c89cb49af7a3b6fd596be2b783f06f923e21f29f7bce67c024",
+      "bytes": 6115
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/nn.cjs",
+      "sha256": "91e2bf70fef65cd83e5f129ba919fdb6c306b394a1cc49dcdd70bb82a034a998",
+      "bytes": 5854
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/no.cjs",
+      "sha256": "3606b2dc51dcc9f053a5d7311ee553cb158fa7af7883a7a502c4caf2ce6cd442",
+      "bytes": 5869
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ota.cjs",
+      "sha256": "4608faa8ed3d006312a7a6d7104765b111e32150138c388795327c69c5e79314",
+      "bytes": 5899
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ps.cjs",
+      "sha256": "b328aa16b991681bc0538e1034af3d61704434f5f10fa2d3509456314cb3c460",
+      "bytes": 6299
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/pl.cjs",
+      "sha256": "9c369c4ab4f89df3339dae388e2bb2edb7e72a4842b780890dd5ce733af53a42",
+      "bytes": 6326
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/pt.cjs",
+      "sha256": "6af7063f00ede92bf48760fde31b1fa61506be18254e38e2ae6fcf7aab997d89",
+      "bytes": 8200
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/pt-BR.cjs",
+      "sha256": "8f91c3ddd94d52ec29708a2efa4f6d0dfbc4ecd856708eca843c0bae031687f1",
+      "bytes": 8200
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ro.cjs",
+      "sha256": "49f3e5315b019a14cd429729c81cac5de6996888ac1d9954219b15757177970e",
+      "bytes": 6059
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ru.cjs",
+      "sha256": "6cc82a211a5a72040148cfd929e1ec846fb1ea6c57388c7bf10aae7f16f4d3a0",
+      "bytes": 8271
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/sk.cjs",
+      "sha256": "1ca6c89c6d63a2b8d22402f415cf99b153660f3986dd8a573f7f91ba1a28acca",
+      "bytes": 6125
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/sl.cjs",
+      "sha256": "f987d45d2948b9c1ecc666cbec7f2470dabbd58a507391820ffd38f70c9dce0c",
+      "bytes": 5932
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/sv.cjs",
+      "sha256": "c637d45fd8df36d8afb549adeb217085255cdc2fecc8dac348a50786c73099bf",
+      "bytes": 6017
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ta.cjs",
+      "sha256": "cefeaca1216517fb545069408f4df6861be08df745882360b6ea07f882b87a98",
+      "bytes": 7864
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/tg.cjs",
+      "sha256": "8f8d44284f22935f9941dc5f242892c22a33ccce8d6cec0af6fd379eaeb3282b",
+      "bytes": 6823
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/th.cjs",
+      "sha256": "ce34bfcf9be95ca74bf5034d45f957f291a5705997067a11d76740e6786438f6",
+      "bytes": 7739
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/tk.cjs",
+      "sha256": "cf158cdbca312af9f2b879f78b09ebe189fabc272e67dbde59acd790da883dac",
+      "bytes": 5634
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/tr.cjs",
+      "sha256": "e3343bc4bec8b59aa1cb5ea270d38d816f2ac41a05cd9f9222a4567bc919a4d4",
+      "bytes": 5818
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/uk.cjs",
+      "sha256": "b8483f06866654d53b689b0540492e2424cb4a128922781084365fe52ed443ae",
+      "bytes": 6841
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ua.cjs",
+      "sha256": "0565126e33d30fd26046fd5399fe6293e8827fa846c3a7ff414e4e63acbfbf0a",
+      "bytes": 430
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/ur.cjs",
+      "sha256": "7d5c4e0fc0703e269fd2c98087187535d96d705be0f5b53b7b8cb403cf8d5843",
+      "bytes": 6667
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/uz.cjs",
+      "sha256": "5694b9fd46b14f8645e241714b31b0ad1f06ed63122344906aa07c568e012bd3",
+      "bytes": 6020
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/vi.cjs",
+      "sha256": "3019737524157cec5925e8d7886de8bd67ac21f923a1762505064dc93ebed177",
+      "bytes": 6143
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/zh-CN.cjs",
+      "sha256": "1cb0d539c55dd7def2507f008879542faf121a4e2d0edef87a8a9698a9a36517",
+      "bytes": 5798
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/zh-TW.cjs",
+      "sha256": "d538244c13f88f72aa9b540f324590f546ce5649cc4540c9a439cb6b126384c7",
+      "bytes": 5848
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/yo.cjs",
+      "sha256": "8ab657a1e641acc9f57b886b7b2ed47a96ed9a7677426a3047f14edec5041bb8",
+      "bytes": 6023
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/index.cjs",
+      "sha256": "eb58a51a00b5a880dcdf9d64b70f6069f386c9245350a54079a8c6007ac50ceb",
+      "bytes": 11695
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/registries.cjs",
+      "sha256": "aabaac9f1d813d2e4836b0c0d673c4c0cdf6e0c07e740c201ae7bd77b8e3aed1",
+      "bytes": 2345
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/compile.cjs",
+      "sha256": "53920c324ac3709a099d2b608398699a6160211738c9ced6473065d9509b7b61",
+      "bytes": 94180
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/api.cjs",
+      "sha256": "1aef5cd4ed0cca874b02bf8081a67db4908cd7858ff0c61c593ce58c74e619dd",
+      "bytes": 33284
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/to-json-schema.cjs",
+      "sha256": "68d0c4c3310cce3c36af6e7956ff4ef0c3ba7132f7cfc33c033b712bb0eb8abd",
+      "bytes": 30160
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/json-schema-processors.cjs",
+      "sha256": "224ea00a1d4a19732b5d76a30b8bba3d977463aab95c45f6825c677bb6fd49db",
+      "bytes": 40727
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/json-schema-generator.cjs",
+      "sha256": "4fa480de056ac07a8c43ff3fe249cc642967ec4e08301ee00ba9e4d76f6c42b2",
+      "bytes": 4753
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/json-schema.cjs",
+      "sha256": "e684c514403d03c1259d6d51a82b795db361189c837a9d95ccb0ecef3aa9043c",
+      "bytes": 705
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/index.cjs",
+      "sha256": "aed3af491dc4ee4d18d5c3454dfadc83ff7b5566921602a6adc37a5d58716f83",
+      "bytes": 3500
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/checks.cjs",
+      "sha256": "7d29ae09f7f5cb85e3764fc07e069b7ea6a0c29df0278c42777b6e2cf9279522",
+      "bytes": 4786
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/errors.cjs",
+      "sha256": "7acf7b35400c681e4e9eb8da7b2921891f5a29a132cba0547a9635e625203436",
+      "bytes": 4320
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/parse.cjs",
+      "sha256": "3141ebbdd2d7b553dcf5ebfc683c1abeed21140c38db5bd532f2204970339dd7",
+      "bytes": 3231
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/schemas.cjs",
+      "sha256": "c1870a72d6809d462a90ee1d2bcb67f7f6beea4a504ae56c28b95df50074c4b2",
+      "bytes": 59491
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/compat.cjs",
+      "sha256": "dd0289ac1a42ced592cbc6e049f61992649c524badf53eded6ea09ec05c2bb81",
+      "bytes": 3230
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/iso.cjs",
+      "sha256": "3620ee2ea251ef945af2f85504ca1099a47318b90ff1a83532dfba3eacb2d256",
+      "bytes": 2949
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/from-json-schema.cjs",
+      "sha256": "2bdbfa970dac5e9bccaf98e27ab2cf5264e253563df306a941878b634f3d56bf",
+      "bytes": 40032
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/visit.cjs",
+      "sha256": "66657f3a1c401d0f639c74fbac048c227446a440f9d99495418ced2d922bd881",
+      "bytes": 8577
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/deep-partial.cjs",
+      "sha256": "45a5b3cde1d17e5a87202d5f5a8c2d7d858bb2ca509855919a8b70cc3d858bf4",
+      "bytes": 2341
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/in-out.cjs",
+      "sha256": "17c0700c8c44ca7d23cc417353def8536fa1b267e3a44167fa3885c65f53683b",
+      "bytes": 4035
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/coerce.cjs",
+      "sha256": "0c682fe4f473e5896cfc048c392fc602fc885ffd7d6e15b1a5fe376b88b19942",
+      "bytes": 2400
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/external.cjs",
+      "sha256": "0f917f6f02890347c44e4fca280480ace573ac87b9c697d1c47761a45fdcb620",
+      "bytes": 7553
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/index.cjs",
+      "sha256": "d93a8730d52c0fedab13619c8bc971cc99934c13d8dce7c97ee4d03a98d4096e",
+      "bytes": 2132
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/packages/capture-protocol.ts",
+      "sha256": "96b460e0c442a1209ca00813b546ac4ea2fa89fc28e8e74d6e1366bc8bed5fff",
+      "bytes": 3444
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/presentation/package-runtime/runtime-capture.ts",
+      "sha256": "973e897f1aef91b1b6e7afc613b24e6460d56f36b2664edc09970384ed403a74",
+      "bytes": 5243
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/background-fill.ts",
+      "sha256": "f9baf66a5dd46b1821d0f912981da7640963c41ec41d9de9a6a8d81e440bd471",
+      "bytes": 1356
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/background-treatment.ts",
+      "sha256": "a984c67fff4a05bb995c7595a4c1137a2d28275f5c691c6fcc1e432bf7215ea5",
+      "bytes": 4501
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/background-settings.ts",
+      "sha256": "6a45c3e43bd2500c89fc1331872b214791b6205def9198c401d5e6d8f5c2976a",
+      "bytes": 897
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/version.ts",
+      "sha256": "e074e44332ea1f302660a7c58217acefb7542faf0b1ffe66585e7b1fe91e8d84",
+      "bytes": 129
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-library/application-composition-pin-schema.ts",
+      "sha256": "bb725154bde64c8e43457ac9f598500648edc56a2eb0565187a1e11b9a60979c",
+      "bytes": 627
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/answer-entrances.ts",
+      "sha256": "386f1398d0cfec19d393a2f2f3e9dfa207373de5616fae17af6ac0218da66844",
+      "bytes": 2178
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/stage-animation-presets.ts",
+      "sha256": "6f513bd73d77d7ddab3dc25a9132d8a5f52e534aa9a294e37bd578d863cf0e01",
+      "bytes": 224
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/selection.ts",
+      "sha256": "79edff3a54f91bab7d456a95637ef1af4172aeda45e9bee4d3f0ffcb42dbf70a",
+      "bytes": 16843
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/packages/paths.ts",
+      "sha256": "6edd30a1b784db72be98cf760a557b1a55b6eda895e20e4fac25a984c6ab8508",
+      "bytes": 1981
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/packages/manifest.ts",
+      "sha256": "02a15ebb8bc1e60cddb0df9a8a0361e10a985368e7ec73d4cb40b76fd0c1f019",
+      "bytes": 3956
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/constants.ts",
+      "sha256": "9f788e748649bab10b49cef4472c9e93ea9ba9aa23bb6b67aabfeba7c082c747",
+      "bytes": 2781
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/media.ts",
+      "sha256": "e67330a463d34329989fa49f22e11ae206c0ec09d73f05d05b305b40d58ff495",
+      "bytes": 12873
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/sound-events.ts",
+      "sha256": "aeed93bc8b5391ac3aae28691c7a4630bb36ebf33b975870a55827b29cdb337b",
+      "bytes": 1728
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/lottie.ts",
+      "sha256": "69b3c742384732717b1679dcc488d1c4e77d8a8dccb7dbbed502388af51fe69d",
+      "bytes": 43171
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/card-appearance.ts",
+      "sha256": "bf4b368531d53d350c84fb9309c6b1f6b4d034843d59fd7a981134f48cb9934e",
+      "bytes": 22168
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/packages/protocol.ts",
+      "sha256": "2d404ee2ce19bbf620b293e0001cf5e4b4665659598eaa77fc99cc1a87b83367",
+      "bytes": 22121
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react@19.3.0/node_modules/react/cjs/react-jsx-runtime.production.js",
+      "sha256": "1e46f15002696985e80c61d47aaa30dabb03c954270a690f5f7dfbbacfa9002b",
+      "bytes": 976
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react@19.3.0/node_modules/react/jsx-runtime.js",
+      "sha256": "b392951a77d0a2e6a6bd017e49d768481ae5b63c4109c6c31f622cf7b2433edc",
+      "bytes": 210
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/presentation/package-runtime/ThemeSandboxHost.tsx",
+      "sha256": "3a4ddbc75d609dd4a6e67b21a6cbe6d82e0f7bd2b58381766d48eb6edc714cf8",
+      "bytes": 16403
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/harness-v2/fixture.tsx",
+      "sha256": "a135f71e0738619c8c1dc09bf589d7d608a3bdff41b0df34a379d323c4f31aff",
+      "bytes": 7585
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/server/packages/archive.ts",
+      "sha256": "8faf12897286353c8ab6c460eca236ffb76b35af79b05039ae8019a89202b31f",
+      "bytes": 7632
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/opening-cover-schema.ts",
+      "sha256": "e490899026cd403d8519fa64d2e0078bd94b45b860e9f5c876caf5cfada074d4",
+      "bytes": 1495
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/family-mixup-editable-elements.ts",
+      "sha256": "8dfd1a1e346895cf606088853ed2d772a11d4d555e1140d90e8a996ececf9a56",
+      "bytes": 852
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/approved-theme-versions.ts",
+      "sha256": "0675959f5e7fca39e22cf53b09cdfea6b33be149b2a0d0e9e7f4d0cc0cef7256",
+      "bytes": 1318
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/original-theme-families.ts",
+      "sha256": "74d1c730960a1fe839163d8b2debce6dbd74500489c1121f7a27ddb150c348ef",
+      "bytes": 12570
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/definition.ts",
+      "sha256": "fbbc5631dbf3049fe899c603b8f40be98444c6cf933bae9390568d3632bbac4e",
+      "bytes": 19130
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-library/celebration-game-content.json",
+      "sha256": "5a96ae3b59637315b497ab3a97e886bd7e45335719145cfe63c7cacba21f81d9",
+      "bytes": 19314
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/classic.manifest.json",
+      "sha256": "beedbe0354e3991650d243a231d8742dd54cc253c31e6a347d06d41977edb415",
+      "bytes": 45670
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/original-audio-assets.json",
+      "sha256": "1a9a45536e8c00ccbfd9b82d1f57a03e61a8c00546348ed3c6517496c5008cee",
+      "bytes": 28534
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/gallery-assets.json",
+      "sha256": "602e49c53417795e08ff9a576165f4eae927a163d544c7f6030548573bf3c7d0",
+      "bytes": 24753
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/celebration-cover-art.json",
+      "sha256": "23794b37af61709a09b644f7ba8a5ad0014f7648646875e5279dd86b01819edb",
+      "bytes": 6098
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/celebration-cover-art.ts",
+      "sha256": "5ba6fbd316ed175d92a274ab90aaea8f9f726a43037f37593b8edbc7f1f47d0b",
+      "bytes": 460
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/bundled-gallery-themes.ts",
+      "sha256": "8e563edea4e396eecbeaf31034832702147c80a07fd2ffd6096020f04d4f7775",
+      "bytes": 24127
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/school-files-theme.ts",
+      "sha256": "80f22ccb147bdc0f84df6545839194db98a8efde4a39e9c4328220e9efb77793",
+      "bytes": 6513
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/original-theme-assets.json",
+      "sha256": "3e2ba3bf400b6d2062b673fb51aa49da0a0bfa7e862b0711b0838302424cd22f",
+      "bytes": 8147
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/original-themes.ts",
+      "sha256": "98170de4eb8efaf0f98a1a9f648de0587c7502269ccc6aef5946cbff9d4922f7",
+      "bytes": 7894
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/approved-theme-assets.json",
+      "sha256": "dd51d26b4f8c17fe6335c396634566ba713ba2095585eb924a355b7df7ffbfa5",
+      "bytes": 4187
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/approved-themes.ts",
+      "sha256": "53384b872188ab39d70596da2cafd01fe2da53fa59f02a2258e92d40df7d2e92",
+      "bytes": 2577
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/family-mixup-assets.json",
+      "sha256": "8e4bfab81f853289360b04d4288734628453691f873319d41744d9abd243c144",
+      "bytes": 27013
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/family-mixup-theme.ts",
+      "sha256": "ebf88ee1a10b937512a59466011d6adb979eebd947a5fb6b19a38badf2a08dbb",
+      "bytes": 6326
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/razzia.manifest.json",
+      "sha256": "a30a05dd4ac083665af25958724a6ac279d76a711405cbcd6072c33f6b13ea26",
+      "bytes": 45557
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/registry.ts",
+      "sha256": "8ec7432e72ccb2aa20a34cdcbbad0e22bf20eb01d3300a44a546a7b840119483",
+      "bytes": 3203
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/packages/common/src/constants.ts",
+      "sha256": "8724c674cc0c650d8791ae4f1bba4ac50746e61d59b99ef86a379e4753104159",
+      "bytes": 4876
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/packages/common/src/validators/questions/choice.ts",
+      "sha256": "eacaa560ef536901de065be4355365578a4131797f5679b00b8f5bd48af8127e",
+      "bytes": 788
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/packages/common/src/questions/options.ts",
+      "sha256": "5478f57ce25ca226751d46fb530fab9ccef5f109cbebf68b5a9a53063e25cede",
+      "bytes": 447
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/packages/common/src/validators/questions/estimation.ts",
+      "sha256": "0080ddfc62fdb7d4410b097b89d2c8b3534adcf6e4c31169ce13f40c7f5329d4",
+      "bytes": 1253
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/packages/common/src/validators/questions/index.ts",
+      "sha256": "4ef73f27053887f2d29c884fec0a053f059a6934d13b86de0fae306859be44b9",
+      "bytes": 713
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/packages/common/src/validators/quizz.ts",
+      "sha256": "5d5135a91c619772ccec72ecd2954bd1e906b57e4cf4c9b163c2c1e74ab8c3f6",
+      "bytes": 4498
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/platform-audio-assets.ts",
+      "sha256": "46abe931b60bcfd2973474a733421c545bddfa0dda61cfa5515057113cfcd326",
+      "bytes": 2334
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/platform-audio-base.ts",
+      "sha256": "ed1cf416eb4facbf5d52461d04cecfa4e7fe8696f96e0786dde2b4c4b2428342",
+      "bytes": 1766
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/sound-packs.ts",
+      "sha256": "8290a0e36db79b2b24aefc0c1314a2cc8dd6b13725890e4957b7d1ebbb9cc7cd",
+      "bytes": 7450
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/platform-audio-defaults.ts",
+      "sha256": "9d7e7eac27fd6623faa3c5a0086b48e991855d5d94a6b5ac32e41a20aefc46da",
+      "bytes": 4870
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/max.js",
+      "sha256": "8f81a7b2a5f8704ea1b4e8f83d36659856fdf3d122b2bd16fe1b5c47c97b6ffa",
+      "bytes": 55
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/nil.js",
+      "sha256": "a6f8ac293df0b75af2946e5190d8f00336b826bb1340b96d669a09beb8885ff8",
+      "bytes": 55
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/regex.js",
+      "sha256": "774bc4bc767a58458dfdd252430d96b71b3d380ac241b50df6cb757aaa1b4783",
+      "bytes": 171
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/validate.js",
+      "sha256": "78ba6a91a3c2d219e3a6980d7704c0998e8152cabcaece0f5a04989025d0e60c",
+      "bytes": 142
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/parse.js",
+      "sha256": "a383f50a691c05533a40bbb4a87f718daa050abbc96debc9715efdc74d8538b4",
+      "bytes": 612
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/stringify.js",
+      "sha256": "bb592b599f2b00be6ca9fb2ac2fb7350abf3a6e6e274201cf6865c8c15e52b6a",
+      "bytes": 1093
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/rng.js",
+      "sha256": "69d169609cd3f16d85b120b1d88e247216a59c7c5a27b321290c0604627db5c3",
+      "bytes": 110
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/v1.js",
+      "sha256": "d9b4e9be4baa72c35dcabe41be85dec482db18592278f5acc96b38d277be1e5d",
+      "bytes": 2776
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/v1ToV6.js",
+      "sha256": "f0a2d19ee0d4398607808fcfc3eebeb1ea7af08a0c17d71d42fc612f97241a3f",
+      "bytes": 842
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/md5.js",
+      "sha256": "9e143aad0b68e277fa3552a6f783052320bcd5d61d1d8c45fc64aac10113279c",
+      "bytes": 305
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/v35.js",
+      "sha256": "ce090c2ea41db958cff64383cdcd09de21b577d33a57fa281cad1dde2c87b02d",
+      "bytes": 1503
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/v3.js",
+      "sha256": "3b65ad31501886af057e13aeec03afedc54f1f85cc8d332b0eb89800b11fbce4",
+      "bytes": 259
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/v4.js",
+      "sha256": "eb4b917bb2bfcb3e723fedf3c5d0256b83578a9285e85ebf4c60caa953aa3d39",
+      "bytes": 926
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/sha1.js",
+      "sha256": "445563946f94669cb7efb10fbfa6d24b825d466ee99faad3e58d939f3ee46c5e",
+      "bytes": 308
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/v5.js",
+      "sha256": "daaf09616ea3b145ccd6a1dfea190b65d546267a9916c5741e026d4290c61ae9",
+      "bytes": 262
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/v6.js",
+      "sha256": "32f4c875353e043cb8d790f2d63d46e7b23d592fa3d5d09ace6afcff1dd44e03",
+      "bytes": 630
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/v6ToV1.js",
+      "sha256": "78475a282beaea6e8c45e5f2586134929be2e21728f159fb8559df06d7288475",
+      "bytes": 842
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/v7.js",
+      "sha256": "3076cc79dd38200d1090d80bff1d3590729a66ace6578b510cf775b6b9cd0227",
+      "bytes": 2144
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/version.js",
+      "sha256": "5a43d6eb8496806fd5e152f92edda603dbb1f77108045edcf034f22c9e320ce8",
+      "bytes": 208
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist-node/index.js",
+      "sha256": "65e9fae8f22278e6c9ac5b016dbe1ead01b8014f66ce08a807741885d4bf01f1",
+      "bytes": 636
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/phone-roster.ts",
+      "sha256": "87c1aa3e253c0a482ef9e6891ddf66614d08f09f977ed54bfa9541e230eb6a3e",
+      "bytes": 7506
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/quiz-extras.ts",
+      "sha256": "cf4ed001dc19fda7dc12d419173e10e1efc184e90e61c49cc1e745eb5939788c",
+      "bytes": 9374
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/game-poster.ts",
+      "sha256": "0e8595760d0688e02dd623b044cf03883075d33936e9832e87f56aa09c2cf73c",
+      "bytes": 1019
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-library/application-composition-pin.ts",
+      "sha256": "c135638291bde6cff9eb02822b050b331d148a4ee4efbd2d4c12207570ce75ed",
+      "bytes": 5891
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/cinematic-overlays.ts",
+      "sha256": "3799f40fd3fb9d5ca22bafdc3a71e93da4b144c6a60e3c6107497d5eab6e30a8",
+      "bytes": 10293
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/tadazz-appearance.ts",
+      "sha256": "b26441b3469825b21d0b2f516e5d2433bf8543a996dcd2302f023074a0269fba",
+      "bytes": 3479
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/studio-timeline-schema.ts",
+      "sha256": "cf4483edea54ff8d9c103ab651221c0b5da3d00716064cadb1a41272561b8d9e",
+      "bytes": 30524
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/bundle.ts",
+      "sha256": "f94d0a9c5ad4634d99bab4c3b865d0c6e1663e6fb4b2ec825474a89b6ffd76be",
+      "bytes": 1022
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/authored-question-values.ts",
+      "sha256": "70bcce3238b23c53ae8f6f46f17e0f2c14a1dc6bce0fc368e89978f7439ec482",
+      "bytes": 758
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/audio-catalog.ts",
+      "sha256": "397b9f0fe263ac9b0376ba8cab03b7d01efc6712c7975f689eede0ae3b9670c8",
+      "bytes": 2913
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/sequence.ts",
+      "sha256": "014a3dc96ce2c7561d8002578eb2fcd2f1d73c0b109692deea53c07c30eb347c",
+      "bytes": 4706
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/media-library-catalog.json",
+      "sha256": "3207b7c34880187260cf2f939d6acb99a4e4016e247418851616ab22e8faa70d",
+      "bytes": 47637
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/media-library-catalog.ts",
+      "sha256": "982644a833c58a4c360174da84df8cf9523f78f49561b17285df36abd5ba784d",
+      "bytes": 3158
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/product-branding.ts",
+      "sha256": "f6a8447cd41a2d81b5d25968455dea9ad119b10dfa77ba38cbae87cd8110fad9",
+      "bytes": 258
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/platform-audio.ts",
+      "sha256": "789d42432774d82d5c1bf9ad017630add8504e0c585ecf7a0eaa008e67b9fbff",
+      "bytes": 3263
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/resolve.ts",
+      "sha256": "0962e731557865c82dacc5945baf8fd27e0479abdcc4f1979da42d1607cd7c16",
+      "bytes": 14334
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/media.ts",
+      "sha256": "02778bb781975e4eca33b0bdd20aeb6bde94deb56b9cb24496abec811fb1f930",
+      "bytes": 3181
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/owned-media-reference.ts",
+      "sha256": "27ed60a9cc104363091336db6f0b8b0ea04cbeeec2a6f6ae3a97741b205bc16e",
+      "bytes": 729
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/audio.ts",
+      "sha256": "e4623f9c769d63d8e5168624dbf9a1d837c64da29ab10068114730592e0dc043",
+      "bytes": 11223
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/change.ts",
+      "sha256": "5504c380e4944ab75fdca00715486d1db13b5b4050789cc3a9a3d7b939be92cd",
+      "bytes": 8367
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-themes/index.ts",
+      "sha256": "a080de556ca5dd8f02ac79e527312db050a00ff437e3105ab95e60c15ddc130a",
+      "bytes": 260
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/digest.ts",
+      "sha256": "7f49ad1f3ee9eb3b13bb8064d11646a9120c32d925f396c87cc892d44df1df4d",
+      "bytes": 5232
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/card-media-references.ts",
+      "sha256": "e92b02dc282ca67be98f9605b778e26314fd72eee6fd7c0f35109c0df691fd3c",
+      "bytes": 24119
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/commands.ts",
+      "sha256": "08c06e23f6d900970de953577fd7f35be1cd3c86100ef205b0bb20bebb821d9e",
+      "bytes": 8142
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/media-completion.ts",
+      "sha256": "5e01a582075045332c90f4dc8a7d9c90a3bde3955a5b36d6d712a91f91f94ebe",
+      "bytes": 2497
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/roster-import.ts",
+      "sha256": "4991963447c91d7c8d129090bbaec7acaa01c3d9eab6a535107a290e2d49d8ef",
+      "bytes": 36492
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/questions.ts",
+      "sha256": "dcf097bcdc2bd6329ae78a0a573f01856257881828097f530ee578422fc29c4f",
+      "bytes": 5124
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/stage-look.ts",
+      "sha256": "cf86fe0f34557d711372f7b45ba9bcdad31790508f0dd6ce32d761e4c40b19fb",
+      "bytes": 1202
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/studio-migrate.ts",
+      "sha256": "f9fe7dd14460103331ca8ab46ed634a768e04a1f29f59e5c42723b7db3d28481",
+      "bytes": 5635
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/reveal.ts",
+      "sha256": "02127c9af9376025312c354e6dbea93d8079c178c95e83c1a0796c166990a683",
+      "bytes": 1572
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/result-reveal-timing.ts",
+      "sha256": "c20636f43a5baebed0e9cd9d2aee3273c746643151d6b1af54279d476ce32031",
+      "bytes": 176
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/revisions.ts",
+      "sha256": "76cb360eeaa7293348b3abff4597e30e406cf4b09835ff3704f0e59dca7197aa",
+      "bytes": 2383
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/state.ts",
+      "sha256": "a867f63167849ee012db75ba9dba802287caf2bf50b32fd0fea1291b069e37bb",
+      "bytes": 949
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-authoring-schema.ts",
+      "sha256": "c8493f042f6938d1f1b34c5faca96a21e600ad6238bea38398d286e595766456",
+      "bytes": 29450
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/simple-show-sheet.ts",
+      "sha256": "a0dfe1ce025c3baf3e2f3e92154aa4f87c80f7842595b1e7fcc59f36d506b332",
+      "bytes": 7357
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-workbook.ts",
+      "sha256": "7e860539626cfeadeeec0a02b0954e481cf06a14ea9a67a0a6deb4260ac6b20c",
+      "bytes": 98015
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/creating-worlds-show.ts",
+      "sha256": "06aa99edae27e18d105e4c1dd4254cadc05ba8a2fba8123283cf261e74c416d0",
+      "bytes": 3485
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/question-play-mode.ts",
+      "sha256": "34602143c2dcd7f2c1b4c7c182a7b36a2b2cd43ebfae76004cc95d5c3586b793",
+      "bytes": 467
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/media-selection.ts",
+      "sha256": "7d4855d2e44fe83f8fc3f401b1610f03c3938372d7d28bedf631d480d607bcc0",
+      "bytes": 1021
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/billing/contracts.ts",
+      "sha256": "c0b16aa1469e73aadc93856306b086e94d98a52d7289c070320d02c3ede76ac5",
+      "bytes": 4842
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/billing/event-licence.ts",
+      "sha256": "886020e95ec7659b2416bea04e7cd7b51a91455ab3d2d1a495524e3260c0c54b",
+      "bytes": 359
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/billing/index.ts",
+      "sha256": "8017dc68361f853cbedc691243f13a3b25d79533c9d36ac4a10411ebd24b6869",
+      "bytes": 61
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/platform-opening.ts",
+      "sha256": "c9f82f302c953e919052d93dedb7ea1f1e2caf4fb3957b70cbd697b762cac528",
+      "bytes": 4648
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/packages/index.ts",
+      "sha256": "6e90c15cda228986114fb73c3397b5b0a3425c31b9a8b8cd3071966381a472b5",
+      "bytes": 80
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-library/application-package-preview.ts",
+      "sha256": "e9745f219188ea6ccf029f4a8d9e5fce26ab9c25c0454cee28938e212e1a3aea",
+      "bytes": 9982
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/index.ts",
+      "sha256": "956e1928a25609e933395a276c6dd6df69a6d9105572fb1ebf808d7afe01603e",
+      "bytes": 1646
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-authoring-convert.ts",
+      "sha256": "5e55161174c85e22351dc599b62496bf644e7613d7f0d9af92ea09ea7c8a2f95",
+      "bytes": 42867
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/packages/zip-detection.ts",
+      "sha256": "4b954b8c577538d11a43271afc340f1f032ad00312df8aba2f6693ec25f7756e",
+      "bytes": 1311
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/core/show-import-preflight.ts",
+      "sha256": "0f4625af230c0f958d61c4ca6046dfe1bc32ed04b47c61948265a1c2433571a1",
+      "bytes": 17979
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/server/show-themes/validate-package.ts",
+      "sha256": "1ea9806673243691dad5f7171323835d7e5c82fda5d34d96f91526f36940b070",
+      "bytes": 13170
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/server/packages/references.ts",
+      "sha256": "e823b770ab0e227242001f42671f8fac7a540521b95868d8f0d654d76cb9a53e",
+      "bytes": 2729
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/server/packages/preflight.ts",
+      "sha256": "47d0d2a8928e8753463386508306374d4784babd3ae0d8454069e1920db4b079",
+      "bytes": 5821
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/http-status-codes@2.3.0/node_modules/http-status-codes/build/cjs/legacy.js",
+      "sha256": "10eb9ee52608ce541a36e2319e871081764cccd606d7576381b3fef845e211fd",
+      "bytes": 9616
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/http-status-codes@2.3.0/node_modules/http-status-codes/build/cjs/utils.js",
+      "sha256": "476fbd50c4cf32a0dc55ef7031f9e714798a271870394ea0cb6240b1f633e7d5",
+      "bytes": 3776
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/http-status-codes@2.3.0/node_modules/http-status-codes/build/cjs/utils-functions.js",
+      "sha256": "a070809ae327ad11ef6d9c3e8782958e3a792e319a8b9186f5c095cbd94775ba",
+      "bytes": 1649
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/http-status-codes@2.3.0/node_modules/http-status-codes/build/cjs/status-codes.js",
+      "sha256": "3d5a45e45661376db3586191f0282adec547cbfc8f838d6ce792cc94b9b58981",
+      "bytes": 21607
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/http-status-codes@2.3.0/node_modules/http-status-codes/build/cjs/reason-phrases.js",
+      "sha256": "a4c0c801793baa37b2a088816f6ca00e350ffd723420d898220e3919ea09a0fa",
+      "bytes": 20642
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/http-status-codes@2.3.0/node_modules/http-status-codes/build/cjs/index.js",
+      "sha256": "75ec9d0a0dbd724a24268c75537860046f8a5860c5355bf7bfca39e5c3b25256",
+      "bytes": 2218
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/server/storage/error.ts",
+      "sha256": "22952ef1b3647771d391f79eca8f035576549c1e6594012ae17100bf878cb02b",
+      "bytes": 297
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/server/storage/recovery-state.ts",
+      "sha256": "f69e1fae1d11764a7ba4936d50afaa0d7e2077ec06418182f41fcb9f555ff0f1",
+      "bytes": 1453
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/server/storage/sidecar.ts",
+      "sha256": "63a14d81b00eea9846eecdf32822531d867164a076d49df577e18c032e5c79dd",
+      "bytes": 5203
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/server/storage/journal.ts",
+      "sha256": "dca915e064cf960f88c9e1c162329dbd90e3aa0f3cc6d321293620335c9352de",
+      "bytes": 13722
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/server/storage/service.ts",
+      "sha256": "7ea5b0868036786eec9b554bcf25aef9a3e3837329c27842f2ca57bad44e806c",
+      "bytes": 21024
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/server/packages/game-stage.ts",
+      "sha256": "e46be8ee0fdca7ef40860277c062d1db44d790cf935d12d925906e50364cb47e",
+      "bytes": 2093
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/server/packages/error.ts",
+      "sha256": "68939526c109902e94e72256ec7394fb22d0ad5c0cb8960efb441edffdf56130",
+      "bytes": 267
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/server/packages/storage-budget.ts",
+      "sha256": "daab5cae092f616f4904fa70885da5044b6e8d9a425ad93c9468a33b4851423f",
+      "bytes": 1045
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/server/packages/store.ts",
+      "sha256": "db7154373df3da4a8bc137606095b43e04698618947707ee15310d8bfb869a91",
+      "bytes": 28219
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/src/server/packages/runtime-access.ts",
+      "sha256": "3f0d209958455782ad449d10dcfc2ea45affd5b85338ef32cc8d44853d4b8519",
+      "bytes": 7963
+    }
+  ],
+  "outputs": [
+    {
+      "name": "host.js",
+      "sha256": "ce1df12e4c6ae1760140456aba3b4e629f0d60a2c92812b77b26b6c57fffd516",
+      "bytes": 835681
+    },
+    {
+      "name": "sandbox-factory.mjs",
+      "sha256": "a6e663a4a807af05ace49ef777c5cfb35e68df008298446d52067ff1951ac48f",
+      "bytes": 913184
+    }
+  ],
+  "fixtureSha256": "a135f71e0738619c8c1dc09bf589d7d608a3bdff41b0df34a379d323c4f31aff",
+  "sourceUnchanged": true
+}
