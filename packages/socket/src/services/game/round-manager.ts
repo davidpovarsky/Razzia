@@ -1424,8 +1424,9 @@ export class RoundManager {
     }
 
     const connected = this.opts.players.getAll().filter((p) => p.connected)
+    const answeredIds = this.getAnsweredPlayerIds()
     const everyoneAnswered = connected.every((player) =>
-      this.playersAnswers.some((a) => a.playerId === player.id),
+      answeredIds.has(player.id),
     )
 
     if (connected.length > 0 && everyoneAnswered) {

@@ -32,6 +32,7 @@ import {
 } from "../media-library"
 import { CompositeStorageService } from "../storage/service"
 import { CompositeStorageError } from "../storage/error"
+import { BillingError } from "../billing/errors"
 import type { StorageInjections } from "../storage/sidecar"
 import {
   readAccountPreviewSource,
@@ -669,6 +670,10 @@ export const createExtensionRoutes = (
 
       return c.body(null, StatusCodes.NO_CONTENT)
     } catch (error) {
+      if (error instanceof BillingError) {
+        return c.json({ error: error.message }, error.status)
+      }
+
       if (
         error instanceof CompositeStorageError &&
         error.statusCode === StatusCodes.NOT_FOUND

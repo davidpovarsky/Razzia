@@ -1,3 +1,4 @@
+import { checkoutRequestProvider } from "../checkout-identity"
 import { createHash, createHmac, timingSafeEqual } from "node:crypto"
 import { z } from "zod"
 import { billingPlanSchema, isEventLicence } from "../../../core/billing"
@@ -75,7 +76,11 @@ export class CreemBilling {
       id TEXT PRIMARY KEY, payload TEXT NOT NULL, processed INTEGER NOT NULL DEFAULT 0,
       attempts INTEGER NOT NULL DEFAULT 0, received_at INTEGER NOT NULL);`)
   }
-  async create(tenantId: string, request: CheckoutRequest) {
+  async create(
+    tenantId: string,
+    request: CheckoutRequest,
+    validateSourceQuiz?: () => void,
+  ) {
     const id = createHash("sha256")
       .update(`creem:${tenantId}:${request.requestId}`)
       .digest("hex")
@@ -155,10 +160,14 @@ export class CreemBilling {
     // Freeze the request before POST; retries must retain this purchase identity.
     this.db.transaction(() => {
       if (
-        this.db.sql.prepare("SELECT 1 FROM billing_intents WHERE id=?").get(id)
+        checkoutRequestProvider(this.db, tenantId, request.requestId) !==
+        undefined
       ) {
         throw new BillingError("checkoutPending")
       }
+
+      // Recheck the saved source under the same write lock as deletion.
+      validateSourceQuiz?.()
 
       this.db.sql
         .prepare(
