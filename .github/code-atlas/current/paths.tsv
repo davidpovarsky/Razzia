@@ -1,0 +1,350 @@
+path	size	category
+.dockerignore	349	משאבים ונכסים
+.env.example	753	משאבים ונכסים
+.github/CONTRIBUTING.md	2419	בנייה וכלים
+.github/ISSUE_TEMPLATE/bug_report.yml	996	בנייה וכלים
+.github/ISSUE_TEMPLATE/feature_request.yml	667	בנייה וכלים
+.github/actions/setup/action.yml	522	בנייה וכלים
+.github/banner.png	24874	בנייה וכלים
+.github/dependabot.yml	1094	בנייה וכלים
+.github/icon.svg	988	בנייה וכלים
+.github/logo.svg	6609	בנייה וכלים
+.github/previews/1.png	64862	בנייה וכלים
+.github/previews/2.png	2122812	בנייה וכלים
+.github/previews/3.png	1745817	בנייה וכלים
+.github/workflows/ci.yml	2579	בנייה וכלים
+.github/workflows/docker-release.yml	2981	בנייה וכלים
+.github/workflows/evidence-hygiene-guard.yml	3799	בנייה וכלים
+.github/workflows/tadazz-platform-ui.yml	705	בנייה וכלים
+.gitignore	578	משאבים ונכסים
+.prettierignore	168	משאבים ונכסים
+.prettierrc.json	209	משאבים ונכסים
+.vscode/extensions.json	352	משאבים ונכסים
+.vscode/settings.json	547	משאבים ונכסים
+AGENTS.md	3321	תיעוד
+CLAUDE.md	2235	תיעוד
+CODE_ATLAS.md	10833	תיעוד
+Dockerfile	888	משאבים ונכסים
+EVIDENCE_ARCHIVE.md	1229	תיעוד
+LICENSE	1062	משאבים ונכסים
+README.md	5107	תיעוד
+TADAZZ_LICENSE.md	3806	תיעוד
+compose.yml	316	בנייה וכלים
+docker/nginx.conf	1150	משאבים ונכסים
+docker/supervisord.conf	550	משאבים ונכסים
+docs/README.md	885	תיעוד
+docs/branding.md	1223	תיעוד
+docs/configuration.md	2736	תיעוד
+docs/extensions/WORKING_RULES.md	2314	תיעוד
+docs/http-api.md	9816	תיעוד
+docs/quiz.md	6890	תיעוד
+docs/reverse-proxy.md	3044	תיעוד
+docs/testing.md	4314	תיעוד
+docs/websocket-protocol.md	21306	תיעוד
+oxlint.config.ts	11606	מימוש
+package.json	1284	בנייה וכלים
+packages/common/.gitignore	12	משאבים ונכסים
+packages/common/package.json	215	בנייה וכלים
+packages/common/src/constants.ts	3901	מימוש
+packages/common/src/questions/estimation.test.ts	737	בדיקות
+packages/common/src/questions/estimation.ts	320	מימוש
+packages/common/src/questions/options.ts	447	מימוש
+packages/common/src/types/auth.ts	469	מודלים וחוזים
+packages/common/src/types/game/index.ts	2764	מודלים וחוזים
+packages/common/src/types/game/socket.ts	2971	מודלים וחוזים
+packages/common/src/types/game/status.ts	1982	מודלים וחוזים
+packages/common/src/validators/auth.ts	847	מימוש
+packages/common/src/validators/game.test.ts	825	בדיקות
+packages/common/src/validators/game.ts	986	מימוש
+packages/common/src/validators/questions/choice.ts	788	מימוש
+packages/common/src/validators/questions/estimation.ts	1253	מימוש
+packages/common/src/validators/questions/index.ts	713	מימוש
+packages/common/src/validators/quizz.test.ts	5438	בדיקות
+packages/common/src/validators/quizz.ts	3795	מימוש
+packages/common/src/validators/socket.ts	1013	מימוש
+packages/common/tsconfig.json	249	משאבים ונכסים
+packages/e2e/.gitignore	52	משאבים ונכסים
+packages/e2e/fixtures/quizz/basic.json	448	משאבים ונכסים
+packages/e2e/fixtures/quizz/reveal.json	524	משאבים ונכסים
+packages/e2e/fixtures/quizz/scoring.json	1220	משאבים ונכסים
+packages/e2e/fixtures/quizz/survey.json	260	משאבים ונכסים
+packages/e2e/package.json	276	בנייה וכלים
+packages/e2e/playwright.config.ts	1616	מימוש
+packages/e2e/tests/branding.spec.ts	1162	בדיקות
+packages/e2e/tests/editor.spec.ts	13928	בדיקות
+packages/e2e/tests/extras.spec.ts	3050	בדיקות
+packages/e2e/tests/flow.spec.ts	5431	בדיקות
+packages/e2e/tests/game.spec.ts	4833	בדיקות
+packages/e2e/tests/manager.spec.ts	1687	בדיקות
+packages/e2e/tests/media-library.spec.ts	4902	בדיקות
+packages/e2e/tests/quizz-types.spec.ts	2262	בדיקות
+packages/e2e/tests/results.spec.ts	5744	בדיקות
+packages/e2e/tests/reveal.spec.ts	2494	בדיקות
+packages/e2e/tests/settings.spec.ts	2933	בדיקות
+packages/e2e/tsconfig.json	272	משאבים ונכסים
+packages/e2e/utils/constants.ts	312	מימוש
+packages/e2e/utils/editor.ts	2691	מימוש
+packages/e2e/utils/fixtures.ts	1028	מימוש
+packages/e2e/utils/i18n.ts	940	מימוש
+packages/e2e/utils/manager.ts	1117	שירותים וליבה
+packages/e2e/utils/media.ts	1111	מימוש
+packages/e2e/utils/player.ts	1243	מימוש
+packages/e2e/utils/results.ts	515	מימוש
+packages/socket/.gitignore	17	משאבים ונכסים
+packages/socket/package.json	712	בנייה וכלים
+packages/socket/rolldown.config.js	309	מימוש
+packages/socket/src/api/api.test.ts	12005	בדיקות
+packages/socket/src/api/factory.ts	233	שירותים וליבה
+packages/socket/src/api/index.ts	584	שירותים וליבה
+packages/socket/src/api/middleware.ts	1428	שירותים וליבה
+packages/socket/src/api/routes/auth.ts	2920	שירותים וליבה
+packages/socket/src/api/routes/games.ts	3834	שירותים וליבה
+packages/socket/src/api/routes/media.ts	1222	שירותים וליבה
+packages/socket/src/api/routes/quizz.ts	1063	שירותים וליבה
+packages/socket/src/api/routes/results.ts	602	שירותים וליבה
+packages/socket/src/api/validation.ts	398	שירותים וליבה
+packages/socket/src/app.ts	3493	מימוש
+packages/socket/src/env.ts	1106	מימוש
+packages/socket/src/handlers/game.test.ts	16641	בדיקות
+packages/socket/src/handlers/game.ts	4225	מימוש
+packages/socket/src/handlers/types.ts	200	מודלים וחוזים
+packages/socket/src/index.ts	843	מימוש
+packages/socket/src/services/auth.test.ts	2344	בדיקות
+packages/socket/src/services/auth.ts	2030	שירותים וליבה
+packages/socket/src/services/config.test.ts	4401	בדיקות
+packages/socket/src/services/config.ts	6895	שירותים וליבה
+packages/socket/src/services/errors.ts	827	שירותים וליבה
+packages/socket/src/services/game/cooldown-timer.ts	1219	שירותים וליבה
+packages/socket/src/services/game/game.test.ts	19698	בדיקות
+packages/socket/src/services/game/index.ts	9913	שירותים וליבה
+packages/socket/src/services/game/player-manager.ts	3439	שירותים וליבה
+packages/socket/src/services/game/round-manager.ts	14735	שירותים וליבה
+packages/socket/src/services/io.ts	298	שירותים וליבה
+packages/socket/src/services/media.test.ts	1967	בדיקות
+packages/socket/src/services/media.ts	2985	שירותים וליבה
+packages/socket/src/services/registry.test.ts	1566	בדיקות
+packages/socket/src/services/registry.ts	4349	שירותים וליבה
+packages/socket/src/services/scoring/estimation.ts	750	שירותים וליבה
+packages/socket/src/services/scoring/index.ts	437	שירותים וליבה
+packages/socket/src/services/scoring/multi.ts	1539	שירותים וליבה
+packages/socket/src/services/scoring/round.test.ts	2915	בדיקות
+packages/socket/src/services/scoring/round.ts	1433	שירותים וליבה
+packages/socket/src/services/scoring/scoring.test.ts	2206	בדיקות
+packages/socket/src/services/scoring/single.ts	455	שירותים וליבה
+packages/socket/src/test/fake-io.ts	1440	בדיקות
+packages/socket/src/test/fixtures.ts	1135	בדיקות
+packages/socket/src/test/setup.ts	422	בדיקות
+packages/socket/src/utils/file.ts	491	מימוש
+packages/socket/src/utils/game.ts	2363	מימוש
+packages/socket/src/utils/nickname.ts	1307	מימוש
+packages/socket/src/utils/sleep.ts	209	מימוש
+packages/socket/src/utils/socket.ts	140	מימוש
+packages/socket/src/utils/utils.test.ts	2606	בדיקות
+packages/socket/tsconfig.json	272	משאבים ונכסים
+packages/web/.gitignore	263	משאבים ונכסים
+packages/web/.prettierignore	11	משאבים ונכסים
+packages/web/index.html	400	משאבים ונכסים
+packages/web/package.json	1559	בנייה וכלים
+packages/web/public/icon.svg	988	משאבים ונכסים
+packages/web/public/sounds/answersMusic.mp3	1246763	משאבים ונכסים
+packages/web/public/sounds/answersSound.mp3	28212	משאבים ונכסים
+packages/web/public/sounds/boump.mp3	5878	משאבים ונכסים
+packages/web/public/sounds/first.mp3	164093	משאבים ונכסים
+packages/web/public/sounds/results.mp3	52845	משאבים ונכסים
+packages/web/public/sounds/second.mp3	77750	משאבים ונכסים
+packages/web/public/sounds/show.mp3	7941	משאבים ונכסים
+packages/web/public/sounds/snearRoll.mp3	390765	משאבים ונכסים
+packages/web/public/sounds/three.mp3	61238	משאבים ונכסים
+packages/web/src/assets/background.png	2777381	משאבים ונכסים
+packages/web/src/assets/logo.svg	6609	משאבים ונכסים
+packages/web/src/branding.ts	2175	מימוש
+packages/web/src/components/AlertDialog.tsx	2055	מסכים וממשק
+packages/web/src/components/Background.tsx	1488	מסכים וממשק
+packages/web/src/components/Button.tsx	1065	מסכים וממשק
+packages/web/src/components/Card.tsx	437	מסכים וממשק
+packages/web/src/components/Combobox.tsx	3861	מסכים וממשק
+packages/web/src/components/ErrorPage.tsx	1284	מסכים וממשק
+packages/web/src/components/GameBackground.tsx	547	מסכים וממשק
+packages/web/src/components/GithubIcon.tsx	1012	מסכים וממשק
+packages/web/src/components/Input.tsx	541	מסכים וממשק
+packages/web/src/components/LanguageSwitcher.tsx	1449	מסכים וממשק
+packages/web/src/components/Loader.tsx	1006	מסכים וממשק
+packages/web/src/components/NotFound.tsx	936	מסכים וממשק
+packages/web/src/components/PinInput.tsx	2508	מסכים וממשק
+packages/web/src/components/QuestionMedia.tsx	992	מסכים וממשק
+packages/web/src/components/Select.tsx	2292	מסכים וממשק
+packages/web/src/components/Skeleton.tsx	482	מסכים וממשק
+packages/web/src/components/Switch.tsx	746	מסכים וממשק
+packages/web/src/components/Toaster.tsx	419	מסכים וממשק
+packages/web/src/components/ToggleGroup.tsx	1494	מסכים וממשק
+packages/web/src/components/Tooltip.tsx	865	מסכים וממשק
+packages/web/src/components/forms/FieldError.tsx	748	מסכים וממשק
+packages/web/src/components/forms/NumberField.tsx	1590	מסכים וממשק
+packages/web/src/features/game/components/AnswerButton.tsx	2213	מסכים וממשק
+packages/web/src/features/game/components/AnswerNote.tsx	600	מסכים וממשק
+packages/web/src/features/game/components/GameSettingsModal/AnswersOnly.tsx	907	מסכים וממשק
+packages/web/src/features/game/components/GameSettingsModal/AutoAdvance.tsx	1555	מסכים וממשק
+packages/web/src/features/game/components/GameSettingsModal/GeneratedUsernames.tsx	949	מסכים וממשק
+packages/web/src/features/game/components/GameSettingsModal/SettingRow.tsx	599	מסכים וממשק
+packages/web/src/features/game/components/GameSettingsModal/index.tsx	3873	מסכים וממשק
+packages/web/src/features/game/components/GameWrapper.tsx	7815	מסכים וממשק
+packages/web/src/features/game/components/PlayerConnectionStatus.tsx	1574	מסכים וממשק
+packages/web/src/features/game/components/PreparedAnswers.tsx	836	מסכים וממשק
+packages/web/src/features/game/components/QuestionDialog.tsx	2413	מסכים וממשק
+packages/web/src/features/game/components/RoomLockButton.tsx	1186	מסכים וממשק
+packages/web/src/features/game/components/icons/CricleCheck.tsx	1434	מסכים וממשק
+packages/web/src/features/game/components/icons/CricleXmark.tsx	1606	מסכים וממשק
+packages/web/src/features/game/components/icons/Fire.tsx	1357	מסכים וממשק
+packages/web/src/features/game/components/join/Reconnect.tsx	2057	מסכים וממשק
+packages/web/src/features/game/components/join/Room.tsx	1859	מסכים וממשק
+packages/web/src/features/game/components/join/Username.tsx	2800	מסכים וממשק
+packages/web/src/features/game/components/states/Answers.tsx	5556	מסכים וממשק
+packages/web/src/features/game/components/states/Leaderboard.tsx	3763	מסכים וממשק
+packages/web/src/features/game/components/states/PlayerFinished.tsx	1011	מסכים וממשק
+packages/web/src/features/game/components/states/Podium.tsx	6864	מסכים וממשק
+packages/web/src/features/game/components/states/Prepared.tsx	990	מסכים וממשק
+packages/web/src/features/game/components/states/Question.tsx	1308	מסכים וממשק
+packages/web/src/features/game/components/states/Responses.tsx	3623	מסכים וממשק
+packages/web/src/features/game/components/states/Result.tsx	1839	מסכים וממשק
+packages/web/src/features/game/components/states/Room.tsx	6152	מסכים וממשק
+packages/web/src/features/game/components/states/Start.tsx	1612	מסכים וממשק
+packages/web/src/features/game/components/states/Summary.tsx	2429	מסכים וממשק
+packages/web/src/features/game/components/states/Wait.tsx	647	מסכים וממשק
+packages/web/src/features/game/contexts/socket-context.tsx	3851	מימוש
+packages/web/src/features/game/hooks/useSocketConnection.ts	617	מימוש
+packages/web/src/features/game/queries.ts	526	מימוש
+packages/web/src/features/game/stores/manager.tsx	989	שירותים וליבה
+packages/web/src/features/game/stores/player.tsx	1163	שירותים וליבה
+packages/web/src/features/game/stores/question.tsx	398	שירותים וליבה
+packages/web/src/features/game/utils/constants.ts	2838	מימוש
+packages/web/src/features/game/utils/createStatus.ts	190	מימוש
+packages/web/src/features/game/utils/score.ts	528	מימוש
+packages/web/src/features/manager/components/ManagerPassword.tsx	1049	מסכים וממשק
+packages/web/src/features/manager/components/ResultModal/ResultModalAnswers.tsx	7396	מסכים וממשק
+packages/web/src/features/manager/components/ResultModal/ResultModalHeader.tsx	1684	מסכים וממשק
+packages/web/src/features/manager/components/ResultModal/ResultModalStats.tsx	2340	מסכים וממשק
+packages/web/src/features/manager/components/ResultModal/ResultModalTable.tsx	4010	מסכים וממשק
+packages/web/src/features/manager/components/ResultModal/index.tsx	1435	מסכים וממשק
+packages/web/src/features/manager/components/configurations/ConfigManageQuizz.tsx	5656	מסכים וממשק
+packages/web/src/features/manager/components/configurations/ConfigResults.tsx	3640	מסכים וממשק
+packages/web/src/features/manager/components/configurations/ConfigSelectQuizz.tsx	3509	מסכים וממשק
+packages/web/src/features/manager/components/configurations/ConfigTabButton.tsx	538	מסכים וממשק
+packages/web/src/features/manager/components/configurations/index.tsx	2969	מסכים וממשק
+packages/web/src/features/manager/contexts/result-modal-context.tsx	2464	שירותים וליבה
+packages/web/src/features/manager/queries.ts	1991	שירותים וליבה
+packages/web/src/features/questions/estimation/components/EstimationAnswers.tsx	4697	מסכים וממשק
+packages/web/src/features/questions/estimation/components/EstimationConfig.tsx	4136	מסכים וממשק
+packages/web/src/features/questions/estimation/components/EstimationEditor.tsx	3600	מסכים וממשק
+packages/web/src/features/questions/estimation/components/EstimationPrepared.tsx	471	מסכים וממשק
+packages/web/src/features/questions/estimation/components/EstimationResponses.tsx	3380	מסכים וממשק
+packages/web/src/features/questions/estimation/components/EstimationScale.tsx	2911	מסכים וממשק
+packages/web/src/features/questions/estimation/index.ts	1109	מימוש
+packages/web/src/features/questions/estimation/utils.ts	1399	מימוש
+packages/web/src/features/questions/index.ts	1195	מימוש
+packages/web/src/features/questions/multi/components/MultiAnswers.tsx	1979	מסכים וממשק
+packages/web/src/features/questions/multi/components/MultiConfig.tsx	180	מסכים וממשק
+packages/web/src/features/questions/multi/components/MultiPicker.tsx	1395	מסכים וממשק
+packages/web/src/features/questions/multi/index.ts	827	מימוש
+packages/web/src/features/questions/questions.test.ts	2715	בדיקות
+packages/web/src/features/questions/single/components/SingleAnswers.tsx	1037	מסכים וממשק
+packages/web/src/features/questions/single/components/SingleConfig.tsx	182	מסכים וממשק
+packages/web/src/features/questions/single/components/SinglePicker.tsx	1400	מסכים וממשק
+packages/web/src/features/questions/single/index.ts	469	מימוש
+packages/web/src/features/questions/types.ts	556	מודלים וחוזים
+packages/web/src/features/questions/utils.ts	970	מימוש
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaCard.tsx	1666	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaDeleteButton.tsx	972	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaDropOverlay.tsx	518	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaLibraryEmpty.tsx	580	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaLibraryToolbar.tsx	3667	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaRow.tsx	1428	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaThumbnail.tsx	1367	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/index.tsx	7180	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorAnswers.tsx	4820	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/BaseConfig.tsx	6388	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/CategoryField.tsx	1376	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigField.tsx	851	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigNumberInput.tsx	1920	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigSection.tsx	362	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/index.tsx	2418	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorMedia.tsx	6507	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorNote.tsx	1345	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorTitle.tsx	1406	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/index.tsx	1443	מסכים וממשק
+packages/web/src/features/quizz/components/QuizzEditorCard.tsx	3613	מסכים וממשק
+packages/web/src/features/quizz/components/QuizzEditorHeader.tsx	4153	מסכים וממשק
+packages/web/src/features/quizz/components/QuizzEditorSidebar.tsx	4252	מסכים וממשק
+packages/web/src/features/quizz/contexts/quizz-editor-context.tsx	4472	מימוש
+packages/web/src/features/quizz/hooks/useUploadMedia.ts	1465	מימוש
+packages/web/src/features/quizz/queries.ts	534	מימוש
+packages/web/src/hooks/useFullscreen.ts	766	מסכים וממשק
+packages/web/src/hooks/useOnClickOutside.ts	1416	מימוש
+packages/web/src/hooks/useScreenSize.ts	550	מסכים וממשק
+packages/web/src/i18n.ts	886	מימוש
+packages/web/src/index.css	4718	משאבים ונכסים
+packages/web/src/lib/api.ts	2125	שירותים וליבה
+packages/web/src/lib/session.test.ts	3051	בדיקות
+packages/web/src/lib/session.ts	2839	מימוש
+packages/web/src/locales/de/common.json	732	משאבים ונכסים
+packages/web/src/locales/de/errors.json	3863	משאבים ונכסים
+packages/web/src/locales/de/game.json	2072	משאבים ונכסים
+packages/web/src/locales/de/manager.json	1729	שירותים וליבה
+packages/web/src/locales/de/quizz.json	4322	משאבים ונכסים
+packages/web/src/locales/en/common.json	683	משאבים ונכסים
+packages/web/src/locales/en/errors.json	3432	משאבים ונכסים
+packages/web/src/locales/en/game.json	2121	משאבים ונכסים
+packages/web/src/locales/en/manager.json	1582	שירותים וליבה
+packages/web/src/locales/en/quizz.json	4028	משאבים ונכסים
+packages/web/src/locales/es/common.json	722	משאבים ונכסים
+packages/web/src/locales/es/errors.json	3884	משאבים ונכסים
+packages/web/src/locales/es/game.json	2103	משאבים ונכסים
+packages/web/src/locales/es/manager.json	1838	שירותים וליבה
+packages/web/src/locales/es/quizz.json	4454	משאבים ונכסים
+packages/web/src/locales/fr/common.json	726	משאבים ונכסים
+packages/web/src/locales/fr/errors.json	3837	משאבים ונכסים
+packages/web/src/locales/fr/game.json	2179	משאבים ונכסים
+packages/web/src/locales/fr/manager.json	1697	שירותים וליבה
+packages/web/src/locales/fr/quizz.json	4447	משאבים ונכסים
+packages/web/src/locales/it/common.json	711	משאבים ונכסים
+packages/web/src/locales/it/errors.json	3718	משאבים ונכסים
+packages/web/src/locales/it/game.json	2114	משאבים ונכסים
+packages/web/src/locales/it/manager.json	1711	שירותים וליבה
+packages/web/src/locales/it/quizz.json	4326	משאבים ונכסים
+packages/web/src/locales/ja/common.json	769	משאבים ונכסים
+packages/web/src/locales/ja/errors.json	4540	משאבים ונכסים
+packages/web/src/locales/ja/game.json	2310	משאבים ונכסים
+packages/web/src/locales/ja/manager.json	1885	שירותים וליבה
+packages/web/src/locales/ja/quizz.json	4637	משאבים ונכסים
+packages/web/src/locales/locales.test.ts	3657	בדיקות
+packages/web/src/locales/ranks.test.ts	1433	בדיקות
+packages/web/src/locales/tr/common.json	706	משאבים ונכסים
+packages/web/src/locales/tr/errors.json	3549	משאבים ונכסים
+packages/web/src/locales/tr/game.json	2210	משאבים ונכסים
+packages/web/src/locales/tr/manager.json	1681	שירותים וליבה
+packages/web/src/locales/tr/quizz.json	4313	משאבים ונכסים
+packages/web/src/locales/vi/common.json	783	משאבים ונכסים
+packages/web/src/locales/vi/errors.json	4198	משאבים ונכסים
+packages/web/src/locales/vi/game.json	2394	משאבים ונכסים
+packages/web/src/locales/vi/manager.json	1862	שירותים וליבה
+packages/web/src/locales/vi/quizz.json	4744	משאבים ונכסים
+packages/web/src/main.tsx	939	מימוש
+packages/web/src/pages/(auth)/index.tsx	621	מימוש
+packages/web/src/pages/(auth)/layout.tsx	562	מימוש
+packages/web/src/pages/(auth)/manager/index.tsx	1316	שירותים וליבה
+packages/web/src/pages/__root.tsx	1356	מימוש
+packages/web/src/pages/manager/config.tsx	685	שירותים וליבה
+packages/web/src/pages/manager/quizz/$quizzId.tsx	2790	שירותים וליבה
+packages/web/src/pages/manager/quizz/index.tsx	810	שירותים וליבה
+packages/web/src/pages/manager/quizz/layout.tsx	506	שירותים וליבה
+packages/web/src/pages/party/$gameId.tsx	3450	מימוש
+packages/web/src/pages/party/manager/$gameId.tsx	3647	שירותים וליבה
+packages/web/src/route.gen.ts	8197	מימוש
+packages/web/src/vite-env.d.ts	77	מימוש
+packages/web/tsconfig.app.json	768	משאבים ונכסים
+packages/web/tsconfig.json	119	משאבים ונכסים
+packages/web/tsconfig.node.json	689	משאבים ונכסים
+packages/web/vite.config.ts	3425	מימוש
+pnpm-lock.yaml	221296	בנייה וכלים
+pnpm-workspace.yaml	361	בנייה וכלים
+tsconfig.json	385	משאבים ונכסים
+vitest.config.ts	1287	מימוש

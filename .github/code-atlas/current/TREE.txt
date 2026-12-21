@@ -1,0 +1,44 @@
+# Razzia · main · 0fddd16688 · 349 tracked paths (synced 2026-12-21)
+
+.dockerignore
+.env.example
+.github/  (15)
+  .github/ISSUE_TEMPLATE/  (2)
+  .github/actions/  (1)
+    .github/actions/setup/  (1)
+  .github/previews/  (3)
+  .github/workflows/  (4)
+.gitignore
+.prettierignore
+.prettierrc.json
+.vscode/  (2)
+AGENTS.md
+CLAUDE.md
+CODE_ATLAS.md
+Dockerfile
+EVIDENCE_ARCHIVE.md
+LICENSE
+README.md
+TADAZZ_LICENSE.md
+compose.yml
+docker/  (2)
+docs/  (9)
+  docs/extensions/  (1)
+oxlint.config.ts
+package.json
+packages/  (301)
+  packages/common/  (20)
+    packages/common/src/  (17)
+  packages/e2e/  (27)
+    packages/e2e/fixtures/  (4)
+    packages/e2e/tests/  (11)
+    packages/e2e/utils/  (8)
+  packages/socket/  (51)
+    packages/socket/src/  (47)
+  packages/web/  (203)
+    packages/web/public/  (10)
+    packages/web/src/  (185)
+pnpm-lock.yaml
+pnpm-workspace.yaml
+tsconfig.json
+vitest.config.ts

@@ -1,5 +1,57 @@
 # Tadazz · מערכת משחקים
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`main`)
+
+- **מאגר:** `davidpovarsky/Razzia` · **ענף:** `main` · **בסיס מסונכרן:** `0fddd16688b2` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `349` · **תיקיות קוד:** `63`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (main)
+
+```text
+  .dockerignore
+  .env.example
+  .github/  (15)
+  .gitignore
+  .prettierignore
+  .prettierrc.json
+  .vscode/  (2)
+  AGENTS.md
+  CLAUDE.md
+  CODE_ATLAS.md
+  Dockerfile
+  EVIDENCE_ARCHIVE.md
+  LICENSE
+  README.md
+  TADAZZ_LICENSE.md
+  compose.yml
+  docker/  (2)
+  docs/  (9)
+  oxlint.config.ts
+  package.json
+  packages/  (301)
+  pnpm-lock.yaml
+  pnpm-workspace.yaml
+  tsconfig.json
+  vitest.config.ts
+```
+
+### התפלגות נתיבים (main)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| מסכים וממשק | 99 | `packages/web/src/components/AlertDialog.tsx` · `packages/web/src/components/Background.tsx` |
+| משאבים ונכסים | 73 | `.dockerignore` · `.env.example` |
+| מימוש | 57 | `oxlint.config.ts` · `packages/common/src/constants.ts` |
+| שירותים וליבה | 45 | `packages/e2e/utils/manager.ts` · `packages/socket/src/api/factory.ts` |
+| בדיקות | 31 | `packages/common/src/questions/estimation.test.ts` · `packages/common/src/validators/game.test.ts` |
+| בנייה וכלים | 23 | `.github/CONTRIBUTING.md` · `.github/ISSUE_TEMPLATE/bug_report.yml` |
+| תיעוד | 15 | `AGENTS.md` · `CLAUDE.md` |
+| מודלים וחוזים | 6 | `packages/common/src/types/auth.ts` · `packages/common/src/types/game/index.ts` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
