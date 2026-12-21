@@ -562,16 +562,27 @@ export function shouldShowLobbyPin(presentation?: {
   return presentation?.pinRequired === true || presentation?.showPin !== false
 }
 
+export const ukSharedLine = "+443331124923"
+
+// Resolve old saved public dial-ins without rewriting packages or inbound call routes.
+export function publicLobbyLine(value: string | undefined) {
+  if (!value) return value
+  const digits = value.replace(/[+ ().-]/gu, "").replace(/^00/u, "")
+  return /^(?:440?|0)3306131984$/u.test(digits) ? ukSharedLine : value
+}
+
 export function getAuthoredLobbyDialNumber(
   policy?: LobbyPresentation,
   legacy?: string,
 ): string | undefined {
   const region = policy?.phoneRegion ?? "auto"
-  const authored = policy?.dialNumber ?? legacy
+  const authored = publicLobbyLine(policy?.dialNumber ?? legacy)
 
   return region === "auto"
-    ? (authored ?? policy?.dialNumbers?.il ?? policy?.dialNumbers?.uk)
-    : (policy?.dialNumbers?.[region] ??
+    ? (authored ??
+        policy?.dialNumbers?.il ??
+        publicLobbyLine(policy?.dialNumbers?.uk))
+    : (publicLobbyLine(policy?.dialNumbers?.[region]) ??
         (authored && getLobbyPhoneRegion(authored) === region
           ? authored
           : undefined))
@@ -625,15 +636,17 @@ export function projectLobbyJoin(
   const joinMode = policy?.joinMode ?? "phone-only"
   const region = policy?.phoneRegion ?? "auto"
   const authoredLine = getAuthoredLobbyDialNumber(policy, legacy)
-  const sharedLine = joinMode === "web-only" ? undefined : shared?.(region)
-  const dialNumber = authoredLine ?? sharedLine ?? assigned?.(region)
+  const sharedLine =
+    joinMode === "web-only" ? undefined : publicLobbyLine(shared?.(region))
+  const dialNumber =
+    authoredLine ?? sharedLine ?? publicLobbyLine(assigned?.(region))
   const regionalLine = (country: "il" | "uk") =>
     getAuthoredLobbyDialNumber(
       { ...policy, joinMode, phoneRegion: country },
       legacy,
     ) ??
-    shared?.(country) ??
-    assigned?.(country)
+    publicLobbyLine(shared?.(country)) ??
+    publicLobbyLine(assigned?.(country))
   const dialNumbers =
     joinMode !== "web-only" && policy?.showBothPhoneRegions
       ? { il: regionalLine("il"), uk: regionalLine("uk") }
@@ -646,7 +659,7 @@ export function projectLobbyJoin(
     publicLines.some(
       (number) =>
         number &&
-        [sharedLine, shared?.("il"), shared?.("uk")].some(
+        [ukSharedLine, sharedLine, shared?.("il"), shared?.("uk")].some(
           (line) => line && isSameLobbyPhoneLine(number, line),
         ),
     )
