@@ -115,6 +115,7 @@ describe("public authored leaderboard metadata", () => {
           coordinator.advanceScene()
         }
         expect(coordinator.currentStep?.item.kind).toBe("closing")
+
         if (family) {
           const winnerScene = session.getStateSnapshot("manager", []).extras
             .activeSceneData
@@ -189,6 +190,7 @@ describe("public authored leaderboard metadata", () => {
       { rank: 1, displayName: "Ada", points: 90 },
       { rank: 2, displayName: "Grace", points: 60 },
     ]
+
     try {
       coordinator.start()
       coordinator.onQuestionCompleted(0)
@@ -204,5 +206,4 @@ describe("public authored leaderboard metadata", () => {
       coordinator.dispose()
     }
   })
-
 })

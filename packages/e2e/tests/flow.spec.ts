@@ -6,7 +6,12 @@ import { BASIC_QUIZZ } from "@razzia/e2e/utils/constants"
 import { readQuizz, seedQuizz } from "@razzia/e2e/utils/editor"
 import { expect, test } from "@razzia/e2e/utils/fixtures"
 import { t } from "@razzia/e2e/utils/i18n"
-import { createGame, next, startGame } from "@razzia/e2e/utils/manager"
+import {
+  createGame,
+  getHostRoomPin,
+  next,
+  startGame,
+} from "@razzia/e2e/utils/manager"
 import { answer, confirm, joinGame } from "@razzia/e2e/utils/player"
 
 /** Exercise the original automatic-completion capability explicitly; manual hosting remains available. */
@@ -281,7 +286,10 @@ test("keeps the waiting room when the manager reloads the page", async ({
   await manager.reload()
 
   await expect(manager.getByText("Alice")).toBeVisible()
-  await expect(manager.getByText(pin)).toBeVisible()
+  await expect(getHostRoomPin(manager)).toBeVisible()
+  await expect(getHostRoomPin(manager)).toHaveText(pin)
+  await expect(manager.getByTestId("room-pin")).toBeVisible()
+  await expect(manager.getByTestId("room-pin")).toHaveText(pin)
   await expect(player.getByText(t("game:waitingForPlayers"))).toBeVisible()
 
   await startGame(manager)

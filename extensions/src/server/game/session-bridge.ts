@@ -83,8 +83,12 @@ export function createSessionDelegate(
 
       const hostSocket = ctx.hostSocket()
 
-      if (!hostSocket || ctx.playerCount() === 0) {
+      if (!hostSocket) {
         return false
+      }
+
+      if (ctx.playerCount() === 0) {
+        throw new Error("errors:game.noPlayersConnected")
       }
 
       void ctx.start(hostSocket)

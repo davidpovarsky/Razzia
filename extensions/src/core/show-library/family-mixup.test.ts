@@ -98,6 +98,7 @@ describe("The Great Family Mix-Up public show", () => {
     for (const card of familyMixupRounds) {
       expect(card.answers).toHaveLength(4)
       expect([20, 25, 30]).toContain(card.timeSeconds)
+
       if (card.kind === "survey") {
         expect(card.correctAnswers).toEqual([])
         expect(card.maxPoints).toBe(0)
@@ -113,8 +114,10 @@ describe("The Great Family Mix-Up public show", () => {
     for (const [number, answer] of Object.entries(expectedAnswers)) {
       const card = familyMixupRounds[Number(number) - 1]
       expect(card.kind, card.key).toBe("quiz")
+
       if (card.kind !== "quiz")
         throw new Error(`Expected scored question ${number}`)
+
       expect(card.correctAnswers, card.key).toHaveLength(1)
       expect(card.answers[card.correctAnswers[0] - 1].text, card.key).toBe(
         answer,
@@ -140,7 +143,9 @@ describe("The Great Family Mix-Up public show", () => {
     const leaderboardPositions: number[] = []
     for (const card of cards) {
       if (card.kind === "quiz" || card.kind === "survey") answered += 1
+
       if (card.kind === "transition") introPositions.push(answered)
+
       if (card.kind === "leaderboard") leaderboardPositions.push(answered)
     }
     expect(introPositions).toEqual([0, 8, 16, 24, 32, 40])
@@ -164,8 +169,10 @@ describe("The Great Family Mix-Up public show", () => {
       const clip = cards[index - 1]
       expect(clip.key).toBe(`${key}-observe`)
       expect(clip.kind).toBe("media")
+
       if (clip.kind !== "media")
         throw new Error(`Missing observation for ${key}`)
+
       expect(clip.mediaType).toBe("video")
       expect(clip.advance).toBe("onMediaEnd")
       expect(clip.endBehavior).toBe("advanceNext")
@@ -203,7 +210,9 @@ describe("The Great Family Mix-Up public show", () => {
     expect(
       compiled.diagnostics.filter((entry) => entry.severity === "error"),
     ).toEqual([])
+
     if (!compiled.bundleDraft) throw new Error("Expected a native bundle")
+
     const questions = compiled.bundleDraft.quizz.questions
     expect(questions).toHaveLength(48)
     expect(questions[9].solutions).toEqual([1])
@@ -235,8 +244,10 @@ describe("The Great Family Mix-Up public show", () => {
       makeShow(),
       "family-bookends-test",
     )
+
     if (!compiled.bundleDraft)
       throw new Error(JSON.stringify(compiled.diagnostics))
+
     const restored = tadaShowV1Schema.parse(
       nativeBundleToAuthoredShow(compiled.bundleDraft),
     )
@@ -244,8 +255,10 @@ describe("The Great Family Mix-Up public show", () => {
       restored,
       "family-bookends-reinstalled",
     )
+
     if (!installed.bundleDraft)
       throw new Error(JSON.stringify(installed.diagnostics))
+
     const scenes = Object.values(installed.bundleDraft.extras.scenes).filter(
       (scene) => scene.kind === "opening" || scene.kind === "closing",
     )
@@ -278,8 +291,10 @@ describe("The Great Family Mix-Up public show", () => {
       makeShow(),
       "family-rounds-test",
     )
+
     if (!compiled.bundleDraft)
       throw new Error(JSON.stringify(compiled.diagnostics))
+
     const restored = tadaShowV1Schema.parse(
       nativeBundleToAuthoredShow(compiled.bundleDraft),
     )
@@ -287,8 +302,10 @@ describe("The Great Family Mix-Up public show", () => {
       restored,
       "family-rounds-reinstalled",
     )
+
     if (!installed.bundleDraft)
       throw new Error(JSON.stringify(installed.diagnostics))
+
     const scenes = Object.values(installed.bundleDraft.extras.scenes).filter(
       (scene) => scene.kind === "transition",
     )
@@ -305,10 +322,12 @@ describe("The Great Family Mix-Up public show", () => {
         thenCustom: true,
         interlude: { title: scene.title },
       })
+
       if (step.op !== "playZZWipe" || !step.interlude)
         throw new Error(
           `Expected native wipe into interlude for ${scene.title}`,
         )
+
       const html = renderToStaticMarkup(
         createElement(FamilyMixupScene, {
           scene: "interlude",
@@ -341,10 +360,14 @@ describe("The Great Family Mix-Up public show", () => {
     const urls = new Set<string>()
     for (const card of makeShow().cards) {
       if (card.kind === "media") urls.add(card.mediaUrl!)
+
       if (card.kind !== "quiz" && card.kind !== "survey") continue
+
       if (card.media) urls.add(card.media.url)
+
       for (const answer of card.answers) {
         if (!answer.imageUrl) continue
+
         urls.add(answer.imageUrl)
         expect(answer.display).toBe("both")
         expect(answer.alt).toBe(answer.text)
@@ -361,6 +384,7 @@ describe("The Great Family Mix-Up public show", () => {
       )
       const bytes = readFileSync(resolve(publicRoot, url.slice(1)))
       expect(bytes.byteLength, url).toBeGreaterThan(100)
+
       if (url.endsWith(".png")) {
         expect(bytes.subarray(0, 8).toString("hex"), url).toBe(
           "89504e470d0a1a0a",

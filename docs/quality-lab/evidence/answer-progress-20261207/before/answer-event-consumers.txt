@@ -1,0 +1,188 @@
+extensions/qa/host-command-ack-20261204/browser-check.mjs:292:                    playerAnswersCount: 1,
+extensions/qa/host-command-ack-20261204/live-flow.ts:86:        EVENTS.GAME.PLAYER_ANSWER,
+extensions/qa/host-command-ack-20261204/live-flow.ts:354:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/host-command-ack-20261204/live-flow.ts:452:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/host-command-ack-20261204/live-flow.ts:493:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/host-opening-ack-20261204/live-flow.ts:90:        EVENTS.GAME.PLAYER_ANSWER,
+extensions/qa/host-opening-ack-20261204/live-flow.ts:396:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/host-opening-ack-20261204/live-flow.ts:494:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/host-opening-ack-20261204/live-flow.ts:535:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/phase3-full-show/presentation-20261204/e7074437-widget-manifest.json:3117:      "path": "packages/common/src/validators/player-answer-scope.test.ts",
+extensions/qa/phase3-full-show/presentation-20261204/e7074437-widget-manifest.json:3447:      "path": "packages/web/src/features/game/components/player-answer-channel.test.ts",
+extensions/qa/phase3-full-show/presentation-20261204/e7074437-widget-manifest.json:3452:      "path": "packages/web/src/features/game/components/player-answer-channel.ts",
+extensions/qa/phase3-full-show/presentation-20261204/e7074437-widget-manifest.json:3457:      "path": "packages/web/src/features/game/components/player-answer-provider.tsx",
+extensions/qa/phase3-full-show/presentation-20261204/e7074437-widget-manifest.json:3462:      "path": "packages/web/src/features/game/components/player-answer-transport.test.ts",
+extensions/qa/phase3-full-show/presentation-20261204/e7074437-widget-manifest.json:3467:      "path": "packages/web/src/features/game/components/player-answer-transport.ts",
+extensions/qa/phase3-full-show/presentation-20261204/e7074437-widget-manifest.json:3762:      "path": "packages/web/src/features/game/components/use-player-answer.ts",
+extensions/qa/phase3-full-show/presentation-20261204/post-clock-74be508e/widget-manifest.json:3117:      "path": "packages/common/src/validators/player-answer-scope.test.ts",
+extensions/qa/phase3-full-show/presentation-20261204/post-clock-74be508e/widget-manifest.json:3447:      "path": "packages/web/src/features/game/components/player-answer-channel.test.ts",
+extensions/qa/phase3-full-show/presentation-20261204/post-clock-74be508e/widget-manifest.json:3452:      "path": "packages/web/src/features/game/components/player-answer-channel.ts",
+extensions/qa/phase3-full-show/presentation-20261204/post-clock-74be508e/widget-manifest.json:3457:      "path": "packages/web/src/features/game/components/player-answer-provider.tsx",
+extensions/qa/phase3-full-show/presentation-20261204/post-clock-74be508e/widget-manifest.json:3462:      "path": "packages/web/src/features/game/components/player-answer-transport.test.ts",
+extensions/qa/phase3-full-show/presentation-20261204/post-clock-74be508e/widget-manifest.json:3467:      "path": "packages/web/src/features/game/components/player-answer-transport.ts",
+extensions/qa/phase3-full-show/presentation-20261204/post-clock-74be508e/widget-manifest.json:3762:      "path": "packages/web/src/features/game/components/use-player-answer.ts",
+extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-after-2508172a/full-show-artifact.json:3117:      "path": "packages/common/src/validators/player-answer-scope.test.ts",
+extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-after-2508172a/full-show-artifact.json:3447:      "path": "packages/web/src/features/game/components/player-answer-channel.test.ts",
+extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-after-2508172a/full-show-artifact.json:3452:      "path": "packages/web/src/features/game/components/player-answer-channel.ts",
+extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-after-2508172a/full-show-artifact.json:3457:      "path": "packages/web/src/features/game/components/player-answer-provider.tsx",
+extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-after-2508172a/full-show-artifact.json:3462:      "path": "packages/web/src/features/game/components/player-answer-transport.test.ts",
+extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-after-2508172a/full-show-artifact.json:3467:      "path": "packages/web/src/features/game/components/player-answer-transport.ts",
+extensions/qa/phase3-full-show/presentation-20261204/razzia-reveal-after-2508172a/full-show-artifact.json:3762:      "path": "packages/web/src/features/game/components/use-player-answer.ts",
+extensions/qa/player-vote-scope-20261204/after-razzia-original.json:14:    "packages/web/src/features/game/components/player-answer-channel.ts": "1aa20721501ed81e6cb18da691ed240e3086d3b12a7150c4babacbb30359cc49",
+extensions/qa/player-vote-scope-20261204/after-razzia-original.json:15:    "packages/web/src/features/game/components/player-answer-transport.ts": "704bc4c68d100f5aad93d35b14b9bea127fa83f05a02d465d0aa28f1a6c537e9",
+extensions/qa/player-vote-scope-20261204/after-razzia-original.json:16:    "packages/web/src/features/game/components/use-player-answer.ts": "18fab5db72d19c1456c373c4a4028eb29a45df0d6d76f113fe584f2f5b5f2505",
+extensions/qa/player-vote-scope-20261204/after-razzia-original.json:17:    "packages/web/src/features/game/components/player-answer-provider.tsx": "7c5d1e8bad635586c15a60141f2c1979fd95d1d3225da4ea7fa4daa531aada57",
+extensions/qa/player-vote-scope-20261204/after-tadazz-classic.json:14:    "packages/web/src/features/game/components/player-answer-channel.ts": "1aa20721501ed81e6cb18da691ed240e3086d3b12a7150c4babacbb30359cc49",
+extensions/qa/player-vote-scope-20261204/after-tadazz-classic.json:15:    "packages/web/src/features/game/components/player-answer-transport.ts": "704bc4c68d100f5aad93d35b14b9bea127fa83f05a02d465d0aa28f1a6c537e9",
+extensions/qa/player-vote-scope-20261204/after-tadazz-classic.json:16:    "packages/web/src/features/game/components/use-player-answer.ts": "18fab5db72d19c1456c373c4a4028eb29a45df0d6d76f113fe584f2f5b5f2505",
+extensions/qa/player-vote-scope-20261204/after-tadazz-classic.json:17:    "packages/web/src/features/game/components/player-answer-provider.tsx": "7c5d1e8bad635586c15a60141f2c1979fd95d1d3225da4ea7fa4daa531aada57",
+extensions/qa/player-vote-scope-20261204/checks.json:13:      "packages/common/src/validators/player-answer-scope.test.ts",
+extensions/qa/player-vote-scope-20261204/checks.json:14:      "packages/web/src/features/game/components/player-answer-channel.test.ts",
+extensions/qa/player-vote-scope-20261204/checks.json:15:      "packages/web/src/features/game/components/player-answer-transport.test.ts",
+extensions/qa/player-vote-scope-20261204/checks.json:16:      "packages/socket/src/services/game/player-answer-scope.test.ts",
+extensions/qa/player-vote-scope-20261204/checks.json:50:      "packages/common/src/validators/player-answer-scope.test.ts",
+extensions/qa/player-vote-scope-20261204/checks.json:53:      "packages/socket/src/services/game/player-answer-scope.test.ts",
+extensions/qa/player-vote-scope-20261204/checks.json:56:      "packages/web/src/features/game/components/player-answer-channel.ts",
+extensions/qa/player-vote-scope-20261204/checks.json:57:      "packages/web/src/features/game/components/player-answer-transport.ts",
+extensions/qa/player-vote-scope-20261204/checks.json:58:      "packages/web/src/features/game/components/player-answer-channel.test.ts",
+extensions/qa/player-vote-scope-20261204/checks.json:59:      "packages/web/src/features/game/components/player-answer-transport.test.ts",
+extensions/qa/player-vote-scope-20261204/checks.json:60:      "packages/web/src/features/game/components/use-player-answer.ts",
+extensions/qa/player-vote-scope-20261204/checks.json:61:      "packages/web/src/features/game/components/player-answer-provider.tsx",
+extensions/qa/player-vote-scope-20261204/live-flow.ts:122:        EVENTS.GAME.PLAYER_ANSWER,
+extensions/qa/player-vote-scope-20261204/live-flow.ts:554:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/player-vote-scope-20261204/live-flow.ts:615:    "packages/web/src/features/game/components/player-answer-channel.ts",
+extensions/qa/player-vote-scope-20261204/live-flow.ts:616:    "packages/web/src/features/game/components/player-answer-transport.ts",
+extensions/qa/player-vote-scope-20261204/live-flow.ts:617:    "packages/web/src/features/game/components/use-player-answer.ts",
+extensions/qa/player-vote-scope-20261204/live-flow.ts:618:    "packages/web/src/features/game/components/player-answer-provider.tsx",
+extensions/qa/player-vote-scope-20261204/run-checks.py:7: "focused-tests": ["node","extensions/node_modules/vitest/vitest.mjs","run","--config","vitest.config.ts","--maxWorkers","2","packages/common/src/validators/player-answer-scope.test.ts","packages/web/src/features/game/components/player-answer-channel.test.ts","packages/web/src/features/game/components/player-answer-transport.test.ts","packages/socket/src/services/game/player-answer-scope.test.ts","packages/socket/src/services/game/theme-vote-completion.test.ts","packages/socket/src/services/game/game.test.ts","packages/socket/src/handlers/end-answer-timer.test.ts"],
+extensions/qa/player-vote-scope-20261204/run-checks.py:10: "authored-lint": ["node_modules/.bin/oxlint","packages/common/src/validators/socket.ts","packages/common/src/validators/player-answer-scope.test.ts","packages/socket/src/handlers/game.ts","packages/socket/src/services/game/index.ts","packages/socket/src/services/game/player-answer-scope.test.ts","packages/web/src/features/game/components/states/Answers.tsx","packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx","packages/web/src/features/game/components/player-answer-channel.ts","packages/web/src/features/game/components/player-answer-transport.ts","packages/web/src/features/game/components/player-answer-channel.test.ts","packages/web/src/features/game/components/player-answer-transport.test.ts","packages/web/src/features/game/components/use-player-answer.ts","packages/web/src/features/game/components/player-answer-provider.tsx","packages/web/src/features/game/components/GameWrapper.tsx"],
+extensions/qa/player-vote-scope-20261204/source-end.json:3:  "packages/common/src/validators/player-answer-scope.test.ts": "98001994537342fb7953c810e77554f93223d936089db79eb8d9c17247d6830a",
+extensions/qa/player-vote-scope-20261204/source-end.json:6:  "packages/socket/src/services/game/player-answer-scope.test.ts": "792bdae65b096baccfc6314d4e8a43e29d385752b003c0c987607fac5c471426",
+extensions/qa/player-vote-scope-20261204/source-end.json:9:  "packages/web/src/features/game/components/player-answer-channel.ts": "1aa20721501ed81e6cb18da691ed240e3086d3b12a7150c4babacbb30359cc49",
+extensions/qa/player-vote-scope-20261204/source-end.json:10:  "packages/web/src/features/game/components/player-answer-transport.ts": "704bc4c68d100f5aad93d35b14b9bea127fa83f05a02d465d0aa28f1a6c537e9",
+extensions/qa/player-vote-scope-20261204/source-end.json:11:  "packages/web/src/features/game/components/player-answer-channel.test.ts": "2052dbce913e35378d5fa102a8e31027ab9731a0e74faee30cde04fcf1190bdf",
+extensions/qa/player-vote-scope-20261204/source-end.json:12:  "packages/web/src/features/game/components/player-answer-transport.test.ts": "748040618880a9119be32b4cc950f72eb077ab54fc7f816130010a05991b2d2c",
+extensions/qa/player-vote-scope-20261204/source-end.json:13:  "packages/web/src/features/game/components/use-player-answer.ts": "18fab5db72d19c1456c373c4a4028eb29a45df0d6d76f113fe584f2f5b5f2505",
+extensions/qa/player-vote-scope-20261204/source-end.json:14:  "packages/web/src/features/game/components/player-answer-provider.tsx": "7c5d1e8bad635586c15a60141f2c1979fd95d1d3225da4ea7fa4daa531aada57",
+extensions/qa/player-vote-scope-20261204/source-start.json:3:  "packages/common/src/validators/player-answer-scope.test.ts": "98001994537342fb7953c810e77554f93223d936089db79eb8d9c17247d6830a",
+extensions/qa/player-vote-scope-20261204/source-start.json:6:  "packages/socket/src/services/game/player-answer-scope.test.ts": "792bdae65b096baccfc6314d4e8a43e29d385752b003c0c987607fac5c471426",
+extensions/qa/player-vote-scope-20261204/source-start.json:9:  "packages/web/src/features/game/components/player-answer-channel.ts": "1aa20721501ed81e6cb18da691ed240e3086d3b12a7150c4babacbb30359cc49",
+extensions/qa/player-vote-scope-20261204/source-start.json:10:  "packages/web/src/features/game/components/player-answer-transport.ts": "704bc4c68d100f5aad93d35b14b9bea127fa83f05a02d465d0aa28f1a6c537e9",
+extensions/qa/player-vote-scope-20261204/source-start.json:11:  "packages/web/src/features/game/components/player-answer-channel.test.ts": "2052dbce913e35378d5fa102a8e31027ab9731a0e74faee30cde04fcf1190bdf",
+extensions/qa/player-vote-scope-20261204/source-start.json:12:  "packages/web/src/features/game/components/player-answer-transport.test.ts": "748040618880a9119be32b4cc950f72eb077ab54fc7f816130010a05991b2d2c",
+extensions/qa/player-vote-scope-20261204/source-start.json:13:  "packages/web/src/features/game/components/use-player-answer.ts": "18fab5db72d19c1456c373c4a4028eb29a45df0d6d76f113fe584f2f5b5f2505",
+extensions/qa/player-vote-scope-20261204/source-start.json:14:  "packages/web/src/features/game/components/player-answer-provider.tsx": "7c5d1e8bad635586c15a60141f2c1979fd95d1d3225da4ea7fa4daa531aada57",
+extensions/qa/player-vote-scope-20261204/verification.json:7:    "packages/common/src/validators/player-answer-scope.test.ts": "98001994537342fb7953c810e77554f93223d936089db79eb8d9c17247d6830a",
+extensions/qa/player-vote-scope-20261204/verification.json:10:    "packages/socket/src/services/game/player-answer-scope.test.ts": "792bdae65b096baccfc6314d4e8a43e29d385752b003c0c987607fac5c471426",
+extensions/qa/player-vote-scope-20261204/verification.json:13:    "packages/web/src/features/game/components/player-answer-channel.ts": "1aa20721501ed81e6cb18da691ed240e3086d3b12a7150c4babacbb30359cc49",
+extensions/qa/player-vote-scope-20261204/verification.json:14:    "packages/web/src/features/game/components/player-answer-transport.ts": "704bc4c68d100f5aad93d35b14b9bea127fa83f05a02d465d0aa28f1a6c537e9",
+extensions/qa/player-vote-scope-20261204/verification.json:15:    "packages/web/src/features/game/components/player-answer-channel.test.ts": "2052dbce913e35378d5fa102a8e31027ab9731a0e74faee30cde04fcf1190bdf",
+extensions/qa/player-vote-scope-20261204/verification.json:16:    "packages/web/src/features/game/components/player-answer-transport.test.ts": "748040618880a9119be32b4cc950f72eb077ab54fc7f816130010a05991b2d2c",
+extensions/qa/player-vote-scope-20261204/verification.json:17:    "packages/web/src/features/game/components/use-player-answer.ts": "18fab5db72d19c1456c373c4a4028eb29a45df0d6d76f113fe584f2f5b5f2505",
+extensions/qa/player-vote-scope-20261204/verification.json:18:    "packages/web/src/features/game/components/player-answer-provider.tsx": "7c5d1e8bad635586c15a60141f2c1979fd95d1d3225da4ea7fa4daa531aada57",
+extensions/qa/wave7-host-command-20261204/browser-check.mjs:292:                    playerAnswersCount: 1,
+extensions/qa/wave7-host-opening-20261204/live-flow.ts:90:        EVENTS.GAME.PLAYER_ANSWER,
+extensions/qa/wave7-host-opening-20261204/live-flow.ts:421:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/wave7-host-opening-20261204/live-flow.ts:519:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/wave7-host-opening-20261204/live-flow.ts:709:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/wave8-integration-20261204/source-inputs.json:30:  "packages/common/src/validators/player-answer-scope.test.ts": "98001994537342fb7953c810e77554f93223d936089db79eb8d9c17247d6830a",
+extensions/qa/wave8-integration-20261204/source-inputs.json:34:  "packages/socket/src/services/game/player-answer-scope.test.ts": "792bdae65b096baccfc6314d4e8a43e29d385752b003c0c987607fac5c471426",
+extensions/qa/wave8-integration-20261204/source-inputs.json:36:  "packages/web/src/features/game/components/player-answer-channel.test.ts": "2052dbce913e35378d5fa102a8e31027ab9731a0e74faee30cde04fcf1190bdf",
+extensions/qa/wave8-integration-20261204/source-inputs.json:37:  "packages/web/src/features/game/components/player-answer-channel.ts": "1aa20721501ed81e6cb18da691ed240e3086d3b12a7150c4babacbb30359cc49",
+extensions/qa/wave8-integration-20261204/source-inputs.json:38:  "packages/web/src/features/game/components/player-answer-provider.tsx": "7c5d1e8bad635586c15a60141f2c1979fd95d1d3225da4ea7fa4daa531aada57",
+extensions/qa/wave8-integration-20261204/source-inputs.json:39:  "packages/web/src/features/game/components/player-answer-transport.test.ts": "748040618880a9119be32b4cc950f72eb077ab54fc7f816130010a05991b2d2c",
+extensions/qa/wave8-integration-20261204/source-inputs.json:40:  "packages/web/src/features/game/components/player-answer-transport.ts": "704bc4c68d100f5aad93d35b14b9bea127fa83f05a02d465d0aa28f1a6c537e9",
+extensions/qa/wave8-integration-20261204/source-inputs.json:48:  "packages/web/src/features/game/components/use-player-answer.ts": "18fab5db72d19c1456c373c4a4028eb29a45df0d6d76f113fe584f2f5b5f2505",
+extensions/src/core/reveal.ts:53:  playerAnswersCount: number
+extensions/src/presentation/history-helper.ts:12:  playerAnswersCount: number
+extensions/src/presentation/history-helper.ts:17:  playerAnswers?: PlayerAnswerSummary[]
+extensions/src/presentation/history-helper.ts:38:    playerAnswersCount: rawCount,
+extensions/src/presentation/history-helper.ts:39:    playerAnswers: rawPlayerAnswers,
+extensions/src/presentation/history-helper.ts:58:  let playerAnswersCount = 0
+extensions/src/presentation/history-helper.ts:61:    playerAnswersCount = rawCount
+extensions/src/presentation/history-helper.ts:63:    playerAnswersCount = rawPlayerAnswers.length
+extensions/src/presentation/history-helper.ts:83:  const playerAnswers = Array.isArray(rawPlayerAnswers)
+extensions/src/presentation/history-helper.ts:91:    playerAnswersCount,
+extensions/src/presentation/history-helper.ts:96:    playerAnswers,
+extensions/src/presentation/presentation.test.ts:408:      expect(empty?.playerAnswersCount).toBe(0)
+extensions/src/presentation/presentation.test.ts:412:    it("formats raw backend QuestionResult (question, type, playerAnswers array)", () => {
+extensions/src/presentation/presentation.test.ts:418:        playerAnswers: [
+extensions/src/presentation/presentation.test.ts:431:      expect(formatted?.playerAnswersCount).toBe(3)
+extensions/src/presentation/presentation.test.ts:440:      expect(formatted?.playerAnswers).toHaveLength(3)
+extensions/src/presentation/presentation.test.ts:443:    it("formats HistorySummaryItem contract (questionText, questionType, playerAnswersCount)", () => {
+extensions/src/presentation/presentation.test.ts:448:        playerAnswersCount: 8,
+extensions/src/presentation/presentation.test.ts:457:      expect(formatted?.playerAnswersCount).toBe(8)
+extensions/src/server/game/answer-recap.ts:134:      const answeredPlayers = (hist.playerAnswers ?? []).filter(
+extensions/src/server/game/answer-recap.ts:138:        typeof hist.playerAnswersCount === "number"
+extensions/src/server/game/answer-recap.ts:139:          ? hist.playerAnswersCount
+extensions/src/server/game/score-ledger.ts:77:      const playerAnswer = entry.answers.find(
+extensions/src/server/game/score-ledger.ts:82:        if (!playerAnswer) {
+extensions/src/server/game/score-ledger.ts:86:        return scoring ? scoring(entry.question, playerAnswer.answerIds) : 0
+extensions/src/server/game/score-ledger.ts:89:      const points = Math.round((playerAnswer?.points ?? 0) * scoreMultiplier)
+extensions/src/server/game/score-ledger.ts:92:        !isCorrect && playerAnswer ? (entry.question.penalty ?? 0) : 0
+extensions/src/server/real-telephony-e2e.test.ts:33:      playerAnswersCount: number
+extensions/src/server/real-telephony-e2e.test.ts:34:      playerAnswers: Array<{
+extensions/src/server/real-telephony-e2e.test.ts:946:        (internalGame?.round.questionsHistory?.[0]?.playerAnswers?.length ??
+extensions/src/server/real-telephony-e2e.test.ts:950:      `Timeout waiting for 100 answers; got active=${internalGame?.round.playersAnswers.length}, history=${internalGame?.round.questionsHistory?.[0]?.playerAnswers?.length}`,
+extensions/src/server/real-telephony-e2e.test.ts:957:      internalGame?.round.questionsHistory?.[0]?.playerAnswers
+extensions/src/server/real-telephony-e2e.test.ts:994:      internalGame?.round.questionsHistory?.[0]?.playerAnswers?.length ||
+extensions/src/site/tests/browser/site.spec.ts:779:          playerAnswers: [
+packages/common/src/constants.ts:13:    PLAYER_ANSWER: "game:playerAnswer",
+packages/common/src/types/game/index.ts:125:  playerAnswers: PlayerAnswerRecord[]
+packages/common/src/types/game/index.ts:126:  playerAnswersCount?: number
+packages/common/src/types/game/socket.ts:68:  [EVENTS.GAME.PLAYER_ANSWER]: (_count: number) => void
+packages/e2e/utils/extension-manager.ts:73:      if (event === EVENTS.GAME.PLAYER_ANSWER && typeof value === "number") {
+packages/e2e/utils/extension-manager.ts:192:            row.name === EVENTS.GAME.PLAYER_ANSWER && row.data.count === count,
+packages/socket/src/services/game/audience-delivery.test.ts:227:  manager.socket.on(EVENTS.GAME.PLAYER_ANSWER, (value) =>
+packages/socket/src/services/game/game.test.ts:563:    expect(getResultById(meta.id).questions[0].playerAnswers).toEqual([
+packages/socket/src/services/game/round-manager.ts:593:    for (const pa of historyItem.playerAnswers) {
+packages/socket/src/services/game/round-manager.ts:726:      playerAnswersCount: 0,
+packages/socket/src/services/game/round-manager.ts:727:      playerAnswers: this.opts.players.getAll().map((player) => ({
+packages/socket/src/services/game/round-manager.ts:993:      playerAnswersCount: this.playersAnswers.length,
+packages/socket/src/services/game/round-manager.ts:994:      playerAnswers: players.map((player) => {
+packages/socket/src/services/game/round-manager.ts:1085:      const playerAnswer = this.playersAnswers.find(
+packages/socket/src/services/game/round-manager.ts:1089:        playerAnswer && scoring
+packages/socket/src/services/game/round-manager.ts:1090:          ? scoring(this.question, playerAnswer.answerIds)
+packages/socket/src/services/game/round-manager.ts:1092:      const earned = Math.round((playerAnswer?.points ?? 0) * multiplier)
+packages/socket/src/services/game/round-manager.ts:1095:        !correct && playerAnswer ? (this.question.penalty ?? 0) : 0
+packages/socket/src/services/game/round-manager.ts:1338:      .emit(EVENTS.GAME.PLAYER_ANSWER, this.playersAnswers.length)
+packages/socket/src/services/scoring/round.ts:25:    const playerAnswer = answers.find((a) => a.playerId === player.id)
+packages/socket/src/services/scoring/round.ts:28:      if (!playerAnswer) {
+packages/socket/src/services/scoring/round.ts:34:      return scoring(question, playerAnswer.answerIds)
+packages/socket/src/services/scoring/round.ts:37:    const points = Math.round((playerAnswer?.points ?? 0) * scoreMultiplier)
+packages/socket/src/services/scoring/round.ts:39:    const penalty = !isCorrect && playerAnswer ? (question.penalty ?? 0) : 0
+packages/web/src/features/game/components/GameWrapper.tsx:1:import { PlayerAnswerProvider } from "./player-answer-provider"
+packages/web/src/features/game/components/HistoryDialog.tsx:96:                      count: historyItem.playerAnswersCount,
+packages/web/src/features/game/components/player-answer-channel.test.ts:9:} from "./player-answer-channel"
+packages/web/src/features/game/components/player-answer-channel.ts:69:export function playerAnswerScopeKey(scope: PlayerAnswerScope | null) {
+packages/web/src/features/game/components/player-answer-channel.ts:152:      const nextKey = playerAnswerScopeKey(next)
+packages/web/src/features/game/components/player-answer-channel.ts:180:        scopeKey !== playerAnswerScopeKey(expectedScope) ||
+packages/web/src/features/game/components/player-answer-provider.tsx:14:} from "./player-answer-channel"
+packages/web/src/features/game/components/player-answer-provider.tsx:15:import { createPlayerAnswerTransport } from "./player-answer-transport"
+packages/web/src/features/game/components/player-answer-transport.test.ts:8:import { ANSWER_ACK_TIMEOUT_MS } from "./player-answer-channel"
+packages/web/src/features/game/components/player-answer-transport.test.ts:9:import { createPlayerAnswerTransport } from "./player-answer-transport"
+packages/web/src/features/game/components/player-answer-transport.ts:11:} from "./player-answer-channel"
+packages/web/src/features/game/components/states/Answers.tsx:26:import { usePlayerAnswer } from "../use-player-answer"
+packages/web/src/features/game/components/states/Answers.tsx:184:  useEvent(EVENTS.GAME.PLAYER_ANSWER, (count) => {
+packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx:106:import { usePlayerAnswer } from "../use-player-answer"
+packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx:1413:  const playerAnswersOnly = Boolean(
+packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx:1428:    isPlayer && isMobilePhone && isPopupMedia && !playerAnswersOnly
+packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx:1458:    !playerAnswersOnly &&
+packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx:1751:            {playerAnswersOnly && scene.kind === "voting" && (
+packages/web/src/features/game/components/use-player-answer.ts:13:} from "./player-answer-channel"
+packages/web/src/features/game/components/use-player-answer.ts:14:import { PlayerAnswerOwnerContext } from "./player-answer-provider"
+packages/web/src/features/game/components/use-player-answer.ts:15:import { createPlayerAnswerTransport } from "./player-answer-transport"
+packages/web/src/features/manager/components/ResultModal/ResultModalAnswers.tsx:73:  const values = questionResult.playerAnswers.flatMap(
+packages/web/src/features/manager/components/ResultModal/ResultModalAnswers.tsx:127:      count: questionResult.playerAnswers.filter((pa) =>
+packages/web/src/features/manager/components/ResultModal/ResultModalTable.tsx:16:  playerAnswer: PlayerAnswerRecord
+packages/web/src/features/manager/components/ResultModal/ResultModalTable.tsx:19:const ResultModalTableRow = ({ playerAnswer }: RowProps) => {
+packages/web/src/features/manager/components/ResultModal/ResultModalTable.tsx:23:  const { playerName, answerIds, correct, points } = playerAnswer
+packages/web/src/features/manager/components/ResultModal/ResultModalTable.tsx:103:        {questionResult.playerAnswers.map((playerAnswer, i) => (
+packages/web/src/features/manager/components/ResultModal/ResultModalTable.tsx:104:          <ResultModalTableRow key={i} playerAnswer={playerAnswer} />
+packages/web/src/features/manager/contexts/result-modal-context.tsx:40:  const answeredCount = questionResult.playerAnswers.filter(
+packages/web/src/features/manager/contexts/result-modal-context.tsx:44:  const correctCount = questionResult.playerAnswers.filter(
+packages/web/src/features/manager/contexts/result-modal-context.tsx:55:        questionResult.playerAnswers.filter((pa) => pa.answerIds?.includes(ai))
+scripts/qa/socket_load.mjs:729:      assert.equal(question.playerAnswersCount, count / 2)
+scripts/qa/socket_load.mjs:730:      assert.equal(question.playerAnswers.length, count / 2)
+scripts/qa/socket_load.mjs:732:        new Set(question.playerAnswers.map((a) => a.playerName)).size,
+scripts/qa/socket_load.mjs:736:        const answer = question.playerAnswers.find(

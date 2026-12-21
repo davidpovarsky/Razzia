@@ -279,5 +279,6 @@ function CatalogueContent() {
 
 export function StudioNextCatalogue() {
   const { catalogueOpen } = useStudioNextUi()
+
   return catalogueOpen ? <CatalogueContent /> : null
 }

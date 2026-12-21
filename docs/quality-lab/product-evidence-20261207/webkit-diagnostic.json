@@ -1,0 +1,208 @@
+[
+  {
+    "ms": 116,
+    "k": "request",
+    "v": {
+      "url": "http://127.0.0.1:39521/?view=preview&game=the-big-12",
+      "failure": null
+    }
+  },
+  {
+    "ms": 138,
+    "k": "response",
+    "v": {
+      "url": "http://127.0.0.1:39521/?view=preview&game=the-big-12",
+      "status": 200
+    }
+  },
+  {
+    "ms": 240,
+    "k": "request",
+    "v": {
+      "url": "http://127.0.0.1:39521/assets/game-preview-covers-DTtWp0qd.js",
+      "failure": null
+    }
+  },
+  {
+    "ms": 253,
+    "k": "request",
+    "v": {
+      "url": "http://127.0.0.1:39521/assets/game-preview-surface-C2uJisRb.js",
+      "failure": null
+    }
+  },
+  {
+    "ms": 276,
+    "k": "requestfinished",
+    "v": {
+      "url": "http://127.0.0.1:39521/?view=preview&game=the-big-12",
+      "failure": null
+    }
+  },
+  {
+    "ms": 851,
+    "k": "response",
+    "v": {
+      "url": "http://127.0.0.1:39521/assets/game-preview-covers-DTtWp0qd.js",
+      "status": 200
+    }
+  },
+  {
+    "ms": 852,
+    "k": "requestfinished",
+    "v": {
+      "url": "http://127.0.0.1:39521/assets/game-preview-covers-DTtWp0qd.js",
+      "failure": null
+    }
+  },
+  {
+    "ms": 873,
+    "k": "response",
+    "v": {
+      "url": "http://127.0.0.1:39521/assets/game-preview-surface-C2uJisRb.js",
+      "status": 200
+    }
+  },
+  {
+    "ms": 874,
+    "k": "requestfinished",
+    "v": {
+      "url": "http://127.0.0.1:39521/assets/game-preview-surface-C2uJisRb.js",
+      "failure": null
+    }
+  },
+  {
+    "ms": 3527,
+    "k": "navigate",
+    "v": {}
+  },
+  {
+    "ms": 3538,
+    "k": "console",
+    "v": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "ms": 8615,
+    "k": "request",
+    "v": {
+      "url": "http://127.0.0.1:39521/api/extensions/preview/public/the-big-12",
+      "failure": null
+    }
+  },
+  {
+    "ms": 8651,
+    "k": "request",
+    "v": {
+      "url": "http://127.0.0.1:39521/tadazz-show/catalogue-previews/the-big-12.webp",
+      "failure": null
+    }
+  },
+  {
+    "ms": 8686,
+    "k": "response",
+    "v": {
+      "url": "http://127.0.0.1:39521/tadazz-show/catalogue-previews/the-big-12.webp",
+      "status": 200
+    }
+  },
+  {
+    "ms": 8689,
+    "k": "requestfinished",
+    "v": {
+      "url": "http://127.0.0.1:39521/tadazz-show/catalogue-previews/the-big-12.webp",
+      "failure": null
+    }
+  },
+  {
+    "ms": 9120,
+    "k": "response",
+    "v": {
+      "url": "http://127.0.0.1:39521/api/extensions/preview/public/the-big-12",
+      "status": 200
+    }
+  },
+  {
+    "ms": 9126,
+    "k": "requestfinished",
+    "v": {
+      "url": "http://127.0.0.1:39521/api/extensions/preview/public/the-big-12",
+      "failure": null
+    }
+  },
+  {
+    "ms": 11983,
+    "k": "request",
+    "v": {
+      "url": "http://127.0.0.1:39521/api/extensions/preview/public-runtime/21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e/renderer.mjs",
+      "failure": null
+    }
+  },
+  {
+    "ms": 11984,
+    "k": "request",
+    "v": {
+      "url": "http://127.0.0.1:39521/api/extensions/preview/public-runtime/fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6/renderer.css",
+      "failure": null
+    }
+  },
+  {
+    "ms": 12151,
+    "k": "response",
+    "v": {
+      "url": "http://127.0.0.1:39521/api/extensions/preview/public-runtime/21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e/renderer.mjs",
+      "status": 200
+    }
+  },
+  {
+    "ms": 12310,
+    "k": "response",
+    "v": {
+      "url": "http://127.0.0.1:39521/api/extensions/preview/public-runtime/fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6/renderer.css",
+      "status": 200
+    }
+  },
+  {
+    "ms": 12522,
+    "k": "requestfinished",
+    "v": {
+      "url": "http://127.0.0.1:39521/api/extensions/preview/public-runtime/21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e/renderer.mjs",
+      "failure": null
+    }
+  },
+  {
+    "ms": 12555,
+    "k": "requestfinished",
+    "v": {
+      "url": "http://127.0.0.1:39521/api/extensions/preview/public-runtime/fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6/renderer.css",
+      "failure": null
+    }
+  },
+  {
+    "ms": 20423,
+    "k": "ready",
+    "v": {}
+  },
+  {
+    "ms": 20771,
+    "k": "status",
+    "v": []
+  },
+  {
+    "ms": 20857,
+    "k": "stage",
+    "v": [
+      {
+        "html": "",
+        "shadow": "<div class=\"font-display\" style=\"width: 100%; height: 100%; position: relative; overflow: hidden;\"><div data-preview-locale=\"en\" data-preview-theme=\"the-big-12\" data-preview-theme-slot=\"opening\" data-theme-inheritance=\"inherited\" data-preview-engine=\"tadazz-classic-stage\" data-preview-reduced-motion=\"false\" style=\"background: rgb(72, 42, 84); --show-theme-background: #482a54; --show-theme-foreground: #fff9ef; --show-theme-accent: #f8da79; --show-theme-font: &quot;Rubik Variable&quot;, sans-serif; --show-theme-night: #482a54; --show-theme-purple: #d84276; --show-theme-violet: #d84276; --show-theme-pink: #fff5e8; --show-theme-blue: #fff5e8; --show-theme-royal: #d84276; --show-theme-lime: #f8da79; --show-theme-gold: #f8da79; --show-theme-cream: #fff9ef; --show-theme-ink: #482a54; width: 100%; height: 100%; position: relative; color: rgb(255, 249, 239);\"><div data-native-application-preview=\"true\" data-preview-ready=\"true\" data-preview-chapter-index=\"0\" data-preview-phase=\"opening\" style=\"background: rgb(72, 42, 84); --show-theme-background: #482a54; --show-theme-foreground: #fff9ef; --show-theme-accent: #f8da79; --show-theme-font: &quot;Rubik Variable&quot;, sans-serif; --show-theme-night: #482a54; --show-theme-purple: #d84276; --show-theme-violet: #d84276; --show-theme-pink: #fff5e8; --show-theme-blue: #fff5e8; --show-theme-royal: #d84276; --show-theme-lime: #f8da79; --show-theme-gold: #f8da79; --show-theme-cream: #fff9ef; --show-theme-ink: #482a54; width: 100%; height: 100%; visibility: visible;\"><div style=\"width: 100%; height: 100%; display: flex; flex-direction: column;\"><div style=\"position: relative; flex: 1 1 0%; min-height: 0px; min-width: 0px;\"><div class=\"tz-viewport tzv4-viewport\" data-testid=\"tadazz-stage-viewport\"><div class=\"tzv4-stage stage-show\" data-theme-palette=\"the-big-12\" data-theme-inheritance=\"inherited\" data-theme-slot=\"opening\" data-v4-scene=\"idle\" data-stage-mode=\"custom\" data-question-key=\"\" data-reduced-motion=\"true\" data-scene-paused=\"fals"
+      }
+    ]
+  },
+  {
+    "ms": 23724,
+    "k": "request",
+    "v": {
+      "url": "http://127.0.0.1:39521/api/extensions/preview/public/the-big-12",
+      "failure": null
+    }
+  }
+]

@@ -82,6 +82,112 @@ describe("extracted game/extension boundary", () => {
     })
   })
 
+  it("reconciles missing identities and scores with the same state as a full projection", () => {
+    const reference = rosterFixture()
+    const reconciled = rosterFixture()
+
+    for (const fixture of [reference, reconciled]) {
+      fixture.roster.seed([
+        {
+          rosterPlayerId: "registration",
+          displayName: "Registered Alice",
+          phoneE164: "+447700900001",
+          tableNumber: 3,
+        },
+      ])
+      required(fixture.roster.get("registration")).clientId = "alice"
+      fixture.roster.clientIndex.set("alice", "registration")
+      fixture.players.push({
+        ...fixture.players[0],
+        id: "duplicate-socket",
+        username: "Later duplicate",
+        points: 99,
+        connected: false,
+      })
+    }
+
+    const state = (roster: GameRoster) =>
+      ["alice", "bob"].map((clientId) => {
+        const entry = required(
+          roster.get(required(roster.clientIndex.get(clientId))),
+        )
+
+        return {
+          clientId: entry.clientId,
+          displayName: entry.displayName,
+          points: entry.points,
+          status: entry.status,
+          phoneE164: entry.phoneE164,
+          tableNumber: entry.tableNumber,
+          preRegistered: entry.preRegistered,
+        }
+      })
+    const first = reference.roster.snapshot("game", false, new Set())
+
+    reconciled.roster.reconcilePresence()
+    expect(state(reconciled.roster)).toEqual(state(reference.roster))
+    expect(reconciled.roster.get("registration")).toMatchObject({
+      points: 99,
+      status: "disconnected",
+      phoneE164: "+447700900001",
+      tableNumber: 3,
+    })
+    expect(
+      first.players.find((player) => player.clientId === "alice"),
+    ).toMatchObject({
+      points: 42,
+      status: "connected",
+    })
+    const bobId = required(reconciled.roster.clientIndex.get("bob"))
+    const bobBefore = { ...required(reconciled.roster.get(bobId)) }
+
+    expect(bobBefore).toMatchObject({
+      clientId: "bob",
+      points: 42,
+      status: "disconnected",
+      preRegistered: false,
+    })
+    for (const fixture of [reference, reconciled]) {
+      fixture.players.pop()
+      fixture.players[0].id = "replacement-socket"
+      fixture.players[0].points = 84
+      fixture.players[0].connected = false
+    }
+
+    reference.roster.snapshot("game", false, new Set(["replacement-socket"]))
+    reconciled.roster.reconcilePresence()
+    expect(state(reconciled.roster)).toEqual(state(reference.roster))
+    expect(reconciled.roster.get("registration")).toMatchObject({
+      points: 84,
+      status: "disconnected",
+    })
+    expect(reconciled.roster.clientIndex.get("alice")).toBe("registration")
+    expect(reconciled.roster.clientIndex.get("bob")).toBe(bobId)
+    expect(reconciled.roster.get(bobId)).toEqual(bobBefore)
+    expect(reconciled.roster.entries.size).toBe(2)
+    expect(reconciled.roster.phoneIndex.get("+447700900001")).toBe(
+      "registration",
+    )
+    const replay = reconciled.roster.snapshot(
+      "game",
+      false,
+      new Set(["replacement-socket"]),
+    )
+
+    expect(replay).toMatchObject({
+      registeredTotal: 2,
+      connectedNow: 0,
+      disconnectedNow: 2,
+    })
+    expect(
+      replay.players.find((player) => player.clientId === "alice"),
+    ).toMatchObject({
+      rosterPlayerId: "registration",
+      points: 84,
+      answeredCurrentQuestion: true,
+    })
+  })
+
   it("changes the phone index on edits and delegates live renames to the game", () => {
     const { roster, renamed } = rosterFixture()
     const initial = roster.upsert({

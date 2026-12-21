@@ -72,34 +72,46 @@ const mime = {
 }
 const server = createServer(async (req, res) => {
   const u = new URL(req.url ?? "/", "http://localhost")
+
   if (u.pathname === "/") {
     res.writeHead(200, { "content-type": "text/html" })
     res.end(
       '<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fixture.css"></head><body style="margin:0;background:#111"><div id="root" style="width:100vw;height:100vh;position:relative"></div><script type="module" src="/fixture.mjs"></script></body></html>',
     )
+
     return
   }
+
   if (u.pathname === "/fixture.mjs") {
     res.writeHead(200, { "content-type": "text/javascript" })
     res.end(js)
+
     return
   }
+
   if (u.pathname === "/fixture.css") {
     res.writeHead(200, { "content-type": "text/css" })
     res.end(css)
+
     return
   }
+
   if (u.pathname === "/favicon.ico") {
     res.writeHead(204)
     res.end()
+
     return
   }
+
   const f = path.resolve(publicRoot, decodeURIComponent(u.pathname).slice(1))
+
   if (!f.startsWith(publicRoot + path.sep)) {
     res.writeHead(403)
     res.end()
+
     return
   }
+
   try {
     res.writeHead(200, {
       "content-type": mime[path.extname(f)] ?? "application/octet-stream",
@@ -113,6 +125,7 @@ const server = createServer(async (req, res) => {
 })
 await new Promise((r) => server.listen(0, "127.0.0.1", r))
 let browser, failure
+
 try {
   browser = await (engine === "webkit" ? webkit : chromium).launch(
     engine === "webkit"
@@ -140,6 +153,7 @@ try {
       }),
     )
     let timeout
+
     try {
       return await Promise.race([
         page.evaluate(
@@ -183,6 +197,7 @@ try {
   })
   const initial = await sample()
   observations.push({ test: "reduced-motion initial", initial })
+
   if (baseline) {
     assert(
       initial.correct.length > 0,
@@ -249,8 +264,11 @@ try {
         await call("seek", 1500)
         const middle = await sample()
         hidden(middle)
-        if (!reduced)
+
+        if (!reduced) {
           assert.deepEqual(middle.percentages, ["10%", "5%", "30%", "5%"])
+        }
+
         await call("seek", 2999)
         hidden(await sample())
         await call("seek", 3000)
@@ -409,6 +427,7 @@ try {
   await browser?.close()
   await new Promise((r) => server.close(r))
 }
+
 const receipt = {
   at: new Date().toISOString(),
   status: failure ? "failed" : "passed",
@@ -430,4 +449,7 @@ await writeFile(
   JSON.stringify(receipt, null, 2),
 )
 console.log(JSON.stringify(receipt))
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

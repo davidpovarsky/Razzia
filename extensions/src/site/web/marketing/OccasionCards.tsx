@@ -7,6 +7,7 @@ import { featuredOccasions, occasionCoverGame } from "./occasion-cover"
 
 export function OccasionCards() {
   const t = useSiteText()
+
   return (
     <section className="section">
       <div className="wrap">
@@ -21,7 +22,10 @@ export function OccasionCards() {
         <div className="featured-grid occasion-cards">
           {featuredOccasions.map((occasion) => {
             const game = occasionCoverGame(occasion, galleryCatalogue)
-            if (!game) return null
+
+            if (!game) {
+              return null
+            }
 
             return (
               <article key={occasion.id} className="catalogue-card-layout">

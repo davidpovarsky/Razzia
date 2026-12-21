@@ -97,10 +97,15 @@ describe("reconciled branch seating directory", () => {
     expect(room.getLobbyPresentation()).toEqual(expected)
     room.setLobbyPresentation({ joinMode: "web-only" })
     expect(room.getLobbyPresentation()).toEqual({ joinMode: "web-only" })
-    expect(new ExtensionGameSession("next-room", saved).getLobbyPresentation()).toEqual(expected)
+    expect(
+      new ExtensionGameSession("next-room", saved).getLobbyPresentation(),
+    ).toEqual(expected)
 
     saved.defaults.lobby = { ...extras.defaults.lobby, playerDisplay: "hidden" }
-    expect(new ExtensionGameSession("private-room", saved).getLobbyPresentation().playerDisplay).toBe("hidden")
+    expect(
+      new ExtensionGameSession("private-room", saved).getLobbyPresentation()
+        .playerDisplay,
+    ).toBe("hidden")
   })
 
   it("shows the selected shared line and mandatory PIN on a live phone lobby", () => {
@@ -273,12 +278,18 @@ describe("reconciled branch seating directory", () => {
     expect(withMode("hidden")).not.toHaveProperty("roster")
     const connected = withMode("connected")
     expect(connected.playerDisplay).toBe("connected")
-    expect(connected.roster?.filter((person) => person.connected)).toHaveLength(1)
+    expect(connected.roster?.filter((person) => person.connected)).toHaveLength(
+      1,
+    )
     const admittedGuest = { ...entry("Guest", 3), preRegistered: false }
-    const connectedLive = buildFullShowDirectory(extras, [alice, bob, admittedGuest], {
-      presentation: { joinMode: "both", playerDisplay: "connected" },
-      getAssignedDialNumber: () => undefined,
-    })
+    const connectedLive = buildFullShowDirectory(
+      extras,
+      [alice, bob, admittedGuest],
+      {
+        presentation: { joinMode: "both", playerDisplay: "connected" },
+        getAssignedDialNumber: () => undefined,
+      },
+    )
     expect(connectedLive.roster?.map((person) => person.label)).toEqual([
       "Alice",
       "Guest",
@@ -554,12 +565,14 @@ describe("reconciled branch seating directory", () => {
   })
 })
 
-
 it("overrides the legacy Chani-shaped UK phone-only false flag without changing its saved settings", () => {
   const extras = fixture(25, false)
   extras.scenes = {}
   extras.defaults.lobby = {
-    joinMode: "phone-only", phoneRegion: "uk", showPin: false, playerDisplay: "registered",
+    joinMode: "phone-only",
+    phoneRegion: "uk",
+    showPin: false,
+    playerDisplay: "registered",
     showRoster: true,
   }
   const before = JSON.stringify(extras)
@@ -567,10 +580,19 @@ it("overrides the legacy Chani-shaped UK phone-only false flag without changing 
   const live = buildFullShowDirectory(extras, [], {
     presentation: session.getLobbyPresentation(),
     getAssignedDialNumber: () => undefined,
-    getSharedDialNumber: (region) => region === "uk" ? "+442079460000" : "+972795550000",
+    getSharedDialNumber: (region) =>
+      region === "uk" ? "+442079460000" : "+972795550000",
   })
-  expect(live).toMatchObject({ joinMode: "phone-only", dialNumber: "+442079460000", showPin: true, pinRequired: true })
-  expect(buildLobbyDirectory(extras, () => live)).toMatchObject({ showPin: true, pinRequired: true })
+  expect(live).toMatchObject({
+    joinMode: "phone-only",
+    dialNumber: "+442079460000",
+    showPin: true,
+    pinRequired: true,
+  })
+  expect(buildLobbyDirectory(extras, () => live)).toMatchObject({
+    showPin: true,
+    pinRequired: true,
+  })
   expect(session.getLobbyPresentation().showPin).toBe(false)
   expect(JSON.stringify(extras)).toBe(before)
   expect(JSON.stringify(live)).not.toContain("+972795550000")

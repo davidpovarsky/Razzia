@@ -1,6 +1,15 @@
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import { ChevronDown, Pause, Pencil, Play, Square, Volume2, VolumeX, X } from "lucide-react"
+import {
+  ChevronDown,
+  Pause,
+  Pencil,
+  Play,
+  Square,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react"
 import NativeButton from "@razzia/web/components/Button"
 import {
   mediaLibraryMetadataSchema,

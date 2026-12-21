@@ -49,8 +49,15 @@ function makeFamilyMixupTheme(extended = false) {
     "ברירת מחדל",
   ]
   const celebration = [
-    "Celebration", "Fête", "Feier", "Celebración", "Celebrazione",
-    "お祝い", "Kutlama", "Ăn mừng", "חגיגי",
+    "Celebration",
+    "Fête",
+    "Feier",
+    "Celebración",
+    "Celebrazione",
+    "お祝い",
+    "Kutlama",
+    "Ăn mừng",
+    "חגיגי",
   ]
   const silent = [
     "Silent",
@@ -71,7 +78,9 @@ function makeFamilyMixupTheme(extended = false) {
           [theme.nameKey]: names[index],
           [theme.descriptionKey]: descriptions[index],
           "extensions:themes.default": defaults[index],
-          ...(extended ? { "familyMixup:celebration": celebration[index] } : {}),
+          ...(extended
+            ? { "familyMixup:celebration": celebration[index] }
+            : {}),
           "extensions:themes.silent": silent[index],
         },
       ]),
@@ -137,7 +146,13 @@ function makeFamilyMixupTheme(extended = false) {
           : {}),
       },
     ]
-    if (extended && (slotId === "leaderboard" || slotId === "closing" || slotId === "interlude")) {
+
+    if (
+      extended &&
+      (slotId === "leaderboard" ||
+        slotId === "closing" ||
+        slotId === "interlude")
+    ) {
       slot.variants.push({
         ...slot.variants[0],
         id: `family-mixup.${slotId}.celebration`,
@@ -162,9 +177,11 @@ function makeFamilyMixupTheme(extended = false) {
   for (const cue of Object.values(theme.choreographyCues)) {
     cue.variantId = cue.variantId.replace(/^tadazz-classic\./u, "family-mixup.")
   }
+
   return showThemeDefinitionSchema.parse(theme)
 }
 
 // Keep the exact previously published manifest and add a distinct revision.
 export const familyMixupTheme = makeFamilyMixupTheme()
+
 export const familyMixupThemeV1_1 = makeFamilyMixupTheme(true)

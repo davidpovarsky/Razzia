@@ -86,13 +86,17 @@ it("keeps explicit seating opt-in and all public representatives without inferri
   }
 })
 
-
 it("accepts only authorized public display flags, never contact values", () => {
   const projected = readPublicLobbyDirectory({
     playerDisplay: "connected",
     animateConnections: true,
     roster: [
-      { id: "registered", label: "Player", connected: true, phoneE164: "PRIVATE" },
+      {
+        id: "registered",
+        label: "Player",
+        connected: true,
+        phoneE164: "PRIVATE",
+      },
     ],
     privateContacts: ["PRIVATE"],
   })
@@ -104,17 +108,29 @@ it("accepts only authorized public display flags, never contact values", () => {
   })
   expect(JSON.stringify(projected)).not.toContain("PRIVATE")
   expect(
-    readPublicLobbyDirectory({ playerDisplay: "expose-all", animateConnections: "true" }),
+    readPublicLobbyDirectory({
+      playerDisplay: "expose-all",
+      animateConnections: "true",
+    }),
   ).toEqual({})
 })
 
-
 it("retains the server shared-PIN requirement through a stale false presentation preference", () => {
-  expect(readPublicLobbyDirectory({
-    joinMode: "phone-only", dialNumber: "+442079460000", pinRequired: true, showPin: false,
-    token: "PRIVATE",
-  })).toEqual({
-    joinMode: "phone-only", dialNumber: "+442079460000", pinRequired: true, showPin: true,
+  expect(
+    readPublicLobbyDirectory({
+      joinMode: "phone-only",
+      dialNumber: "+442079460000",
+      pinRequired: true,
+      showPin: false,
+      token: "PRIVATE",
+    }),
+  ).toEqual({
+    joinMode: "phone-only",
+    dialNumber: "+442079460000",
+    pinRequired: true,
+    showPin: true,
   })
-  expect(readPublicLobbyDirectory({ showPin: false, pinRequired: "true" })).toEqual({ showPin: false })
+  expect(
+    readPublicLobbyDirectory({ showPin: false, pinRequired: "true" }),
+  ).toEqual({ showPin: false })
 })

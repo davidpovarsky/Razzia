@@ -69,7 +69,14 @@ describe("preview runtime delivery", () => {
     const headers = { "x-tadazz-client": "synthetic-test" }
     const request = vi.fn<typeof fetch>().mockResolvedValueOnce(valid())
     await expect(
-      readRuntimeArtifact(file, signal(), "managed-client", undefined, request, headers),
+      readRuntimeArtifact(
+        file,
+        signal(),
+        "managed-client",
+        undefined,
+        request,
+        headers,
+      ),
     ).resolves.toEqual(content.buffer)
     expect(request.mock.calls[0]?.[0]).toBe(
       "/api/client-access/preview/runtime/" + file.sha256 + "/" + file.name,
@@ -78,10 +85,16 @@ describe("preview runtime delivery", () => {
     for (const status of [401, 403, 404, 503]) {
       request.mockReset().mockResolvedValueOnce(new Response(null, { status }))
       await expect(
-        readRuntimeArtifact(file, signal(), "managed-client", undefined, request, headers),
+        readRuntimeArtifact(
+          file,
+          signal(),
+          "managed-client",
+          undefined,
+          request,
+          headers,
+        ),
       ).rejects.toThrow()
       expect(request).toHaveBeenCalledTimes(1)
     }
   })
-
 })

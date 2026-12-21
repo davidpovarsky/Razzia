@@ -10,6 +10,7 @@ const nativeRAF = window.requestAnimationFrame.bind(window)
 let rafRequests = 0
 window.requestAnimationFrame = (callback) => {
   rafRequests++
+
   return nativeRAF(callback)
 }
 let serial = 0
@@ -114,17 +115,20 @@ Object.assign(window, {
       serial++
       render()
       await settle()
+
       return sample()
     },
     async patch(next: any) {
       config = { ...config, ...next }
       render()
       await settle()
+
       return sample()
     },
     async unmount() {
       flushSync(() => root.render(null))
       await settle()
+
       return sample()
     },
     sample,

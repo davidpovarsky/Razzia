@@ -87,10 +87,14 @@ function NumberField({
   useEffect(() => setDraft(String(value)), [value])
   const commit = () => {
     const next = Number(draft)
-    if (draft.trim() && Number.isFinite(next) && next >= min && next <= max)
+
+    if (draft.trim() && Number.isFinite(next) && next >= min && next <= max) {
       onCommit(next)
-    else setDraft(String(value))
+    } else {
+      setDraft(String(value))
+    }
   }
+
   return (
     <Input
       type="number"
@@ -103,7 +107,9 @@ function NumberField({
       onChange={(e) => setDraft(e.target.value)}
       onBlur={commit}
       onKeyDown={(e) => {
-        if (e.key === "Enter") e.currentTarget.blur()
+        if (e.key === "Enter") {
+          e.currentTarget.blur()
+        }
       }}
     />
   )
@@ -136,12 +142,13 @@ export function EditableElementsPanel({
   const [images, setImages] = useState<ImageChoice[]>([])
   useEffect(() => {
     const controller = new AbortController()
-    if (!readOnly)
+
+    if (!readOnly) {
       void siteRequest<{ media: ImageChoice[] }>("/api/media", {
         signal: controller.signal,
       })
         .then((result) => {
-          if (!controller.signal.aborted && Array.isArray(result.media))
+          if (!controller.signal.aborted && Array.isArray(result.media)) {
             setImages(
               result.media
                 .filter(
@@ -153,10 +160,14 @@ export function EditableElementsPanel({
                 )
                 .slice(0, 2048),
             )
+          }
         })
         .catch(() => undefined)
+    }
+
     return () => controller.abort()
   }, [document.id, readOnly])
+
   if (
     !base ||
     ![
@@ -164,36 +175,48 @@ export function EditableElementsPanel({
       "tadazz-original-stage",
       "razzia-native-stage",
     ].includes(base.rendererId)
-  )
+  ) {
     return null
+  }
+
   const current = elements.find((item) => item.id === selected) ?? elements[0]
   const builtin = base.assets.filter((item) => item.kind === "image")
   const label = (item: { label: { en: string; he?: string } }) =>
     (he && item.label.he) || item.label.en
   const effectLabel = (id: string) => themeElementEffectLabel(id, he, current)
   const apply = (next: readonly ThemeEditableElement[]) => {
-    if (readOnly) return false
+    if (readOnly) {
+      return false
+    }
+
     try {
       const policy = resolveEditableElementPolicy(base, next)
       edit({ type: "editable-elements", value: policy })
       setError(false)
+
       return true
     } catch {
       setError(true)
+
       return false
     }
   }
   const update = (patch: Partial<ThemeEditableElement>) => {
-    if (current)
+    if (current) {
       apply(
         elements.map((item) =>
           item.id === current.id ? { ...item, ...patch } : item,
         ),
       )
+    }
   }
   const add = () => {
-    if (!builtin.length || elements.length >= 64 || readOnly) return
+    if (!builtin.length || elements.length >= 64 || readOnly) {
+      return
+    }
+
     const id = "theme:decoration-" + crypto.randomUUID()
+
     if (
       apply([
         ...elements,
@@ -213,8 +236,9 @@ export function EditableElementsPanel({
           },
         }),
       ])
-    )
+    ) {
       setSelected(id)
+    }
   }
   const native = defaultEditableElements(base).find(
     (item) => item.id === current?.id,
@@ -234,16 +258,32 @@ export function EditableElementsPanel({
     current?.customEffects?.find((item) => item.id === effectId) ??
     current?.customEffects?.[0]
   const toggleProperty = (property: Property, checked: boolean) => {
-    if (!current) return
-    const next = new Set(current.properties)
-    if (checked) next.add(property)
-    else next.delete(property)
-    if (property === "effect" && !checked) next.delete("effectDurationMs")
-    if (property === "effectDurationMs" && checked) next.add("effect")
-    if (!next.size) {
-      update({ locked: true })
+    if (!current) {
       return
     }
+
+    const next = new Set(current.properties)
+
+    if (checked) {
+      next.add(property)
+    } else {
+      next.delete(property)
+    }
+
+    if (property === "effect" && !checked) {
+      next.delete("effectDurationMs")
+    }
+
+    if (property === "effectDurationMs" && checked) {
+      next.add("effect")
+    }
+
+    if (!next.size) {
+      update({ locked: true })
+
+      return
+    }
+
     update({
       properties: [...next],
       effects: next.has("effect")
@@ -252,23 +292,38 @@ export function EditableElementsPanel({
     })
   }
   const toggleEffect = (id: string, checked: boolean) => {
-    if (!current) return
+    if (!current) {
+      return
+    }
+
     const options = new Set(current.effects ?? [])
-    if (checked) options.add(id)
-    else options.delete(id)
-    if (!options.size) options.add("none")
+
+    if (checked) {
+      options.add(id)
+    } else {
+      options.delete(id)
+    }
+
+    if (!options.size) {
+      options.add("none")
+    }
+
     update({ effects: [...options] })
   }
   const updateCustom = (patch: Partial<CustomThemeEffect>) => {
-    if (current && custom)
+    if (current && custom) {
       update({
         customEffects: current.customEffects?.map((item) =>
           item.id === custom.id ? { ...item, ...patch } : item,
         ),
       })
+    }
   }
   const addCustom = () => {
-    if (!current || (current.customEffects?.length ?? 0) >= 16) return
+    if (!current || (current.customEffects?.length ?? 0) >= 16) {
+      return
+    }
+
     const id = "custom-" + crypto.randomUUID()
     const effect = customThemeEffectSchema.parse({
       id,
@@ -279,6 +334,7 @@ export function EditableElementsPanel({
       from: { opacity: 0, scale: 0.7, x: 0, y: 12, rotation: 0 },
       to: {},
     })
+
     if (
       apply(
         elements.map((item) =>
@@ -294,11 +350,15 @@ export function EditableElementsPanel({
             : item,
         ),
       )
-    )
+    ) {
       setEffectId(id)
+    }
   }
   const removeCustom = () => {
-    if (!current || !custom) return
+    if (!current || !custom) {
+      return
+    }
+
     const effects = (current.effects ?? []).filter((id) => id !== custom.id)
     update({
       customEffects: current.customEffects?.filter(
@@ -315,11 +375,13 @@ export function EditableElementsPanel({
     setEffectId("")
   }
   const updatePlacement = (patch: Partial<Placement>) => {
-    if (current?.placement)
+    if (current?.placement) {
       update({ placement: { ...current.placement, ...patch } })
+    }
   }
   const propertyLabel = (property: Property) =>
     propertyNames[property][he ? 0 : 1]
+
   return (
     <section
       className="theme-builder-properties"
@@ -365,8 +427,9 @@ export function EditableElementsPanel({
             maxLength={120}
             disabled={readOnly}
             onChange={(e) => {
-              if (e.target.value.trim())
+              if (e.target.value.trim()) {
                 update({ label: { ...current.label, en: e.target.value } })
+              }
             }}
           />
           <Input
@@ -476,7 +539,10 @@ export function EditableElementsPanel({
                         const next = e.target.checked
                           ? [...old, slot]
                           : old.filter((item) => item !== slot)
-                        if (next.length) updatePlacement({ slots: next })
+
+                        if (next.length) {
+                          updatePlacement({ slots: next })
+                        }
                       }}
                     />{" "}
                     {slot}
@@ -500,7 +566,10 @@ export function EditableElementsPanel({
                         const next = e.target.checked
                           ? [...old, role]
                           : old.filter((item) => item !== role)
-                        if (next.length) updatePlacement({ roles: next })
+
+                        if (next.length) {
+                          updatePlacement({ roles: next })
+                        }
                       }}
                     />{" "}
                     {role}
@@ -522,8 +591,11 @@ export function EditableElementsPanel({
                 variant="destructive"
                 disabled={readOnly}
                 onClick={() => {
-                  if (apply(elements.filter((item) => item.id !== current.id)))
+                  if (
+                    apply(elements.filter((item) => item.id !== current.id))
+                  ) {
                     setSelected("")
+                  }
                 }}
               >
                 {say("הסרת רכיב", "Remove decoration")}
@@ -625,10 +697,11 @@ export function EditableElementsPanel({
                     maxLength={100}
                     disabled={readOnly}
                     onChange={(e) => {
-                      if (e.target.value.trim())
+                      if (e.target.value.trim()) {
                         updateCustom({
                           label: { ...custom.label, en: e.target.value },
                         })
+                      }
                     }}
                   />
                   <Input

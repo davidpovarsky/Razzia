@@ -726,7 +726,7 @@
   align-items: center;
   min-height: var(--tds-button-min-height);
   padding: var(--tds-space-2) var(--tds-space-3);
-  border-radius: var(--tds-radius-button);
+  border-radius: var(--tds-button-radius);
   color: var(--tds-text);
   font-weight: var(--tds-weight-label);
 }
@@ -752,7 +752,7 @@
   color: var(--tds-text);
   background: var(--tds-surface);
   border: 1px solid var(--tds-border);
-  border-radius: var(--tds-radius-button);
+  border-radius: var(--tds-button-radius);
 }
 .tds-scope .ready-made-gallery .filter-btn {
   font: inherit;
@@ -760,7 +760,7 @@
   padding: var(--tds-space-2) var(--tds-space-3);
   color: var(--tds-muted-text);
   border: 1px solid var(--tds-border);
-  border-radius: var(--tds-radius-button);
+  border-radius: var(--tds-button-radius);
   background: var(--tds-surface);
 }
 .tds-scope .ready-made-gallery .filter-btn.active {
@@ -976,39 +976,84 @@
     align-items: start;
   }
 }
+/* One responsive grid for the three catalogue controls. Expanded filters are
+   in normal document flow, so they never cross the viewport or cover cards. */
 .tds-scope .ready-made-gallery .store-tools {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 16rem) auto;
   align-items: center;
-  gap: 0.75rem;
+  justify-content: stretch;
+  gap: var(--tds-space-3);
+  margin-block: 0 var(--tds-space-5);
+  min-width: 0;
 }
-.tds-scope .ready-made-gallery .store-tools .occasion-filter {
+.tds-scope .ready-made-gallery .store-tools .searchbox {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: auto;
+  order: 0;
   margin: 0;
 }
-.tds-scope .catalogue-extra-filters {
-  position: relative;
+.tds-scope .ready-made-gallery .store-tools .occasion-filter {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  order: 0;
 }
-.tds-scope .catalogue-extra-filters > summary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+/* Preserve the label in the accessibility tree without an uneven extra column. */
+.tds-scope .ready-made-gallery .occasion-filter > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tds-scope
+  .ready-made-gallery
+  .store-tools
+  :is(.searchbox input, .occasion-filter select, .catalogue-filter-trigger) {
+  box-sizing: border-box;
+  height: var(--tds-button-min-height);
+  min-height: var(--tds-button-min-height);
+  min-width: 0;
   border: 1px solid var(--tds-border);
-  border-radius: var(--tds-radius-button);
-  padding: 0.65rem 1rem;
-  cursor: pointer;
-  list-style: none;
-  min-height: 44px;
-  font-weight: 600;
+  border-radius: var(--tds-button-radius, 999px);
+  padding: 0 var(--tds-space-4);
+  font-size: var(--tds-type-label);
 }
-.tds-scope .catalogue-extra-filters > summary::-webkit-details-marker {
-  display: none;
+.tds-scope .ready-made-gallery .occasion-filter select {
+  width: 100%;
+  background: var(--tds-surface);
+  color: var(--tds-text);
+  padding-inline-end: var(--tds-space-6);
 }
-.tds-scope .catalogue-extra-filters > summary:focus-visible {
-  outline: 2px solid var(--tds-action);
-  outline-offset: 3px;
+.tds-scope .ready-made-gallery .catalogue-filter-trigger {
+  gap: var(--tds-space-2);
+  background: var(--tds-surface);
+  color: var(--tds-text);
+  white-space: nowrap;
+  order: 0;
 }
-.tds-scope .catalogue-extra-filters .filter-count {
-  border-radius: 50%;
+.tds-scope .ready-made-gallery .catalogue-filter-trigger[aria-expanded="true"] {
+  border-color: var(--tds-action);
+  background: var(--tds-elevated);
+}
+.tds-scope
+  .ready-made-gallery
+  .store-tools
+  :is(
+    .searchbox input,
+    .occasion-filter select,
+    .catalogue-filter-trigger
+  ):focus-visible {
+  outline: 2px solid var(--tds-focus);
+  outline-offset: 2px;
+}
+.tds-scope .catalogue-filter-trigger .filter-count {
+  border-radius: var(--tds-radius-round);
   background: var(--tds-action);
   color: var(--tds-action-text);
   min-width: 1.25rem;
@@ -1018,46 +1063,69 @@
   font-size: 0.75rem;
 }
 .tds-scope .catalogue-filter-fields {
-  position: absolute;
-  inset-inline-end: 0;
-  top: calc(100% + 0.6rem);
-  z-index: 30;
-  width: min(21rem, calc(100vw - 40px));
+  grid-column: 1 / -1;
   display: grid;
-  gap: 0.85rem;
-  padding: 1.2rem;
-  background: var(--tds-surface, #21152f);
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: var(--tds-space-4);
+  min-width: 0;
+  padding: var(--tds-space-4);
+  background: var(--tds-surface);
   border: 1px solid var(--tds-border);
   border-radius: var(--tds-radius-card);
-  box-shadow: 0 12px 36px #08021380;
 }
 .tds-scope .catalogue-filter-fields label {
   display: grid;
-  gap: 0.4rem;
-  font-size: 0.9rem;
+  min-width: 0;
+  gap: var(--tds-space-2);
+  font-size: var(--tds-type-label);
 }
 .tds-scope .catalogue-filter-fields select {
+  box-sizing: border-box;
   min-width: 0;
   width: 100%;
   font: inherit;
-  min-height: 44px;
-  padding: 0.5rem 0.75rem;
+  min-height: var(--tds-input-min-height);
+  padding: var(--tds-space-2) var(--tds-space-3);
   color: var(--tds-text);
-  background: #24163e;
+  background: var(--tds-elevated);
   border: 1px solid var(--tds-border);
-  border-radius: 0.65rem;
+  border-radius: var(--tds-input-radius);
 }
-@media (max-width: 640px) {
-  .tds-scope .ready-made-gallery .store-tools .searchbox {
-    flex-basis: 100%;
-    max-width: none;
+.tds-scope .catalogue-clear-filters {
+  white-space: normal;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .tds-scope .ready-made-gallery .store-tools {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
-  .tds-scope .catalogue-extra-filters {
-    position: static;
+  .tds-scope .ready-made-gallery .store-tools .searchbox {
+    grid-column: 1 / -1;
   }
   .tds-scope .catalogue-filter-fields {
-    inset-inline-start: 0;
-    inset-inline-end: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .tds-scope .ready-made-gallery .store-tools {
+    gap: var(--tds-space-2);
+  }
+  .tds-scope
+    .ready-made-gallery
+    .store-tools
+    :is(
+      .searchbox input,
+      .occasion-filter select,
+      .catalogue-filter-fields select
+    ) {
+    font-size: 16px;
+  }
+  .tds-scope .ready-made-gallery .catalogue-filter-trigger {
+    padding-inline: var(--tds-space-3);
+  }
+  .tds-scope .catalogue-filter-fields {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

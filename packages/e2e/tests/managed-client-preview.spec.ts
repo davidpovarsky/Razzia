@@ -470,6 +470,8 @@ test("assigned client rehearses the canonical installed game with native private
     await page.getByRole("button", { name: "Open game", exact: true }).click()
     console.info("QA checkpoint: launching original assigned room")
     expect((await launched).status()).toBe(201)
+    const roomPin = launchedRoom?.inviteCode ?? ""
+    expect(roomPin).toMatch(/^\d{6}$/u)
     await page.getByTestId("platform-opening-start").click({ timeout: 60_000 })
     await page.getByTestId("platform-opening-skip").click()
     await page
@@ -493,9 +495,11 @@ test("assigned client rehearses the canonical installed game with native private
       "data-show-theme",
       `fixture-${style}`,
     )
-    await expect(
-      page.frameLocator("[data-testid=package-runtime-frame]").locator("main"),
-    ).toHaveAttribute("data-theme-layout", style)
+    // Joining remains platform-owned even when this package implements lobby.
+    const hostLobby = page.getByTestId("tadazz-screen-lobby")
+    await expect(hostLobby).toBeVisible()
+    await expect(hostLobby.getByTestId("tadazz-lobby-pin")).toHaveText(roomPin)
+    await expect(page.getByTestId("package-runtime-frame")).toHaveCount(0)
     const guestJoin = page.getByTestId("host-guest-join-toggle")
     if ((await guestJoin.getAttribute("aria-checked")) !== "true")
       await guestJoin.click()
@@ -511,9 +515,12 @@ test("assigned client rehearses the canonical installed game with native private
       "data-role",
       "spectator",
     )
-    await expect(
-      display.frameLocator("iframe").locator("main"),
-    ).toHaveAttribute("data-theme-layout", style)
+    const displayLobby = display.getByTestId("tadazz-screen-lobby")
+    await expect(displayLobby).toBeVisible()
+    await expect(displayLobby.getByTestId("tadazz-lobby-pin")).toHaveText(
+      roomPin,
+    )
+    await expect(display.getByTestId("package-runtime-frame")).toHaveCount(0)
     const participantContext = await browser.newContext({
       baseURL,
       ignoreHTTPSErrors: true,
@@ -570,7 +577,7 @@ test("assigned client rehearses the canonical installed game with native private
       const player = await participantContext.newPage()
       const playerStates = await observeStates(player)
       player.on("pageerror", (error) => errors.push(error.message))
-      await player.goto(`/game?pin=${launchedRoom!.inviteCode}`)
+      await player.goto(`/game?pin=${roomPin}`)
       await player.getByPlaceholder("Username here").fill("Preview participant")
       await player.getByRole("button", { name: "Submit", exact: true }).click()
       console.info("QA checkpoint: synthetic participant submitted native join")
@@ -583,6 +590,15 @@ test("assigned client rehearses the canonical installed game with native private
         "true",
         { timeout: 40_000 },
       )
+      // The original live question must admit the installed renderer on every
+      // role; a native fallback cannot satisfy this package acceptance test.
+      for (const surface of [page, display, player]) {
+        const stage = surface
+          .frameLocator("[data-testid=package-runtime-frame]")
+          .locator("main")
+        await expect(stage).toHaveAttribute("data-theme-layout", style)
+        await expect(stage).toHaveAttribute("data-phase", "voting")
+      }
       await expect(
         player.frameLocator("iframe").locator(".answers button"),
       ).toHaveCount(5)

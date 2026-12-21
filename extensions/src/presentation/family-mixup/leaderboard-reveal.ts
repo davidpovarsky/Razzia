@@ -10,8 +10,13 @@ export function familyLeaderboardPages<T>(
       entries: entries.slice(index * 4, index * 4 + 4),
     }),
   )
-  if (page === undefined) return all
+
+  if (page === undefined) {
+    return all
+  }
+
   const selected = all[Math.max(0, Math.min(all.length - 1, Math.trunc(page)))]
+
   return selected ? [selected] : []
 }
 
@@ -33,8 +38,10 @@ export function familyLeaderboardReveal(rowCounts: readonly number[]) {
       entryMs,
       rollMs,
     }))
+
     return { index, startMs, endMs: startMs + pageMs, rows }
   })
+
   return { totalMs, pageMs, pages }
 }
 
@@ -44,7 +51,14 @@ export function rollingLeaderboardScore(
   progress: number,
 ): number {
   const p = Number.isFinite(progress) ? Math.max(0, Math.min(1, progress)) : 0
-  if (p === 1) return target
-  if (p === 0) return 0
+
+  if (p === 1) {
+    return target
+  }
+
+  if (p === 0) {
+    return 0
+  }
+
   return Math.round(target * p)
 }

@@ -11,7 +11,12 @@ export const typePin = async (page: Page, pin: string) => {
 
 export const enterPin = async (page: Page, pin: string) => {
   await typePin(page, pin)
-  await page.getByRole("button", { name: t("common:submit") }).click()
+  await page
+    .getByRole("button", {
+      name: t("Join game", { ns: "tadazzSite", defaultValue: "Join game" }),
+      exact: true,
+    })
+    .click()
 }
 
 export const joinGame = async (page: Page, pin: string, username: string) => {

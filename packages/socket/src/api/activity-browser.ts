@@ -24,16 +24,29 @@ const enabled = () =>
 
 function limited(id: string, ceiling: number): boolean {
   const now = Date.now()
-  if (buckets.size > 1000)
-    for (const [entry, value] of buckets)
-      if (now - value.at >= 60_000) buckets.delete(entry)
+
+  if (buckets.size > 1000) {
+    for (const [entry, value] of buckets) {
+      if (now - value.at >= 60_000) {
+        buckets.delete(entry)
+      }
+    }
+  }
+
   const value = buckets.get(id)
+
   if (!value || now - value.at >= 60_000) {
-    if (buckets.size >= 5000) return true
+    if (buckets.size >= 5000) {
+      return true
+    }
+
     buckets.set(id, { at: now, count: 1 })
+
     return false
   }
+
   value.count++
+
   return value.count > ceiling
 }
 
@@ -61,12 +74,15 @@ export const activityBrowser = new Hono()
         c.req.header("Origin"),
         c.req.header("Host") ?? new URL(c.req.url).host,
       )
-    )
+    ) {
       return c.json({ error: "same-origin-required" }, 403)
+    }
+
     await next()
   })
   .delete("/", (c) => {
     deleteCookie(c, ACTIVITY_SESSION_COOKIE, activityCookieOptions())
+
     return c.json({ cleared: true })
   })
   .use(
@@ -76,29 +92,47 @@ export const activityBrowser = new Hono()
     }),
   )
   .post("/", async (c) => {
-    if (!enabled()) return c.json({ error: "activity-browser-disabled" }, 503)
-    if (limited("global", 3000)) return c.json({ error: "rate-limited" }, 429)
+    if (!enabled()) {
+      return c.json({ error: "activity-browser-disabled" }, 503)
+    }
+
+    if (limited("global", 3000)) {
+      return c.json({ error: "rate-limited" }, 429)
+    }
+
     let body: unknown
+
     try {
       body = await c.req.json()
     } catch {
       return c.json({ error: "invalid-activity-batch" }, 400)
     }
+
     const result = browserActivityBatchSchema.safeParse(body)
+
     if (
       !result.success ||
       result.data.events.some(
         (event) => Date.parse(event.occurredAt) < Date.now() - 86_400_000,
       )
-    )
+    ) {
       return c.json({ error: "invalid-activity-batch" }, 400)
+    }
+
     const claims = await readClaims(c)
     const existing = readActivityBrowserSession(c)
     const sessionId = existing
       ? activityPseudonym("session", existing)
       : createActivityBrowserSession(c)?.id
-    if (!sessionId) return c.json({ error: "activity-browser-disabled" }, 503)
-    if (limited(sessionId, 120)) return c.json({ error: "rate-limited" }, 429)
+
+    if (!sessionId) {
+      return c.json({ error: "activity-browser-disabled" }, 503)
+    }
+
+    if (limited(sessionId, 120)) {
+      return c.json({ error: "rate-limited" }, 429)
+    }
+
     const context = activityContextForClaims(claims, c)
     const receipts = result.data.events.map((event) =>
       recordActivity({
@@ -124,7 +158,8 @@ export const activityBrowser = new Hono()
           : {}),
       }),
     )
-    if (receipts.some((receipt) => receipt.retryable))
+
+    if (receipts.some((receipt) => receipt.retryable)) {
       return c.json(
         {
           error: "activity-retry",
@@ -134,7 +169,11 @@ export const activityBrowser = new Hono()
         },
         503,
       )
-    if (receipts.some((receipt) => !receipt.accepted))
+    }
+
+    if (receipts.some((receipt) => !receipt.accepted)) {
       return c.json({ error: "invalid-activity-event" }, 400)
+    }
+
     return c.json({ accepted: receipts.length }, 202)
   })

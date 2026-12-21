@@ -1,8 +1,13 @@
 import { expect, type Page } from "@playwright/test"
 import { BASIC_QUIZZ, MANAGER_PASSWORD } from "@razzia/e2e/utils/constants"
 import { t } from "@razzia/e2e/utils/i18n"
+import {
+  readSeededLegacyManagerToken,
+  usesOrdinaryManagerFixture,
+  usesSeededManagerFixture,
+} from "./seed-legacy-manager"
 
-export const loginManager = async (page: Page) => {
+export const loginManagerWithPassword = async (page: Page) => {
   if (page.url().includes("/manager/config")) {
     return
   }
@@ -28,12 +33,47 @@ export const loginManager = async (page: Page) => {
   }
 }
 
+/** Reuse the real isolated login once; never reinstall it on later navigation/logout. */
+export const loginManager = async (page: Page) => {
+  if (!usesSeededManagerFixture()) {
+    return loginManagerWithPassword(page)
+  }
+
+  if (page.url().includes("/manager/config")) {
+    return
+  }
+
+  const token = readSeededLegacyManagerToken()
+  const origin = usesOrdinaryManagerFixture()
+    ? "http://localhost:3000"
+    : "http://127.0.0.1:3010"
+  const initialization = await page.addInitScript(
+    ({ expectedOrigin, managerToken }) => {
+      if (window === window.top && window.location.origin === expectedOrigin) {
+        localStorage.setItem("token", managerToken)
+      }
+    },
+    { expectedOrigin: origin, managerToken: token },
+  )
+
+  try {
+    await page.goto("/manager")
+    await expect(page).toHaveURL(/\/manager\/config$/u)
+  } finally {
+    await initialization.dispose()
+  }
+}
+
+/** The manager toolbar owns this value; the public stage renders its own PIN. */
+export const getHostRoomPin = (page: Page) =>
+  page.getByTestId("manager-control-toolbar").getByTestId("host-room-pin")
+
 /** General game tests start at the lobby; platform-opening.spec covers the ident. */
 export const skipPlatformOpening = async (page: Page) => {
   const opening = page.getByTestId("platform-game-opening")
   const start = page.getByTestId("platform-opening-start")
   const skip = page.getByTestId("platform-opening-skip")
-  const pin = page.getByText(/^\d{6}$/u).first()
+  const pin = getHostRoomPin(page)
 
   // A new room must receive its authoritative launch snapshot before setup
   // advances it; the native lobby can render before that socket event arrives.
@@ -49,6 +89,7 @@ export const skipPlatformOpening = async (page: Page) => {
 
   await expect(opening).toHaveCount(0, { timeout: 20_000 })
   await expect(pin).toBeVisible({ timeout: 20_000 })
+  await expect(pin).toHaveText(/^\d{6}$/u)
 }
 
 export const createGame = async (page: Page, subject = BASIC_QUIZZ) => {
@@ -57,11 +98,12 @@ export const createGame = async (page: Page, subject = BASIC_QUIZZ) => {
   await page.getByRole("button", { name: t("manager:quizz.startGame") }).click()
   await skipPlatformOpening(page)
 
-  const pin = page.getByText(/^\d{6}$/u)
+  const pin = getHostRoomPin(page)
 
   await expect(pin).toBeVisible()
+  await expect(pin).toHaveText(/^\d{6}$/u)
 
-  return (await pin.textContent()) ?? ""
+  return (await pin.innerText()).trim()
 }
 
 export const startGame = async (manager: Page) => {

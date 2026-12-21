@@ -43,7 +43,9 @@ const fail = (code) => {
   throw error
 }
 const assert = (condition, code) => {
-  if (!condition) fail(code)
+  if (!condition) {
+    fail(code)
+  }
 }
 const mark = (message) => {
   checks.push(message)
@@ -52,10 +54,12 @@ const mark = (message) => {
 const privateText = (path) => {
   const stat = lstatSync(path)
   assert(stat.isFile() && (stat.mode & 0o077) === 0, "private-file-permissions")
+
   return readFileSync(path, "utf8")
 }
 const bounded = async (promise, code, milliseconds = 10000) => {
   let deadline
+
   try {
     return await Promise.race([
       promise,
@@ -96,17 +100,20 @@ const awaitResponses = async () => {
   assert(!fatal, fatal || "response-boundary")
 }
 const writeReport = (name, report) => {
-  if (output)
+  if (output) {
     writeFileSync(resolve(output, name), JSON.stringify(report, null, 2), {
       mode: 0o600,
     })
+  }
 }
 const timer = setTimeout(() => {
   fatal = "acceptance-deadline"
-  if (browser)
+
+  if (browser) {
     void bounded(browser.close(), "deadline-browser-close-timeout").catch(
       () => {},
     )
+  }
 }, 8 * 60_000)
 timer.unref()
 
@@ -137,6 +144,7 @@ try {
   token = privateText(resolve(fixture.tokenFile)).trim()
   assert(token.length >= 20 && token.length <= 8192, "invalid-session-token")
   let claims
+
   try {
     claims = JSON.parse(
       Buffer.from(token.split(".")[1], "base64url").toString("utf8"),
@@ -144,6 +152,7 @@ try {
   } catch {
     fail("invalid-session-claims")
   }
+
   assert(
     claims.sub === QA && claims.role === "manager",
     "session-account-mismatch",
@@ -161,9 +170,10 @@ try {
 
   stage = "browser-start"
   let launch = { headless: true }
-  if (process.env.ACTIVITY_BROWSER_EXECUTABLE)
+
+  if (process.env.ACTIVITY_BROWSER_EXECUTABLE) {
     launch.executablePath = resolve(process.env.ACTIVITY_BROWSER_EXECUTABLE)
-  else if (process.env.ACTIVITY_BROWSER_MODULE) {
+  } else if (process.env.ACTIVITY_BROWSER_MODULE) {
     const { default: runtime } = await import(
       pathToFileURL(resolve(process.env.ACTIVITY_BROWSER_MODULE)).href
     )
@@ -178,6 +188,7 @@ try {
       ),
     }
   }
+
   browser = await chromium.launch(launch)
   context = await browser.newContext({
     viewport: { width: 1440, height: 1080 },
@@ -197,8 +208,11 @@ try {
   assert(meResponse.status() === 200, "account-read-denied")
   const me = await meResponse.json()
   assert(me.id === QA && me.verified === true, "verified-qa-account-required")
-  if (fixture.expectedEmail)
+
+  if (fixture.expectedEmail) {
     assert(me.email === fixture.expectedEmail, "qa-email-mismatch")
+  }
+
   const capResponse = await context.request.get(
     `${BASE}/api/activity/capabilities`,
     { headers: auth, maxRedirects: 0 },
@@ -223,8 +237,9 @@ try {
   // A fresh, non-persistent context never reads or alters a user's browser session.
   await context.addInitScript(
     ({ origin, sessionToken }) => {
-      if (location.origin === origin)
+      if (location.origin === origin) {
         localStorage.setItem("token", sessionToken)
+      }
     },
     { origin: BASE, sessionToken: token },
   )
@@ -232,16 +247,20 @@ try {
     const request = route.request(),
       url = new URL(request.url()),
       method = request.method()
+
     if (url.origin !== BASE && request.headers().authorization) {
       fatal = "cross-origin-authorization-blocked"
+
       return route.abort("blockedbyclient")
     }
+
     if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
       let valid =
         url.origin === BASE &&
         url.pathname === "/api/activity/collect" &&
         method === "POST" &&
         consent
+
       try {
         const body = request.postDataJSON()
         valid &&=
@@ -262,12 +281,16 @@ try {
       } catch {
         valid = false
       }
+
       if (!valid) {
         fatal = "unapproved-write-blocked"
+
         return route.abort("blockedbyclient")
       }
+
       collectorPosts++
     }
+
     await route.continue()
   })
   context.on("page", (tab) =>
@@ -277,12 +300,15 @@ try {
   )
   context.on("request", (request) => {
     const url = new URL(request.url())
+
     if (
       url.origin !== BASE ||
       !url.pathname.startsWith("/api/activity/") ||
       request.method() !== "GET"
-    )
+    ) {
       return
+    }
+
     try {
       const tab = request.frame().page()
       const latest = latestRequests.get(tab) ?? new Map()
@@ -297,39 +323,54 @@ try {
   })
   context.on("response", (response) => {
     const url = new URL(response.url())
-    if (url.origin !== BASE || !url.pathname.startsWith("/api/activity/"))
+
+    if (url.origin !== BASE || !url.pathname.startsWith("/api/activity/")) {
       return
-    if (url.pathname.endsWith("/health")) healthReads++
+    }
+
+    if (url.pathname.endsWith("/health")) {
+      healthReads++
+    }
+
     if (
       url.pathname.endsWith("/collect") &&
       response.request().method() === "POST" &&
       response.status() === 202
     ) {
       acceptedPosts++
-      for (const event of response.request().postDataJSON().events)
-        if (event.name === "page.viewed") acceptedPageIds.add(event.eventId)
+      for (const event of response.request().postDataJSON().events) {
+        if (event.name === "page.viewed") {
+          acceptedPageIds.add(event.eventId)
+        }
+      }
     }
+
     statuses.add(
       `${url.pathname.replace(/\/customer\/[^/]+\/timeline$/u, "/customer/:id/timeline")}:${response.status()}`,
     )
+
     if (
       !response.ok() ||
       (url.pathname === "/api/activity/collect" &&
         response.request().method() === "POST") ||
       url.pathname.endsWith("/stream") ||
       url.pathname.endsWith("/export")
-    )
+    ) {
       return
+    }
+
     const request = response.request()
     const cancelledAndSuperseded = () => {
       const failed =
         requestFailures.get(request) ?? request.failure()?.errorText
       let newer
+
       try {
         newer = latestRequests.get(request.frame().page())?.get(url.pathname)
       } catch {
         return false
       }
+
       return (
         failed === "net::ERR_ABORTED" &&
         newer &&
@@ -343,28 +384,42 @@ try {
         "activity-response-finish-timeout",
         7500,
       )
-      if (completionError) fail("activity-response-completion-error")
+
+      if (completionError) {
+        fail("activity-response-completion-error")
+      }
+
       const body = await bounded(
         response.json(),
         "activity-response-body-timeout",
         7500,
       )
+
       if (
         url.pathname.endsWith("/overview") &&
         request.frame().page() === page &&
         latestRequests.get(page)?.get(url.pathname) === request
-      )
+      ) {
         lastOverview = body
+      }
+
       if (Array.isArray(body.items)) {
-        if (body.items.some((item) => item.tenantId !== QA))
+        if (body.items.some((item) => item.tenantId !== QA)) {
           fatal = "foreign-tenant-data-returned"
+        }
+
         if (
           url.searchParams.get("actorClass") === "automated_test" &&
           body.items.some((item) => item.actorClass !== "automated_test")
-        )
+        ) {
           fatal = "qa-classification-mismatch"
-        if (url.pathname.endsWith("/events")) eventCount = body.items.length
+        }
+
+        if (url.pathname.endsWith("/events")) {
+          eventCount = body.items.length
+        }
       }
+
       inspectedRequests.add(request)
     })()
     const job = bounded(
@@ -374,8 +429,10 @@ try {
     ).catch((error) => {
       if (cancelledAndSuperseded()) {
         cancelledResponses++
+
         return
       }
+
       fatal ||= error.safeCode || "activity-response-unreadable"
       responseProblem = { endpoint: url.pathname.split("/")[3], code: fatal }
     })
@@ -400,10 +457,12 @@ try {
   }
   const advanced = async () => {
     progress("advanced-filters")
-    if (!(await page.getByLabel("Environment", { exact: true }).count()))
+
+    if (!(await page.getByLabel("Environment", { exact: true }).count())) {
       await page
         .getByRole("button", { name: "More filters", exact: true })
         .click()
+    }
   }
   const syntheticFilters = async (source = "all") => {
     progress(`synthetic-filters-${source}`)
@@ -440,8 +499,13 @@ try {
       .poll(
         () => {
           const request = latestRequests.get(page)?.get(path)
-          if (!request || !inspectedRequests.has(request)) return false
+
+          if (!request || !inspectedRequests.has(request)) {
+            return false
+          }
+
           const query = new URL(request.url()).searchParams
+
           return (
             query.get("actorClass") === "automated_test" &&
             query.get("tenantId") === QA &&
@@ -648,6 +712,7 @@ try {
   await advanced()
   const denied = page.waitForResponse((response) => {
     const url = new URL(response.url())
+
     return (
       url.origin === BASE &&
       url.pathname === "/api/activity/overview" &&
@@ -757,8 +822,10 @@ try {
   process.exitCode = 1
 } finally {
   clearTimeout(timer)
+
   if (browser) {
     progress("browser-close")
+
     try {
       await bounded(browser.close(), "browser-close-timeout")
     } catch {
@@ -771,5 +838,6 @@ try {
       })
     }
   }
+
   token = ""
 }

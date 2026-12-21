@@ -55,6 +55,7 @@ const server = createServer((req, res) => {
 })
 await new Promise((r) => server.listen(0, "127.0.0.1", r))
 let browser, failure, observations
+
 try {
   browser = await chromium.launch({
     executablePath: "/opt/credit-monitor/browser/chrome",
@@ -74,17 +75,21 @@ try {
   await page.route("**/api/themes/**", async (route) => {
     const pathname = new URL(route.request().url()).pathname
     requests.push({ method: route.request().method(), pathname })
+
     if (pathname === "/api/themes/workspaces") {
       await route.fulfill({
         json: { workspaces: { [workspaces[current]]: ["author"] } },
       })
+
       return
     }
+
     const account = pathname.includes(workspaces.a) ? "a" : "b"
     const receipt = await page.evaluate(
       (account) => window.themeSelectionQA.publications[account],
       account,
     )
+
     if (pathname.endsWith("/publications")) {
       await route.fulfill({
         json: {
@@ -98,12 +103,15 @@ try {
           ],
         },
       })
+
       return
     }
+
     if (account === "a") {
       enteredA = true
       await gate
     }
+
     await route.fulfill({ json: receipt }).catch(() => {})
   })
   await page.goto("http://127.0.0.1:" + server.address().port)
@@ -132,6 +140,7 @@ try {
     pending: await page.getByRole("status").allTextContents(),
     requests,
   }
+
   if (baseline) {
     assert.deepEqual(observations.selected, [])
     assert(observations.pending.length)
@@ -157,6 +166,7 @@ try {
       "New account selects its own published theme after previous request aborts; stale response cannot apply",
     )
   }
+
   releaseA()
 } catch (e) {
   failure = String(e.stack ?? e)
@@ -165,6 +175,7 @@ try {
   server.closeAllConnections()
   await new Promise((r) => server.close(r))
 }
+
 const receipt = {
   at: new Date().toISOString(),
   status: failure ? "failed" : "passed",
@@ -184,4 +195,7 @@ await writeFile(
   JSON.stringify(receipt, null, 2),
 )
 console.log(JSON.stringify(receipt))
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

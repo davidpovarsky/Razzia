@@ -17,7 +17,10 @@ test("three persistent calls vote once on each question without an intervening t
     isSurvey: true,
   })
   const backend = http.createServer((req, res) => {
-    assert.equal(req.headers["x-tada-pilot-secret"], process.env.TADA_PILOT_INTERNAL_SECRET)
+    assert.equal(
+      req.headers["x-tada-pilot-secret"],
+      process.env.TADA_PILOT_INTERNAL_SECRET,
+    )
     let raw = ""
     req.on("data", (data) => (raw += data))
     req.on("end", () => {
@@ -46,7 +49,8 @@ test("three persistent calls vote once on each question without an intervening t
   })
   await new Promise((r) => backend.listen(0, "127.0.0.1", r))
   process.env.TADA_PILOT_SECRET = "gateway-persistent-calls-regression-secret"
-  process.env.TADA_PILOT_INTERNAL_SECRET = "gateway-separate-internal-regression-secret"
+  process.env.TADA_PILOT_INTERNAL_SECRET =
+    "gateway-separate-internal-regression-secret"
   process.env.TADA_RAZZIA_API_URL = "http://127.0.0.1:" + backend.address().port
   const { server } = require("./tada-pilot-gateway.cjs")
   assert.ok(

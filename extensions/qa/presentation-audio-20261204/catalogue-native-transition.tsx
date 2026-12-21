@@ -46,6 +46,7 @@ function Fixture() {
   const emit = (name: string) =>
     playEffect(name, `native-qa:${props.epoch}:${name}`)
   ;(window as any).nativeQa = { ready: true, emit }
+
   return (
     <>
       {audioPlayer}

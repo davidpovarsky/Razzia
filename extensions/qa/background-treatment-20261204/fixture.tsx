@@ -58,6 +58,7 @@ function showOnly(name: string) {
 }
 function Controls({ initial }: { initial?: BackgroundTreatment }) {
   const [value, setValue] = useState(initial)
+
   return (
     <I18nextProvider i18n={i18n}>
       <BackgroundTreatmentControls
@@ -106,10 +107,13 @@ Object.assign(window, {
         ],
       }
       const converted = authoredShowToNativeBundleDraft(source)
-      if (!converted.bundleDraft)
+
+      if (!converted.bundleDraft) {
         throw Error(
           "Missing native draft: " + JSON.stringify(converted.diagnostics),
         )
+      }
+
       const native = converted.bundleDraft
       const id = native.extras.questionIds[0]
       native.extras.perQuestion[id] = {
@@ -131,10 +135,17 @@ Object.assign(window, {
         authored,
         native.extras.timeline,
       )
-      if (!snapshot)
+
+      if (!snapshot) {
         throw Error("Background metadata was rejected by editor snapshot")
+      }
+
       const imageResponse = await fetch(image)
-      if (!imageResponse.ok) throw Error("Fixture image unavailable")
+
+      if (!imageResponse.ok) {
+        throw Error("Fixture image unavailable")
+      }
+
       const imageBytes = await imageResponse.arrayBuffer()
       const imageHash = Array.from(
         new Uint8Array(await crypto.subtle.digest("SHA-256", imageBytes)),
@@ -155,9 +166,13 @@ Object.assign(window, {
         { role, locale: "en", reducedMotion: true },
       )
       const plan = resolveApplicationPreviewPlan(draft)
-      if (plan.resolution.kind !== "exact")
+
+      if (plan.resolution.kind !== "exact") {
         throw Error("Background lost exact native preview")
+      }
+
       current = { show: snapshot.show, role }
+
       return { plan: plan.resolution.kind }
     },
     async seek(phase = "voting") {
@@ -165,7 +180,11 @@ Object.assign(window, {
       const chapterIndex = chapters.findIndex(
         (chapter) => chapter.phase === phase,
       )
-      if (chapterIndex < 0 || !runtime) throw Error("Missing native phase")
+
+      if (chapterIndex < 0 || !runtime) {
+        throw Error("Missing native phase")
+      }
+
       const result = await runtime.update({
         show: current.show,
         chapterIndex,
@@ -183,6 +202,7 @@ Object.assign(window, {
           paused: true,
         },
       })
+
       return { result, unavailable }
     },
     async layer(options: any) {

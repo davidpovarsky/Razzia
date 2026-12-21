@@ -5,6 +5,7 @@ import { CatalogueGameDemo } from "../../src/site/web/marketing/CatalogueGameDem
 await i18n.changeLanguage("en")
 function Fixture() {
   const [open, setOpen] = useState(true)
+
   return (
     <>
       <button data-testid="fixture-close" onClick={() => setOpen(false)}>

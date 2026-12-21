@@ -1,20 +1,31 @@
 /* oxlint-disable eslint/no-await-in-loop, eslint/no-plusplus */
 import fs from "node:fs"
+import assert from "node:assert/strict"
 import { join } from "node:path"
 import type { Page } from "@playwright/test"
 import { CONFIG_PATH } from "@razzia/e2e/utils/constants"
 import {
   answerInput,
+  expectAdvancedEditor,
   openQuizzTab,
+  questionCard,
   quizzRow,
+  readQuizz,
   seedQuizz,
 } from "@razzia/e2e/utils/editor"
 import { expect, test } from "@razzia/e2e/utils/fixtures"
 import { t } from "@razzia/e2e/utils/i18n"
 import { loginManager } from "@razzia/e2e/utils/manager"
 import {
+  openSceneAdvancedOptions,
+  openStudioQuestions,
+  openStudioSettings,
+  saveStudioQuiz,
+} from "@razzia/e2e/utils/studio-navigation"
+import {
   computeCanonicalBaseDigest,
   createDefaultQuizExtrasV2,
+  quizExtrasV2Schema,
   type QuizExtrasV2,
 } from "@razzia/extensions/core"
 
@@ -29,11 +40,40 @@ const saveScreenshot = async (page: Page, filename: string) => {
   await page.screenshot({ path: filepath })
 }
 
-const headerCardTypeBar = (page: Page) =>
-  page.locator('[data-testid="studio-card-type-bar"][data-embedded="false"]')
+const cardTypeSelect = (page: Page) =>
+  page.getByTestId("editor-panel-edit").getByTestId("studio-card-type-select")
 
-const editCardTypeBar = (page: Page) =>
-  page.getByTestId("editor-panel-edit").getByTestId("studio-card-type-bar")
+const addTimelineCard = async (page: Page, kind: string) => {
+  await page.getByTestId("studio-add-kind-select").click()
+  await page.getByTestId(`studio-add-kind-${kind}`).click()
+  await page.getByTestId("studio-add-card-btn").click()
+}
+
+const selectQuestionCard = async (page: Page, index: number) => {
+  await questionCard(page, index).getByTestId("editor-question-select").click()
+}
+
+const timelineCards = (page: Page) =>
+  page
+    .getByTestId("editor-timeline")
+    .locator(
+      '[data-testid^="editor-question-card-"], [data-testid="editor-scene-card"]',
+    )
+
+const readTimelineOrder = (page: Page) =>
+  timelineCards(page).evaluateAll((cards) =>
+    cards.map((card) => ({
+      kind: card.getAttribute("data-scene-kind") ?? "question",
+      title: card
+        .querySelector(
+          '[data-testid="editor-question-select"], [data-testid="editor-scene-select"]',
+        )
+        ?.getAttribute("aria-label"),
+      ordinal:
+        card.querySelector(":scope > .pointer-events-none > span")
+          ?.textContent ?? null,
+    })),
+  )
 
 interface TelemetryCollector {
   assertClean: () => void
@@ -112,22 +152,24 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await page.goto("/manager/quizz")
     await expect(page).toHaveURL(/\/manager\/quizz$/u)
 
-    // Row 1: Title input, 4 Studio tabs, Exit/Save buttons
+    // V5 keeps direct Participants/Launch and Questions/Settings inside More.
     const titleInput = page.getByPlaceholder(t("quizz:titleQuizzPlaceholder"))
     await expect(titleInput).toBeVisible()
+    await page.getByTestId("studio-navigation-menu").click()
     await expect(page.getByTestId("studio-tab-questions")).toBeVisible()
-    await expect(page.getByTestId("studio-tab-participants")).toBeVisible()
     await expect(page.getByTestId("studio-tab-settings")).toBeVisible()
+    await page.keyboard.press("Escape")
+    await expect(page.getByTestId("studio-tab-participants")).toBeVisible()
     await expect(page.getByTestId("studio-tab-launch")).toBeVisible()
     await expect(page.getByTestId("editor-save-btn")).toBeVisible()
     await expect(page.getByTestId("editor-exit-btn")).toBeVisible()
 
-    // Row 2: Card type ToggleGroup in Questions tab
-    const cardTypeBar = headerCardTypeBar(page)
-    await expect(cardTypeBar).toBeVisible()
-    const quizToggle = headerCardTypeBar(page).getByTestId("toggle-kind-quiz")
-    await expect(quizToggle).toBeVisible()
-    await expect(quizToggle).toHaveAttribute("data-state", "on")
+    // Advanced opens directly with one native screen-type selector in Edit.
+    await expectAdvancedEditor(page)
+    const kindSelect = cardTypeSelect(page)
+    await expect(kindSelect).toHaveCount(1)
+    await expect(kindSelect).toBeVisible()
+    await expect(kindSelect).toHaveValue("quiz")
 
     // Verify NO old "Quiz Enhancements" accordion / panel anywhere
     await expect(page.getByText("Quiz Enhancements")).toHaveCount(0)
@@ -184,9 +226,12 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
       .click()
     await expect(page).toHaveURL(/\/manager\/quizz\/[A-Za-z0-9_-]+$/u)
 
-    // Verify top row and bottom selector bar
+    // Questions remains in More; the native editing workspace is already open.
+    await page.getByTestId("studio-navigation-menu").click()
     await expect(page.getByTestId("studio-tab-questions")).toBeVisible()
-    await expect(headerCardTypeBar(page)).toBeVisible()
+    await page.keyboard.press("Escape")
+    await expectAdvancedEditor(page)
+    await expect(cardTypeSelect(page)).toBeVisible()
     await expect(page.getByTestId("editor-save-btn")).toBeVisible()
 
     // Verify question 1 is active and its content is loaded
@@ -198,7 +243,7 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await expect(questionInput).toHaveValue("Updated Question 1 Content")
 
     // Select question 2 in sidebar
-    await page.locator("aside").getByText("2").first().click()
+    await selectQuestionCard(page, 1)
     await expect(
       page.getByPlaceholder(t("quizz:question.placeholder")),
     ).toHaveValue("Existing Question 2")
@@ -213,7 +258,7 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await loginManager(page)
     await page.goto("/manager/quizz")
     await expect(page).toHaveURL(/\/manager\/quizz$/u)
-    await page.getByTestId("editor-mode-advanced").click()
+    await expectAdvancedEditor(page)
 
     const viewports = [
       {
@@ -245,9 +290,11 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
       const exitBtn = page.getByTestId("editor-exit-btn")
 
       await expect(titleInput).toBeVisible()
+      await page.getByTestId("studio-navigation-menu").click()
       await expect(questionsTab).toBeVisible()
-      await expect(participantsTab).toBeVisible()
       await expect(settingsTab).toBeVisible()
+      await page.keyboard.press("Escape")
+      await expect(participantsTab).toBeVisible()
       await expect(launchTab).toBeVisible()
       await expect(saveBtn).toBeVisible()
       await expect(exitBtn).toBeVisible()
@@ -270,22 +317,35 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
         expect(exitBox.y + exitBox.height).toBeLessThanOrEqual(vp.height)
       }
 
-      // The compact layout moves card controls into the Edit panel below 1100px.
-      const headerBar = headerCardTypeBar(page)
-      const kindBar = vp.width < 1100 ? editCardTypeBar(page) : headerBar
+      // Read the actual dock/drawer state; reach Edit through its native toggle.
+      const editPanel = page.getByTestId("editor-panel-edit")
 
-      if (vp.width < 1100) {
-        await expect(headerBar).toBeHidden()
-      } else {
-        await expect(headerBar).toBeVisible()
+      if (!(await editPanel.isVisible())) {
+        await page.getByTestId("editor-panel-toggle-edit").click()
       }
 
-      const closingToggle = kindBar.getByTestId("toggle-kind-closing")
-      await closingToggle.scrollIntoViewIfNeeded()
-      await expect(closingToggle).toBeVisible()
+      await expect(editPanel).toBeVisible()
+      const kindSelect = cardTypeSelect(page)
+      await kindSelect.scrollIntoViewIfNeeded()
+      await expect(kindSelect).toBeVisible()
+      await expect(kindSelect.locator('option[value="closing"]')).toHaveCount(1)
+      await expect(kindSelect.locator('option[value="closing"]')).toBeEnabled()
+      await kindSelect.focus()
+      await expect(kindSelect).toBeFocused()
+      await expect(kindSelect).toHaveValue("quiz")
+      await expect(
+        page.locator(
+          '[data-testid="studio-card-type-bar"][data-embedded="false"]',
+        ),
+      ).toHaveCount(0)
 
       if (vp.screenshot) {
         await saveScreenshot(page, vp.screenshot)
+      }
+
+      if ((await editPanel.getAttribute("data-docked")) === "false") {
+        await page.getByTestId("editor-panel-close-edit").click()
+        await expect(editPanel).toBeHidden()
       }
     }
 
@@ -316,30 +376,21 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     const q2Input = page.getByPlaceholder(t("quizz:question.placeholder"))
     await q2Input.fill("Second Question Card 2")
 
-    // Add 3rd card as Survey using select dropdown
-    await page.getByTestId("studio-card-kind-select").click()
-    await page
-      .getByRole("option", {
-        name: t("extensions:timeline.survey", { defaultValue: "Survey" }),
-      })
-      .click()
-    await addBtn.click()
+    // Use the original timeline add selector, separate from the selected card.
+    await addTimelineCard(page, "survey")
 
     // Timeline now has 3 cards
     await expect(aside.getByText("3").first()).toBeVisible()
 
     // Card 3 should be Survey
-    const surveyToggle = editCardTypeBar(page).getByTestId("toggle-kind-survey")
-    await expect(surveyToggle).toHaveAttribute("data-state", "on")
+    await expect(cardTypeSelect(page)).toHaveValue("survey")
 
     // Verify Question 1 is still intact
-    await aside.getByText("1").first().click()
+    await selectQuestionCard(page, 0)
     await expect(
       page.getByPlaceholder(t("quizz:question.placeholder")),
     ).toHaveValue("Initial Question Card 1")
-    await expect(
-      editCardTypeBar(page).getByTestId("toggle-kind-quiz"),
-    ).toHaveAttribute("data-state", "on")
+    await expect(cardTypeSelect(page)).toHaveValue("quiz")
 
     await saveScreenshot(page, "added_quiz_and_survey_cards.png")
     telemetry.assertClean()
@@ -352,7 +403,7 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await loginManager(page)
     await page.goto("/manager/quizz")
     await expect(page).toHaveURL(/\/manager\/quizz$/u)
-    await page.getByTestId("editor-mode-advanced").click()
+    await expectAdvancedEditor(page)
 
     const nonQuestionKinds = [
       {
@@ -400,38 +451,29 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     ]
 
     const aside = page.locator("aside").first()
-    const addBtn = page.getByTestId("studio-add-card-btn")
 
     for (const item of nonQuestionKinds) {
-      await page.getByTestId("studio-card-kind-select").click()
-      await page.getByRole("option", { name: item.label }).click()
-      await addBtn.click()
-
-      // Assert newly added card is selected in ToggleGroup row 2
-      const toggle = editCardTypeBar(page).getByTestId(
-        `toggle-kind-${item.kind}`,
-      )
-      await expect(toggle).toHaveAttribute("data-state", "on")
-
-      // Assert Scene Editor settings panel is visible on the right
+      await addTimelineCard(page, item.kind)
+      const kindSelect = cardTypeSelect(page)
+      await openSceneAdvancedOptions(page, kindSelect)
+      await expect(kindSelect, item.label).toHaveValue(item.kind)
+      await expect(page.locator(".scene-config-panel")).toBeVisible()
+      await expect(page.getByTestId("scene-title-input")).toBeVisible()
       await expect(
-        page.getByText(
-          t("extensions:studio.scene.kindSettings", {
-            kind: item.label,
-            defaultValue: `${item.label} Settings`,
-          }),
+        aside.locator(
+          `[data-testid="editor-scene-card"][data-scene-kind="${item.kind}"][data-editor-selected="true"]`,
         ),
-      ).toBeVisible()
+      ).toHaveCount(1)
     }
 
     // Click on the transition card in the sidebar to view TransitionSceneEditor
     await aside
-      .locator("div.cursor-pointer", { hasText: "Transition" })
-      .first()
+      .locator(
+        '[data-testid="editor-scene-card"][data-scene-kind="transition"]',
+      )
+      .getByTestId("editor-scene-select")
       .click()
-    await expect(
-      editCardTypeBar(page).getByTestId("toggle-kind-transition"),
-    ).toHaveAttribute("data-state", "on")
+    await expect(cardTypeSelect(page)).toHaveValue("transition")
 
     await saveScreenshot(page, "added_transition_card_editor.png")
     telemetry.assertClean()
@@ -444,7 +486,7 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await loginManager(page)
     await page.goto("/manager/quizz")
     await expect(page).toHaveURL(/\/manager\/quizz$/u)
-    await page.getByTestId("editor-mode-advanced").click()
+    await expectAdvancedEditor(page)
 
     const aside = page.locator("aside").first()
     const editPanel = page.getByTestId("editor-panel-edit")
@@ -461,10 +503,8 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await expect(aside.getByText("2").first()).toBeVisible()
 
     // Select card 2 (which is a question)
-    await aside.getByText("2").first().click()
-    await expect(
-      editCardTypeBar(page).getByTestId("toggle-kind-quiz"),
-    ).toHaveAttribute("data-state", "on")
+    await selectQuestionCard(page, 1)
+    await expect(cardTypeSelect(page)).toHaveValue("quiz")
 
     // Blank questions convert immediately. Author content to exercise confirmation.
     await questionInput.fill(convertedQuestion)
@@ -473,8 +513,8 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await answers.nth(0).fill("First authored answer")
     await answers.nth(1).fill("Second authored answer")
 
-    // Try converting to Transition: click toggle-kind-transition
-    await editCardTypeBar(page).getByTestId("toggle-kind-transition").click()
+    // Request conversion through the retained native screen-type selector.
+    await cardTypeSelect(page).selectOption("transition")
 
     // Assert Confirmation dialog appears
     const dialogTitle = page.getByText(
@@ -489,16 +529,14 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await expect(dialogTitle).not.toBeVisible()
 
     // Verify card 2 is still a question!
-    await expect(
-      editCardTypeBar(page).getByTestId("toggle-kind-quiz"),
-    ).toHaveAttribute("data-state", "on")
+    await expect(cardTypeSelect(page)).toHaveValue("quiz")
     await expect(questionInput).toBeVisible()
     await expect(questionInput).toHaveValue(convertedQuestion)
     await expect(answers.nth(0)).toHaveValue("First authored answer")
     await expect(answers.nth(1)).toHaveValue("Second authored answer")
 
     // Try again and Confirm conversion
-    await editCardTypeBar(page).getByTestId("toggle-kind-transition").click()
+    await cardTypeSelect(page).selectOption("transition")
     await expect(dialogTitle).toBeVisible()
     await page
       .getByRole("button", {
@@ -508,27 +546,17 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
       })
       .click()
 
-    // Assert card 2 is now a Transition scene and Scene Editor is displayed without crash
-    await expect(
-      editCardTypeBar(page).getByTestId("toggle-kind-transition"),
-    ).toHaveAttribute("data-state", "on")
-    await expect(
-      page.getByText(
-        t("extensions:studio.scene.kindSettings", {
-          kind: "transition",
-          defaultValue: "transition Settings",
-        }),
-      ),
-    ).toBeVisible()
+    // The confirmed conversion mounts real Transition scene fields.
+    await expect(cardTypeSelect(page)).toHaveValue("transition")
+    await expect(page.locator(".scene-config-panel")).toBeVisible()
+    await expect(page.getByTestId("scene-title-input")).toBeVisible()
 
     // Now verify that converting the LAST remaining question is blocked
     // Card 1 is the only remaining question
-    await aside.getByText("1").first().click()
-    await expect(
-      editCardTypeBar(page).getByTestId("toggle-kind-quiz"),
-    ).toHaveAttribute("data-state", "on")
+    await selectQuestionCard(page, 0)
+    await expect(cardTypeSelect(page)).toHaveValue("quiz")
 
-    await editCardTypeBar(page).getByTestId("toggle-kind-transition").click()
+    await cardTypeSelect(page).selectOption("transition")
     await expect(dialogTitle).not.toBeVisible()
 
     // The last-question guard rejects immediately, before opening confirmation.
@@ -538,9 +566,7 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     ).toBeVisible()
 
     // Card 1 remains a question!
-    await expect(
-      editCardTypeBar(page).getByTestId("toggle-kind-quiz"),
-    ).toHaveAttribute("data-state", "on")
+    await expect(cardTypeSelect(page)).toHaveValue("quiz")
 
     await expect(questionInput).toHaveValue(retainedQuestion)
 
@@ -555,31 +581,20 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await loginManager(page)
     await page.goto("/manager/quizz")
     await expect(page).toHaveURL(/\/manager\/quizz$/u)
-    await page.getByTestId("editor-mode-advanced").click()
+    await expectAdvancedEditor(page)
 
     // Add a scene card directly (e.g. countdown)
-    await page.getByTestId("studio-card-kind-select").click()
-    await page
-      .getByRole("option", {
-        name: t("extensions:timeline.countdown", {
-          defaultValue: "Countdown",
-        }),
-      })
-      .click()
-    await page.getByTestId("studio-add-card-btn").click()
+    await addTimelineCard(page, "countdown")
+    await openSceneAdvancedOptions(page, cardTypeSelect(page))
 
     // Countdown card is selected
-    await expect(
-      editCardTypeBar(page).getByTestId("toggle-kind-countdown"),
-    ).toHaveAttribute("data-state", "on")
+    await expect(cardTypeSelect(page)).toHaveValue("countdown")
 
-    // Convert this scene card to Quiz: click toggle-kind-quiz
-    await editCardTypeBar(page).getByTestId("toggle-kind-quiz").click()
+    // Convert through the selected scene's retained Advanced native control.
+    await cardTypeSelect(page).selectOption("quiz")
 
     // Card is now a Question
-    await expect(
-      editCardTypeBar(page).getByTestId("toggle-kind-quiz"),
-    ).toHaveAttribute("data-state", "on")
+    await expect(cardTypeSelect(page)).toHaveValue("quiz")
 
     // QuestionEditor is mounted with valid fields
     const questionInput = page.getByPlaceholder(t("quizz:question.placeholder"))
@@ -609,8 +624,6 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await page.goto("/manager/quizz")
     await expect(page).toHaveURL(/\/manager\/quizz$/u)
 
-    const aside = page.locator("aside").first()
-
     // Fill in question 1
     await page
       .getByPlaceholder(t("quizz:question.placeholder"))
@@ -622,27 +635,20 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
       .getByPlaceholder(t("quizz:question.placeholder"))
       .fill("Card 2 Question")
 
-    // Card 2 is selected -> toggle to Survey
-    const surveyToggle = editCardTypeBar(page).getByTestId("toggle-kind-survey")
-    await surveyToggle.click()
-    await expect(surveyToggle).toHaveAttribute("data-state", "on")
+    // Card 2 alone becomes a Survey.
+    const kindSelect = cardTypeSelect(page)
+    await kindSelect.selectOption("survey")
+    await expect(kindSelect).toHaveValue("survey")
 
-    // Select Card 1 -> should STILL be Quiz!
-    await aside.getByText("1").first().click()
-    const quizToggle = editCardTypeBar(page).getByTestId("toggle-kind-quiz")
-    await expect(quizToggle).toHaveAttribute("data-state", "on")
-
-    // Switch Card 1 to Survey as well
-    await surveyToggle.click()
-    await expect(surveyToggle).toHaveAttribute("data-state", "on")
-
-    // Switch Card 1 back to Quiz
-    await quizToggle.click()
-    await expect(quizToggle).toHaveAttribute("data-state", "on")
-
-    // Card 2 should still be Survey!
-    await aside.getByText("2").first().click()
-    await expect(surveyToggle).toHaveAttribute("data-state", "on")
+    // Card 1 remains Quiz; its own subsequent changes must not alter Card 2.
+    await selectQuestionCard(page, 0)
+    await expect(kindSelect).toHaveValue("quiz")
+    await kindSelect.selectOption("survey")
+    await expect(kindSelect).toHaveValue("survey")
+    await kindSelect.selectOption("quiz")
+    await expect(kindSelect).toHaveValue("quiz")
+    await selectQuestionCard(page, 1)
+    await expect(kindSelect).toHaveValue("survey")
 
     telemetry.assertClean()
   })
@@ -654,7 +660,7 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await loginManager(page)
     await page.goto("/manager/quizz")
     await expect(page).toHaveURL(/\/manager\/quizz$/u)
-    await page.getByTestId("editor-mode-advanced").click()
+    await expectAdvancedEditor(page)
 
     const aside = page.locator("aside").first()
 
@@ -667,20 +673,10 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
       .getByPlaceholder(t("quizz:question.placeholder"))
       .fill("Original Q2")
 
-    await page.getByTestId("studio-card-kind-select").click()
-    await page
-      .getByRole("option", {
-        name: t("extensions:timeline.transition", {
-          defaultValue: "Transition",
-        }),
-      })
-      .click()
-    await page.getByTestId("studio-add-card-btn").click()
+    await addTimelineCard(page, "transition")
 
     // Duplicate Q2 (hover over card in sidebar and click duplicate)
-    const q2Card = aside
-      .locator("div.cursor-pointer", { hasText: "Original Q2" })
-      .first()
+    const q2Card = questionCard(page, 1)
     await q2Card.hover()
     await q2Card
       .locator(
@@ -690,15 +686,25 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
 
     // Duplicate transition card
     const transCard = aside
-      .locator("div.cursor-pointer", { hasText: "Transition" })
+      .locator(
+        '[data-testid="editor-scene-card"][data-scene-kind="transition"]',
+      )
       .first()
     await transCard.hover()
     await transCard.getByTitle("Duplicate card").click()
 
     // Delete one duplicated question card
-    const cardToDelete = aside
-      .locator("div.cursor-pointer", { hasText: "Original Q2" })
-      .last()
+    await expect(
+      aside.locator('[data-testid^="editor-question-card-"]'),
+    ).toHaveCount(3)
+    await expect(aside.getByTestId("editor-scene-card")).toHaveCount(2)
+    await expect(
+      questionCard(page, 1).getByTestId("editor-question-select"),
+    ).toHaveAttribute("aria-label", "Original Q2")
+    const cardToDelete = questionCard(page, 2)
+    await expect(
+      cardToDelete.getByTestId("editor-question-select"),
+    ).toHaveAttribute("aria-label", "Original Q2 (Copy)")
     await cardToDelete.hover()
     await cardToDelete
       .locator(`button[aria-label="${t("quizz:question.deleteQuestion")}"]`)
@@ -706,9 +712,12 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
 
     // Confirm delete dialog
     await page.getByRole("button", { name: t("common:delete") }).click()
+    await expect(
+      aside.locator('[data-testid^="editor-question-card-"]'),
+    ).toHaveCount(2)
 
     // Verify remaining question 1 can still be edited smoothly
-    await aside.getByText("1").first().click()
+    await selectQuestionCard(page, 0)
     await expect(
       page.getByPlaceholder(t("quizz:question.placeholder")),
     ).toHaveValue("Original Q1")
@@ -723,7 +732,7 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await loginManager(page)
     await page.goto("/manager/quizz")
     await expect(page).toHaveURL(/\/manager\/quizz$/u)
-    await page.getByTestId("editor-mode-advanced").click()
+    await expectAdvancedEditor(page)
 
     const aside = page.locator("aside").first()
 
@@ -732,31 +741,28 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
       .getByPlaceholder(t("quizz:question.placeholder"))
       .fill("Question 1 Before Drag")
 
-    await page.getByTestId("studio-card-kind-select").click()
-    await page
-      .getByRole("option", {
-        name: t("extensions:timeline.transition", {
-          defaultValue: "Transition",
-        }),
-      })
-      .click()
-    await page.getByTestId("studio-add-card-btn").click()
+    await addTimelineCard(page, "transition")
+    await page.getByTestId("scene-title-input").fill("Transition Before Drag")
 
-    await page.getByTestId("studio-card-kind-select").click()
-    await page
-      .getByRole("option", {
-        name: t("extensions:timeline.quiz", { defaultValue: "Quiz" }),
-      })
-      .click()
-    await page.getByTestId("studio-add-card-btn").click()
+    await addTimelineCard(page, "quiz")
     await page
       .getByPlaceholder(t("quizz:question.placeholder"))
       .fill("Question 2 Before Drag")
 
     // Drag Transition card above Question 1
-    const cards = aside.locator("div.cursor-pointer")
-    const q1Card = cards.nth(0)
-    const transCard = cards.nth(1)
+    const cards = timelineCards(page)
+    await expect(cards).toHaveCount(3)
+    await expect
+      .poll(() => readTimelineOrder(page))
+      .toEqual([
+        { kind: "question", title: "Question 1 Before Drag", ordinal: "1" },
+        { kind: "transition", title: "Transition Before Drag", ordinal: null },
+        { kind: "question", title: "Question 2 Before Drag", ordinal: "2" },
+      ])
+    const q1Card = questionCard(page, 0)
+    const transCard = aside.locator(
+      '[data-testid="editor-scene-card"][data-scene-kind="transition"]',
+    )
 
     const q1Box = await q1Card.boundingBox()
     const transBox = await transCard.boundingBox()
@@ -780,6 +786,13 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     }
 
     await page.waitForTimeout(400)
+    await expect
+      .poll(() => readTimelineOrder(page))
+      .toEqual([
+        { kind: "transition", title: "Transition Before Drag", ordinal: null },
+        { kind: "question", title: "Question 1 Before Drag", ordinal: "1" },
+        { kind: "question", title: "Question 2 Before Drag", ordinal: "2" },
+      ])
 
     await saveScreenshot(page, "mixed_timeline_after_drag.png")
     telemetry.assertClean()
@@ -795,7 +808,7 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await loginManager(page)
     await page.goto("/manager/quizz")
     await expect(page).toHaveURL(/\/manager\/quizz$/u)
-    await page.getByTestId("editor-mode-advanced").click()
+    await expectAdvancedEditor(page)
 
     // Set quiz title
     await page.getByPlaceholder(t("quizz:titleQuizzPlaceholder")).fill(subject)
@@ -808,15 +821,7 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await answerInput(page, 1).fill("Persist Answer 2")
 
     // Add Transition card
-    await page.getByTestId("studio-card-kind-select").click()
-    await page
-      .getByRole("option", {
-        name: t("extensions:timeline.transition", {
-          defaultValue: "Transition",
-        }),
-      })
-      .click()
-    await page.getByTestId("studio-add-card-btn").click()
+    await addTimelineCard(page, "transition")
 
     // Set Transition Title
     const transitionTitleInput = page.getByPlaceholder(
@@ -827,55 +832,156 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await transitionTitleInput.fill("Persisted Transition Scene")
 
     // Add Survey Question 2
-    await page.getByTestId("studio-card-kind-select").click()
-    await page
-      .getByRole("option", {
-        name: t("extensions:timeline.survey", { defaultValue: "Survey" }),
-      })
-      .click()
-    await page.getByTestId("studio-add-card-btn").click()
+    await addTimelineCard(page, "survey")
     await page
       .getByPlaceholder(t("quizz:question.placeholder"))
       .fill("Persistent Survey Question 2")
     await answerInput(page, 0).fill("Persist Answer A")
     await answerInput(page, 1).fill("Persist Answer B")
 
-    // Click Save button
+    // A new quiz uses the original composite POST; Save keeps this editor open.
+    const editorUrl = page.url()
     const saveBtn = page.getByTestId("editor-save-btn")
-    await saveBtn.click()
+    const [created] = await Promise.all([
+      page.waitForResponse(
+        (response) =>
+          response.request().method() === "POST" &&
+          new URL(response.url()).pathname === "/api/extensions/quizzes",
+      ),
+      saveBtn.click(),
+    ])
+    expect(created.status()).toBe(201)
+    const receipt = (await created.json()) as {
+      quizId: string
+      revision: number
+    }
+    expect(receipt.quizId).toMatch(/^[A-Za-z0-9_-]+$/u)
+    expect(receipt.revision).toBe(1)
 
-    // Wait for save toast and navigation back to manager config
+    // Keep the original success-message deadline, then verify durable authored data.
     await expect(page.getByText(t("quizz:quizzSaved"))).toBeVisible({
       timeout: 10000,
     })
-    await expect(page).toHaveURL(/\/manager\/config$/u)
+    await expect(page).toHaveURL(editorUrl)
+    const stored = readQuizz(subject)
+    assert(stored)
+    expect(stored).toMatchObject({ id: receipt.quizId })
+    expect(stored.questions).toHaveLength(2)
+    expect(
+      stored.questions.map((question) => ({
+        question: question.question,
+        answers: question.answers,
+      })),
+    ).toEqual([
+      {
+        question: "Persistent Question 1",
+        answers: ["Persist Answer 1", "Persist Answer 2"],
+      },
+      {
+        question: "Persistent Survey Question 2",
+        answers: ["Persist Answer A", "Persist Answer B"],
+      },
+    ])
+    expect(stored.questions[1].playMode).toBe("survey")
+    const storedExtras = quizExtrasV2Schema.parse(
+      JSON.parse(
+        fs.readFileSync(
+          join(CONFIG_PATH, "extensions", "quizzes", `${receipt.quizId}.json`),
+          "utf-8",
+        ),
+      ),
+    )
+    expect(storedExtras.revision).toBe(1)
+    expect(storedExtras.timeline.map((item) => item.kind)).toEqual([
+      "question",
+      "transition",
+      "question",
+    ])
+    expect(storedExtras.timeline[0]).toMatchObject({
+      kind: "question",
+      questionId: storedExtras.questionIds[0],
+    })
+    expect(storedExtras.timeline[2]).toMatchObject({
+      kind: "question",
+      questionId: storedExtras.questionIds[1],
+    })
+    const [, transition] = storedExtras.timeline
+    assert(transition.kind === "transition")
+    expect(storedExtras.scenes[transition.sceneId]).toMatchObject({
+      kind: "transition",
+      title: "Persisted Transition Scene",
+    })
 
-    // Re-open the quiz from manager quiz list
+    // Exit is an explicit action; the ordinary native manager must remain reachable.
+    await page.getByTestId("editor-exit-btn").click()
+    await expect(page).toHaveURL(/\/manager\/config$/u)
+    await expect(
+      page.getByRole("button", {
+        name: t("manager:tabs.quizz"),
+        exact: true,
+      }),
+    ).toBeVisible()
+    await page.reload()
+
+    // Re-open through fresh original base and composite GETs, not editor memory.
     await openQuizzTab(page)
+    const baseRead = page.waitForResponse(
+      (response) =>
+        response.request().method() === "GET" &&
+        new URL(response.url()).pathname === `/api/quizz/${receipt.quizId}`,
+    )
+    const extrasRead = page.waitForResponse(
+      (response) =>
+        response.request().method() === "GET" &&
+        new URL(response.url()).pathname ===
+          `/api/extensions/quizzes/${receipt.quizId}`,
+    )
     await quizzRow(page, subject)
       .getByRole("button", { name: t("manager:quizz.edit") })
       .click()
+    const [baseResponse, extrasResponse] = await Promise.all([
+      baseRead,
+      extrasRead,
+    ])
+    expect(baseResponse.status()).toBe(200)
+    expect(extrasResponse.status()).toBe(200)
+    expect(await baseResponse.json()).toMatchObject({ ...stored })
+    const reopened = (await extrasResponse.json()) as { extras: unknown }
+    expect(quizExtrasV2Schema.parse(reopened.extras)).toEqual(storedExtras)
     await expect(page).toHaveURL(/\/manager\/quizz\/[A-Za-z0-9_-]+$/u)
+    await expect
+      .poll(() => readTimelineOrder(page))
+      .toEqual([
+        { kind: "question", title: "Persistent Question 1", ordinal: "1" },
+        {
+          kind: "transition",
+          title: "Persisted Transition Scene",
+          ordinal: null,
+        },
+        {
+          kind: "question",
+          title: "Persistent Survey Question 2",
+          ordinal: "2",
+        },
+      ])
 
     const aside = page.locator("aside").first()
 
     // Verify Question 1 content
-    await aside.getByText("1").first().click()
+    await selectQuestionCard(page, 0)
     await expect(
       page.getByPlaceholder(t("quizz:question.placeholder")),
     ).toHaveValue("Persistent Question 1")
-    await expect(
-      editCardTypeBar(page).getByTestId("toggle-kind-quiz"),
-    ).toHaveAttribute("data-state", "on")
+    await expect(cardTypeSelect(page)).toHaveValue("quiz")
 
     // Verify Transition card content
     await aside
-      .locator("div.cursor-pointer", { hasText: "Transition" })
-      .first()
+      .locator(
+        '[data-testid="editor-scene-card"][data-scene-kind="transition"]',
+      )
+      .getByTestId("editor-scene-select")
       .click()
-    await expect(
-      editCardTypeBar(page).getByTestId("toggle-kind-transition"),
-    ).toHaveAttribute("data-state", "on")
+    await expect(cardTypeSelect(page)).toHaveValue("transition")
     await expect(
       page.getByPlaceholder(
         t("extensions:studio.scene.titlePlaceholder", {
@@ -885,13 +991,11 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     ).toHaveValue("Persisted Transition Scene")
 
     // Verify Survey Question 2 content
-    await aside.getByText("2").first().click()
+    await selectQuestionCard(page, 1)
     await expect(
       page.getByPlaceholder(t("quizz:question.placeholder")),
     ).toHaveValue("Persistent Survey Question 2")
-    await expect(
-      editCardTypeBar(page).getByTestId("toggle-kind-survey"),
-    ).toHaveAttribute("data-state", "on")
+    await expect(cardTypeSelect(page)).toHaveValue("survey")
 
     await saveScreenshot(page, "saved_and_reopened_mixed_timeline.png")
     telemetry.assertClean()
@@ -906,11 +1010,16 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await expect(page).toHaveURL(/\/manager\/quizz$/u)
 
     // Change question 1 to estimation
-    await page.getByTestId("editor-panel-toggle-settings").click()
-    const settings = page.getByTestId("editor-panel-settings")
+    const settings = page
+      .getByTestId("editor-panel-edit")
+      .getByTestId("question-config")
+    await openSceneAdvancedOptions(page, settings)
     await expect(settings).toBeVisible()
     await settings.getByTestId("answer-type-estimation").click()
-    await page.getByTestId("editor-panel-close-settings").click()
+    await settings
+      .locator("xpath=ancestor::details[1]")
+      .locator(":scope > summary")
+      .click()
     await expect(settings).toBeHidden()
     await page
       .getByPlaceholder(t("quizz:question.placeholder"))
@@ -922,19 +1031,17 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await addBtn.click()
     await addBtn.click()
 
-    const aside = page.locator("aside").first()
-
     // Rapidly click between all cards
     for (let i = 1; i <= 4; i++) {
-      await aside.getByText(String(i)).first().click()
+      await selectQuestionCard(page, i - 1)
       await page.waitForTimeout(50)
     }
 
     // Rapidly switch between Questions and Settings tabs
     for (let i = 0; i < 3; i++) {
-      await page.getByTestId("studio-tab-settings").click()
+      await openStudioSettings(page)
       await page.waitForTimeout(50)
-      await page.getByTestId("studio-tab-questions").click()
+      await openStudioQuestions(page)
       await page.waitForTimeout(50)
     }
 
@@ -945,7 +1052,7 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     page,
   }) => {
     const subject = `Legacy Compatibility Quiz ${Date.now()}`
-    const _quizId = subject.toLowerCase().replace(/\W+/gu, "-")
+    const quizId = subject.toLowerCase().replace(/\W+/gu, "-")
 
     // Seed on disk strictly without sidecar
     seedQuizz(subject, {
@@ -962,6 +1069,13 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
       ],
     })
 
+    expect(
+      fs.existsSync(
+        join(CONFIG_PATH, "extensions", "quizzes", `${quizId}.json`),
+      ),
+    ).toBe(false)
+    const originalLegacy = readQuizz(subject)
+    assert(originalLegacy)
     const telemetry = setupTelemetry(page)
     await openQuizzTab(page)
     await quizzRow(page, subject)
@@ -973,23 +1087,68 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await expect(
       page.getByPlaceholder(t("quizz:question.placeholder")),
     ).toHaveValue("Legacy Pre-V2 Question")
-    await expect(
-      editCardTypeBar(page).getByTestId("toggle-kind-quiz"),
-    ).toHaveAttribute("data-state", "on")
+    await expect(cardTypeSelect(page)).toHaveValue("quiz")
 
     // Switch tabs and ensure no gameMode mutation occurs
     await page.getByTestId("studio-tab-participants").click()
-    await page.getByTestId("studio-tab-questions").click()
-    await expect(
-      editCardTypeBar(page).getByTestId("toggle-kind-quiz"),
-    ).toHaveAttribute("data-state", "on")
+    await openStudioQuestions(page)
+    await expect(cardTypeSelect(page)).toHaveValue("quiz")
 
-    // Save quiz
-    await page.getByTestId("editor-save-btn").click()
+    // Preserve a genuine legacy fixture and require the real existing-quiz PUT.
+    await saveStudioQuiz(page, quizId)
     await expect(page.getByText(t("quizz:quizzUpdated"))).toBeVisible({
       timeout: 10000,
     })
+    const stored = readQuizz(subject)
+    assert(stored)
+    expect(stored).toMatchObject({ id: quizId })
+    expect(stored.gameMode).toBe(originalLegacy.gameMode)
+    expect(stored.questions).toHaveLength(originalLegacy.questions.length)
+    expect(stored.questions).toMatchObject(originalLegacy.questions)
+    const storedExtras = quizExtrasV2Schema.parse(
+      JSON.parse(
+        fs.readFileSync(
+          join(CONFIG_PATH, "extensions", "quizzes", `${quizId}.json`),
+          "utf-8",
+        ),
+      ),
+    )
+    expect(storedExtras.questionIds).toHaveLength(1)
+    expect(storedExtras.timeline).toHaveLength(1)
+    expect(storedExtras.timeline[0]).toMatchObject({
+      kind: "question",
+      questionId: storedExtras.questionIds[0],
+    })
+
+    await page.getByTestId("editor-exit-btn").click()
     await expect(page).toHaveURL(/\/manager\/config$/u)
+    await expect(
+      page.getByRole("button", {
+        name: t("manager:tabs.quizz"),
+        exact: true,
+      }),
+    ).toBeVisible()
+    await page.reload()
+    await openQuizzTab(page)
+    const reopenedExtras = page.waitForResponse(
+      (response) =>
+        response.request().method() === "GET" &&
+        new URL(response.url()).pathname ===
+          `/api/extensions/quizzes/${quizId}`,
+    )
+    await quizzRow(page, subject)
+      .getByRole("button", { name: t("manager:quizz.edit") })
+      .click()
+    const response = await reopenedExtras
+    expect(response.status()).toBe(200)
+    const loaded = (await response.json()) as { extras: unknown }
+    expect(quizExtrasV2Schema.parse(loaded.extras)).toEqual(storedExtras)
+    await expect(
+      page.getByPlaceholder(t("quizz:question.placeholder")),
+    ).toHaveValue("Legacy Pre-V2 Question")
+    await expect(answerInput(page, 0)).toHaveValue("Original 1")
+    await expect(answerInput(page, 1)).toHaveValue("Original 2")
+    await expect(cardTypeSelect(page)).toHaveValue("quiz")
 
     telemetry.assertClean()
   })
@@ -1012,11 +1171,10 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
       ),
     ).toBeVisible()
 
-    const launchBtnNew = page.getByRole("button", {
-      name: t("extensions:studio.launch.launchButton", {
-        defaultValue: "Launch Live Show",
-      }),
-    })
+    const launchBtnNew = page.getByTestId("studio-launch-btn")
+    await expect(launchBtnNew).toHaveAccessibleName(
+      t("Prepare show", { ns: "tadazzSite" }),
+    )
     await expect(launchBtnNew).toBeDisabled()
 
     // Part 2: Verify missing media on a saved quiz blocks launch
@@ -1043,7 +1201,15 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
 
     const sidecarDir = join(CONFIG_PATH, "extensions", "quizzes")
     fs.mkdirSync(sidecarDir, { recursive: true })
-    const baseDigest = computeCanonicalBaseDigest({ subject, questions })
+    const seeded = readQuizz(subject)
+    assert(seeded)
+    expect(seeded).toMatchObject({
+      id: quizId,
+      gameMode: "quiz",
+      subject,
+      questions,
+    })
+    const baseDigest = computeCanonicalBaseDigest(seeded)
     const defaultV2 = createDefaultQuizExtrasV2(quizId, [q1Id], baseDigest)
     const extras: QuizExtrasV2 = {
       ...defaultV2,
@@ -1063,33 +1229,40 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
         },
       },
     }
+    const validatedExtras = quizExtrasV2Schema.parse(extras)
+    expect(validatedExtras.baseDigest).toBe(computeCanonicalBaseDigest(seeded))
     fs.writeFileSync(
       join(sidecarDir, `${quizId}.json`),
-      JSON.stringify(extras, null, 2),
+      JSON.stringify(validatedExtras, null, 2),
       "utf-8",
     )
 
     await openQuizzTab(page)
+    const loadedExtras = page.waitForResponse(
+      (response) =>
+        response.request().method() === "GET" &&
+        new URL(response.url()).pathname ===
+          `/api/extensions/quizzes/${quizId}`,
+    )
     await quizzRow(page, subject)
       .getByRole("button", { name: t("manager:quizz.edit") })
       .click()
     await expect(page).toHaveURL(/\/manager\/quizz\/[A-Za-z0-9_-]+$/u)
+    const loadedResponse = await loadedExtras
+    expect(loadedResponse.status()).toBe(200)
+    const loaded = (await loadedResponse.json()) as { extras: unknown }
+    expect(quizExtrasV2Schema.parse(loaded.extras)).toEqual(validatedExtras)
 
     await page.getByTestId("studio-tab-launch").click()
 
     await expect(
-      page.getByText(
-        t("extensions:studio.launch.missingMediaWarning", {
-          defaultValue: "Some media cards have empty URLs",
-        }),
-      ),
+      page.getByText(t("Missing image or video", { ns: "tadazzSite" })),
     ).toBeVisible()
 
-    const launchBtnSaved = page.getByRole("button", {
-      name: t("extensions:studio.launch.launchButton", {
-        defaultValue: "Launch Live Show",
-      }),
-    })
+    const launchBtnSaved = page.getByTestId("studio-launch-btn")
+    await expect(launchBtnSaved).toHaveAccessibleName(
+      t("Prepare show", { ns: "tadazzSite" }),
+    )
     await expect(launchBtnSaved).toBeDisabled()
 
     telemetry.assertClean()
@@ -1103,7 +1276,7 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await page.goto("/manager/quizz")
     await expect(page).toHaveURL(/\/manager\/quizz$/u)
 
-    const cardTypeBar = headerCardTypeBar(page)
+    const cardTypeBar = cardTypeSelect(page)
     const saveBtn = page.getByTestId("editor-save-btn")
     const exitBtn = page.getByTestId("editor-exit-btn")
 
@@ -1120,16 +1293,12 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     ).toBeVisible()
 
     // 3. Click Settings tab
-    await page.getByTestId("studio-tab-settings").click()
+    await openStudioSettings(page)
     await expect(cardTypeBar).not.toBeVisible()
     await expect(saveBtn).toBeVisible()
     await expect(exitBtn).toBeVisible()
     await expect(
-      page.getByText(
-        t("extensions:studio.settings.globalTitle", {
-          defaultValue: "Studio Settings & Defaults",
-        }),
-      ),
+      page.getByText(t("Game settings", { ns: "tadazzSite" })),
     ).toBeVisible()
 
     // 4. Click Launch tab
@@ -1139,11 +1308,9 @@ test.describe("Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15)
     await expect(exitBtn).toBeVisible()
 
     // 5. Click back to Questions tab
-    await page.getByTestId("studio-tab-questions").click()
+    await openStudioQuestions(page)
     await expect(cardTypeBar).toBeVisible()
-    await expect(
-      headerCardTypeBar(page).getByTestId("toggle-kind-quiz"),
-    ).toHaveAttribute("data-state", "on")
+    await expect(cardTypeSelect(page)).toHaveValue("quiz")
 
     await saveScreenshot(page, "settings_and_launch_nav.png")
     telemetry.assertClean()

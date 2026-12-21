@@ -78,7 +78,9 @@ export function useCatalogueAudio({
   const sequence = useRef(0)
 
   useEffect(() => {
-    if (enabled) setActivated(true)
+    if (enabled) {
+      setActivated(true)
+    }
   }, [enabled])
   useLayoutEffect(
     () => () => {
@@ -89,20 +91,31 @@ export function useCatalogueAudio({
   )
   const captureControls = useCallback((controls: AudioControlState) => {
     controlsRef.current = controls
+
     return null
   }, [])
   const unlockAudio = useCallback(() => {
-    if (controlsRef.current?.blocked) controlsRef.current.unlock()
+    if (controlsRef.current?.blocked) {
+      controlsRef.current.unlock()
+    }
   }, [])
   const playEffect = useCallback(
     (name: string, identity?: string) => {
-      if (name === "curtains-closed") setClosedScreenKey(screenKey)
+      if (name === "curtains-closed") {
+        setClosedScreenKey(screenKey)
+      }
+
       if (
         !enabledRef.current ||
         (identity && playedActions.current.has(identity))
-      )
+      ) {
         return
-      if (identity) playedActions.current.add(identity)
+      }
+
+      if (identity) {
+        playedActions.current.add(identity)
+      }
+
       sequence.current += 1
       events.dispatchEvent(
         new CustomEvent("tadazz:sfx", {
@@ -153,6 +166,7 @@ export function useCatalogueAudio({
       }),
     }),
   )
+
   return {
     playEffect,
     musicUrl: enabled && !closed ? (track?.url ?? "") : "",

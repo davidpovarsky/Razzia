@@ -28,10 +28,7 @@ export function ApprovedThemeEmblem({ family }: { family: ApprovedThemeId }) {
       "M29 31H71L89 71H66L56 59H44L34 71H11Z",
       "M27 44V60M19 52H35M67 46H68M75 55H76",
     ],
-    "mystery-noir": [
-      "M35 47a20 20 0 1 1 30 0L69 83H31Z",
-      "M50 59V70",
-    ],
+    "mystery-noir": ["M35 47a20 20 0 1 1 30 0L69 83H31Z", "M50 59V70"],
     "sports-arena": [
       "M28 16H72V40C72 59 60 67 50 67S28 59 28 40Z",
       "M28 25H13V37C13 48 20 52 31 52M72 25H87V37C87 48 80 52 69 52M50 68V83M30 88H70",
@@ -69,7 +66,9 @@ function RoundBadge({ data }: { data: TadazzV4Data }) {
           {labels.storyRound} <b>{data.round}</b>
         </span>
       ) : null}
-      <span className="ap-question-label ap-accessible-title">{labels.questionLabel}</span>
+      <span className="ap-question-label ap-accessible-title">
+        {labels.questionLabel}
+      </span>
       <strong className="ap-question-number" dir="ltr">
         {data.number}
         {data.totalQuestions ? <small> / {data.totalQuestions}</small> : null}
@@ -106,7 +105,9 @@ function ScoreStrip({
           data-score-rank={index + 1}
         >
           <ApprovedThemeEmblem family={family} />
-          <span className="ap-score-name" dir="auto">{entry.name}</span>
+          <span className="ap-score-name" dir="auto">
+            {entry.name}
+          </span>
           <strong className="ap-score-value">{entry.score}</strong>
         </div>
       ))}
@@ -123,7 +124,9 @@ function Surface({
     return (
       <>
         <section className="ap-royal-plaque ap-question-zone">
-          <span className="ap-plaque-crest"><ApprovedThemeEmblem family={family} /></span>
+          <span className="ap-plaque-crest">
+            <ApprovedThemeEmblem family={family} />
+          </span>
           {question}
         </section>
         <section className="ap-royal-rails ap-answer-zone">{answers}</section>
@@ -143,8 +146,14 @@ function Surface({
   if (family === "neon-arcade") {
     return (
       <section className="ap-neon-console ap-shared-board">
-        <span className="ap-console-corner ap-console-corner-left" aria-hidden="true" />
-        <span className="ap-console-corner ap-console-corner-right" aria-hidden="true" />
+        <span
+          className="ap-console-corner ap-console-corner-left"
+          aria-hidden="true"
+        />
+        <span
+          className="ap-console-corner ap-console-corner-right"
+          aria-hidden="true"
+        />
         <div className="ap-question-zone">{question}</div>
         <section className="ap-answer-zone">{answers}</section>
       </section>
@@ -155,7 +164,9 @@ function Surface({
     return (
       <section className="ap-noir-dossier ap-shared-board">
         <div className="ap-question-zone">{question}</div>
-        <span className="ap-noir-seal" aria-hidden="true"><ApprovedThemeEmblem family={family} /></span>
+        <span className="ap-noir-seal" aria-hidden="true">
+          <ApprovedThemeEmblem family={family} />
+        </span>
         <section className="ap-answer-zone">{answers}</section>
       </section>
     )
@@ -164,10 +175,22 @@ function Surface({
   if (family === "magic-storybook") {
     return (
       <article className="ap-story-scroll ap-shared-board">
-        <div className="ap-scroll-corner ap-scroll-corner-left" aria-hidden="true">✧</div>
-        <div className="ap-scroll-corner ap-scroll-corner-right" aria-hidden="true">✧</div>
+        <div
+          className="ap-scroll-corner ap-scroll-corner-left"
+          aria-hidden="true"
+        >
+          ✧
+        </div>
+        <div
+          className="ap-scroll-corner ap-scroll-corner-right"
+          aria-hidden="true"
+        >
+          ✧
+        </div>
         <div className="ap-question-zone">{question}</div>
-        <div className="ap-scroll-divider" aria-hidden="true"><span />✦<span /></div>
+        <div className="ap-scroll-divider" aria-hidden="true">
+          <span />✦<span />
+        </div>
         <section className="ap-answer-zone">{answers}</section>
       </article>
     )
@@ -194,26 +217,36 @@ export function ApprovedThemeScene(parts: ApprovedThemeParts) {
 
   return (
     <div
-      className={`og-world ap-world ap-${family}${questionMode ? " ap-gameplay" : " ap-event"}`}
+      className={`og-world ap-world ap-${family}${questionMode ? "ap-gameplay" : "ap-event"}`}
       data-original-layout={`${family}-approved-stage`}
       data-approved-scene={scene}
       data-ap-picture-answers={hasPictures ? "true" : "false"}
       data-ap-answer-count={data.answerCount ?? data.answers?.length ?? 0}
       data-ap-question-image={data.questionImage ? "true" : "false"}
-      style={{ "--ap-answer-count": data.answerCount ?? data.answers?.length ?? 0 } as CSSProperties}
+      style={
+        {
+          "--ap-answer-count": data.answerCount ?? data.answers?.length ?? 0,
+        } as CSSProperties
+      }
     >
       <h1 className="ap-accessible-title">{APPROVED_THEME_NAMES[family]}</h1>
       {questionMode ? (
         <>
           <RoundBadge data={data} />
-          <Surface family={family} question={parts.question} answers={parts.answers} />
+          <Surface
+            family={family}
+            question={parts.question}
+            answers={parts.answers}
+          />
           <aside className="ap-clock-dock">{parts.clock}</aside>
           <footer className="ap-status-dock">{parts.status}</footer>
           <ScoreStrip family={family} data={data} />
         </>
       ) : (
         <>
-          <div className="ap-event-emblem" aria-hidden="true"><ApprovedThemeEmblem family={family} /></div>
+          <div className="ap-event-emblem" aria-hidden="true">
+            <ApprovedThemeEmblem family={family} />
+          </div>
           <div className="ap-event-content">{event}</div>
         </>
       )}

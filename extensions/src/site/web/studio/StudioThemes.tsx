@@ -132,7 +132,11 @@ export function StudioThemes({
             const definition = showThemeRegistry
               .listLatest()
               .find((theme) => theme.id === id)
-            if (!definition) return []
+
+            if (!definition) {
+              return []
+            }
+
             const demo =
               authoredDemoCatalogue.find((game) => game.id === id) ??
               authoredDemoCatalogue.find((game) => game.themeId === id)
@@ -145,6 +149,7 @@ export function StudioThemes({
               i18n.language,
               t,
             )
+
             return (
               <article
                 className="theme-design"

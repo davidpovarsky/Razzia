@@ -20,7 +20,9 @@ const mocks = vi.hoisted(() => ({
   readComposition: vi.fn(),
   authorizeMedia: vi.fn(),
 }))
-vi.mock("@razzia/web/lib/session", () => ({ getClientId: () => mocks.account }))
+vi.mock("@razzia/web/lib/session", () => ({
+  getClientId: () => mocks.account,
+}))
 vi.mock("../../site/components/game-preview/account-provider", () => ({
   createAccountPreviewAccess: () => ({
     assertSession: mocks.assertSession,
@@ -45,6 +47,7 @@ const pin = {
 }
 function appearance() {
   const registry = structuredClone(getApplicationShowLibrary())
+
   return {
     registry,
     document: {
@@ -146,7 +149,7 @@ function packageFixture() {
   }))
   const url = `https://isolated.example/render?ticket=synthetic.receipt&theme=${definition.id}`
   mocks.request.mockImplementation(async (path: string) => {
-    if (path === "/api/packages/")
+    if (path === "/api/packages/") {
       return {
         packages: [
           {
@@ -159,11 +162,20 @@ function packageFixture() {
           },
         ],
       }
-    if (path === "/api/packages/uploads/private-upload") return receipt
-    if (path.startsWith("/api/packages/runtime/")) return { url }
+    }
+
+    if (path === "/api/packages/uploads/private-upload") {
+      return receipt
+    }
+
+    if (path.startsWith("/api/packages/runtime/")) {
+      return { url }
+    }
+
     throw new Error(`Unexpected request: ${path}`)
   })
   mocks.authorizeMedia.mockResolvedValue(assets)
+
   return {
     definition,
     receipt,

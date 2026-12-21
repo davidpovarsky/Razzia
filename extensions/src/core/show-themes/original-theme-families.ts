@@ -9,6 +9,7 @@ export const ORIGINAL_THEME_IDS = [
   "sports-arena",
   "mystery-noir",
   "family-mixup",
+  "school-files",
 ] as const
 
 export type OriginalThemeId = (typeof ORIGINAL_THEME_IDS)[number]

@@ -56,6 +56,7 @@ const server = createServer((req, res) => {
 })
 await new Promise((r) => server.listen(0, "127.0.0.1", r))
 let browser, failure
+
 try {
   browser = await (engine === "webkit" ? webkit : chromium).launch(
     engine === "webkit"
@@ -164,6 +165,7 @@ try {
           box.x + box.width / 2,
           box.y + box.height / 2,
         )
+
         return {
           text: node.textContent,
           foreground: hit === node || node.contains(hit),
@@ -178,6 +180,7 @@ try {
     assert.equal(badge.foreground, true)
     assert.equal(badge.overlapsNumber, false)
     assert.equal(badge.clipped, false)
+
     return badge
   }
   const englishBadge = await checkBadge()
@@ -248,6 +251,7 @@ try {
   await browser?.close()
   await new Promise((r) => server.close(r))
 }
+
 const files = [
   "extensions/src/presentation/tadazz-answer-cards.tsx",
   "extensions/src/presentation/tadazz-answer-cards.css",
@@ -291,4 +295,7 @@ console.log(
     failure,
   }),
 )
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

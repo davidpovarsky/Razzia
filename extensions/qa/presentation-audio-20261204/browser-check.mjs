@@ -45,13 +45,16 @@ const roots = [
 ]
 const serve = (req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, "http://local").pathname)
+
   if (pathname === "/") {
     res.setHeader("Content-Type", "text/html")
     res.end(
       '<!doctype html><html><body><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>',
     )
+
     return
   }
+
   let file =
     pathname === "/fixture.js"
       ? bundle
@@ -63,11 +66,14 @@ const serve = (req, res) => {
               fs.existsSync(p) &&
               fs.statSync(p).isFile(),
           )
+
   if (!file) {
     res.statusCode = 404
     res.end()
+
     return
   }
+
   const size = fs.statSync(file).size,
     ext = path.extname(file)
   res.setHeader(
@@ -82,6 +88,7 @@ const serve = (req, res) => {
   )
   res.setHeader("Accept-Ranges", "bytes")
   const range = /bytes=(\d+)-(\d*)/.exec(req.headers.range ?? "")
+
   if (range) {
     const start = Number(range[1]),
       end = Math.min(size - 1, range[2] ? Number(range[2]) : size - 1)
@@ -111,8 +118,12 @@ const server = http.createServer((req, res) => {
       ),
     ),
   )
-  if (latency) setTimeout(() => serve(req, res), latency)
-  else serve(req, res)
+
+  if (latency) {
+    setTimeout(() => serve(req, res), latency)
+  } else {
+    serve(req, res)
+  }
 })
 await new Promise((r) => server.listen(0, "127.0.0.1", r))
 const origin = "http://127.0.0.1:" + server.address().port
@@ -150,7 +161,8 @@ await page.addInitScript(() => {
     for (const event of ["playing", "timeupdate", "ended", "pause", "error"]) {
       a.addEventListener(event, () => {
         const attempt = latest.get(a)
-        if (attempt && attempt.src === a.getAttribute("src"))
+
+        if (attempt && attempt.src === a.getAttribute("src")) {
           attempt.samples.push({
             event,
             at: performance.now(),
@@ -160,8 +172,10 @@ await page.addInitScript(() => {
             ended: a.ended,
             volume: a.volume,
           })
+        }
       })
     }
+
     return a
   }
   window.Audio.prototype = Original.prototype
@@ -178,9 +192,11 @@ await page.addInitScript(() => {
       plays.push(attempt)
       latest.set(this, attempt)
     }
+
     const pending = play.call(this)
     const attempt = latest.get(this)
-    if (attempt)
+
+    if (attempt) {
       pending.then(
         () => {
           attempt.resolvedAt = performance.now()
@@ -190,6 +206,8 @@ await page.addInitScript(() => {
           attempt.errorName = error?.name
         },
       )
+    }
+
     return pending
   }
 })
@@ -210,7 +228,10 @@ const snap = () =>
 const delay = (ms) => page.waitForTimeout(ms)
 const verify = (name, ok, evidence) => {
   checks.push({ name, ok, evidence })
-  if (!ok) throw new Error(name)
+
+  if (!ok) {
+    throw new Error(name)
+  }
 }
 let result = {
   mode,
@@ -222,6 +243,7 @@ let result = {
   ),
   startedAt: new Date().toISOString(),
 }
+
 try {
   if (mode.startsWith("catalogue-transport")) {
     result.catalogueSources = {
@@ -252,6 +274,7 @@ try {
       (await snap()).every((a) => a.paused),
       await snap(),
     )
+
     if (mode.includes("fade")) {
       const isScene = mode.includes("scene")
       await page.getByTestId(isScene ? "start-scene" : "start-stage").click()
@@ -310,6 +333,7 @@ try {
       )
       await page.getByTestId("transport-mute").click()
       await delay(120)
+
       if (mode.includes("expiry")) {
         verify(
           "Unmute does not revive an excerpt completed while muted",
@@ -435,6 +459,7 @@ try {
         await snap(),
       )
     }
+
     await page.getByTestId("transport-close").click()
     await delay(100)
     verify(
@@ -541,13 +566,15 @@ try {
       await snap(),
     )
   } else if (mode.startsWith("native-transition")) {
-    if (mode.includes("catalogue"))
+    if (mode.includes("catalogue")) {
       result.catalogueHookSha256 = hash(
         path.join(
           root,
           "extensions/src/site/web/marketing/use-catalogue-audio.ts",
         ),
       )
+    }
+
     await page.goto(origin)
     await page.waitForFunction(() => window.nativeQa?.ready)
     await page.getByTestId("old-screen-cue").click()
@@ -588,6 +615,7 @@ try {
         .every((a) => a.paused),
       await snap(),
     )
+
     if (mode.includes("catalogue-shared")) {
       await page.getByTestId("participant-cue").click()
       await page.waitForFunction(
@@ -670,8 +698,11 @@ try {
       null,
       { timeout: 15000 },
     )
-    if (await page.getByTestId("host-enable-audio").isVisible())
+
+    if (await page.getByTestId("host-enable-audio").isVisible()) {
       await page.getByTestId("host-enable-audio").click()
+    }
+
     await page.waitForFunction(
       () =>
         window.__audioEvidence.audios.some(
@@ -711,7 +742,7 @@ try {
       const waitPlaying = async (url, after) => {
         const args = { url, after }
         const observed = ({ url, after }) => {
-          if (after !== undefined)
+          if (after !== undefined) {
             return window.__audioEvidence.plays
               .slice(after)
               .some(
@@ -724,6 +755,8 @@ try {
                       s.at - p.at >= 25,
                   ),
               )
+          }
+
           return window.__audioEvidence.audios.some(
             (a) =>
               a.getAttribute("src") === url &&
@@ -758,8 +791,11 @@ try {
           args,
           { timeout: 12000, polling: 20 },
         )
-        if (await page.getByTestId("host-enable-audio").isVisible())
+
+        if (await page.getByTestId("host-enable-audio").isVisible()) {
           await page.getByTestId("host-enable-audio").click()
+        }
+
         await page.waitForFunction(observed, args, {
           timeout: 12000,
           polling: 20,
@@ -784,6 +820,7 @@ try {
                     ),
                 args,
               )
+
         return { ...current, attempt }
       }
       let epoch = 2
@@ -804,7 +841,8 @@ try {
         window.audioQa.configure({ audioExtras: window.audioQa.audio() }),
       )
       await delay(60)
-      if (sections.has("effects"))
+
+      if (sections.has("effects")) {
         for (const { id, setting } of inventory.effects.slice(
           Number(process.env.AUDIO_QA_EFFECT_START ?? 0),
         )) {
@@ -816,6 +854,7 @@ try {
             (n) => window.audioQa.emit(n, "matrix-effect-" + n),
             id,
           )
+
           if (!setting?.url || setting.volume === 0) {
             await delay(100)
             verify(
@@ -834,7 +873,9 @@ try {
             )
           }
         }
-      if (sections.has("scopes"))
+      }
+
+      if (sections.has("scopes")) {
         for (const transition of [
           { screenKey: "next-screen" },
           { activeCardKey: "next-question" },
@@ -858,6 +899,7 @@ try {
                   volume: 0.4,
                 },
               }
+
               return a
             }),
             epoch: ++epoch,
@@ -874,6 +916,8 @@ try {
             await snap(),
           )
         }
+      }
+
       await page.evaluate(() =>
         window.audioQa.configure({
           audioExtras: window.audioQa.audio(),
@@ -887,7 +931,8 @@ try {
         }),
       )
       await delay(60)
-      if (sections.has("music"))
+
+      if (sections.has("music")) {
         for (const { id } of inventory.music) {
           await configure({
             soundtrackSlot: id,
@@ -908,18 +953,24 @@ try {
             { url, active, settled: playing },
           )
         }
+      }
 
       await configure({
         soundtrackSlot: undefined,
         continuityKey: undefined,
         stageOwnsReveal: false,
       })
-      if (sections.has("cues"))
+
+      if (sections.has("cues")) {
         for (const { id, setting } of inventory.cues) {
           const beforePlays = await page.evaluate(
             () => window.__audioEvidence.plays.length,
           )
-          await configure({ cueId: id, screenKey: "cue-" + id, epoch: ++epoch })
+          await configure({
+            cueId: id,
+            screenKey: "cue-" + id,
+            epoch: ++epoch,
+          })
           const url = await page
             .getByTestId("audio-cue-player-state")
             .getAttribute("data-audio-url")
@@ -930,6 +981,8 @@ try {
             { active, url, expected: setting.url },
           )
         }
+      }
+
       await configure({ cueId: undefined })
 
       if (sections.has("controls")) {
@@ -1078,6 +1131,7 @@ try {
           await snap(),
         )
       }
+
       if (sections.has("duration")) {
         await page.evaluate(() => {
           const audio = window.audioQa.audio()
@@ -1109,10 +1163,12 @@ try {
           limited,
         )
       }
+
       await page.goto("about:blank")
       verify("Page teardown completes", true, { pageErrors: errors })
     }
   }
+
   result.ok = true
 } catch (e) {
   result.ok = false
@@ -1130,5 +1186,8 @@ try {
   console.log(JSON.stringify(result))
   await browser.close()
   server.close()
-  if (!result.ok) process.exitCode = 1
+
+  if (!result.ok) {
+    process.exitCode = 1
+  }
 }

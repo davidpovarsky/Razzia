@@ -48,6 +48,8 @@ export * from "./studio-migrate"
 
 export * from "./reveal"
 
+export * from "./result-reveal-timing"
+
 export * from "./revisions"
 
 export * from "./state"

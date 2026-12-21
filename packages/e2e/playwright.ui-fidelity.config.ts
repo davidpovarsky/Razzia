@@ -35,6 +35,7 @@ for (const [source, destination] of [
 }
 
 export default defineConfig({
+  globalSetup: "./utils/seed-legacy-manager.ts",
   testDir: "tests",
   testMatch: ["ui-fidelity.spec.ts"],
   outputDir: "test-results/ui-fidelity",

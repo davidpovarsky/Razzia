@@ -4,6 +4,7 @@ import { defineConfig, devices } from "@playwright/test"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
 const runner = process.env.TADAZZ_TEST_NODE ?? process.execPath
+
 export default defineConfig({
   testDir: "src/site/tests/browser",
   testMatch: ["social-login.spec.ts", "oauth-login.spec.ts"],

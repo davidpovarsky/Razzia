@@ -2163,7 +2163,8 @@
 .tzv4-stage[data-original-version="1.1.0"] .tz-unified-lobby {
   --join-top: 340px;
 }
-.tzv4-stage[data-original-version="1.1.0"][data-original-family="sports-arena"] .tz-unified-lobby {
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="sports-arena"]
+  .tz-unified-lobby {
   --join-top: 420px;
 }
 .tzv4-stage[data-original-version="1.1.0"] .tz-unified-lobby .tz-lobby-join {

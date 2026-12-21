@@ -116,6 +116,11 @@ export function useGamePreview(
       void ownerRef.current?.open(hostRef.current)
     }
   }, [])
+  const retry = useCallback(() => {
+    if (stateRef.current.status === "unavailable" && hostRef.current) {
+      void ownerRef.current?.open(hostRef.current)
+    }
+  }, [])
   const close = useCallback((restoreFocus = true) => {
     restoreTriggerFocus.current = restoreFocus
     ownerRef.current?.close()
@@ -204,6 +209,7 @@ export function useGamePreview(
     state,
     pending,
     open,
+    retry,
     close,
     run,
     hostRef,

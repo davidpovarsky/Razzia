@@ -17,6 +17,7 @@ export function StudioPersistentWorkspace({
   const { t } = useTranslation()
   const { inspectorRequest } = useStudioEditor()
   const [target, setTarget] = useState<HTMLDivElement | null>(null)
+
   return (
     <InspectorTarget.Provider value={target}>
       <EditorWorkspace
@@ -60,6 +61,7 @@ export function StudioWorkspaceContent({
   children: ReactNode
 }) {
   const target = useContext(InspectorTarget)
+
   return (
     <>
       {target && createPortal(inspector, target)}

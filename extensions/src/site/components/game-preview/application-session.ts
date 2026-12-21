@@ -61,6 +61,7 @@ export function createApplicationPreviewSession(options: {
         !card.mediaUrl &&
         !card.lottieUrl &&
         !card.overlayAnimations?.length
+
       return {
         ...chapter,
         ...(defaultFamilyOpening
@@ -224,7 +225,10 @@ export function createApplicationPreviewSession(options: {
     }
   }
   const stop = (preserveIntent = false) => {
-    if (!preserveIntent) playRequested = false
+    if (!preserveIntent) {
+      playRequested = false
+    }
+
     clear()
     clock.pause()
   }
@@ -358,16 +362,23 @@ export function createApplicationPreviewSession(options: {
     }
   }
   const visibility = () => {
-    if (disposed) return
+    if (disposed) {
+      return
+    }
+
     if (document.hidden) {
       const ticket = ++generation
       stop(Boolean(preserveRehearsal))
       void render()
         .then(() => {
-          if (!disposed && ticket === generation) emit()
+          if (!disposed && ticket === generation) {
+            emit()
+          }
         })
         .catch(() => {
-          if (!disposed && ticket === generation) fail()
+          if (!disposed && ticket === generation) {
+            fail()
+          }
         })
     } else if (
       preserveRehearsal &&

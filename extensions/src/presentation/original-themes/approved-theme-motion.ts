@@ -34,16 +34,21 @@ function transformFor(
   switch (family) {
     case "royal-quiz":
       return `perspective(1400px) translate3d(0,${fixed(r * (answer ? 24 : 18))}px,0) rotateX(${fixed(r * (answer ? -7 : -2))}deg)`
+
     case "neon-arcade":
       return `translate3d(${fixed(r * (answer ? side * 38 : 0))}px,${fixed(r * (answer ? 0 : 12))}px,0) scaleX(${fixed(1 - r * 0.018)})`
+
     case "mystery-noir":
       return `translate3d(0,${fixed(r * (answer ? 16 : 12))}px,0)`
+
     case "sports-arena":
       return `translate3d(${fixed(r * (answer ? side * 64 : -30))}px,0,0) skewX(${fixed(r * (answer ? side * -3 : -2))}deg)`
+
     case "magic-storybook":
       return answer
         ? `perspective(1500px) translate3d(${fixed(r * side * 12)}px,${fixed(r * 27)}px,0) rotateY(${fixed(r * side * -9)}deg)`
         : `translate3d(0,${fixed(r * 16)}px,0) scale(${fixed(1 - r * 0.012)})`
+
     case "retro-tv":
       return `perspective(1200px) translate3d(0,${fixed(r * (answer ? 12 : 0))}px,0) rotateX(${fixed(r * (answer ? -28 : 0))}deg) scale(${fixed(1 - r * (answer ? 0 : 0.018))})`
   }

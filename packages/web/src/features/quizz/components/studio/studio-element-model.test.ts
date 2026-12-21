@@ -300,12 +300,17 @@ describe("single-editor indexed answer removal", () => {
 describe("theme-declared dynamic elements", () => {
   function family() {
     const snapshot = fixture()
-    if (snapshot.extras.schemaVersion !== 2) throw Error("fixture")
+
+    if (snapshot.extras.schemaVersion !== 2) {
+      throw Error("fixture")
+    }
+
     snapshot.extras.defaults.showTheme = {
       id: "family-mixup",
       version: "1.1.0",
       overrides: {},
     }
+
     return snapshot
   }
   const id = "theme:family-emblem"
@@ -373,7 +378,11 @@ describe("theme-declared dynamic elements", () => {
   })
   it("supports screen type and explicit selection without modifying unrelated scope", () => {
     const after = family()
-    if (after.extras.schemaVersion !== 2) throw Error("fixture")
+
+    if (after.extras.schemaVersion !== 2) {
+      throw Error("fixture")
+    }
+
     applyStudioElementStyle(after, {
       id,
       patch: { opacity: 0.6 },

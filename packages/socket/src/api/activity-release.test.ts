@@ -4,12 +4,22 @@ import { join } from "node:path"
 import { Hono } from "hono"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 const rooms = vi.hoisted(() => ({ count: 0 }))
-vi.mock("../services/registry", () => ({ default: { getInstance: () => ({ getGameCount: () => rooms.count }) } }))
+vi.mock("../services/registry", () => ({
+  default: { getInstance: () => ({ getGameCount: () => rooms.count }) },
+}))
 import { activityRelease } from "./activity-release"
-import { assertRoomAdmission, ReleaseDrainingError, releaseDrainPath } from "../services/release-admission"
+import {
+  assertRoomAdmission,
+  ReleaseDrainingError,
+  releaseDrainPath,
+} from "../services/release-admission"
 const app = new Hono().route("/release", activityRelease)
 const secret = "fixture-release-operator-key-0123456789"
-const request = (path: string, token = secret) => app.request(`http://localhost/release${path}`, { method: "POST", headers: { "X-Tadazz-Release-Key": token } })
+const request = (path: string, token = secret) =>
+  app.request(`http://localhost/release${path}`, {
+    method: "POST",
+    headers: { "X-Tadazz-Release-Key": token },
+  })
 let directory: string
 
 describe("atomic native room admission during a release", () => {
@@ -19,7 +29,10 @@ describe("atomic native room admission during a release", () => {
     vi.stubEnv("TADAZZ_ACTIVITY_OPERATOR_KEY", secret)
     rooms.count = 0
   })
-  afterEach(() => { vi.unstubAllEnvs(); rmSync(directory, { recursive: true, force: true }) })
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    rmSync(directory, { recursive: true, force: true })
+  })
   it("rejects unauthenticated operators without modifying admission", async () => {
     expect((await request("/drain", "wrong")).status).toBe(404)
     expect(existsSync(releaseDrainPath())).toBe(false)
@@ -27,7 +40,11 @@ describe("atomic native room admission during a release", () => {
   })
   it("holds new rooms before claiming zero-room readiness and resumes explicitly", async () => {
     const response = await request("/drain")
-    expect(await response.json()).toEqual({ draining: true, activeRooms: 0, ready: true })
+    expect(await response.json()).toEqual({
+      draining: true,
+      activeRooms: 0,
+      ready: true,
+    })
     expect(() => assertRoomAdmission()).toThrow(ReleaseDrainingError)
     expect((await request("/resume")).status).toBe(200)
     expect(() => assertRoomAdmission()).not.toThrow()
@@ -36,7 +53,11 @@ describe("atomic native room admission during a release", () => {
     rooms.count = 2
     const response = await request("/drain")
     expect(response.status).toBe(409)
-    expect(await response.json()).toEqual({ draining: true, activeRooms: 2, ready: false })
+    expect(await response.json()).toEqual({
+      draining: true,
+      activeRooms: 2,
+      ready: false,
+    })
     expect(rooms.count).toBe(2)
     expect(() => assertRoomAdmission()).toThrow(ReleaseDrainingError)
     rooms.count = 0
@@ -44,7 +65,9 @@ describe("atomic native room admission during a release", () => {
   })
   it("does not expose room counts when the machine operation is unconfigured", async () => {
     vi.stubEnv("TADAZZ_ACTIVITY_OPERATOR_KEY", "")
-    const response = await app.request("http://localhost/release", { headers: { "X-Tadazz-Release-Key": secret } })
+    const response = await app.request("http://localhost/release", {
+      headers: { "X-Tadazz-Release-Key": secret },
+    })
     expect(response.status).toBe(404)
   })
 })

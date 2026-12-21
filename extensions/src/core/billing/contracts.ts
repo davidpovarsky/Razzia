@@ -127,6 +127,7 @@ export interface EventLicence {
   expiresAt: number
   status: "active" | "unassigned" | "expired" | "revoked"
 }
+
 export interface BillingSnapshot {
   legacyAccess?: boolean
   enabled: boolean

@@ -29,7 +29,14 @@ import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/M
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { mediaListQuery } from "@razzia/web/features/quizz/queries"
 import { useQuery } from "@tanstack/react-query"
-import { ChevronDown, Music, Play, Sparkles, Square, Volume2 } from "lucide-react"
+import {
+  ChevronDown,
+  Music,
+  Play,
+  Sparkles,
+  Square,
+  Volume2,
+} from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 

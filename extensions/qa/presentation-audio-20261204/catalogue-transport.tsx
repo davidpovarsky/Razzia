@@ -20,6 +20,7 @@ function Fixture() {
         ? 4000
         : 1400,
     }
+
     return value
   }, [])
   const scene = useMemo(
@@ -52,6 +53,7 @@ function Fixture() {
       setEpoch((n) => n + 1)
       setEnabled(true)
     })
+
   return (
     <>
       {audioPlayer}

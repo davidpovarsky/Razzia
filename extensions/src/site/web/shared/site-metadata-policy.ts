@@ -76,6 +76,7 @@ export function resolveSiteMetadata({
   const productId = gameId === "guessoff" ? "great-guessoff" : gameId
   const product =
     products.find((game) => game.id === productId) ?? products.at(0)
+
   if (
     ["product", "preview", "demo"].includes(view) &&
     gameId &&
@@ -83,6 +84,7 @@ export function resolveSiteMetadata({
   ) {
     view = "store"
   }
+
   const segment = path.split("/").filter(Boolean).at(-1) ?? "home"
   let label = path === "/" || path === "/site" ? view : segment
 

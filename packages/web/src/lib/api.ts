@@ -1,5 +1,5 @@
 import type { ApiType } from "@razzia/socket/api"
-import { clearToken } from "@razzia/web/lib/session"
+import { clearToken, getToken } from "@razzia/web/lib/session"
 import { requestAuthHeaders } from "./request-auth"
 import {
   MANAGED_CLIENT_SESSION_HEADER,
@@ -29,7 +29,14 @@ const authFetch: typeof fetch = async (input, init) => {
     if (headers.has(MANAGED_CLIENT_SESSION_HEADER)) {
       notifyManagedClientExpired()
     } else {
-      clearToken()
+      const currentToken = getToken()
+
+      if (
+        currentToken &&
+        headers.get("Authorization") === `Bearer ${currentToken}`
+      ) {
+        clearToken()
+      }
     }
 
     throw new ApiError(StatusCodes.UNAUTHORIZED, "errors:auth.unauthorized")

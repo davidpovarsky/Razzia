@@ -9,7 +9,42 @@ env:
     linux/arm64
 
 jobs:
+  acceptance:
+    name: Require independently accepted candidate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      statuses: read
+    steps:
+      - name: Checkout release candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Require current CI and independent acceptance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mkdir -p work/quality-release
+          CANDIDATE_SHA="$(git rev-parse HEAD)"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$CANDIDATE_SHA&per_page=100" > work/quality-release/ci-runs.json
+          python3 scripts/qa/quality_release_admission.py select-run --sha "$CANDIDATE_SHA" --runs work/quality-release/ci-runs.json --output work/quality-release/selected.json
+          RUN_ID="$(python3 -c 'import json; print(json.load(open("work/quality-release/selected.json"))["ciRunId"])')"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?filter=latest&per_page=100" > work/quality-release/jobs.json
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$CANDIDATE_SHA/status?per_page=100" > work/quality-release/statuses.json
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$CANDIDATE_SHA/statuses?per_page=100" > work/quality-release/status-details.json
+          python3 scripts/qa/quality_release_admission.py verify --sha "$CANDIDATE_SHA" --runs work/quality-release/ci-runs.json --jobs work/quality-release/jobs.json --statuses work/quality-release/statuses.json --status-details work/quality-release/status-details.json --output work/quality-release/admission.json
+
+      - name: Preserve admission evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quality-release-${{ github.sha }}
+          path: work/quality-release
+          retention-days: 14
+
   build-and-push:
+    needs: acceptance
     runs-on: ubuntu-latest
     permissions:
       contents: read

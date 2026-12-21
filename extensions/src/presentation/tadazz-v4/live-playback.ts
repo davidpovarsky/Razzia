@@ -59,3 +59,23 @@ export function resultElapsedMsToReconcile(
     ? Math.max(0, next.resultElapsedMs ?? 0)
     : undefined
 }
+
+/**
+ * A paused authoritative result must reach its information clock even when the
+ * preceding vote-lock decoration was already committed. Other native scenes and
+ * imperative previews retain their existing pause behavior.
+ */
+export function shouldSettleLockedResultTransition(
+  scene: TadazzV4Scene | undefined,
+  livePlayback: TadazzV4LivePlayback | undefined,
+): boolean {
+  const elapsedMs = livePlayback?.resultElapsedMs
+
+  return (
+    scene === "vote-locked" &&
+    livePlayback?.paused === true &&
+    typeof elapsedMs === "number" &&
+    Number.isFinite(elapsedMs) &&
+    elapsedMs >= 0
+  )
+}

@@ -52,6 +52,7 @@ const detailedSteps = [
 
 function FaqItem({ question, answer, link }: Faq) {
   const t = useSiteText()
+
   return (
     <details>
       <summary>{t(question)}</summary>
@@ -77,6 +78,7 @@ export function HowToPlay({ compact = false }: { compact?: boolean }) {
       new URLSearchParams(window.location.search).get("faq") === "1"
     ) {
       const frame = requestAnimationFrame(() => faq.current?.scrollIntoView())
+
       return () => cancelAnimationFrame(frame)
     }
   }, [compact])

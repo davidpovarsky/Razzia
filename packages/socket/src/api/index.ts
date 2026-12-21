@@ -52,6 +52,7 @@ const extensionRoutes = createExtensionRoutes(
     listMedia,
     readPackageContext: (show, assets) => {
       const owner = activeAccount()
+
       return owner ? readStoredPreviewPackage(owner, show, assets) : undefined
     },
     readInstalledMedia: (name) => {
@@ -86,6 +87,7 @@ const activity = createActivityRouter({
       .getAllGames()
       .filter((game) => {
         const snapshot = game.activitySnapshot
+
         return (
           (!scope.tenants || scope.tenants.includes(game.contentOwnerId)) &&
           (!filters.tenantId || filters.tenantId === game.contentOwnerId) &&
@@ -101,6 +103,7 @@ const activity = createActivityRouter({
           snapshot.endedAt === null
         )
       })
+
     return {
       liveRooms: rooms.length,
       peakParticipants: Math.max(

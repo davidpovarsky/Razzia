@@ -37,14 +37,19 @@ const start = (name, command, args, cwd = root) => {
   child.stdout.pipe(log)
   child.stderr.pipe(log)
   children.push(child)
+
   return child
 }
 const ready = async (url) => {
   for (let attempt = 0; attempt < 120; attempt++) {
     try {
       const response = await fetch(url)
-      if (response.ok) return
+
+      if (response.ok) {
+        return
+      }
     } catch {}
+
     await new Promise((done) => setTimeout(done, 500))
   }
   throw new Error(`Service not ready: ${url}`)
@@ -56,6 +61,7 @@ const { chromium, expect } = require("@playwright/test")
 let browser, page
 const checks = [],
   errors = []
+
 try {
   start("api", process.execPath, [
     "--import",
@@ -80,6 +86,7 @@ try {
   )
   await ready(`http://127.0.0.1:${webPort}`)
   let launch = { headless: true }
+
   if (process.env.ACTIVITY_BROWSER_MODULE) {
     const { default: runtime } = await import(
       pathToFileURL(resolve(process.env.ACTIVITY_BROWSER_MODULE)).href
@@ -89,8 +96,10 @@ try {
       executablePath: await runtime.executablePath(),
       args: runtime.args.filter((arg) => arg !== "--disable-web-security"),
     }
-  } else if (process.env.ACTIVITY_BROWSER_EXECUTABLE)
+  } else if (process.env.ACTIVITY_BROWSER_EXECUTABLE) {
     launch.executablePath = process.env.ACTIVITY_BROWSER_EXECUTABLE
+  }
+
   browser = await chromium.launch(launch)
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1080 },
@@ -102,16 +111,18 @@ try {
   page.setDefaultNavigationTimeout(45000)
   page.on("pageerror", (error) => errors.push(error.message))
   page.on("response", (response) => {
-    if (response.status() >= 400 && response.url().includes("/api/"))
+    if (response.status() >= 400 && response.url().includes("/api/")) {
       console.log("API", response.status(), new URL(response.url()).pathname)
+    }
   })
   const requests = []
   page.on("request", (request) => {
     if (
       request.url().includes("/api/activity/collect") &&
       request.method() === "POST"
-    )
+    ) {
       requests.push(request.postDataJSON())
+    }
   })
   const base = `http://127.0.0.1:${webPort}`
   await page.goto(`${base}/login?returnTo=/studio/activity&lng=en`)
@@ -180,8 +191,12 @@ try {
           })),
         }),
       })
-      if (response.status !== 202) return response.status
+
+      if (response.status !== 202) {
+        return response.status
+      }
     }
+
     return 202
   })
   expect(receipt).toBe(202)
@@ -203,6 +218,7 @@ try {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
             },
           })
+
           return (await response.json()).items?.length ?? 0
         }),
       { timeout: 15000 },
@@ -396,6 +412,7 @@ try {
         .catch(() => "unavailable"),
     )
   }
+
   writeFileSync(
     resolve(output, "failure.json"),
     JSON.stringify(
@@ -408,5 +425,7 @@ try {
   process.exitCode = 1
 } finally {
   await browser?.close()
-  for (const child of children) child.kill("SIGTERM")
+  for (const child of children) {
+    child.kill("SIGTERM")
+  }
 }

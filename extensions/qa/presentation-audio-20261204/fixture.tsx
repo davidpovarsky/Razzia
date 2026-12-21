@@ -18,7 +18,8 @@ declare global {
 }
 function initialAudio() {
   const audio = createPlatformAudioExtras()
-  if (new URLSearchParams(location.search).has("autoplayProbe"))
+
+  if (new URLSearchParams(location.search).has("autoplayProbe")) {
     audio.effects = {
       "round-launch": {
         mode: "custom",
@@ -26,12 +27,15 @@ function initialAudio() {
         volume: 0.4,
       },
     }
+  }
+
   return audio
 }
 function Fixture() {
   useEffect(() => {
-    if (new URLSearchParams(location.search).has("autoplayProbe"))
+    if (new URLSearchParams(location.search).has("autoplayProbe")) {
       window.audioQa.emit("round-launch", "natural-mount-before-automation")
+    }
   }, [])
 
   const [props, setProps] = useState<AudioCuePlayerProps>({
@@ -53,6 +57,7 @@ function Fixture() {
     inventory: () => {
       const audio = createPlatformAudioExtras(),
         resolved = resolvePlatformAudioDefaults(audio)
+
       return {
         music: SOUNDTRACK_SLOT_IDS.map((id) => ({
           id,
@@ -70,6 +75,7 @@ function Fixture() {
         new CustomEvent("tadazz:sfx", { detail: { name, identity } }),
       ),
   }
+
   return (
     <div>
       <h1>Actual Tadazz audio engine acceptance</h1>

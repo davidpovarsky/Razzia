@@ -1,5 +1,7 @@
 """Regression for exact GitHub status identity without trusting the combined endpoint."""
 import importlib.util
+import copy
+import json
 import pathlib
 import unittest
 
@@ -55,6 +57,42 @@ class OperatorStatusAdmission(unittest.TestCase):
     def test_legacy_response_with_trusted_creator(self):
         self.status["creator"] = dict(routing.OPERATOR_CREATOR)
         self.assertTrue(routing.verify_operator_status(self.sha, self.pages)["operatorStatusAccepted"])
+
+
+class ReviewedCaseIdentity(unittest.TestCase):
+    def setUp(self):
+        self.ledger = json.loads(routing.LEDGER.read_text())
+        self.identities = [routing.identity(case) for lane in self.ledger["lanes"] + self.ledger["operatorLanes"] for case in lane["cases"]]
+
+    def test_original_count_and_explicit_authorized_migration_pass(self):
+        routing.validate_reviewed_identities(self.ledger, self.identities)
+        self.assertEqual(len(self.identities), 153)
+
+    def test_unreviewed_rename_is_rejected(self):
+        actual = list(self.identities)
+        actual[0] = (actual[0][0], actual[0][1] + " silently weakened")
+        with self.assertRaises(AssertionError):
+            routing.validate_reviewed_identities(self.ledger, actual)
+
+    def test_removed_case_is_rejected(self):
+        with self.assertRaises(AssertionError):
+            routing.validate_reviewed_identities(self.ledger, self.identities[:-1])
+
+    def test_migration_without_original_requirement_is_rejected(self):
+        self.ledger["identityMigrations"][0]["requirementReference"] = ""
+        with self.assertRaises(AssertionError):
+            routing.validate_reviewed_identities(self.ledger, self.identities)
+
+    def test_duplicate_migration_is_rejected(self):
+        self.ledger["identityMigrations"].append(copy.deepcopy(self.ledger["identityMigrations"][0]))
+        with self.assertRaises(AssertionError):
+            routing.validate_reviewed_identities(self.ledger, self.identities)
+
+    def test_old_movement_title_cannot_be_reported_as_new_contract(self):
+        migration = self.ledger["identityMigrations"][0]
+        actual = [(file, migration["previousTitle"] if file == migration["file"] and title == migration["currentTitle"] else title) for file, title in self.identities]
+        with self.assertRaises(AssertionError):
+            routing.validate_reviewed_identities(self.ledger, actual)
 
 
 if __name__ == "__main__":

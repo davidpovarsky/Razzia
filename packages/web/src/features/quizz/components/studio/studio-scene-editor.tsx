@@ -1,4 +1,5 @@
 import { buildStudioScenePreviewContext } from "./studio-scene-preview-model"
+import { overlayOpacityFromPercent } from "./studio-overlay-settings"
 import {
   StudioCanvasEditor,
   StudioPreviewAdmission,
@@ -2256,7 +2257,7 @@ export const StudioSceneEditor = () => {
                                 </div>
                               </div>
 
-                              {/* Size Presets & Reset to Center */}
+                              {/* Size presets preserve the stored position. */}
                               <div className="flex flex-wrap items-center gap-1">
                                 <Button
                                   size="sm"
@@ -2304,26 +2305,6 @@ export const StudioSceneEditor = () => {
                                   {t(
                                     "extensions:studio.scene.overlays.sizeLarge",
                                     "Large (55%)",
-                                  )}
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  type="button"
-                                  data-testid={`studio-overlay-reset-center-${ov.id}`}
-                                  onClick={() =>
-                                    handleUpdateOverlay(ov.id, {
-                                      position: {
-                                        x: 0.5,
-                                        y: 0.5,
-                                      },
-                                      rotationDeg: 0,
-                                    })
-                                  }
-                                  className="bg-accent text-accent-foreground ml-auto rounded px-2 py-0.5 text-[10px] font-semibold hover:opacity-85"
-                                >
-                                  {t(
-                                    "extensions:studio.scene.overlays.resetCenter",
-                                    "Reset to Center",
                                   )}
                                 </Button>
                               </div>
@@ -2377,15 +2358,10 @@ export const StudioSceneEditor = () => {
                                     step={5}
                                     value={Math.round(ov.opacity * 100)}
                                     onChange={(e) => {
-                                      const pct = Math.max(
-                                        0,
-                                        Math.min(
-                                          100,
-                                          Number(e.target.value) || 100,
-                                        ),
-                                      )
                                       handleUpdateOverlay(ov.id, {
-                                        opacity: Number((pct / 100).toFixed(2)),
+                                        opacity: overlayOpacityFromPercent(
+                                          e.currentTarget.valueAsNumber,
+                                        ),
                                       })
                                     }}
                                     variant="sm"

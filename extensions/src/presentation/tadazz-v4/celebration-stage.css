@@ -529,6 +529,65 @@
   text-wrap: balance;
 }
 
+/* Retain the approved cream stationery and generous photo layout in both the
+   full show and the isolated native application preview. */
+.tzv4-stage:not([data-original-family])[data-theme-palette="the-big-12"]
+  :is(.q-frame, .photo-question-panel) {
+  background: linear-gradient(135deg, #fffdf5, #fff5e8 62%, #f4dce8);
+  border: 5px solid #bca9e8;
+  border-radius: 38px;
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    0 12px 0 #d84276,
+    0 20px 36px #2a153b55;
+}
+.tzv4-stage:not([data-original-family])[data-theme-palette="the-big-12"]
+  :is(.q-frame .q-text, .q-frame .eyebrow, .q-note, .photo-question-head) {
+  color: #482a54;
+  text-shadow: none;
+}
+.tzv4-stage:not([data-original-family])[data-theme-palette="the-big-12"]
+  .choice-slot[data-answer-layout="image"]:not([data-result="true"])
+  .answer-card {
+  padding: 12px;
+}
+.tzv4-stage:not([data-original-family])[data-theme-palette="the-big-12"]
+  .choice-slot[data-answer-layout="image"]
+  .answer-figure {
+  height: 100%;
+  min-height: 0;
+}
+.tzv4-stage:not([data-original-family])[data-theme-palette="the-big-12"]
+  .choice-slot[data-answer-layout="image"]
+  .tz-photo-frame {
+  flex: 1 1 0;
+  min-height: 0;
+  aspect-ratio: auto;
+  background: #fff3e8;
+}
+.tzv4-stage:not([data-original-family])[data-theme-palette="the-big-12"]
+  .choice-slot[data-answer-layout="image"]
+  .answer-image {
+  aspect-ratio: auto;
+  background: #fff3e8;
+}
+.tzv4-stage:not([data-original-family])[data-theme-palette="the-big-12"]
+  .choice-slot[data-answer-layout="image"]
+  .answer-image[src*="the-big-12-example-child-"] {
+  object-fit: cover;
+}
+.tzv4-stage:not([data-original-family])[data-theme-palette="the-big-12"]
+  .choice-slot[data-answer-layout="image"]
+  .answer-title {
+  flex: 0 0 90px;
+}
+.tzv4-stage:not([data-original-family])[data-theme-palette="the-big-12"]
+  .countdown-floater {
+  left: auto;
+  right: 45px;
+  border-color: #be3970;
+}
+
 .tzv4-stage [data-reveal-from-rank] .leader-board {
   top: 285px;
 }

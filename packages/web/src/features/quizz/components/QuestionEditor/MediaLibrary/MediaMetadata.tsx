@@ -25,6 +25,7 @@ export function MediaMetadata({ item }: { item: MediaLibraryItem }) {
 
   return (
     <div className="text-muted-foreground flex flex-wrap gap-x-2 gap-y-1 text-xs">
+      <span>{t(`quizz:question.media.${item.type}`)}</span>
       {item.categories.map((category) => (
         <span key={category}>
           {t(`extensions:mediaLibrary.categories.${category}`)}

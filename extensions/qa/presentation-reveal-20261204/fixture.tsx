@@ -37,6 +37,7 @@ function PackageProbe({ value }: { value: any }) {
     hasCorrectAnswer: !value.survey,
     reducedMotion: Boolean(value.reduced),
   })
+
   return (
     <output
       data-package-stage={clock.stage}
@@ -51,7 +52,11 @@ function render() {
     config.theme ?? "family-mixup",
     config.version ?? "1.1.0",
   )!
-  if (!def) throw Error("Missing theme")
+
+  if (!def) {
+    throw Error("Missing theme")
+  }
+
   const theme = resolveShowTheme({
     selection: { id: def.id, version: def.version, overrides: {} },
     role: "audience",
@@ -119,6 +124,7 @@ Object.assign(window, {
       stage = createRef<TadazzV4StageHandle>()
       render()
       await frame()
+
       return { started: performance.now() }
     },
     async seek(ms: number) {

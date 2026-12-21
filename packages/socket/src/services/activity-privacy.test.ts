@@ -190,6 +190,7 @@ describe("activity privacy: one explicit metadata catalog", () => {
     const data = {
       get provider() {
         called = true
+
         return "stripe"
       },
       reasonCode: "unknown",
@@ -349,6 +350,7 @@ describe("activity privacy: verified edge geography", () => {
       trustedClientIpHeader: "x-tadazz-client-ip",
       geoLookup: (ip: string) => {
         seen.push(ip)
+
         return "IL"
       },
     }

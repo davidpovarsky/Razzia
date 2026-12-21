@@ -43,6 +43,7 @@ const identity: VerifiedSocialIdentity = {
 }
 const handoff = (value = identity) => {
   const browser = opaqueSocialValue()
+
   return {
     browser,
     token: createSocialHandoff(value, browser, "/studio/oauth-consent"),
@@ -53,7 +54,9 @@ async function existingAccount(verified = true) {
     identity.email!,
     "existing-secure-password",
   )
+
   if (verified) consumeCode(user.email, "verify", issueCode(user.id, "verify"))
+
   return user
 }
 
@@ -185,7 +188,9 @@ describe("social identity ownership", () => {
       "google",
     )
     expect(result.status).toBe("authenticated")
+
     if (result.status !== "authenticated") throw new Error("Expected account")
+
     expect(
       await authenticate(identity.email!, "invented-password-value"),
     ).toBeNull()

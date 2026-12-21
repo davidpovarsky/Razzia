@@ -1,7 +1,7 @@
 import "@razzia/web/i18n"
 import i18n from "i18next"
 import { useTranslation } from "react-i18next"
-import hebrewRefinements from "./refinements.he.json"
+import { getSiteResources } from "../../locales"
 
 export const siteLanguages = [
   "en",
@@ -17,18 +17,12 @@ export const siteLanguages = [
 
 // Register resources without replacing any upstream namespace.
 // Refinement strings use their English keys until another translation is available.
-const resources = import.meta.glob<{ default: Record<string, string> }>(
-  "./*.json",
-  { eager: true },
-)
+const resources = getSiteResources()
 for (const language of siteLanguages) {
   i18n.addResourceBundle(
     language,
     "tadazzSite",
-    {
-      ...resources[`./${language}.json`].default,
-      ...(language === "he" ? hebrewRefinements : {}),
-    },
+    resources[language].tadazzSite,
     true,
     true,
   )

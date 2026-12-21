@@ -97,7 +97,7 @@ class MemoryStorage implements CompositionStorage {
 }
 
 describe("real bundled native library discovery", () => {
-  it("preserves all ten native families and adds six immutable revisions with all 15 slots and 16 audio events", () => {
+  it("preserves the 18 admitted native versions with all 15 slots and 16 audio events", () => {
     const library = getNativeShowLibrary()
     expect(library.version).toBe("1.1.0")
     expect(
@@ -121,6 +121,8 @@ describe("real bundled native library discovery", () => {
       "magic-storybook@1.1.0",
       "sports-arena@1.1.0",
       "mystery-noir@1.1.0",
+      "family-mixup@1.0.0",
+      "family-mixup@1.1.0",
     ])
     for (const family of library.families) {
       expect(family.visualSlots).toHaveLength(15)

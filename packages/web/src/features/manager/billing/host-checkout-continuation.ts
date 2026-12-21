@@ -1,16 +1,20 @@
 /** Same-tab convenience only. Never a payment or entitlement authority. */
 export const hostCheckoutLifetime = 24 * 60 * 60 * 1000
+
 export type HostCheckoutContinuation = {
   quizId: string
   transactionId: string
   createdAt: number
 }
+
 type SessionStore = Pick<Storage, "getItem" | "setItem" | "removeItem">
 const safeId = /^[A-Za-z0-9_-]{1,128}$/u
+
 export const validCheckoutTransaction = (id: string) =>
   /^(?:txn_[a-z0-9]{26}|ch_[A-Za-z0-9]{10,64}|cs_(?:test|live)_[A-Za-z0-9]{8,200})$/u.test(
     id,
   )
+
 const key = (accountId: string) => "tadazz-host-checkout:" + accountId
 
 export function readHostCheckout(
@@ -18,11 +22,15 @@ export function readHostCheckout(
   accountId: string,
   now = Date.now(),
 ): HostCheckoutContinuation | null {
-  if (!safeId.test(accountId)) return null
+  if (!safeId.test(accountId)) {
+    return null
+  }
+
   try {
     const value = JSON.parse(
       store?.getItem(key(accountId)) ?? "null",
     ) as HostCheckoutContinuation | null
+
     if (
       !value ||
       typeof value.quizId !== "string" ||
@@ -32,8 +40,10 @@ export function readHostCheckout(
       !Number.isFinite(value.createdAt) ||
       value.createdAt > now ||
       now - value.createdAt > hostCheckoutLifetime
-    )
+    ) {
       return null
+    }
+
     return value
   } catch {
     return null
@@ -51,8 +61,10 @@ export function rememberHostCheckout(
     !safeId.test(accountId) ||
     !safeId.test(quizId) ||
     !validCheckoutTransaction(transactionId)
-  )
+  ) {
     return
+  }
+
   try {
     store?.setItem(
       key(accountId),
@@ -62,6 +74,7 @@ export function rememberHostCheckout(
     /* optional browser storage */
   }
 }
+
 export function clearHostCheckout(
   store: SessionStore | undefined,
   accountId: string,
@@ -75,11 +88,13 @@ export function clearHostCheckout(
     }
   }
 }
+
 export function hostCheckoutHref(quizId: string) {
   return safeId.test(quizId)
     ? "/studio/prepare?quiz=" + encodeURIComponent(quizId)
     : null
 }
+
 export function hostSessionStorage() {
   try {
     return window.sessionStorage

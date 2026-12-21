@@ -1,3 +1,4 @@
+import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import { Input } from "@razzia/extensions/platform-ui"
 import { SiteLink } from "../shared/SiteLink"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
@@ -146,11 +147,15 @@ export function AccountGateway() {
       cache: "no-store",
     })
       .then(async (response) => {
-        if (!response.ok) throw new Error("accounts-unavailable")
+        if (!response.ok) {
+          throw new Error("accounts-unavailable")
+        }
+
         const mode = (await response.json()) as {
           accountsEnabled: boolean
           socialProviders?: unknown
         }
+
         if (active) {
           setAvailable(mode.accountsEnabled === true)
           setProviders(
@@ -169,6 +174,7 @@ export function AccountGateway() {
         }
       })
     const social = new URLSearchParams(window.location.search).get("social")
+
     if (social === "complete") {
       setBusy(true)
       // StrictMode replays effects. Reuse this one exchange; never consume the
@@ -177,7 +183,10 @@ export function AccountGateway() {
         socialLoginRequest<SocialLoginResult>("social/complete")
       void completion.current
         .then(async (result) => {
-          if (!active) return
+          if (!active) {
+            return
+          }
+
           if (
             result.status === "link_required" &&
             result.provider &&
@@ -212,6 +221,7 @@ export function AccountGateway() {
           : "Unable to complete sign-in. Please try again.",
       )
     }
+
     const onBack = () => {
       setStep(routeStep())
       setError("")
@@ -235,6 +245,7 @@ export function AccountGateway() {
       setLinkProvider(null)
       setPassword("")
     }
+
     setStep(next)
     setError("")
     setNotice(message)
@@ -256,25 +267,35 @@ export function AccountGateway() {
       pathname: destination,
       searchStr: "",
     })
+
     if (pending) {
       window.location.assign(`${destination}?${new URLSearchParams(pending)}`)
+
       return
     }
+
     const selection = catalogueEditSelection(destination)
+
     if (selection) {
       try {
         window.location.assign(await installCatalogueCopy(selection.id))
       } catch {
         window.location.assign(destination)
       }
+
       return
     }
+
     window.location.assign(destination)
   }
   const beginSocial = async (provider: SocialProvider) => {
-    if (busy || !available) return
+    if (busy || !available) {
+      return
+    }
+
     setBusy(true)
     setError("")
+
     try {
       const result = await socialLoginRequest<{ url: string }>(
         `${provider}/start`,
@@ -285,7 +306,11 @@ export function AccountGateway() {
         provider === "google"
           ? "https://accounts.google.com"
           : "https://appleid.apple.com"
-      if (url.origin !== expected) throw new Error("social-login-failed")
+
+      if (url.origin !== expected) {
+        throw new Error("social-login-failed")
+      }
+
       window.location.assign(url.href)
     } catch (failure) {
       setError(
@@ -335,10 +360,16 @@ export function AccountGateway() {
           "social/complete",
           { password },
         )
-        if (!result.token) throw new Error("social-login-failed")
+
+        if (!result.token) {
+          throw new Error("social-login-failed")
+        }
+
         await finishLogin(result.token, safeReturnTo(result.returnTo))
+
         return
       }
+
       const fields: Record<string, string> = {
         email: email.trim().toLowerCase(),
       }
@@ -369,13 +400,19 @@ export function AccountGateway() {
               email: fields.email,
               password,
             })
-            if (!login.token) throw new Error("missing-token")
+
+            if (!login.token) {
+              throw new Error("missing-token")
+            }
+
             await finishLogin(login.token)
+
             return
           } catch {
             // A verified account can still use normal login with the same destination.
           }
         }
+
         setPassword("")
         switchTo("login", "Email verified. You can now log in.")
       } else if (step === "forgot") {
@@ -461,7 +498,9 @@ export function AccountGateway() {
               providers.length > 0 && (
                 <div className="account-social">
                   {providers.map((provider) => (
-                    <button
+                    <TadazzButton
+                      variant="unstyled"
+                      classNameContent="contents"
                       type="button"
                       key={provider}
                       className={`account-social-button account-social-${provider}`}
@@ -480,7 +519,7 @@ export function AccountGateway() {
                             : "Continue with Apple",
                         )}
                       </span>
-                    </button>
+                    </TadazzButton>
                   ))}
                   <p className="account-social-divider">
                     {t("Or use your email")}

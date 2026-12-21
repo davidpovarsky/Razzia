@@ -1,3 +1,4 @@
+import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import {
   useLayoutEffect,
   useMemo,
@@ -376,13 +377,15 @@ export function StudioElementInspector({
       {id && (
         <div className="studio-inspector-heading">
           <h3 tabIndex={-1}>{label}</h3>
-          <button
+          <TadazzButton
+            variant="unstyled"
+            classNameContent="contents"
             type="button"
             aria-label={say("ביטול בחירה", "Clear selection")}
             onClick={() => selectElement(null)}
           >
             <X size={16} />
-          </button>
+          </TadazzButton>
         </div>
       )}
       {id && !unavailable && (
@@ -401,7 +404,9 @@ export function StudioElementInspector({
             )
               .filter(([key]) => key !== "content" || editableContent)
               .map(([key, text]) => (
-                <button
+                <TadazzButton
+                  variant="unstyled"
+                  classNameContent="contents"
                   key={key}
                   type="button"
                   role="tab"
@@ -410,7 +415,7 @@ export function StudioElementInspector({
                   onClick={() => setTab(key)}
                 >
                   {text}
-                </button>
+                </TadazzButton>
               ))}
           </div>
           <section
@@ -567,13 +572,15 @@ export function StudioElementInspector({
               <>
                 {allowed("imageUrl") && (
                   <>
-                    <button
+                    <TadazzButton
+                      variant="unstyled"
+                      classNameContent="contents"
                       type="button"
                       className="studio-reset-element"
                       onClick={() => setMediaOpen(true)}
                     >
                       {say("החלפת תמונה", "Replace image")}
-                    </button>
+                    </TadazzButton>
                     {style.imageUrl && (
                       <img
                         src={style.imageUrl}
@@ -787,14 +794,16 @@ export function StudioElementInspector({
                 </>
               )}
             {tab !== "content" && (
-              <button
+              <TadazzButton
+                variant="unstyled"
+                classNameContent="contents"
                 type="button"
                 className="studio-reset-element"
                 onClick={() => appearance(null)}
               >
                 <RotateCcw size={14} />
                 {say("איפוס לערכת הנושא", "Reset to theme defaults")}
-              </button>
+              </TadazzButton>
             )}
           </section>
         </>
@@ -814,7 +823,9 @@ export function StudioElementInspector({
         </summary>
         <div role="list" aria-label={say("רכיבי המסך", "Screen elements")}>
           {candidates.map((element) => (
-            <button
+            <TadazzButton
+              variant="unstyled"
+              classNameContent="contents"
               key={element}
               type="button"
               aria-pressed={id === element}
@@ -839,7 +850,7 @@ export function StudioElementInspector({
                   editableElements,
                 ),
               )}
-            </button>
+            </TadazzButton>
           ))}
         </div>
       </details>

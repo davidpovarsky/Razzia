@@ -6,6 +6,7 @@ let session: ExtensionGameSession
 let coordinator: StudioShowCoordinator | undefined
 let serial = 0
 let role = "manager"
+
 export function reset(
   input: {
     mode?: "auto" | "manual" | "onMediaEnd"
@@ -87,11 +88,14 @@ export function reset(
     resumeGame: () => current.resumeGame(),
   })
   coordinator.start()
+
   return snapshot()
 }
+
 export function snapshot() {
   return session.getStateSnapshot(role === "manager" ? "manager" : "player", [])
 }
+
 export function command(value: unknown) {
   try {
     return {

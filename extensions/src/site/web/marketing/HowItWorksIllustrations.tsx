@@ -5,6 +5,7 @@ type Illustration = "choose" | "edit" | "join" | "show"
 /** Original explanatory artwork: recognisable equipment, not decorative icons. */
 export function HowItWorksIllustration({ kind }: { kind: Illustration }) {
   const id = useId()
+
   return (
     <svg
       viewBox="0 0 320 200"

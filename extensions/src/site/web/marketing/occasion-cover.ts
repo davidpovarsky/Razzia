@@ -24,6 +24,7 @@ export function occasionCoverGame(
   games: readonly PublicDemoMetadata[],
 ) {
   const ids = [preferred[occasion.id], ...occasion.games].filter(Boolean)
+
   return ids.map((id) => games.find((game) => game.id === id)).find(Boolean)
 }
 
@@ -35,6 +36,7 @@ const approvedOrder = [
   "the-big-12",
   "family-mixup",
 ] as const
+
 export function prioritiseCatalogue<T extends { id: string }>(
   games: readonly T[],
   occasionId: string,
@@ -43,7 +45,9 @@ export function prioritiseCatalogue<T extends { id: string }>(
   const order: readonly string[] = occasion ? occasion.games : approvedOrder
   const rank = (id: string) => {
     const i = order.indexOf(id)
+
     return i < 0 ? order.length : i
   }
+
   return [...games].sort((a, b) => rank(a.id) - rank(b.id))
 }

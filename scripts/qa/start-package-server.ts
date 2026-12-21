@@ -1,5 +1,6 @@
 /** Synthetic account setup for the isolated package staging test, restart-safe. */
 import { resolve } from "node:path"
+import { packageFixtureEmail } from "./package-fixture-accounts"
 import {
   registerAccount,
   accountForEmail,
@@ -32,12 +33,24 @@ async function provision(email: string) {
 
   return user.id
 }
-const author = await provision("package-author@example.invalid")
-const reviewer = await provision("package-reviewer@example.invalid")
-await provision("package-stranger@example.invalid")
+async function provisionProject(project?: string) {
+  const author = await provision(packageFixtureEmail(project, "author"))
+  const reviewer = await provision(packageFixtureEmail(project, "reviewer"))
+  await provision(packageFixtureEmail(project, "stranger"))
+
+  return {
+    [author]: { [author]: ["author"] },
+    [reviewer]: { [author]: ["review"] },
+  }
+}
+
+// Preserve the existing trio for the other isolated lanes. The runtime's two
+// projects need distinct accounts so their genuine logins do not share the
+// application's unchanged twelve-attempt account budget.
 process.env.TADAZZ_THEME_WORKSPACE_GRANTS = JSON.stringify({
-  [author]: { [author]: ["author"] },
-  [reviewer]: { [author]: ["review"] },
+  ...(await provisionProject()),
+  ...(await provisionProject("chromium")),
+  ...(await provisionProject("webkit")),
 })
 // Release the seed connection before the native startup backup opens storage.
 closeAccountDb()

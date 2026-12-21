@@ -231,15 +231,14 @@ export function ThemeScopeControls({
               </label>
               <StudioSelect
                 value={local.slots?.[slot]?.inheritance ?? "__inherit"}
-                ariaLabel={
-                  t("extensions:themes.designInheritance.label")
-                }
+                ariaLabel={t("extensions:themes.designInheritance.label")}
                 dataTestId="studio-card-inheritance"
                 items={[
                   {
                     value: "__inherit",
-                    label:
-                      t("extensions:themes.designInheritance.themeDefault"),
+                    label: t(
+                      "extensions:themes.designInheritance.themeDefault",
+                    ),
                   },
                   {
                     value: "inherited",
@@ -247,8 +246,7 @@ export function ThemeScopeControls({
                   },
                   {
                     value: "extended",
-                    label:
-                      t("extensions:themes.designInheritance.extended"),
+                    label: t("extensions:themes.designInheritance.extended"),
                   },
                   {
                     value: "independent",

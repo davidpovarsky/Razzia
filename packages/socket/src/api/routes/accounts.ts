@@ -145,6 +145,7 @@ export const accounts = new Hono()
     passwordAdmissionResponse(c, async () => {
       if (!limitAction("login:global", 10000, 3600000)) {
         activityFailure(c, "auth.failure", "rate_limited")
+
         return c.json({ error: "too-many-requests" }, 429)
       }
 
@@ -153,6 +154,7 @@ export const accounts = new Hono()
 
       if (!user) {
         activityFailure(c, "auth.failure")
+
         return c.json({ error: "invalid-credentials" }, 401)
       }
 

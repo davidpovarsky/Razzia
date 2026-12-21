@@ -52,6 +52,7 @@ const filters = (name?: ActivityEventName): ActivityFilters => ({
 })
 const events = (name?: ActivityEventName) => {
   flushActivity(1000)
+
   return getActivityStore()!.events(filters(name)).items
 }
 function request(
@@ -108,6 +109,7 @@ async function managedFixture() {
         !value.startsWith("tdz_client_auth=;"),
     )!
     .split(";")[0]
+
   return { created, cookie }
 }
 

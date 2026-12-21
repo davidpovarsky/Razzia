@@ -12,11 +12,16 @@ async function boot({
 } = {}) {
   const html = renderReviewGuestEntry("test-nonce", requested, browser)
   const storage = new Map()
-  if (saved) storage.set("i18nextLng", saved)
+
+  if (saved) {
+    storage.set("i18nextLng", saved)
+  }
+
   if (token) {
     storage.set("token", token)
     storage.set("tadazz-review-guest-v1", "1")
   }
+
   const elements = Object.fromEntries(
     ["status", "retry", "en", "he"].map((id) => [
       id,
@@ -47,10 +52,12 @@ async function boot({
     location: { replace: (path) => redirects.push(path) },
     fetch: async (path) => {
       calls.push(path)
+
       return { ok: !fail, json: async () => ({ token: "new-test-token" }) }
     },
   })
   await new Promise((resolve) => setImmediate(resolve))
+
   return { root, elements, storage, calls, redirects, html }
 }
 

@@ -1,3 +1,4 @@
+import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import { MAX_POINTS } from "@razzia/common/constants"
 import { isMultiOptions } from "@razzia/common/questions/options"
 import { advancedEditorPreference } from "./simple-studio-model"
@@ -133,7 +134,9 @@ export function EditorEditingModeControl() {
       dir={i18n.dir()}
     >
       {(["simple", "advanced"] as const).map((mode) => (
-        <button
+        <TadazzButton
+          variant="unstyled"
+          classNameContent="contents"
           key={mode}
           type="button"
           data-testid={`studio-mode-${mode}`}
@@ -142,7 +145,7 @@ export function EditorEditingModeControl() {
           onClick={() => setAdvanced(mode === "advanced")}
         >
           {t(`extensions:studio.editing.${mode}`)}
-        </button>
+        </TadazzButton>
       ))}
     </div>
   )

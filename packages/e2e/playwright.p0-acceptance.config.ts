@@ -9,6 +9,9 @@ import { join } from "path"
 
 const root = join(import.meta.dirname, "../..")
 
+// Game scenarios reuse the original Tzila seed's one genuine manager login.
+process.env.TADAZZ_P0_AUTH_FIXTURE = "1"
+
 if (!process.env.TEST_WORKER_INDEX) {
   fs.rmSync(CONFIG_PATH, { recursive: true, force: true })
   fs.mkdirSync(join(CONFIG_PATH, "quizz"), { recursive: true })

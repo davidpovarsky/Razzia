@@ -8,13 +8,20 @@ function fixture() {
   const creem = vi.fn()
   const stripe = vi.fn(async () => undefined)
   const reconcile = vi.fn(async () => undefined)
+
   return {
-    nextTenant, inbox, creem, stripe, reconcile,
+    nextTenant,
+    inbox,
+    creem,
+    stripe,
+    reconcile,
     service: {
       config: { apiKey: "fixture-provider" },
       database: { sql: { prepare: () => ({ get: nextTenant }) } },
-      inbox: { drain: inbox }, creem: { drain: creem },
-      stripe: { drain: stripe }, reconcile,
+      inbox: { drain: inbox },
+      creem: { drain: creem },
+      stripe: { drain: stripe },
+      reconcile,
     } as unknown as BillingService,
   }
 }
@@ -27,9 +34,16 @@ describe("billing maintenance during a release admission hold", () => {
     const f = fixture()
     let held = true
     const stop = startBillingMaintenance(f.service, () => !held)
+
     try {
       await vi.advanceTimersByTimeAsync(60_000)
-      for (const operation of [f.inbox, f.creem, f.stripe, f.nextTenant, f.reconcile])
+      for (const operation of [
+        f.inbox,
+        f.creem,
+        f.stripe,
+        f.nextTenant,
+        f.reconcile,
+      ])
         expect(operation).not.toHaveBeenCalled()
       held = false
       await vi.advanceTimersByTimeAsync(60_000)

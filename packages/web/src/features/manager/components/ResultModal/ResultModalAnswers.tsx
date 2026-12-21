@@ -213,7 +213,7 @@ const ResultModalAnswers = () => {
               {result.gameMode !== QUIZZ_MODES.SURVEY && (
                 <div className="shrink-0">
                   {row.isCorrect ? (
-                    <Check className="text-emerald-700 size-5 stroke-4" />
+                    <Check className="size-5 stroke-4 text-emerald-700" />
                   ) : (
                     <X className="size-5 stroke-4 text-red-700" />
                   )}

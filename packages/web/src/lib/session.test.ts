@@ -96,3 +96,163 @@ describe("session", () => {
     await expect(ensureSession()).rejects.toThrow("errors:auth.sessionFailed")
   })
 })
+
+const deferred = <Value>() => {
+  const unavailable = () => {
+    throw new Error("Deferred resolver was not initialized")
+  }
+  let resolve: (value: Value) => void = unavailable
+  let reject: (reason?: unknown) => void = unavailable
+  const promise = new Promise<Value>((accept, refuse) => {
+    resolve = accept
+    reject = refuse
+  })
+
+  return { promise, resolve, reject }
+}
+
+const playerSession = (clientId: string): SessionResponse => {
+  const expiresAt = now() + 3600
+
+  return {
+    token: createToken({
+      sub: clientId,
+      role: SESSION_ROLES.PLAYER,
+      exp: expiresAt,
+    }),
+    clientId,
+    role: SESSION_ROLES.PLAYER,
+    expiresAt,
+  }
+}
+
+describe("session response ownership", () => {
+  it("keeps an explicit manager login when an older guest response arrives", async () => {
+    const response = deferred<Response>()
+    fetchMock.mockReturnValue(response.promise)
+    const session = await loadSession()
+    const pending = session.ensureSession()
+    const manager = validToken()
+
+    session.setToken(manager)
+    response.resolve(Response.json(playerSession("older-guest")))
+
+    await expect(pending).resolves.toMatchObject({
+      token: manager,
+      clientId: "client",
+      role: SESSION_ROLES.MANAGER,
+    })
+    expect(session.getToken()).toBe(manager)
+    expect(storage.get("token")).toBe(manager)
+    expect(fetchMock).toHaveBeenCalledOnce()
+  })
+
+  it.each(["refused", "network", "invalid-json"] as const)(
+    "keeps a newer login when an older session request ends with %s",
+    async (kind) => {
+      const response = deferred<Response>()
+      fetchMock.mockReturnValue(response.promise)
+      const session = await loadSession()
+      const pending = session.ensureSession()
+      const manager = validToken()
+
+      session.setToken(manager)
+
+      if (kind === "network") {
+        response.reject(new TypeError("Synthetic network failure"))
+      } else {
+        response.resolve(
+          kind === "refused"
+            ? new Response(null, { status: 500 })
+            : new Response("invalid JSON"),
+        )
+      }
+
+      await expect(pending).resolves.toMatchObject({
+        token: manager,
+        role: SESSION_ROLES.MANAGER,
+      })
+      expect(session.getToken()).toBe(manager)
+      expect(storage.get("token")).toBe(manager)
+      expect(fetchMock).toHaveBeenCalledOnce()
+    },
+  )
+
+  it("starts and deduplicates a new request after clearing a pending session", async () => {
+    const oldResponse = deferred<Response>()
+    const newResponse = deferred<Response>()
+    fetchMock
+      .mockReturnValueOnce(oldResponse.promise)
+      .mockReturnValueOnce(newResponse.promise)
+    const session = await loadSession()
+    const oldPending = session.ensureSession()
+
+    session.clearToken()
+    const newPending = session.ensureSession()
+    expect(newPending).not.toBe(oldPending)
+    expect(session.ensureSession()).toBe(newPending)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    const fresh = playerSession("fresh-after-clear")
+    newResponse.resolve(Response.json(fresh))
+    await expect(newPending).resolves.toEqual(fresh)
+    oldResponse.resolve(Response.json(playerSession("stale-before-clear")))
+    await expect(oldPending).resolves.toEqual(fresh)
+    expect(session.getToken()).toBe(fresh.token)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it("does not await itself when clearing is followed by the old response", async () => {
+    const oldResponse = deferred<Response>()
+    const newResponse = deferred<Response>()
+    fetchMock
+      .mockReturnValueOnce(oldResponse.promise)
+      .mockReturnValueOnce(newResponse.promise)
+    const session = await loadSession()
+    const pending = session.ensureSession()
+
+    session.clearToken()
+    oldResponse.resolve(Response.json(playerSession("discarded")))
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
+    const fresh = playerSession("after-clear")
+    newResponse.resolve(Response.json(fresh))
+    await expect(pending).resolves.toEqual(fresh)
+    expect(session.getToken()).toBe(fresh.token)
+  })
+
+  it("does not clear a newer pending request when an older promise finishes", async () => {
+    const oldBody = deferred<SessionResponse>()
+    const newResponse = deferred<Response>()
+    const firstResponse = new Response()
+    const readBody = vi
+      .spyOn(firstResponse, "json")
+      .mockReturnValue(oldBody.promise)
+    fetchMock
+      .mockResolvedValueOnce(firstResponse)
+      .mockReturnValueOnce(newResponse.promise)
+    const session = await loadSession()
+    let newer: Promise<SessionResponse> | undefined = undefined
+    // Schedule explicit clearing after the old body is consumed but before
+    // that request's completion callbacks run.
+    const scheduled = oldBody.promise.then(() => {
+      queueMicrotask(() => {
+        session.clearToken()
+        newer = session.ensureSession()
+      })
+    })
+    const first = session.ensureSession()
+
+    await vi.waitFor(() => expect(readBody).toHaveBeenCalledOnce())
+    oldBody.resolve(playerSession("first"))
+    await first
+    await scheduled
+    expect(newer).toBeDefined()
+    const deduplicated = session.ensureSession()
+    void deduplicated.catch(() => undefined)
+    expect(deduplicated).toBe(newer)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    const fresh = playerSession("newer")
+    newResponse.resolve(Response.json(fresh))
+    await expect(newer).resolves.toEqual(fresh)
+    expect(session.getToken()).toBe(fresh.token)
+  })
+})

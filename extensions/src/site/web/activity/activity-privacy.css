@@ -75,3 +75,44 @@
   min-height: 32px;
   color: var(--tds-muted-text);
 }
+
+/* Keep the consent choices fully available; reduce the panel footprint and
+   reserve room above the independent support launcher on narrow screens. */
+.activity-privacy-scope {
+  bottom: max(16px, env(safe-area-inset-bottom));
+  max-inline-size: min(420px, calc(100vw - 32px));
+}
+.activity-privacy-scope .activity-privacy-card {
+  padding: 14px 16px;
+  gap: 8px;
+}
+.activity-privacy-card header h2 {
+  font-size: 15px;
+}
+.activity-privacy-card p {
+  line-height: 1.45;
+}
+.activity-privacy-actions .tds-button {
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 10px;
+}
+.activity-privacy-scope .activity-privacy-trigger {
+  min-height: 44px;
+  background: var(--tds-elevated);
+  color: var(--tds-text);
+  border: 1px solid var(--tds-border);
+  box-shadow: var(--tds-shadow-raised);
+}
+@media (max-width: 640px) {
+  .activity-privacy-scope:has(.activity-privacy-card) {
+    inset-inline: 12px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    max-inline-size: none;
+  }
+  .activity-privacy-scope .activity-privacy-card {
+    max-block-size: calc(
+      100dvh - 100px - env(safe-area-inset-bottom)
+    ) !important;
+  }
+}

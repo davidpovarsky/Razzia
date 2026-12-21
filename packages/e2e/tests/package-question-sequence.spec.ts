@@ -383,6 +383,7 @@ test("package question sequence, persistent iframe and real SDK failure recovery
     })
     expect(room.ok(), "Private package room").toBe(true)
     const game = (await room.json()) as { gameId: string; inviteCode: string }
+    expect(game.inviteCode).toMatch(/^\d{6}$/u)
     const settings = await request.patch(`/api/games/${game.gameId}/settings`, {
       headers,
       data: {
@@ -427,16 +428,16 @@ test("package question sequence, persistent iframe and real SDK failure recovery
     save()
     const hostStage = page.getByTestId("tadazz-show")
     const hostToolbar = page.getByTestId("manager-control-toolbar")
-    const packageFrame = page.frameLocator(
-      '[data-testid="package-runtime-frame"]',
-    )
     await expect(hostStage).toHaveAttribute("data-show-scene", "lobby")
     await expect(hostToolbar).toHaveAttribute("data-host-lobby", "true")
-    await expect(packageFrame.locator("main")).toHaveAttribute(
-      "data-phase",
-      "lobby",
+    // The approved shared join screen owns lobby even for installed packages.
+    // Its actual room PIN must remain available before the real package starts.
+    const hostLobby = page.getByTestId("tadazz-screen-lobby")
+    await expect(hostLobby).toBeVisible()
+    await expect(hostLobby.getByTestId("tadazz-lobby-pin")).toHaveText(
+      game.inviteCode,
     )
-    await expect(packageFrame.locator("header h1")).toHaveText("Lobby")
+    await expect(page.getByTestId("package-runtime-frame")).toHaveCount(0)
     const player = await playerContext.newPage()
     await player.goto(
       `http://127.0.0.1:3190/game?pin=${game.inviteCode}&lng=en`,
@@ -446,10 +447,15 @@ test("package question sequence, persistent iframe and real SDK failure recovery
     await expect(player).toHaveURL(
       new URL(game.gameId, "http://127.0.0.1:3190/party/").href,
     )
-    await expect(player.getByTestId("tadazz-show")).toHaveAttribute(
-      "data-show-scene",
-      "lobby",
-    )
+    // SHOW_ROOM keeps joined players in their native waiting screen; the
+    // shared lobby/PIN is the host/projector surface, not a player stage.
+    const playerStage = player.getByTestId("tadazz-show")
+    await expect(playerStage).toHaveAttribute("data-role", "player")
+    await expect(playerStage).toHaveAttribute("data-show-scene", "wait")
+    const playerWait = player.getByTestId("tadazz-screen-wait")
+    await expect(playerWait).toBeVisible()
+    await expect(playerWait).toHaveText("Waiting for players")
+    await expect(player.getByTestId("package-runtime-frame")).toHaveCount(0)
     await expect(page.getByTestId("host-connected-counter")).toHaveText(
       /^1\s*\/\s*1$/u,
     )

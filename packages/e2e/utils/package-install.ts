@@ -4,26 +4,18 @@ import {
   packPackage,
   packageSha,
 } from "../../../extensions/src/server/packages/archive"
+import { loginPackageAccount } from "./package-auth"
+import { expectRuntimePlayerWait } from "./package-lobby"
 
 /** Private Oracle synthetic content/review only; never a customer approval. */
 export async function installRuntimeFixture(
   request: APIRequestContext,
   style: string,
+  project: string,
   heavy = false,
 ) {
-  async function login(name: string) {
-    const response = await request.post("/api/accounts/login", {
-      data: {
-        email: `package-${name}@example.invalid`,
-        password: "Package-QA-only-password-2026",
-      },
-    })
-    expect(response.ok(), await response.text()).toBe(true)
-
-    return response.json() as Promise<{ token: string; clientId: string }>
-  }
-  const author = await login("author")
-  const reviewer = await login("reviewer")
+  const author = await loginPackageAccount(request, project)
+  const reviewer = await loginPackageAccount(request, project, "reviewer")
   const headers = { Authorization: `Bearer ${author.token}` }
   const fixture = createPackageFixture("complete", style, `1.0.${Date.now()}`)
 
@@ -156,6 +148,7 @@ export async function installRuntimeFixture(
 export async function joinIdleRuntimePlayer(
   browser: Browser,
   inviteCode: string,
+  gameId: string,
 ) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -166,7 +159,7 @@ export async function joinIdleRuntimePlayer(
     .getByPlaceholder("Username here")
     .fill("Runtime load participant")
   await player.getByRole("button", { name: "Submit", exact: true }).click()
-  await expect(player.getByTestId("package-runtime-frame")).toBeVisible()
+  await expectRuntimePlayerWait(player, gameId)
 
   return context
 }

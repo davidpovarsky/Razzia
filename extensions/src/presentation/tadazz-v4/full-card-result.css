@@ -1,0 +1,124 @@
+/* Full-card result fill: preserve the native card's artwork, geometry, text,
+   outline, badge and image. The clipped layer is above its own background
+   but behind all foreground content; only the shared reveal clock scales it. */
+.tzv4-stage .answer-card:has(> [data-full-card-result-fill]),
+.tzv4-stage [data-v4-choice]:has(> [data-full-card-result-fill]) {
+  isolation: isolate;
+}
+
+.tzv4-stage [data-v4-choice] {
+  --result-card-accent: var(
+    --ap-highlight,
+    var(--og-accent, var(--fm-blue, var(--lime, #7b62d8)))
+  );
+  --result-card-strength: 42%;
+  --result-card-verdict-strength: 78%;
+}
+
+.tzv4-stage[data-original-family="family-mixup"] [data-v4-choice] {
+  --result-card-strength: 30%;
+  --result-card-verdict-strength: 38%;
+}
+
+/* These original light-paper skins use dark foreground ink. */
+.tzv4-stage .og-book [data-v4-choice],
+.tzv4-stage .ap-retro-tv [data-v4-choice] {
+  --result-card-verdict-strength: 36%;
+}
+
+.tzv4-stage [data-v4-choice].is-correct {
+  --result-card-accent: #168442;
+  --result-card-strength: var(--result-card-verdict-strength);
+}
+
+.tzv4-stage [data-v4-choice].is-incorrect {
+  --result-card-accent: #cb303a;
+  --result-card-strength: var(--result-card-verdict-strength);
+}
+
+/* Specific authored skins previously override the bar's geometry and color.
+   Override only these obsolete bar properties; retain the rest of each skin. */
+.tzv4-stage [data-v4-choice] [data-full-card-result-fill] {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: hidden !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+
+.tzv4-stage [data-v4-choice] [data-full-card-result-fill] > .result-track-fill {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: color-mix(
+    in srgb,
+    var(--result-card-accent) var(--result-card-strength),
+    transparent
+  ) !important;
+  transition: none !important;
+  transform-origin: left center;
+}
+
+.tzv4-stage [data-v4-choice] :is(.result-percentage, .photo-choice-result) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+/* Royal's pointed text rails use two negative-z pseudo-element backgrounds,
+   rather than a rectangular card surface. Match the existing inner polygon
+   and place the fill above both backgrounds but below the number/text.
+   In particular a small vote share must not disappear behind the gold plate. */
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-royal-rails
+  .og-answers[data-images="false"]
+  .og-choice::before {
+  z-index: -3 !important;
+}
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-royal-rails
+  .og-answers[data-images="false"]
+  .og-choice::after {
+  z-index: -2 !important;
+}
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-royal-rails
+  .og-answers[data-images="false"]
+  .og-choice-number {
+  isolation: auto !important;
+  z-index: auto !important;
+}
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-royal-rails
+  .og-answers[data-images="false"]
+  [data-v4-choice]
+  [data-full-card-result-fill] {
+  inset: 4px !important;
+  clip-path: polygon(
+    26px 0,
+    calc(100% - 26px) 0,
+    100% 50%,
+    calc(100% - 26px) 100%,
+    26px 100%,
+    0 50%
+  );
+}

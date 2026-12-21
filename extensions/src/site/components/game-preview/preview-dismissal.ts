@@ -12,7 +12,11 @@ export function bindPreviewDismissal(
   }
   const blur = () => close(false)
   target.addEventListener("keydown", keyboard)
-  if (closeOnWindowBlur) target.addEventListener("blur", blur)
+
+  if (closeOnWindowBlur) {
+    target.addEventListener("blur", blur)
+  }
+
   return () => {
     target.removeEventListener("keydown", keyboard)
     target.removeEventListener("blur", blur)

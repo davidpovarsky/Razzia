@@ -95,6 +95,7 @@ function useActivityData<T>(
   refresh = false,
 ) {
   const query = activityQuery(context.filters, extra)
+
   return useQuery({
     queryKey: [...siteKey(context.accountId, "activity", path), query],
     queryFn: ({ signal }) =>
@@ -110,6 +111,7 @@ function Failure({ error, retry }: { error: unknown; retry: () => void }) {
   const denied =
     error instanceof SiteApiError &&
     (error.status === 403 || error.status === 401)
+
   return (
     <StatusState
       kind="error"
@@ -127,11 +129,16 @@ function Failure({ error, retry }: { error: unknown; retry: () => void }) {
 export function ActivityIntelligence({ accountId }: { accountId: string }) {
   const access = useActivityAccess(accountId)
   const { t } = useActivityText()
-  if (access.isPending)
+
+  if (access.isPending) {
     return <StatusState kind="loading" title={t("loading")} />
-  if (access.isError)
+  }
+
+  if (access.isError) {
     return <Failure error={access.error} retry={() => void access.refetch()} />
-  if (!access.data.enabled)
+  }
+
+  if (!access.data.enabled) {
     return (
       <StatusState
         kind="empty"
@@ -139,6 +146,8 @@ export function ActivityIntelligence({ accountId }: { accountId: string }) {
         description={t("disabledDetail")}
       />
     )
+  }
+
   return <ActivityWorkspace accountId={accountId} capabilities={access.data} />
 }
 
@@ -181,6 +190,7 @@ export function ActivityWorkspace({
   >("idle")
   useEffect(() => {
     const timer = window.setTimeout(() => setSettledSearch(search.trim()), 300)
+
     return () => window.clearTimeout(timer)
   }, [search])
   useEffect(() => {
@@ -188,17 +198,21 @@ export function ActivityWorkspace({
       () => setSettledIdentifiers(identifiers),
       300,
     )
+
     return () => window.clearTimeout(timer)
   }, [identifiers])
   const filters = useMemo<ActivityFilters | null>(() => {
     try {
       const from = calendarDateUtc(fromDate, timezone),
         to = calendarDateUtc(toDate, timezone, true)
+
       if (
         Date.parse(from) > Date.parse(to) ||
         Date.parse(to) - Date.parse(from) > 366 * 86_400_000
-      )
+      ) {
         return null
+      }
+
       return {
         from,
         to,
@@ -255,8 +269,12 @@ export function ActivityWorkspace({
       queryKey: siteKey(accountId, "activity"),
     })
   const download = async (format: "csv" | "json") => {
-    if (!filters || exportState === "busy") return
+    if (!filters || exportState === "busy") {
+      return
+    }
+
     setExportState("busy")
+
     try {
       const response = await rawActivityRequest(
         activityUrl("export", filters, { format }),
@@ -291,6 +309,7 @@ export function ActivityWorkspace({
   ]
   const context = filters ? { accountId, filters } : null
   const pageKey = filters ? activityQuery(filters) : "invalid"
+
   return (
     <section
       className="activity-intelligence"
@@ -594,6 +613,7 @@ function Coverage({
   timezone: string
 }) {
   const { t, locale } = useActivityText()
+
   return (
     <details className="activity-coverage">
       <summary>
@@ -631,10 +651,15 @@ function Overview({
 }) {
   const { t, locale } = useActivityText(),
     query = useActivityData<ActivityOverview>("overview", context, {}, true)
-  if (query.isPending)
+
+  if (query.isPending) {
     return <StatusState kind="loading" title={t("loading")} />
-  if (query.isError)
+  }
+
+  if (query.isError) {
     return <Failure error={query.error} retry={() => void query.refetch()} />
+  }
+
   const data = query.data
   const metrics = [
     {
@@ -674,6 +699,7 @@ function Overview({
       event: "auth.login" as const,
     },
   ]
+
   return (
     <div className="activity-panel">
       <div className="activity-metrics">
@@ -692,7 +718,11 @@ function Overview({
               aria-label={`${t("viewEvents")}: ${t(metric.key)}`}
               onClick={() => drill(metric.event)}
             >
-              <ArrowRight size={16} className="site-directional-icon" aria-hidden="true" />
+              <ArrowRight
+                size={16}
+                className="site-directional-icon"
+                aria-hidden="true"
+              />
             </SiteButton>
           </Card>
         ))}
@@ -726,7 +756,11 @@ function Overview({
             onClick={() => drill("checkout.succeeded")}
           >
             {t("viewEvents")}
-            <ArrowRight size={16} className="site-directional-icon" aria-hidden="true" />
+            <ArrowRight
+              size={16}
+              className="site-directional-icon"
+              aria-hidden="true"
+            />
           </SiteButton>
         </Card>
         <Card className="activity-summary">
@@ -777,7 +811,10 @@ function useLiveEvents(
   const durableCursor = useRef(seed)
   const query = activityQuery(context.filters)
   useEffect(() => {
-    if (!ready || !enabled) return
+    if (!ready || !enabled) {
+      return
+    }
+
     const owner = new AbortController()
     let cursor = Math.max(seed, durableCursor.current),
       retryTimer: ReturnType<typeof setTimeout> | undefined
@@ -788,14 +825,23 @@ function useLiveEvents(
           `/api/activity/stream?${query}&after=${cursor}`,
           { signal: owner.signal },
         )
-        if (!response.body) throw new Error("stream-unavailable")
+
+        if (!response.body) {
+          throw new Error("stream-unavailable")
+        }
+
         const reader = response.body.getReader(),
           decoder = new TextDecoder()
         let buffer = ""
         setState("connected")
+
         while (!owner.signal.aborted) {
           const chunk = await reader.read()
-          if (chunk.done) break
+
+          if (chunk.done) {
+            break
+          }
+
           buffer += decoder.decode(chunk.value, { stream: true })
           const parsed = activityFrames(buffer)
           buffer = parsed.remainder
@@ -803,32 +849,47 @@ function useLiveEvents(
           for (const message of parsed.messages) {
             cursor = Math.max(cursor, Number(message.cursor))
             durableCursor.current = cursor
-            if (message.type === "event" && message.event)
+
+            if (message.type === "event" && message.event) {
               events.push(message.event)
+            }
           }
-          if (events.length) onReceive.current(events)
+
+          if (events.length) {
+            onReceive.current(events)
+          }
         }
       } catch (error) {
-        if (owner.signal.aborted) return
+        if (owner.signal.aborted) {
+          return
+        }
+
         if (
           error instanceof SiteApiError &&
           [401, 403].includes(error.status)
         ) {
           setState("streamDenied")
+
           return
         }
       }
+
       if (!owner.signal.aborted) {
         setState("reconnecting")
         retryTimer = setTimeout(() => void connect(), 5000)
       }
     }
     void connect()
+
     return () => {
       owner.abort()
-      if (retryTimer) clearTimeout(retryTimer)
+
+      if (retryTimer) {
+        clearTimeout(retryTimer)
+      }
     }
   }, [context.accountId, query, ready, enabled, seed])
+
   return state
 }
 
@@ -842,6 +903,7 @@ function EventTable({
   select: (event: ActivityEvent) => void
 }) {
   const { t, locale } = useActivityText()
+
   return (
     <Table caption={t("events")} className="activity-events-table">
       <TableHead>
@@ -915,7 +977,11 @@ function EventTable({
                 aria-label={`${t("details")}: ${activityEventLabel(event.name, locale)}`}
               >
                 {t("details")}
-                <ArrowRight size={14} className="site-directional-icon" aria-hidden="true" />
+                <ArrowRight
+                  size={14}
+                  className="site-directional-icon"
+                  aria-hidden="true"
+                />
               </SiteButton>
             </TableCell>
           </TableRow>
@@ -983,6 +1049,7 @@ function ActivityEvents({
     (rows.length === 200 || query.data?.nextCursor)
       ? String(rows.at(-1)!.sequence)
       : query.data?.nextCursor
+
   return (
     <div className="activity-panel">
       {live && (
@@ -1007,6 +1074,7 @@ function ActivityEvents({
               if (page > 0) {
                 setCursors([undefined])
               }
+
               setPaused((current) => (page > 0 ? false : !current))
             }}
           >
@@ -1051,7 +1119,11 @@ function ActivityEvents({
               disabled={page === 0}
               onClick={() => setCursors((previous) => previous.slice(0, -1))}
             >
-              <ArrowLeft size={16} className="site-directional-icon" aria-hidden="true" />
+              <ArrowLeft
+                size={16}
+                className="site-directional-icon"
+                aria-hidden="true"
+              />
               {t("previous")}
             </SiteButton>
             <SiteButton
@@ -1063,7 +1135,11 @@ function ActivityEvents({
               }}
             >
               {t("next")}
-              <ArrowRight size={16} className="site-directional-icon" aria-hidden="true" />
+              <ArrowRight
+                size={16}
+                className="site-directional-icon"
+                aria-hidden="true"
+              />
             </SiteButton>
           </div>
         </div>
@@ -1128,6 +1204,7 @@ function EventDetail({
     [t("device"), `${event.device} / ${event.browser}`],
     [t("release"), <code dir="ltr">{event.appVersion}</code>],
   ]
+
   return (
     <Dialog
       title={activityEventLabel(event.name, locale)}
@@ -1182,12 +1259,18 @@ function Customers({
     t(item.clientId ? "clientLabel" : "accountLabel", {
       id: shorten(item.clientId ?? item.accountId),
     })
+
   if (customer) {
     const id = customer.clientId ?? customer.accountId ?? customer.tenantId
+
     return (
       <div className="activity-panel">
         <SiteButton variant="ghost" onClick={() => setCustomer(null)}>
-          <ArrowLeft size={16} className="site-directional-icon" aria-hidden="true" />
+          <ArrowLeft
+            size={16}
+            className="site-directional-icon"
+            aria-hidden="true"
+          />
           {t("backToCustomers")}
         </SiteButton>
         <div className="activity-customer-heading">
@@ -1215,11 +1298,16 @@ function Customers({
       </div>
     )
   }
-  if (query.isPending)
+
+  if (query.isPending) {
     return <StatusState kind="loading" title={t("loading")} />
-  if (query.isError)
+  }
+
+  if (query.isError) {
     return <Failure error={query.error} retry={() => void query.refetch()} />
-  if (!query.data.items.length)
+  }
+
+  if (!query.data.items.length) {
     return (
       <>
         <StatusState
@@ -1234,6 +1322,8 @@ function Customers({
         )}
       </>
     )
+  }
+
   return (
     <div className="activity-panel">
       {query.data.searchTruncated && (
@@ -1288,7 +1378,11 @@ function Customers({
             </p>
             <SiteButton variant="secondary" onClick={() => setCustomer(item)}>
               {t("timeline")}
-              <ArrowRight size={15} className="site-directional-icon" aria-hidden="true" />
+              <ArrowRight
+                size={15}
+                className="site-directional-icon"
+                aria-hidden="true"
+              />
             </SiteButton>
           </Card>
         ))}
@@ -1326,6 +1420,7 @@ function Funnel({ context }: { context: QueryContext }) {
     unit,
     windowHours: hours,
   })
+
   return (
     <div className="activity-panel">
       <div className="activity-funnel-controls">
@@ -1437,6 +1532,7 @@ function Health({
       ? t("unknownCount")
       : `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value)} ms`
   const data = query.data
+
   return (
     <div className="activity-panel">
       {!platform ? (

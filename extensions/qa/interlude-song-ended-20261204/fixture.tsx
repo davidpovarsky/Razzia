@@ -47,6 +47,7 @@ window.Audio = function (...args: ConstructorParameters<typeof Audio>) {
       }
     })
   }
+
   return audio
 } as typeof Audio
 const play = HTMLMediaElement.prototype.play
@@ -80,7 +81,7 @@ function Fixture() {
       setState(snapshot)
     }
     const interval = setInterval(() => {
-      if (state)
+      if (state) {
         void fetch("/snapshot")
           .then((r) => r.json())
           .then((fresh: ExtensionStateEnvelope) =>
@@ -90,7 +91,9 @@ function Fixture() {
                 : fresh,
             ),
           )
+      }
     }, 100)
+
     return () => clearInterval(interval)
   }, [state])
   const send = async (value: ExtensionCommand) => {
@@ -102,7 +105,7 @@ function Fixture() {
     setState(result.state)
   }
   const host = (action: "NEXT_SCREEN" | "PAUSE_GAME" | "RESUME_GAME") => {
-    if (state)
+    if (state) {
       void send({
         v: 1,
         gameId: state.gameId,
@@ -110,9 +113,11 @@ function Fixture() {
         payload: { epoch: state.epoch },
         requestId: crypto.randomUUID(),
       })
+    }
   }
   const step = state?.extras.activeTimelineStep as
     { stepIndex?: number; sceneId?: string } | undefined
+
   return (
     <I18nextProvider i18n={i18next}>
       <main dir="ltr" style={{ fontFamily: "Arial", padding: 24 }}>

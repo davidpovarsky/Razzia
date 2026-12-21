@@ -158,6 +158,7 @@ export const fullShowThemeV3Schema = z
         message: "full-show:unregistered-theme-version",
       })
     }
+
     const legacyRenderer =
       theme.id === "tadazz-classic"
         ? "tadazz-classic-stage"

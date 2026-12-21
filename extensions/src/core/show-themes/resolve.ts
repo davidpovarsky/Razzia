@@ -109,6 +109,7 @@ export function resolveShowTheme(input: {
   const installed = registry.get(requested.id, requested.version)
   const definition = installed ?? registry.classic()
   let editableElements: readonly ThemeEditableElement[] = []
+
   if (installed) {
     try {
       editableElements = resolveEditableElementPolicy(
@@ -299,13 +300,14 @@ export function resolveShowTheme(input: {
 
   const elements: NonNullable<ThemeOverrides["elements"]> = {}
   for (const element of editableElements) {
-    if (element.defaultEffect)
+    if (element.defaultEffect) {
       elements[element.id] = {
         effect: element.defaultEffect,
         ...(element.defaultEffectDurationMs
           ? { effectDurationMs: element.defaultEffectDurationMs }
           : {}),
       }
+    }
   }
   for (const group of [
     show.elements,
@@ -319,8 +321,10 @@ export function resolveShowTheme(input: {
         style,
         editableElements.find((item) => item.id === id),
       )
-      if (Object.keys(allowed).length)
+
+      if (Object.keys(allowed).length) {
         elements[id] = { ...elements[id], ...allowed }
+      }
     }
   }
 

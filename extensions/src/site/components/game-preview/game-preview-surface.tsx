@@ -138,9 +138,14 @@ export function GamePreviewSurface({
   useEffect(() => {
     if (!active) {
       observedActivation.current = false
+
       return
     }
-    if (state.status !== "ready" || observedActivation.current) return
+
+    if (state.status !== "ready" || observedActivation.current) {
+      return
+    }
+
     observedActivation.current = true
     observeActivity("editor.previewed", {
       pageKey: activityPageKey(window.location.pathname),
@@ -148,7 +153,10 @@ export function GamePreviewSurface({
     })
   }, [active, state.status, selection.kind])
   useEffect(() => {
-    if (!active || state.status !== "ready") return
+    if (!active || state.status !== "ready") {
+      return
+    }
+
     return bindActivePreviewErrorContext(
       selection.kind === "published-demo" ? "demo" : "owned",
     )
@@ -157,7 +165,10 @@ export function GamePreviewSurface({
   const initialSelectionKey = JSON.stringify(selection)
   useEffect(() => {
     if (initiallyOpen && controller.enabled) {
-      if (playOnOpen) playbackIntent.current = "sound"
+      if (playOnOpen) {
+        playbackIntent.current = "sound"
+      }
+
       controller.open()
     }
   }, [
@@ -231,6 +242,7 @@ export function GamePreviewSurface({
 
           if (playback && (s.source.kind === "published-demo" || playOnOpen)) {
             playbackIntent.current = null
+
             if (s.setSoundEnabled) {
               await s.setSoundEnabled(playback === "sound", signal)
               signal.throwIfAborted()
@@ -307,8 +319,9 @@ export function GamePreviewSurface({
   const teaser = inlineTeaser && active && mode === "teaser"
   const wasActive = useRef(false)
   useEffect(() => {
-    if (active) wasActive.current = true
-    else if (wasActive.current) {
+    if (active) {
+      wasActive.current = true
+    } else if (wasActive.current) {
       wasActive.current = false
       onClose?.()
     }
@@ -324,8 +337,10 @@ export function GamePreviewSurface({
       controller.pending ||
       mode === "teaser" ||
       !snapshot.clock.paused
-    )
+    ) {
       return
+    }
+
     const tour = quickPreviewChapters(session.chapters)
     const currentIndex = session.chapters.findIndex(
       (chapter) => chapter.id === snapshot.chapterId,
@@ -335,10 +350,13 @@ export function GamePreviewSurface({
         session.chapters.indexOf(chapter) > currentIndex &&
         canSeekChapter(session, chapter),
     )
+
     if (!nextStop) {
       setQuickRunning(false)
+
       return
     }
+
     const timer = window.setTimeout(
       () =>
         void controller.run((current, signal) =>
@@ -351,7 +369,9 @@ export function GamePreviewSurface({
     return () => {
       window.clearTimeout(timer)
 
-      if (quickTimer.current === timer) quickTimer.current = undefined
+      if (quickTimer.current === timer) {
+        quickTimer.current = undefined
+      }
     }
   }, [
     quickRunning,
@@ -419,6 +439,7 @@ export function GamePreviewSurface({
       : "paused"
   const seek = (chapter: typeof previous) => {
     setQuickRunning(false)
+
     if (session && chapter && canSeekChapter(session, chapter)) {
       void controller.run(async (current, signal) => {
         await current.seekChapter(chapter.id, signal)
@@ -532,8 +553,10 @@ export function GamePreviewSurface({
                             if (quickRunning) {
                               setQuickRunning(false)
                               void controller.run((s) => s.pause())
+
                               return
                             }
+
                             if (snapshot.clock.paused) {
                               startPlayback()
                             } else {
@@ -564,6 +587,7 @@ export function GamePreviewSurface({
                             snapshot.screenPhase === "lobby",
                           onClick: () => {
                             setQuickRunning(false)
+
                             if (publishedDemo) {
                               startPlayback()
                             } else {
@@ -703,11 +727,21 @@ export function GamePreviewSurface({
             </p>
           )}
           {text && state.status === "unavailable" && (
-            <p className="game-preview-message" role="status">
-              {text("unavailable")}
-              <br />
-              {text(state.reason)}
-            </p>
+            <div className="game-preview-message" role="status">
+              <div>
+                {text("unavailable")}
+                <br />
+                {text(state.reason)}
+              </div>
+              {state.reason !== "access-denied" && (
+                <SiteButton
+                  className="btn btn-outline game-preview-retry"
+                  onClick={() => controller.retry()}
+                >
+                  {text("retry")}
+                </SiteButton>
+              )}
+            </div>
           )}
         </GameViewer>
       </div>

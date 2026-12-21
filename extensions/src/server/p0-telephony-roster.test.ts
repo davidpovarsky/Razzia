@@ -11,7 +11,12 @@ import { getIo } from "@razzia/socket/services/io"
 import Registry from "@razzia/socket/services/registry"
 import { io as connect, type Socket } from "socket.io-client"
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
-import { buildXlsxBuffer, type HostPresenceSnapshot } from "../core/index"
+import {
+  buildXlsxBuffer,
+  type HostPresenceSnapshot,
+  type ExtensionStateEnvelope,
+} from "../core/index"
+import { RESULT_PERCENTAGE_MS } from "../presentation/reveal-timeline"
 import { RealRazziaTransport } from "./real-transport"
 
 const TEST_PILOT_SECRET = "isolated-p0-roster-test-secret"
@@ -30,6 +35,9 @@ describe("P0 Telephony, Roster, Redial & Host Presence E2E (Real Hono + Real Soc
     const quizzDir = path.join(tempConfigDir, "quizz")
     fs.mkdirSync(quizzDir, { recursive: true })
 
+    // At suite GAME_SPEED=5, a 10-second question allows only 2 real seconds.
+    // This fixture exercises 100 roster identities, not a short answer deadline.
+    // The real host ends each 120-second question once the expected votes arrive.
     const testQuiz = {
       id: "p0-roster-quizz",
       subject: "P0 Roster & Phone Redial Quiz",
@@ -41,7 +49,7 @@ describe("P0 Telephony, Roster, Redial & Host Presence E2E (Real Hono + Real Soc
           answers: ["10", "11", "12", "13"],
           solutions: [0],
           cooldown: 3,
-          time: 10,
+          time: 120,
         },
         {
           type: "single",
@@ -49,7 +57,7 @@ describe("P0 Telephony, Roster, Redial & Host Presence E2E (Real Hono + Real Soc
           answers: ["Haifa", "Jerusalem", "Eilat", "Ashdod"],
           solutions: [1],
           cooldown: 3,
-          time: 10,
+          time: 120,
         },
       ],
     }
@@ -378,24 +386,111 @@ describe("P0 Telephony, Roster, Redial & Host Presence E2E (Real Hono + Real Soc
     expect(snapAllConnected.disconnectedNow).toBe(0)
     expect(snapAllConnected.notJoinedNow).toBe(0)
 
-    // 3. Start Question 1 and put it into SELECT_ANSWER state
-    const internalRound = (
-      game as unknown as {
-        round: {
-          started: boolean
-          acceptingAnswers: boolean
-          currentQuestion: number
-          startTime: number
-          playersAnswers: unknown[]
-          showResults: () => void
+    // Drive the original manager Socket.IO lifecycle. This roster test must not
+    // manufacture round state or expose points before the shared reveal clock.
+    let hostState: ExtensionStateEnvelope | undefined = undefined
+    const snapshot = (): ExtensionStateEnvelope | undefined => hostState
+    const host = connect(baseUrl, {
+      path: "/ws",
+      auth: { token: mgrToken },
+      transports: ["websocket"],
+      forceNew: true,
+      autoConnect: false,
+    })
+    host.on(EVENTS.EXTENSIONS.STATE, (state: ExtensionStateEnvelope) => {
+      hostState = state
+    })
+    const waitSocket = (event: string) =>
+      new Promise<void>((resolve, reject) => {
+        const timer = setTimeout(
+          () => reject(new Error(`Missing ${event}`)),
+          10000,
+        )
+        host.once(event, () => {
+          clearTimeout(timer)
+          resolve()
+        })
+      })
+    const connected = waitSocket("connect")
+    host.connect()
+    await connected
+    const reconnected = waitSocket(EVENTS.MANAGER.SUCCESS_RECONNECT)
+    host.emit(EVENTS.MANAGER.RECONNECT, { gameId })
+    await reconnected
+
+    const command = (
+      action: "END_ANSWER_TIMER" | "PAUSE_GAME" | "RESUME_GAME",
+    ) =>
+      new Promise<{ success: boolean; error?: string }>((resolve, reject) => {
+        const timer = setTimeout(
+          () => reject(new Error(`Missing ${action} ACK`)),
+          10000,
+        )
+        host.emit(
+          EVENTS.EXTENSIONS.COMMAND,
+          {
+            v: 1,
+            gameId,
+            requestId: crypto.randomUUID(),
+            action,
+            payload: {},
+          },
+          (ack: { success: boolean; error?: string }) => {
+            clearTimeout(timer)
+            resolve(ack)
+          },
+        )
+      })
+    const pollRedial = async (i: number) => {
+      const response = await fetchApi(`${baseUrl}/api/games/pilot-phone`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          action: "join_or_poll",
+          gameId,
+          rosterPlayerId: rosterIdsByIndex.get(i),
+          callId: `redial-brand-new-call-${i}`,
+          phone: `+97250777${String(i).padStart(4, "0")}`,
+        }),
+      })
+      expect(response.status).toBe(200)
+
+      return (await response.json()) as {
+        rosterPlayerId: string
+        state: {
+          points: number
+          lastVerdict: { correct: boolean; epoch: number } | null
         }
       }
-    ).round
-    internalRound.started = true
-    internalRound.currentQuestion = 0
-    internalRound.startTime = Date.now()
-    internalRound.playersAnswers = []
-    internalRound.acceptingAnswers = true
+    }
+
+    // Intro and lobby are genuine pre-game stages; the third Start opens Q1.
+    // oxlint-disable no-await-in-loop -- Deliberately sequential host lifecycle.
+    for (const stage of ["opening", "lobby"]) {
+      host.emit(EVENTS.MANAGER.START_GAME, { gameId })
+      await vi.waitFor(
+        () =>
+          expect(
+            (
+              snapshot()?.extras.presentationLaunch as
+                { stage?: string } | undefined
+            )?.stage,
+          ).toBe(stage),
+        { timeout: 10000 },
+      )
+    }
+    // oxlint-enable no-await-in-loop
+    host.emit(EVENTS.MANAGER.START_GAME, { gameId })
+    await vi.waitFor(
+      () => {
+        expect(game.roundManager.currentQuestionIndex).toBe(0)
+        expect(game.roundManager.isCurrentlyAcceptingAnswers).toBe(true)
+        expect(snapshot()?.phase).toBe("question")
+      },
+      { timeout: 10000 },
+    )
+    const q1Epoch = snapshot()?.epoch
+    expect(q1Epoch).toBeGreaterThan(0)
 
     // All 100 callers answer Q1 (solution is index 0)
     await Promise.all(
@@ -419,10 +514,20 @@ describe("P0 Telephony, Roster, Redial & Host Presence E2E (Real Hono + Real Soc
       }),
     )
 
-    // Score Q1 if not already scored by last player
-    if (internalRound.acceptingAnswers as boolean) {
-      internalRound.showResults()
-    }
+    expect(await command("END_ANSWER_TIMER")).toMatchObject({ success: true })
+    await vi.waitFor(
+      () => {
+        expect(game.roundManager.currentStepName).toBe("reveal")
+        expect(snapshot()?.phase).toBe("responses")
+      },
+      { timeout: 10000 },
+    )
+    expect(await command("PAUSE_GAME")).toMatchObject({ success: true })
+    await vi.waitFor(() => expect(snapshot()?.pause?.paused).toBe(true))
+    expect(game.roundManager.isPaused).toBe(true)
+    const pausedPlayback = snapshot()?.extras.resultPlayback as
+      { elapsedMs: number } | undefined
+    expect(pausedPlayback?.elapsedMs).toBeLessThan(RESULT_PERCENTAGE_MS)
 
     // Verify all 100 callers have positive score > 0 after Q1
     const snapAfterQ1 = game.getHostPresenceSnapshot()
@@ -482,15 +587,14 @@ describe("P0 Telephony, Roster, Redial & Host Presence E2E (Real Hono + Real Soc
         const redialData = (await redialRes.json()) as {
           reconnected: boolean
           rosterPlayerId: string
-          state: { points: number }
+          state: { points: number; lastVerdict: unknown }
         }
         expect(redialData.reconnected).toBe(true)
         // Must rebind to the EXACT same rosterPlayerId and preserve Q1 points!
         const expectedRId = rosterIdsByIndex.get(i) ?? ""
         expect(redialData.rosterPlayerId).toBe(expectedRId)
-        expect(redialData.state.points).toBe(
-          q1ScoresByRosterId.get(expectedRId),
-        )
+        expect(redialData.state.points).toBe(0)
+        expect(redialData.state.lastVerdict).toBeNull()
       }),
     )
 
@@ -501,11 +605,68 @@ describe("P0 Telephony, Roster, Redial & Host Presence E2E (Real Hono + Real Soc
     expect(snap100Again.disconnectedNow).toBe(0)
     expect(game.players.length).toBe(100)
 
-    // 6. Advance to Question 2 (solution is index 1) and verify redialed callers score on Q2
-    internalRound.currentQuestion = 1
-    internalRound.startTime = Date.now()
-    internalRound.playersAnswers = []
-    internalRound.acceptingAnswers = true
+    // Every native total survives redial even while the gateway deliberately
+    // projects the previous total during the paused pre-reveal result phase.
+    for (const i of indices15) {
+      const rosterId = rosterIdsByIndex.get(i)
+      expect(
+        snap100Again.players.find((p) => p.rosterPlayerId === rosterId)?.points,
+      ).toBe(q1ScoresByRosterId.get(rosterId ?? ""))
+    }
+    expect(await command("RESUME_GAME")).toMatchObject({ success: true })
+    await vi.waitFor(
+      async () => {
+        const visible = await pollRedial(1)
+        expect(visible.state.points).toBe(q1ScoreCaller1)
+        expect(visible.state.lastVerdict).toMatchObject({
+          correct: true,
+          epoch: q1Epoch,
+        })
+      },
+      { timeout: 10000, interval: 100 },
+    )
+    await Promise.all(
+      indices15.map(async (i) => {
+        const visible = await pollRedial(i)
+        const rosterId = rosterIdsByIndex.get(i) ?? ""
+        expect(visible.rosterPlayerId).toBe(rosterId)
+        expect(visible.state.points).toBe(q1ScoresByRosterId.get(rosterId))
+        expect(visible.state.lastVerdict).toMatchObject({
+          correct: true,
+          epoch: q1Epoch,
+        })
+      }),
+    )
+
+    // 6. Advance through native post-result stages and open Q2 via the host.
+    // oxlint-disable no-await-in-loop -- Advance only after the prior native phase changed.
+    for (
+      let step = 0;
+      step < 3 && game.roundManager.currentQuestionIndex === 0;
+      step += 1
+    ) {
+      const previous = game.roundManager.currentStepName
+      host.emit(EVENTS.MANAGER.ADVANCE, { gameId })
+      await vi.waitFor(
+        () =>
+          expect(
+            game.roundManager.currentQuestionIndex !== 0 ||
+              game.roundManager.currentStepName !== previous,
+          ).toBe(true),
+        { timeout: 10000 },
+      )
+    }
+    // oxlint-enable no-await-in-loop
+    await vi.waitFor(
+      () => {
+        expect(game.roundManager.currentQuestionIndex).toBe(1)
+        expect(game.roundManager.isCurrentlyAcceptingAnswers).toBe(true)
+        expect(snapshot()?.phase).toBe("question")
+      },
+      { timeout: 10000 },
+    )
+    const q2Epoch = snapshot()?.epoch
+    expect(q2Epoch).toBeGreaterThan(q1Epoch ?? 0)
 
     await Promise.all(
       indices15.map(async (i) => {
@@ -548,7 +709,10 @@ describe("P0 Telephony, Roster, Redial & Host Presence E2E (Real Hono + Real Soc
       }),
     )
 
-    internalRound.showResults()
+    expect(await command("END_ANSWER_TIMER")).toMatchObject({ success: true })
+    await vi.waitFor(() => expect(snapshot()?.phase).toBe("responses"), {
+      timeout: 10000,
+    })
 
     const snapAfterQ2 = game.getHostPresenceSnapshot()
     const caller1AfterQ2 = snapAfterQ2.players.find(
@@ -556,6 +720,42 @@ describe("P0 Telephony, Roster, Redial & Host Presence E2E (Real Hono + Real Soc
     )
     expect(caller1AfterQ2?.points).toBeGreaterThan(q1ScoreCaller1)
 
+    for (const i of indices100) {
+      const rosterId = rosterIdsByIndex.get(i) ?? ""
+      const total = snapAfterQ2.players.find(
+        (p) => p.rosterPlayerId === rosterId,
+      )?.points
+
+      if (i <= 15) {
+        expect(total).toBeGreaterThan(q1ScoresByRosterId.get(rosterId) ?? 0)
+      } else {
+        expect(total).toBe(q1ScoresByRosterId.get(rosterId))
+      }
+    }
+    await vi.waitFor(
+      async () => {
+        const visible = await pollRedial(1)
+        expect(visible.state.points).toBe(caller1AfterQ2?.points)
+        expect(visible.state.lastVerdict).toMatchObject({
+          correct: true,
+          epoch: q2Epoch,
+        })
+      },
+      { timeout: 10000, interval: 100 },
+    )
+    await Promise.all(
+      indices15.map(async (i) => {
+        const visible = await pollRedial(i)
+        const rosterId = rosterIdsByIndex.get(i) ?? ""
+        expect(visible.rosterPlayerId).toBe(rosterId)
+        expect(visible.state.points).toBe(
+          snapAfterQ2.players.find((p) => p.rosterPlayerId === rosterId)
+            ?.points,
+        )
+      }),
+    )
+    host.disconnect()
+
     Registry.getInstance().removeGame(gameId)
-  })
+  }, 60000)
 })

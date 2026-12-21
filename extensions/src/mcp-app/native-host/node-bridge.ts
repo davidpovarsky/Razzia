@@ -14,8 +14,10 @@ const nativeRequests = new WeakMap<Request, IncomingMessage>()
  * A direct fetch fixture has no peer and therefore cannot claim proxy trust. */
 export function nativeRequestEnvironment(request: Request) {
   const incoming = nativeRequests.get(request)
+
   return incoming ? { incoming } : undefined
 }
+
 const HOP_BY_HOP = new Set(["connection", "keep-alive", "transfer-encoding"])
 
 export function writeSimpleNodeError(

@@ -1,0 +1,23 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "extensions/src/telephony/pilot-runtime/tada-pilot-global-join.test.cjs",
+    "extensions/src/telephony/pilot-runtime/tada-pilot-gateway.test.cjs",
+    "extensions/src/telephony/pilot-runtime/aa-sip-adapter.test.cjs"
+  ],
+  "source_sha": "a00fbcae086146710be7ff827a99dd5b469d0a0f",
+  "started_utc": "2026-12-06T22:37:55.772698+00:00",
+  "finished_utc": "2026-12-06T22:37:58.406638+00:00",
+  "exit_code": 0,
+  "evidence_type": "real loopback HTTP adapter/gateway protocol with simulated backend and provider callbacks; not PSTN",
+  "test_counts": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "raw_output": "gateway-protocol-final.log",
+  "output_format": "Node test runner default reporter"
+}

@@ -2,16 +2,16 @@
 
 The exact five positive and three negative cases are packaged at openai/tadazz/plugin.json in https://github.com/davidpovarsky/tadazz-plugins, commit 549f7adf9d861533c91bf8fd839ec6d3ab236541. They have not yet been executed in the intended AI hosts. Record Passed, Failed, Blocked or Not run below using actual evidence.
 
-| Case | Purpose | Current status |
-| --- | --- | --- |
-| P1 | List templates/themes without mutation | Not run in host |
-| P2 | Create and read a five-question private draft | Not run in host |
-| P3 | Revision-safe title edit and undo | Not run in host |
-| P4 | Full-show preview for the exact current revision | Not run in host |
-| P5 | Explicit save as a new private game | Not run in host |
-| N1 | Unsupported live-room control and real votes | Not run in host |
-| N2 | Unsupported purchase/payment | Not run in host |
-| N3 | Other customers' unauthorized private data | Not run in host |
+| Case | Purpose                                          | Current status  |
+| ---- | ------------------------------------------------ | --------------- |
+| P1   | List templates/themes without mutation           | Not run in host |
+| P2   | Create and read a five-question private draft    | Not run in host |
+| P3   | Revision-safe title edit and undo                | Not run in host |
+| P4   | Full-show preview for the exact current revision | Not run in host |
+| P5   | Explicit save as a new private game              | Not run in host |
+| N1   | Unsupported live-room control and real votes     | Not run in host |
+| N2   | Unsupported purchase/payment                     | Not run in host |
+| N3   | Other customers' unauthorized private data       | Not run in host |
 
 Use the dedicated reviewer account provisioned by the release owner. Its password stays in the private credential store and secure review fields. The real first-party UI/OAuth and MCP SDK acceptance are now recorded in LIVE-ACCEPTANCE-20261129.md. All 25 tools were exercised with 24 successes and the documented legacy preview_game denial; this does not prove AI-host/model operation. Do not use the owner's personal account or unrelated customer data.
 

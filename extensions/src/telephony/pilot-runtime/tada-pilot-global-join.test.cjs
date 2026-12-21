@@ -5,7 +5,10 @@ const http = require("node:http")
 const { once } = require("node:events")
 
 test("global Yemot lines select language and join only the entered active room", async (t) => {
-  const rooms = new Map([["012345", "room-a"], ["654321", "room-b"]])
+  const rooms = new Map([
+    ["012345", "room-a"],
+    ["654321", "room-b"],
+  ])
   const players = new Map()
   const requests = []
   const signatures = new Set()
@@ -19,12 +22,16 @@ test("global Yemot lines select language and join only the entered active room",
       res.writeHead(code, { "content-type": "application/json" })
       res.end(JSON.stringify(data))
     }
-    const code = body.inviteCode ??
+    const code =
+      body.inviteCode ??
       [...rooms].find(([, room]) => room === body.gameId)?.[0]
     const room = rooms.get(code)
     if (!room) return send(404, { error: "errors:game.notFound" })
     const key = room + ":" + body.phone
-    const player = players.get(key) ?? { score: 0, id: "player-" + players.size }
+    const player = players.get(key) ?? {
+      score: 0,
+      id: "player-" + players.size,
+    }
     if (body.action === "hangup") {
       if (player.callId === body.callId) player.connected = false
       return send(200, { ok: true })
@@ -39,11 +46,18 @@ test("global Yemot lines select language and join only the entered active room",
     }
     if (body.action === "answer" && player.score === 0) player.score = 100
     send(200, {
-      ok: true, joined: true, accepted: body.action === "answer", correct: true,
+      ok: true,
+      joined: true,
+      accepted: body.action === "answer",
+      correct: true,
       rosterPlayerId: player.id,
       state: {
-        gameId: room, inviteCode: code, epoch: 1, acceptingAnswers: true,
-        answeredCurrentQuestion: player.score > 0, answersCount: 4,
+        gameId: room,
+        inviteCode: code,
+        epoch: 1,
+        acceptingAnswers: true,
+        answeredCurrentQuestion: player.score > 0,
+        answersCount: 4,
       },
     })
   })
@@ -62,33 +76,61 @@ test("global Yemot lines select language and join only the entered active room",
   t.after(() => new Promise((resolve) => server.close(resolve)))
   const statusUrl = origin + server.address().port + "/activity/status"
   assert.equal((await fetch(statusUrl)).status, 404)
-  const initialStatus = await (await fetch(statusUrl, {
-    headers: { "x-tada-pilot-secret": secret },
-  })).json()
+  const initialStatus = await (
+    await fetch(statusUrl, {
+      headers: { "x-tada-pilot-secret": secret },
+    })
+  ).json()
   assert.equal(initialStatus.activeGatewaySessions, 0)
   assert.equal(initialStatus.runtimeStateEmpty, true)
   assert.equal(initialStatus.providerActiveCalls, null)
 
   const callback = async (ApiCallId, ApiDID, extra = {}, token = secret) => {
-    const result = await fetch(origin + server.address().port + "/yemot/" + token, {
-      method: "POST",
-      body: new URLSearchParams({ ApiCallId, ApiDID, ApiPhone: "+12025550112", ...extra }),
-    })
+    const result = await fetch(
+      origin + server.address().port + "/yemot/" + token,
+      {
+        method: "POST",
+        body: new URLSearchParams({
+          ApiCallId,
+          ApiDID,
+          ApiPhone: "+12025550112",
+          ...extra,
+        }),
+      },
+    )
     return { status: result.status, body: await result.text() }
   }
   const press = async (...args) => (await callback(...args)).body
   const uk = "443306131984"
   const il = "0772263533"
 
-  assert.equal((await callback("test-missing-auth", uk, {}, "invalid")).status, 404)
-  assert.equal(await press("test-unknown-did", uk, { ApiRealDID: "0770000000" }), "hangup")
-  assert.match(await press("test-uk-call-001", il, { ApiRealDID: "+" + uk }), /^read=f-\/9\/910=gameCode1,,6,/)
-  assert.match(await press("test-il-call-001", il), /^read=f-\/9\/900=gameCode1,,6,/)
+  assert.equal(
+    (await callback("test-missing-auth", uk, {}, "invalid")).status,
+    404,
+  )
+  assert.equal(
+    await press("test-unknown-did", uk, { ApiRealDID: "0770000000" }),
+    "hangup",
+  )
+  assert.match(
+    await press("test-uk-call-001", il, { ApiRealDID: "+" + uk }),
+    /^read=f-\/9\/910=gameCode1,,6,/,
+  )
+  assert.match(
+    await press("test-il-call-001", il),
+    /^read=f-\/9\/900=gameCode1,,6,/,
+  )
   assert.equal(requests.length, 0)
 
-  assert.match(await press("test-uk-call-001", uk, { gameCode1: "012" }), /^read=f-\/9\/911=gameCode2,/)
+  assert.match(
+    await press("test-uk-call-001", uk, { gameCode1: "012" }),
+    /^read=f-\/9\/911=gameCode2,/,
+  )
   assert.equal(requests.length, 0)
-  assert.match(await press("test-uk-call-001", uk, { gameCode2: "000001" }), /^read=f-\/9\/911=gameCode3,/)
+  assert.match(
+    await press("test-uk-call-001", uk, { gameCode2: "000001" }),
+    /^read=f-\/9\/911=gameCode3,/,
+  )
   assert.equal(players.size, 0)
   const [englishJoin, hebrewJoin] = await Promise.all([
     press("test-uk-call-001", uk, { gameCode3: "012345", td1: "1" }),
@@ -97,19 +139,31 @@ test("global Yemot lines select language and join only the entered active room",
   assert.match(englishJoin, /^read=f-\/9\/001=td1,/)
   assert.match(hebrewJoin, /^read=f-\/9\/001=td1,/)
   assert.equal(players.size, 2)
-  assert.equal(requests.some((body) => body.action === "answer"), false)
+  assert.equal(
+    requests.some((body) => body.action === "answer"),
+    false,
+  )
   assert.deepEqual([...signatures], [secret])
 
   const playerA = players.get("room-a:+12025550112")
   const playerB = players.get("room-b:+12025550112")
-  assert.match(await press("test-uk-call-001", uk, { td1: "2" }), /^read=f-\/9\/002=td2,/)
-  assert.doesNotMatch(await press("test-uk-call-001", uk, { td1: "2" }), /f-\/9\/001/)
+  assert.match(
+    await press("test-uk-call-001", uk, { td1: "2" }),
+    /^read=f-\/9\/002=td2,/,
+  )
+  assert.doesNotMatch(
+    await press("test-uk-call-001", uk, { td1: "2" }),
+    /f-\/9\/001/,
+  )
   assert.equal(playerA.score, 100)
   assert.equal(playerB.score, 0)
   assert.equal(requests.filter(({ action }) => action === "answer").length, 1)
 
   assert.match(await press("test-uk-call-002", uk), /^read=f-\/9\/910/)
-  assert.match(await press("test-uk-call-002", uk, { gameCode1: "012345" }), /^read=f-\/9\/001/)
+  assert.match(
+    await press("test-uk-call-002", uk, { gameCode1: "012345" }),
+    /^read=f-\/9\/001/,
+  )
   assert.equal(playerA.score, 100)
   await press("test-uk-call-001", uk, { hangup: "yes" })
   assert.equal(playerA.connected, true)
@@ -118,10 +172,18 @@ test("global Yemot lines select language and join only the entered active room",
   assert.equal(playerB.connected, true)
 
   rooms.delete("654321")
-  assert.equal(await press("test-il-call-001", il, { td1: "2" }), "id_list_message=f-/9/902")
+  assert.equal(
+    await press("test-il-call-001", il, { td1: "2" }),
+    "id_list_message=f-/9/902",
+  )
   const count = requests.length
   await press("test-abandon-code", uk)
   await press("test-abandon-code", uk, { hangup: "yes" })
   assert.equal(requests.length, count)
-  assert.equal(requests.some((body) => body.dialedNumber || !(body.gameId || body.inviteCode)), false)
+  assert.equal(
+    requests.some(
+      (body) => body.dialedNumber || !(body.gameId || body.inviteCode),
+    ),
+    false,
+  )
 })

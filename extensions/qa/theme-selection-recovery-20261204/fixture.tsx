@@ -19,6 +19,7 @@ const documentFor = (account: string) => {
   const document = builderDocumentFixture()
   document.id = "theme-" + account
   document.name = "Synthetic Theme " + account
+
   return {
     document,
     digest: builderDigest(document),
@@ -45,6 +46,7 @@ let redraw = () => {}
 function App() {
   const [revision, setRevision] = useState(0)
   redraw = () => setRevision((n) => n + 1)
+
   return (
     <I18nextProvider i18n={i18n}>
       <main data-revision={revision}>

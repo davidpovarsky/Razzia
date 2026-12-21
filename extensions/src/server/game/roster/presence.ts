@@ -1,9 +1,31 @@
+import type { Player } from "@razzia/common/types/game"
 import {
   generateRosterPlayerId,
   type HostPlayerStatus,
   type HostPresenceSnapshot,
 } from "../../../core/index"
 import type { RosterPorts, RosterState } from "./types"
+
+/** Preserve lazy roster identity initialization without materializing host rows. */
+export function ensureRosterPlayer(state: RosterState, player: Player): void {
+  let rosterPlayerId = state.clientIndex.get(player.clientId)
+
+  if (!rosterPlayerId) {
+    rosterPlayerId = generateRosterPlayerId()
+    state.clientIndex.set(player.clientId, rosterPlayerId)
+    state.entries.set(rosterPlayerId, {
+      rosterPlayerId,
+      clientId: player.clientId,
+      displayName: player.username,
+      phoneE164: null,
+      source: "web",
+      status: player.connected ? "connected" : "disconnected",
+      points: player.points,
+      lastSeenAt: Date.now(),
+      preRegistered: false,
+    })
+  }
+}
 
 export function projectHostPresence(
   state: RosterState,
@@ -17,26 +39,17 @@ export function projectHostPresence(
 ): HostPresenceSnapshot {
   const { answeredIds } = input
   const playersList: HostPlayerStatus[] = []
+  const playersByClientId = new Map<string, Player>()
 
   // Ensure any player in playerManager that wasn't indexed yet is indexed
   for (const p of ports.players.getAll()) {
-    let rId = state.clientIndex.get(p.clientId)
-
-    if (!rId) {
-      rId = generateRosterPlayerId()
-      state.clientIndex.set(p.clientId, rId)
-      state.entries.set(rId, {
-        rosterPlayerId: rId,
-        clientId: p.clientId,
-        displayName: p.username,
-        phoneE164: null,
-        source: "web",
-        status: p.connected ? "connected" : "disconnected",
-        points: p.points,
-        lastSeenAt: Date.now(),
-        preRegistered: false,
-      })
+    // Match the original Array.find first occurrence, including duplicate identities.
+    // This index is rebuilt on every projection so reconnect replacements are current.
+    if (!playersByClientId.has(p.clientId)) {
+      playersByClientId.set(p.clientId, p)
     }
+
+    ensureRosterPlayer(state, p)
   }
 
   let connectedNow = 0
@@ -45,7 +58,7 @@ export function projectHostPresence(
 
   for (const entry of state.entries.values()) {
     const livePlayer = entry.clientId
-      ? ports.players.findByClientId(entry.clientId)
+      ? playersByClientId.get(entry.clientId)
       : undefined
     let status: "not_joined" | "connected" | "disconnected" = entry.status
 

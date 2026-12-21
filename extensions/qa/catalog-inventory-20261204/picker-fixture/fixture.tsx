@@ -12,33 +12,85 @@ const locale = params.get("locale") ?? "en"
 const rtl = locale === "he"
 document.documentElement.lang = locale
 document.documentElement.dir = rtl ? "rtl" : "ltr"
-window.__pickerQA = { observed: [], plays: [], associations: [], selected: null }
+window.__pickerQA = {
+  observed: [],
+  plays: [],
+  associations: [],
+  selected: null,
+}
 const OriginalAudio = window.Audio
-window.Audio = function(url?: string) {
+window.Audio = function (url?: string) {
   const audio = new OriginalAudio(url)
   const original = audio.play.bind(audio)
-  audio.play = () => { window.__pickerQA.plays.push({url:audio.src,at:performance.now()}); return original() }
+  audio.play = () => {
+    window.__pickerQA.plays.push({ url: audio.src, at: performance.now() })
+
+    return original()
+  }
   window.__pickerQA.observed.push(audio)
+
   return audio
 } as typeof Audio
 const originalFetch = window.fetch.bind(window)
 window.fetch = (input, init) => {
   if (input === "/api/extensions/media/associate") {
     window.__pickerQA.associations.push(JSON.parse(String(init?.body)))
-    return Promise.resolve(new Response(JSON.stringify({ok:true}), {status:200,headers:{"Content-Type":"application/json"}}))
+
+    return Promise.resolve(
+      new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    )
   }
+
   return originalFetch(input, init)
 }
-await i18next.init({lng:locale,fallbackLng:"en",resources,defaultNS:"common",interpolation:{escapeValue:false}})
-const queryClient = new QueryClient({defaultOptions:{queries:{retry:false,staleTime:Infinity}}})
+await i18next.init({
+  lng: locale,
+  fallbackLng: "en",
+  resources,
+  defaultNS: "common",
+  interpolation: { escapeValue: false },
+})
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { retry: false, staleTime: Infinity } },
+})
 function Fixture() {
-  const [open,setOpen] = useState(false)
-  const [mounted,setMounted] = useState(true)
+  const [open, setOpen] = useState(false)
+  const [mounted, setMounted] = useState(true)
   window.__pickerQA.close = () => setOpen(false)
   window.__pickerQA.unmount = () => setMounted(false)
-  return <main style={{padding:24,fontFamily:"sans-serif"}}>
-    <button id="open-picker" onClick={() => setOpen(true)}>Open library</button>
-    {mounted && <MediaLibrary open={open} onOpenChange={setOpen} acceptType={params.get("accept") === "audio" ? "audio" : "all"} allowedBuiltinUrls={params.has("disable-builtins") ? [] : undefined} onSelect={item => {window.__pickerQA.selected=item}} />}
-  </main>
+
+  return (
+    <main style={{ padding: 24, fontFamily: "sans-serif" }}>
+      <button id="open-picker" onClick={() => setOpen(true)}>
+        Open library
+      </button>
+      {mounted && (
+        <MediaLibrary
+          open={open}
+          onOpenChange={setOpen}
+          acceptType={params.get("accept") === "audio" ? "audio" : "all"}
+          allowedBuiltinUrls={params.has("disable-builtins") ? [] : undefined}
+          onSelect={(item) => {
+            window.__pickerQA.selected = item
+          }}
+        />
+      )}
+    </main>
+  )
 }
-createRoot(document.getElementById("root")!).render(<StrictMode><I18nextProvider i18n={i18next}><Direction.Provider dir={rtl?"rtl":"ltr"}><QueryClientProvider client={queryClient}><MockEditorProvider><Fixture /></MockEditorProvider></QueryClientProvider></Direction.Provider></I18nextProvider></StrictMode>)
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <I18nextProvider i18n={i18next}>
+      <Direction.Provider dir={rtl ? "rtl" : "ltr"}>
+        <QueryClientProvider client={queryClient}>
+          <MockEditorProvider>
+            <Fixture />
+          </MockEditorProvider>
+        </QueryClientProvider>
+      </Direction.Provider>
+    </I18nextProvider>
+  </StrictMode>,
+)

@@ -3,6 +3,7 @@ import { StageFitText } from "../stage-fit-text"
 import type { CSSProperties, ReactNode } from "react"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
 import { FamilyMixupScene } from "../family-mixup/FamilyMixupScene"
+import { SchoolFilesScene } from "../school-files/SchoolFilesScene"
 import { useTranslation } from "react-i18next"
 import type { OriginalThemeId } from "../../core/show-themes/original-theme-families"
 import { showThemeText } from "../../core/show-themes/definition"
@@ -12,6 +13,7 @@ import { FullShowSceneView, isFullShowScene } from "../tadazz-v4/FullShowScenes"
 import { labelsFor } from "../tadazz-v4/components"
 import { CountdownValue } from "../tadazz-v4/countdown-value"
 import { AnswerResultBadge } from "../tadazz-v4/AnswerResultBadge"
+import { ResultCardFill } from "../tadazz-v4/ResultCardFill"
 import { presentationNote } from "../tadazz-v4/presentation-note"
 import {
   percentagesFor,
@@ -210,7 +212,7 @@ const worlds = {
   "sports-arena": SportsArena,
   "mystery-noir": MysteryNoir,
 } satisfies Record<
-  Exclude<OriginalThemeId, "family-mixup">,
+  Exclude<OriginalThemeId, "family-mixup" | "school-files">,
   (parts: WorldParts) => ReactNode
 >
 
@@ -464,18 +466,8 @@ function Answers({
                     : ""}
                 </span>
               </span>
-              <span
-                className="result-track tz-result-track"
-                style={{ opacity: results ? 1 : 0 }}
-              >
-                <span
-                  className="result-track-fill tz-result-fill"
-                  style={{
-                    transform: `scaleX(${results ? Math.max(0.003, percentages[index] / 100) : 0})`,
-                  }}
-                />
-              </span>
             </span>
+            <ResultCardFill result={results} percentage={percentages[index]} />
             <AnswerResultBadge label={tag} visible={winner} />
           </PlatformButton>
         )
@@ -799,6 +791,10 @@ export function OriginalThemeAtmosphere({
 }) {
   const theme = useOptionalShowTheme()
 
+  if (family === "school-files") {
+    return null
+  }
+
   if (isApprovedTheme(family, theme?.definition.version)) {
     return (
       <>
@@ -832,6 +828,65 @@ export function OriginalThemeScene({
   motionOwnsCountdownText?: boolean
 }) {
   const theme = useOptionalShowTheme()
+
+  if (family === "school-files") {
+    let schoolEvent: ReactNode = null
+
+    switch (scene) {
+      case "leaderboard":
+        schoolEvent = <OriginalLeaderboard data={data} approved />
+
+        break
+
+      case "top-pick":
+        schoolEvent = <OriginalTopPick data={data} />
+
+        break
+
+      case "round-recap":
+        schoolEvent = <OriginalRecap data={data} approved />
+
+        break
+
+      case "interlude":
+        schoolEvent = <OriginalInterlude data={data} approved />
+
+        break
+
+      case "z-wipe":
+        schoolEvent = (
+          <>
+            <div className="wipe" />
+            <div className="wipe second" />
+          </>
+        )
+
+        break
+    }
+
+    return (
+      <SchoolFilesScene
+        scene={scene}
+        data={data}
+        question={<Question data={data} />}
+        answers={
+          scene === "question" ? null : (
+            <Answers data={data} scene={scene} approved />
+          )
+        }
+        clock={
+          <Clock
+            data={data}
+            scene={scene}
+            motionOwnsCountdownText={motionOwnsCountdownText}
+            approved
+          />
+        }
+        status={<Status data={data} scene={scene} approved />}
+        event={schoolEvent}
+      />
+    )
+  }
 
   if (isApprovedTheme(family, theme?.definition.version)) {
     if (questionScenes.has(scene)) {

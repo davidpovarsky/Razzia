@@ -74,9 +74,9 @@ textarea {
   align-items: end;
   gap: 0.65rem;
 }
-.widget-toolbar button,
-.widget-editor button,
-.widget-control-row button {
+.widget-shell:not(.studio-embedded) .widget-toolbar button,
+.widget-shell:not(.studio-embedded) .widget-editor button,
+.widget-shell:not(.studio-embedded) .widget-control-row button {
   border: 1px solid var(--color-primary, #6d28d9);
   border-radius: 0.65rem;
   min-height: 2.5rem;
@@ -103,10 +103,10 @@ textarea {
   width: 1.1rem;
   height: 1.1rem;
 }
-.widget-editor input,
-.widget-editor select,
-.widget-editor textarea,
-.widget-toolbar select {
+.widget-shell:not(.studio-embedded) .widget-editor input,
+.widget-shell:not(.studio-embedded) .widget-editor select,
+.widget-shell:not(.studio-embedded) .widget-editor textarea,
+.widget-shell:not(.studio-embedded) .widget-toolbar select {
   border: 1px solid var(--color-gray-400, #a8a29e);
   border-radius: 0.5rem;
   min-height: 2.5rem;
@@ -116,7 +116,7 @@ textarea {
   font: inherit;
   max-width: 100%;
 }
-.widget-editor textarea {
+.widget-shell:not(.studio-embedded) .widget-editor textarea {
   min-height: 4.5rem;
   min-width: min(28rem, 78vw);
 }
@@ -130,12 +130,12 @@ textarea {
   display: grid;
   gap: 0.8rem;
 }
-.widget-editor details {
+.widget-shell:not(.studio-embedded) .widget-editor details {
   border: 1px solid var(--color-gray-300, #d4d4d8);
   border-radius: 0.75rem;
   padding: 0.8rem;
 }
-.widget-editor summary {
+.widget-shell:not(.studio-embedded) .widget-editor summary {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -144,10 +144,12 @@ textarea {
   font-weight: 600;
   min-height: 2rem;
 }
-.widget-editor summary::-webkit-details-marker {
+.widget-shell:not(.studio-embedded)
+  .widget-editor
+  summary::-webkit-details-marker {
   display: none;
 }
-.widget-editor summary::after {
+.widget-shell:not(.studio-embedded) .widget-editor summary::after {
   content: "";
   margin-inline-start: auto;
   width: 7px;
@@ -158,10 +160,13 @@ textarea {
   transform: rotate(45deg);
   transition: transform 0.16s ease;
 }
-.widget-editor details[open] > summary::after {
+.widget-shell:not(.studio-embedded)
+  .widget-editor
+  details[open]
+  > summary::after {
   transform: rotate(225deg);
 }
-.widget-editor details > * + * {
+.widget-shell:not(.studio-embedded) .widget-editor details > * + * {
   margin-top: 0.8rem;
 }
 .widget-picture-options {
@@ -333,7 +338,10 @@ body:has(.widget-workspace-shell),
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
-.widget-editor-workspace .widget-editor details {
+.widget-shell:not(.studio-embedded)
+  .widget-editor-workspace
+  .widget-editor
+  details {
   padding: 0.65rem;
 }
 .widget-revision-controls {

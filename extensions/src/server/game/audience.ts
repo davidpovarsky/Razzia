@@ -12,7 +12,7 @@ import {
   type Status,
   type StatusDataMap,
 } from "@razzia/common/types/game/status"
-import type { AnyQuizExtras } from "../../core/index"
+import type { AnyQuizExtras, ExtensionStateEnvelope } from "../../core/index"
 import type { PlayerScoreInfo } from "../../gameplay/index"
 import type { ExtensionGameSession } from "./session"
 import type { StudioShowCoordinator } from "./studio-show-coordinator"
@@ -157,12 +157,17 @@ export function broadcastSessionSnapshot({
   managerId,
   players,
   spectatorIds,
+  publishPublic,
 }: {
   session: ExtensionGameSession | null
   io: Server
   managerId: string
   players: Player[]
   spectatorIds: Iterable<string>
+  publishPublic?: (
+    snapshot: ExtensionStateEnvelope,
+    recipients: string[],
+  ) => void
 }) {
   if (!session) {
     return
@@ -174,7 +179,7 @@ export function broadcastSessionSnapshot({
     isConnected: p.connected,
   }))
 
-  if (managerId) {
+  if (managerId && io.sockets.sockets.get(managerId)?.connected) {
     io.to(managerId).emit(
       EVENTS.EXTENSIONS.STATE,
       session.getStateSnapshot("manager", playerScores),
@@ -183,12 +188,21 @@ export function broadcastSessionSnapshot({
 
   const playerSnapshot = session.getStateSnapshot("player", playerScores)
 
-  for (const player of players) {
-    io.to(player.id).emit(EVENTS.EXTENSIONS.STATE, playerSnapshot)
-  }
+  // Socket.IO serializes a union broadcast once. Sending this identical
+  // public envelope separately to every socket re-encodes it per recipient
+  // during every answer/presence update and blocks the live event loop.
+  const recipients = [
+    ...new Set([...players.map((player) => player.id), ...spectatorIds]),
+  ]
 
-  for (const specId of spectatorIds) {
-    io.to(specId).emit(EVENTS.EXTENSIONS.STATE, playerSnapshot)
+  // An empty Socket.IO room union broadcasts to the entire server. Preserve
+  // the exact explicit audience, including the legitimate empty-room case.
+  if (recipients.length > 0) {
+    if (publishPublic) {
+      publishPublic(playerSnapshot, recipients)
+    } else {
+      io.to(recipients).emit(EVENTS.EXTENSIONS.STATE, playerSnapshot)
+    }
   }
 }
 

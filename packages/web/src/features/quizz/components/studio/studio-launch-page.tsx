@@ -59,10 +59,11 @@ export const StudioLaunchPage = () => {
     extrasStatus === "ready"
 
   const handleLaunch = () => {
-    if (isReadyToLaunch && savedId)
+    if (isReadyToLaunch && savedId) {
       void navigate({
         href: `/studio/prepare?quiz=${encodeURIComponent(savedId)}`,
       })
+    }
   }
 
   return (

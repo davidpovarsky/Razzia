@@ -10,6 +10,13 @@ const entrances: Record<
   OriginalThemeId,
   { question: string; answer: string; ease: string }
 > = {
+  // Original Memory Files CSS: bms-paper-in and bms-answer-in transforms.
+  // The native owner retains admission, duration, pause and cancellation.
+  "school-files": {
+    question: "translateY(1.2cqw) rotate(-.7deg)",
+    answer: "translateX(1.6cqw)",
+    ease: "ease-out",
+  },
   "family-mixup": {
     question: "translate3d(0,26px,0)",
     answer: "translate3d(0,24px,0)",
@@ -61,6 +68,7 @@ export const originalThemeSparkColors: Record<
   OriginalThemeId,
   readonly string[]
 > = {
+  "school-files": ["#8adfc7", "#fb917e", "#f7c86d"],
   "family-mixup": ["#2549c7", "#f58b2b", "#ffd76a"],
   "royal-quiz": ["#efce87", "#fff4d8", "#af874a"],
   "neon-arcade": ["#62f3e6", "#ed7cff", "#719aff"],
@@ -137,4 +145,3 @@ export function originalThemeMotion(
 
   return { frames }
 }
-

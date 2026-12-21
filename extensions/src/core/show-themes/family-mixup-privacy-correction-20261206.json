@@ -1,0 +1,59 @@
+{
+  "format": "tadazz-theme-privacy-correction",
+  "schemaVersion": 1,
+  "theme": {
+    "id": "family-mixup",
+    "version": "1.0.0"
+  },
+  "historicalRevision": "af5524f8b3c6fa9e10a2dc05b1df2a4ad8d87ba9",
+  "privacyCorrectionCommit": "a012c7317ff49ca49154b0a800eef3088d2995de",
+  "priorDefinitionSha256": "65fb3f09a76226a86c7279c2dc316ea2cf9079be56ba84a74bab5468c6720dcb",
+  "currentDefinitionSha256": "136b0b4fcf076710decee22f4e9144a35f2b1b22546795d0c82e16c61a4b3a6a",
+  "unchangedDefinitionFieldsSha256": "1cc0ec45bca668b520a5d1c9bd4d99e24f0a7585fc380d14a699c751d494cb5a",
+  "changedFields": [
+    {
+      "assetId": "family-mixup.interim-archives",
+      "field": "provenance",
+      "oldValueSha256": "077574f0979e8e45072fff1db41893f3e0529ebef8c7b7d1008140936a55b589",
+      "newValueSha256": "47f4081b6ad5e3dabc63709fb9c00bd3062e829b51afef09a2f037144b3bfb8e"
+    },
+    {
+      "assetId": "family-mixup.interim-castlewood",
+      "field": "provenance",
+      "oldValueSha256": "077574f0979e8e45072fff1db41893f3e0529ebef8c7b7d1008140936a55b589",
+      "newValueSha256": "47f4081b6ad5e3dabc63709fb9c00bd3062e829b51afef09a2f037144b3bfb8e"
+    },
+    {
+      "assetId": "family-mixup.interim-leaderboard",
+      "field": "provenance",
+      "oldValueSha256": "077574f0979e8e45072fff1db41893f3e0529ebef8c7b7d1008140936a55b589",
+      "newValueSha256": "47f4081b6ad5e3dabc63709fb9c00bd3062e829b51afef09a2f037144b3bfb8e"
+    },
+    {
+      "assetId": "family-mixup.interim-legends",
+      "field": "provenance",
+      "oldValueSha256": "077574f0979e8e45072fff1db41893f3e0529ebef8c7b7d1008140936a55b589",
+      "newValueSha256": "47f4081b6ad5e3dabc63709fb9c00bd3062e829b51afef09a2f037144b3bfb8e"
+    },
+    {
+      "assetId": "family-mixup.interim-secrets",
+      "field": "provenance",
+      "oldValueSha256": "077574f0979e8e45072fff1db41893f3e0529ebef8c7b7d1008140936a55b589",
+      "newValueSha256": "47f4081b6ad5e3dabc63709fb9c00bd3062e829b51afef09a2f037144b3bfb8e"
+    },
+    {
+      "assetId": "family-mixup.interim-verdict",
+      "field": "provenance",
+      "oldValueSha256": "077574f0979e8e45072fff1db41893f3e0529ebef8c7b7d1008140936a55b589",
+      "newValueSha256": "47f4081b6ad5e3dabc63709fb9c00bd3062e829b51afef09a2f037144b3bfb8e"
+    },
+    {
+      "assetId": "family-mixup.interim-winner",
+      "field": "provenance",
+      "oldValueSha256": "077574f0979e8e45072fff1db41893f3e0529ebef8c7b7d1008140936a55b589",
+      "newValueSha256": "47f4081b6ad5e3dabc63709fb9c00bd3062e829b51afef09a2f037144b3bfb8e"
+    }
+  ],
+  "reason": "Remove personal customer attribution from reusable artwork provenance. Asset bytes, identities, rendering and audio are unchanged.",
+  "admission": "Current full definition digest remains mandatory. Historical digest is not an alias."
+}

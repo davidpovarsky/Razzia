@@ -15,6 +15,7 @@ export const releaseDrainPath = () =>
 export function roomAdmissionDraining(): boolean {
   try {
     lstatSync(releaseDrainPath())
+
     return true
   } catch (error) {
     return (error as NodeJS.ErrnoException).code !== "ENOENT"
@@ -22,5 +23,7 @@ export function roomAdmissionDraining(): boolean {
 }
 
 export function assertRoomAdmission(): void {
-  if (roomAdmissionDraining()) throw new ReleaseDrainingError()
+  if (roomAdmissionDraining()) {
+    throw new ReleaseDrainingError()
+  }
 }

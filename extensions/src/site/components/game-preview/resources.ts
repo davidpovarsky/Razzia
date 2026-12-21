@@ -1,6 +1,7 @@
 /** Dedicated feature namespace; registration is deferred to the opted-in consumer. */
 export const previewResources = {
   en: {
+    retry: "Try again",
     lobby: "Lobby",
     showRevealedImage: "Show revealed image",
     resetReveal: "Reset reveal",
@@ -28,6 +29,7 @@ export const previewResources = {
     mediaSeek: "Seek within this video",
   },
   fr: {
+    retry: "Réessayer",
     lobby: "Salle d’attente",
     showRevealedImage: "Afficher l’image révélée",
     resetReveal: "Réinitialiser le dévoilement",
@@ -57,6 +59,7 @@ export const previewResources = {
     mediaSeek: "Naviguer dans cette vidéo",
   },
   de: {
+    retry: "Erneut versuchen",
     lobby: "Warteraum",
     showRevealedImage: "Aufgedecktes Bild anzeigen",
     resetReveal: "Aufdecken zurücksetzen",
@@ -87,6 +90,7 @@ export const previewResources = {
     mediaSeek: "In diesem Video springen",
   },
   es: {
+    retry: "Reintentar",
     lobby: "Sala de espera",
     showRevealedImage: "Mostrar imagen revelada",
     resetReveal: "Restablecer revelado",
@@ -118,6 +122,7 @@ export const previewResources = {
     mediaSeek: "Ir a un punto de este vídeo",
   },
   it: {
+    retry: "Riprova",
     lobby: "Sala d’attesa",
     showRevealedImage: "Mostra immagine rivelata",
     resetReveal: "Reimposta rivelazione",
@@ -148,6 +153,7 @@ export const previewResources = {
     mediaSeek: "Spostati in questo video",
   },
   ja: {
+    retry: "再試行",
     lobby: "待機室",
     showRevealedImage: "公開後の画像を表示",
     resetReveal: "公開状態をリセット",
@@ -177,6 +183,7 @@ export const previewResources = {
     mediaSeek: "この動画内を移動",
   },
   tr: {
+    retry: "Tekrar dene",
     lobby: "Bekleme odası",
     showRevealedImage: "Açılmış resmi göster",
     resetReveal: "Açmayı sıfırla",
@@ -204,6 +211,7 @@ export const previewResources = {
     mediaSeek: "Bu videoda bir konuma git",
   },
   vi: {
+    retry: "Thử lại",
     lobby: "Phòng chờ",
     showRevealedImage: "Hiện ảnh đã mở",
     resetReveal: "Đặt lại hiệu ứng mở ảnh",
@@ -233,6 +241,7 @@ export const previewResources = {
     mediaSeek: "Chuyển đến vị trí trong video này",
   },
   he: {
+    retry: "נסו שוב",
     lobby: "חדר המתנה",
     showRevealedImage: "הצגת התמונה לאחר החשיפה",
     resetReveal: "איפוס החשיפה",

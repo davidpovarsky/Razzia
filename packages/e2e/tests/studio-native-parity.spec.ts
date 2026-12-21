@@ -4,6 +4,7 @@ import {
   addAnswer,
   addQuestionCard,
   answerInput,
+  expectAdvancedEditor,
   numberSetting,
   openQuizzTab,
   readQuizz,
@@ -12,6 +13,7 @@ import {
 } from "@razzia/e2e/utils/editor"
 import { expect, test } from "@razzia/e2e/utils/fixtures"
 import { t } from "@razzia/e2e/utils/i18n"
+import { openSceneAdvancedOptions } from "@razzia/e2e/utils/studio-navigation"
 
 const toggleSolution = async (
   page: import("@playwright/test").Page,
@@ -26,16 +28,21 @@ const toggleSolution = async (
 const uniqueSubject = (name: string) => `${name} ${Date.now()}`
 
 const openQuestionSettings = async (page: Page) => {
-  await page.getByTestId("editor-panel-toggle-settings").click()
-  const panel = page.getByTestId("editor-panel-settings")
-  await expect(panel).toBeVisible()
+  const panel = page.getByTestId("question-config")
+  await openSceneAdvancedOptions(page, panel)
 
   return panel
 }
 
 const closeQuestionSettings = async (page: Page) => {
-  await page.getByTestId("editor-panel-close-settings").click()
-  await expect(page.getByTestId("editor-panel-settings")).toBeHidden()
+  const settings = page.getByTestId("question-config")
+  await settings
+    .locator(
+      "xpath=ancestor::details[contains(@class, 'ux-advanced-options')][1]",
+    )
+    .locator(":scope > summary")
+    .click()
+  await expect(settings).toBeHidden()
 }
 
 test.beforeEach(async ({ page }) => {
@@ -49,11 +56,12 @@ test("Studio preserves native question settings, category inheritance and saving
 
   await page.getByRole("button", { name: t("manager:quizz.create") }).click()
   await page.getByPlaceholder(t("quizz:titleQuizzPlaceholder")).fill(subject)
-  await page.getByTestId("editor-mode-advanced").click()
+  await expectAdvancedEditor(page)
 
   await page
     .getByPlaceholder(t("quizz:question.placeholder"))
     .fill("Single question")
+  const settings = await openQuestionSettings(page)
   await page
     .getByRole("textbox", { name: t("quizz:question.note") })
     .fill("Because")
@@ -61,7 +69,6 @@ test("Studio preserves native question settings, category inheritance and saving
   await answerInput(page, 1).fill("Right")
   await toggleSolution(page, 1)
   await toggleSolution(page, 0)
-  const settings = await openQuestionSettings(page)
   await settings
     .getByRole("combobox", {
       name: t("quizz:question.config.categoryPlaceholder"),
@@ -77,7 +84,12 @@ test("Studio preserves native question settings, category inheritance and saving
       exact: true,
     }),
   ).toHaveCount(0)
-  await switchSetting(page, t("quizz:question.config.answerTime")).click()
+  await page
+    .getByRole("checkbox", {
+      name: t("quizz:question.config.answerTime"),
+      exact: true,
+    })
+    .uncheck()
   await closeQuestionSettings(page)
 
   await addQuestionCard(page)

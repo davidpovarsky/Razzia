@@ -178,6 +178,7 @@ const routes = new Hono()
 
       if (!matchesLegacyManagerPassword(password, managerPassword)) {
         activityFailure(c, "auth.failure")
+
         return c.json(
           { error: "errors:manager.invalidPassword" },
           StatusCodes.FORBIDDEN,
@@ -190,6 +191,7 @@ const routes = new Hono()
         SESSION_ROLES.MANAGER,
       )
       await activityLogin(session.clientId, session.token, c, "password")
+
       return c.json(session)
     },
   )

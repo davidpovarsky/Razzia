@@ -1,0 +1,47 @@
+name: Quality Lab public previews
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main, "integration/tadazz-next-*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  public-previews:
+    name: Quality Lab public previews / 11 original sources in 2 browsers
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout the exact candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Setup original dependencies
+        uses: ./.github/actions/setup
+        with:
+          node-version: "26"
+
+      - name: Install both actual browser engines
+        run: pnpm --dir packages/e2e exec playwright install --with-deps chromium webkit
+
+      - name: Run the original eleven-source preview journeys
+        env:
+          TQL_PUBLIC_PREVIEW_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 scripts/qa/ci_public_previews.py --revision "$TQL_PUBLIC_PREVIEW_REVISION"
+
+      - name: Seal all original public-preview evidence
+        if: always()
+        uses: ./.github/actions/seal-artifact
+        with:
+          name: public-previews-${{ github.event.pull_request.head.sha || github.sha }}
+          path: work/quality-lab/public-previews
+          if-no-files-found: error
+          retention-days: 14

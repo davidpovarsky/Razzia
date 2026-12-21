@@ -32,10 +32,12 @@ function activityCallFacts(id, session) {
   return {
     callId: id.slice(0, 24),
     provider: "yemot",
-    ...(session?.language ? {
-      language: session.language,
-      lineId: session.language === "he" ? "israel-shared" : "uk-shared",
-    } : {}),
+    ...(session?.language
+      ? {
+          language: session.language,
+          lineId: session.language === "he" ? "israel-shared" : "uk-shared",
+        }
+      : {}),
     ...(session?.gameId ? { gameId: session.gameId } : {}),
   }
 }
@@ -59,7 +61,10 @@ function codePrompt(session, retry = false) {
   // Keep partial codes and timeouts in the gateway so it can respond in the
   // called line's language. No integer conversion, which would lose leading zeroes.
   return (
-    "read=f-/9/" + clip + "=" + session.codeKey +
+    "read=f-/9/" +
+    clip +
+    "=" +
+    session.codeKey +
     ",,6,1,15,No,no,no,,,,Ok,None,,no"
   )
 }
@@ -119,7 +124,10 @@ const identityQueues = new Map()
 const closedCalls = new Map()
 const rosterBindings = new Map()
 const REPLAY_TTL_MS = 10 * 60 * 1000
-const statusCredential = crypto.createHash("sha256").update(internalSecret).digest()
+const statusCredential = crypto
+  .createHash("sha256")
+  .update(internalSecret)
+  .digest()
 
 function forgetSession(id) {
   const session = live.get(id)
@@ -148,22 +156,34 @@ const server = http.createServer((req, res) => {
     return
   }
   if (url.pathname === "/activity/status" && req.method === "GET") {
-    const supplied = crypto.createHash("sha256")
-      .update(String(req.headers["x-tada-pilot-secret"] || "")).digest()
+    const supplied = crypto
+      .createHash("sha256")
+      .update(String(req.headers["x-tada-pilot-secret"] || ""))
+      .digest()
     if (!crypto.timingSafeEqual(statusCredential, supplied)) {
       reply(res, 404, "Not found")
       return
     }
-    const cleanupPending = [...closedCalls.values()]
-      .filter((call) => call.cleaning || call.retry).length
-    res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" })
-    res.end(JSON.stringify({
-      service: "tadazz-phone-gateway", schemaVersion: 1,
-      activeGatewaySessions: live.size, boundSessions: rosterBindings.size,
-      pendingCallbacks: callbackQueues.size, cleanupPending,
-      runtimeStateEmpty: live.size === 0 && callbackQueues.size === 0 && cleanupPending === 0,
-      providerActiveCalls: null,
-    }))
+    const cleanupPending = [...closedCalls.values()].filter(
+      (call) => call.cleaning || call.retry,
+    ).length
+    res.writeHead(200, {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+    })
+    res.end(
+      JSON.stringify({
+        service: "tadazz-phone-gateway",
+        schemaVersion: 1,
+        activeGatewaySessions: live.size,
+        boundSessions: rosterBindings.size,
+        pendingCallbacks: callbackQueues.size,
+        cleanupPending,
+        runtimeStateEmpty:
+          live.size === 0 && callbackQueues.size === 0 && cleanupPending === 0,
+        providerActiveCalls: null,
+      }),
+    )
     return
   }
   if (
@@ -330,7 +350,8 @@ const server = http.createServer((req, res) => {
 
       if (
         GLOBAL_JOIN &&
-        (s.joinUncertain || (calledNumber && GLOBAL_LINES.get(calledNumber) !== s.language))
+        (s.joinUncertain ||
+          (calledNumber && GLOBAL_LINES.get(calledNumber) !== s.language))
       ) {
         reply(res, 200, "hangup")
         return
@@ -349,10 +370,14 @@ const server = http.createServer((req, res) => {
       if (joining) {
         if (!params.has(s.codeKey)) {
           reply(res, 200, codePrompt(s, s.codeAttempts > 0))
-          if (s.codeAttempts === 0) reportActivity({
-            name: "phone.playback", ...activityCallFacts(id, s),
-            asset: "greeting", verification: "requested", occurrence: "greeting",
-          })
+          if (s.codeAttempts === 0)
+            reportActivity({
+              name: "phone.playback",
+              ...activityCallFacts(id, s),
+              asset: "greeting",
+              verification: "requested",
+              occurrence: "greeting",
+            })
           return
         }
         const code = params.get(s.codeKey)
@@ -436,9 +461,13 @@ const server = http.createServer((req, res) => {
       const serverData = pollRes.ok ? pollRes.data : null
       const targetGameId = serverData?.state?.gameId
       if (GLOBAL_JOIN) {
-        if (!joinedConfirmed || !targetGameId || !serverData.rosterPlayerId ||
+        if (
+          !joinedConfirmed ||
+          !targetGameId ||
+          !serverData.rosterPlayerId ||
           (joining && serverData.state.inviteCode !== s.inviteCode) ||
-          (!joining && targetGameId !== s.gameId)) {
+          (!joining && targetGameId !== s.gameId)
+        ) {
           s.joinUncertain = true
           reply(res, 200, "hangup")
           return

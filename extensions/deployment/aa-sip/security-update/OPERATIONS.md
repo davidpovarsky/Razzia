@@ -4,11 +4,11 @@ This bundle carries reviewed runtime source 84a08c37a66f39f34ba2131d567a1cb46572
 
 ## Exact installed scope
 
-| Component | Installed path |
-| --- | --- |
-| FastAGI Python gateway | /usr/share/asterisk/agi-bin/tadazz-aa-fastagi.py |
-| Dedicated inbound dialplan | /etc/tadazz-aa-sip/asterisk/extensions.conf |
-| Dedicated firewall script | /opt/tadazz-aa-sip/firewall |
+| Component                  | Installed path                                   |
+| -------------------------- | ------------------------------------------------ |
+| FastAGI Python gateway     | /usr/share/asterisk/agi-bin/tadazz-aa-fastagi.py |
+| Dedicated inbound dialplan | /etc/tadazz-aa-sip/asterisk/extensions.conf      |
+| Dedicated firewall script  | /opt/tadazz-aa-sip/firewall                      |
 
 The unchanged classic dependency is /usr/share/asterisk/agi-bin/tadazz-aa-sip.agi. The dedicated Asterisk configuration is /etc/tadazz-aa-sip/asterisk/asterisk.conf. The services are tadazz-aa-sip-asterisk.service, tadazz-aa-sip-fastagi.service, tadazz-aa-sip-adapter.service and tadazz-aa-sip-firewall.service.
 
@@ -49,7 +49,6 @@ Keep preparation and activation in one reviewed root shell holding the existing 
         /usr/sbin/ip6tables -w 5 "$1" OUTPUT -m owner --uid-owner "$SIP_ASTERISK_UID" -m comment --comment tadazz-aa-sip-asterisk -j DROP
     }
     sip_gateway_ready
-
 
 Confirm the actual module output says func_env.so is loaded and that the dedicated instance is Asterisk 20. Check that no unrelated stock Asterisk service/process shares this service UID before extending its IPv6 deny.
 

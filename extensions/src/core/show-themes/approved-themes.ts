@@ -50,9 +50,11 @@ function makeApprovedTheme(previous: ShowThemeDefinition): ShowThemeDefinition {
   theme.posterAssetId = `${theme.id}.approved.poster`
   theme.adapterAssets.questionBackdrop = backdrop
   theme.adapterAssets.showBackdrop = backdrop
+
   if (assets.some((asset) => asset.name === "logo")) {
     theme.adapterAssets.brandLogo = `${theme.id}.approved.logo`
   }
+
   for (const slot of Object.values(theme.slots)) {
     for (const variant of slot.variants) {
       if (variant.backgroundAssetId === `${theme.id}.backdrop`) {

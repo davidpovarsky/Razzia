@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { ChevronDown, Music, Play, Save, Sparkles, Square, Wand2 } from "lucide-react"
+import {
+  ChevronDown,
+  Music,
+  Play,
+  Save,
+  Sparkles,
+  Square,
+  Wand2,
+} from "lucide-react"
 import {
   BUILT_IN_SOUND_PACKS,
   CUE_IDS,

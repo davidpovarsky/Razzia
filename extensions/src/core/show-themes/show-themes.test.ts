@@ -20,9 +20,22 @@ const selection = createDefaultShowTheme()
 
 describe("show theme manifest and immutable registry", () => {
   it("registers one real complete Classic with verified bundled asset hashes", () => {
-    expect(showThemeRegistry.list()).toHaveLength(27)
-    expect(showThemeRegistry.listLatest()).toHaveLength(20)
     const definition = showThemeRegistry.classic()
+    const registered = showThemeRegistry.list()
+    expect(
+      registered.filter(
+        (theme) =>
+          theme.id === definition.id && theme.version === definition.version,
+      ),
+    ).toEqual([definition])
+    expect(
+      new Set(registered.map((theme) => `${theme.id}@${theme.version}`)).size,
+    ).toBe(registered.length)
+    expect(
+      showThemeRegistry
+        .listLatest()
+        .filter((theme) => theme.id === definition.id),
+    ).toEqual([definition])
     expect(Object.keys(definition.slots)).toHaveLength(15)
     expect(Object.keys(definition.audioEvents)).toHaveLength(16)
     expect(Object.isFrozen(definition.slots.question.variants[0])).toBe(true)
@@ -77,6 +90,8 @@ describe("show theme manifest and immutable registry", () => {
   })
 
   it("rejects duplicate versions and supports an independent declarative theme in tests", () => {
+    const registeredBefore = showThemeRegistry.list()
+    const latestBefore = showThemeRegistry.listLatest()
     const registry = new ShowThemeRegistry()
     registry.register(classic())
     expect(() => registry.register(classic())).toThrow("Duplicate")
@@ -106,8 +121,8 @@ describe("show theme manifest and immutable registry", () => {
     })
     expect(resolved.definition.id).toBe("test-client")
     expect(resolved.slots.question.id).toBe("test-client.question.default")
-    expect(showThemeRegistry.list()).toHaveLength(27)
-    expect(showThemeRegistry.listLatest()).toHaveLength(20)
+    expect(showThemeRegistry.list()).toEqual(registeredBefore)
+    expect(showThemeRegistry.listLatest()).toEqual(latestBefore)
   })
 })
 
@@ -198,10 +213,7 @@ describe("safe deterministic theme resolution", () => {
     expect(result.slots.question.id).toBe("tadazz-classic.question.default")
     expect(result.slots.question.mediaUrl).toBeUndefined()
     expect(result.diagnostics.map((d) => d.code)).toEqual(
-      expect.arrayContaining([
-        "invalid-variant",
-        "disallowed-media",
-      ]),
+      expect.arrayContaining(["invalid-variant", "disallowed-media"]),
     )
   })
 

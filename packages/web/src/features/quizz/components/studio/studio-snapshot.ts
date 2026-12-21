@@ -13,8 +13,19 @@ const object = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value)
 const strings = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === "string")
+// Object insertion order is not an authored change. Array order still is.
+const stableJson = (value: unknown) =>
+  JSON.stringify(value, (_key, nested: unknown) =>
+    object(nested)
+      ? Object.fromEntries(
+          Object.keys(nested)
+            .sort()
+            .map((key) => [key, nested[key]]),
+        )
+      : nested,
+  )
 const same = (left: unknown, right: unknown) =>
-  JSON.stringify(left) === JSON.stringify(right)
+  stableJson(left) === stableJson(right)
 
 // Validate storage shape and linked identities, not publication validity.
 // Empty text, incomplete answers and unfinished scene settings are valid drafts.
@@ -108,7 +119,7 @@ export function isStudioSnapshot(value: unknown): value is StudioSnapshot {
 
 /** Selection and server metadata do not turn an accepted save into a new edit. */
 export function studioContent(snapshot: StudioSnapshot): string {
-  return JSON.stringify({
+  return stableJson({
     values: snapshot.values,
     questionIds: snapshot.questionIds,
     extras: {

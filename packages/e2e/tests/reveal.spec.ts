@@ -1,4 +1,5 @@
 import { REVEAL_QUIZZ } from "@razzia/e2e/utils/constants"
+import { readQuizz, seedQuizz } from "@razzia/e2e/utils/editor"
 import { expect, test } from "@razzia/e2e/utils/fixtures"
 import { t } from "@razzia/e2e/utils/i18n"
 import { createGame, startGame } from "@razzia/e2e/utils/manager"
@@ -64,18 +65,54 @@ test("shows the question image inline on desktop", async ({
   page: manager,
   newPage,
 }) => {
-  const pin = await createGame(manager, REVEAL_QUIZZ)
-  const player = await newPage()
+  const subject = `Desktop media ${crypto.randomUUID()}`
+  const original = readQuizz(REVEAL_QUIZZ)
+  expect(original).toBeDefined()
+  // The approved desktop and compact-height paths share this disposable game.
+  // Keep the original case deadline; allow the real resize, modal and focus actions.
+  seedQuizz(subject, {
+    questions: original!.questions.map((question) => ({
+      ...question,
+      time: 120,
+    })),
+  })
+  const pin = await createGame(manager, subject)
+  const player = await newPage({ viewport: { width: 1440, height: 900 } })
 
   await joinGame(player, pin, "Alice")
   await expect(manager.getByText("Alice")).toBeVisible()
   await startGame(manager)
 
-  await expect(player.getByRole("button", { name: /^1 Paris$/u })).toBeVisible()
-  await expect(
-    player.getByRole("button", { name: t("game:media.showImage") }),
-  ).toHaveCount(0)
+  const answerButton = player.getByRole("button", { name: /^1 Paris$/u })
+  const showImage = player.getByRole("button", {
+    name: t("game:media.showImage"),
+  })
+  const questionImage = player.getByRole("img", {
+    name: "Which city is shown?",
+  })
 
+  await expect(answerButton).toBeInViewport()
+  await expect(questionImage).toBeInViewport()
+  await expect(showImage).toHaveCount(0)
+
+  // A short desktop has the approved compact-height popup, just like a narrow phone.
+  await player.setViewportSize({ width: 1280, height: 720 })
+  await expect(showImage).toBeVisible()
+  await expect(answerButton).toBeInViewport()
+  await expect(questionImage).toHaveCount(0)
+  await showImage.click()
+  const dialog = player.getByRole("dialog")
+  await expect(
+    dialog.getByRole("img", { name: "Which city is shown?" }),
+  ).toBeVisible()
+  await player.keyboard.press("Escape")
+  await expect(dialog).toBeHidden()
+  await expect(showImage).toBeFocused()
+  await expect(answerButton).toBeInViewport()
+
+  await player.setViewportSize({ width: 1440, height: 900 })
+  await expect(questionImage).toBeInViewport()
+  await expect(showImage).toHaveCount(0)
   await answer(player, "Paris")
   await expect(player.getByText(t("game:correct"))).toBeVisible()
 })

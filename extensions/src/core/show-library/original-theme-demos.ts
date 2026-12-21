@@ -10,7 +10,7 @@ import { poll, quiz, type Round } from "./public-demo-authoring"
 
 /** Original public content. No account data or licensed television formats. */
 const legacyOriginalThemeRounds: Record<
-  Exclude<OriginalThemeId, "family-mixup">,
+  Exclude<OriginalThemeId, "family-mixup" | "school-files">,
   Round[]
 > = {
   "royal-quiz": [
@@ -599,6 +599,7 @@ function makeApprovedThemeCards(
     })
     const chapter = questions.slice(act * 6, act * 6 + 6)
     cards.push(...chapter)
+
     if (story) {
       cards.push({
         key: `chapter-${act + 1}-choices`,
@@ -613,6 +614,7 @@ function makeApprovedThemeCards(
         advance: "manual",
       })
     }
+
     cards.push({
       key: `act-${act + 1}-scores`,
       kind: "leaderboard",

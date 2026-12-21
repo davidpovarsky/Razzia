@@ -876,8 +876,21 @@ button.tz-x-pill:hover {
 }
 
 /* Native semantic screens share the active theme palette, not Classic chrome. */
-.tdz-native-theme-screen { position: absolute; inset: 0; }
-.tdz-native-theme-screen :is(.tz-x-headline,.tz-x-title,.tz-x-big,.tz-x-sub,.tz-x-eyebrow,.tz-team-name,.tz-team-score,.tz-rank) {
+.tdz-native-theme-screen {
+  position: absolute;
+  inset: 0;
+}
+.tdz-native-theme-screen
+  :is(
+    .tz-x-headline,
+    .tz-x-title,
+    .tz-x-big,
+    .tz-x-sub,
+    .tz-x-eyebrow,
+    .tz-team-name,
+    .tz-team-score,
+    .tz-rank
+  ) {
   color: var(--native-screen-ink);
   text-shadow: none;
 }
@@ -886,7 +899,11 @@ button.tz-x-pill:hover {
   box-shadow: none;
 }
 .tdz-native-theme-screen .tz-recap-row {
-  background: color-mix(in srgb, var(--native-screen-panel) 93%, var(--native-screen-accent));
+  background: color-mix(
+    in srgb,
+    var(--native-screen-panel) 93%,
+    var(--native-screen-accent)
+  );
   border-color: var(--native-screen-accent);
   box-shadow: none;
 }
@@ -896,7 +913,9 @@ button.tz-x-pill:hover {
   --join-top: 318px;
   --join-height: 414px;
 }
-.tz-unified-lobby[data-has-details="true"] { --join-height: 382px; }
+.tz-unified-lobby[data-has-details="true"] {
+  --join-height: 382px;
+}
 .tz-unified-lobby .tz-lobby-join {
   top: var(--join-top);
   height: var(--join-height);
@@ -963,8 +982,14 @@ button.tz-x-pill:hover {
   overflow: auto;
   font-size: 24px;
 }
-.tz-unified-lobby-instructions h2 { margin: 0 0 8px; font-size: 28px; }
-.tz-unified-lobby-instructions ol { margin: 0; padding-inline-start: 30px; }
+.tz-unified-lobby-instructions h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+.tz-unified-lobby-instructions ol {
+  margin: 0;
+  padding-inline-start: 30px;
+}
 .tz-lobby-show-join {
   --join-phone-size: 43px;
   --join-pin-size: 64px;
@@ -975,4 +1000,9 @@ button.tz-x-pill:hover {
   --join-label-color: #d1b1ff;
   --join-website-color: #fff8ec;
 }
-.tz-lobby-show-join .tz-lobby-show-qr { margin: 0; width: 200px; height: 200px; flex-shrink: 0; }
+.tz-lobby-show-join .tz-lobby-show-qr {
+  margin: 0;
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+}

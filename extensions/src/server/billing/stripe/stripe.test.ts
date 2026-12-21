@@ -374,6 +374,7 @@ describe("additional fixed GBP Stripe provider", () => {
     const f = fixture({
       config: { ...config, stripe: { ...stripe, automaticTax: false } },
     })
+
     try {
       const req = { ...f.input(), quizId: "saved-quiz" }
       const checkout = await f.service.createCheckout("tenant-a", req)
@@ -944,7 +945,7 @@ describe("additional fixed GBP Stripe provider", () => {
       f.service.close()
     }
   })
-  it("recovers a lost create response via webhook without another checkout POST", async () => {
+  it("recovers a legacy undocumented create response via webhook without replaying its POST", async () => {
     const f = fixture({ failPost: true }),
       req = f.input()
 
@@ -952,6 +953,8 @@ describe("additional fixed GBP Stripe provider", () => {
       await expect(f.service.createCheckout("tenant-a", req)).rejects.toThrow(
         "providerUnavailable",
       )
+      // Simulate a pre-recovery deployment: the original provider request is unknown.
+      f.service.database.sql.exec("DELETE FROM billing_checkout_requests")
       await expect(f.service.createCheckout("tenant-a", req)).rejects.toThrow(
         "checkoutPending",
       )

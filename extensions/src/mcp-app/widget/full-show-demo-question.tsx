@@ -249,6 +249,7 @@ export function FullShowDemoQuestionV3({
             )}
             {frame.phase !== "results" && (
               <NativeButton
+                className="ux-editor-secondary"
                 classNameContent="contents"
                 data-control-source="razzia"
                 type="button"

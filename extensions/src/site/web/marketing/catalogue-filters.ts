@@ -1,7 +1,9 @@
 import type { PublicDemoMetadata } from "../../../core/show-library/public-demo-catalogue"
 
 export const durationChoices = ["", "short", "medium", "long"] as const
+
 export const formatChoices = ["", "Trivia", "Survey", "Story"] as const
+
 export const audienceChoices = [
   "",
   "Children",
@@ -16,6 +18,7 @@ export type ExtraFilters = {
   format: (typeof formatChoices)[number]
   audience: (typeof audienceChoices)[number]
 }
+
 export const defaultExtraFilters: ExtraFilters = {
   duration: "",
   format: "",
@@ -43,6 +46,7 @@ export function matchesExtraFilters(
   filters: ExtraFilters,
 ) {
   const duration = Math.max(...(game.time.match(/\d+/gu) ?? []).map(Number))
+
   return (
     (!filters.format || game.category === filters.format) &&
     (!filters.audience || game.audience.includes(filters.audience)) &&

@@ -17,7 +17,9 @@ export function projectPackageLobbyAccess({
   const webJoining = joinMode !== undefined && joinMode !== "phone-only"
 
   return {
-    joinCode: shouldShowLobbyPin({ showPin, pinRequired }) ? (inviteCode ?? "") : "",
+    joinCode: shouldShowLobbyPin({ showPin, pinRequired })
+      ? (inviteCode ?? "")
+      : "",
     ...(webJoining ? { joinUrl: `${origin}/game` } : {}),
   }
 }

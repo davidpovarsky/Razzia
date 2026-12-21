@@ -43,6 +43,7 @@ export function advancePackageRevealClock(
       ? previous.elapsedMs +
         (previous.paused ? 0 : Math.max(0, input.now - previous.sampledAt))
       : Math.max(0, input.now - (input.startedAt ?? input.now))
+
   return {
     identity: input.identity,
     transportKey: input.transportKey,
@@ -105,6 +106,7 @@ export function packageRevealAudioTransition(
     current !== undefined &&
     input.transportKey !== undefined &&
     input.transportKey !== current.transportKey
+
   if (
     !input.enabled ||
     input.paused ||
@@ -113,13 +115,16 @@ export function packageRevealAudioTransition(
     reconnected ||
     input.stage === "pending" ||
     (highest !== undefined && order[input.stage] <= order[highest])
-  )
+  ) {
     return { state, cue: undefined }
+  }
+
   const cue = input.stage === "correct" ? "top-pick-reveal" : "survey-reveal"
   const at =
     input.stage === "correct"
       ? PACKAGE_REVEAL_TIMING.correctMs
       : PACKAGE_REVEAL_TIMING.audienceMs
+
   return { state, cue: input.elapsedMs <= at + 500 ? cue : undefined }
 }
 

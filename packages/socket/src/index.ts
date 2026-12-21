@@ -34,8 +34,10 @@ async function startServer() {
   checkAccountConfiguration()
   startActivity()
   startAccountActivityReconciliation()
+
   if (process.env.TADAZZ_ACTIVITY_ENABLED === "true") {
     const { getBilling } = await import("@razzia/socket/services/billing")
+
     try {
       getBilling()
     } catch {

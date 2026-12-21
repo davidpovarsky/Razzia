@@ -30,7 +30,9 @@ import {
 } from "./studio-review-isolation.ts"
 
 export const REVIEW_LABEL = "סביבת בדיקה — השינויים נשמרים כאן בלבד"
+
 export const REVIEW_FORMAT = "tadazz-studio-review-v1"
+
 export const REVIEW_THEMES = [
   ["royal-quiz", "Royal Quiz"],
   ["neon-arcade", "Neon Arcade"],
@@ -47,6 +49,7 @@ export interface ReviewOptions {
   origin: string
   port: number
 }
+
 interface Reviewer {
   email: string
   password: string
@@ -72,28 +75,41 @@ const within = (child: string, parent: string) =>
   child === parent || child.startsWith(parent + sep)
 
 export function assertCanonicalPath(path: string, mustExist = true): string {
-  if (!isAbsolute(path) || resolve(path) !== path)
+  if (!isAbsolute(path) || resolve(path) !== path) {
     throw Error("An absolute canonical path is required")
+  }
+
   let current = path
+
   while (!existsSync(current)) {
-    if (mustExist || dirname(current) === current)
+    if (mustExist || dirname(current) === current) {
       throw Error("Required directory is unavailable")
+    }
+
     current = dirname(current)
   }
-  if (realpathSync(current) !== current)
+
+  if (realpathSync(current) !== current) {
     throw Error("Symlinked review paths are not allowed")
+  }
+
   let cursor = current
+
   while (dirname(cursor) !== cursor) {
-    if (lstatSync(cursor).isSymbolicLink())
+    if (lstatSync(cursor).isSymbolicLink()) {
       throw Error("Symlinked review paths are not allowed")
+    }
+
     cursor = dirname(cursor)
   }
+
   return path
 }
 
 export function validateReviewOptions(options: ReviewOptions): ReviewOptions {
   const origin = new URL(options.origin)
   const hostname = origin.hostname.replace(/\.$/u, "")
+
   if (
     origin.protocol !== "https:" ||
     origin.origin !== options.origin ||
@@ -101,74 +117,104 @@ export function validateReviewOptions(options: ReviewOptions): ReviewOptions {
     origin.password ||
     hostname === "tadazz.com" ||
     hostname.endsWith(".tadazz.com")
-  )
+  ) {
     throw Error("Review requires its own non-Tadazz HTTPS origin")
+  }
+
   if (
     !Number.isInteger(options.port) ||
     options.port < 1024 ||
     options.port > 65535
-  )
+  ) {
     throw Error("Review port must be an unprivileged TCP port")
+  }
+
   assertCanonicalPath(options.stateDir, false)
   assertCanonicalPath(options.siteDist)
   assertCanonicalPath(options.publicDir)
+
   if (
     !/^studio-review-[a-zA-Z0-9_-]+$/u.test(
       options.stateDir.split(sep).at(-1) ?? "",
     )
-  )
+  ) {
     throw Error("Dedicated state directory must be named studio-review-...")
-  for (const assets of [options.siteDist, options.publicDir]) {
-    if (within(options.stateDir, assets) || within(assets, options.stateDir))
-      throw Error("Private review state and served assets must be disjoint")
   }
+
+  for (const assets of [options.siteDist, options.publicDir]) {
+    if (within(options.stateDir, assets) || within(assets, options.stateDir)) {
+      throw Error("Private review state and served assets must be disjoint")
+    }
+  }
+
   if (
     !lstatSync(options.siteDist).isDirectory() ||
     !lstatSync(options.publicDir).isDirectory() ||
     !existsSync(join(options.siteDist, "index.html"))
-  )
+  ) {
     throw Error("A compiled site directory with index.html is required")
+  }
+
   return Object.freeze({ ...options })
 }
 
 function privateFile(path: string): string {
   const info = lstatSync(path)
+
   if (
     !info.isFile() ||
     info.isSymbolicLink() ||
     info.nlink !== 1 ||
     (info.mode & 0o077) !== 0 ||
     (typeof process.getuid === "function" && info.uid !== process.getuid())
-  )
+  ) {
     throw Error("Review private file ownership or permissions rejected")
+  }
+
   return readFileSync(path, "utf8")
 }
 function writePrivate(path: string, value: unknown, first = false) {
   const text = JSON.stringify(value, null, 2) + "\n"
+
   if (first) {
     writeFileSync(path, text, { flag: "wx", mode: 0o600 })
+
     return
   }
-  if (existsSync(path)) privateFile(path)
+
+  if (existsSync(path)) {
+    privateFile(path)
+  }
+
   const temporary = path + "." + randomBytes(6).toString("hex") + ".tmp"
   writeFileSync(temporary, text, { flag: "wx", mode: 0o600 })
   renameSync(temporary, path)
 }
+
 export function initializeReviewState(options: ReviewOptions): ReviewSecrets {
   validateReviewOptions(options)
   const marker = join(options.stateDir, ".studio-review.json")
+
   if (existsSync(options.stateDir)) {
     const info = lstatSync(options.stateDir)
+
     if (
       !info.isDirectory() ||
       info.isSymbolicLink() ||
       (typeof process.getuid === "function" && info.uid !== process.getuid())
-    )
+    ) {
       throw Error("Review state ownership rejected")
-    if (!existsSync(marker) && readdirSync(options.stateDir).length)
+    }
+
+    if (!existsSync(marker) && readdirSync(options.stateDir).length) {
       throw Error("Refusing an existing unmarked state directory")
-  } else mkdirSync(options.stateDir, { recursive: true, mode: 0o700 })
+    }
+  } else {
+    mkdirSync(options.stateDir, { recursive: true, mode: 0o700 })
+  }
+
   chmodSync(options.stateDir, 0o700)
+
   if (!existsSync(marker)) {
     writePrivate(
       marker,
@@ -181,32 +227,42 @@ export function initializeReviewState(options: ReviewOptions): ReviewSecrets {
     )
   } else {
     const known = JSON.parse(privateFile(marker))
+
     if (
       known.format !== REVIEW_FORMAT ||
       known.stateDir !== options.stateDir ||
       known.origin !== options.origin
-    )
+    ) {
       throw Error(
         "Review state marker does not match this origin and directory",
       )
+    }
   }
+
   const secretFile = join(options.stateDir, "credentials.json")
+
   if (existsSync(secretFile)) {
     const value = JSON.parse(privateFile(secretFile)) as ReviewSecrets
+
     if (
       value.format !== REVIEW_FORMAT ||
       value.jwt?.length < 64 ||
       value.reviewer?.password?.length < 24 ||
       value.boundaryReviewer?.password?.length < 24 ||
       !/^[A-Za-z0-9_-]{43}$/u.test(value.ticketEncryptionKey)
-    )
+    ) {
       throw Error("Stored review credentials are invalid")
+    }
+
     return value
   }
-  if (existsSync(join(options.stateDir, "config")))
+
+  if (existsSync(join(options.stateDir, "config"))) {
     throw Error(
       "Existing review config requires its retained credential receipt",
     )
+  }
+
   const { privateKey } = generateKeyPairSync("ed25519")
   const value: ReviewSecrets = {
     format: REVIEW_FORMAT,
@@ -227,6 +283,7 @@ export function initializeReviewState(options: ReviewOptions): ReviewSecrets {
     },
   }
   writePrivate(secretFile, value, true)
+
   return value
 }
 
@@ -269,13 +326,16 @@ const blockedAccountPaths = new Set([
   "/api/accounts/forgot",
   "/api/accounts/reset",
 ])
+
 export function blockedReviewRequest(pathname: string): boolean {
   let path: string
+
   try {
     path = decodeURIComponent(pathname).replace(/\/+$/u, "")
   } catch {
     return true
   }
+
   return (
     blockedAccountPaths.has(path) ||
     path === "/api/contact" ||
@@ -285,18 +345,23 @@ export function blockedReviewRequest(pathname: string): boolean {
     path.startsWith("/api/billing/webhook")
   )
 }
+
 export function reviewResponse(response: Response): Response {
   const headers = new Headers(response.headers)
   headers.set("X-Tadazz-Environment", "review")
   headers.set("X-Robots-Tag", "noindex, nofollow, noarchive")
-  if ((headers.get("content-type") ?? "").includes("text/html"))
+
+  if ((headers.get("content-type") ?? "").includes("text/html")) {
     headers.set("Cache-Control", "no-store")
+  }
+
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
     headers,
   })
 }
+
 const reviewMetadata = () =>
   Response.json(
     { review: true, label: REVIEW_LABEL },
@@ -317,16 +382,32 @@ function safeFailure(message: string, status = 403) {
  */
 async function completeAuthorizedMedia(request: Request, response: Response) {
   const redirect = response.headers.get("X-Accel-Redirect")
-  if (!redirect) return response
+
+  if (!redirect) {
+    return response
+  }
+
   const match = /^\/__private_media\/([0-9a-f-]{36})\/media\/([^/]+)$/iu.exec(
     redirect,
   )
-  if (response.status !== 200 || !match) return safeFailure("not-found", 404)
+
+  if (response.status !== 200 || !match) {
+    return safeFailure("not-found", 404)
+  }
+
   const { readAccountMedia, allowedMediaName } =
     await import("../../packages/socket/src/services/media-read.ts")
-  if (!allowedMediaName(match[2])) return safeFailure("not-found", 404)
+
+  if (!allowedMediaName(match[2])) {
+    return safeFailure("not-found", 404)
+  }
+
   const media = await readAccountMedia(match[1], match[2])
-  if (!media) return safeFailure("not-found", 404)
+
+  if (!media) {
+    return safeFailure("not-found", 404)
+  }
+
   const headers = new Headers(response.headers)
   headers.delete("X-Accel-Redirect")
   headers.set("Content-Type", media.type)
@@ -337,13 +418,18 @@ async function completeAuthorizedMedia(request: Request, response: Response) {
     end = bytes.length - 1,
     status = 200
   const range = request.headers.get("Range")
+
   if (range && !request.headers.has("If-Range")) {
     const parsed = /^bytes=(\d*)-(\d*)$/u.exec(range)
+
     if (parsed && (parsed[1] || parsed[2])) {
       if (parsed[1]) {
         start = Number(parsed[1])
         end = parsed[2] ? Math.min(Number(parsed[2]), end) : end
-      } else start = Math.max(0, bytes.length - Number(parsed[2]))
+      } else {
+        start = Math.max(0, bytes.length - Number(parsed[2]))
+      }
+
       if (
         !Number.isSafeInteger(start) ||
         !Number.isSafeInteger(end) ||
@@ -351,8 +437,10 @@ async function completeAuthorizedMedia(request: Request, response: Response) {
         start >= bytes.length
       ) {
         headers.set("Content-Range", "bytes */" + bytes.length)
+
         return new Response(null, { status: 416, headers })
       }
+
       status = 206
       headers.set(
         "Content-Range",
@@ -360,8 +448,10 @@ async function completeAuthorizedMedia(request: Request, response: Response) {
       )
     }
   }
+
   const body = bytes.slice(start, end + 1)
   headers.set("Content-Length", String(body.byteLength))
+
   return new Response(request.method === "HEAD" ? null : body, {
     status,
     headers,
@@ -389,25 +479,33 @@ async function installBuiltinAssets(options: ReviewOptions) {
       sha256: asset.sha256,
     }
     const known = pinMap.get(pin.path)
-    if (known && (known.bytes !== pin.bytes || known.sha256 !== pin.sha256))
+
+    if (known && (known.bytes !== pin.bytes || known.sha256 !== pin.sha256)) {
       throw Error("Conflicting reviewed public artifact identity")
+    }
+
     pinMap.set(pin.path, pin)
   }
   const pins = [...pinMap.values()]
   const verify = (pin: { path: string; bytes: number; sha256: string }) => {
     const relativePath = pin.path.replace(/^packages\/web\/public\//u, "")
+
     if (
       !relativePath ||
       relativePath === pin.path ||
       relativePath
         .split("/")
         .some((part) => !part || part === "." || part === "..")
-    )
+    ) {
       return false
+    }
+
     const file = join(options.publicDir, ...relativePath.split("/"))
+
     try {
       assertCanonicalPath(file)
       const info = lstatSync(file)
+
       // Immutable public asset hardlinks are accepted only after exact byte/hash
       // verification. Private credentials/config are never hardlinked.
       return (
@@ -419,9 +517,11 @@ async function installBuiltinAssets(options: ReviewOptions) {
       return false
     }
   }
-  for (const pin of pins)
-    if (!verify(pin))
+  for (const pin of pins) {
+    if (!verify(pin)) {
       throw Error("Reviewed built-in artifact is missing or changed")
+    }
+  }
   // Canonical URLs are checked-in public artwork identities, not service origin
   // or a fetch destination. The existing policy deliberately fixes this value.
   const assets = createBuiltinAssetResolver({
@@ -430,6 +530,7 @@ async function installBuiltinAssets(options: ReviewOptions) {
     verifyCurrentAsset: verify,
   })
   installAccountPreviewBuiltinAssets(assets)
+
   return { assets, inventory: REVIEWED_BUILTIN_ASSETS }
 }
 
@@ -543,6 +644,7 @@ export async function createReviewSample(
     subtitle: "נתראה במשחק הבא",
     durationMs: 5000,
   })
+
   return { quizz, extras: quizExtrasV2Schema.parse({ ...extras, timeline }) }
 }
 
@@ -553,13 +655,20 @@ async function provisionReviewers(secrets: ReviewSecrets) {
   ])
   for (const credentials of [secrets.reviewer, secrets.boundaryReviewer]) {
     let user = auth.accountForEmail(credentials.email)
-    if (!user)
+
+    if (!user) {
       user = await auth.registerAccount(credentials.email, credentials.password)
+    }
+
     if (!user.verified) {
       const code = auth.issueCode(user.id, "verify")
       user = auth.consumeCode(credentials.email, "verify", code)
     }
-    if (!user?.verified) throw Error("Review account provisioning failed")
+
+    if (!user?.verified) {
+      throw Error("Review account provisioning failed")
+    }
+
     directory.ensureAccountStorage(user.id)
   }
 }
@@ -578,9 +687,15 @@ async function seedReviewGames(
   const receipt: SeedReceipt = existsSync(receiptPath)
     ? JSON.parse(privateFile(receiptPath))
     : { format: REVIEW_FORMAT, completed: false, games: [] }
-  if (receipt.format !== REVIEW_FORMAT || !Array.isArray(receipt.games))
+
+  if (receipt.format !== REVIEW_FORMAT || !Array.isArray(receipt.games)) {
     throw Error("Review seed receipt is invalid")
-  if (receipt.completed) return receipt
+  }
+
+  if (receipt.completed) {
+    return receipt
+  }
+
   const login = await nativeFetch(
     new Request(options.origin + "/api/accounts/login", {
       method: "POST",
@@ -588,9 +703,17 @@ async function seedReviewGames(
       body: JSON.stringify(secrets.reviewer),
     }),
   )
-  if (!login.ok) throw Error("Normal review-account password login failed")
+
+  if (!login.ok) {
+    throw Error("Normal review-account password login failed")
+  }
+
   const { token } = (await login.json()) as { token?: string }
-  if (!token) throw Error("Review account session was not issued")
+
+  if (!token) {
+    throw Error("Review account session was not issued")
+  }
+
   const call = (path: string, body?: unknown) =>
     nativeFetch(
       new Request(options.origin + path, {
@@ -603,35 +726,55 @@ async function seedReviewGames(
       }),
     )
   const listed = await call("/api/quizz")
-  if (!listed.ok) throw Error("Review account catalogue read failed")
+
+  if (!listed.ok) {
+    throw Error("Review account catalogue read failed")
+  }
+
   const existing = (
     (await listed.json()) as { quizz: Array<{ id: string; subject: string }> }
   ).quizz
   for (const [themeId, name] of REVIEW_THEMES) {
-    if (receipt.games.some((game) => game.themeId === themeId)) continue
+    if (receipt.games.some((game) => game.themeId === themeId)) {
+      continue
+    }
+
     const subject = "בדיקת הסטודיו · " + name
     // A startup interrupted just after storage commit may not yet have written
     // its receipt. Adopt only this account's named sample, never overwrite it.
     const retained = existing.find((game) => game.subject === subject)
     let quizId = retained?.id
+
     if (!quizId) {
       const asset = inventory.find(
         (item) =>
           item.purpose === "background" && item.families.includes(themeId),
       )
-      if (!asset) throw Error("Theme sample artwork is unavailable")
+
+      if (!asset) {
+        throw Error("Theme sample artwork is unavailable")
+      }
+
       const sample = await createReviewSample(themeId, name, asset.url)
       const response = await call("/api/extensions/quizzes", sample)
-      if (response.status !== 201)
+
+      if (response.status !== 201) {
         throw Error("Review sample creation failed: HTTP " + response.status)
+      }
+
       quizId = ((await response.json()) as { quizId: string }).quizId
     }
-    if (!quizId) throw Error("Review sample storage returned no identity")
+
+    if (!quizId) {
+      throw Error("Review sample storage returned no identity")
+    }
+
     receipt.games.push({ themeId, quizId, subject })
     writePrivate(receiptPath, receipt)
   }
   receipt.completed = true
   writePrivate(receiptPath, receipt)
+
   return receipt
 }
 
@@ -644,6 +787,7 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
   mkdirSync(configRoot, { recursive: true, mode: 0o700 })
   const realFetch = globalThis.fetch
   globalThis.fetch = createReviewFetch(realFetch, options)
+
   try {
     const { assets, inventory } = await installBuiltinAssets(options)
     const [
@@ -657,10 +801,17 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
     ])
     const nativeFetch = async (request: Request) => {
       const path = new URL(request.url).pathname
-      if (path === "/api/review-environment") return reviewMetadata()
-      if (blockedReviewRequest(path))
+
+      if (path === "/api/review-environment") {
+        return reviewMetadata()
+      }
+
+      if (blockedReviewRequest(path)) {
         return safeFailure("review-operation-unavailable")
+      }
+
       const response = await app.fetch(request)
+
       return completeAuthorizedMedia(request, response)
     }
     const host = await createNativeConsentHost({
@@ -702,6 +853,7 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
         },
       },
     })
+
     try {
       await provisionReviewers(secrets)
       const samples = await seedReviewGames(
@@ -716,17 +868,22 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
         nodeListener: ((req, res) => {
           res.setHeader("X-Tadazz-Environment", "review")
           res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive")
+
           // Same authorized rewrite as the production nginx /media location.
-          if (req.url?.startsWith("/media/"))
+          if (req.url?.startsWith("/media/")) {
             req.url = req.url.replace(/^\/media\//u, "/api/media/raw/")
+          }
+
           if (
             req.url?.startsWith("/__private_media/") ||
             req.url?.startsWith("/__legacy_media/")
           ) {
             res.writeHead(404)
             res.end()
+
             return
           }
+
           nativeListener(req, res)
         }) as typeof nativeListener,
         fetch: async (request: Request) =>
@@ -756,14 +913,19 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
       })
       let closing = false
       const close = async () => {
-        if (closing) return
+        if (closing) {
+          return
+        }
+
         closing = true
+
         try {
           await listener.close()
         } finally {
           globalThis.fetch = realFetch
         }
       }
+
       return { options, listener, close }
     } catch (error) {
       await host.close()
@@ -789,15 +951,20 @@ export function parseReviewArguments(argv: readonly string[]): ReviewOptions {
       ].includes(argv[i]) ||
       !argv[i + 1] ||
       flags.has(argv[i])
-    )
+    ) {
       throw Error("Invalid or duplicate review argument")
+    }
+
     flags.set(argv[i], argv[i + 1])
   }
   const stateDir = flags.get("--state-dir"),
     siteDist = flags.get("--site-dist"),
     origin = flags.get("--origin")
-  if (!stateDir || !siteDist || !origin)
+
+  if (!stateDir || !siteDist || !origin) {
     throw Error("--state-dir, --site-dist and --origin are required")
+  }
+
   return validateReviewOptions({
     stateDir,
     siteDist,

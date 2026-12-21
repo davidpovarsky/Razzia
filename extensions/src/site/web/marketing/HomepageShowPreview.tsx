@@ -1,3 +1,4 @@
+import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Pause, Play } from "lucide-react"
 import { HomepageGoldTrophy } from "./HomepageGoldTrophy"
@@ -23,6 +24,7 @@ const formatScore = (score: number) =>
 
 export function homepagePreviewPhase(ms: number) {
   const t = ((ms % LOOP_MS) + LOOP_MS) % LOOP_MS
+
   return t < 4000
     ? "question"
     : t < 8000
@@ -51,21 +53,31 @@ function FitText({
   useLayoutEffect(() => {
     const container = box.current
     const span = text.current
-    if (!container || !span) return
+
+    if (!container || !span) {
+      return
+    }
+
     let cancelled = false
     const fit = () => {
-      if (cancelled || !container.clientWidth || !container.clientHeight) return
+      if (cancelled || !container.clientWidth || !container.clientHeight) {
+        return
+      }
+
       let low = 10
       let high = Math.min(limit, Math.max(10, container.clientHeight))
       for (let i = 0; i < 10; i++) {
         const candidate = (low + high) / 2
         span.style.fontSize = candidate + "px"
+
         if (
           span.scrollHeight <= container.clientHeight &&
           span.scrollWidth <= container.clientWidth
-        )
+        ) {
           low = candidate
-        else high = candidate
+        } else {
+          high = candidate
+        }
       }
       span.style.fontSize = Math.max(10, Math.floor(low * scale)) + "px"
     }
@@ -74,12 +86,14 @@ function FitText({
     observer.observe(container)
     window.addEventListener("resize", fit)
     void document.fonts?.ready.then(fit)
+
     return () => {
       cancelled = true
       observer.disconnect()
       window.removeEventListener("resize", fit)
     }
   }, [children, limit, scale])
+
   return (
     <div ref={box} className={"homepage-show-fit " + className}>
       <span ref={text}>{children}</span>
@@ -103,23 +117,33 @@ export function HomepageShowPreview() {
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
     const update = () => {
-      if (motion.matches) setPaused(true)
+      if (motion.matches) {
+        setPaused(true)
+      }
     }
     motion.addEventListener("change", update)
+
     return () => motion.removeEventListener("change", update)
   }, [])
   useEffect(() => {
-    if (paused) return
+    if (paused) {
+      return
+    }
+
     let last = performance.now()
     const timer = window.setInterval(() => {
       const now = performance.now()
       const delta = now - last
       last = now
-      if (!document.hidden)
+
+      if (!document.hidden) {
         setElapsed((value) => (value + Math.min(delta, 250)) % LOOP_MS)
+      }
     }, 80)
+
     return () => window.clearInterval(timer)
   }, [paused])
+
   return (
     <section
       className="homepage-show-preview"
@@ -129,7 +153,9 @@ export function HomepageShowPreview() {
       aria-label={t("Animated Tadazz gameshow preview")}
     >
       <style>{styles}</style>
-      <button
+      <TadazzButton
+        variant="unstyled"
+        classNameContent="contents"
         type="button"
         className="homepage-show-pause"
         onClick={() => setPaused((value) => !value)}
@@ -139,7 +165,7 @@ export function HomepageShowPreview() {
         aria-pressed={paused}
       >
         {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-      </button>
+      </TadazzButton>
       <div className="homepage-show-beams" aria-hidden="true" />
       {!leaderboard && !winner && (
         <div

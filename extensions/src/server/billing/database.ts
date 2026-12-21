@@ -82,6 +82,7 @@ export class BillingDatabase {
           const columns = this.sql
             .prepare(`PRAGMA table_info(${table})`)
             .all() as unknown as Array<{ name: string }>
+
           if (!columns.some((column) => column.name === "source_quiz_id")) {
             this.sql.exec(`ALTER TABLE ${table} ADD COLUMN source_quiz_id TEXT`)
           }
@@ -89,6 +90,7 @@ export class BillingDatabase {
         const columns = this.sql
           .prepare("PRAGMA table_info(billing_grants)")
           .all() as unknown as Array<{ name: string }>
+
         if (
           !columns.some((column) => column.name === "legacy_event_expires_at")
         ) {
@@ -96,6 +98,7 @@ export class BillingDatabase {
             "ALTER TABLE billing_grants ADD COLUMN legacy_event_expires_at INTEGER",
           )
         }
+
         this.sql
           .prepare(
             `UPDATE billing_grants SET legacy_event_expires_at=MAX(starts_at,?)+?

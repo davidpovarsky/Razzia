@@ -22,6 +22,7 @@ const baseEnv = { TADAZZ_ACTIVITY_ADMINS: "tenant-a" }
 function store() {
   const s = new ActivityStore(":memory:")
   stores.push(s)
+
   return s
 }
 function seed(

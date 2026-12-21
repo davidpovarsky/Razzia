@@ -481,6 +481,7 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
     vi: localize(7),
     he: localize(8),
   }
+
   if (!style.useClassicArtwork) {
     theme.tokens = {
       ...theme.tokens,
@@ -503,17 +504,21 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
       },
     }
   }
+
   const backdrop = style.backdrop ?? style.catalogueId
   const extras = galleryAssets.filter(
     (asset) =>
       (style.useClassicArtwork
         ? asset.name === "story-builder-poster"
         : asset.name === `${backdrop}-backdrop`) ||
+      (style.id === "the-big-12" && asset.name === "the-big-12-poster") ||
       (style.catalogueId === "picture" &&
         asset.name.startsWith("picture-") &&
         asset.name !== "picture-backdrop") ||
       (style.id in celebrationNames &&
-        asset.name.startsWith(`${style.id}-example-`)),
+        (asset.name.startsWith(`${style.id}-example-`) ||
+          (style.id === "birthday-spotlight" &&
+            asset.name.startsWith("the-big-12-example-child-")))),
   )
   theme.assets.push(
     ...extras.map((asset) => ({
@@ -531,18 +536,24 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
     })),
   )
   const backdropId = `gallery-${backdrop}-backdrop`
+
   if (style.useClassicArtwork) {
     theme.posterAssetId = "gallery-story-builder-poster"
   } else {
-    theme.posterAssetId = backdropId
+    theme.posterAssetId =
+      style.id === "the-big-12" ? "gallery-the-big-12-poster" : backdropId
     theme.adapterAssets.questionBackdrop = backdropId
     theme.adapterAssets.showBackdrop = backdropId
   }
+
   for (const slot of Object.values(theme.slots)) {
     slot.defaultVariantId = rename(slot.defaultVariantId)
     for (const variant of slot.variants) {
       variant.id = rename(variant.id)
-      if (!style.useClassicArtwork) variant.backgroundAssetId = backdropId
+
+      if (!style.useClassicArtwork) {
+        variant.backgroundAssetId = backdropId
+      }
     }
   }
   for (const event of Object.values(theme.audioEvents)) {
@@ -563,6 +574,7 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
   const defaultVoting = voting.variants.find(
     (variant) => variant.id === voting.defaultVariantId,
   )
+
   if (music && defaultVoting) {
     const id = `${style.id}.voting-bed`
     theme.assets.push({

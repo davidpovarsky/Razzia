@@ -662,8 +662,12 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
             interactiveEditorMode={interactiveEditorMode}
             isSelected={selectedOverlayId === overlay.id}
             onSelectOverlay={onSelectOverlay}
-            onDragStartOverlay={handleDragStartOverlay}
-            onOverlayKeyDown={handleOverlayKeyDown}
+            onDragStartOverlay={
+              onUpdateOverlayPosition ? handleDragStartOverlay : undefined
+            }
+            onOverlayKeyDown={
+              onUpdateOverlayPosition ? handleOverlayKeyDown : undefined
+            }
             onOverlayCompleted={onOverlayCompleted}
             legacyPlayerTestId={
               !overlayAnimations && resolvedOverlays.length === 1
@@ -705,8 +709,12 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
             interactiveEditorMode={interactiveEditorMode}
             isSelected={selectedOverlayId === overlay.id}
             onSelectOverlay={onSelectOverlay}
-            onDragStartOverlay={handleDragStartOverlay}
-            onOverlayKeyDown={handleOverlayKeyDown}
+            onDragStartOverlay={
+              onUpdateOverlayPosition ? handleDragStartOverlay : undefined
+            }
+            onOverlayKeyDown={
+              onUpdateOverlayPosition ? handleOverlayKeyDown : undefined
+            }
             onOverlayCompleted={onOverlayCompleted}
             legacyPlayerTestId={
               !overlayAnimations && resolvedOverlays.length === 1

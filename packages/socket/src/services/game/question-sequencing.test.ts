@@ -233,6 +233,7 @@ describe("authored finale persistence", () => {
       hasAuthoredResultsScene: () => true,
       onResultsReady: (result) => {
         results.push(result)
+
         return results.length > 1
       },
       onQuestionCompleted: () => {

@@ -581,6 +581,7 @@ export const familyMixupRounds: Round[] = familyMixupQuestions.map(
   (question) => {
     const picture = familyQuestionMedia[question.key]
     const answerPictures = familyAnswerPictures[question.key]
+
     return {
       ...question,
       ...(picture?.url
@@ -716,12 +717,20 @@ export function makeFamilyMixupCards(
     }
 
     const before = observations[question.key]
-    if (before) cards.push(mediaCard(`${question.key}-observe`, before))
+
+    if (before) {
+      cards.push(mediaCard(`${question.key}-observe`, before))
+    }
+
     cards.push(question)
     const after = reveals[question.key]
-    if (after) cards.push(mediaCard(`${question.key}-reveal`, after))
+
+    if (after) {
+      cards.push(mediaCard(`${question.key}-reveal`, after))
+    }
 
     const completedQuestions = index + 1
+
     if (
       completedQuestions === 16 ||
       completedQuestions === 32 ||
@@ -732,13 +741,21 @@ export function makeFamilyMixupCards(
         kind: "leaderboard",
         title:
           completedQuestions === 48 ? "The family champion!" : "Who's on top?",
-        ...(completedQuestions === 48 ? {
-          themeOverrides: {
-            themeId: "family-mixup",
-            themeVersion: "1.1.0",
-            overrides: { slots: { leaderboard: { variantId: "family-mixup.leaderboard.celebration" } } },
-          },
-        } : {}),
+        ...(completedQuestions === 48
+          ? {
+              themeOverrides: {
+                themeId: "family-mixup",
+                themeVersion: "1.1.0",
+                overrides: {
+                  slots: {
+                    leaderboard: {
+                      variantId: "family-mixup.leaderboard.celebration",
+                    },
+                  },
+                },
+              },
+            }
+          : {}),
         durationMs: 6000,
         advance: "manual",
       })
@@ -757,5 +774,6 @@ export function makeFamilyMixupCards(
     durationMs: 5000,
     advance: "manual",
   })
+
   return cards
 }

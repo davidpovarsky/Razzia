@@ -40,7 +40,9 @@ describe("joining a game", () => {
     "declares actual presentation capability on join and reconnect (extensions=%s)",
     (enhanced) => {
       const quiz = createQuizz([createQuestion()])
+
       if (enhanced) Object.assign(quiz, { id: crypto.randomUUID() })
+
       const { game, createSocket, lastEvent } = setup(quiz, ["Alice"])
       const mode = enhanced ? "extensions" : "legacy"
       expect(lastEvent("alice", EVENTS.GAME.SUCCESS_JOIN)?.data).toMatchObject({

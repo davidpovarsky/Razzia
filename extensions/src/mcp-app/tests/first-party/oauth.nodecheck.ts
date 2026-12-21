@@ -550,11 +550,14 @@ for (const method of ["client_secret_post", "client_secret_basic"] as const) {
     const wrong = await post("/oauth/token", code, "wrong-secret")
     assert.equal(wrong.status, method === "client_secret_basic" ? 401 : 400)
     assert.equal((await wrong.json()).error, "invalid_client")
-    if (method === "client_secret_basic")
+
+    if (method === "client_secret_basic") {
       assert.equal(
         wrong.headers.get("www-authenticate"),
         'Basic realm="Tadazz OAuth"',
       )
+    }
+
     const badPkce = await post("/oauth/token", {
       ...code,
       code_verifier: "X".repeat(43),

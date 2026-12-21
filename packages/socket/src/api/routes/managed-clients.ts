@@ -105,6 +105,7 @@ export const managedClients = apiFactory
         },
       })
     }
+
     return c.json(result, 201)
   })
   .patch("/:id", async (c) =>
@@ -134,6 +135,7 @@ export const managedClients = apiFactory
         },
       })
     }
+
     return c.json(result)
   })
   .post("/:id/rotate-code", (c) =>
@@ -185,6 +187,7 @@ export const clientAccess = apiFactory
         activityFailure(c, "client.code.failed", "rate_limited")
         throw error
       }
+
       await next()
     },
     smallBody,
@@ -250,13 +253,17 @@ export const clientAccess = apiFactory
   )
   .get("/preview/runtime/:digest/:name", (c) => {
     requireManagedClientPrincipal(c.get("claims"))
-    if (process.env.TADAZZ_INLINE_GAME_PREVIEW_ENABLED !== "true")
+
+    if (process.env.TADAZZ_INLINE_GAME_PREVIEW_ENABLED !== "true") {
       return c.json({ error: "client-game-unavailable" }, 404)
+    }
+
     const runtime = readApplicationPreviewRuntime(
       c.req.param("digest"),
       c.req.param("name"),
     )
     c.header("X-Content-Type-Options", "nosniff")
+
     return runtime
       ? c.body(runtime.bytes as unknown as ArrayBuffer, 200, {
           "Content-Type": runtime.type,

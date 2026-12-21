@@ -49,6 +49,7 @@ export function usePackageRevealClock(input: {
     if (!active) {
       clockRef.current = null
       setSample(null)
+
       return
     }
 

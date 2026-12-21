@@ -1477,6 +1477,7 @@ describe("assigned-client native preview", () => {
     const capture = () =>
       withAccount(owner, () => {
         const files = [getPath("quizz"), getPath("extensions/quizzes")]
+
         return files.flatMap((dir) =>
           existsSync(dir)
             ? readdirSync(dir)

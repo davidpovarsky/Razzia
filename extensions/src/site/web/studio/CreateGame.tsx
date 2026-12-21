@@ -8,6 +8,7 @@ export function CreateGame({ refresh }: { refresh: () => Promise<unknown> }) {
   const importing = useRouterState({
     select: (state) => {
       const { import: importMode } = state.location.search
+
       return importMode === 1 || importMode === "1"
     },
   })

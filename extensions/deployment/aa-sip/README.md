@@ -90,7 +90,6 @@ listener when selected. To switch modes, roll back the staged deployment
 and stage the verified release in the desired mode. Record the selected mode
 for recovery.
 
-
 ## Operational monitoring
 
 When Asterisk starts, systemd starts the local health timer. It runs after

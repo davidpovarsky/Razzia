@@ -35,7 +35,7 @@ sudo unshare --net sh -c '
 ```
 
 - To exercise actual scoring and reconnect, use `--calls 4 --rate 4 --hold 46
-  --actual --reconnect --same-call-duplicate`. The first wave waits for
+--actual --reconnect --same-call-duplicate`. The first wave waits for
   both games to accept answers. The hold allows the natural reveal to play
   each caller's correct or incorrect prompt. The second wave dials from the
   same synthetic identities and repeats the key after reconnect.
@@ -43,7 +43,7 @@ sudo unshare --net sh -c '
   Add `--duplicate-after-ack` to run a separate profile that waits for the
   acknowledgement audio before sending the repeat.
 - To exercise a sustained hold with recurring media, use `--calls 10
-  --rate 5 --hold 1800 --exercise-every 60`. Each periodic repeat of the
+--rate 5 --hold 1800 --exercise-every 60`. Each periodic repeat of the
   original key should receive the neutral cue and leave the accepted score
   unchanged.
 - To compare concurrent tiers, keep the module manifest, host and call-start

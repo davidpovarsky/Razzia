@@ -41,10 +41,12 @@ page.on("console", (message) => {
   if (
     message.type() === "error" &&
     !message.text().startsWith("Failed to load resource")
-  )
+  ) {
     errors.push(message.text())
+  }
 })
 let failure: string | undefined
+
 try {
   const login = await page.request.post("/api/accounts/login", {
     data: { email: "package-author@example.invalid", password },
@@ -62,6 +64,7 @@ try {
       { headers },
     )
     assert(response.ok())
+
     return (await response.json()).extras
   }
   const open = async () => {
@@ -170,6 +173,7 @@ try {
 } finally {
   await browser.close()
 }
+
 const receipt = {
   at: new Date().toISOString(),
   status: failure ? "failed" : "passed",
@@ -185,4 +189,7 @@ const receipt = {
 }
 await writeFile(resolve(out, "receipt.json"), JSON.stringify(receipt, null, 2))
 console.log(JSON.stringify({ status: receipt.status, checks, errors, failure }))
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

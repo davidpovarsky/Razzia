@@ -27,6 +27,7 @@ const routes = apiFactory
       dedupKey: `created:${result.id}`,
       metadata: { itemCount: input.questions.length },
     })
+
     return c.json(result, StatusCodes.CREATED)
   })
   .patch("/:id", zValidator("json", quizzValidator, i18nHook), (c) => {
@@ -37,6 +38,7 @@ const routes = apiFactory
       outcome: "success",
       metadata: { itemCount: input.questions.length },
     })
+
     return c.json(result)
   })
   .delete("/:id", (c) => {

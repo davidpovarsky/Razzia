@@ -1,6 +1,12 @@
 name: Setup
 description: Install pnpm, Node.js and the project dependencies
 
+inputs:
+  node-version:
+    description: Node.js version for dependency installation and all runtime checks
+    required: false
+    default: "26"
+
 runs:
   using: composite
   steps:
@@ -12,7 +18,7 @@ runs:
     - name: Setup Node.js
       uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
       with:
-        node-version: 26
+        node-version: ${{ inputs.node-version }}
         cache: pnpm
 
     - name: Install dependencies

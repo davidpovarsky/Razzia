@@ -107,6 +107,7 @@ export function FullShowSaveV3({
     <section className="widget-save" aria-label={t("saveAction")}>
       {outcome?.kind !== "saved" && (
         <NativeButton
+          className="ux-editor-primary"
           classNameContent="contents"
           data-control-source="razzia"
           type="button"
@@ -123,6 +124,7 @@ export function FullShowSaveV3({
             {t("consentPending")}
           </p>
           <NativeButton
+            className="ux-editor-primary"
             classNameContent="contents"
             data-control-source="razzia"
             type="button"
@@ -140,6 +142,7 @@ export function FullShowSaveV3({
             {t("savedInTadazz", { revision: outcome.savedRevision })}
           </p>
           <NativeButton
+            className="ux-editor-primary"
             classNameContent="contents"
             data-control-source="razzia"
             type="button"

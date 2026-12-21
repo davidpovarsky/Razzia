@@ -1,0 +1,89 @@
+[
+  {
+    "label": "billing-expanded-final",
+    "command": [
+      "node",
+      "../node_modules/vitest/vitest.mjs",
+      "run",
+      "src/server/billing",
+      "--maxWorkers",
+      "1",
+      "--reporter=json",
+      "--outputFile",
+      "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/billing-expanded-final.json"
+    ],
+    "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207/extensions",
+    "started_utc": "2026-12-06T22:25:08.205441+00:00",
+    "finished_utc": "2026-12-06T22:26:01.035967+00:00",
+    "exit_code": 0,
+    "tests": {
+      "numTotalTests": 137,
+      "numPassedTests": 137,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "success": true
+    },
+    "failures": []
+  },
+  {
+    "label": "native-managed-final",
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "packages/socket/src/api/billing.test.ts",
+      "packages/socket/src/api/tql-commercial-licence.test.ts",
+      "packages/socket/src/api/managed-clients.test.ts",
+      "--maxWorkers",
+      "1",
+      "--reporter=json",
+      "--outputFile",
+      "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/native-managed-final.json"
+    ],
+    "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+    "started_utc": "2026-12-06T22:26:01.043635+00:00",
+    "finished_utc": "2026-12-06T22:27:10.791770+00:00",
+    "exit_code": 0,
+    "tests": {
+      "numTotalTests": 35,
+      "numPassedTests": 35,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "success": true
+    },
+    "failures": []
+  },
+  {
+    "label": "socket-types-final",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "-p",
+      "packages/socket/tsconfig.json",
+      "--noEmit"
+    ],
+    "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+    "started_utc": "2026-12-06T22:27:10.793210+00:00",
+    "finished_utc": "2026-12-06T22:27:24.631648+00:00",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "label": "lint-final",
+    "command": [
+      "node",
+      "node_modules/oxlint/bin/oxlint",
+      "extensions/src/server/billing/phone-meter.ts",
+      "extensions/src/server/billing/tql-phone-reservation.test.ts",
+      "extensions/src/server/billing/tql-legacy-remediation.test.ts",
+      "packages/socket/src/api/tql-commercial-licence.test.ts",
+      "packages/socket/src/test/tql-commercial-runtime.ts",
+      "packages/socket/src/services/billing.ts"
+    ],
+    "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+    "started_utc": "2026-12-06T22:27:24.632652+00:00",
+    "finished_utc": "2026-12-06T22:27:33.121406+00:00",
+    "exit_code": 0,
+    "output": "Found 0 warnings and 0 errors.\nFinished in 8.1s on 6 files with 233 rules using 4 threads.\n"
+  }
+]

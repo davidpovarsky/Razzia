@@ -1,5 +1,8 @@
 import fs from "fs"
-import { getExtensionResources } from "@razzia/extensions/locales"
+import {
+  getExtensionResources,
+  getSiteResources,
+} from "@razzia/extensions/locales"
 import i18next, { type Resource, type TOptions } from "i18next"
 import { join } from "path"
 
@@ -28,6 +31,11 @@ const extensionResources = getExtensionResources()
 for (const [lang, nsMap] of Object.entries(extensionResources)) {
   resources[lang] ??= {}
   resources[lang].extensions = nsMap.extensions
+}
+
+for (const [language, namespaces] of Object.entries(getSiteResources())) {
+  resources[language] ??= {}
+  resources[language].tadazzSite = namespaces.tadazzSite
 }
 
 const i18n = i18next.createInstance()

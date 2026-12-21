@@ -4,6 +4,7 @@ import {
   addQuestionCard,
   questionCard,
   answerInput,
+  expectAdvancedEditor,
   numberSetting,
   openQuizzTab,
   quizzRow,
@@ -16,6 +17,7 @@ import {
 } from "@razzia/e2e/utils/editor"
 import { expect, test } from "@razzia/e2e/utils/fixtures"
 import { t } from "@razzia/e2e/utils/i18n"
+import { openSceneAdvancedOptions } from "@razzia/e2e/utils/studio-navigation"
 import fs from "fs"
 import type { Page } from "@playwright/test"
 
@@ -26,20 +28,23 @@ const PNG = Buffer.from(
 
 const uniqueSubject = (name: string) => `${name} ${Date.now()}`
 
-const headerCardTypeBar = (page: Page) =>
-  page.locator('[data-testid="studio-card-type-bar"][data-embedded="false"]')
+const cardTypeSelect = (page: Page) =>
+  page.getByTestId("studio-card-type-select")
 
 const openQuestionSettings = async (page: Page) => {
-  await page.getByTestId("editor-panel-toggle-settings").click()
-  const panel = page.getByTestId("editor-panel-settings")
-  await expect(panel).toBeVisible()
+  const settings = page.getByTestId("question-config")
+  await openSceneAdvancedOptions(page, settings)
 
-  return panel
+  return settings
 }
 
 const closeQuestionSettings = async (page: Page) => {
-  await page.getByTestId("editor-panel-close-settings").click()
-  await expect(page.getByTestId("editor-panel-settings")).toBeHidden()
+  const settings = page.getByTestId("question-config")
+  const advanced = page.locator("details.ux-advanced-options").filter({
+    has: settings,
+  })
+  await advanced.locator(":scope > summary").click()
+  await expect(settings).toBeHidden()
 }
 
 test.beforeEach(async ({ page }) => {
@@ -51,11 +56,12 @@ test("saves every question type and setting", async ({ page }) => {
 
   await page.getByRole("button", { name: t("manager:quizz.create") }).click()
   await page.getByPlaceholder(t("quizz:titleQuizzPlaceholder")).fill(subject)
-  await page.getByTestId("editor-mode-advanced").click()
+  await expectAdvancedEditor(page)
 
   await page
     .getByPlaceholder(t("quizz:question.placeholder"))
     .fill("Single question")
+  const settings = await openQuestionSettings(page)
   await page
     .getByRole("textbox", { name: t("quizz:question.note") })
     .fill("Because")
@@ -63,7 +69,6 @@ test("saves every question type and setting", async ({ page }) => {
   await answerInput(page, 1).fill("Right")
   await toggleSolution(page, 1)
   await toggleSolution(page, 0)
-  const settings = await openQuestionSettings(page)
   await settings
     .getByRole("combobox", {
       name: t("quizz:question.config.categoryPlaceholder"),
@@ -79,7 +84,12 @@ test("saves every question type and setting", async ({ page }) => {
       exact: true,
     }),
   ).toHaveCount(0)
-  await switchSetting(page, t("quizz:question.config.answerTime")).click()
+  await page
+    .getByRole("checkbox", {
+      name: t("quizz:question.config.answerTime"),
+      exact: true,
+    })
+    .uncheck()
   await closeQuestionSettings(page)
 
   await addQuestionCard(page)
@@ -178,13 +188,13 @@ test("hides the scoring settings in survey mode", async ({ page }) => {
 
   await page.getByRole("button", { name: t("manager:quizz.create") }).click()
   await page.getByPlaceholder(t("quizz:titleQuizzPlaceholder")).fill(subject)
-  await page.getByTestId("editor-mode-advanced").click()
+  await expectAdvancedEditor(page)
   const settings = await openQuestionSettings(page)
   await expect(
     settings.getByRole("heading", { name: t("quizz:question.config.scoring") }),
   ).toBeVisible()
   await closeQuestionSettings(page)
-  await headerCardTypeBar(page).getByTestId("toggle-kind-survey").click()
+  await cardTypeSelect(page).selectOption("survey")
   await openQuestionSettings(page)
 
   await expect(solutionPicker(page, 0)).toHaveCount(0)
@@ -268,9 +278,7 @@ test("edits then deletes a quizz", async ({ page }) => {
     { question: "Edited question" },
   ])
 
-  await page
-    .getByRole("button", { name: t("manager:tabs.quizz"), exact: true })
-    .click()
+  await openQuizzTab(page)
   await quizzRow(page, subject)
     .getByRole("button", { name: t("manager:quizz.delete") })
     .click()
@@ -320,9 +328,8 @@ test("exports and imports a quizz as JSON", async ({ page }) => {
   ).toHaveValue(subject)
   expect(readQuizz(subject)?.questions).toHaveLength(2)
   await page.getByTestId("editor-exit-btn").click()
-  await page
-    .getByRole("button", { name: t("manager:tabs.quizz"), exact: true })
-    .click()
+  await expect(page).toHaveURL(/\/manager\/config$/u)
+  await openQuizzTab(page)
   await expect(page.getByText(subject, { exact: true })).toBeVisible()
 })
 
@@ -337,9 +344,16 @@ test("attaches an uploaded image to a question", async ({ page }) => {
   await answerInput(page, 0).fill("A pixel")
   await answerInput(page, 1).fill("A cat")
 
-  await page.getByTestId("editor-panel-toggle-media").click()
-  const mediaPanel = page.getByTestId("editor-panel-media")
-  await expect(mediaPanel).toBeVisible()
+  const mediaPanel = page.locator('details[data-studio-edit-target="media"]')
+  await openSceneAdvancedOptions(
+    page,
+    mediaPanel.getByRole("button", {
+      name: t("quizz:media.library"),
+      exact: true,
+      includeHidden: true,
+    }),
+  )
+  await expect(mediaPanel).toHaveAttribute("open", "")
   await mediaPanel.locator("input[type=file]").setInputFiles({
     name: "pixel.png",
     mimeType: "image/png",
@@ -349,7 +363,7 @@ test("attaches an uploaded image to a question", async ({ page }) => {
   await expect(
     mediaPanel.getByRole("img", { name: "What is this image?", exact: true }),
   ).toBeVisible()
-  await page.getByTestId("editor-panel-close-media").click()
+  await mediaPanel.locator(":scope > summary").click()
   await saveQuizz(page)
 
   expect(readQuizz(subject)?.questions[0].media).toMatchObject({
@@ -425,14 +439,14 @@ test("restores the quiz settings when switching back from survey", async ({
   await toggleSolution(page, 1)
   await toggleSolution(page, 0)
 
-  await page.getByTestId("editor-mode-advanced").click()
-  await headerCardTypeBar(page).getByTestId("toggle-kind-survey").click()
+  await expectAdvancedEditor(page)
+  await cardTypeSelect(page).selectOption("survey")
   const settings = await openQuestionSettings(page)
   await expect(
     settings.getByRole("heading", { name: t("quizz:question.config.scoring") }),
   ).toBeHidden()
   await closeQuestionSettings(page)
-  await headerCardTypeBar(page).getByTestId("toggle-kind-quiz").click()
+  await cardTypeSelect(page).selectOption("quiz")
   await openQuestionSettings(page)
 
   await expect(
@@ -469,7 +483,7 @@ test("keeps the number settings within their limits", async ({ page }) => {
   await answerInput(page, 0).fill("A")
   await answerInput(page, 1).fill("B")
 
-  await page.getByTestId("editor-mode-advanced").click()
+  await expectAdvancedEditor(page)
   const settings = await openQuestionSettings(page)
   await expect(settings.getByTestId("system-question-lead-in")).toHaveText("2")
   await expect(
@@ -510,10 +524,9 @@ test("uses original Studio controls for every card kind, keyboard navigation and
   page,
 }, info) => {
   await page.getByRole("button", { name: t("manager:quizz.create") }).click()
-  await page.getByTestId("editor-mode-advanced").click()
-  const kindBar = page.locator(
-    '[data-testid="studio-card-type-bar"][data-embedded="false"]',
-  )
+  await expectAdvancedEditor(page)
+  const kindSelect = cardTypeSelect(page)
+  await expect(kindSelect).toHaveAccessibleName("Screen type")
   const kinds = [
     "quiz",
     "survey",
@@ -528,24 +541,27 @@ test("uses original Studio controls for every card kind, keyboard navigation and
     "answerRecap",
   ]
   for (const kind of kinds) {
-    await expect(kindBar.getByTestId(`toggle-kind-${kind}`)).toBeVisible()
+    await expect(kindSelect.locator(`option[value="${kind}"]`)).toHaveCount(1)
   }
-  const quiz = kindBar.getByTestId("toggle-kind-quiz")
-  const survey = kindBar.getByTestId("toggle-kind-survey")
-  await quiz.focus()
-  await quiz.press("ArrowRight")
-  await expect(survey).toBeFocused()
-  await survey.press("Space")
-  await expect(survey).toHaveAttribute("data-state", "on")
-  await survey.press("ArrowLeft")
-  await expect(quiz).toBeFocused()
-  await quiz.press("Space")
-  await expect(quiz).toHaveAttribute("data-state", "on")
-  for (const group of ["media", "effects", "show", "results"]) {
-    await expect(
-      kindBar.getByTestId(`toggle-group-divider-${group}`),
-    ).toBeVisible()
+  await expect(kindSelect.locator("option")).toHaveCount(kinds.length)
+  await kindSelect.focus()
+  const originalSelect = await kindSelect.elementHandle()
+  const expectOriginalSelectFocused = async () => {
+    expect(
+      await originalSelect?.evaluate((select) => ({
+        connected: select.isConnected,
+        active: document.activeElement === select,
+      })),
+    ).toEqual({ connected: true, active: true })
   }
+  await kindSelect.press("ArrowDown")
+  await expect(kindSelect).toBeFocused()
+  await expect(kindSelect).toHaveValue("survey")
+  await expectOriginalSelectFocused()
+  await kindSelect.press("ArrowUp")
+  await expect(kindSelect).toBeFocused()
+  await expect(kindSelect).toHaveValue("quiz")
+  await expectOriginalSelectFocused()
   await page.getByTestId("answer-mode-0-both").click()
   await expect(page.getByTestId("answer-mode-0-both")).toHaveAttribute(
     "data-state",
@@ -577,6 +593,6 @@ test("uses original Studio controls for every card kind, keyboard navigation and
       () => document.documentElement.scrollWidth <= innerWidth + 1,
     ),
   ).toBe(true)
-  await expect(quiz).toHaveAttribute("data-state", "on")
+  await expect(kindSelect).toHaveValue("quiz")
   await page.screenshot({ path: info.outputPath("native-editor-narrow.png") })
 })

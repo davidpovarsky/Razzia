@@ -1,6 +1,8 @@
 import type { Player, QuizzMode } from "@razzia/common/types/game"
 import {
   isQuizExtrasV2,
+  RESULT_PERCENTAGE_MS,
+  RESULT_CORRECT_EMPHASIS_MS,
   type RevealDistributionSnapshot,
 } from "../../core/index"
 import { shouldShowLeaderboard } from "../../gameplay/index"
@@ -47,6 +49,8 @@ export interface ShowRoundHooks {
   hasAuthoredResultsScene?: (questionIndex: number) => boolean
   /** Automatically hold one normal results reveal before the next scene (seconds). */
   quickResultsHoldSeconds?: () => number | null
+  /** Real active milliseconds reserved for the native percentage/correctness phases. */
+  minimumResultsHoldMs?: (isSurvey: boolean) => number
 }
 
 export interface ShowRoundPolicyContext {
@@ -213,5 +217,11 @@ export function createShowRoundHooks(
     // The server hold includes up to ~2 seconds of queued card/result
     // choreography, leaving the completed percentages readable for ~5 seconds.
     quickResultsHoldSeconds: () => (ctx.isCreatingWorldsShow ? 7 : null),
+    // Legacy sessions without native presentation have no platform reveal clock.
+    // An authored results scene owns its own hold and bypasses this round step.
+    minimumResultsHoldMs: (isSurvey) =>
+      ctx.extensionSession
+        ? RESULT_PERCENTAGE_MS + (isSurvey ? 0 : RESULT_CORRECT_EMPHASIS_MS)
+        : 0,
   }
 }

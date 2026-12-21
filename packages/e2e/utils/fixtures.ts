@@ -6,6 +6,11 @@ import {
   type Page,
 } from "@playwright/test"
 
+import {
+  collectFullShowFocusObserver,
+  installFullShowFocusObserver,
+} from "../qa/full-show-focus-observer"
+
 type NewPage = (options?: BrowserContextOptions) => Promise<Page>
 
 export const closePage = async (page: Page) => {
@@ -33,9 +38,25 @@ const closeContext = async (context: BrowserContext) => {
 }
 
 export const test = base.extend<{ newPage: NewPage }>({
-  context: async ({ context }, use) => {
+  context: async ({ context }, use, testInfo) => {
+    const focusDiagnostic =
+      process.env.TADAZZ_SHOW_FOCUS_DIAGNOSTIC === "1" &&
+      testInfo.file.endsWith("/tadazz-full-show-parity.spec.ts") &&
+      testInfo.title.startsWith("A01, A02,")
+
+    if (focusDiagnostic) {
+      await installFullShowFocusObserver(context)
+    }
+
     await use(context)
-    await Promise.all(context.pages().map(closePage))
+
+    try {
+      if (focusDiagnostic) {
+        await collectFullShowFocusObserver(context, testInfo)
+      }
+    } finally {
+      await Promise.all(context.pages().map(closePage))
+    }
   },
   newPage: async ({ browser }, use) => {
     const contexts: BrowserContext[] = []

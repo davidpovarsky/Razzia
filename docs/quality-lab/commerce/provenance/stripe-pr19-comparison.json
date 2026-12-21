@@ -1,0 +1,59 @@
+{
+  "pr": 19,
+  "head": "2c291d46b51f4094027bdb61d0cebf2747637d71",
+  "baseline": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+  "unmerged_commits": [
+    "2c291d46b51f4094027bdb61d0cebf2747637d71",
+    "11c4240bb75d351dd257a66262edda5adcb9d409"
+  ],
+  "overall_patch_equivalent": false,
+  "file_comparison": [
+    {
+      "path": "docs/extensions/plans/stripe-gbp-20261130/OWNER_OVERRIDE_20261201.md",
+      "pr_present": true,
+      "base_present": false,
+      "pr_sha256": "dc37b363c353a0e0d92906e946f3b7659b057229e59625ac038e48ab4c8423b0",
+      "base_sha256": null,
+      "identical": false
+    },
+    {
+      "path": "extensions/src/server/billing/stripe/client.ts",
+      "pr_present": true,
+      "base_present": true,
+      "pr_sha256": "632be26043a7123bb720258cddc57dab7c65b1658a952d7619a8aa414fa0faa8",
+      "base_sha256": "632be26043a7123bb720258cddc57dab7c65b1658a952d7619a8aa414fa0faa8",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/server/billing/stripe/config.ts",
+      "pr_present": true,
+      "base_present": true,
+      "pr_sha256": "1f42cad1fd4dbd336031db0be4c7e30652718afddbc9f3aa82e4f602ad8287a9",
+      "base_sha256": "1f42cad1fd4dbd336031db0be4c7e30652718afddbc9f3aa82e4f602ad8287a9",
+      "identical": true
+    },
+    {
+      "path": "extensions/src/server/billing/stripe/stripe.test.ts",
+      "pr_present": true,
+      "base_present": true,
+      "pr_sha256": "f0534da2c797c9b7310149020fb4d6b35f20e3455afda77ac51a2c5d3256c013",
+      "base_sha256": "c5ae20a3df5e8144721b09f2313e9bfb757c39614fefe9d5ced2364cafec78ca",
+      "identical": false
+    },
+    {
+      "path": "extensions/src/site/tests/pricing-display.test.ts",
+      "pr_present": true,
+      "base_present": true,
+      "pr_sha256": "361d03f73b5890de49c5c86292d3af784ca303cc8e0fa43f2df5644b15293ec1",
+      "base_sha256": "361d03f73b5890de49c5c86292d3af784ca303cc8e0fa43f2df5644b15293ec1",
+      "identical": true
+    }
+  ],
+  "integrated_price_commits": [
+    "7992ddfa820305827046450fda6b0eab5a692477",
+    "a8a0833d2ac6529880c2b4691279cb4cf881d33e"
+  ],
+  "conclusion": "Core Stripe client/config and pricing display tests are byte-identical. Current service contains later ledger and saved-quiz additions. Unique owner-override evidence preserved without merging stale branch.",
+  "historical_note_authority": "Preserved as historical evidence only. Current explicit user release gates remain authoritative; no real charge authorized.",
+  "historical_note_source": "https://github.com/davidpovarsky/Razzia/blob/2c291d46b51f4094027bdb61d0cebf2747637d71/docs/extensions/plans/stripe-gbp-20261130/OWNER_OVERRIDE_20261201.md"
+}

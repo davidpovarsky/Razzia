@@ -1,1 +1,4 @@
-export const useUploadMedia = () => ({ upload: () => undefined, pendingCount: 0 })
+export const useUploadMedia = () => ({
+  upload: () => undefined,
+  pendingCount: 0,
+})

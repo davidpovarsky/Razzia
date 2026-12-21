@@ -3,7 +3,10 @@ import razzia from "../show-themes/razzia.manifest.json" with { type: "json" }
 import { showThemeDefinitionSchema } from "../show-themes/definition"
 import { bundledOriginalThemes } from "../show-themes/original-themes"
 import { bundledApprovedThemes } from "../show-themes/approved-themes"
-import { familyMixupTheme, familyMixupThemeV1_1 } from "../show-themes/family-mixup-theme"
+import {
+  familyMixupTheme,
+  familyMixupThemeV1_1,
+} from "../show-themes/family-mixup-theme"
 import {
   SHOW_THEME_AUDIO_EVENTS,
   SHOW_THEME_SLOTS,

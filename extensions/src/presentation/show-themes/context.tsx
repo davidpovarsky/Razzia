@@ -28,7 +28,9 @@ import {
 
 const ShowThemeContext = createContext<ResolvedShowTheme | null>(null)
 const ThemeVisualSlotContext = createContext<ShowThemeSlotId | null>(null)
+
 export const ThemeVisualSlotProvider = ThemeVisualSlotContext.Provider
+
 export const useThemeVisualSlot = () => useContext(ThemeVisualSlotContext)
 
 export const useOptionalShowTheme = () => useContext(ShowThemeContext)
@@ -39,6 +41,7 @@ export function useThemeEditableElement(id: string) {
     theme?.editableElements ?? theme?.definition.editableElements
   )?.find((item) => item.id === id)
   const style = declaration ? theme?.elements?.[id] : undefined
+
   return {
     declaration,
     style,
@@ -155,6 +158,7 @@ export function ShowThemeScope({
       theme.definition.editableElements,
     ],
   )
+
   return (
     <ShowThemeContext.Provider value={theme}>
       {css ? (

@@ -36,11 +36,12 @@ const pin = JSON.parse(
     "utf8",
   ),
 )
-for (const file of pin.files)
+for (const file of pin.files) {
   assert.equal(
     sha(await readFile(path.join(runtimeDir, file.name))),
     file.sha256,
   )
+}
 await build({
   absWorkingDir: root,
   entryPoints: [path.join(here, "fixture.tsx")],
@@ -63,9 +64,11 @@ const crc32 = (bytes) => {
   let crc = 0xffffffff
   for (const byte of bytes) {
     crc ^= byte
-    for (let bit = 0; bit < 8; bit++)
+    for (let bit = 0; bit < 8; bit++) {
       crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1))
+    }
   }
+
   return (crc ^ 0xffffffff) >>> 0
 }
 const pngChunk = (type, bytes) => {
@@ -75,13 +78,14 @@ const pngChunk = (type, bytes) => {
   name.copy(chunk, 4)
   bytes.copy(chunk, 8)
   chunk.writeUInt32BE(crc32(Buffer.concat([name, bytes])), chunk.length - 4)
+
   return chunk
 }
 const fixturePng = (kind) => {
   const width = 960,
     height = 540
   const raw = Buffer.alloc(height * (1 + width * 3))
-  for (let y = 0; y < height; y++)
+  for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const index = y * (1 + width * 3) + 1 + x * 3
       const pixel =
@@ -96,11 +100,13 @@ const fixturePng = (kind) => {
       raw[index + 1] = pixel[1]
       raw[index + 2] = pixel[2]
     }
+  }
   const ihdr = Buffer.alloc(13)
   ihdr.writeUInt32BE(width, 0)
   ihdr.writeUInt32BE(height, 4)
   ihdr[8] = 8
   ihdr[9] = 2
+
   return Buffer.concat([
     Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
     pngChunk("IHDR", ihdr),
@@ -130,6 +136,7 @@ const mime = {
 }
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost")
+
   if (url.pathname === "/") {
     res.writeHead(200, { "content-type": "text/html" })
     res.end(
@@ -137,8 +144,10 @@ const server = createServer(async (req, res) => {
         productLinks +
         '</head><body style="margin:0;background:#111;color:white"><div id="surface" style="width:100vw;height:100vh;position:relative"></div><div id="panel" style="display:none;box-sizing:border-box;width:min(100%,440px);padding:24px"></div><div id="layers" style="display:none;position:relative;width:100vw;height:100vh"></div><script type="module" src="/fixture.mjs"></script></body></html>',
     )
+
     return
   }
+
   if (/^\/media\/(bright|dark|busy|slow)\.png$/.test(url.pathname)) {
     const send = () => {
       res.writeHead(200, { "content-type": "image/png" })
@@ -152,36 +161,51 @@ const server = createServer(async (req, res) => {
         ),
       )
     }
-    if (url.pathname.includes("slow")) setTimeout(send, 350)
-    else send()
+
+    if (url.pathname.includes("slow")) {
+      setTimeout(send, 350)
+    } else {
+      send()
+    }
+
     return
   }
+
   if (url.pathname === "/media/missing.png") {
     requests.push({ path: url.pathname, status: 404, expected: true })
     res.writeHead(404)
     res.end()
+
     return
   }
+
   let base
+
   if (
     url.pathname.startsWith("/product/") ||
     url.pathname.startsWith("/assets/")
-  )
+  ) {
     base = productDir
-  else if (["/fixture.mjs", "/fixture.css"].includes(url.pathname))
+  } else if (["/fixture.mjs", "/fixture.css"].includes(url.pathname)) {
     base = evidence
-  else if (["/renderer.mjs", "/renderer.css"].includes(url.pathname))
+  } else if (["/renderer.mjs", "/renderer.css"].includes(url.pathname)) {
     base = runtimeDir
-  else base = path.join(root, "packages/web/public")
+  } else {
+    base = path.join(root, "packages/web/public")
+  }
+
   const requestedPath = url.pathname.startsWith("/product/")
     ? url.pathname.slice("/product".length)
     : url.pathname
   const file = path.resolve(base, "." + decodeURIComponent(requestedPath))
+
   if (!file.startsWith(base + path.sep)) {
     res.writeHead(403)
     res.end()
+
     return
   }
+
   try {
     const bytes = await readFile(file)
     res.writeHead(200, {
@@ -201,6 +225,7 @@ const checks = [],
   errors = []
 let browser, failure
 const record = (name) => checks.push(name)
+
 try {
   browser = await chromium.launch({
     executablePath: "/opt/credit-monitor/browser/chrome",
@@ -234,11 +259,12 @@ try {
         treatment: { brightness: 0.7, blurPx: 6, autoContrast: true },
       })
       await page.evaluate(() => window.backgroundQA.seek("voting"))
-      for (let i = 1; i <= count; i++)
+      for (let i = 1; i <= count; i++) {
         await page
           .getByText("Choice " + i, { exact: true })
           .first()
           .waitFor({ state: "visible" })
+      }
       const image = page.locator("#surface [data-backdrop-image]").first()
       await image.waitFor({ state: "attached" })
       assert.match(
@@ -247,6 +273,7 @@ try {
       )
       await page.waitForFunction(() => {
         const root = document.querySelector("#surface").shadowRoot
+
         return Boolean(root?.querySelector('[data-backdrop-sampled="true"]'))
       })
       const question = page
@@ -258,8 +285,10 @@ try {
           let node = element;
           node instanceof Element;
           node = node.parentElement
-        )
+        ) {
           filters.push(getComputedStyle(node).filter)
+        }
+
         return filters.some((filter) => /brightness|blur/.test(filter))
       })
       assert.equal(contaminated, false)
@@ -470,7 +499,9 @@ try {
   await page.keyboard.press("ArrowLeft")
   await page.getByTestId("background-auto-contrast").check()
   await page.getByTestId("background-blur").focus()
-  for (let step = 0; step < 5; step++) await page.keyboard.press("ArrowRight")
+  for (let step = 0; step < 5; step++) {
+    await page.keyboard.press("ArrowRight")
+  }
   assert.deepEqual(
     await page.evaluate(() => window.backgroundQA.status().controlValue),
     { brightness: 0.95, autoContrast: true, blurPx: 5 },
@@ -504,6 +535,7 @@ try {
       .getByTestId("background-treatment-controls")
       .boundingBox()
     assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= 391)
+
     if (locale === "he") {
       assert.equal(await page.locator("#panel").getAttribute("dir"), "rtl")
       await capture("controls-hebrew-mobile")
@@ -525,6 +557,7 @@ try {
   await new Promise((resolve) => server.close(resolve))
   await new Promise((resolve) => crossServer.close(resolve))
 }
+
 const report = {
   at: new Date().toISOString(),
   status: failure ? "failed" : "passed",
@@ -552,4 +585,7 @@ await writeFile(
   JSON.stringify(report, null, 2) + "\n",
 )
 console.log(JSON.stringify(report, null, 2))
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

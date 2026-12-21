@@ -11,7 +11,7 @@ import {
   removeRosterParticipant,
   replaceRosterParticipants,
 } from "./participants"
-import { projectHostPresence } from "./presence"
+import { ensureRosterPlayer, projectHostPresence } from "./presence"
 import type { RosterEntry, RosterPorts, RosterState } from "./types"
 
 /** Per-game downstream identity state. The game supplies authorized player operations. */
@@ -226,6 +226,15 @@ export class GameRoster implements RosterState {
       participants,
       phoneInviteOnly,
     })
+  }
+
+  /** Keep authoritative roster mutations when no host can receive a projection. */
+  reconcilePresence(): void {
+    this.syncScores()
+
+    for (const player of this.ports.players.getAll()) {
+      ensureRosterPlayer(this, player)
+    }
   }
 
   snapshot(

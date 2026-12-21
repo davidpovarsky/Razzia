@@ -70,8 +70,9 @@ export class BillingCheckout {
       throw new BillingError("notConfigured", 503)
     }
 
-    if (request.quizId && !isEventLicence(plan.id))
+    if (request.quizId && !isEventLicence(plan.id)) {
       throw new BillingError("invalidRequest", 400)
+    }
 
     if (plan.kind === "upgrade") {
       if (!request.gameId) {

@@ -68,34 +68,46 @@ const js = await readFile(path.join(out, "fixture.mjs")),
 const publicRoot = path.join(root, "packages/web/public")
 const server = createServer(async (req, res) => {
   const u = new URL(req.url ?? "/", "http://localhost")
+
   if (u.pathname === "/") {
     res.writeHead(200, { "content-type": "text/html" })
     res.end(
       '<html><head><link rel="stylesheet" href="/fixture.css"></head><body style="margin:0;background:#111"><div id="root" style="width:100vw;height:100vh;position:relative"></div><script type="module" src="/fixture.mjs"></script></body></html>',
     )
+
     return
   }
+
   if (u.pathname === "/fixture.mjs") {
     res.writeHead(200, { "content-type": "text/javascript" })
     res.end(js)
+
     return
   }
+
   if (u.pathname === "/fixture.css") {
     res.writeHead(200, { "content-type": "text/css" })
     res.end(css)
+
     return
   }
+
   if (u.pathname === "/favicon.ico") {
     res.writeHead(204)
     res.end()
+
     return
   }
+
   const f = path.resolve(publicRoot, decodeURIComponent(u.pathname).slice(1))
+
   if (!f.startsWith(publicRoot + path.sep)) {
     res.writeHead(403)
     res.end()
+
     return
   }
+
   try {
     const bytes = await readFile(f)
     res.writeHead(200, {
@@ -116,6 +128,7 @@ const server = createServer(async (req, res) => {
 })
 await new Promise((r) => server.listen(0, "127.0.0.1", r))
 let browser, failure
+
 try {
   browser = await (engine === "webkit" ? webkit : chromium).launch(
     engine === "webkit"
@@ -126,7 +139,9 @@ try {
           args: ["--no-sandbox"],
         },
   )
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 720 },
+  })
   page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
   await page.goto("http://127.0.0.1:" + server.address().port)
   await page.waitForFunction(() => !!window.revealQA)
@@ -141,11 +156,13 @@ try {
     assert.notEqual(s.package, "correct")
     assert(s.badges.every((b) => b.hidden === "true" && b.visible === "hidden"))
     assert(s.labels.every((l) => !String(l).includes("Correct answer")))
-    if (!colorBaseline)
+
+    if (!colorBaseline) {
       assert.equal(
         new Set(s.cardStyles.map((card) => card.borderColor)).size,
         1,
       )
+    }
   }
   await call("load", {
     theme: "family-mixup",
@@ -177,6 +194,7 @@ try {
     locallyAhead,
     authoritativePause,
   })
+
   if (colorBaseline) {
     hidden(authoritativePause)
     assert(
@@ -221,7 +239,9 @@ try {
     checks.push(
       "delayed authoritative pause rewinds percentages, native accent, badges and aria before paint and holds both clocks for 3.2 real seconds",
     )
-    await page.screenshot({ path: path.join(out, "paused-at-server-time.png") })
+    await page.screenshot({
+      path: path.join(out, "paused-at-server-time.png"),
+    })
     await call("patch", {
       livePaused: false,
       resultElapsedMs: 1135,
@@ -307,6 +327,7 @@ try {
   await browser?.close()
   await new Promise((r) => server.close(r))
 }
+
 const sourcePaths = [
   "extensions/src/presentation/package-runtime/reveal-clock.ts",
   "extensions/src/presentation/package-runtime/use-package-reveal.ts",
@@ -354,4 +375,7 @@ console.log(
     failure,
   }),
 )
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

@@ -29,6 +29,7 @@ function fixture(preference: string | null = null) {
     managed,
     now: () => Date.parse("2026-12-04T00:00:00.000Z"),
   })
+
   return { client, storage, fetcher, uuid, token, managed }
 }
 beforeEach(() => vi.useFakeTimers())
@@ -120,8 +121,9 @@ describe("consent boundary", () => {
     const f = fixture("granted")
     await f.client.initialize()
     f.fetcher.mockResolvedValue(new Response(null, { status: 503 }))
-    for (let index = 0; index < 110; index++)
+    for (let index = 0; index < 110; index++) {
       f.client.observe("page.viewed", { pageKey: "landing" })
+    }
     expect(f.uuid).toHaveBeenCalledTimes(100)
     await f.client.flush()
     await f.client.flush()

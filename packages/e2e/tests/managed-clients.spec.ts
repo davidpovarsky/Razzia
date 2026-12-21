@@ -15,21 +15,14 @@ import type {
   ManagedClientListResponse,
 } from "../../common/src/types/managed-clients"
 import hebrew from "../../../extensions/src/site/locales/clients/he.json" with { type: "json" }
+import { loginPackageAccount } from "../utils/package-auth"
+import {
+  expectRuntimeLobby,
+  expectRuntimePlayerWait,
+} from "../utils/package-lobby"
 
 const baseURL = "http://127.0.0.1:3190"
 const managedHeaders = { "X-Tadazz-Session": "managed-client" }
-
-async function login(request: APIRequestContext) {
-  const response = await request.post(`${baseURL}/api/accounts/login`, {
-    data: {
-      email: "package-author@example.invalid",
-      password: "Package-QA-only-password-2026",
-    },
-  })
-  expect(response.ok()).toBe(true)
-
-  return response.json() as Promise<{ token: string; clientId: string }>
-}
 
 async function noHorizontalOverflow(page: Page) {
   expect(
@@ -120,7 +113,7 @@ test("managed client code opens only assigned canonical games with the native cu
   browser,
   browserName,
 }, info) => {
-  const author = await login(page.request)
+  const author = await loginPackageAccount(page.request, browserName)
   await page.addInitScript((token) => {
     if (
       window !== window.top ||
@@ -230,7 +223,10 @@ test("managed client code opens only assigned canonical games with the native cu
   try {
     // An existing owner's credential must remain stored but never be sent by
     // the separate client context, including after logout and back navigation.
-    const existingOwner = await login(clientContext.request)
+    const existingOwner = await loginPackageAccount(
+      clientContext.request,
+      browserName,
+    )
     await clientContext.addInitScript((token) => {
       if (
         window !== window.top ||
@@ -363,11 +359,7 @@ test("managed client code opens only assigned canonical games with the native cu
       "data-show-theme",
       packageGame.themeId,
     )
-    await expect(
-      client
-        .frameLocator("[data-testid=package-runtime-frame]")
-        .locator("main"),
-    ).toHaveAttribute("data-theme-layout", packageGame.style)
+    await expectRuntimeLobby(client, launched.inviteCode)
     const displayPromise = client.waitForEvent("popup")
     const displayMediaRequest = clientContext.waitForEvent("request", {
       predicate: (req) =>
@@ -382,18 +374,11 @@ test("managed client code opens only assigned canonical games with the native cu
     await expect(display).toHaveURL(
       `${baseURL}/display/${launched.gameId}?client=1`,
     )
-    await expect(
-      display.frameLocator("iframe").locator("main"),
-    ).toHaveAttribute("data-theme-layout", packageGame.style)
+    await expectRuntimeLobby(display, launched.inviteCode)
     await expect(display.getByTestId("audience-display")).toHaveAttribute(
       "data-role",
       "spectator",
     )
-    await expect
-      .poll(() =>
-        display.frameLocator("iframe").locator("img").evaluateAll(decoded),
-      )
-      .toBe(true)
     playerContext = await browser.newContext({
       baseURL,
       ignoreHTTPSErrors: true,
@@ -403,6 +388,7 @@ test("managed client code opens only assigned canonical games with the native cu
     await player.goto(`/game?pin=${launched.inviteCode}`)
     await player.getByPlaceholder("Username here").fill("Client Game Player")
     await player.getByRole("button", { name: "Submit", exact: true }).click()
+    await expectRuntimePlayerWait(player, launched.gameId)
     await expect(client.getByTestId("host-connected-counter")).toHaveText(
       "1 / 1",
     )
@@ -412,6 +398,19 @@ test("managed client code opens only assigned canonical games with the native cu
       "true",
       { timeout: 40_000 },
     )
+    await expect(
+      client
+        .frameLocator("[data-testid=package-runtime-frame]")
+        .locator("main"),
+    ).toHaveAttribute("data-theme-layout", packageGame.style)
+    await expect(
+      display.frameLocator("iframe").locator("main"),
+    ).toHaveAttribute("data-theme-layout", packageGame.style)
+    await expect
+      .poll(() =>
+        display.frameLocator("iframe").locator("img").evaluateAll(decoded),
+      )
+      .toBe(true)
     await expect(
       player.frameLocator("iframe").locator(".answers button"),
     ).toHaveCount(5)

@@ -2,6 +2,8 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto"
 import { z } from "zod"
 import { billingPlanSchema, isEventLicence } from "../../../core/billing"
 import type { CheckoutRequest } from "../checkout"
+import { CheckoutRecovery } from "../checkout-recovery"
+import { ReconciliationQueue } from "../reconciliation-queue"
 import type { BillingConfig } from "../config"
 import type { BillingDatabase } from "../database"
 import { BillingError } from "../errors"
@@ -45,6 +47,8 @@ export class CreemBilling {
   readonly client: CreemClient
   private readonly db: BillingDatabase
   private readonly config: BillingConfig
+  private readonly recovery: CheckoutRecovery
+  private readonly reconciliation: ReconciliationQueue
 
   constructor(
     db: BillingDatabase,
@@ -53,6 +57,8 @@ export class CreemBilling {
   ) {
     this.db = db
     this.config = config
+    this.recovery = new CheckoutRecovery(db)
+    this.reconciliation = new ReconciliationQueue(db)
     this.client = new CreemClient(config, request)
     db.sql.exec(`CREATE TABLE IF NOT EXISTS billing_creem_checkouts (
       checkout_id TEXT PRIMARY KEY, intent_id TEXT NOT NULL UNIQUE REFERENCES billing_intents(id),
@@ -82,7 +88,9 @@ export class CreemBilling {
       }
 
       if (!prior.transaction_id) {
-        throw new BillingError("checkoutPending")
+        const recovered = await this.submit(tenantId, id, true)
+
+        return this.status(tenantId, recovered.transactionId)
       }
 
       return this.status(tenantId, prior.transaction_id)
@@ -126,7 +134,7 @@ export class CreemBilling {
       throw new BillingError("configuration", 503)
     }
 
-    // Persist first. An uncertain POST is never repeated as a new checkout.
+    // Freeze the request before POST; retries must retain this purchase identity.
     this.db.transaction(() => {
       if (
         this.db.sql.prepare("SELECT 1 FROM billing_intents WHERE id=?").get(id)
@@ -147,17 +155,63 @@ export class CreemBilling {
           Date.now(),
           request.quizId ?? null,
         )
-    })
-    const checkout = creemCheckoutSchema.parse(
-      await this.client.call("/checkouts", {
+      this.recovery.remember(id, this.recoveryScope(), {
         product_id: price.priceId,
         request_id: id,
         units: 1,
         metadata: { tadazz_intent_id: id },
         success_url: "https://tadazz.com/studio/account",
-      }),
+      })
+    })
+
+    return this.submit(tenantId, id)
+  }
+  private recoveryScope() {
+    return CheckoutRecovery.scope("creem", this.config)
+  }
+  private async submit(tenantId: string, id: string, recovering = false) {
+    const intent = this.db.sql
+      .prepare(
+        "SELECT price_id,plan_json,currency FROM billing_intents WHERE id=? AND tenant_id=?",
+      )
+      .get(id, tenantId) as
+      { price_id: string; plan_json: string; currency: string } | undefined
+
+    if (!intent) {
+      throw new BillingError("notFound", 404)
+    }
+
+    const body = this.recovery.request(id, this.recoveryScope())
+
+    if (recovering) {
+      // A timed-out POST may never have reached Creem. Products are mutable;
+      // verify the original price before a replay can create the checkout.
+      const plan = billingPlanSchema.parse(JSON.parse(intent.plan_json))
+      const price = plan.prices.find(
+        (offer) =>
+          offer.priceId === intent.price_id &&
+          offer.currency === intent.currency,
+      )
+      const product = await this.client.product(intent.price_id)
+
+      if (
+        !price ||
+        !this.client.validMode(product.mode) ||
+        product.id !== price.priceId ||
+        product.price !== price.amountMinor ||
+        product.currency !== price.currency ||
+        product.status !== "active" ||
+        product.billing_type !== "onetime" ||
+        product.pay_what_you_want
+      ) {
+        throw new BillingError("configuration", 503)
+      }
+    }
+
+    const checkout = creemCheckoutSchema.parse(
+      await this.client.call("/checkouts", body),
     )
-    this.validateBinding(checkout, id, price.priceId)
+    this.validateBinding(checkout, id, intent.price_id)
 
     if (!checkout.checkout_url) {
       throw new BillingError("providerUnavailable", 502)
@@ -251,19 +305,27 @@ export class CreemBilling {
     }
   }
   async reconcile(tenantId: string) {
-    const rows = this.db.sql
-      .prepare(
-        `SELECT transaction_id FROM billing_intents WHERE tenant_id=? AND completed=0
-      AND price_id LIKE 'prod_%' AND transaction_id IS NOT NULL ORDER BY created_at DESC LIMIT 20`,
-      )
-      .all(tenantId) as unknown as Array<{ transaction_id: string }>
-    // Sequential provider reads bound the reconciliation request rate.
+    const rows = this.reconciliation.take(tenantId, "creem")
+    // Sequential provider requests bound the reconciliation request rate.
+    let failure: Error | undefined = undefined
+    // oxlint-disable no-await-in-loop -- Sequential bounded provider recovery/status requests.
     for (const row of rows) {
-      // oxlint-disable-next-line no-await-in-loop -- Sequential bounded provider reads.
-      // oxlint-disable-next-line no-await-in-loop -- Sequential bounded provider reads.
-      // oxlint-disable-next-line no-await-in-loop -- Sequential bounded provider reads.
-      // oxlint-disable-next-line no-await-in-loop -- Sequential bounded provider reads.
-      await this.status(tenantId, row.transaction_id)
+      try {
+        const transactionId =
+          row.transaction_id ??
+          (await this.submit(tenantId, row.id, true)).transactionId
+        await this.status(tenantId, transactionId)
+      } catch (error) {
+        failure ??=
+          error instanceof Error
+            ? error
+            : new Error("Billing reconciliation failed", { cause: error })
+      }
+    }
+
+    // oxlint-enable no-await-in-loop
+    if (failure) {
+      throw failure
     }
   }
   private complete(checkout: CreemCheckoutData): boolean {

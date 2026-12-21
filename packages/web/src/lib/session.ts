@@ -29,6 +29,7 @@ const removeStorage = (key: string) =>
 removeStorage("client_id")
 
 let memoryToken: string | null = null
+let sessionRevision = 0
 
 const decodeClaims = (token: string): SessionClaims | null => {
   try {
@@ -55,11 +56,13 @@ export const getToken = (): string | null =>
   memoryToken ?? readStorage(TOKEN_KEY)
 
 export const setToken = (token: string) => {
+  sessionRevision += 1
   memoryToken = token
   writeStorage(TOKEN_KEY, token)
 }
 
 export const clearToken = () => {
+  sessionRevision += 1
   memoryToken = null
   removeStorage(TOKEN_KEY)
 }
@@ -90,25 +93,49 @@ export const getRole = (): SessionRole => {
   return getClaims()?.role ?? SESSION_ROLES.PLAYER
 }
 
-const requestSession = async (token: string | null) => {
-  const response = await fetch("/api/auth/session", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(token ? { token } : {}),
-  })
+const requestSession = async (
+  token: string | null,
+  revision: number,
+): Promise<SessionResponse> => {
+  let session: SessionResponse | null = null
 
-  if (!response.ok) {
-    throw new Error("errors:auth.sessionFailed")
+  try {
+    const response = await fetch("/api/auth/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(token ? { token } : {}),
+    })
+
+    if (!response.ok) {
+      throw new Error("errors:auth.sessionFailed")
+    }
+
+    session = (await response.json()) as SessionResponse
+  } catch (error) {
+    // Explicit login or logout owns the current session even if an older
+    // request subsequently fails. Return that identity to pending callers too.
+    if (revision !== sessionRevision) {
+      return ensureSession()
+    }
+
+    throw error
   }
 
-  const session = (await response.json()) as SessionResponse
+  if (revision !== sessionRevision) {
+    return ensureSession()
+  }
 
   setToken(session.token)
 
   return session
 }
 
-let inFlight: Promise<SessionResponse> | null = null
+interface PendingSession {
+  revision: number
+  promise: Promise<SessionResponse>
+}
+
+let inFlight: PendingSession | null = null
 
 export const ensureSession = (): Promise<SessionResponse> => {
   const token = getToken()
@@ -123,9 +150,18 @@ export const ensureSession = (): Promise<SessionResponse> => {
     })
   }
 
-  inFlight ??= requestSession(token).finally(() => {
-    inFlight = null
-  })
+  if (inFlight?.revision === sessionRevision) {
+    return inFlight.promise
+  }
 
-  return inFlight
+  const revision = sessionRevision
+  const promise = requestSession(token, revision).finally(() => {
+    // A cleared session may have started another request before this settles.
+    if (inFlight?.promise === promise) {
+      inFlight = null
+    }
+  })
+  inFlight = { revision, promise }
+
+  return promise
 }

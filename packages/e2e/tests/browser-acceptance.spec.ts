@@ -11,6 +11,7 @@ import {
   addAnswer,
   questionCard,
   answerInput,
+  expectAdvancedEditor,
   numberSetting,
   openQuizzTab,
   quizzRow,
@@ -19,6 +20,10 @@ import {
   toggleSolution,
 } from "@razzia/e2e/utils/editor"
 import { pngFile } from "@razzia/e2e/utils/media"
+import {
+  openStudioSettings,
+  saveStudioQuiz,
+} from "@razzia/e2e/utils/studio-navigation"
 import {
   endRecordedVote,
   latestState,
@@ -35,6 +40,7 @@ import {
   buildXlsxBuffer,
   SHOW_THEME_AUDIO_EVENTS,
   createDefaultQuizExtras,
+  createDefaultQuizExtrasV2,
   computeCanonicalBaseDigest,
   EXTENSION_EVENTS,
   upgradeLegacyExtrasToV2,
@@ -166,7 +172,7 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     await page.getByTestId("add-team-button").click()
 
     // The single native policy editor updates both V2 defaults and runtime policy.
-    await page.getByTestId("studio-tab-settings").click()
+    await openStudioSettings(page)
     const leaderboardSettings = page.getByTestId("studio-leaderboard-settings")
     await leaderboardSettings.getByRole("combobox").click()
     await page
@@ -178,15 +184,11 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     await page.getByTestId("every-n-input").fill("2")
 
     // Interludes in V2 are authored timeline cards, so edit the active representation.
+    await page.getByTestId("studio-navigation-menu").click()
     await page.getByTestId("studio-tab-questions").click()
-    await page.getByTestId("editor-mode-advanced").click()
-    await page.getByTestId("studio-card-kind-select").click()
-    await page
-      .getByRole("option", {
-        name: t("extensions:timeline.transition"),
-        exact: true,
-      })
-      .click()
+    await expectAdvancedEditor(page)
+    await page.getByTestId("studio-add-kind-select").click()
+    await page.getByTestId("studio-add-kind-transition").click()
     await page.getByTestId("studio-add-card-btn").click()
     await page.getByTestId("scene-title-input").fill("First-question interlude")
 
@@ -208,7 +210,10 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
       revision: number
     }
     const actualQuizId = saveJson.quizId
-    await expect(page).toHaveURL(/\/manager\/config$/u)
+    expect([200, 201]).toContain(saveRes.status())
+    expect(actualQuizId).toBeTruthy()
+    await expect(page).toHaveURL(/\/manager\/quizz$/u)
+    await expect(page.getByTestId("editor-save-status")).toHaveText("Saved")
 
     // 9. VERIFY ACTUAL SERVER DISK PERSISTENCE FOR FIRST-SAVE
     const sidecarPath = join(
@@ -275,11 +280,38 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
       title: "First-question interlude",
     })
 
-    // 10. Reopen the quiz and test QuizzEditorProvider Lifecycle
+    // Existing games autosave through the same revision-checked API. Observe every
+    // confirmed write without changing the browser clock or suppressing autosave.
+    const confirmedWrites: Array<
+      Promise<{ status: number; revision: number }>
+    > = []
+    page.on("response", (response) => {
+      if (
+        response.request().method() === "PUT" &&
+        new URL(response.url()).pathname ===
+          `/api/extensions/quizzes/${actualQuizId}`
+      ) {
+        confirmedWrites.push(
+          response.json().then((body: { revision: number }) => ({
+            status: response.status(),
+            revision: body.revision,
+          })),
+        )
+      }
+    })
+
+    // 10. Reopen through the real composite GET and verify persisted editor state.
     await openQuizzTab(page)
+    const reopenResponse = page.waitForResponse(
+      (response) =>
+        response.request().method() === "GET" &&
+        new URL(response.url()).pathname ===
+          `/api/extensions/quizzes/${actualQuizId}`,
+    )
     await quizzRow(page, subject)
       .getByRole("button", { name: t("manager:quizz.edit") })
       .click()
+    expect((await reopenResponse).status()).toBe(200)
     await expect(page).toHaveURL(
       new RegExp(`/manager/quizz/${actualQuizId}$`, "u"),
     )
@@ -292,10 +324,8 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     )
 
     // 11. Add Question 2
-    await page.getByTestId("studio-card-kind-select").click()
-    await page
-      .getByRole("option", { name: t("extensions:timeline.quiz"), exact: true })
-      .click()
+    await page.getByTestId("studio-add-kind-select").click()
+    await page.getByTestId("studio-add-kind-quiz").click()
     await page.getByTestId("studio-add-card-btn").click()
     await page
       .getByPlaceholder(t("quizz:question.placeholder"))
@@ -348,21 +378,23 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     await confirmDeleteBtn.click()
 
     // 14. Save the modified quiz
-    const savePromise2 = page.waitForResponse(
-      (res) =>
-        res.request().method() === "PUT" &&
-        res.url().includes(`/api/extensions/quizzes/${actualQuizId}`) &&
-        res.status() === 200,
-    )
-    await saveBtn.click()
-    await savePromise2
-    await expect(page).toHaveURL(/\/manager\/config$/u)
+    await saveStudioQuiz(page, actualQuizId)
+    await expect(page.getByTestId("editor-save-status")).toHaveText("Saved")
 
     // 15. Verify disk persistence after lifecycle operations
     const sidecarData2 = JSON.parse(
       fs.readFileSync(sidecarPath, "utf-8"),
     ) as typeof sidecarData
-    expect(sidecarData2.revision).toBe(2)
+    const writes = await Promise.all(confirmedWrites)
+    expect(writes.length).toBeGreaterThan(0)
+    expect(writes.map((write) => write.status)).toEqual(writes.map(() => 200))
+    expect(writes.map((write) => write.revision)).toEqual(
+      writes.map((_, index) => (sidecarData.revision ?? 0) + index + 1),
+    )
+    expect(sidecarData2.revision).toBe(writes.at(-1)?.revision)
+    expect(sidecarData2.revision).toBe(
+      (sidecarData.revision ?? 0) + writes.length,
+    )
     expect(sidecarData2.questionIds).toHaveLength(2)
 
     const [finalQ0, finalQ1] = sidecarData2.questionIds
@@ -429,6 +461,9 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
       "utf-8",
     )
 
+    // Complete shared authentication before installing the editor-only read gate.
+    await openQuizzTab(page)
+
     // Hold the real composite read before opening the editor. The current Studio
     // locks editing until identities and extras are ready, preventing this race.
     let releaseSidecar: () => void = () => undefined
@@ -447,14 +482,15 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
         res.request().method() === "GET" &&
         new URL(res.url()).pathname === `/api/extensions/quizzes/${quizzId}`,
     )
-    await openQuizzTab(page)
-    await quizzRow(page, subject)
-      .getByRole("button", { name: t("manager:quizz.edit") })
-      .click()
-    await expect(page).toHaveURL(new RegExp(`/manager/quizz/${quizzId}$`, "u"))
     const questionInput = page.getByPlaceholder(t("quizz:question.placeholder"))
 
     try {
+      await quizzRow(page, subject)
+        .getByRole("button", { name: t("manager:quizz.edit") })
+        .click()
+      await expect(page).toHaveURL(
+        new RegExp(`/manager/quizz/${quizzId}$`, "u"),
+      )
       await expect(page.getByTestId("studio-load-state")).toBeVisible()
       await expect(questionInput).toHaveCount(0)
       await expect(page.getByTestId("editor-save-btn")).toBeDisabled()
@@ -482,15 +518,8 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     )
 
     // The same composite save must persist both the real edit and its association.
-    const savePromise = page.waitForResponse(
-      (res) =>
-        res.request().method() === "PUT" &&
-        new URL(res.url()).pathname === `/api/extensions/quizzes/${quizzId}` &&
-        res.status() === 200,
-    )
-    await page.getByTestId("editor-save-btn").click()
-    await savePromise
-    await expect(page).toHaveURL(/\/manager\/config$/u)
+    await saveStudioQuiz(page, quizzId)
+    await expect(page.getByTestId("editor-save-status")).toHaveText("Saved")
     const savedBase = JSON.parse(
       fs.readFileSync(join(CONFIG_PATH, "quizz", `${quizzId}.json`), "utf-8"),
     ) as { questions: Array<{ question: string }> }
@@ -507,6 +536,23 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     expect(savedExtras.perQuestion[qIds[0]]?.answerVisuals?.[0]?.alt).toBe(
       "Sidecar Photo",
     )
+
+    const reloadResponse = page.waitForResponse(
+      (response) =>
+        response.request().method() === "GET" &&
+        new URL(response.url()).pathname ===
+          `/api/extensions/quizzes/${quizzId}`,
+    )
+    await page.reload()
+    expect((await reloadResponse).status()).toBe(200)
+    await expect(questionInput).toHaveValue(
+      "Question Edited After Sidecar Resolved",
+    )
+    await expect(altInput0).toHaveValue("Sidecar Photo")
+    await expect(page.getByTestId("answer-image-preview-0")).toHaveAttribute(
+      "src",
+      imageUrl,
+    )
   })
 
   test("Scenario 3: HTTP 409 Conflict Handling with Two Real Editing Sessions (Cancel, Reload, and Confirmed Force Overwrite)", async ({
@@ -516,7 +562,8 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     const subject = `Conflict 409 Quiz ${Date.now()}`
     const quizzId = subject.toLowerCase().replace(/\W+/gu, "-")
 
-    // 1. Seed quiz with sidecar extras (revision 1)
+    // 1. Seed the current V2 schema at revision 1. Legacy upgrade is covered by
+    // Scenario 5; an upgrade autosave must not consume this conflict baseline.
     seedQuizz(subject, {
       questions: [
         {
@@ -533,11 +580,12 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     const sidecarDir = join(CONFIG_PATH, "extensions", "quizzes")
     fs.mkdirSync(sidecarDir, { recursive: true })
     const qIds = [crypto.randomUUID()]
-    const extras = createDefaultQuizExtras(
+    const extras = createDefaultQuizExtrasV2(
       quizzId,
       qIds,
       computeCanonicalBaseDigest(seededQuizz(subject)),
     )
+    extras.defaults.leaderboardPolicy = "everyN"
     extras.leaderboard = { mode: "everyN", everyN: 1 }
     fs.writeFileSync(
       join(sidecarDir, `${quizzId}.json`),
@@ -545,39 +593,45 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
       "utf-8",
     )
 
-    // 2. Open Session 1 and Session 2 on the same quiz
-    await openQuizzTab(session1)
-    await quizzRow(session1, subject)
-      .getByRole("button", { name: t("manager:quizz.edit") })
-      .click()
-    await expect(session1).toHaveURL(
-      new RegExp(`/manager/quizz/${quizzId}$`, "u"),
-    )
-
+    // 2. Both independent editing sessions must read the same current baseline.
+    const openInitialSession = async (session: Page) => {
+      await openQuizzTab(session)
+      const [loaded] = await Promise.all([
+        session.waitForResponse(
+          (response) =>
+            response.request().method() === "GET" &&
+            new URL(response.url()).pathname ===
+              `/api/extensions/quizzes/${quizzId}`,
+        ),
+        quizzRow(session, subject)
+          .getByRole("button", { name: t("manager:quizz.edit") })
+          .click(),
+      ])
+      expect(loaded.status()).toBe(200)
+      expect(
+        ((await loaded.json()) as { extras: unknown }).extras,
+      ).toMatchObject({
+        schemaVersion: 2,
+        revision: 1,
+        defaults: { leaderboardPolicy: "everyN" },
+        leaderboard: { mode: "everyN", everyN: 1 },
+      })
+      await expect(session).toHaveURL(
+        new RegExp(`/manager/quizz/${quizzId}$`, "u"),
+      )
+    }
+    await openInitialSession(session1)
     const session2 = await newPage()
-    await openQuizzTab(session2)
-    await quizzRow(session2, subject)
-      .getByRole("button", { name: t("manager:quizz.edit") })
-      .click()
-    await expect(session2).toHaveURL(
-      new RegExp(`/manager/quizz/${quizzId}$`, "u"),
-    )
+    await openInitialSession(session2)
 
     // 3. Session 1 modifies Leaderboard everyN to 5 and saves (revision becomes 2)
-    await session1.getByTestId("studio-tab-settings").click()
+    await openStudioSettings(session1)
     const everyN1 = session1.locator('[data-testid="every-n-input"]')
     await expect(everyN1).toBeVisible()
     await everyN1.fill("5")
 
-    const savePromise1 = session1.waitForResponse(
-      (res) =>
-        res.request().method() === "PUT" &&
-        new URL(res.url()).pathname === `/api/extensions/quizzes/${quizzId}` &&
-        res.status() === 200,
-    )
-    await session1.getByRole("button", { name: t("common:save") }).click()
-    await savePromise1
-    await expect(session1).toHaveURL(/\/manager\/config$/u)
+    await saveStudioQuiz(session1, quizzId)
+    await expect(session1.getByTestId("editor-save-status")).toHaveText("Saved")
 
     // Verify disk revision advanced to 2
     const diskSidecar1 = JSON.parse(
@@ -587,7 +641,7 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     expect(diskSidecar1.leaderboard?.everyN).toBe(5)
 
     // 4. Session 2 (has expectedRevision 1) modifies everyN to 3 and tries to save -> 409 Conflict
-    await session2.getByTestId("studio-tab-settings").click()
+    await openStudioSettings(session2)
     const everyN2 = session2.locator('[data-testid="every-n-input"]')
     await expect(everyN2).toBeVisible()
     await everyN2.fill("3")
@@ -622,7 +676,16 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     await expect(conflictModal).toBeVisible()
     const reloadBtn = session2.locator('[data-testid="conflict-reload-button"]')
     await expect(reloadBtn).toBeVisible()
-    await reloadBtn.click()
+    const [reloaded] = await Promise.all([
+      session2.waitForResponse(
+        (response) =>
+          response.request().method() === "GET" &&
+          new URL(response.url()).pathname ===
+            `/api/extensions/quizzes/${quizzId}`,
+      ),
+      reloadBtn.click(),
+    ])
+    expect(reloaded.status()).toBe(200)
     await expect(conflictModal).toBeHidden()
     // Verify latest server value (5) reloaded into form
     await expect(everyN2).toHaveValue("5")
@@ -633,17 +696,10 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     await quizzRow(session1, subject)
       .getByRole("button", { name: t("manager:quizz.edit") })
       .click()
-    await session1.getByTestId("studio-tab-settings").click()
+    await openStudioSettings(session1)
     await session1.locator('[data-testid="every-n-input"]').fill("9")
-    const savePromise3 = session1.waitForResponse(
-      (res) =>
-        res.request().method() === "PUT" &&
-        new URL(res.url()).pathname === `/api/extensions/quizzes/${quizzId}` &&
-        res.status() === 200,
-    )
-    await session1.getByRole("button", { name: t("common:save") }).click()
-    await savePromise3
-    await expect(session1).toHaveURL(/\/manager\/config$/u)
+    await saveStudioQuiz(session1, quizzId)
+    await expect(session1.getByTestId("editor-save-status")).toHaveText("Saved")
 
     // Now Session 2 edits everyN to 7 (has expectedRevision 2, server is 3)
     await everyN2.fill("7")
@@ -666,12 +722,15 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     // Confirm Force Overwrite -> Saves with expectedRevision: null
     const overwritePromise = session2.waitForResponse(
       (res) =>
-        res.url().includes(`/api/extensions/quizzes/${quizzId}`) &&
-        res.status() === 200,
+        res.request().method() === "PUT" &&
+        new URL(res.url()).pathname === `/api/extensions/quizzes/${quizzId}`,
     )
     await confirmOverwriteBtn.click()
-    await overwritePromise
-    await expect(session2).toHaveURL(/\/manager\/config$/u)
+    expect((await overwritePromise).status()).toBe(200)
+    await expect(session2).toHaveURL(
+      new RegExp(`/manager/quizz/${quizzId}$`, "u"),
+    )
+    await expect(session2.getByTestId("editor-save-status")).toHaveText("Saved")
 
     // Verify disk has overwritten value with incremented revision
     const diskSidecarFinal = JSON.parse(
@@ -981,19 +1040,43 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
       )
 
       const locData = EXTENSION_LOCALES[loc]
-      await expect(page.getByTestId("studio-tab-questions")).toHaveText(
-        locData.studio.tabs.questions,
-      )
+      const siteLocale = JSON.parse(
+        fs.readFileSync(
+          join(
+            import.meta.dirname,
+            "../../../extensions/src/site/locales",
+            `${loc}.json`,
+          ),
+          "utf-8",
+        ),
+      ) as Record<string, string>
+      expect(siteLocale["Game settings"]).toBeTruthy()
       await expect(page.getByTestId("studio-tab-participants")).toHaveText(
         locData.studio.tabs.participants,
       )
-      await expect(page.getByTestId("studio-tab-settings")).toHaveText(
-        locData.studio.tabs.settings,
+      await page.getByTestId("studio-navigation-menu").click()
+      await expect(page.getByTestId("studio-tab-questions")).toHaveText(
+        locData.studio.tabs.questions,
       )
+      await expect(page.getByTestId("studio-tab-settings")).toHaveText(
+        siteLocale["Game settings"],
+      )
+      await page.keyboard.press("Escape")
+      await expect(page.getByTestId("studio-tab-questions")).toHaveCount(0)
       const visuals = page.getByTestId("answer-display-mode-0")
-      await expect(visuals).toContainText(locData.visuals.displayText)
-      await expect(visuals).toContainText(locData.visuals.displayImage)
-      await expect(visuals).toContainText(locData.visuals.displayBoth)
+      const expectedModes =
+        loc === "en"
+          ? ["Text", "Image", "Both"]
+          : [
+              locData.visuals.displayText,
+              locData.visuals.displayImage,
+              locData.visuals.displayBoth,
+            ]
+      await expect(visuals.getByRole("radio")).toHaveText(expectedModes)
+      await expect(visuals.getByTestId("answer-mode-0-text")).toHaveAttribute(
+        "data-state",
+        "on",
+      )
 
       await page.getByTestId("studio-tab-participants").click()
       await expect(page.getByTestId("panel-teams")).toBeVisible()
@@ -1002,7 +1085,7 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
       )
       await expect(page.getByTestId("panel-roster")).toBeVisible()
 
-      await page.getByTestId("studio-tab-settings").click()
+      await openStudioSettings(page)
       const nativeAudio = page
         .getByTestId("show-theme-settings")
         .locator("details")
@@ -1407,14 +1490,10 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     await toggleSolution(manager, 0)
 
     // Keep the real finite question timer open for the live roster operations.
-    await manager.getByTestId("editor-mode-advanced").click()
-    await manager.getByTestId("editor-panel-toggle-settings").click()
-    await expect(manager.getByTestId("editor-panel-settings")).toBeVisible()
+    await expectAdvancedEditor(manager)
     await numberSetting(manager, t("quizz:question.config.answerTime")).fill(
       "600",
     )
-    await manager.getByTestId("editor-panel-close-settings").click()
-    await expect(manager.getByTestId("editor-panel-settings")).toBeHidden()
 
     // The existing native Participants page owns the same roster controls.
     await manager.getByTestId("studio-tab-participants").click()
@@ -1507,8 +1586,10 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
         (res.status() === 200 || res.status() === 201),
     )
     await manager.getByRole("button", { name: t("common:save") }).click()
-    await savePromise
-    await expect(manager).toHaveURL(/\/manager\/config$/u)
+    expect([200, 201]).toContain((await savePromise).status())
+    await expect(manager).toHaveURL(/\/manager\/quizz$/u)
+    await expect(manager.getByTestId("editor-save-status")).toHaveText("Saved")
+    expect(readQuizz(subject)?.questions[0].time).toBe(600)
 
     // 2. Start a live game from this quiz
     const pin = await createGame(manager, subject)

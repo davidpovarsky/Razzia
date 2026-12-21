@@ -287,6 +287,7 @@ const HostPlayersModal = ({ open, onOpenChange }: Props) => {
 
     if (duplicatePhoneOwner) {
       setFormError(DUPLICATE_PHONE)
+
       return
     }
 
@@ -313,9 +314,11 @@ const HostPlayersModal = ({ open, onOpenChange }: Props) => {
       ) {
         setFormError(DUPLICATE_PHONE)
         // Another host may have registered this number since our snapshot.
+
         try {
           const { presence } = await fetchGameRoster(gameId)
           const current = useManagerStore.getState()
+
           if (
             current.gameId === gameId &&
             (!current.hostPresence ||

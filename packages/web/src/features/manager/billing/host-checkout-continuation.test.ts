@@ -9,6 +9,7 @@ import {
 } from "./host-checkout-continuation"
 const memory = () => {
   const map = new Map<string, string>()
+
   return {
     getItem: (key: string) => map.get(key) ?? null,
     setItem: (key: string, value: string) => {

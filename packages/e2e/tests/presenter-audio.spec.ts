@@ -1,3 +1,4 @@
+import { getLegacyManagerToken } from "../utils/seed-legacy-manager"
 import { expect, test } from "@playwright/test"
 import {
   computeCanonicalBaseDigest,
@@ -85,10 +86,7 @@ test("real presenter media: rejected autoplay unlocks, opening hands off once, p
       startOffsetSeconds: 0,
     },
   }
-  const login = await request.post("/api/auth/manager", {
-    data: { password: "e2e-password" },
-  })
-  const { token } = (await login.json()) as { token: string }
+  const token = await getLegacyManagerToken(request)
   const saved = await request.post("/api/extensions/quizzes", {
     headers: { Authorization: `Bearer ${token}` },
     data: { quizz, extras },

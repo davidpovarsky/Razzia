@@ -51,11 +51,13 @@ const HTTP_ERROR_KEYS: Partial<Record<number, string>> = {
 app.onError((error, c) => {
   if (error instanceof ReleaseDrainingError) {
     c.header("Retry-After", "60")
+
     return c.json(
       { error: "errors:api.serverError", reason: "release_draining" },
       503,
     )
   }
+
   if (error instanceof ManagedClientFailure) {
     if (error.details?.retryAfterSeconds) {
       c.header("Retry-After", String(error.details.retryAfterSeconds))

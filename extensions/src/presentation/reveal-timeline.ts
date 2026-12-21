@@ -1,6 +1,9 @@
-/** Platform-owned reveal phases; no theme can shorten these milestones. */
-export const RESULT_PERCENTAGE_MS = 3000
-export const RESULT_CORRECT_EMPHASIS_MS = 2000
+import { RESULT_PERCENTAGE_MS } from "../core/result-reveal-timing"
+
+export {
+  RESULT_PERCENTAGE_MS,
+  RESULT_CORRECT_EMPHASIS_MS,
+} from "../core/result-reveal-timing"
 
 export const resultPercentageProgress = (elapsedMs: number): number =>
   Math.max(0, Math.min(1, elapsedMs / RESULT_PERCENTAGE_MS))

@@ -89,7 +89,7 @@ export function useCompositeQuizzSave() {
   })
 
   const handleExit = () => {
-    navigate({ href: "/studio/games" })
+    navigate({ to: "/manager/config" })
   }
 
   const onError = (error: Error) => {

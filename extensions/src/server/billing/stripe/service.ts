@@ -2,6 +2,8 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto"
 import { z } from "zod"
 import { billingPlanSchema, isEventLicence } from "../../../core/billing"
 import type { CheckoutRequest } from "../checkout"
+import { CheckoutRecovery } from "../checkout-recovery"
+import { ReconciliationQueue } from "../reconciliation-queue"
 import type { BillingDatabase } from "../database"
 import { BillingError } from "../errors"
 import type { IntentRow } from "../paddle/transactions"
@@ -50,6 +52,8 @@ export class StripeBilling {
   private draining = false
   private readonly db: BillingDatabase
   readonly config: StripeBillingConfig
+  private readonly recovery: CheckoutRecovery
+  private readonly reconciliation: ReconciliationQueue
 
   constructor(
     db: BillingDatabase,
@@ -58,6 +62,8 @@ export class StripeBilling {
   ) {
     this.db = db
     this.config = config
+    this.recovery = new CheckoutRecovery(db)
+    this.reconciliation = new ReconciliationQueue(db)
     this.client = new StripeBillingClient(config, request)
     db.sql.exec(`CREATE TABLE IF NOT EXISTS billing_stripe_sessions (
       session_id TEXT PRIMARY KEY, intent_id TEXT UNIQUE NOT NULL REFERENCES billing_intents(id),
@@ -131,7 +137,9 @@ export class StripeBilling {
       }
 
       if (!prior.transaction_id) {
-        throw new BillingError("checkoutPending")
+        const recovered = await this.submit(tenantId, id)
+
+        return this.status(tenantId, recovered.transactionId)
       }
 
       return this.status(tenantId, prior.transaction_id)
@@ -235,30 +243,43 @@ export class StripeBilling {
           "INSERT INTO billing_stripe_intents(intent_id,product_id,automatic_tax) VALUES (?,?,?)",
         )
         .run(id, product.id, automaticTax ? 1 : 0)
+      this.recovery.remember(id, this.recoveryScope(), {
+        mode: "payment",
+        currency: "gbp",
+        line_items: [{ price: offer.priceId, quantity: 1 }],
+        client_reference_id: id,
+        metadata: { tadazz_intent_id: id },
+        payment_intent_data: { metadata: { tadazz_intent_id: id } },
+        automatic_tax: { enabled: automaticTax },
+        adaptive_pricing: { enabled: false },
+        billing_address_collection: "required",
+        allow_promotion_codes: false,
+        success_url:
+          "https://tadazz.com/studio/account?checkout_id={CHECKOUT_SESSION_ID}",
+        cancel_url: "https://tadazz.com/studio/account?billing_cancelled=1",
+        expand: ["line_items"],
+      })
     })
-    // Persist first; uncertain network responses cannot create a second purchase.
+
+    return this.submit(tenantId, id)
+  }
+  private recoveryScope() {
+    return CheckoutRecovery.scope("stripe", this.config)
+  }
+  private async submit(tenantId: string, id: string) {
+    // The exact original request and key survive a process restart/catalog edit.
     const session = stripeSessionSchema.parse(
       await this.client.call(
         "/checkout/sessions",
-        {
-          mode: "payment",
-          currency: "gbp",
-          line_items: [{ price: offer.priceId, quantity: 1 }],
-          client_reference_id: id,
-          metadata: { tadazz_intent_id: id },
-          payment_intent_data: { metadata: { tadazz_intent_id: id } },
-          automatic_tax: { enabled: automaticTax },
-          adaptive_pricing: { enabled: false },
-          billing_address_collection: "required",
-          allow_promotion_codes: false,
-          success_url:
-            "https://tadazz.com/studio/account?checkout_id={CHECKOUT_SESSION_ID}",
-          cancel_url: "https://tadazz.com/studio/account?billing_cancelled=1",
-          expand: ["line_items"],
-        },
+        this.recovery.request(id, this.recoveryScope()),
         `tadazz-stripe-${id}`,
       ),
     )
+
+    if (session.client_reference_id !== id) {
+      throw new BillingError("invalidEvent", 400)
+    }
+
     this.validate(session)
 
     if (!session.url) {
@@ -822,16 +843,27 @@ export class StripeBilling {
     }
   }
   async reconcile(tenantId: string) {
-    const rows = this.db.sql
-      .prepare(
-        `SELECT s.session_id FROM billing_stripe_sessions s JOIN billing_intents i ON i.id=s.intent_id WHERE i.tenant_id=? AND i.completed=0 ORDER BY i.created_at DESC LIMIT 20`,
-      )
-      .all(tenantId) as unknown as Array<{ session_id: string }>
+    const rows = this.reconciliation.take(tenantId, "stripe")
+    let failure: Error | undefined = undefined
+    // oxlint-disable no-await-in-loop -- Sequential bounded provider recovery/status requests.
     for (const row of rows) {
-      // Bound sequential reads avoid a per-tenant burst against the provider.
-      // eslint-disable-next-line no-await-in-loop
-      await this.status(tenantId, row.session_id)
+      try {
+        const transactionId =
+          row.transaction_id ??
+          (await this.submit(tenantId, row.id)).transactionId
+        await this.status(tenantId, transactionId)
+      } catch (error) {
+        failure ??=
+          error instanceof Error
+            ? error
+            : new Error("Billing reconciliation failed", { cause: error })
+      }
     }
+    // oxlint-enable no-await-in-loop
     await this.drain()
+
+    if (failure) {
+      throw failure
+    }
   }
 }
