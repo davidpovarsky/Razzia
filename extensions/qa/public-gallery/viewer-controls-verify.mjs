@@ -160,7 +160,8 @@ export async function verifyViewerGeometry(
     ":is(.game-viewer-header, .game-viewer-controls) [data-presentation-action]",
   )
   for (const button of await buttons.all()) {
-    await expect(button).toHaveCSS("border-radius", "8px")
+    // The viewer uses the platform round token, independent of the host toolbar.
+    await expect(button).toHaveCSS("border-radius", "999px")
   }
   const measure = () =>
     dialog.evaluate((node) => {

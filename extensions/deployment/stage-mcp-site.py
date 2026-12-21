@@ -29,8 +29,8 @@ EVIDENCE_ROOT = Path("/home/ubuntu/tadazz-phase2-20261116/evidence")
 ORIGIN = "https://tadazz.com"
 # Initial consent advertises the ordered tool-scope union (server/http.ts).
 MCP_SCOPES = (
-    "tadazz.catalog.read", "tadazz.drafts.write", "tadazz.drafts.read",
-    "tadazz.library.write", "tadazz.exports.read",
+    "tadazz.catalog.read", "tadazz.drafts.read", "tadazz.library.write",
+    "tadazz.drafts.write", "tadazz.exports.read",
 )
 MCP_CHALLENGE = ('Bearer resource_metadata="' + ORIGIN +
                  '/.well-known/oauth-protected-resource", scope="' + " ".join(MCP_SCOPES) + '"')
@@ -40,6 +40,7 @@ HASH = re.compile(r"[a-f0-9]{64}")
 PUBLIC_CATALOGUE_IDS = (
     "great-guessoff", "story", "family-mixup", "perfect-pair", "birthday-spotlight",
     "through-the-years", "the-big-12", "classroom", "number-quest", "time-travellers", "around-the-world",
+    "royal-quiz", "mystery-noir",
 )
 NATIVE_APPLICATION_RENDERERS = ("tadazz-classic-stage", "razzia-native-stage", "tadazz-original-stage")
 ORIGINAL_THEME_IDS = (
@@ -47,7 +48,7 @@ ORIGINAL_THEME_IDS = (
     "crystal-future", "carnival-pop", "sports-arena", "mystery-noir",
 )
 ORIGINAL_QA_FILES = {"extensions/qa/original-themes/" + name for name in
-                     ("account-verify.mjs", "browser-verify.mjs", "audio-observer.mjs", "contract.mjs", "linux-browser-verify.py")}
+                     ("account-verify.mjs", "browser-verify.mjs", "audio-observer.mjs", "contract.mjs", "legacy-catalogue.mjs", "prepare-legacy-overlay.mjs", "linux-browser-verify.py")}
 MAX_FILE = 64 * 1024 * 1024
 MAX_TREE = 512 * 1024 * 1024
 FULL_SHOW_CHECKS = (
@@ -500,6 +501,16 @@ def original_theme_checks():
     return {name: {"name": name, "passed": True, **detail} for name, detail in checks.items()}
 
 
+HISTORICAL_INPUTS = {'revision': 'f151c26a646ee811f15380b39f9d27ed0b0fb454',
+ 'files': {'extensions/src/core/show-library/public-demo-catalogue.ts': 'deb5ddc1f24832c2219bea8ee1eca28f567c42686b7428b87b6fcd804971e258',
+           'extensions/src/site/web/marketing/Catalogue.tsx': 'd4612465f8f4cbb00553a2f245c0b4e3e2e1479eefb1047fb68382216f80c7d0',
+           'extensions/src/site/web/marketing/ReadyMadeGames.tsx': 'b0ad60a3cc93188281eb21661e89b4b6a2e59500f4b9000987e70e89c6ca3766',
+           'packages/web/src/features/quizz/components/studio/installed-theme-catalog.tsx': '791a66a44c85a976c23b34632f09b532fcd5c435d69326b983f34625dd889a3d'},
+ 'deployable': False,
+ 'count': 18,
+ 'questions': 125}
+
+
 def verify_originals(receipt, revision, source_run, manifest, artifacts):
     need(isinstance(receipt, dict) and receipt.get("format") == "tadazz-original-themes-acceptance" and
          type(receipt.get("version")) is int and receipt["version"] == 1 and
@@ -522,6 +533,11 @@ def verify_originals(receipt, revision, source_run, manifest, artifacts):
     need(set(artifacts) == {"web", "widget", "application", "backend"} and all(artifacts.values()) and
          receipt.get("builtArtifactsBefore") == artifacts and receipt.get("builtArtifactsAfter") == artifacts,
          "ORIGINALS_BUILT_ARTIFACT_MISMATCH")
+    need(receipt.get("historicalInputs") == {**HISTORICAL_INPUTS, "candidate": revision} and
+         receipt.get("historicalWebReadOnly") is True and
+         isinstance(receipt.get("historicalWebSha256"), str) and HASH.fullmatch(receipt["historicalWebSha256"]) and
+         receipt["historicalWebSha256"] != canonical_digest(artifacts["web"]),
+         "ORIGINALS_FIXTURE_MISMATCH")
     inner = receipt.get("browserReceipt")
     need(isinstance(inner, dict) and inner.get("passed") is True and inner.get("platform") == "linux" and
          inner.get("sourceSha") == revision and inner.get("isolatedNativeHost") is True and
@@ -539,7 +555,7 @@ def verify_originals(receipt, revision, source_run, manifest, artifacts):
             "sourceSha": revision, "sourceRun": source_run, "run": receipt["run"],
             "familyIds": list(ORIGINAL_THEME_IDS), "requiredChecks": sorted(expected),
             "sourceManifestSha256": receipt["sourceManifestSha256"], "qaSourceSha256": receipt["qaSourceSha256"],
-            "builtArtifactsSha256": canonical_digest(artifacts)}
+            "historicalWebSha256": receipt["historicalWebSha256"], "builtArtifactsSha256": canonical_digest(artifacts)}
 
 
 def verify_fullshow(receipt, revision, manifest_pin, widget):
@@ -1652,7 +1668,8 @@ def self_test_public_preview_gate():
             rejected.append("public-preview-missing-" + field)
         else:
             raise AssertionError("Incomplete public preview proof accepted")
-    for ids in ([], list(PUBLIC_CATALOGUE_IDS[:10]), list(PUBLIC_CATALOGUE_IDS[:-1]),
+    for ids in ([], list(PUBLIC_CATALOGUE_IDS[:10]),
+                list(PUBLIC_CATALOGUE_IDS[:11]), list(PUBLIC_CATALOGUE_IDS[:-1]),
                 list(reversed(PUBLIC_CATALOGUE_IDS)),
                 [*PUBLIC_CATALOGUE_IDS[:-1], PUBLIC_CATALOGUE_IDS[0]],
                 [*PUBLIC_CATALOGUE_IDS[:-1], "unreviewed-example"],
@@ -1686,6 +1703,8 @@ def self_test_originals_gate():
                "browserReceipt": {"passed": True, "platform": "linux", "sourceSha": revision,
                                   "isolatedNativeHost": True, "customerMountUsed": False,
                                   "realEmailSent": False, "manualListeningPerformed": False, "results": results}}
+    receipt.update(historicalInputs={**HISTORICAL_INPUTS, "candidate": revision},
+                   historicalWebSha256="a"*64, historicalWebReadOnly=True)
     proof = verify_originals(receipt, revision, source_run, source, artifacts)
     need(len(proof["requiredChecks"]) == 23 and len(proof["familyIds"]) == 8, "SELFTEST_ORIGINALS_INVENTORY")
     native_index = next(index for index, item in enumerate(results) if item["name"] ==
@@ -1699,6 +1718,9 @@ def self_test_originals_gate():
         ("oom", ("oomKilled",), True, "ORIGINALS_LINUX_GATE_MISSING"),
         ("network", ("network",), "bridge", "ORIGINALS_LINUX_GATE_MISSING"),
         ("customer-data", ("customerMountUsed",), True, "RECEIPT_ISOLATION_MISSING"),
+        ("published-fixture", ("historicalInputs", "deployable"), True, "ORIGINALS_FIXTURE_MISMATCH"),
+        ("mutable-fixture", ("historicalWebReadOnly",), False, "ORIGINALS_FIXTURE_MISMATCH"),
+        ("release-reused", ("historicalWebSha256",), canonical_digest(artifacts["web"]), "ORIGINALS_FIXTURE_MISMATCH"),
         ("qa-overlay", ("runtimeQaSourceEqualsCandidate",), False, "ORIGINALS_INPUT_CHANGED"),
         ("source-manifest", ("sourceManifestSha256",), "d" * 64, "ORIGINALS_SOURCE_PIN_MISMATCH"),
         ("controller-pin", ("qaSourceSha256", "extensions/qa/original-themes/linux-browser-verify.py"), "d" * 64, "ORIGINALS_SOURCE_PIN_MISMATCH"),

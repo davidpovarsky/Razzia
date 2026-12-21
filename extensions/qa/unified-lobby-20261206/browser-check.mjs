@@ -55,18 +55,20 @@ try {
       errors.push(`Font HTTP ${response.status()}`)
     }
   })
-  await page.route("**/*", (route) =>
-    new Promise((resolve) => {
-      const url = new URL(route.request().url())
+  await page.route(
+    "**/*",
+    (route) =>
+      new Promise((resolve) => {
+        const url = new URL(route.request().url())
 
-      if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") {
-        resolve(route.abort())
+        if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") {
+          resolve(route.abort())
 
-        return
-      }
+          return
+        }
 
-      resolve(route.continue())
-    }),
+        resolve(route.continue())
+      }),
   )
   await page.goto(
     `http://127.0.0.1:${

@@ -19,7 +19,7 @@ from ci_native_auth import (
 from quality_native_auth_ci import regular_file, require
 from quality_public_preview_ci import (
     ENGINES, IDS, ORIGIN, ORIGINAL_RUNNER_SHA256, RUNNER, SCHEMA,
-    build_inventory, candidate_bytes, source_hashes, verify_all,
+    build_inventory, candidate_bytes, load_json, result_directory, source_hashes, verify_all,
 )
 
 REPOSITORY = Path(__file__).resolve().parents[2]
@@ -405,6 +405,42 @@ def main():
     save(evidence / "run.json", run, replace=True)
     if run["exit"] == 0 and qualification is not None:
         save(evidence / "qualification.json", qualification)
+    if run["exit"] != 0:
+        # Fixed labels only. Keep raw errors, paths and browser evidence private.
+        labels = {
+            "Original native preview build failed": "PREVIEW_BUILD",
+            "Original native preview custody failed": "PREVIEW_CUSTODY",
+            "Original public site build failed": "SITE_BUILD",
+            "Original public browser group incomplete": "BROWSER_GROUP",
+            "Original browser group recorded a failure": "BROWSER_EXIT",
+            "Original command failed or did not complete": "COMMAND_EXIT",
+            "Original screenshots missing, duplicated or mixed with failed/reused output": "SCREENSHOTS",
+            "Original API server did not stop normally": "API_SHUTDOWN",
+            "Owned server cleanup incomplete": "SERVER_CLEANUP",
+        }
+        for engine in ENGINES:
+            try:
+                report = load_json(result_directory(evidence, engine) / "public-preview-results.json", evidence)
+                stages = []
+                for expected, row in zip(IDS, report["scenarios"]):
+                    if row.get("id") != expected:
+                        break
+                    if row.get("status") == "PASS":
+                        stages.append("PASS")
+                        continue
+                    error = str(row.get("error", ""))
+                    stages.append(next((label for fragment, label in (
+                        ("name: 'Pause'", "PAUSE"), ("name: 'Next'", "NEXT"),
+                        ("name: 'Close'", "CLOSE"), ("locator.waitFor", "OPEN"),
+                        ("failed runtime resource", "RESOURCE"), ("page error", "PAGE"),
+                        ("Timeout", "TIMEOUT"), ("paint", "PAINT"),
+                    ) if fragment in error), "OTHER"))
+                print(json.dumps({"previewChecks": engine, "orderedStages": stages}))
+            except Exception:
+                print(json.dumps({"previewChecks": engine, "orderedStages": "UNAVAILABLE"}))
+        fields = ("error", "admissionError", "finalSourceError", "manifestRestoreError")
+        print(json.dumps({"failureChecks": {k: labels.get(run[k], "UNCLASSIFIED")
+                                           for k in fields if type(run.get(k)) is str}}))
     print(json.dumps({key: run.get(key) for key in
                       ("schema", "candidate", "state", "exit", "finishedAt",
                        "verifierControlsExit", "manifestRestored")}))

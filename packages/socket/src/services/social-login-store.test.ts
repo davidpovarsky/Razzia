@@ -63,6 +63,28 @@ async function existingAccount(verified = true) {
 }
 
 describe("one-time browser-bound state", () => {
+  it.each(["google", "apple"] as const)(
+    "carries the selected editable game through the %s flow and login handoff",
+    async (provider) => {
+      const destination = "/?view=product&game=family-mixup&intent=edit"
+      const flow = beginSocialLogin(provider, destination)
+      const consumed = consumeSocialFlow(provider, flow.state, flow.browser)
+      expect(consumed?.return_path).toBe(destination)
+
+      const token = createSocialHandoff(
+        { ...identity, provider },
+        flow.browser,
+        consumed!.return_path,
+      )
+      await expect(
+        completeSocialLogin(token, flow.browser, { provider }),
+      ).resolves.toMatchObject({
+        status: "authenticated",
+        returnTo: destination,
+      })
+    },
+  )
+
   it("rejects a wrong browser/provider without consuming the valid flow, then blocks replay", () => {
     const flow = beginSocialLogin("google", "/studio/oauth-consent")
     expect(
@@ -95,6 +117,10 @@ describe("one-time browser-bound state", () => {
     "/studio?token=secret",
     "/studio#token",
     "/studio%0a",
+    "//[",
+    "/?view=product&game=family-mixup&intent=preview",
+    "/?view=product&game=family-mixup&game=great-guessoff&intent=edit",
+    "/?view=product&game=family-mixup&intent=edit&token=secret",
   ])("rejects unsafe return path %s", (path) => {
     expect(socialReturnTo(path)).toBe("/studio")
   })

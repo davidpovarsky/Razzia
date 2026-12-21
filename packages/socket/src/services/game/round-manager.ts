@@ -1112,12 +1112,10 @@ export class RoundManager {
       QUESTION_SCORING,
     )
     this.opts.players.replace(sortedPlayers)
-    this.opts.onQuestionScored?.(sortedPlayers)
     const scoring = QUESTION_SCORING[this.question.type]
 
-    // Immediate personal result to each player based on THIS question's contribution
-    sortedPlayers.forEach((player, index) => {
-      const aheadPlayer = sortedPlayers[index - 1]
+    // Reveal consumers need this question's verdict, not the last ledger entry.
+    const questionScores = sortedPlayers.map((player) => {
       const playerAnswer = this.playersAnswers.find(
         (a) => a.playerId === player.id,
       )
@@ -1130,6 +1128,15 @@ export class RoundManager {
       const penalty =
         !correct && playerAnswer ? (this.question.penalty ?? 0) : 0
       const delta = correct ? earned : -penalty
+
+      return { ...player, lastCorrect: correct, lastPoints: delta }
+    })
+    this.opts.onQuestionScored?.(questionScores)
+
+    // Immediate personal result to each player based on THIS question's contribution
+    questionScores.forEach((player, index) => {
+      const aheadPlayer = questionScores[index - 1]
+      const { lastCorrect: correct, lastPoints: delta } = player
       this.opts.send(player.id, STATUS.SHOW_RESULT, {
         correct,
         message: correct ? "game:correct" : "game:wrong",
@@ -1139,7 +1146,7 @@ export class RoundManager {
         aheadOfMe: aheadPlayer ? aheadPlayer.username : null,
       })
     })
-    this.recordHistory(currentPlayers, sortedPlayers)
+    this.recordHistory(currentPlayers, questionScores)
     // The coordinator can synchronously enter closing or finish. Publish the
     // authoritative leaderboard and durable checkpoint before that transition.
     this.leaderboard = sortedPlayers

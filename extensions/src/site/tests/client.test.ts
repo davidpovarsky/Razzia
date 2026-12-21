@@ -130,6 +130,19 @@ describe("site security boundaries", () => {
     expect(siteKey("alice", "games")).not.toEqual(siteKey("bob", "games"))
     expect(siteKey("alice")).toEqual(["tadazz-site", "alice"])
   })
+  it("does not send a resumed catalogue installation under another account", async () => {
+    const fetch = vi.fn()
+    vi.stubGlobal("fetch", fetch)
+
+    try {
+      await expect(installCatalogueCopy("family-mixup", "bob")).rejects.toThrow(
+        "account-session-changed",
+      )
+      expect(fetch).not.toHaveBeenCalled()
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
   it("uses the existing bearer session only on same-origin API paths", async () => {
     const fetch = vi
       .fn()

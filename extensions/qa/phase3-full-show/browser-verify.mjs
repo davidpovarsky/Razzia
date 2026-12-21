@@ -2747,6 +2747,23 @@ try {
                   expected.imageAlts,
                 )
 
+                // The host starts its own phase clock when a chapter mounts.
+                // Read verdicts only after playback reaches the fixture's reveal
+                // point, including zero votes and reduced motion.
+                const resultChapter = await stage.elementHandle()
+                const resultFrame = await resultChapter.ownerFrame()
+                assert(resultFrame)
+                await resultFrame.waitForFunction(
+                  ({ node, elapsed }) =>
+                    node.isConnected &&
+                    Number(node.dataset.playbackElapsed) >= elapsed,
+                  {
+                    node: resultChapter,
+                    elapsed: fixture.frame.content.frame.clock.elapsedMs,
+                  },
+                  { timeout: 10000 },
+                )
+
                 if (theme === "tadazz-classic") {
                   const numbers = stage.locator(".tz-result-number")
                   await numbers.nth(4).waitFor()
@@ -2758,13 +2775,23 @@ try {
                     ),
                     expected.percentages,
                   )
-                  const winners = await stage
-                    .locator("[data-v4-choice].is-favourite")
-                    .evaluateAll((nodes) =>
-                      nodes.map((node) =>
-                        Number(node.getAttribute("data-v4-choice")),
-                      ),
-                    )
+                  const favourites = stage.locator(
+                    "[data-v4-choice].is-favourite",
+                  )
+
+                  // The native animation samples its clock on a subsequent
+                  // paint. Keep the exact winner comparison independent.
+                  if (!expected.isZeroVotes) {
+                    await favourites
+                      .first()
+                      .waitFor({ state: "attached", timeout: 5000 })
+                  }
+
+                  const winners = await favourites.evaluateAll((nodes) =>
+                    nodes.map((node) =>
+                      Number(node.getAttribute("data-v4-choice")),
+                    ),
+                  )
                   assert.deepEqual(winners, expected.winnerIndices)
 
                   if (expected.imageOnly) {
@@ -2909,9 +2936,12 @@ try {
                 } else if (classic && fixture.id === "animation-spotlight") {
                   surface = stage.locator('[data-v4-scene="top-pick"]')
                   title = surface.locator(".spotlight-top")
-                  expectedNativeTitle = labels.v4Labels.mostChosenAnswer
+                  expectedNativeTitle =
+                    expected.sceneTitle || labels.v4Labels.mostChosenAnswer
                   nativeScene = "top-pick"
-                  titleContract = "native-family-heading"
+                  titleContract = expected.sceneTitle
+                    ? "authored-scene-title"
+                    : "native-family-heading"
                   const empty = surface.getByTestId("tadazz-top-pick-name")
                   await empty.waitFor({ state: "visible" })
                   emptyText = (await empty.innerText()).trim()
@@ -3043,9 +3073,8 @@ try {
                   }
                 }
 
-                // Await the actual native component's title, not only the outer
-                // chapter wrapper. Classic preserves authored leaderboard titles;
-                // its spotlight fixture retains the localized native heading.
+                // Classic uses the authored title for both leaderboard and
+                // spotlight scenes, falling back to the localized heading.
                 await title.waitFor({ state: "visible" })
                 const visibleTitle = (await title.innerText()).trim()
                 assert.equal(visibleTitle, expectedNativeTitle)

@@ -245,6 +245,25 @@ describe("photo result labels through the original Motion paint path", () => {
 })
 
 describe("authoritative paused result labels through the original Motion paint path", () => {
+  it("conceals a restored verdict when the authoritative pause is before the reveal", () => {
+    const view = createScene({ quiz: true })
+    void view.start()
+    const badge = view.element(".answer-result-badge")
+    view.card.classes.add("is-incorrect")
+    badge.setAttribute("aria-hidden", "false")
+    badge.style.visibility = "visible"
+    view.clock().currentTime = 3069
+
+    view.engine.pause(undefined, AUTHORITATIVE_HOLD)
+    expect(view.card.classes.has("is-incorrect")).toBe(false)
+    expect(view.card.classes.has("is-correct")).toBe(false)
+    expect(badge.getAttribute("aria-hidden")).toBe("true")
+    expect(badge.style.visibility).toBe("hidden")
+    expect(view.cues.filter((cue) => cue.name === "top-pick-reveal")).toEqual(
+      [],
+    )
+  })
+
   it("uses the exact server anchor at the observed 26 versus 27 boundary", () => {
     const view = createScene()
     void view.start()

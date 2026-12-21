@@ -83,7 +83,7 @@ describe("public gallery installation", () => {
     expect(
       installPublicCatalogueGame(owner.injections, "staff-party"),
     ).toMatchObject({ quizzId: first.quizzId, created: false })
-    expect(first.editorUrl).toBe("/manager/quizz/" + first.quizzId)
+    expect(first.editorUrl).toBe(`/manager/quizz/${first.quizzId}`)
   })
   it("imports every public game with its questions and site-wide theme", () => {
     vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", "true")
@@ -105,7 +105,7 @@ describe("public gallery installation", () => {
 
       expect(saved.extras.defaults.showTheme?.id).toBe(metadata.themeId)
       expect(saved.extras.defaults.showTheme?.version).toBe(
-        getPublicDemo(metadata.id)?.show.defaults?.showTheme?.version,
+        getPublicDemo(metadata.id)?.show.defaults.showTheme.version,
       )
       expect(saved.extras.authoring?.posterUrl).toBe(
         getPublicDemo(metadata.id)?.show.posterUrl,

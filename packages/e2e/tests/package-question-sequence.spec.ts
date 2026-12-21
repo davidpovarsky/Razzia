@@ -468,13 +468,16 @@ test("package question sequence, persistent iframe and real SDK failure recovery
 
     proof.currentStep = "visible-question-two-second-sequence"
     save()
+    proof.currentStep = "question-frame-ready"
     const first = await getQuestionFrame(page, "Question 1")
+    proof.currentStep = "reading-no-vote-controls"
     await expect(
       first.frame.locator(".answers [data-tadazz-answer]"),
     ).toHaveCount(0)
     await expect(first.frame.locator('aside[aria-label="timer"]')).toHaveCount(
       0,
     )
+    proof.currentStep = "voting-controls-visible"
     await expect(first.frame.locator("main")).toHaveAttribute(
       "data-phase",
       "voting",
@@ -482,6 +485,7 @@ test("package question sequence, persistent iframe and real SDK failure recovery
     await expect(
       first.frame.locator(".answers [data-tadazz-answer]"),
     ).toHaveCount(5)
+    proof.currentStep = "visible-phase-samples"
     await expect
       .poll(async () => {
         const current = await readObservation(first.frame)
@@ -500,19 +504,27 @@ test("package question sequence, persistent iframe and real SDK failure recovery
     const timerLeadMs = timerAt - questionAt
     // Same real-frame tolerance as the public gallery acceptance, measured from
     // visible question DOM rather than the parent transport/status timestamp.
+    proof.currentStep = "answers-not-early"
     expect(answersLeadMs).toBeGreaterThanOrEqual(1800)
+    proof.currentStep = "answers-not-late"
     expect(answersLeadMs).toBeLessThanOrEqual(2500)
+    proof.currentStep = "timer-not-early"
     expect(timerLeadMs).toBeGreaterThanOrEqual(1800)
+    proof.currentStep = "timer-not-late"
     expect(timerLeadMs).toBeLessThanOrEqual(2500)
+    proof.currentStep = "answer-timer-paint-skew"
     expect(Math.abs(answersAt - timerAt)).toBeLessThanOrEqual(34)
+    proof.currentStep = "reading-phase-visibility"
     expect(firstReading.earlyAnswers).toBe(0)
     expect(firstReading.earlyTimer).toBe(0)
+    proof.currentStep = "reading-phase-clock"
     expect(firstReading.readingClocks.length).toBeGreaterThan(0)
     expect(
       firstReading.readingClocks.every(
         (clock) => clock.deadline === null && clock.remainingMs === 0,
       ),
     ).toBe(true)
+    proof.currentStep = "question-dom-continuity"
     expect(firstReading.headingReplacements).toBe(0)
     expect(firstReading.stageReplacements).toBe(0)
     expect(

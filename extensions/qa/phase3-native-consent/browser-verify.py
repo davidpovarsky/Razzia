@@ -62,7 +62,12 @@ if deps is None:
     deps=owned/"mcp-deps"
     shutil.copytree(original_deps,deps,symlinks=True)
 assert dependency_hashes(deps)==expected_deps
-command=["docker","run","--detach","--pull=never","--init","--read-only","--name",c["run"],"--network","none","--cpus","1","--memory","2g","--memory-swap","2g","--pids-limit","512","--shm-size","256m","--tmpfs","/tmp:rw,nosuid,nodev,size=536870912", "--label","codex.thread=01a1e9e9-ad5b-77a3-bafe-bcedce32246a"]
+# WebKit plus the isolated host exceeded 2 GiB while reopening the editor.
+# Reserve another 2 GiB outside the QA cgroup. Do not use host swap.
+memory_limit=4*1024**3
+available_kib=next(int(row.split()[1]) for row in pathlib.Path("/proc/meminfo").read_text().splitlines() if row.startswith("MemAvailable:"))
+assert available_kib*1024 >= memory_limit+2*1024**3,"INSUFFICIENT_CONSENT_QA_MEMORY_HEADROOM"
+command=["docker","run","--detach","--pull=never","--init","--read-only","--name",c["run"],"--network","none","--cpus","2","--memory",str(memory_limit),"--memory-swap",str(memory_limit),"--pids-limit","512","--shm-size","256m","--tmpfs","/tmp:rw,nosuid,nodev,size=536870912", "--label","codex.thread=01a1e9e9-ad5b-77a3-bafe-bcedce32246a"]
 for origin,target,readonly in [(str(source),"/source",True),(str(owned),"/evidence",False),(str(rootfs/"cleanup"),"/cleanup",True),(str(deps),"/tmp/phase3-999ed90c/deps",True),(str(rootfs/"root/.cache/ms-playwright"),"/root/.cache/ms-playwright",True)]:
     command += ["--mount",f"type=bind,source={origin},target={target}" + (",readonly" if readonly else "")]
 command += [facts["Image"],"sleep","infinity"]
@@ -110,13 +115,22 @@ try:
     assert before==c["manifest"],"Fresh browser source differs from committed input"
     web_before=web_hashes()
     widget_before=widget_hashes()
-    argv=["docker","exec","-w","/source","-e","TMPDIR=/tmp","-e","HOME=/tmp","-e","PLAYWRIGHT_BROWSERS_PATH=/root/.cache/ms-playwright","-e","TSX_DISABLE_CACHE=1","-e","NODE_OPTIONS=--max-old-space-size=1024","-e","TADAZZ_SITE_DIST_DIR=/source/packages/web/dist","-e","TADAZZ_QA_RUN_DIR=/evidence/browser-server","-e","TADAZZ_QA_OWNED_RUN_DIR=1",container,"nice","-n","19","taskset","-c","0","timeout","-k","5","360","node","/cleanup/extensions/node_modules/@playwright/test/cli.js","test","--config","extensions/qa/phase3-native-consent/native-consent.playwright.config.ts","--output=/evidence/test-results","--reporter=list"]
+    # One serial worker runs six cases (5 x 120s + 135s) after up to 120s
+    # of server startup. Keep individual action and case limits unchanged.
+    # Allow WebKit and the server to use the two-CPU quota and
+    # schedule on available cores instead of contending for CPU 0.
+    argv=["docker","exec","-w","/source","-e","TMPDIR=/tmp","-e","HOME=/tmp","-e","PLAYWRIGHT_BROWSERS_PATH=/root/.cache/ms-playwright","-e","TSX_DISABLE_CACHE=1","-e","NODE_OPTIONS=--max-old-space-size=1024","-e","TADAZZ_SITE_DIST_DIR=/source/packages/web/dist","-e","TADAZZ_QA_RUN_DIR=/evidence/browser-server","-e","TADAZZ_QA_OWNED_RUN_DIR=1",container,"nice","-n","19","timeout","-k","5","900","node","/cleanup/extensions/node_modules/@playwright/test/cli.js","test","--config","extensions/qa/phase3-native-consent/native-consent.playwright.config.ts","--output=/evidence/test-results","--reporter=list"]
     started=time.time()
-    result=subprocess.run(argv,capture_output=True,text=True,timeout=375)
+    result=subprocess.run(argv,capture_output=True,text=True,timeout=915)
+    # A browser subprocess can be OOM-killed while the container stays alive.
+    events=subprocess.check_output(["docker","exec",container,"cat","/sys/fs/cgroup/memory.events"],text=True)
+    counters={key:int(count) for key,count in (row.split() for row in events.splitlines())}
+    assert counters["oom"]==counters["oom_kill"]==0,"NATIVE_CONSENT_QA_OOM"
     after=hashes()
     web_after=web_hashes()
     widget_after=widget_hashes()
     receipt={"sha":c["sha"],"container":container,"network":"none","sourceReadOnly":True,"sourceFileCount":len(before),"allSourceHashesVerifiedBeforeAfter":before==after==c["manifest"],"sdkCacheFileCount":len(expected_deps),"sdkCacheHashesVerifiedBeforeAfter":dependency_hashes(deps)==expected_deps,"sdkCacheManifestSha256":hashlib.sha256(json.dumps(expected_deps,sort_keys=True).encode()).hexdigest(),"command":argv,"exit":result.returncode,"seconds":round(time.time()-started,3),"stdout":result.stdout,"stderr":result.stderr,"evidenceHostDirectory":str(owned),"customerMountAccessed":False,"productionChanged":False}
+    receipt.update({"memoryLimitBytes":memory_limit,"memoryEvents":counters})
     receipt.update({'sourceRun':c['sourceRun'],'webArtifacts':web_before,'webArtifactsUnchanged':web_before==web_after})
     receipt.update({'widgetArtifacts':widget_before,'widgetArtifactsUnchanged':widget_before==widget_after,'widgetManifestSha256':widget_before['full-show-artifact.json']['sha256'],'widgetHtmlSha256':widget_before['full-show.html']['sha256']})
     print(json.dumps(sdk_cache_receipt(receipt),indent=2))
@@ -124,7 +138,7 @@ finally:
     subprocess.run(["docker","stop","--time","10",container],capture_output=True,check=True)
 '''
 remote = render_cache_remote(REMOTE, config)
-result = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "tadazz-prod", "sudo -n python3 -"], input=remote, capture_output=True, text=True, encoding="utf8", timeout=420)
+result = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "tadazz-prod", "sudo -n python3 -"], input=remote, capture_output=True, text=True, encoding="utf8", timeout=960)
 (evidence / "controller.stdout.log").write_text(result.stdout, encoding="utf8", newline="\n")
 (evidence / "controller.stderr.log").write_text(result.stderr, encoding="utf8", newline="\n")
 if result.returncode:

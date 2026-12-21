@@ -325,11 +325,22 @@ def verify_first_question_paint(row):
             "Authored paint expectation inventory is incomplete")
     family = (row["id"] == "family-mixup"
               or (row["id"] == "classroom" and expected.get("themeVersion") == "1.1.0"))
+    current_questions = {
+        "story": ("1.2.0", "hero", "Our story needs a hero. Who will it be?"),
+        "time-travellers": ("1.1.0", "pyramids", "Which ancient civilization built the pyramids at Giza?"),
+        "around-the-world": ("1.1.0", "continent", "On which continent is Kenya?"),
+        "number-quest": ("1.1.1", "number-quest-addition", "What is 48 + 27?"),
+    }
+    current_question = (
+        current_questions.get(row["id"]) == (
+            expected.get("themeVersion"), expected.get("cardKey"), expected.get("question")
+        ) and expected.get("answerCount") == 4 and expected.get("timerRequiredInVoting") is True
+    )
     require(expected.get("themeId") == PAINT_THEMES[row["id"]]
-            and expected.get("themeVersion") in (
+            and (current_question or expected.get("themeVersion") in (
                 ("1.0.0", "1.1.0") if row["id"] in (
                     "family-mixup", "classroom", "perfect-pair", "birthday-spotlight",
-                    "through-the-years", "the-big-12") else ("1.0.0",))
+                    "through-the-years", "the-big-12") else ("1.0.0",)))
             and expected.get("engine") == ("tadazz-original-stage" if family else "tadazz-classic-stage")
             and expected.get("originalFamily") == (expected.get("themeId") if family else None)
             and expected.get("opacityFloor") == 0.01,

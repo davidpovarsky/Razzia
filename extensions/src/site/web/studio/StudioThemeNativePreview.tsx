@@ -103,11 +103,14 @@ function NativeDefinitionPreview({
   const sample = useMemo(() => model.forPhase(phase), [model, phase])
   const sceneData = useMemo(() => {
     if (phase === "winner") {
-      return previewSampleSceneData("closing", undefined, locale, "winner")
+      return previewSampleSceneData("closing", undefined, {
+        locale,
+        celebration: "winner",
+      })
     }
 
     if (phase === "leaderboard") {
-      return previewSampleSceneData("leaderboard", undefined, locale)
+      return previewSampleSceneData("leaderboard", undefined, { locale })
     }
 
     return undefined
@@ -243,8 +246,11 @@ function InstalledRuntimePreview({
       previewSampleSceneData(
         phase === "leaderboard" ? "leaderboard" : "closing",
         undefined,
-        locale,
-        phase === "winner" || phase === "closing" ? phase : undefined,
+        {
+          locale,
+          celebration:
+            phase === "winner" || phase === "closing" ? phase : undefined,
+        },
       ),
     [phase, locale],
   )

@@ -464,10 +464,15 @@ export function GamePreviewSurface({
 
     if (session && chapter && canSeekChapter(session, chapter)) {
       void controller.run(async (current, signal) => {
+        // Seeking stops the session. Keep paused previews paused while
+        // the next question and its artwork are loading.
+        const resume =
+          current.source.kind === "published-demo" &&
+          !current.snapshot().clock.paused
         await current.seekChapter(chapter.id, signal)
         signal.throwIfAborted()
 
-        if (current.source.kind === "published-demo") {
+        if (resume) {
           await current.play(signal)
         }
       })

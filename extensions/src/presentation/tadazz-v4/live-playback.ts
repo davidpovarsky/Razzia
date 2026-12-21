@@ -78,9 +78,9 @@ export function resultElapsedMsToReconcile(
 }
 
 /**
- * A paused authoritative result must reach its information clock even when the
- * preceding vote-lock decoration was already committed. Other native scenes and
- * imperative previews retain their existing pause behavior.
+ * Once the result clock is authoritative, an outgoing vote-lock effect must
+ * not delay the remaining result reveal. A real vote-lock phase without a
+ * result clock and all other native scenes retain their normal behavior.
  */
 export function shouldSettleLockedResultTransition(
   scene: TadazzV4Scene | undefined,
@@ -90,7 +90,6 @@ export function shouldSettleLockedResultTransition(
 
   return (
     scene === "vote-locked" &&
-    livePlayback?.paused === true &&
     typeof elapsedMs === "number" &&
     Number.isFinite(elapsedMs) &&
     elapsedMs >= 0

@@ -497,6 +497,8 @@ jobs:
         run: |
           mkdir -p work/quality-lab
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          # Pull the public base without inheriting a runner's registry login.
+          export DOCKER_CONFIG="$(mktemp -d "$RUNNER_TEMP/tql-docker.XXXXXXXX")"
           docker pull node:26-bookworm
           tql_node_image="$(docker image inspect --format '{{index .RepoDigests 0}}' node:26-bookworm)"
           printf '%s\n' "$tql_node_image" > work/quality-lab/managed-preview-base.txt
@@ -556,6 +558,8 @@ jobs:
         run: |
           mkdir -p work/quality-lab
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          # Pull the public base without inheriting a runner's registry login.
+          export DOCKER_CONFIG="$(mktemp -d "$RUNNER_TEMP/tql-docker.XXXXXXXX")"
           docker pull node:26-bookworm
           tql_node_image="$(docker image inspect --format '{{index .RepoDigests 0}}' node:26-bookworm)"
           printf '%s\n' "$tql_node_image" > work/quality-lab/operator-base.txt
@@ -565,6 +569,13 @@ jobs:
         run: |
           mkdir -p work/quality-lab/preview-provenance
           python3 scripts/qa/capture_application_preview.py --repo-root . --candidate "$CANDIDATE_SHA" --image "$(cat work/quality-lab/operator-image.id)" --output "work/quality-lab/preview-provenance/operator-${{ matrix.lane }}"
+
+      - name: Verify hosted browser fanout memory headroom
+        if: matrix.lane == 'package-runtime'
+        shell: bash
+        run: |
+          awk '/^(MemTotal|MemAvailable):/ {print}' /proc/meminfo | tee work/quality-lab/operator-host-memory.txt
+          awk '/^MemAvailable:/ {ok = ($2 >= 13 * 1024 * 1024)} END {exit !ok}' /proc/meminfo
 
       - name: Run exact original operator package cases
         run: python3 -B scripts/qa/ci_operator_packages.py --image "$(cat work/quality-lab/operator-image.id)" --lane "${{ matrix.lane }}"
@@ -578,6 +589,7 @@ jobs:
             work/quality-lab/operator-source-assets.json
             work/quality-lab/operator-base.txt
             work/quality-lab/operator-image.id
+            work/quality-lab/operator-host-memory.txt
             work/quality-lab/preview-provenance/operator-${{ matrix.lane }}
             work/quality-lab/operator-packages/${{ matrix.lane }}
           if-no-files-found: error

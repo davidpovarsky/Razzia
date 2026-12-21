@@ -4,6 +4,7 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "paths": {
+      "@tadazz/theme-sdk": ["../../src/presentation/package-runtime/sdk.tsx"],
       "@razzia/common/*": ["../../../packages/common/src/*"],
       "@razzia/socket/*": ["../../../packages/socket/src/*"],
       "@razzia/web/*": ["../../../packages/web/src/*"],

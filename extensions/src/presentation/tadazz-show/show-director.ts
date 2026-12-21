@@ -709,6 +709,11 @@ function planScene(
               }
         })
         const fullShowAuth = activeSceneData?.fullShow
+        const joinMode =
+          preset === "phone-instructions" ? fullShowAuth?.joinMode : undefined
+        const dialNumber = fullShowAuth
+          ? (displayLobbyDialNumbers(fullShowAuth) ?? authored.dialNumber)
+          : authored.dialNumber
         const isLive =
           fullShowAuth?.isLive ??
           Boolean(activeSceneData?.interimResults ?? recap)
@@ -728,9 +733,8 @@ function planScene(
                 authored.completed ??
                 recap?.items?.length ??
                 fullShowAuth?.completed,
-              dialNumber: fullShowAuth
-                ? (displayLobbyDialNumbers(fullShowAuth) ?? authored.dialNumber)
-                : authored.dialNumber,
+              ...(joinMode ? { joinMode } : {}),
+              dialNumber: joinMode === "web-only" ? undefined : dialNumber,
               connectedTables:
                 fullShowAuth?.connectedTables ?? authored.connectedTables,
               representatives:

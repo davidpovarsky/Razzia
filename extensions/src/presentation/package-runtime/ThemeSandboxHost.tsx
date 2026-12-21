@@ -121,7 +121,6 @@ export function ThemeSandboxHost({
     channel: string
     sequence: number
     ready: boolean
-    loaded: boolean
     lastHealth: number
     snapshotMetadataVersion?: RuntimeSnapshotMetadataVersion
     notified: boolean
@@ -225,7 +224,6 @@ export function ThemeSandboxHost({
       channel,
       sequence: 0,
       ready: false,
-      loaded: false,
       lastHealth: Date.now(),
       notified: false,
     }
@@ -254,6 +252,16 @@ export function ThemeSandboxHost({
       connectionState.notified = true
       setReady(true)
       current.current.onReady?.()
+    }
+    // READY and the three protocol versions arrive in consecutive tasks.
+    // Project the latest snapshot once per burst, with the best supported version.
+    let projection: ReturnType<typeof setTimeout> | undefined = undefined
+    const scheduleProjection = () => {
+      projection ??= setTimeout(() => {
+        projection = undefined
+        send()
+        notifyReady()
+      }, 0)
     }
     const listener = (event: MessageEvent) => {
       if (
@@ -289,13 +297,9 @@ export function ThemeSandboxHost({
 
       if (data.type === "READY") {
         connectionState.ready = true
-        connectionState.loaded = true
         connectionState.lastHealth = Date.now()
-        send()
-
-        notifyReady()
+        scheduleProjection()
       } else if (data.type === "RENDER_HEALTH") {
-        connectionState.loaded = true
         connectionState.lastHealth = Date.now()
       } else if (data.type === "RUNTIME_CAPABILITIES") {
         connectionState.snapshotMetadataVersion = Math.max(
@@ -305,8 +309,7 @@ export function ThemeSandboxHost({
         setMetadataVersion(connectionState.snapshotMetadataVersion)
 
         if (connectionState.ready) {
-          send()
-          notifyReady()
+          scheduleProjection()
         }
       } else if (data.type === "JOIN_INTENT") {
         const { snapshot: activeSnapshot } = current.current
@@ -422,27 +425,40 @@ export function ThemeSandboxHost({
       }
     }
     window.addEventListener("message", listener)
+    let pendingFailure: ReturnType<typeof setTimeout> | undefined = undefined
     const watch = setInterval(() => {
       if (!connectionState.ready) {
         send(true)
       }
 
-      // Download/parsing precedes the renderer's health contract. Start its
-      // five-second watchdog when the document loads (or authenticates READY),
-      // and keep a separate bounded network admission deadline.
-      const timeout = connectionState.loaded ? 5000 : 15000
-      const since = connectionState.loaded
+      // A load event alone cannot acknowledge the current question. Bound the
+      // entire cold handshake from mount, then require health every five seconds.
+      const timeout = connectionState.ready ? 5000 : 15000
+      const since = connectionState.ready
         ? connectionState.lastHealth
         : createdAt
 
-      if (Date.now() - since > timeout) {
-        fail("HANDSHAKE_OR_HEARTBEAT_TIMEOUT")
+      if (Date.now() - since > timeout && pendingFailure === undefined) {
+        // WebKit may suspend both windows during a busy task. Let queued health
+        // messages run before removing the frame. Never renew a stale deadline.
+        pendingFailure = setTimeout(() => {
+          pendingFailure = undefined
+          const latest = connectionState.ready
+            ? connectionState.lastHealth
+            : createdAt
+
+          if (latest === since && Date.now() - latest > timeout) {
+            fail("HANDSHAKE_OR_HEARTBEAT_TIMEOUT")
+          }
+        }, 0)
       }
     }, 1000)
 
     return () => {
       window.removeEventListener("message", listener)
       clearInterval(watch)
+      clearTimeout(projection)
+      clearTimeout(pendingFailure)
       clearTimeout(connectionState.negotiationTimer)
       captures.reset()
       connection.current = null
@@ -496,6 +512,20 @@ export function ThemeSandboxHost({
     }
   }, [allowPosterCapture, captures, failed, ready, send])
 
+  // Older themes may implement the interlude with no ThemeMedia node.
+  // Keep the same keyed native video when a measured SDK slot arrives.
+  const video = snapshot.media
+  const visibleLayouts =
+    ready &&
+    metadataVersion === 3 &&
+    trustedMedia &&
+    snapshot.scene &&
+    video?.type === "video" &&
+    ["opening", "interlude", "closing"].includes(snapshot.phase) &&
+    !Object.hasOwn(mediaLayouts, video.key)
+      ? { ...mediaLayouts, [video.key]: { x: 0, y: 0, width: 1, height: 1 } }
+      : mediaLayouts
+
   if (failed) {
     return (
       <div
@@ -521,13 +551,6 @@ export function ThemeSandboxHost({
         allow="camera 'none'; microphone 'none'; geolocation 'none'; autoplay 'none'; clipboard-read 'none'; clipboard-write 'none'"
         title={title}
         onLoad={() => {
-          const state = connection.current
-
-          if (state) {
-            state.loaded = true
-            state.lastHealth = Date.now()
-          }
-
           send(true)
         }}
         onError={() => fail("FRAME_LOAD_FAILED")}
@@ -541,7 +564,7 @@ export function ThemeSandboxHost({
         className="h-full w-full border-0"
       />
       {ready &&
-        Object.entries(mediaLayouts).map(([key, rect]) => {
+        Object.entries(visibleLayouts).map(([key, rect]) => {
           const active =
             snapshot.media?.key === key ||
             snapshot.mediaSlots?.some((slot) => slot.key === key)

@@ -64,12 +64,12 @@ test("concurrent package displays keep authoritative pause, results and reconnec
     })
     await expect(page.getByTestId("host-connected-counter")).toHaveText("1 / 1")
 
-    // Four concurrent navigations avoid a startup burst that measures the test
-    // harness rather than steady-state renderer/socket fanout. All clients remain open.
-    for (let batch = 0; batch < target / 4; batch += 1) {
+    // Limit cold starts in WebKit while retaining every active display.
+    const batchSize = browserName === "webkit" ? 2 : 4
+    for (let batch = 0; batch < target / batchSize; batch += 1) {
       const batchFailures: unknown[] = []
       await Promise.allSettled(
-        Array.from({ length: 4 }, async () => {
+        Array.from({ length: batchSize }, async () => {
           try {
             const display = await viewers.newPage()
             displays.push(display)
@@ -173,7 +173,21 @@ test("concurrent package displays keep authoritative pause, results and reconnec
     }
 
     await first.reload()
+    // A document load does not establish that the socket has rejoined the room.
+    await expect(first.getByTestId("tadazz-show")).toHaveAttribute(
+      "data-show-scene",
+      "results",
+    )
+    await expect(first.getByTestId("package-runtime-frame")).toBeVisible()
     await waitForPhase(first, "results")
+    await expect(first.getByTestId("package-runtime-fallback")).toHaveCount(0)
+    await expect(first.frameLocator("iframe").getByRole("meter")).toHaveText([
+      "0%",
+      "0%",
+      "0%",
+      "0%",
+      "0%",
+    ])
     await first.screenshot({
       path: info.outputPath("concurrent-live-displays.png"),
     })
