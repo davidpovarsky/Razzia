@@ -1,0 +1,375 @@
+{
+  "baselineCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+  "candidateCommit": "afcacc73de143f04f189e5549a06bf134d3d870d",
+  "screenshots": [
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-opening.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-opening.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "9284b6ab8c8fe07a95e57ea0738d2c5d1b39bdb56d3eae4cdcf47f386484d281",
+      "bytes": 538081,
+      "label": "number-quest: original eight-scene baseline / EN desktop / opening",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-lobby.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-lobby.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "5016ca3e9ae7466bc79c7427ebb54f115f501f6685b91e04553119c01df99421",
+      "bytes": 479638,
+      "label": "number-quest: original eight-scene baseline / EN desktop / lobby",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-round.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-round.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "cc2056c49afdc937b31d2f7cb5c651817e860ea97819a84242930acc771bb69e",
+      "bytes": 476170,
+      "label": "number-quest: original eight-scene baseline / EN desktop / round",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-question.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-question.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "5e337ee1526138506618a49d1c8715bba9aa70773ee9485b86de4e7d5ef753c9",
+      "bytes": 379590,
+      "label": "number-quest: original eight-scene baseline / EN desktop / question",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-results.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-results.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "e65d44e3777752ccc92b4b5a1407f9929e7014afee4adef5c6aedb35d43c0c66",
+      "bytes": 377508,
+      "label": "number-quest: original eight-scene baseline / EN desktop / results",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-leaderboard.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-leaderboard.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "215e2792d317b61530db1bb9408928dc688708c35569e8d617e813a3416812f2",
+      "bytes": 307152,
+      "label": "number-quest: original eight-scene baseline / EN desktop / leaderboard",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-winner.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-winner.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "2377170b2fb9ccc85ebb470834a3f411f27b419d8ff060cb0e4563e7c8e2a62e",
+      "bytes": 553628,
+      "label": "number-quest: original eight-scene baseline / EN desktop / winner",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-closing.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-closing.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "b7dc4f392542518cc5490d8be06b354e9ec8f6ab0b06e70ca5823d99709babdf",
+      "bytes": 501823,
+      "label": "number-quest: original eight-scene baseline / EN desktop / closing",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-he-phone-opening.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-he-phone-opening.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "7ad5d469b36d7e33487e28fc2fa6218cf439718b12eebcd53da7bdcb8f08970d",
+      "bytes": 151246,
+      "label": "number-quest: edited live Hebrew opening / phone",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-03-scroll/number-quest-he-phone-leaderboard-inner-list-scrolled.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/number-quest-he-phone-leaderboard-inner-list-scrolled.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "ca56ce8f47c892e88b2ac179ff542df6734091073a0b36532458912b1728340c",
+      "bytes": 108673,
+      "label": "number-quest: actual pointer-scrolled long-name leaderboard / HE phone",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-03-scroll/number-quest-he-ipad-lobby-inner-list-scrolled.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/number-quest-he-ipad-lobby-inner-list-scrolled.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "e10c8ad605045e88be615e2a1cc81d7e3fea4e9548efc2100bba1f85fba02a48",
+      "bytes": 360500,
+      "label": "number-quest: actual pointer-scrolled roster / HE iPad",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-opening.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-opening.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "6e4ad48d39cc6079774d5b8de69391fc498b05a3ebdaf59edf3a40505e2fddfe",
+      "bytes": 1263832,
+      "label": "staff-party: original eight-scene baseline / EN desktop / opening",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-lobby.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-lobby.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "339e486355df185d152f9e6f7e3c0514deef567128ec62b1a2cab53c59f4957a",
+      "bytes": 411599,
+      "label": "staff-party: original eight-scene baseline / EN desktop / lobby",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-round.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-round.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "c537505d186db4ed3f37674e91d62d05767dcbd7a9586b550b0e3ed9a349b91c",
+      "bytes": 547700,
+      "label": "staff-party: original eight-scene baseline / EN desktop / round",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-question.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-question.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "b2ae71b4f030c993762c6cefd55b8ad30d253b8f84488c55f4ac94d2aa609e22",
+      "bytes": 398673,
+      "label": "staff-party: original eight-scene baseline / EN desktop / question",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-results.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-results.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "993e90dccafd51805b93d5e5f7b36b06c191ba9be854cf37f5905d620dfd9e21",
+      "bytes": 408142,
+      "label": "staff-party: original eight-scene baseline / EN desktop / results",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-leaderboard.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-leaderboard.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "8bc89762b5211b53b9a30e592685e4d14e25dec3234d20222fb4b17c0238fbe1",
+      "bytes": 368714,
+      "label": "staff-party: original eight-scene baseline / EN desktop / leaderboard",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-winner.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-winner.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "2220c6a42085a7e429e2fdfdb1fc3cea65ceefa55823588d59b0d633dc852b58",
+      "bytes": 601269,
+      "label": "staff-party: original eight-scene baseline / EN desktop / winner",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-closing.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-closing.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "9dc7bfa5a7168bfbb50f9929eb24a54291e9de93b032a4b67a154298c14eca32",
+      "bytes": 565312,
+      "label": "staff-party: original eight-scene baseline / EN desktop / closing",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-he-phone-opening.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-he-phone-opening.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "6b26aa32d76d9175f52b4b0895684db6af761f28e9cbe0a8c716a31c9e4ba5a6",
+      "bytes": 277181,
+      "label": "staff-party: edited live Hebrew opening / phone",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-03-scroll/staff-party-he-phone-leaderboard-inner-list-scrolled.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/staff-party-he-phone-leaderboard-inner-list-scrolled.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "b33432c60a56b7b740407a4d3a1b3d807408ef0310540f93c803dc6fbcd36b2e",
+      "bytes": 127708,
+      "label": "staff-party: actual pointer-scrolled long-name leaderboard / HE phone",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-03-scroll/staff-party-he-ipad-lobby-inner-list-scrolled.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/staff-party-he-ipad-lobby-inner-list-scrolled.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "375233a6f5dc67992b20da792d31273c9902c752dab6027c1888083e48486d1e",
+      "bytes": 314927,
+      "label": "staff-party: actual pointer-scrolled roster / HE iPad",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-opening.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-opening.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "3a7072ee9dd017fadc423eccc02b25bf54e914483a42eea8d5299fd0bd2a9079",
+      "bytes": 1231687,
+      "label": "time-travellers: original eight-scene baseline / EN desktop / opening",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-lobby.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-lobby.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "7a9544bac298c291059279e3125947bd95806bed4a20cabaa8c4f002fce2e6a6",
+      "bytes": 670308,
+      "label": "time-travellers: original eight-scene baseline / EN desktop / lobby",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-round.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-round.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "17e853ec81e7fcd0c76732e1af85fe5960bdcf4e145f672f9f393fd15f436b70",
+      "bytes": 706546,
+      "label": "time-travellers: original eight-scene baseline / EN desktop / round",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-question.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-question.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "cc4fad3541c78c2ec5b8907e82caaf6ee8d48021e66f27a482c88c9bfa84fdfd",
+      "bytes": 567004,
+      "label": "time-travellers: original eight-scene baseline / EN desktop / question",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-results.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-results.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "247a8312ece400a3559ced9077882949be2bf3c92a263272caa354ba68b769d3",
+      "bytes": 572383,
+      "label": "time-travellers: original eight-scene baseline / EN desktop / results",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-leaderboard.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-leaderboard.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "3a7b966572c91cafbe70935dc681156b810b0fbdc0cef859e93733ff06e2dd72",
+      "bytes": 419202,
+      "label": "time-travellers: original eight-scene baseline / EN desktop / leaderboard",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-winner.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-winner.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "b60a4791802cf3919e6cfae1a87284f62d44c2a7eb8f022fe1a5fb9db99e95b5",
+      "bytes": 718632,
+      "label": "time-travellers: original eight-scene baseline / EN desktop / winner",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-closing.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-closing.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "53d238bab9323ea0758046532f27774229c7d2f3b1d17a92ca49e3076f25a970",
+      "bytes": 705935,
+      "label": "time-travellers: original eight-scene baseline / EN desktop / closing",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-he-phone-opening.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-he-phone-opening.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "fd88b1b19c2c42839bb5303bc97b45a810439948e1a016e40b1377747d561b1a",
+      "bytes": 254458,
+      "label": "time-travellers: edited live Hebrew opening / phone",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-03-scroll/time-travellers-he-phone-leaderboard-inner-list-scrolled.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/time-travellers-he-phone-leaderboard-inner-list-scrolled.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "d349afb5d85eee5e0e80d8105cdd695739da1ad08f764bed5a7b36cf57236d47",
+      "bytes": 137275,
+      "label": "time-travellers: actual pointer-scrolled long-name leaderboard / HE phone",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-03-scroll/time-travellers-he-ipad-lobby-inner-list-scrolled.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/time-travellers-he-ipad-lobby-inner-list-scrolled.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "384073edc82df944d6bf84815edf027661d3cc24f637afd7eae3c71452eb31c9",
+      "bytes": 517381,
+      "label": "time-travellers: actual pointer-scrolled roster / HE iPad",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-he-ipad-results.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-he-ipad-results.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "574624003ab9d304a7feb26ba2ecc646b1852af074470202e11f5f7bb58f0478",
+      "bytes": 312908,
+      "label": "number-quest: BEFORE / initial viewport footer / HE iPad",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-04-after/number-quest-he-ipad-results.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/number-quest-he-ipad-results.png",
+      "sourceCommit": "afcacc73de143f04f189e5549a06bf134d3d870d",
+      "sha256": "9a457e1811f6ac3c5988dcf5802b10ec742ee5c491cf732607304d382048af7b",
+      "bytes": 309902,
+      "label": "number-quest: AFTER / initial viewport footer / HE iPad",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-04-after/number-quest-en-desktop-question.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/number-quest-en-desktop-question.png",
+      "sourceCommit": "afcacc73de143f04f189e5549a06bf134d3d870d",
+      "sha256": "222fb480b1394c18645efefd04614b7953accd0dbaebf8a540812394f1e5d8e6",
+      "bytes": 375127,
+      "label": "number-quest: AFTER / initial viewport question footer / EN desktop",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-04-after/number-quest-he-phone-results-document-scrolled.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/number-quest-he-phone-results-document-scrolled.png",
+      "sourceCommit": "afcacc73de143f04f189e5549a06bf134d3d870d",
+      "sha256": "1a05da32db7c9b8374ef8ea467d0a21b0b6631d18216cab0581e3cfa2ce7c76e",
+      "bytes": 133642,
+      "label": "number-quest: AFTER / actual wheel to final answer and footer / HE phone",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-he-ipad-results.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-he-ipad-results.png",
+      "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "sha256": "3ec529a24a880d3c604e87ad70fba28a291814cde3c169f32d73f5ecf69eaaf5",
+      "bytes": 434602,
+      "label": "time-travellers: BEFORE / initial viewport footer / HE iPad",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-04-after/time-travellers-he-ipad-results.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/time-travellers-he-ipad-results.png",
+      "sourceCommit": "afcacc73de143f04f189e5549a06bf134d3d870d",
+      "sha256": "e822d98b84d87b3113988ba235fd860d814dc52dd7b21efda48db014e2f251cf",
+      "bytes": 433182,
+      "label": "time-travellers: AFTER / initial viewport footer / HE iPad",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-04-after/time-travellers-en-desktop-question.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/time-travellers-en-desktop-question.png",
+      "sourceCommit": "afcacc73de143f04f189e5549a06bf134d3d870d",
+      "sha256": "e95aa40022e04dca74ca30eea1031ab037923c4fd11f9d1dfde4f297b35d7fa5",
+      "bytes": 563160,
+      "label": "time-travellers: AFTER / initial viewport question footer / EN desktop",
+      "personallyOpened": true
+    },
+    {
+      "path": "screenshots/pass-04-after/time-travellers-he-phone-results-document-scrolled.png",
+      "source": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/time-travellers-he-phone-results-document-scrolled.png",
+      "sourceCommit": "afcacc73de143f04f189e5549a06bf134d3d870d",
+      "sha256": "230cb6f97dc08dcebfd984463c71191390fac8e49136ccb78152e407855b61da",
+      "bytes": 150104,
+      "label": "time-travellers: AFTER / actual wheel to final answer and footer / HE phone",
+      "personallyOpened": true
+    }
+  ]
+}

@@ -57,10 +57,15 @@ const explicitlySignedOut = () => readStorage(SIGNED_OUT_KEY) === "1"
 
 export const getToken = (): string | null => {
   const token = memoryToken ?? readStorage(TOKEN_KEY)
+
   if (
-    token && explicitlySignedOut() &&
+    token &&
+    explicitlySignedOut() &&
     decodeClaims(token)?.role === SESSION_ROLES.MANAGER
-  ) return null
+  ) {
+    return null
+  }
+
   return token
 }
 
@@ -75,6 +80,7 @@ export const setToken = (token: string) => {
   if (decodeClaims(token)?.role === SESSION_ROLES.MANAGER) {
     removeStorage(SIGNED_OUT_KEY)
   }
+
   writeSessionToken(token)
 }
 
@@ -162,6 +168,7 @@ const requestSession = async (
   if (explicitlySignedOut() && session.role === SESSION_ROLES.MANAGER) {
     // A response started by another tab before sign-out cannot undo it.
     clearToken()
+
     return ensureSession()
   }
 

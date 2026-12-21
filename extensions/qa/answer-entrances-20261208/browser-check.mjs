@@ -1,8 +1,8 @@
 import assert from "node:assert/strict"
 import { createServer } from "node:http"
-import { readFile, mkdir, writeFile, stat } from "node:fs/promises"
-import { createHash } from "node:crypto"
-import { execFileSync } from "node:child_process"
+import { readFile, mkdir, writeFile } from "node:fs/promises"
+import "node:crypto"
+import "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { build } from "esbuild"
@@ -12,7 +12,7 @@ const here = path.dirname(fileURLToPath(import.meta.url)),
   root = path.resolve(here, "../../..")
 const baseline = process.env.QA_BASELINE === "1",
   engine = process.env.QA_BROWSER ?? "chromium",
-  label = process.env.QA_LABEL ?? (baseline ? "before" : "after") + "-" + engine
+  label = process.env.QA_LABEL ?? `${baseline ? "before" : "after"}-${engine}`
 const out = path.join(root, ".answer-entrance-evidence", label)
 await mkdir(out, { recursive: true })
 await build({
@@ -60,7 +60,6 @@ const js = await readFile(path.join(out, "fixture.mjs")),
   css = await readFile(path.join(out, "fixture.css")),
   missing = [],
   errors = [],
-  observations = [],
   checks = []
 const publicRoot = path.join(root, "packages/web/public")
 const mime = {
@@ -73,34 +72,46 @@ const mime = {
 }
 const server = createServer(async (req, res) => {
   const u = new URL(req.url ?? "/", "http://localhost")
+
   if (u.pathname === "/") {
     res.writeHead(200, { "content-type": "text/html" })
     res.end(
       '<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fixture.css"></head><body style="margin:0;background:#111"><div id="root" style="width:100vw;height:100vh;position:relative"></div><script type="module" src="/fixture.mjs"></script></body></html>',
     )
+
     return
   }
+
   if (u.pathname === "/fixture.mjs") {
     res.writeHead(200, { "content-type": "text/javascript" })
     res.end(js)
+
     return
   }
+
   if (u.pathname === "/fixture.css") {
     res.writeHead(200, { "content-type": "text/css" })
     res.end(css)
+
     return
   }
+
   if (u.pathname === "/favicon.ico") {
     res.writeHead(204)
     res.end()
+
     return
   }
+
   const f = path.resolve(publicRoot, decodeURIComponent(u.pathname).slice(1))
+
   if (!f.startsWith(publicRoot + path.sep)) {
     res.writeHead(403)
     res.end()
+
     return
   }
+
   try {
     res.writeHead(200, {
       "content-type": mime[path.extname(f)] ?? "application/octet-stream",
@@ -112,9 +123,12 @@ const server = createServer(async (req, res) => {
     res.end()
   }
 })
-await new Promise((r) => server.listen(0, "127.0.0.1", r))
+await new Promise((r) => {
+  server.listen(0, "127.0.0.1", r)
+})
 
-let browser
+let browser = undefined
+
 try {
   browser = await (engine === "webkit" ? webkit : chromium).launch(
     engine === "webkit"
@@ -128,11 +142,12 @@ try {
   )
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
   page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
-  await page.goto("http://127.0.0.1:" + server.address().port)
-  await page.waitForFunction(() => !!window.entranceQA)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
+  await page.waitForFunction(() => Boolean(window.entranceQA))
   const call = (method, ...args) =>
     page.evaluate(
-      async ({ method, args }) => window.entranceQA[method](...args),
+      ({ method: qaMethod, args: qaArgs }) =>
+        window.entranceQA[qaMethod](...qaArgs),
       { method, args },
     )
   const catalog = await page.evaluate(() => window.entranceQA.catalog)
@@ -161,6 +176,7 @@ try {
       config.reduced ? 0 : config.count,
       JSON.stringify({ theme, config, tracks }),
     )
+
     if (!config.reduced) {
       const [duration, stagger] = specs[preset]
       assert.deepEqual(
@@ -185,6 +201,7 @@ try {
         JSON.stringify({ theme, config, intermediate }),
       )
     }
+
     const final = await call("seek", 10000)
     assert(
       final.every(
@@ -196,12 +213,17 @@ try {
       final.map((c) => c.geometry),
       result.cards.map((c) => c.geometry),
     )
-    if (theme.id !== "razzia-original") assert.equal(await call("continue"), 0)
+
+    if (theme.id !== "razzia-original") {
+      assert.equal(await call("continue"), 0)
+    }
+
     checks.push({ theme: theme.id, version: theme.version, ...config, preset })
   }
   for (const theme of themes) {
-    for (const preset of Object.keys(specs))
+    for (const preset of Object.keys(specs)) {
       await verify(theme, { preset, count: 4 })
+    }
     console.log("PASS", theme.id, theme.version)
   }
   for (const theme of themes.filter((t) =>
@@ -214,16 +236,21 @@ try {
     ].includes(t.id),
   )) {
     for (const preset of Object.keys(specs)) {
-      for (const count of [2, 3, 5])
+      for (const count of [2, 3, 5]) {
         await verify(theme, {
           preset,
           count,
           images: true,
           photo: theme.id !== "razzia-original" && count === 3,
         })
+      }
       await verify(theme, { preset, count: 4, reduced: true })
     }
-    if (theme.id === "family-mixup") await verify(theme, { count: 4 })
+
+    if (theme.id === "family-mixup") {
+      await verify(theme, { count: 4 })
+    }
+
     console.log("PASS edges", theme.id, theme.version)
   }
   assert.deepEqual(errors, [])

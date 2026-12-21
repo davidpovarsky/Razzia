@@ -6,10 +6,10 @@ import { execFileSync } from "node:child_process"
 import assert from "node:assert/strict"
 const root = resolve(import.meta.dirname, "../../..")
 const locale = process.env.QA_LOCALE ?? "en"
-const label = process.env.QA_LABEL ?? "loading-neutral-" + locale
+const label = process.env.QA_LABEL ?? `loading-neutral-${locale}`
 const out = resolve(root, ".presentation-themes-evidence/editor-qa", label)
 await mkdir(out, { recursive: true })
-const fixture = JSON.parse(
+const fixture: unknown = JSON.parse(
   await readFile(
     resolve(
       root,
@@ -18,12 +18,20 @@ const fixture = JSON.parse(
     "utf8",
   ),
 )
+assert(
+  typeof fixture === "object" &&
+    fixture !== null &&
+    "status" in fixture &&
+    "quizId" in fixture &&
+    typeof fixture.quizId === "string",
+)
 assert.equal(fixture.status, "passed")
+const { quizId } = fixture
 const bootstrap = await readFile(
   resolve(root, "scripts/qa/start-package-server.ts"),
   "utf8",
 )
-const password = bootstrap.match(/const password = "([^"]+)"/)?.[1]
+const password = /const password = "([^"]+)"/.exec(bootstrap)?.[1]
 assert(password)
 const liveSource = await readFile(
   resolve(
@@ -52,15 +60,15 @@ page.on("console", (message) => {
     errors.push(message.text())
   }
 })
-let release = () => {}
-const gate = new Promise<void>((resolve) => {
-  release = resolve
+let release: () => void = () => undefined
+const gate = new Promise<void>((fulfil) => {
+  release = fulfil
 })
 let blocked = 0,
   modulePath = "",
-  during: unknown,
-  after: unknown,
-  failure: string | undefined
+  during: unknown = undefined,
+  after: unknown = undefined,
+  failure: string | undefined = undefined
 await page.route(/\/application-preview-stage\.tsx(?:\?|$)/u, async (route) => {
   blocked += 1
   modulePath = new URL(route.request().url()).pathname
@@ -72,7 +80,7 @@ await page.route(/\/application-preview-stage\.tsx(?:\?|$)/u, async (route) => {
     }),
   )
   await gate
-  await route.continue().catch(() => {})
+  await route.continue().catch(() => undefined)
 })
 
 try {
@@ -80,15 +88,21 @@ try {
     data: { email: "package-author@example.invalid", password },
   })
   assert.equal(login.status(), 200)
-  const session = await login.json()
+  const session: unknown = await login.json()
+  assert(
+    typeof session === "object" &&
+      session !== null &&
+      "token" in session &&
+      typeof session.token === "string",
+  )
   await page.addInitScript(
-    ({ token, locale }) => {
+    ({ token, locale: selectedLocale }) => {
       localStorage.setItem("token", token)
-      localStorage.setItem("i18nextLng", locale)
+      localStorage.setItem("i18nextLng", selectedLocale)
     },
     { token: session.token, locale },
   )
-  await page.goto("/manager/quizz/" + fixture.quizId, {
+  await page.goto(`/manager/quizz/${quizId}`, {
     waitUntil: "domcontentloaded",
   })
   await page
@@ -100,19 +114,20 @@ try {
   await expect
     .poll(async () => (await preview.innerText()).length, { timeout: 10000 })
     .toBeGreaterThan(0)
-  during = await preview.evaluate((root) => ({
+  during = await preview.evaluate((previewElement) => ({
     loading:
-      root
+      previewElement
         .querySelector("[data-editor-preview-loading]")
-        ?.textContent?.trim() ?? null,
+        ?.textContent.trim() ?? null,
     fallbackReason:
-      root
+      previewElement
         .querySelector("[data-editor-preview-fallback]")
         ?.getAttribute("data-editor-preview-fallback-reason") ?? null,
-    legacyNodes: root.querySelectorAll("[data-testid=native-game-surface]")
-      .length,
-    nativeNodes: root.querySelectorAll(".tzv4-stage").length,
-    text: root.textContent?.trim().slice(0, 1000),
+    legacyNodes: previewElement.querySelectorAll(
+      "[data-testid=native-game-surface]",
+    ).length,
+    nativeNodes: previewElement.querySelectorAll(".tzv4-stage").length,
+    text: previewElement.textContent.trim().slice(0, 1000),
   }))
   await page.screenshot({ path: resolve(out, "while-module-held.png") })
   release()
@@ -121,10 +136,12 @@ try {
     "family-mixup",
     { timeout: 60000 },
   )
-  after = await preview.evaluate((root) => ({
-    loading: root.querySelectorAll("[data-editor-preview-loading]").length,
-    fallback: root.querySelectorAll("[data-editor-preview-fallback]").length,
-    native: root
+  after = await preview.evaluate((previewElement) => ({
+    loading: previewElement.querySelectorAll("[data-editor-preview-loading]")
+      .length,
+    fallback: previewElement.querySelectorAll("[data-editor-preview-fallback]")
+      .length,
+    native: previewElement
       .querySelector(".tzv4-stage")
       ?.getAttribute("data-original-family"),
   }))
@@ -159,7 +176,9 @@ try {
   assert.deepEqual(errors, [])
 } catch (error) {
   failure = String((error as Error).stack ?? error)
-  await page.screenshot({ path: resolve(out, "failure.png") }).catch(() => {})
+  await page
+    .screenshot({ path: resolve(out, "failure.png") })
+    .catch(() => undefined)
 } finally {
   release()
   await browser.close()
@@ -174,7 +193,7 @@ const receipt = {
     encoding: "utf8",
   }).trim(),
   liveEditorSourceSha256: createHash("sha256").update(liveSource).digest("hex"),
-  quizId: fixture.quizId,
+  quizId,
   blocked,
   modulePath,
   during,

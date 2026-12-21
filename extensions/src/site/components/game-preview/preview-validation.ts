@@ -16,14 +16,17 @@ export async function retryPreviewValidation<T>(
 ): Promise<T> {
   for (let attempt = 0; ; attempt += 1) {
     signal.throwIfAborted()
+
     try {
       const value = await read(
         AbortSignal.any([signal, AbortSignal.timeout(20_000)]),
       )
       signal.throwIfAborted()
+
       return value
     } catch (error) {
       signal.throwIfAborted()
+
       if (attempt > 0 || !isTransient(error)) {
         throw error
       }

@@ -6,7 +6,10 @@ import {
   retireManagerClaims,
 } from "@razzia/socket/services/account-session-policy"
 import { deleteCookie } from "hono/cookie"
-import { resumeAccountBrowser, retireAccountBrowser } from "../../services/account-browser-cookie"
+import {
+  resumeAccountBrowser,
+  retireAccountBrowser,
+} from "../../services/account-browser-cookie"
 import { zValidator } from "@hono/zod-validator"
 import { SESSION_ROLES } from "@razzia/common/constants"
 import type { SessionClaims, SessionResponse } from "@razzia/common/types/auth"
@@ -119,11 +122,13 @@ const routes = new Hono()
     const token = await readRequestToken(c)
 
     if (!token) {
-      return c.json((await resumeAccountBrowser(c)) ?? await freshPlayerSession())
+      return c.json(
+        (await resumeAccountBrowser(c)) ?? (await freshPlayerSession()),
+      )
     }
 
-    let claims: SessionClaims | undefined
-    let expiredClaims: SessionClaims | undefined
+    let claims: SessionClaims | undefined = undefined
+    let expiredClaims: SessionClaims | undefined = undefined
 
     try {
       claims = await verifyToken(token)
@@ -141,13 +146,18 @@ const routes = new Hono()
       if (claims.managedClientId) {
         return c.json({ error: "client-session-expired" }, 401)
       }
+
       if (
         claims.role === SESSION_ROLES.MANAGER &&
         claims.exp - Math.floor(Date.now() / 1000) <= 60
       ) {
         const renewed = await resumeAccountBrowser(c, claims)
-        if (renewed) return c.json(renewed)
+
+        if (renewed) {
+          return c.json(renewed)
+        }
       }
+
       return c.json({
         token,
         clientId: claims.sub,
@@ -160,13 +170,18 @@ const routes = new Hono()
       if (canRefreshAsPlayer(expiredClaims)) {
         return c.json(await mintToken(expiredClaims.sub, SESSION_ROLES.PLAYER))
       }
+
       // Independently authenticate the browser, never the expired JWT.
       // A transient persistence error propagates instead of becoming logout.
       const renewed = await resumeAccountBrowser(c, expiredClaims)
-      if (renewed) return c.json(renewed)
+
+      if (renewed) {
+        return c.json(renewed)
+      }
     }
 
     deleteCookie(c, "tdz_media_auth", { path: "/media" })
+
     return c.json(await freshPlayerSession())
   })
   .post(
@@ -222,8 +237,10 @@ const routes = new Hono()
     if (!claims) {
       if (retiredBrowser) {
         deleteCookie(c, "tdz_media_auth", { path: "/media" })
+
         return c.json(await freshPlayerSession())
       }
+
       return c.json(
         { error: "errors:auth.unauthorized" },
         StatusCodes.UNAUTHORIZED,

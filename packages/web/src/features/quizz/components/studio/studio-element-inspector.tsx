@@ -616,8 +616,7 @@ export function StudioElementInspector({
                       aria-label={say("אפקט", "Effect")}
                       onChange={(event) =>
                         appearance({
-                          effect: event.target
-                            .value as ThemeElementStyle["effect"],
+                          effect: event.target.value,
                         })
                       }
                     >

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSED_MAINTAINED_SOURCE_SUCCESSOR_NOT_EXECUTED",
+  "candidateParent": "618ded0f09df76a749ca3c422489819a5d718602",
+  "purpose": "Additive current driver lineage; preserves the immutable C9 legacy-factory record and all executed snapshots.",
+  "predecessorAtC16": {
+    "path": "extensions/qa/native-recovery-20261211/native-check.mjs",
+    "bytes": 29040,
+    "sha256": "97cd680ee396a2e779a094e9432f09da81db0a806389174890a749beadce0d80",
+    "gitBlob": "46ecfa6c2c5cfac2ec2c53040af44657d02fc111",
+    "mode": "100644"
+  },
+  "proposedDriver": {
+    "path": "extensions/qa/native-recovery-20261211/native-check.mjs",
+    "bytes": 30210,
+    "sha256": "953abe80b22ad7f4d19438ca85abf65c80f13bfd4c3d843d0695c185c6a2e2f0",
+    "gitBlob": "07535cb824db824eee6589c75a0cdef94590088d",
+    "mode": "100644"
+  },
+  "historicalRecord": {
+    "path": "extensions/qa/fixture-type-context/legacy-factory-2fa.provenance.json",
+    "bytes": 4726,
+    "sha256": "be90e5395df5c65746bff95ce37322794f29b965caed84f53c745d14d0845668",
+    "gitBlob": "75f27b344e412f8e4c5d19aea972130d25236d07",
+    "sourceAtReview": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+    "unchanged": true
+  },
+  "historicalNativeProducer": {
+    "source": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+    "path": "extensions/qa/native-recovery-20261211/native-check.mjs",
+    "sha256": "97cd680ee396a2e779a094e9432f09da81db0a806389174890a749beadce0d80",
+    "bytes": 29040,
+    "gitBlob": "46ecfa6c2c5cfac2ec2c53040af44657d02fc111"
+  },
+  "unchangedFixture": {
+    "source": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+    "path": "extensions/qa/native-recovery-20261211/fixture.tsx",
+    "sha256": "bc235595be0d33f40348cca49babfb4ed53ffee0dc2a2e01604c54062fb32f30",
+    "bytes": 16295,
+    "gitBlob": "c95aeba1adb9ac7d3c1cc915347abb6e2ac5b36c"
+  },
+  "legacyOriginal": {
+    "source": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+    "path": "extensions/src/core/show-library/celebration-games.ts",
+    "sha256": "a0a5fb2b99a8efffa40d08edb816bc457db3262e70e652260ede00bbb6b21367",
+    "bytes": 5004,
+    "gitBlob": "1daac21e10e296efbef79abeb0c77b64f10bc272"
+  },
+  "legacyProjection": {
+    "path": "extensions/qa/fixture-type-context/legacy-factory-2fa.ts",
+    "sha256": "3041ea7809ea594ed379aeb7897ae0e9372c71150308d29b1dbce7ea6608c5d2",
+    "bytes": 5106,
+    "changes": "Exactly five import-specifier literals; complete original export/function body retained byte-for-byte."
+  },
+  "dependencySemantics": "The actual native producer loads exact2fa factory bytes, then resolves its relative imports from the selected current source's extensions/src/core/show-library directory. This projection models that hybrid contract, not an all-2fa transitive graph.",
+  "relationship": "The new maintained driver preserves exact Git 2fa legacy bytes and current-root import resolution. It does not relabel or replace C9 type-projection/capture evidence.",
+  "retainedHistoricalCaptureSnapshots": [
+    {
+      "file": "capture-sources/fixture-eedf2e65024081b2.tsx.txt",
+      "sha256": "eedf2e65024081b20caa5a2c960dd2cb6bd6863831d359cce88898a59b0ded55"
+    },
+    {
+      "file": "capture-sources/driver-a63cea152bc285b4.mjs.txt",
+      "sha256": "a63cea152bc285b4f6d6ca800a2ae67d1a9ab712ecce1cd036a8173f0c75bcb5"
+    },
+    {
+      "file": "capture-sources/fixture-02bd35140413dcd0.tsx.txt",
+      "sha256": "02bd35140413dcd0ad191767a9de28ea0165e94acb64ac1097e33fd84e160f53"
+    },
+    {
+      "file": "capture-sources/driver-b99b36787a75b52b.mjs.txt",
+      "sha256": "b99b36787a75b52ba3f5ea444f9bf6121f9cae81e50412e0fd0cc5639c9f0dec"
+    },
+    {
+      "file": "capture-sources/fixture-71c2bfe60a22a68f.tsx.txt",
+      "sha256": "71c2bfe60a22a68fb6b003746dac00c87ffcee6fef84046034a70b45942d80a3"
+    },
+    {
+      "file": "capture-sources/driver-6103b321758d8090.mjs.txt",
+      "sha256": "6103b321758d8090100d3cd20616f05736551f27758a900432d4402b4e59fdf7"
+    },
+    {
+      "file": "capture-sources/driver-d9c070d1d79db926.mjs.txt",
+      "sha256": "d9c070d1d79db926dbc9535da1a1ec0db9d9a9814719f7914b3485f453950631"
+    }
+  ],
+  "sourceChanges": {
+    "mechanical": [
+      "Remove unused stat import only; node:fs/promises remains imported.",
+      "Initialize browser, server and origin explicitly to their original undefined values; exact current config explicitly disables no-undefined.",
+      "Rename only page-observation roots to observationRoots; outer source roots stays unchanged.",
+      "Replace numeric n++ with n += 1; n starts at numeric zero and the expanding root traversal is otherwise unchanged.",
+      "Braces and statement padding preserve each original single statement/loop body, condition and branch.",
+      "Template literals preserve primitive-string paths, labels, MIME keys and actual HTML bytes; JSON.stringify remains evaluated once and followed by the same newline.",
+      "The two Promise executors still call the same RAF/server functions with the same callbacks; their previously ignored return values are no longer returned.",
+      "All four formerly empty rejection handlers explicitly return undefined, preserving the existing swallowed rejection and awaited completion."
+    ],
+    "promiseBoundaries": [
+      {
+        "function": "customCssResolver",
+        "oldLine": 158,
+        "reason": "The immediate synchronous executor preserves ordered id predicates and require.resolve calls. Each original result resolves a fresh Promise; plain return after early resolve prevents fallthrough. Thrown resolver errors reject automatically. No await or deferred .then callback added."
+      },
+      {
+        "function": "asset",
+        "oldLine": 325,
+        "reason": "The immediate synchronous executor retains assertions, decoded path, cache lookup, Git exec, asset report, conditional cache write and returned Buffer in the same order. Cache hit resolves then returns. Original thrown work still rejects. Actual caller awaits it inside the unchanged server try/catch."
+      },
+      {
+        "function": "observe",
+        "oldLine": 389,
+        "reason": "The immediate synchronous executor invokes page.evaluate at the original point and resolves a fresh outer adopting Promise with its result; a synchronous call throw rejects. Browser callback is byte-equivalent after only recorded mechanical edits/indentation. All three actual callers keep their original await inside case try/catch."
+      }
+    ]
+  },
+  "originalDiagnostics": {
+    "errors": 102,
+    "warnings": 1,
+    "sourceOnlyMapped": 103,
+    "lintExecuted": false
+  },
+  "runtimeExecuted": false,
+  "visualAcceptance": null,
+  "candidateCommit": null,
+  "historicalResultsUnchanged": true
+}

@@ -27,20 +27,14 @@ const server = createServer(async (req, res) => {
   if (url.pathname === "/") {
     res.writeHead(200, { "Content-Type": "text/html" })
     res.end(
-      "<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'><style>body{font:15px Arial;background:#eef0f6;margin:16px}main{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}article{margin:0;background:white;border-radius:12px;overflow:hidden}img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}h2{font-size:15px;padding:0 12px}canvas{display:none}@media(max-width:600px){main{grid-template-columns:1fr}}</style><main>" +
-        rows
-          .map(
-            (row) =>
-              "<article><img src='" +
-              row.url +
-              "' alt=''><h2>" +
-              row.id +
-              " · " +
-              row.title +
-              "</h2></article>",
-          )
-          .join("") +
-        "</main>",
+      `<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'><style>body{font:15px Arial;background:#eef0f6;margin:16px}main{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}article{margin:0;background:white;border-radius:12px;overflow:hidden}img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}h2{font-size:15px;padding:0 12px}canvas{display:none}@media(max-width:600px){main{grid-template-columns:1fr}}</style><main>${rows
+        .map(
+          (row) =>
+            `<article><img src='${row.url}' alt=''><h2>${row.id} · ${
+              row.title
+            }</h2></article>`,
+        )
+        .join("")}</main>`,
     )
 
     return
@@ -58,7 +52,9 @@ const server = createServer(async (req, res) => {
   res.writeHead(200, { "Content-Type": "image/png" })
   res.end(await readFile(path.join(site, url.pathname.slice(1))))
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
 const browser = await chromium.launch({
   executablePath: "/opt/credit-monitor/browser/chrome",
   headless: true,
@@ -69,7 +65,7 @@ try {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 1100 },
   })
-  await page.goto("http://127.0.0.1:" + server.address().port)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
   await page.locator("img").evaluateAll(async (imgs) => {
     await Promise.all(imgs.map((img) => img.decode()))
   })
@@ -80,7 +76,7 @@ try {
       canvas.height = 360
       const c = canvas.getContext("2d")
       c.drawImage(img, 0, 0, 640, 360)
-      const data = c.getImageData(0, 0, 640, 360).data
+      const { data } = c.getImageData(0, 0, 640, 360)
       const linear = (value) => {
         const s = value / 255
 
@@ -122,7 +118,7 @@ try {
   })
   await writeFile(
     path.join(here, "background-measurements.json"),
-    JSON.stringify(
+    `${JSON.stringify(
       {
         schema: 1,
         browser: browser.version(),
@@ -133,7 +129,7 @@ try {
       },
       null,
       2,
-    ) + "\n",
+    )}\n`,
   )
   console.log(
     JSON.stringify({
@@ -145,5 +141,7 @@ try {
   )
 } finally {
   await browser.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }

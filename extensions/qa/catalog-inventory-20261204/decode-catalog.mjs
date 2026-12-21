@@ -7,7 +7,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const inventory = JSON.parse(
   await readFile(path.join(here, "inventory-files.json"), "utf8"),
 )
-const site = inventory.summary.site
+const { site } = inventory.summary
 const items = inventory.items.filter(
   (item) => item.roles.includes("music") || item.roles.includes("sfx"),
 )
@@ -37,7 +37,7 @@ const server = createServer(async (req, res) => {
       return
     }
 
-    const file = path.resolve(site, "." + url.pathname)
+    const file = path.resolve(site, `.${url.pathname}`)
 
     if (!file.startsWith(site + path.sep)) {
       res.writeHead(403)
@@ -57,14 +57,16 @@ const server = createServer(async (req, res) => {
     res.end(String(error))
   }
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
 const browser = await chromium.launch({
   executablePath: "/opt/credit-monitor/browser/chrome",
   headless: true,
   args: ["--no-sandbox"],
 })
 const page = await browser.newPage()
-await page.goto("http://127.0.0.1:" + server.address().port)
+await page.goto(`http://127.0.0.1:${server.address().port}`)
 await page.evaluate(() => {
   window.catalogContext = new AudioContext()
 })
@@ -81,14 +83,14 @@ const report = {
 
 try {
   for (const item of items) {
-    let result
+    let result = undefined
 
     try {
       result = await page.evaluate(async (url) => {
         const response = await fetch(url)
 
         if (!response.ok) {
-          throw new Error("HTTP " + response.status)
+          throw new Error(`HTTP ${response.status}`)
         }
 
         const buffer = await window.catalogContext.decodeAudioData(
@@ -100,9 +102,9 @@ try {
           last = -1,
           clipped = 0
         const threshold = 0.001
-        for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+        for (let channel = 0; channel < buffer.numberOfChannels; channel += 1) {
           const samples = buffer.getChannelData(channel)
-          for (let i = 0; i < samples.length; i++) {
+          for (let i = 0; i < samples.length; i += 1) {
             const absolute = Math.abs(samples[i])
 
             if (absolute > peak) {
@@ -112,7 +114,7 @@ try {
             sumSquares += samples[i] * samples[i]
 
             if (absolute >= 1) {
-              clipped++
+              clipped += 1
             }
 
             if (absolute >= threshold) {
@@ -163,7 +165,7 @@ try {
     })
     await writeFile(
       path.join(here, "audio-decode.json"),
-      JSON.stringify(report, null, 2) + "\n",
+      `${JSON.stringify(report, null, 2)}\n`,
     )
     console.log(
       JSON.stringify({
@@ -180,14 +182,20 @@ try {
   report.passed = report.items.every((item) => item.decoded)
   await writeFile(
     path.join(here, "audio-decode.json"),
-    JSON.stringify(report, null, 2) + "\n",
+    `${JSON.stringify(report, null, 2)}\n`,
   )
 
   if (!report.passed) {
     process.exitCode = 1
   }
 } finally {
-  await page.evaluate(() => window.catalogContext.close()).catch(() => {})
+  await page
+    .evaluate(() => window.catalogContext.close())
+    .catch(() => {
+      // The audio context may already be closed after a decoder failure.
+    })
   await browser.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }

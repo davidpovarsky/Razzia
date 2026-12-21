@@ -1,7 +1,8 @@
 /* oxlint-disable no-await-in-loop -- Real preview chapter and account transitions are sequential. */
 import type { readAccountPreviewSource } from "../../../extensions/src/server/api/account-preview-source"
 import type { QuizzWithId } from "../../common/src/types/game"
-import { test, expect, type Page } from "@playwright/test"
+import type { PublicFullShowData } from "../../../extensions/src/core/studio-timeline-schema"
+import { test, expect, type Page, type TestInfo } from "@playwright/test"
 import { observeAdvancingPreviewAudio } from "../fixtures/observe-preview-audio"
 import { EXTENSION_EVENTS } from "../../../extensions/src/core/constants"
 import { createPackageFixture } from "../../../extensions/src/testkit/package-fixtures"
@@ -23,12 +24,17 @@ interface RuntimeClaim {
   exp: number
 }
 const managed = { "X-Tadazz-Session": "managed-client" }
+type LobbyPresentation = Pick<
+  PublicFullShowData,
+  "joinMode" | "showPin" | "pinRequired" | "dialNumber"
+>
 interface LiveState {
   phase: string
   pause?: {
     paused: boolean
   }
   extras: {
+    lobbyFullShow?: LobbyPresentation
     resultPlayback?: {
       elapsedMs: number
       sampledAt: number
@@ -52,6 +58,7 @@ async function observeStates(page: Page) {
             paused: boolean
           }
           extras: {
+            lobbyFullShow?: LobbyPresentation
             resultPlayback?: {
               elapsedMs: number
               sampledAt: number
@@ -84,7 +91,17 @@ async function observeStates(page: Page) {
           epoch: value.epoch,
           seq: value.seq,
           pause: value.pause,
-          extras: { resultPlayback: value.extras.resultPlayback },
+          extras: {
+            resultPlayback: value.extras.resultPlayback,
+            lobbyFullShow: value.extras.lobbyFullShow
+              ? {
+                  joinMode: value.extras.lobbyFullShow.joinMode,
+                  showPin: value.extras.lobbyFullShow.showPin,
+                  pinRequired: value.extras.lobbyFullShow.pinRequired,
+                  dialNumber: value.extras.lobbyFullShow.dialNumber,
+                }
+              : undefined,
+          },
           theme: value.extras.defaults?.showTheme,
         })
       })
@@ -103,6 +120,82 @@ async function observeStates(page: Page) {
   await page.evaluate(install, EXTENSION_EVENTS.STATE)
 
   return states
+}
+async function expectInstalledPhoneLobby({
+  page,
+  hostStates,
+  roomPin,
+  style,
+  role,
+  info,
+}: {
+  page: Page
+  hostStates: LiveState[]
+  roomPin: string
+  style: string
+  role: "host" | "spectator"
+  info: TestInfo
+}) {
+  // This unchanged fixture defaults to phone-only; mode comes from its real host state.
+  const readLobby = () =>
+    hostStates.findLast(
+      ({ phase, extras }) => phase === "lobby" && extras.lobbyFullShow,
+    )?.extras.lobbyFullShow
+  await expect.poll(readLobby).toMatchObject({
+    joinMode: "phone-only",
+    showPin: true,
+  })
+  const lobby = readLobby()
+
+  if (!lobby) {
+    throw new Error("Missing authoritative public lobby presentation")
+  }
+
+  const runtime = page.getByTestId("package-runtime-frame")
+  await expect(runtime).toHaveCount(1)
+  await expect(runtime).toBeVisible()
+  await expect(runtime).toHaveAttribute("data-runtime-metadata", "3")
+  await expect(runtime).toHaveAttribute("aria-busy", "false")
+  const frame = page.frameLocator('[data-testid="package-runtime-frame"]')
+  const stage = frame.locator("main[data-theme-layout]")
+  await expect(stage).toHaveAttribute("data-theme-layout", style)
+  await expect(stage).toHaveAttribute("data-phase", "lobby")
+  const roomJoin = stage.locator("[data-tadazz-room-join]")
+  await expect(roomJoin).toBeVisible()
+  const pin = roomJoin.locator("[data-tadazz-join-code]")
+  await expect(pin).toHaveText(roomPin)
+  await expect(pin).toHaveAttribute("dir", "ltr")
+  await expect(roomJoin.locator("svg")).toHaveCount(0)
+  await expect(roomJoin.locator("a")).toHaveCount(0)
+  const phone = roomJoin.locator("[data-tadazz-join-phone]")
+
+  if (lobby.dialNumber) {
+    await expect(phone).toBeVisible()
+    await expect(phone).toHaveText(lobby.dialNumber)
+  } else {
+    await expect(phone).toHaveCount(0)
+  }
+
+  const screenshot = info.outputPath(`installed-${role}-lobby.png`)
+  await page.screenshot({ path: screenshot, fullPage: true })
+  await info.attach(`installed-${role}-lobby`, {
+    path: screenshot,
+    contentType: "image/png",
+  })
+  await info.attach(`installed-${role}-lobby-contract`, {
+    body: JSON.stringify({
+      role,
+      authoritativeStateRole: "host",
+      lobby,
+      launchedRoomPin: roomPin,
+      renderedPin: await pin.textContent(),
+      renderedPhone: await phone.allTextContents(),
+      layout: await stage.getAttribute("data-theme-layout"),
+      phase: await stage.getAttribute("data-phase"),
+      metadataVersion: await runtime.getAttribute("data-runtime-metadata"),
+    }),
+    contentType: "application/json",
+  })
 }
 test("assigned client rehearses the canonical installed game with native private media, then opens its real room", async ({
   browser,
@@ -573,11 +666,15 @@ test("assigned client rehearses the canonical installed game with native private
       "data-show-theme",
       `fixture-${style}`,
     )
-    // Joining remains platform-owned even when this package implements lobby.
-    const hostLobby = page.getByTestId("tadazz-screen-lobby")
-    await expect(hostLobby).toBeVisible()
-    await expect(hostLobby.getByTestId("tadazz-lobby-pin")).toHaveText(roomPin)
-    await expect(page.getByTestId("package-runtime-frame")).toHaveCount(0)
+    // Installed v3 themes render the server-owned lobby contract through the SDK.
+    await expectInstalledPhoneLobby({
+      page,
+      hostStates,
+      roomPin,
+      style,
+      role: "host",
+      info,
+    })
     const guestJoin = page.getByTestId("host-guest-join-toggle")
 
     if ((await guestJoin.getAttribute("aria-checked")) !== "true") {
@@ -596,12 +693,14 @@ test("assigned client rehearses the canonical installed game with native private
       "data-role",
       "spectator",
     )
-    const displayLobby = display.getByTestId("tadazz-screen-lobby")
-    await expect(displayLobby).toBeVisible()
-    await expect(displayLobby.getByTestId("tadazz-lobby-pin")).toHaveText(
+    await expectInstalledPhoneLobby({
+      page: display,
+      hostStates,
       roomPin,
-    )
-    await expect(display.getByTestId("package-runtime-frame")).toHaveCount(0)
+      style,
+      role: "spectator",
+      info,
+    })
     const participantContext = await browser.newContext({
       baseURL,
       ignoreHTTPSErrors: true,

@@ -673,6 +673,68 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Preserve the compact strip for short labels. Longer names or scores receive
+   separate measured rows, so the full text stays readable inside its panel. */
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-world:not(.ap-sports-arena)
+  .ap-score-name {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-world:not(.ap-sports-arena)
+  .ap-score-strip[data-score-layout="stacked"] {
+  bottom: 16px;
+}
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-world:not(.ap-sports-arena)
+  .ap-score-strip[data-score-layout="stacked"]
+  .ap-score-capsule {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr);
+  grid-template-rows: 56px 44px;
+  column-gap: 12px;
+  row-gap: 0;
+  height: 116px;
+  padding: 6px 18px;
+}
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-score-strip[data-score-layout="stacked"]
+  .ap-emblem {
+  grid-row: 1 / 3;
+}
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-score-strip[data-score-layout="stacked"]
+  :is(.ap-score-name, .ap-score-value) {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+.tzv4-stage[data-original-version="1.1.0"] .ap-score-value-text {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+  white-space: nowrap;
+}
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-sports-arena
+  .ap-score-strip[data-score-layout="stacked"]
+  .ap-score-capsule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 76px 56px;
+  gap: 8px 0;
+  height: 164px;
+  padding-block: 8px;
+}
+
 .tzv4-stage[data-original-version="1.1.0"]
   .ap-world
   .og-answers[data-results="false"]
@@ -1700,6 +1762,7 @@
 }
 .tzv4-stage[data-original-version="1.1.0"] .ap-world .og-leader {
   height: 112px;
+  padding-inline: 24px;
   border: 3px solid transparent;
   border-radius: 18px;
   background:
@@ -1728,6 +1791,65 @@
   color: var(--ap-highlight);
   font-size: 53px;
 }
+
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-world
+  .og-leaderboard[data-wide-score="true"]
+  .og-leader {
+  grid-template-columns: 104px minmax(0, 1fr) 300px;
+}
+
+/* Only the approved 1.1 ranking uses these fitted slots. Score labels have
+   their own line and cannot push a long number outside the authored row. */
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-world
+  .og-leader
+  .ap-leader-name {
+  min-width: 0;
+  height: calc(100% - 12px);
+  display: flex;
+  align-items: center;
+}
+.tzv4-stage[data-original-version="1.1.0"] .ap-leader-name-text {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1.2;
+}
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-world
+  .og-leader
+  .ap-leader-score {
+  min-width: 0;
+  height: calc(100% - 6px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+.tzv4-stage[data-original-version="1.1.0"] .ap-leader-score-value {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  line-height: 1;
+  white-space: nowrap;
+}
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-world
+  .og-leader
+  .ap-leader-score
+  small {
+  flex: none;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 .tzv4-stage[data-original-version="1.1.0"] .ap-world .og-leader:first-child {
   box-shadow:
     0 0 20px color-mix(in srgb, var(--ap-metal) 36%, transparent),
@@ -2142,6 +2264,42 @@
 .tzv4-stage[data-original-version="1.1.0"] .tz-custom-screen .tz-card {
   border-color: var(--ap-metal);
 }
+/* The original Crown podium has a painted crest around stage y=860.
+   Reserve separate live-name and score regions rather than painting on it. */
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"]
+  [data-royal-winner]
+  :is(.tz-win-name, .tz-win-score, .tz-win-headline) {
+  text-shadow: none;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"]
+  [data-royal-winner]
+  .tz-win-name {
+  inset: 670px 240px auto;
+  height: 120px;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"]
+  [data-royal-winner]
+  .tz-win-score {
+  inset: 930px 180px auto;
+  height: 110px;
+  font-size: max(56px, calc(14px / var(--scale)));
+  line-height: 1.1;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"]
+  :is(.royal-winning-name, .royal-winning-score) {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: 1.1;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"]
+  .royal-winning-name {
+  font-size: max(86px, calc(18px / var(--scale)));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tzv4-stage[data-original-version="1.1.0"] .ap-world *,
   .tzv4-stage[data-original-version="1.1.0"] .ap-full-show * {
@@ -2180,4 +2338,90 @@
 }
 .tzv4-stage[data-original-version="1.1.0"] .tz-unified-lobby .tz-lobby-players {
   top: calc(var(--join-top) + var(--join-height) + 58px);
+}
+
+/* Registered Royal 1.1 closing only: keep the original central crown and
+   podium at their source aspect ratio, with live copy at phone reading size. */
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"] {
+  --royal-native-art-height: min(var(--native-stage-height), 1400px);
+  --royal-native-art-top: calc(
+    (var(--native-stage-height) - var(--royal-native-art-height)) / 2
+  );
+  --native-scene-caption-size: calc(20px / var(--scale));
+  --native-finale-caption-top: calc(
+    var(--royal-native-art-top) + var(--royal-native-art-height) * 0.42
+  );
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  .stage-bg {
+  background-size: auto var(--royal-native-art-height) !important;
+  background-repeat: no-repeat;
+  background-color: #030d23;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  [data-royal-winner]
+  .tz-win-logo {
+  top: calc(
+    var(--royal-native-art-top) + var(--royal-native-art-height) * 0.245
+  );
+  width: 420px;
+  filter: none;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  [data-royal-winner]
+  .tz-win-headline {
+  max-height: calc(var(--royal-native-art-height) * 0.12);
+  margin: 0 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  pointer-events: auto;
+  text-wrap: balance;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  [data-royal-winner]
+  .tz-win-name {
+  inset: calc(
+      var(--royal-native-art-top) + var(--royal-native-art-height) * 0.54
+    )
+    54px auto;
+  height: calc(var(--royal-native-art-height) * 0.2);
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  .royal-native-winning-name {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  font-size: calc(28px / var(--scale));
+  line-height: 1.16;
+  letter-spacing: normal;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+  overflow-y: auto;
+  pointer-events: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  .royal-native-winning-name
+  > span {
+  flex: none;
+  margin-block: auto;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  .royal-native-winning-name:focus-visible {
+  outline: 2px solid var(--ap-highlight);
+  outline-offset: 5px;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  [data-royal-winner]
+  .tz-win-score {
+  inset: calc(
+      var(--royal-native-art-top) + var(--royal-native-art-height) * 0.9
+    )
+    54px auto;
+  height: calc(var(--royal-native-art-height) * 0.08);
+  font-size: calc(20px / var(--scale));
+  line-height: 1.15;
 }

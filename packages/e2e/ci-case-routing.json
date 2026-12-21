@@ -6,6 +6,13 @@
   "portableOriginalSourceCases": 145,
   "operatorOriginalSourceCases": 8,
   "additionalNormalSpeedSourceCases": 7,
+  "additionalOrdinarySourceCases": 1,
+  "additionalOrdinaryCases": [
+    {
+      "file": "studio-native-parity.spec.ts",
+      "title": "Support deep links select native controls without discarding unsaved input"
+    }
+  ],
   "lanes": [
     {
       "name": "ordinary",

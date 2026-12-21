@@ -509,7 +509,23 @@
       "mergeError": "Could not import questions. Your game is unchanged.",
       "questionOnly": "This is a full show or contains unsupported linked scenes. Import a question-only workbook here, or use the full-show importer.",
       "linked": "This question needs its original observation, reveal or story sequence.",
-      "personalise": "Personalisation, approved photos or verified answers are required."
+      "personalise": "Personalisation, approved photos or verified answers are required.",
+      "export": {
+        "button": "Download Excel",
+        "scope": "Questions to download",
+        "selected": "Selected questions",
+        "game": "All questions from this game",
+        "description": "Includes question text, answers, correct answers, timers, and question types.",
+        "summary": "Ready to export: {{ready}} / {{total}}",
+        "excluded": "Not included: {{count}}",
+        "media": "Add this question from the library to keep its images and media.",
+        "settings": "Add this question from the library to keep its settings.",
+        "type": "Add this question from the library to keep its question type.",
+        "invalid": "This question cannot be included in a simple Excel file.",
+        "download": "Download questions ({{count}})",
+        "error": "Couldn't download the questions. Please try again.",
+        "limit": "You can download up to {{count}} questions in one Excel file."
+      }
     },
     "editing": {
       "fixedQuestionLeadIn": "The question appears first. Answers and the timer open together after 2 seconds in every game and theme.",

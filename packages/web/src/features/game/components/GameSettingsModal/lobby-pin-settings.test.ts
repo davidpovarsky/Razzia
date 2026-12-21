@@ -8,8 +8,8 @@ vi.mock("react-i18next", () => ({
 }))
 
 const checkbox = (props: Parameters<typeof LobbyPresentationSettings>[0]) =>
-  renderToStaticMarkup(createElement(LobbyPresentationSettings, props)).match(
-    /<input[^>]*type="checkbox"[^>]*>/u,
+  /<input[^>]*type="checkbox"[^>]*>/u.exec(
+    renderToStaticMarkup(createElement(LobbyPresentationSettings, props)),
   )?.[0] ?? ""
 
 describe("lobby PIN settings", () => {

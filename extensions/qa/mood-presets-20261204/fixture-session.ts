@@ -1,3 +1,4 @@
 export const getClientId = () => "mood-synthetic-owner"
 
-export const ensureSession = async () => ({ token: "loopback-fixture-only" })
+export const ensureSession = () =>
+  Promise.resolve({ token: "loopback-fixture-only" })

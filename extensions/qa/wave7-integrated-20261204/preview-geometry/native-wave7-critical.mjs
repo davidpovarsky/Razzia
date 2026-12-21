@@ -95,7 +95,7 @@ try {
       })
 
       try {
-        await page.goto(server.origin + "/?game=" + game, {
+        await page.goto(`${server.origin}/?game=${game}`, {
           waitUntil: "domcontentloaded",
           timeout: 120_000,
         })
@@ -104,16 +104,16 @@ try {
           null,
           { timeout: 120_000 },
         )
-        for (const item of cases.filter((item) => item.game === game)) {
+        for (const item of cases.filter((candidateCase) => candidateCase.game === game)) {
           await page.evaluate(
             (index) => window.fullPreviewQA.seek(index),
             item.index,
           )
           await page.evaluate(
             () =>
-              new Promise((resolve) =>
-                requestAnimationFrame(() => requestAnimationFrame(resolve)),
-              ),
+              new Promise((resolve) => {
+                requestAnimationFrame(() => requestAnimationFrame(resolve))
+              }),
           )
           await page.waitForFunction(
             (index) => {
@@ -135,8 +135,9 @@ try {
 
           if (state.fitOverflow.length) {
             errors.push(
-              "fit overflow: " +
-                state.fitOverflow.map((item) => item.text).join(" | "),
+              `fit overflow: ${state.fitOverflow
+                .map((overflowEntry) => overflowEntry.text)
+                .join(" | ")}`,
             )
           }
 
@@ -148,7 +149,7 @@ try {
                   (!inside(run.rect, run.container) ||
                     (run.ink && !inside(run.ink, run.container)))))
             ) {
-              errors.push("clipped text: " + run.text)
+              errors.push(`clipped text: ${run.text}`)
             }
           }
           for (const badge of state.badges) {
@@ -232,7 +233,7 @@ try {
       } finally {
         await page.close()
         await writeFile(
-          path.join(here, name + ".json"),
+          path.join(here, `${name}.json`),
           JSON.stringify(report, null, 2),
         )
       }
@@ -250,7 +251,7 @@ try {
   await browser.close()
   report.finishedAt = new Date().toISOString()
   await writeFile(
-    path.join(here, name + ".json"),
+    path.join(here, `${name}.json`),
     JSON.stringify(report, null, 2),
   )
 }

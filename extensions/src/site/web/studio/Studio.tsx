@@ -21,7 +21,11 @@ import {
   Wrench,
   X,
 } from "lucide-react"
-import { ensureSession, getClientId, markExplicitLogout } from "@razzia/web/lib/session"
+import {
+  ensureSession,
+  getClientId,
+  markExplicitLogout,
+} from "@razzia/web/lib/session"
 import { socketClient } from "@razzia/web/features/game/contexts/socket-context"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import { ReferenceCanvas } from "../shared/ReferenceCanvas"
@@ -37,6 +41,8 @@ import {
   type Account,
 } from "../../adapters/client"
 import { useSiteText } from "../../locales"
+import { useTranslation } from "react-i18next"
+import { themeCatalogText } from "@razzia/web/features/quizz/components/studio/theme-catalog-copy"
 import { useManagedClientText } from "../../locales/clients"
 import { AccountPanel } from "./AccountPanel"
 import { GamePoster } from "./GamePoster"
@@ -110,6 +116,11 @@ const navigation = [
 ] as const
 const studioPath = (section: string) =>
   section === "dashboard" ? "/studio" : `/studio/${section}`
+
+// Capabilities arrive as JSON; retain the runtime role check at this boundary.
+function isActivityAdministrator(role: unknown): boolean {
+  return role === "activity_admin"
+}
 
 export function Studio() {
   const t = useSiteText()
@@ -241,6 +252,7 @@ export function Studio() {
 }
 
 function StudioWorkspace({ account }: { account: Account }) {
+  const { i18n } = useTranslation()
   const previewProvider = useMemo(
     () => createAccountPreviewProvider(account.id),
     [account.id],
@@ -255,7 +267,7 @@ function StudioWorkspace({ account }: { account: Account }) {
       id !== "activity" ||
       (activityAccess.isSuccess &&
         activityAccess.data.enabled &&
-        activityAccess.data.role === "activity_admin"),
+        isActivityAdministrator(activityAccess.data.role)),
   )
   const queryClient = useQueryClient()
   const path = useRouterState({ select: (state) => state.location.pathname })
@@ -317,7 +329,7 @@ function StudioWorkspace({ account }: { account: Account }) {
         setMenu(false)
       } else if (event.key === "Tab") {
         const controls = focusable()
-        const first = controls[0]
+        const first = controls.at(0)
         const last = controls.at(-1)
         const active = (panel.getRootNode() as ShadowRoot).activeElement
 
@@ -379,23 +391,32 @@ function StudioWorkspace({ account }: { account: Account }) {
   useEffect(() => {
     let active = true
     const check = () => {
-      void ensureSession().then(() => {
-        if (!active) return
-        if (!hasManagerSession() || getClientId() !== account.id) {
-          setExpired(true)
-          void queryClient.cancelQueries()
-          queryClient.clear()
-          window.location.replace(
-            `/login?returnTo=${encodeURIComponent(window.location.pathname + window.location.search)}`,
-          )
-        }
-      }).catch(() => {
-        // Temporary connectivity failure must not demote an owner to a guest.
-      })
+      void ensureSession()
+        .then(() => {
+          if (!active) {
+            return
+          }
+
+          if (!hasManagerSession() || getClientId() !== account.id) {
+            setExpired(true)
+            void queryClient.cancelQueries()
+            queryClient.clear()
+            window.location.replace(
+              `/login?returnTo=${encodeURIComponent(window.location.pathname + window.location.search)}`,
+            )
+          }
+        })
+        .catch(() => {
+          // Temporary connectivity failure must not demote an owner to a guest.
+        })
     }
     const timer = window.setInterval(check, 15000)
     const onStorage = (event: StorageEvent) => {
-      if (!event.key || event.key === "token" || event.key === "tadazz.explicit-sign-out") {
+      if (
+        !event.key ||
+        event.key === "token" ||
+        event.key === "tadazz.explicit-sign-out"
+      ) {
         setExpired(true)
         void queryClient.cancelQueries()
         queryClient.clear()
@@ -462,6 +483,17 @@ function StudioWorkspace({ account }: { account: Account }) {
   const title =
     navigation.find(([id]) => id === section)?.[1] ??
     (section === "create" ? "Create a game" : "Prepare show")
+  const navigationLabel = (id: string, label: string): string => {
+    if (id === "activity") {
+      return activityText("title")
+    }
+
+    if (id === "clients") {
+      return clientText("ownerTitle")
+    }
+
+    return t(label)
+  }
 
   return (
     <InlineGamePreviewBoundary
@@ -515,11 +547,7 @@ function StudioWorkspace({ account }: { account: Account }) {
                     aria-current={section === id ? "page" : undefined}
                   >
                     <Icon size={18} />
-                    {id === "activity"
-                      ? activityText("title")
-                      : id === "clients"
-                        ? clientText("ownerTitle")
-                        : t(label)}
+                    {navigationLabel(id, label)}
                   </SiteLink>
                 ))}
             </nav>
@@ -587,13 +615,7 @@ function StudioWorkspace({ account }: { account: Account }) {
                   <Menu />
                 </SiteButton>
                 {compactNavigation && (
-                  <strong>
-                    {section === "activity"
-                      ? activityText("title")
-                      : section === "clients"
-                        ? clientText("ownerTitle")
-                        : t(title)}
-                  </strong>
+                  <strong>{navigationLabel(section, title)}</strong>
                 )}
               </div>
               <div className="top-actions">
@@ -602,8 +624,16 @@ function StudioWorkspace({ account }: { account: Account }) {
                     <Search size={16} />
                     <input
                       type="search"
-                      placeholder={t("Search games")}
-                      aria-label={t("Search games")}
+                      placeholder={
+                        section === "themes"
+                          ? themeCatalogText(i18n.language, "search")
+                          : t("Search games")
+                      }
+                      aria-label={
+                        section === "themes"
+                          ? themeCatalogText(i18n.language, "search")
+                          : t("Search games")
+                      }
                       value={search}
                       onChange={(event) => setSearch(event.target.value)}
                     />

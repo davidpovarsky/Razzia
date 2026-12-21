@@ -296,6 +296,7 @@ export function removeStudioAnswer(
 
 function selectedSequenceTheme(snapshot: StudioSnapshot) {
   const { extras, item } = selectedStudioCard(snapshot)
+
   return (
     resolveSequenceTheme(
       extras.defaults,
@@ -415,6 +416,7 @@ export function applyStudioElementStyle(
   }
 
   const base = extras.defaults.showTheme ?? createDefaultShowTheme()
+
   if (
     scope === "game" &&
     base.id === theme.id &&
@@ -441,8 +443,11 @@ export function applyStudioElementStyle(
     const effective =
       resolveSequenceTheme(extras.defaults, extras.timeline, index) ??
       createDefaultShowTheme()
-    if (effective.id !== theme.id || effective.version !== theme.version)
+
+    if (effective.id !== theme.id || effective.version !== theme.version) {
       continue
+    }
+
     if (scope === "card" && entry.id !== item?.id) {
       continue
     }

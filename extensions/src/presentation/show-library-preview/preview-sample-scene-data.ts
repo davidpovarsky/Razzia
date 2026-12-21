@@ -17,6 +17,7 @@ export function previewSampleSceneData(
   ) {
     return supplied
   }
+
   const sampleNames: Record<string, string> = {
     en: "Sample player",
     he: "שחקן לדוגמה",
@@ -43,8 +44,7 @@ export function previewSampleSceneData(
       ...(revealFromRank ? { revealFromRank } : {}),
       entries: scores.slice(0, revealFromRank ?? 4).map((points, index) => ({
         rank: index + 1,
-        displayName:
-          (sampleNames[locale] ?? sampleNames.en) + " " + (index + 1),
+        displayName: `${sampleNames[locale] ?? sampleNames.en} ${index + 1}`,
         points,
       })),
     },

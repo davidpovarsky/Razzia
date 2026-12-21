@@ -1,0 +1,15 @@
+{
+  "phase": "Immediately after pass-04-after and before explicit release to AP",
+  "parentPort": {
+    "port": 45430,
+    "connectEx": 111
+  },
+  "nativeChildPort": {
+    "port": 35665,
+    "connectEx": 111
+  },
+  "remainingOwnedPids": [],
+  "sourceStatusPorcelain": "",
+  "sourceCommit": "afcacc73de143f04f189e5549a06bf134d3d870d",
+  "recordedFrom": "Post-pass Sentinel read-only observation and pass-04-after-RESOURCE_REPORT.json; no port ownership is asserted after release."
+}

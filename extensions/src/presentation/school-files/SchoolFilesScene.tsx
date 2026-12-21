@@ -389,8 +389,11 @@ function QuestionComposition({
         <Brand />
         <div className="bms-header-meta">
           <span className="bms-file-pill">
-            {copy.file} {number ?? copy.openFile}
-            {number && data.totalQuestions ? ` / ${data.totalQuestions}` : ""}
+            {copy.file}{" "}
+            <bdi dir={number === undefined ? "auto" : "ltr"}>
+              {number ?? copy.openFile}
+              {number && data.totalQuestions ? ` / ${data.totalQuestions}` : ""}
+            </bdi>
           </span>
           {parts.clock}
         </div>

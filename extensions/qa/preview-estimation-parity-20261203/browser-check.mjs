@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { createServer } from "node:http"
-import { readFile, mkdir, writeFile, stat } from "node:fs/promises"
+import { readFile, mkdir, writeFile } from "node:fs/promises"
 import { createHash } from "node:crypto"
 import { execFileSync } from "node:child_process"
 import path from "node:path"
@@ -83,7 +83,7 @@ const server = createServer(async (req, res) => {
   const base = allowedRuntime
     ? runtimeDir
     : path.join(root, "packages/web/public")
-  const file = path.resolve(base, "." + decodeURIComponent(url.pathname))
+  const file = path.resolve(base, `.${decodeURIComponent(url.pathname)}`)
 
   if (!file.startsWith(base + path.sep)) {
     res.writeHead(403)
@@ -104,14 +104,16 @@ const server = createServer(async (req, res) => {
     res.end()
   }
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
-const url = "http://127.0.0.1:" + server.address().port
-let browser
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
+const url = `http://127.0.0.1:${server.address().port}`
+let browser = undefined
 const errors = [],
   checks = [],
   screenshots = []
 const record = (text) => checks.push(text)
-let failure
+let failure = undefined
 
 try {
   browser = await chromium.launch({
@@ -129,11 +131,11 @@ try {
   await page.goto(url)
   await page.waitForFunction(() => Boolean(window.nativeParity))
   const load = (args) =>
-    page.evaluate((args) => window.nativeParity.load(args), args)
+    page.evaluate((qaLoadArgs) => window.nativeParity.load(qaLoadArgs), args)
   const seek = (phase) =>
-    page.evaluate((phase) => window.nativeParity.seek(phase), phase)
+    page.evaluate((qaPhase) => window.nativeParity.seek(qaPhase), phase)
   const capture = async (name) => {
-    const filename = name + ".png"
+    const filename = `${name}.png`
     await page.screenshot({ path: path.join(evidence, filename) })
     const bytes = await readFile(path.join(evidence, filename))
     screenshots.push({
@@ -145,19 +147,19 @@ try {
   for (const theme of ["tadazz-classic", "razzia-original"]) {
     await load({ theme, kind: "choice" })
     await seek("voting")
-    for (let i = 1; i <= 5; i++) {
+    for (let i = 1; i <= 5; i += 1) {
       await page
-        .getByText("Choice " + i, { exact: true })
+        .getByText(`Choice ${i}`, { exact: true })
         .first()
         .waitFor({ state: "visible" })
     }
-    record(theme + ": all five actual choice cards render")
+    record(`${theme}: all five actual choice cards render`)
     await seek("results")
     await page
       .getByText("Choice 4", { exact: true })
       .first()
       .waitFor({ state: "visible" })
-    record(theme + ": standard result remains on the native engine")
+    record(`${theme}: standard result remains on the native engine`)
 
     const numeric = await load({ theme })
     assert.deepEqual(numeric.question.solutions, [-12.5])
@@ -165,8 +167,7 @@ try {
     await seek("question")
     assert.equal(await page.getByText("-12.5", { exact: true }).count(), 0)
     record(
-      theme +
-        ": raw numeric target is retained and is not shown in the question",
+      `${theme}: raw numeric target is retained and is not shown in the question`,
     )
     await seek("voting")
     const timer =
@@ -177,10 +178,9 @@ try {
     const held = await timer.innerText()
     await page.waitForTimeout(1100)
     assert.equal(await timer.innerText(), held)
-    await capture(theme + "-estimation-voting")
+    await capture(`${theme}-estimation-voting`)
     record(
-      theme +
-        ": zero-choice estimation voting commits and its real 20-second display stays paused",
+      `${theme}: zero-choice estimation voting commits and its real 20-second display stays paused`,
     )
     await seek("voteLocked")
     await seek("results")
@@ -199,10 +199,9 @@ try {
         .waitFor({ state: "visible" })
     }
 
-    await capture(theme + "-estimation-results")
+    await capture(`${theme}-estimation-results`)
     record(
-      theme +
-        ": exact shared live estimation result shows -12.5, without an off-by-one shift",
+      `${theme}: exact shared live estimation result shows -12.5, without an off-by-one shift`,
     )
 
     await load({ theme, survey: true })
@@ -216,7 +215,7 @@ try {
       )
     }
 
-    record(theme + ": survey estimate has no invented correct target")
+    record(`${theme}: survey estimate has no invented correct target`)
 
     await load({ theme, role: "player", inputMode: "input" })
     await seek("voting")
@@ -233,10 +232,9 @@ try {
       assert.equal(await input.getAttribute("step"), "0.25")
     }
 
-    await capture(theme + "-player-numeric-input")
+    await capture(`${theme}-player-numeric-input`)
     record(
-      theme +
-        ": actual native numeric player input is visible and cannot submit a live vote",
+      `${theme}: actual native numeric player input is visible and cannot submit a live vote`,
     )
 
     await load({ theme, role: "player", inputMode: "slider" })
@@ -248,8 +246,7 @@ try {
     assert.equal(await slider.getAttribute("max"), "100")
     assert.equal(await slider.getAttribute("step"), "0.25")
     record(
-      theme +
-        ": actual native slider preserves its range and step without live authority",
+      `${theme}: actual native slider preserves its range and step without live authority`,
     )
     await page.setViewportSize({ width: 390, height: 844 })
     await load({ theme, role: "player", inputMode: "input", survey: true })
@@ -267,16 +264,15 @@ try {
         bounds.x + bounds.width <= 391 &&
         bounds.y + bounds.height <= 845,
     )
-    await capture(theme + "-portrait-survey-input")
+    await capture(`${theme}-portrait-survey-input`)
     record(
-      theme +
-        ": portrait survey uses the real numeric input entirely inside the 390×844 viewport",
+      `${theme}: portrait survey uses the real numeric input entirely inside the 390×844 viewport`,
     )
     await page.setViewportSize({ width: 1280, height: 720 })
   }
   for (const count of [6, 64]) {
     const rejected = await page.evaluate(
-      (count) => window.nativeParity.rejectChoices(count),
+      (qaAnswerCount) => window.nativeParity.rejectChoices(qaAnswerCount),
       count,
     )
     assert.equal(rejected.converted.ok, false)
@@ -284,8 +280,7 @@ try {
     assert.match(rejected.renderer, /errors:quizz.tooManyAnswers/)
     assert.equal(rejected.editorFallback, true)
     record(
-      count +
-        " choices: native conversion, application admission, runtime frame and editor fallback consistently reject unsupported capacity",
+      `${count} choices: native conversion, application admission, runtime frame and editor fallback consistently reject unsupported capacity`,
     )
   }
   assert.deepEqual(await page.evaluate(() => window.nativeParity.status()), {
@@ -304,7 +299,9 @@ try {
   failure = String(e?.stack ?? e)
 } finally {
   await browser?.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }
 
 const receipt = {
@@ -326,7 +323,7 @@ const receipt = {
 }
 await writeFile(
   path.join(here, "browser-results.json"),
-  JSON.stringify(receipt, null, 2) + "\n",
+  `${JSON.stringify(receipt, null, 2)}\n`,
 )
 console.log(JSON.stringify(receipt, null, 2))
 

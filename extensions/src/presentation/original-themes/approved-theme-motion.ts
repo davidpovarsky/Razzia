@@ -5,7 +5,10 @@ import {
   type ApprovedThemeId,
 } from "./approved-theme-contract"
 
-type MotionResult = { frames: Keyframe[]; easing?: string }
+interface MotionResult {
+  frames: Keyframe[]
+  easing?: string
+}
 type Admission = "question" | "answer"
 
 const profiles: Record<ApprovedThemeId, { bounce: number; duration: number }> =

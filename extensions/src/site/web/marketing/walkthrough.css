@@ -167,9 +167,9 @@
   min-height: 0;
 }
 .illustrated-step-number {
-  position: absolute;
-  inset-inline-start: 6px;
-  top: 4px;
+  display: block;
+  margin-block-end: 0.5rem;
+  padding: 4px 6px 0;
   color: #e7ff37;
   font-weight: 800;
   font-size: 0.85rem;

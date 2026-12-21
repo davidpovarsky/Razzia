@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "status": "ACCEPTED_POLICY_SOURCE_COMPOSITION_UNFORMATTED_NOT_EXECUTED",
+  "preparedAtUtc": "2026-12-12T04:28:32.889368+00:00",
+  "currentPublishedContext": "756f4b185737dd4f0aab361a00bdef6943a260db",
+  "immediateParent": {
+    "kind": "ACTUAL_FORMATTED_MAINTAINED9_POSTIMAGE",
+    "fixture": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-root-source-handoff-45bfb9f5/maintained9-native88-http1-v1/maintained9/postimages/extensions/qa/native-recovery-20261211/fixture.tsx",
+      "bytes": 17586,
+      "sha256": "00e2d13c0f9caabc38e6462c47f68c4472bea0e605238f8c2878c6a9d2dd6238",
+      "gitBlob": "1b96cf09721d390ffd289007b700a0843f8d7948"
+    },
+    "ownerMap": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-root-source-handoff-45bfb9f5/maintained9-native88-http1-v1/maintained9/ACTUAL_MAINTAINED9_C18_COMPOSITION_MAP_v1.json",
+      "bytes": 7748,
+      "sha256": "1663eeb1ec59fccf47eb4f8943a285bb83595a603d2c0f0875f8b11465e18e06"
+    },
+    "priorActualPair": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-root-source-handoff-45bfb9f5/maintained9-native88-http1-v1/maintained9/postimages/extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c17-original-formatted.provenance.json",
+      "bytes": 3395,
+      "sha256": "29c43183b73912dc5084184e532350996238b49c341f89bffc9aa0a323fbceaa"
+    }
+  },
+  "selectedPair": {
+    "driver": {
+      "path": "extensions/qa/native-recovery-20261211/native-check.mjs",
+      "bytes": 30234,
+      "sha256": "12af3e14e935794a73501a7cfc09fc542d57a47d2be8260cbecf2693cd776a56",
+      "gitBlob": "1327117eba1ebb898f347521bbfe79bb59a24d66",
+      "readableExport": "/mnt/development/projects/agent-evidence/tadazz-root-source-handoff-45bfb9f5/maintained9-native88-http1-v1/maintained9/postimages/extensions/qa/native-recovery-20261211/native-check.mjs",
+      "changedByThisSuccessor": false,
+      "qualification": "Unchanged actual formatted driver from the original closed Maintained9 run."
+    },
+    "fixture": {
+      "path": "extensions/qa/native-recovery-20261211/fixture.tsx",
+      "bytes": 20174,
+      "sha256": "07164f94bb7da5202f13ceab8fc60e76f0da7031bb6057941760fdc25bcc035b",
+      "gitBlob": "b09c40175ac54e8ce756e7b2e04c152c8c3c6eb8",
+      "changedByThisSuccessor": true,
+      "formattedAfterThisComposition": false
+    }
+  },
+  "acceptedDeltas": [
+    {
+      "id": "V4_CARD_ROUTE_TYPES",
+      "subjects": 44,
+      "groups": 15,
+      "scope": "Type-only card/answer/route/scene/plan and timeline receiver declarations; actual runtime expressions remain.",
+      "preparation": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/c16-maintained-native-fixture-card-route-types-source-v4/PREPARED.json",
+        "bytes": 3881,
+        "sha256": "2ecbe4323358b502af73e8966f8922553908dc55286f7da4cf3adba783f166ce",
+        "role": "immutable-original-successor-preparation"
+      }
+    },
+    {
+      "id": "ADAPTER_NULL_POLICY",
+      "subjects": 19,
+      "groups": 3,
+      "scope": "Actual handle types for three refs and explicit strict-null TypeError after the existing snapshot/generation/ownGeneration sequence.",
+      "preparation": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/c16-native-fixture-adapter-missing-handle-policy-proposal-v1/PREPARED.json",
+        "bytes": 3273,
+        "sha256": "1f7cc969ef5ce1daf02e066bcd4daec94ad563ab108085fd24649137310f3c24",
+        "role": "immutable-original-successor-preparation"
+      }
+    },
+    {
+      "id": "PRIMITIVE_TEMPLATES",
+      "subjects": 3,
+      "groups": 3,
+      "scope": "Only the accepted number/string config-domain concatenations become templates at the same property-read positions.",
+      "preparation": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/c17-maintained-native-fixture-primitive-template-source-v1/PREPARED.json",
+        "bytes": 2871,
+        "sha256": "40f405087ac9682333a1588d2261c12fbfa900204c60311db1f674f7b4275474",
+        "role": "immutable-original-successor-preparation"
+      }
+    },
+    {
+      "id": "SELECTED_IMAGE_POLICY",
+      "subjects": 18,
+      "groups": 4,
+      "scope": "Raw selected card type, undefined-only game guard, post-find kind confirmation and inline undefined-only solutions TypeError; unchanged original selection predicate and direct n-1 mapping.",
+      "preparation": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/c16-native-fixture-selected-image-policy-proposal-v1/PREPARED.json",
+        "bytes": 4879,
+        "sha256": "810771012dac2b7a41fae0d984b7e0928cdcebc4c86497c3c7501440fcaba051",
+        "role": "immutable-original-successor-preparation"
+      }
+    }
+  ],
+  "ownerPolicyDispositions": [
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-root-source-handoff-45bfb9f5/maintained9-native88-http1-v1/maintained9/ROOT_V4_ADAPTER_PRIMITIVE_SOURCE_DISPOSITION_v1.json",
+      "bytes": 4410,
+      "sha256": "d809183e8f835fdc820982525cb938b0ebdefd8bbeccea09be3ec06e9093c27a",
+      "status": "SOURCE_AND_EXPLICIT_NULL_FAILURE_POLICY_ACCEPTED_FOR_SEPARATE_SUCCESSOR_COMPOSITION"
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-root-source-handoff-45bfb9f5/selected-image18-policy-v1/ROOT_SELECTED_IMAGE18_POLICY_DISPOSITION_v1.json",
+      "bytes": 3106,
+      "sha256": "f207fda8e1ac1a0a7ced3d811168ac39f08bbd1948d997b9dee984dfb9ed27bf",
+      "status": "ENGINEERING_ACCEPTS_DECLARED_FIXTURE_FAILURE_POLICIES_FOR_FUTURE_SOURCE_COMPOSITION"
+    }
+  ],
+  "acceptedObservableDifferences": [
+    "On a null adapter snapshot, the explicit fixed TypeError message/top stack location replaces an implicit property-access TypeError. Snapshot position, generation increment and ownGeneration happen before the failure. Undefined/malformed handles are not silently included in this strict-null guard.",
+    "On an undefined celebration game, the fixed TypeError occurs before factory entry; captured callee evaluation remains before game lookup. The earlier factory-body work/message/stack/local-allocation differences are accepted, not claimed equivalent.",
+    "The original find predicate and order remain. After find, a selected quiz reads kind once and a survey/other object up to twice for the accepted kind confirmation. Stateful/hostile or non-question objects can observe the new reads/rejection.",
+    "At the original solutions property position, correctAnswers is read once into the immediate expression. Undefined still fails through explicit TypeError; present input retains the direct map and n-1 callback. Inline frame/stack differences for the map getter, call or callback are accepted. No fallback array/skip/parser/helper is introduced.",
+    "Primitive templates are equivalent for the accepted number/string config domain only. Untyped object default-hint versus string-hint coercion is not asserted equivalent or newly validated."
+  ],
+  "historicalLineagesPreserved": [
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/native-check-c16-maintained.provenance.json",
+      "sha256": "9faa292b74226e7ccca7bfe64948a03e3dce2a7170acccbdf756ad9f29f51152",
+      "modified": false
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-mechanical.provenance.json",
+      "sha256": "8c81aa61abafc9ec89c923d6a64b49bb44a0be761c94bb9c587a8b75c18b2452",
+      "modified": false
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-production-types.provenance.json",
+      "sha256": "e47244b4b44a00964e5d6f7437ac367f154ac8c1c528ceaa4531af6b914113ab",
+      "modified": false
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-local-load-types.provenance.json",
+      "sha256": "a63784223db8d7acb56645f1d379205dbd3cf4c74a468342f9849bef43e82ae0",
+      "modified": false
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/legacy-factory-2fa.provenance.json",
+      "sha256": "be90e5395df5c65746bff95ce37322794f29b965caed84f53c745d14d0845668",
+      "modified": false
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c17-original-formatted.provenance.json",
+      "sha256": "29c43183b73912dc5084184e532350996238b49c341f89bffc9aa0a323fbceaa",
+      "modified": false
+    }
+  ],
+  "compositionRules": [
+    "This record is additive. Earlier unchangedFixture statements describe their original review baselines only.",
+    "The previous actual formatted-pair record remains immutable and valid for its old00e2d13c fixture; its fixture qualification does not transfer to this changed source.",
+    "Original captured scripts, C9 legacy-factory provenance, snapshots and results remain byte-identical and are not rebound to this source.",
+    "Owner must bind the actual final selected/formatted fixture and unchanged or explicitly changed driver through a new additive actual-pair record after the necessary formatter. No historical record may be overwritten."
+  ],
+  "heldBoundaries": [
+    "Existing root-element non-null assertion/absence failure remains unchanged.",
+    "Both raw background resolver input fields remain unchanged; no normalization, parsing or widening is added."
+  ],
+  "sourceDisposition": {
+    "acceptedAdditionalOriginalSubjects": 84,
+    "remainingOriginalHeldSubjects": 3,
+    "freshLintFindingsClaimedRemoved": 0,
+    "typecheckPassed": false
+  },
+  "execution": {
+    "formatterAfterComposition": false,
+    "tests": false,
+    "browserCases": 0,
+    "runtime": false,
+    "visualAcceptance": false,
+    "publication": false
+  }
+}

@@ -52,10 +52,10 @@ export function demoPlaybackDuration(
   return 5_000
 }
 
-/** Authored foreground media is distinct from theme loops and backing music.
- * Fixed auto timing remains intentional; an ordinary private manual preview
- * never advances. A simulated presenter waits for real completion.
- */
+// Authored foreground media is distinct from theme loops and backing music.
+// Fixed auto timing remains intentional; an ordinary private manual preview
+// never advances. A simulated presenter waits for real completion.
+//
 export function foregroundPlaybackPolicy(
   card: {
     kind: string
@@ -83,11 +83,17 @@ export function foregroundPlaybackPolicy(
           card.mediaUrl,
         ))
     )
-  )
+  ) {
     return null
-  if (card.advance === "auto") return null
+  }
+
+  if (card.advance === "auto") {
+    return null
+  }
+
   const simulated = source.kind === "published-demo" || fullPlayback
   const auto = card.advance === "onMediaEnd" || simulated
+
   if (card.loop) {
     return {
       followsMedia: false,
@@ -95,5 +101,6 @@ export function foregroundPlaybackPolicy(
       durationMs: auto ? (card.durationMs ?? 5000) : null,
     }
   }
+
   return { followsMedia: true, advanceOnEnd: auto, durationMs: null }
 }

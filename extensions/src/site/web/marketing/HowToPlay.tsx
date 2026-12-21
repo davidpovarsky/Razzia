@@ -91,10 +91,9 @@ export function HowToPlay({ compact = false }: { compact?: boolean }) {
         {t("One laptop. One shared screen. Everyone joins in.")}
       </p>
       <div
-        className={
-          "explainer-grid customer-steps illustrated-steps" +
-          (compact ? " compact-steps" : " detailed-steps")
-        }
+        className={`explainer-grid customer-steps illustrated-steps ${
+          compact ? "compact-steps" : "detailed-steps"
+        }`}
       >
         {(compact ? homeSteps : detailedSteps).map((step, index) => (
           <article className="explain-card illustrated-step" key={step.title}>

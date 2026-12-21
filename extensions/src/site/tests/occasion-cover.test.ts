@@ -48,8 +48,9 @@ describe("occasion-first website", () => {
       "team-challenge",
       "torah-quiz",
       "retro-tv",
-    ])
+    ]) {
       expect(published.has(id)).toBe(false)
+    }
   })
   it("keeps approved celebration titles and prioritises their actual templates", () => {
     const expected = [

@@ -1,5 +1,61 @@
 .studio-next .studio-next-question-import-row.studio-question-actions {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 6px;
+}
+/* Keep full labels in the narrow timeline sidebar. The import buttons use the
+   web Button's inner div; shuffle uses the platform Button's contents span. */
+.studio-next .studio-question-actions > .studio-next-question-import-action {
+  min-height: 44px;
+  padding: 10px 12px;
+  justify-content: flex-start;
+  font-size: 14px;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: start;
+}
+.studio-next .studio-question-actions > .studio-next-question-import-action > div {
+  width: 100%;
+  min-width: 0;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.studio-next .studio-question-actions > .studio-next-question-import-action > div > svg {
+  flex-shrink: 0;
+}
+.studio-next .studio-question-actions > .studio-next-question-import-action > div > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.studio-next .studio-question-actions .studio-question-shuffle-controls[data-compact="true"] {
+  grid-column: 1 / -1;
+  gap: 6px;
+}
+.studio-next .studio-question-actions .studio-question-shuffle-trigger {
+  flex: 1;
+}
+.studio-next .studio-question-actions .studio-question-shuffle-controls[data-compact="true"]
+  .studio-question-shuffle-button {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  justify-content: flex-start;
+  font-size: 14px;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: start;
+}
+.studio-next .studio-question-actions .studio-question-shuffle-controls[data-compact="true"]
+  .studio-question-shuffle-label {
+  display: inline;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+.studio-next .studio-question-actions .studio-question-shuffle-overflow {
+  width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  justify-content: center;
 }
 .studio-question-shuffle-controls {
   display: flex;

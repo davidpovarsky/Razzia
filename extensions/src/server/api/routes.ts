@@ -1,3 +1,4 @@
+import { readConfiguredPublicMedia } from "../packages/public-configuration"
 import {
   createStudioNativeAuthoring,
   studioNativeEditSchema,
@@ -32,6 +33,7 @@ import {
 } from "../media-library"
 import { CompositeStorageService } from "../storage/service"
 import { CompositeStorageError } from "../storage/error"
+import { BillingError } from "../billing/errors"
 import type { StorageInjections } from "../storage/sidecar"
 import {
   readAccountPreviewSource,
@@ -197,6 +199,37 @@ export const createExtensionRoutes = (
       ? c.json(source)
       : c.json({ error: "Preview unavailable" }, 404)
   })
+  app.get("/preview/public-media/:catalogueId/:sourceDigest/:name", (c) => {
+    c.header("Cache-Control", "no-store")
+    c.header("X-Content-Type-Options", "nosniff")
+    c.header("Referrer-Policy", "no-referrer")
+
+    if (
+      process.env.TADAZZ_INLINE_GAME_PREVIEW_ENABLED !== "true" ||
+      !publicGameCatalogueEnabled()
+    ) {
+      return c.body(null, 404)
+    }
+
+    try {
+      const url = [
+        "/api/extensions/preview/public-media",
+        c.req.param("catalogueId"),
+        c.req.param("sourceDigest"),
+        c.req.param("name"),
+      ].join("/")
+      const media = readConfiguredPublicMedia(url)
+
+      return media
+        ? c.body(Uint8Array.from(media.bytes).buffer, 200, {
+            "Content-Type": media.type,
+          })
+        : c.body(null, 404)
+    } catch {
+      return c.body(null, 404)
+    }
+  })
+
   app.get("/preview/public-runtime/:digest/:name", (c) => {
     c.header("Cache-Control", "no-store")
     c.header("X-Content-Type-Options", "nosniff")
@@ -669,6 +702,10 @@ export const createExtensionRoutes = (
 
       return c.body(null, StatusCodes.NO_CONTENT)
     } catch (error) {
+      if (error instanceof BillingError) {
+        return c.json({ error: error.message }, error.status)
+      }
+
       if (
         error instanceof CompositeStorageError &&
         error.statusCode === StatusCodes.NOT_FOUND

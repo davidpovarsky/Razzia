@@ -1,4 +1,4 @@
-"""Independent admission for four native auth controls and 23 focused unit cases.
+"""Independent admission for four native auth controls and 26 focused unit cases.
 
 This supplements the ordinary 153-case ledger. Browser identity, duration limits,
 original traces, response observations, build provenance and cleanup are required.
@@ -49,6 +49,9 @@ UNIT_CASES = {
         "session response ownership starts and deduplicates a new request after clearing a pending session",
         "session response ownership does not await itself when clearing is followed by the old response",
         "session response ownership does not clear a newer pending request when an older promise finishes",
+        "returning account session persists a renewed manager after the original access token expires",
+        "returning account session prevents silent cookie restoration following offline sign-out",
+        "returning account session does not let a pending renewal undo explicit logout",
     ),
     "packages/web/src/lib/api.test.ts": (
         "unauthorized response ownership preserves a newer login while rejecting an older request's 401",
@@ -77,6 +80,7 @@ SOURCE_PATHS = (
     "packages/web/src/features/manager/components/AccountLogin.tsx",
     "packages/web/src/features/manager/components/ManagerAuthPage.tsx",
     "packages/web/src/features/manager/account-route-guard.ts",
+    "packages/web/src/pages/(auth)/manager/index.tsx",
     "packages/web/src/features/manager/queries.ts",
     "packages/web/src/features/game/contexts/socket-context.tsx",
     "packages/web/src/pages/__root.tsx",
@@ -298,7 +302,7 @@ def verify_result(report, evidence, mode):
 
 def verify_units(report, repository):
     require(report.get("success") is True, "Focused auth unit tests failed")
-    require(report.get("numTotalTests") == 23 and report.get("numPassedTests") == 23
+    require(report.get("numTotalTests") == 26 and report.get("numPassedTests") == 26
             and report.get("numFailedTests") == 0
             and report.get("numPendingTests", 0) == 0
             and report.get("numTodoTests", 0) == 0, "Focused unit inventory changed")
@@ -318,9 +322,9 @@ def verify_units(report, repository):
                     "Unit assertion failed or skipped")
             observed.append((relative, case.get("fullName")))
     expected = {(path, title) for path, titles in UNIT_CASES.items() for title in titles}
-    require(len(observed) == 23 and set(observed) == expected,
+    require(len(observed) == 26 and set(observed) == expected,
             "Exact stale/current session and 401 unit identities required")
-    return {"cases": 23, "stale401Evidence": "unit only; not a real HTTP browser proof"}
+    return {"cases": 26, "stale401Evidence": "unit only; not a real HTTP browser proof"}
 
 
 def verify_build(build, candidate, source_hashes, dist):
@@ -479,7 +483,7 @@ def verify_all(evidence, repository, candidate, dist):
     require(len(trace_hashes) == 4 and len(set(trace_hashes)) == 4,
             "Four distinct original traces required across both modes")
     return {"schema": SCHEMA, "candidate": candidate, "status": "PASS",
-            "browserCases": 4, "unitCases": 23, "modeResults": modes,
+            "browserCases": 4, "unitCases": 26, "modeResults": modes,
             "unitResult": unit_result, "build": build_result,
             "committedSource": committed_source,
             "productionAcceptance": False, "brandedAccountAcceptance": False,

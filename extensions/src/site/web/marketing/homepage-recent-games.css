@@ -1,0 +1,281 @@
+/* Personal games use the existing marketing/Studio tokens and original posters. */
+.tds-scope[data-platform-scope="platform.marketing"]
+  .header-actions
+  > .header-my-games,
+.tds-scope[data-platform-scope="platform.marketing"]
+  .mobile-nav
+  > .header-my-games {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--tds-button-min-height);
+  background: var(--tds-action);
+  color: var(--tds-action-text);
+  border-color: transparent;
+  font-size: var(--tds-type-label);
+  font-weight: var(--tds-weight-label);
+  text-align: center;
+  white-space: normal;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"]
+  .mobile-nav
+  > .header-my-games {
+  grid-column: 1 / -1;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"] .homepage-recents {
+  margin-block: clamp(1.5rem, 3vw, 2.5rem) clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid var(--tds-border);
+  border-radius: var(--tds-radius-card);
+  background: var(--tds-surface);
+  color: var(--tds-text);
+}
+
+.tds-scope[data-platform-scope="platform.marketing"]
+  .homepage-recents__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tds-space-4);
+  margin-block-end: var(--tds-space-5);
+}
+
+.tds-scope[data-platform-scope="platform.marketing"]
+  .homepage-recents__heading
+  > div {
+  min-inline-size: 0;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"] .homepage-recents h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: var(--tds-weight-heading);
+  line-height: 1.2;
+  letter-spacing: var(--marketing-heading-tracking);
+  overflow-wrap: anywhere;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"]
+  .homepage-recents__heading
+  p {
+  margin: var(--tds-space-2) 0 0;
+  color: var(--tds-muted-text);
+  font-size: var(--tds-type-body);
+  line-height: 1.5;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"] .homepage-recents .btn {
+  min-block-size: var(--tds-button-min-height);
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  justify-content: center;
+  text-align: center;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"] .homepage-recents__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--tds-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"]
+  .homepage-recents__grid
+  > li {
+  min-inline-size: 0;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"] .homepage-recents__card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  block-size: 100%;
+  overflow: hidden;
+  border: 1px solid var(--tds-border);
+  border-radius: var(--tds-radius-card);
+  background: var(--tds-background);
+}
+
+.tds-scope[data-platform-scope="platform.marketing"] .homepage-recents__art {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--tds-background);
+}
+
+.tds-scope[data-platform-scope="platform.marketing"] .homepage-recents__poster {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"] .homepage-recents__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  min-inline-size: 0;
+  gap: var(--tds-space-3);
+  padding: var(--tds-space-4);
+}
+
+.tds-scope[data-platform-scope="platform.marketing"]
+  .homepage-recents__body
+  h3 {
+  margin: 0;
+  color: var(--tds-text);
+  font-size: var(--tds-type-title);
+  font-weight: var(--tds-weight-heading);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"] .homepage-recents__meta {
+  display: grid;
+  justify-items: start;
+  gap: var(--tds-space-2);
+  min-inline-size: 0;
+  margin-block-end: var(--tds-space-1);
+}
+
+.tds-scope[data-platform-scope="platform.marketing"] .homepage-recents__meta p {
+  margin: 0;
+  color: var(--tds-muted-text);
+  font-size: var(--tds-type-caption);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"]
+  .homepage-recents__meta
+  .tds-badge {
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"]
+  .homepage-recents__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tds-space-2);
+  margin-block-start: auto;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"]
+  .homepage-recents__actions
+  .btn {
+  flex: 1 1 7rem;
+  padding-inline: var(--tds-space-3);
+  font-size: var(--tds-type-label);
+}
+
+.tds-scope[data-platform-scope="platform.marketing"] .homepage-recents__state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tds-space-4);
+  min-block-size: 8rem;
+  padding: var(--tds-space-5);
+  border: 1px dashed var(--tds-border);
+  border-radius: var(--tds-radius-card);
+  text-align: center;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"]
+  .homepage-recents__state
+  p {
+  margin: 0;
+  color: var(--tds-muted-text);
+  overflow-wrap: anywhere;
+}
+
+.tds-scope[data-platform-scope="platform.marketing"]
+  .homepage-recents__empty
+  > svg {
+  flex: none;
+  color: var(--tds-action);
+}
+
+@media (max-width: 1000px) {
+  .tds-scope[data-platform-scope="platform.marketing"] .homepage-recents__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  /* Keep both customer actions visible without squeezing the logo or menu. */
+  .tds-scope[data-platform-scope="platform.marketing"]:has(.header-my-games) {
+    --marketing-header-height: 112px;
+  }
+
+  .tds-scope[data-platform-scope="platform.marketing"]
+    .header-inner:has(> .header-actions > .header-my-games) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+    min-height: var(--marketing-header-height);
+    padding-block: var(--tds-space-2);
+    gap: var(--tds-space-2) var(--tds-space-3);
+  }
+
+  .tds-scope[data-platform-scope="platform.marketing"]
+    .header-inner:has(> .header-actions > .header-my-games)
+    > .brand {
+    grid-column: 1;
+    grid-row: 1;
+    max-inline-size: 100%;
+  }
+
+  .tds-scope[data-platform-scope="platform.marketing"]
+    .header-actions:has(> .header-my-games) {
+    display: contents;
+  }
+
+  .tds-scope[data-platform-scope="platform.marketing"]
+    .header-actions:has(> .header-my-games)
+    > .mobile-menu {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .tds-scope[data-platform-scope="platform.marketing"]
+    .header-actions
+    > .header-my-games {
+    grid-column: 1;
+    grid-row: 2;
+    padding-inline: var(--tds-space-2);
+  }
+
+  .tds-scope[data-platform-scope="platform.marketing"]
+    .header-actions:has(> .header-my-games)
+    > .header-join {
+    grid-column: 2;
+    grid-row: 2;
+    justify-content: center;
+    min-block-size: var(--tds-button-min-height);
+    padding-inline: var(--tds-space-2);
+    white-space: normal;
+    text-align: center;
+  }
+
+  .tds-scope[data-platform-scope="platform.marketing"] .homepage-recents__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tds-scope[data-platform-scope="platform.marketing"]
+    .homepage-recents__state {
+    flex-direction: column;
+  }
+}

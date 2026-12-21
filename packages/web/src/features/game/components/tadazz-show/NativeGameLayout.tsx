@@ -107,6 +107,7 @@ export function NativeGameSurface({
 }>) {
   const root = useRef<HTMLDivElement>(null)
   useSharedAnswerEntrance(root, theme.answerEntrance, answerEntrancePlayback)
+
   return (
     <div
       ref={root}

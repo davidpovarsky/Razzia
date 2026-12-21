@@ -1,0 +1,19 @@
+{
+  "source": "1a25e2585a5a4a2d6315305bb904c9b8e9657683",
+  "paths": [
+    "extensions/theme-packages/number-quest-original/1.2.0/manifest.json",
+    "extensions/theme-packages/number-quest-original/1.2.0/theme/src/entry.tsx",
+    "extensions/theme-packages/number-quest-original/1.2.0/theme/src/messages.ts",
+    "extensions/theme-packages/staff-party-original/1.0.0/manifest.json",
+    "extensions/theme-packages/staff-party-original/1.0.0/theme/src/entry.tsx",
+    "extensions/theme-packages/staff-party-original/1.0.0/theme/src/messages.ts",
+    "extensions/theme-packages/time-travellers-original/1.0.0/manifest.json",
+    "extensions/theme-packages/time-travellers-original/1.0.0/theme/src/entry.tsx",
+    "extensions/theme-packages/time-travellers-original/1.0.0/theme/src/messages.ts"
+  ],
+  "exit": 0,
+  "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n",
+  "stderr": "",
+  "previousWarningWasPreexisting": true,
+  "purpose": "Current project Prettier config, existing cache plugin, no installs"
+}

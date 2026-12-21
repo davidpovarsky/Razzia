@@ -180,7 +180,7 @@ def seed_fixture():
         if index == 3:
             cards.append({"key": "halfway", "kind": "transition", "title": "Keep the momentum", "description": "There is still time for a surprise.", "durationMs": 2500, "advance": "auto"})
     cards.extend([{"key": "final-scores", "kind": "leaderboard", "title": "Your moment to shine", "durationMs": 6000, "advance": "manual"},
-                  {"key": "thank-you", "kind": "closing", "title": "Thanks for playing together!", "subtitle": "Keep the laughter. Take the memories.", "durationMs": 5000, "advance": "manual"}])
+                  {"key": "thank-you", "kind": "closing", "title": "Thanks for playing together!", "durationMs": 5000, "advance": "manual"}])
     theme = {"id": "school-files", "version": "1.1.0", "overrides": {}}
     show = {"format": "tada-show", "version": 1, "title": "School Files", "baseGameMode": "quiz",
             "settings": [], "defaults": {"showTheme": theme}, "cards": cards}
@@ -875,6 +875,12 @@ class SchoolSemanticControls(unittest.TestCase):
         check.verify_observations(self.observations, "chromium", self.imported)
         check.verify_wires(self.observations, self.seed)
         check.verify_ledger(self.ledger, self.observations["observations"])
+
+    def test_obsolete_closing_subtitle_is_rejected_even_when_hashes_agree(self):
+        self.seed["authoredShow"]["cards"][11]["subtitle"] = "Keep the laughter. Take the memories."
+        refresh_seed_hashes(self.seed, self.imported)
+        with self.assertRaisesRegex(ValueError, "Authored non-question scene changed"):
+            check.verify_seed(self.seed, self.imported)
 
     def test_wrong_lead_in_is_rejected_even_when_content_hashes_agree(self):
         self.seed["quiz"]["questions"][0]["cooldown"] = 3

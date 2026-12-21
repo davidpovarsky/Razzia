@@ -509,7 +509,23 @@
       "mergeError": "Sorular içe aktarılamadı. Oyun değişmedi.",
       "questionOnly": "Dosyada tam bir gösteri veya desteklenmeyen bağlantılı sahneler var. Yalnızca soruları veya tam gösteriyi içe aktarın.",
       "linked": "Bu soru özgün gözlem, açıklama veya hikâye sırasını gerektirir.",
-      "personalise": "Kişiselleştirme, onaylı fotoğraflar veya doğrulanmış yanıtlar gerekiyor."
+      "personalise": "Kişiselleştirme, onaylı fotoğraflar veya doğrulanmış yanıtlar gerekiyor.",
+      "export": {
+        "button": "Excel indir",
+        "scope": "İndirilecek sorular",
+        "selected": "Seçilen sorular",
+        "game": "Bu oyundaki tüm sorular",
+        "description": "Soru metinlerini, yanıtları, doğru yanıtları, yanıt sürelerini ve soru türlerini içerir.",
+        "summary": "Dışa aktarılabilir: {{total}} sorudan {{ready}}",
+        "excluded": "Dahil edilmeyen: {{count}}",
+        "media": "Bu sorunun görsellerini ve medyasını korumak için soruyu soru kitaplığından ekleyin.",
+        "settings": "Bu sorunun ayarlarını korumak için soruyu soru kitaplığından ekleyin.",
+        "type": "Bu sorunun türünü korumak için soruyu soru kitaplığından ekleyin.",
+        "invalid": "Bu soru basit bir Excel dosyasına eklenemez.",
+        "download": "Soruları indir ({{count}})",
+        "error": "Sorular indirilemedi. Lütfen yeniden deneyin.",
+        "limit": "Her Excel dosyasına en fazla {{count}} soru indirebilirsiniz."
+      }
     },
     "editing": {
       "fixedQuestionLeadIn": "Önce soru görünür. Tüm oyun ve temalarda yanıtlar ile sayaç 2 saniye sonra birlikte açılır.",

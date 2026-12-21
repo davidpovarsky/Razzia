@@ -30,10 +30,10 @@ export async function verifyRevealTiming({
   }
   const destination = path.join(
     evidence,
-    engine + "-" + theme + "-reveal-timing.json",
+    `${engine}-${theme}-reveal-timing.json`,
   )
   const publish = () =>
-    fs.writeFileSync(destination, JSON.stringify(witness, null, 2) + "\n")
+    fs.writeFileSync(destination, `${JSON.stringify(witness, null, 2)}\n`)
   const check = (name, passed, observed) => {
     witness.checks.push({ name, passed: Boolean(passed), observed })
     publish()
@@ -46,7 +46,7 @@ export async function verifyRevealTiming({
   const frameChild = () =>
     page.frames().find((f) => f.url().endsWith("/widget"))
   const snapshot = () => frameChild().evaluate(() => window.__revealSnapshot())
-  const clickPlayback = async (label) => {
+  const clickPlayback = async (requestLabel) => {
     await frameChild().evaluate((label) => {
       const scope =
         document.querySelector('[data-testid="full-show-native-surface"]')
@@ -63,7 +63,7 @@ export async function verifyRevealTiming({
         elapsed: Number(stage?.getAttribute("data-playback-elapsed") ?? -1),
         disabled: button?.disabled ?? null,
       })
-    }, label)
+    }, requestLabel)
     await iframe.getByTestId("full-show-pause").click()
     await frameChild().evaluate(() => {
       const scope =
@@ -80,9 +80,10 @@ export async function verifyRevealTiming({
     })
   }
   const waitElapsed = async (ms) =>
-    frameChild().waitForFunction(
+    await frameChild().waitForFunction(
       (target) => {
         const s = window.__revealSnapshot()
+
         return s.phase === "results" && s.elapsed >= target
       },
       ms,
@@ -104,8 +105,10 @@ export async function verifyRevealTiming({
                 node instanceof Element &&
                 node.getAttribute("data-testid") === "full-show-pause",
             )
-        )
+        ) {
           return
+        }
+
         const stage = root().querySelector("[data-full-show-chapter]")
         window.__pauseProbeEvents.push({
           event: event.type,
@@ -127,6 +130,7 @@ export async function verifyRevealTiming({
         const photoCards = [
           ...scope.querySelectorAll('[data-testid^="photo-card-choice-"]'),
         ]
+
         return {
           at: performance.now(),
           chapter: stage?.getAttribute("data-full-show-chapter"),
@@ -193,29 +197,39 @@ export async function verifyRevealTiming({
       window.__revealProbeRunning = true
       let previous = ""
       const observe = () => {
-        if (!window.__revealProbeRunning) return
+        if (!window.__revealProbeRunning) {
+          return
+        }
+
         const sample = window.__revealSnapshot()
         const signature = JSON.stringify({ ...sample, at: 0 })
+
         if (signature !== previous) {
           window.__revealSamples.push(sample)
           previous = signature
         }
+
         requestAnimationFrame(observe)
       }
       observe()
     })
   }
+
   try {
     scenario.selection.context.locale = "en"
     for (const surface of ["text", "mixed-images", "survey-images"]) {
       const ordinal = surface === "survey-images" ? 4 : 3
       await loadNativeChapter(chapter("answerCards", ordinal))
+
       if (surface !== "text") {
         const prior = await readRecord()
         await openWorkspacePanel(page, "edit")
         const details = iframe.locator(".widget-editor details")
-        if (!(await details.evaluate((e) => e.open)))
+
+        if (!(await details.evaluate((e) => e.open))) {
           await details.locator("summary").click()
+        }
+
         await iframe.getByTestId("full-show-load-assets").click()
         const first = iframe.getByTestId("full-show-picture-1")
         await first.waitFor()
@@ -232,18 +246,19 @@ export async function verifyRevealTiming({
         await iframe
           .getByTestId("full-show-revision")
           .filter({
-            hasText: new RegExp("^Revision " + (prior.revision + 1) + "$"),
+            hasText: new RegExp(`^Revision ${prior.revision + 1}$`),
           })
           .waitFor()
         await closeWorkspaceDrawers(page)
         const after = await readRecord()
         check(
-          surface + ": real semantic edit saves exactly one revision",
+          `${surface}: real semantic edit saves exactly one revision`,
           after.revision === prior.revision + 1,
           { before: prior.revision, after: after.revision },
         )
         await iframe.getByTestId("photo-card-choice-1").waitFor()
       }
+
       const recordBefore = await readRecord()
       const beforeCalls = await page.evaluate(() => window.__host.calls())
       const choice = iframe.getByTestId(
@@ -257,31 +272,37 @@ export async function verifyRevealTiming({
         )
         .waitFor()
       check(
-        surface + ": choosing answer is local",
+        `${surface}: choosing answer is local`,
         JSON.stringify(await page.evaluate(() => window.__host.calls())) ===
           JSON.stringify(beforeCalls),
       )
       await startProbe()
       const before = await snapshot()
-      if (before.paused === "true")
+
+      if (before.paused === "true") {
         await clickPlayback("ensure-running-before-reveal")
+      }
+
       await iframe.getByTestId("full-show-demo-reveal").click()
       await iframe
-        .locator(
-          '[data-full-show-chapter="' + chapter("results", ordinal).id + '"]',
-        )
+        .locator(`[data-full-show-chapter="${chapter("results", ordinal).id}"]`)
         .waitFor()
       const alreadyPaused = await frameChild().evaluate(() => {
         const scope =
           document.querySelector('[data-testid="full-show-native-surface"]')
             ?.shadowRoot ?? document
+
         return (
           scope
             .querySelector("[data-full-show-chapter]")
             ?.getAttribute("data-playback-paused") === "true"
         )
       })
-      if (!alreadyPaused) await clickPlayback("embargo-pause")
+
+      if (!alreadyPaused) {
+        await clickPlayback("embargo-pause")
+      }
+
       const pausedStart = await snapshot()
       const first = await frameChild().evaluate(() =>
         window.__revealSamples.find((sample) => sample.phase === "results"),
@@ -292,14 +313,21 @@ export async function verifyRevealTiming({
       const chosen = raw.content.frame.results.find(
         (r) => r.answerId === raw.content.frame.choices[1].id,
       )
-      const expected =
-        raw.content.frame.question.mode === "survey"
-          ? "survey"
-          : chosen?.correct === true
-            ? "correct"
-            : chosen?.correct === false
-              ? "incorrect"
-              : "survey"
+      const expected = (() => {
+        if (raw.content.frame.question.mode === "survey") {
+          return "survey"
+        }
+
+        if (chosen?.correct === true) {
+          return "correct"
+        }
+
+        if (chosen?.correct === false) {
+          return "incorrect"
+        }
+
+        return "survey"
+      })()
       await page.waitForTimeout(3250)
       const pausedEnd = await snapshot()
       const report = {
@@ -319,35 +347,35 @@ export async function verifyRevealTiming({
       witness.surfaces.push(report)
       publish()
       check(
-        surface + ": projection keeps actual zero-vote preview data",
+        `${surface}: projection keeps actual zero-vote preview data`,
         raw.content.frame.results.every(
           (r) => r.count === 0 && r.percent === 0,
         ),
       )
       check(
-        surface + ": reached results before correctness deadline",
+        `${surface}: reached results before correctness deadline`,
         pausedStart.elapsed >= 0 && pausedStart.elapsed < 3000,
         pausedStart.elapsed,
       )
       check(
-        surface + ": toolbar hides verdict during embargo",
+        `${surface}: toolbar hides verdict during embargo`,
         first.toolbar === null && pausedStart.toolbar === null,
         { first: first.toolbar, paused: pausedStart.toolbar },
       )
       check(
-        surface + ": no text correct or incorrect colors during embargo",
+        `${surface}: no text correct or incorrect colors during embargo`,
         !first.colors
           .concat(pausedStart.colors)
           .some((c) => ["rgb(5, 150, 105)", "rgb(185, 28, 28)"].includes(c)),
         first.colors,
       )
       check(
-        surface + ": pause freezes authoritative elapsed",
+        `${surface}: pause freezes authoritative elapsed`,
         Math.abs(pausedEnd.elapsed - pausedStart.elapsed) <= 50,
         { start: pausedStart.elapsed, end: pausedEnd.elapsed },
       )
       check(
-        surface + ": paused hold never discloses verdict",
+        `${surface}: paused hold never discloses verdict`,
         pausedEnd.toolbar === null &&
           !pausedEnd.colors.some((c) =>
             ["rgb(5, 150, 105)", "rgb(185, 28, 28)"].includes(c),
@@ -355,13 +383,13 @@ export async function verifyRevealTiming({
         { toolbar: pausedEnd.toolbar, colors: pausedEnd.colors },
       )
       check(
-        surface + ": quiz has no Audience Favourite badge",
+        `${surface}: quiz has no Audience Favourite badge`,
         first.leaders.length === 0 && pausedEnd.leaders.length === 0,
       )
       await iframe.locator(".widget-native-stage").screenshot({
         path: path.join(
           evidence,
-          engine + "-" + theme + "-" + surface + "-embargo-paused.png",
+          `${engine}-${theme}-${surface}-embargo-paused.png`,
         ),
         animations: "allow",
       })
@@ -371,34 +399,38 @@ export async function verifyRevealTiming({
       const revealed = await snapshot()
       report.revealed = revealed
       check(
-        surface + ": toolbar reveals correct stored verdict after 3 seconds",
+        `${surface}: toolbar reveals correct stored verdict after 3 seconds`,
         revealed.elapsed >= 3000 && revealed.toolbar === expected,
         { elapsed: revealed.elapsed, toolbar: revealed.toolbar, expected },
       )
-      if (surface === "text")
+
+      if (surface === "text") {
         check(
-          surface + ": native text verdict becomes visible",
+          `${surface}: native text verdict becomes visible`,
           revealed.colors.some((c) => c === "rgb(5, 150, 105)"),
           revealed.colors,
         )
-      else {
+      } else {
         check(
-          surface + ": original mixed images decode",
+          `${surface}: original mixed images decode`,
           revealed.photoImages.length === 2 &&
             revealed.photoImages.every((i) => i.decoded),
           revealed.photoImages,
         )
         const correctIndices = raw.content.frame.choices.flatMap(
-          (choice, index) =>
-            raw.content.frame.results.find((r) => r.answerId === choice.id)
-              ?.correct === true
+          (answerChoice, index) =>
+            raw.content.frame.results.find(
+              (r) => r.answerId === answerChoice.id,
+            )?.correct === true
               ? [String(index)]
               : [],
         )
-        if (raw.content.frame.question.mode === "quiz")
+
+        if (raw.content.frame.question.mode === "quiz") {
           check(
-            surface +
-              ": native image cards reveal stored correctness after 3 seconds",
+            `${
+              surface
+            }: native image cards reveal stored correctness after 3 seconds`,
             correctIndices.length > 0 &&
               correctIndices.every((index) =>
                 revealed.nativeVerdicts.some(
@@ -407,10 +439,11 @@ export async function verifyRevealTiming({
               ),
             { expected: correctIndices, actual: revealed.nativeVerdicts },
           )
-        else
+        } else {
           check(
-            surface +
-              ": actual authored survey never declares a correct answer",
+            `${
+              surface
+            }: actual authored survey never declares a correct answer`,
             correctIndices.length === 0 &&
               revealed.nativeVerdicts.length === 0 &&
               revealed.toolbar === "survey",
@@ -420,12 +453,11 @@ export async function verifyRevealTiming({
               results: raw.content.frame.results,
             },
           )
+        }
       }
+
       await iframe.locator(".widget-native-stage").screenshot({
-        path: path.join(
-          evidence,
-          engine + "-" + theme + "-" + surface + "-revealed.png",
-        ),
+        path: path.join(evidence, `${engine}-${theme}-${surface}-revealed.png`),
         animations: "allow",
       })
       await iframe.getByTestId("full-show-replay").click()
@@ -436,7 +468,7 @@ export async function verifyRevealTiming({
         .waitFor()
       report.replayed = await snapshot()
       check(
-        surface + ": Replay clears selected verdict and old correctness",
+        `${surface}: Replay clears selected verdict and old correctness`,
         report.replayed.toolbar === null &&
           !report.replayed.colors.some((c) =>
             ["rgb(5, 150, 105)", "rgb(185, 28, 28)"].includes(c),
@@ -454,7 +486,7 @@ export async function verifyRevealTiming({
         (s) => s.phase === "results" && s.elapsed >= 0 && s.elapsed < 3000,
       )
       check(
-        surface + ": all sampled early frames preserve the embargo",
+        `${surface}: all sampled early frames preserve the embargo`,
         early.length > 0 &&
           early.every(
             (s) =>
@@ -485,7 +517,7 @@ export async function verifyRevealTiming({
       )
       const recordAfter = await readRecord()
       check(
-        surface + ": reveal and replay preserve authored data and revision",
+        `${surface}: reveal and replay preserve authored data and revision`,
         recordAfter.revision === recordBefore.revision &&
           recordAfter.authoredShowJson === recordBefore.authoredShowJson,
       )
@@ -498,24 +530,35 @@ export async function verifyRevealTiming({
       "PASS",
       JSON.stringify(witness.checks.filter((c) => !c.passed)),
     )
+
     return witness
   } catch (error) {
     witness.status = "FAIL"
     witness.error = String(error.stack ?? error)
+
     try {
       const child = frameChild()
-      if (child)
+
+      if (child) {
         witness.lastSamples = await child.evaluate(
           () => window.__revealSamples ?? [],
         )
-    } catch {}
+      }
+    } catch {
+      // Preserve the original failure if diagnostic capture also fails.
+    }
+
     publish()
+
     try {
       await page.screenshot({
-        path: path.join(evidence, engine + "-" + theme + "-reveal-failure.png"),
+        path: path.join(evidence, `${engine}-${theme}-reveal-failure.png`),
         fullPage: true,
       })
-    } catch {}
+    } catch {
+      // Preserve the original failure if diagnostic capture also fails.
+    }
+
     throw error
   }
 }

@@ -26,19 +26,23 @@ await i18n.init({
   interpolation: { escapeValue: false },
 })
 const element = document.getElementById("root")
-if (!element) throw Error("Missing fixture root")
+
+if (!element) {
+  throw Error("Missing fixture root")
+}
+
 const root = createRoot(element)
 let stage = createRef<TadazzStageHandle>()
 let revision = 0
-let playback: TadazzV4LivePlayback | undefined
+let playback: TadazzV4LivePlayback | undefined = undefined
 let cues: Array<TadazzV4Cue & { at: number }> = []
 let states: Array<{ mode: string; at: number }> = []
-let beforePause: ReturnType<typeof snapshot> | undefined
+let beforePause: ReturnType<typeof snapshot> | undefined = undefined
 let pauseApplied = false
 let transitionSettled = false
 let plan: string[] = []
 let pendingPause:
-  { elapsedMs: number | undefined; preview: boolean } | undefined
+  { elapsedMs: number | undefined; preview: boolean } | undefined = undefined
 const question: StageQuestion = {
   key: "Independent paused-lock question#1",
   question: "Independent paused-lock question",
@@ -48,11 +52,14 @@ const question: StageQuestion = {
 }
 const percentages = [20, 10, 60, 10]
 const frame = () =>
-  new Promise<void>((resolve) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-  )
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+  })
 function handle() {
-  if (!stage.current) throw Error("Original adapter has not committed")
+  if (!stage.current) {
+    throw Error("Original adapter has not committed")
+  }
+
   return stage.current
 }
 function animations(node: Element | null) {
@@ -75,6 +82,7 @@ function snapshot() {
   const cards = [
     ...(native?.querySelectorAll<HTMLElement>(".choice-slot") ?? []),
   ]
+
   return {
     at: performance.now(),
     nativeScene: native?.dataset.v4Scene,
@@ -96,12 +104,13 @@ function snapshot() {
     animations: animations(native),
     cards: cards.map((card) => {
       const badge = card.querySelector<HTMLElement>(".answer-result-badge")
+
       return {
         classes: card.className,
         label: card.getAttribute("aria-label"),
         percentage: card.querySelector(".result-percentage")?.textContent ?? "",
         badgeVisible:
-          !!badge &&
+          badge !== null &&
           getComputedStyle(badge).visibility === "visible" &&
           Number(getComputedStyle(badge).opacity) > 0,
         badgeAriaHidden: badge?.getAttribute("aria-hidden"),
@@ -113,13 +122,18 @@ function snapshot() {
 }
 function cue(cueValue: TadazzV4Cue) {
   cues.push({ ...cueValue, at: performance.now() })
-  if (cueValue.name !== "scene:vote-locked" || !pendingPause) return
+
+  if (cueValue.name !== "scene:vote-locked" || !pendingPause) {
+    return
+  }
+
   const request = pendingPause
   pendingPause = undefined
   // Run after the original native play() has synchronously created its effects.
   // No animation method or finished promise is replaced by this fixture.
   queueMicrotask(() => {
     beforePause = snapshot()
+
     if (request.preview) {
       handle().pauseAnimations?.()
     } else {
@@ -130,6 +144,7 @@ function cue(cueValue: TadazzV4Cue) {
       }
       render()
     }
+
     pauseApplied = true
   })
 }
@@ -184,6 +199,7 @@ function resultScene(quiz: boolean): ShowScene {
       },
     }
   }
+
   return {
     kind: "scene",
     key: "independent-authored-interim-results",
@@ -216,16 +232,20 @@ const api = {
     preview?: boolean
   }) {
     await prepare(input.preview)
-    const elapsedMs =
-      input.authority === "missing"
-        ? undefined
-        : input.authority === "negative"
-          ? -1
-          : input.authority === "nan"
-            ? Number.NaN
-            : input.authority === "infinite"
-              ? Number.POSITIVE_INFINITY
-              : (input.elapsedMs ?? 1125)
+    let elapsedMs: number | undefined = undefined
+
+    if (input.authority === "missing") {
+      elapsedMs = undefined
+    } else if (input.authority === "negative") {
+      elapsedMs = -1
+    } else if (input.authority === "nan") {
+      elapsedMs = Number.NaN
+    } else if (input.authority === "infinite") {
+      elapsedMs = Number.POSITIVE_INFINITY
+    } else {
+      elapsedMs = input.elapsedMs ?? 1125
+    }
+
     if (!input.preview) {
       playback = {
         paused: false,
@@ -234,6 +254,7 @@ const api = {
       }
       render()
     }
+
     pendingPause = { elapsedMs, preview: Boolean(input.preview) }
     const previous: ShowScene = {
       kind: "voting",
@@ -253,6 +274,7 @@ const api = {
     void runSteps(handle(), steps, () => true).then((settled) => {
       transitionSettled = settled
     })
+
     return { plan }
   },
   snapshot() {
@@ -261,6 +283,7 @@ const api = {
   update(input: TadazzV4LivePlayback) {
     playback = input
     render()
+
     return snapshot()
   },
   resume() {
@@ -270,6 +293,7 @@ const api = {
     } else {
       handle().resumeAnimations?.()
     }
+
     return snapshot()
   },
   async countdown() {
@@ -282,6 +306,7 @@ const api = {
     }
     render()
     pauseApplied = true
+
     return snapshot()
   },
 }

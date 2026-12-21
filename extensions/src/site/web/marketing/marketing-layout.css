@@ -10,10 +10,22 @@
   line-height: 1.2;
 }
 
+/* Licence duration and participant limits use readable body copy. */
+.tds-scope[data-platform-scope="platform.marketing"] .pricing-page .note {
+  font-size: var(--tds-type-body);
+  line-height: 1.5;
+}
+
 .tds-scope[data-platform-scope="platform.marketing"] {
   --marketing-title-tracking: -0.025em;
   --marketing-heading-tracking: -0.015em;
   --marketing-header-height: 80px;
+}
+
+/* Clip Home lighting without scrolling the hero; keep its existing flow context. */
+.tds-scope[data-platform-scope="platform.marketing"] .cinema-home {
+  display: flow-root;
+  overflow: clip;
 }
 
 /* Section navigation must leave its heading below the shared sticky header. */

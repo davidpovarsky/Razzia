@@ -41,6 +41,11 @@ import { cinematicOverlayAnimationsArraySchema } from "./cinematic-overlays"
 import type { AnyQuizExtras } from "./index"
 import { MAX_ANSWERS, QUESTION_LEAD_IN_SECONDS } from "@razzia/common/constants"
 import { parseSimpleShowSheet, SimpleShowSheetError } from "./simple-show-sheet"
+import {
+  getSimpleQuestionExportIssue,
+  simpleQuestionExportContent,
+  type SimpleQuestionCard,
+} from "./simple-question-export"
 
 // 5 MB
 const MAX_WORKBOOK_BYTES = 5 * 1024 * 1024
@@ -1942,19 +1947,23 @@ export function parseTadaShowWorkbook(
       : undefined
   const motionKit = showMap.get("motionKit")
   const presentationLocale = showMap.get("presentationLocale")
+  const showCompositionJson = showMap.get("showCompositionJson")
+  const showCompositionScopeAliasesJson = showMap.get(
+    "showCompositionScopeAliasesJson",
+  )
   const preservedDefaults = createStudioDefaults({
-    ...(showMap.has("showCompositionJson")
+    ...(showCompositionJson !== undefined
       ? {
           showComposition: studioDefaultsSchema.shape.showComposition.parse(
-            JSON.parse(showMap.get("showCompositionJson")!),
+            JSON.parse(showCompositionJson),
           ),
         }
       : {}),
-    ...(showMap.has("showCompositionScopeAliasesJson")
+    ...(showCompositionScopeAliasesJson !== undefined
       ? {
           showCompositionScopeAliases:
             studioDefaultsSchema.shape.showCompositionScopeAliases.parse(
-              JSON.parse(showMap.get("showCompositionScopeAliasesJson")!),
+              JSON.parse(showCompositionScopeAliasesJson),
             ),
         }
       : {}),
@@ -2021,7 +2030,11 @@ export function parseTadaShowWorkbook(
 
 // ── Multi-Sheet Workbook Generator ────────────────────────────────────────
 
-function buildWorksheetXml(rows: string[][], widths?: number[]): string {
+function buildWorksheetXml(
+  rows: string[][],
+  widths?: number[],
+  table = false,
+): string {
   const rowXmls: string[] = []
   for (let r = 0; r < rows.length; r += 1) {
     const row = rows[r]
@@ -2029,7 +2042,8 @@ function buildWorksheetXml(rows: string[][], widths?: number[]): string {
     for (let c = 0; c < row.length; c += 1) {
       const val = row[c] ?? ""
       const ref = `${indexToColLetters(c)}${r + 1}`
-      const cellStyle = r === 0 ? 1 : 2
+      const bodyCellStyle = table && r % 2 === 0 ? 3 : 2
+      const cellStyle = r === 0 ? 1 : bodyCellStyle
       const style = widths ? ` s="${cellStyle}"` : ""
 
       // Formula injection defense: escape prefixes =, +, -, @, \t, \r if text
@@ -2050,7 +2064,7 @@ function buildWorksheetXml(rows: string[][], widths?: number[]): string {
 <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
   ${widths ? '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' : ""}
   ${widths ? `<cols>${widths.map((width, i) => `<col min="${i + 1}" max="${i + 1}" width="${width}" customWidth="1"/>`).join("")}</cols>` : ""}
-  <sheetData>${rowXmls.join("")}</sheetData>
+  <sheetData>${rowXmls.join("")}</sheetData>${table && rows.length > 1 ? `\n  <autoFilter ref="A1:${indexToColLetters(rows[0].length - 1)}${rows.length}"/>` : ""}
 </worksheet>`
 }
 
@@ -2129,16 +2143,20 @@ export function exportTadaShowWorkbook(
     }
   }
 
-  if (show.defaults?.showComposition)
+  if (show.defaults?.showComposition) {
     showData.push([
       "showCompositionJson",
       JSON.stringify(show.defaults.showComposition),
     ])
-  if (show.defaults?.showCompositionScopeAliases)
+  }
+
+  if (show.defaults?.showCompositionScopeAliases) {
     showData.push([
       "showCompositionScopeAliasesJson",
       JSON.stringify(show.defaults.showCompositionScopeAliases),
     ])
+  }
+
   if (show.defaults?.themeHistory) {
     showData.push([
       "themeHistoryJson",
@@ -2675,12 +2693,28 @@ interface WorkbookSheet {
   name: string
   rows: string[][]
   widths?: number[]
+  table?: boolean
 }
 
 function buildWorkbook(sheets: WorkbookSheet[]): Uint8Array {
   const styled = sheets.some((sheet) => sheet.widths)
-  const stylesXml =
+  let stylesXml =
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF422666"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+
+  if (sheets.some((sheet) => sheet.table)) {
+    stylesXml = stylesXml
+      .replace('<fills count="3">', '<fills count="4">')
+      .replace(
+        "</fills>",
+        '<fill><patternFill patternType="solid"><fgColor rgb="FFF5F0FA"/><bgColor indexed="64"/></patternFill></fill></fills>',
+      )
+      .replace('<cellXfs count="3">', '<cellXfs count="4">')
+      .replace(
+        "</cellXfs>",
+        '<xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs>',
+      )
+  }
+
   const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
@@ -2716,7 +2750,9 @@ ${styled ? '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org
       : []),
     ...sheets.map((sheet, i) => ({
       name: `xl/worksheets/sheet${i + 1}.xml`,
-      data: utf8Encoder.encode(buildWorksheetXml(sheet.rows, sheet.widths)),
+      data: utf8Encoder.encode(
+        buildWorksheetXml(sheet.rows, sheet.widths, sheet.table),
+      ),
     })),
   ])
 }
@@ -2940,9 +2976,13 @@ const SIMPLE_SHOW_HEADERS = [
 function buildSimpleShowWorkbook(
   locale: "en" | "he",
   sample: boolean,
+  exportData?: { rows: string[][]; sources?: readonly string[] },
 ): Uint8Array {
   const hebrew = locale === "he"
-  const rows: string[][] = [[...SIMPLE_SHOW_HEADERS]]
+  const rows: string[][] = [
+    [...SIMPLE_SHOW_HEADERS],
+    ...(exportData?.rows ?? []),
+  ]
 
   if (sample) {
     rows.push(
@@ -3059,8 +3099,32 @@ function buildSimpleShowWorkbook(
         ],
       ]
 
+  if (exportData?.sources) {
+    // Keep the complete source map within the same worksheet row limit.
+    const perRow = Math.max(
+      1,
+      Math.ceil(exportData.sources.length / (MAX_ROWS - help.length)),
+    )
+    for (let index = 0; index < exportData.sources.length; index += perRow) {
+      const group = exportData.sources.slice(index, index + perRow)
+      help.push([
+        `Questions!A${index + 2}${group.length > 1 ? `:A${index + group.length + 1}` : ""}`,
+        group.length === 1
+          ? group[0]
+          : group
+              .map((source, offset) => `A${index + offset + 2}: ${source}`)
+              .join("\n"),
+      ])
+    }
+  }
+
   return buildWorkbook([
-    { name: "Questions", rows, widths: [54, 24, 24, 24, 24, 24, 14, 12, 14] },
+    {
+      name: "Questions",
+      rows,
+      widths: [54, 24, 24, 24, 24, 24, 14, 12, 14],
+      table: Boolean(exportData),
+    },
     { name: "Help", rows: help, widths: [24, 110] },
   ])
 }
@@ -3077,4 +3141,69 @@ export function generateSimpleShowWorkbookTemplate(
   locale: "en" | "he" = "en",
 ): Uint8Array {
   return buildSimpleShowWorkbook(locale, true)
+}
+
+export const MAX_SIMPLE_SHOW_QUESTIONS = MAX_ROWS - 1
+
+/** Export current, admitted question content through the original XLSX writer. */
+export function exportSimpleShowQuestions(
+  cards: readonly SimpleQuestionCard[],
+  {
+    locale = "en",
+    sources,
+  }: { locale?: "en" | "he"; sources?: readonly string[] } = {},
+): Uint8Array {
+  if (!cards.length || cards.length > MAX_SIMPLE_SHOW_QUESTIONS) {
+    throw new Error(
+      "Simple question workbook count is outside the import limit",
+    )
+  }
+
+  if (sources && sources.length !== cards.length) {
+    throw new Error("Question source labels do not match the exported rows")
+  }
+
+  for (const [index, card] of cards.entries()) {
+    const issue = getSimpleQuestionExportIssue(card)
+
+    if (issue) {
+      throw new Error(`Question ${index + 1} cannot be exported: ${issue}`)
+    }
+  }
+  const rows = cards.map((card) => [
+    card.question,
+    ...Array.from(
+      { length: MAX_ANSWERS },
+      (_, index) => card.answers[index]?.text ?? "",
+    ),
+    card.kind === "quiz" ? card.correctAnswers.join(";") : "",
+    String(card.timeSeconds),
+    card.kind,
+  ])
+  const bytes = buildSimpleShowWorkbook(locale, false, { rows, sources })
+
+  if (bytes.byteLength > MAX_WORKBOOK_BYTES) {
+    throw new Error("Simple question workbook exceeds the import byte limit")
+  }
+
+  // Keep the real importer as the final authority, including its text handling.
+  const imported = tadaShowV1Schema.parse(
+    parseTadaShowWorkbook(bytes, "Questions.xlsx"),
+  )
+
+  if (
+    imported.cards.length !== cards.length ||
+    imported.cards.some(
+      (card, index) =>
+        (card.kind !== "quiz" && card.kind !== "survey") ||
+        JSON.stringify(simpleQuestionExportContent(card)) !==
+          JSON.stringify(simpleQuestionExportContent(cards[index])),
+    )
+  ) {
+    throw new Error(
+      "Question workbook did not preserve the original question content",
+    )
+  }
+
+  return bytes
 }

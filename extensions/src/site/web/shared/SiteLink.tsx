@@ -4,7 +4,8 @@ import {
   Link,
   type AnyRouter,
 } from "@tanstack/react-router"
-import type { AnchorHTMLAttributes } from "react"
+import type { AnchorHTMLAttributes, MouseEvent } from "react"
+import { noteCreateGameRequested } from "../activity/browser-telemetry"
 
 /** Keep site navigation in the existing router/cache; native editor/show links reload. */
 export function SiteLink({
@@ -26,6 +27,17 @@ export function SiteLink({
 
   const linkProps = {
     ...props,
+    onClick: (event: MouseEvent<HTMLAnchorElement>) => {
+      props.onClick?.(event)
+      if (
+        !event.defaultPrevented &&
+        url.origin === window.location.origin &&
+        url.pathname === "/studio/create" &&
+        !url.searchParams.has("import")
+      ) {
+        noteCreateGameRequested()
+      }
+    },
     className: primary ? buttonStyles(className) : className,
     "data-variant": primary ? "primary" : undefined,
   }

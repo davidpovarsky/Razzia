@@ -13,6 +13,7 @@ export const answerEntrancePresetSchema = z.enum([
 ])
 
 export type AnswerEntrancePreset = z.infer<typeof answerEntrancePresetSchema>
+
 export type SharedAnswerEntrancePreset =
   (typeof ANSWER_ENTRANCE_PRESETS)[number]
 
@@ -53,8 +54,8 @@ export const ANSWER_ENTRANCE_LIBRARY = {
   }
 >
 
-/** Engine defaults are additive to published theme manifests, preserving old
- * exact version pins. An authored manifest or explicit selection may override. */
+// Engine defaults are additive to published theme manifests, preserving old
+// exact version pins. An authored manifest or explicit selection may override.
 export function defaultAnswerEntrance(
   themeId: string,
   declared?: AnswerEntrancePreset,

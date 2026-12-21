@@ -1,9 +1,25 @@
-import { createContext, useContext, useState } from "react"
+import {
+  createContext,
+  useContext,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react"
+import type { useQuizzEditor as useApplicationQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import {
   createDefaultQuizExtrasV2,
   showThemeRegistry,
 } from "@razzia/extensions/core"
-const Context = createContext<any>(null)
+type ApplicationEditor = ReturnType<typeof useApplicationQuizzEditor>
+type FixtureExtras = ReturnType<typeof createDefaultQuizExtrasV2>
+type FixtureEditor = Pick<
+  ApplicationEditor,
+  "quizzId" | "questions" | "currentIndex" | "updateQuestion"
+> & {
+  extras: FixtureExtras
+  setExtras: Dispatch<SetStateAction<FixtureExtras>>
+}
+const Context = createContext<FixtureEditor | null>(null)
 
 export function MockEditorProvider({
   children,
@@ -18,7 +34,12 @@ export function MockEditorProvider({
     )
     const theme = showThemeRegistry
       .listLatest()
-      .find((item) => item.id === "retro-tv")!
+      .find((item) => item.id === "retro-tv")
+
+    if (!theme) {
+      throw new Error("Missing retro-tv fixture theme")
+    }
+
     initial.defaults.showTheme = {
       id: theme.id,
       version: theme.version,
@@ -72,4 +93,12 @@ export function MockEditorProvider({
   )
 }
 
-export const useQuizzEditor = () => useContext(Context)
+export const useQuizzEditor = () => {
+  const context = useContext(Context)
+
+  if (!context) {
+    throw new Error("useQuizzEditor requires MockEditorProvider")
+  }
+
+  return context
+}

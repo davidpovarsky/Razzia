@@ -347,15 +347,15 @@ Create a private application-pins JSON file with these keys. They map directly
 to the existing application operator arguments; the controller does not infer
 a current container or replace a missing pin:
 
-| Keys | Required binding |
-| --- | --- |
-| `image`, `image_sha256` | The same final immutable application image ID |
-| `expected_container`, `expected_image` | Fresh exact current application ID and rollback image; also equal the runtime plan's application observation |
-| `expected_build_base_image` | Actual immutable base qualified by the stage/proxy evidence |
-| `expected_gateway`, `expected_running_count` | Fresh gateway ID and steady running count after an existing worker job settles |
-| `release_dir`, `stage_manifest_sha256` | Final qualified application stage and exact stage-manifest hash |
-| `expected_config_sha256`, `expected_jwk_x`, `client_id`, `redirect_uri` | Existing OAuth configuration proof, public JWK x, client ID and an array of exact callbacks |
-| Optional `contact_email_to`, `managed_client_proxy_config_sha256` | The reviewed explicit contact recipient and active managed proxy proof, when required |
+| Keys                                                                    | Required binding                                                                                             |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `image`, `image_sha256`                                                 | The same final immutable application image ID                                                                |
+| `expected_container`, `expected_image`                                  | Fresh exact current application ID and rollback image; also equal the runtime plan's application observation |
+| `expected_build_base_image`                                             | Actual immutable base qualified by the stage/proxy evidence                                                  |
+| `expected_gateway`, `expected_running_count`                            | Fresh gateway ID and steady running count after an existing worker job settles                               |
+| `release_dir`, `stage_manifest_sha256`                                  | Final qualified application stage and exact stage-manifest hash                                              |
+| `expected_config_sha256`, `expected_jwk_x`, `client_id`, `redirect_uri` | Existing OAuth configuration proof, public JWK x, client ID and an array of exact callbacks                  |
+| Optional `contact_email_to`, `managed_client_proxy_config_sha256`       | The reviewed explicit contact recipient and active managed proxy proof, when required                        |
 
 No operator key, capability value, signing private key, complete Docker
 environment or arbitrary command belongs in this plan. The config mount is
@@ -419,16 +419,16 @@ by this parent, not a way to supply an arbitrary unlocked descriptor.
 
 ### Executed phases and exact bindings
 
-| Phase | Required evidence and action |
-| --- | --- |
-| Preflight | Bind final source, all four operator hashes, subordinate plan hashes, stage, qualified images, current runtime/app policy, worker configuration and fresh native status. Preserve the timer's original active/inactive state. |
-| Owned drain | Exclusively create `tadazz-release-drain.json` with a transaction ID and mode 0600. Verify inode and exact contents; poll the authenticated native registry until zero active rooms while admission is closed. A busy room is never force-closed. |
-| Worker quiescence | Stop only `tadazz-package-builder.timer`, then wait for its existing service job to settle. Never stop or kill `tadazz-package-builder.service`. Recheck the exact steady running-container baseline. |
-| Runtime | Invoke the canonical runtime helper under the inherited lock. Require its genuine successful receipt and fresh exact candidate ID/image/revision/policy, unchanged capability metadata and actual artifact-byte proof. |
-| Restored backup | Use that newly verified runtime identity with application `qualify-backup --qualify-candidate`. Require the actual private receipt and hash, exact old app/image, final candidate image/revision/config and successful restored-candidate policy probes. Refresh the old app's authorized restart timestamp. |
-| Application | Pass only that actual restored-candidate receipt and hash to the canonical app deploy helper. Its pre-stop guard independently requires a fresh zero-room, draining response. Verify its replacement, retained old container and genuine persisted receipt. |
-| Worker | Invoke the qualified worker helper last. It sees an already inactive timer, performs a real worker invocation, requires success and preserves the timer's inactive state for the parent. |
-| Resume | Verify the recognized healthy app/runtime pair and exact known worker configuration. Restore the timer's original state. Independently verify/remove only this parent's admission flag and require a fresh `draining:false` response. New rooms after reopening are legitimate and may make the count positive. |
+| Phase             | Required evidence and action                                                                                                                                                                                                                                                                                    |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Preflight         | Bind final source, all four operator hashes, subordinate plan hashes, stage, qualified images, current runtime/app policy, worker configuration and fresh native status. Preserve the timer's original active/inactive state.                                                                                   |
+| Owned drain       | Exclusively create `tadazz-release-drain.json` with a transaction ID and mode 0600. Verify inode and exact contents; poll the authenticated native registry until zero active rooms while admission is closed. A busy room is never force-closed.                                                               |
+| Worker quiescence | Stop only `tadazz-package-builder.timer`, then wait for its existing service job to settle. Never stop or kill `tadazz-package-builder.service`. Recheck the exact steady running-container baseline.                                                                                                           |
+| Runtime           | Invoke the canonical runtime helper under the inherited lock. Require its genuine successful receipt and fresh exact candidate ID/image/revision/policy, unchanged capability metadata and actual artifact-byte proof.                                                                                          |
+| Restored backup   | Use that newly verified runtime identity with application `qualify-backup --qualify-candidate`. Require the actual private receipt and hash, exact old app/image, final candidate image/revision/config and successful restored-candidate policy probes. Refresh the old app's authorized restart timestamp.    |
+| Application       | Pass only that actual restored-candidate receipt and hash to the canonical app deploy helper. Its pre-stop guard independently requires a fresh zero-room, draining response. Verify its replacement, retained old container and genuine persisted receipt.                                                     |
+| Worker            | Invoke the qualified worker helper last. It sees an already inactive timer, performs a real worker invocation, requires success and preserves the timer's inactive state for the parent.                                                                                                                        |
+| Resume            | Verify the recognized healthy app/runtime pair and exact known worker configuration. Restore the timer's original state. Independently verify/remove only this parent's admission flag and require a fresh `draining:false` response. New rooms after reopening are legitimate and may make the count positive. |
 
 The native status reader obtains the operator key from the freshly inspected
 application environment in memory and sends it only in the authenticated
@@ -450,18 +450,18 @@ parent preserves each actual stdout result, original receipt path/hash and a
 private phase journal. Its `finally` path attempts timer recovery and admission
 recovery separately while holding the same canonical lock.
 
-| Failure point | Recovery and retained state |
-| --- | --- |
-| Before owned drain | No activation. A foreign existing admission flag is not adopted or deleted; reconcile its actual owner. |
-| Rooms do not drain | No helper runs and existing rooms keep running. Remove only this owned flag after verifying the same healthy app/runtime pair. The timer was never touched. |
-| Existing worker does not settle | No activation and no worker termination. Restore the original timer only after its job settles safely; independently resume owned admission when the recognized app/runtime pair is healthy. |
-| Runtime activation | The runtime helper restores its exact prior container when possible. The parent recognizes only that pinned prior state or a genuinely verified new state. Unknown policy, capability, name or container ownership leaves the gate held for reconciliation. |
-| Restored-backup qualification | Resume the exact previous application; a successfully verified new runtime may remain. Preserve all backup and qualification evidence. |
-| Application activation | The app helper restores its exact prior container without restoring old customer data. A verified new runtime can remain with that previous app. An unrecognized partial replacement leaves admission held. |
-| Worker activation | The worker helper restores its exact owned old override when possible. A verified new app/runtime can remain; do not roll back application data to match a worker failure. Unknown override/unit/timer edits stay untouched and the timer stays paused. |
-| Receipt write fails after verified activation | Stop later phases, retain the actual live outcome, and reconcile the missing receipt. Do not repeat the activation or revert a healthy runtime solely for reporting I/O. |
-| Timer restoration fails | Record the failure and leave the timer paused when appropriate. This failure does not suppress a separately safe owned-admission resume. |
-| Admission removal succeeds but confirmation fails | Record `admissionRemoved:true` and `admissionResumeVerified:false`. Do not recreate the flag after users may already have entered. Inspect the live state before any further action. |
+| Failure point                                     | Recovery and retained state                                                                                                                                                                                                                                 |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Before owned drain                                | No activation. A foreign existing admission flag is not adopted or deleted; reconcile its actual owner.                                                                                                                                                     |
+| Rooms do not drain                                | No helper runs and existing rooms keep running. Remove only this owned flag after verifying the same healthy app/runtime pair. The timer was never touched.                                                                                                 |
+| Existing worker does not settle                   | No activation and no worker termination. Restore the original timer only after its job settles safely; independently resume owned admission when the recognized app/runtime pair is healthy.                                                                |
+| Runtime activation                                | The runtime helper restores its exact prior container when possible. The parent recognizes only that pinned prior state or a genuinely verified new state. Unknown policy, capability, name or container ownership leaves the gate held for reconciliation. |
+| Restored-backup qualification                     | Resume the exact previous application; a successfully verified new runtime may remain. Preserve all backup and qualification evidence.                                                                                                                      |
+| Application activation                            | The app helper restores its exact prior container without restoring old customer data. A verified new runtime can remain with that previous app. An unrecognized partial replacement leaves admission held.                                                 |
+| Worker activation                                 | The worker helper restores its exact owned old override when possible. A verified new app/runtime can remain; do not roll back application data to match a worker failure. Unknown override/unit/timer edits stay untouched and the timer stays paused.     |
+| Receipt write fails after verified activation     | Stop later phases, retain the actual live outcome, and reconcile the missing receipt. Do not repeat the activation or revert a healthy runtime solely for reporting I/O.                                                                                    |
+| Timer restoration fails                           | Record the failure and leave the timer paused when appropriate. This failure does not suppress a separately safe owned-admission resume.                                                                                                                    |
+| Admission removal succeeds but confirmation fails | Record `admissionRemoved:true` and `admissionResumeVerified:false`. Do not recreate the flag after users may already have entered. Inspect the live state before any further action.                                                                        |
 
 SIGTERM, SIGINT and SIGHUP request cancellation at the next safe helper boundary.
 They do not kill the in-flight child or interrupt its rollback; children are
@@ -475,7 +475,6 @@ The final result is successful only when all four original child operations and
 their receipts pass, the original timer state is restored, admission resume is
 verified and the parent receipt is persisted. No path restores live customer
 data from an earlier snapshot.
-
 
 ## Effective worker and application pins
 

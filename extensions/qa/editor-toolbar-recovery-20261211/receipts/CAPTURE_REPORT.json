@@ -1,0 +1,3238 @@
+{
+  "scope": "Actual production StudioQuestionImportControls and ShuffleControls with synthetic two-question context; not authenticated Editor acceptance",
+  "sources": {
+    "before": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+    "after": "9dc663096a38adde6a0874a956ad61be2fb665c9"
+  },
+  "sourceRoot": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f",
+  "sealedBuildDirectory": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-04",
+  "sealedBuildReceiptSha256": "947b072e8bc5908bec5bb01e800d7f3062fd40aa8614e16ebc28f216f92b778b",
+  "builds": [
+    {
+      "variant": "before",
+      "script": "before.mjs",
+      "scriptSha256": "0e15ec8fd11ff02f35462769655a3a36dcdb77de0aa0615548039ffa7c039333",
+      "scriptBytes": 5619494,
+      "css": "before.css",
+      "cssSha256": "1b247f315d60fa1a6385885cda0f3059eebb6975402a173d9392d997d9fb94f7",
+      "cssBytes": 575927
+    },
+    {
+      "variant": "after",
+      "script": "after.mjs",
+      "scriptSha256": "8cf2b330fca0122bb76261af5634019f20e56e0ccb7c082bcafc31ccab46f359",
+      "scriptBytes": 5619494,
+      "css": "after.css",
+      "cssSha256": "e12f96f8a61c5fc48d5510b8eed0abda275d858d43031556b5d9b75f099c71b3",
+      "cssBytes": 577295
+    }
+  ],
+  "buildInputProof": {
+    "keys": 3222,
+    "effectiveDifferences": [
+      "packages/web/src/features/quizz/components/studio/studio-question-shuffle.css"
+    ],
+    "unknownInputErrors": {
+      "before": [],
+      "after": []
+    },
+    "jsByteIdentical": false,
+    "rawOutputHashesPreserved": true
+  },
+  "newCompile": false,
+  "inputHashesReverifiedBeforeBrowser": 3254,
+  "cases": [
+    {
+      "label": "before-narrow-sidebar-en",
+      "variant": "before",
+      "device": "narrow-sidebar",
+      "locale": "en",
+      "failures": [
+        "studio-question-library-button: painted label outside button bounds",
+        "studio-question-import-button: painted label outside button bounds",
+        "studio-question-shuffle-button: label not painted"
+      ],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "narrow-sidebar",
+            "width": 235,
+            "locale": "en"
+          },
+          "locale": "en",
+          "dir": "ltr",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "clientWidth": 1365
+        },
+        "row": {
+          "x": 35,
+          "y": 123,
+          "width": 195,
+          "height": 34,
+          "right": 230,
+          "bottom": 157
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "Question library",
+            "ariaLabel": null,
+            "rect": {
+              "x": 35,
+              "y": 123,
+              "width": 60,
+              "height": 34,
+              "right": 95,
+              "bottom": 157
+            },
+            "textRects": [
+              {
+                "x": 26,
+                "y": 132.578125,
+                "width": 86,
+                "height": 13,
+                "right": 112,
+                "bottom": 145.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 76,
+            "clientWidth": 58
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "Import Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 102,
+              "y": 123,
+              "width": 60,
+              "height": 34,
+              "right": 162,
+              "bottom": 157
+            },
+            "textRects": [
+              {
+                "x": 102.5,
+                "y": 132.578125,
+                "width": 67,
+                "height": 13,
+                "right": 169.5,
+                "bottom": 145.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 67,
+            "clientWidth": 58
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "",
+            "ariaLabel": "Shuffle questions",
+            "rect": {
+              "x": 169,
+              "y": 123,
+              "width": 32,
+              "height": 34,
+              "right": 201,
+              "bottom": 157
+            },
+            "textRects": [],
+            "labelDisplay": "none",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 30,
+            "clientWidth": 30
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "More question actions",
+            "rect": {
+              "x": 204,
+              "y": 123,
+              "width": 26,
+              "height": 34,
+              "right": 230,
+              "bottom": 157
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 24,
+            "clientWidth": 24
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "before-narrow-sidebar-en.png",
+        "sha256": "11e2db6552b2536c807f303ce87f7056f5cef5e92f546e39cfded027ffcfff5c",
+        "bytes": 15308
+      },
+      "moreMenu": {
+        "opened": true,
+        "label": "Shuffle questions",
+        "rect": {
+          "x": 47,
+          "y": 174,
+          "width": 174,
+          "height": 44
+        },
+        "ordinaryClick": true,
+        "focusReturned": true
+      },
+      "menuScreenshot": {
+        "file": "before-narrow-sidebar-en-more-menu.png",
+        "sha256": "b90c09c9075326bfe975dde96e83c7c252370c804847a7ec05e704b96b7924d5",
+        "bytes": 21326
+      },
+      "filePicker": {
+        "opened": true,
+        "multiple": false,
+        "accept": ".xlsx",
+        "fileChosen": false,
+        "ordinaryClick": true
+      }
+    },
+    {
+      "label": "before-narrow-sidebar-he",
+      "variant": "before",
+      "device": "narrow-sidebar",
+      "locale": "he",
+      "failures": [
+        "studio-question-library-button: painted label outside button bounds",
+        "studio-question-shuffle-button: label not painted"
+      ],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "narrow-sidebar",
+            "width": 235,
+            "locale": "he"
+          },
+          "locale": "he",
+          "dir": "rtl",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "clientWidth": 1365
+        },
+        "row": {
+          "x": 1135,
+          "y": 123,
+          "width": 195,
+          "height": 34,
+          "right": 1330,
+          "bottom": 157
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "ספריית שאלות",
+            "ariaLabel": null,
+            "rect": {
+              "x": 1270,
+              "y": 123,
+              "width": 60,
+              "height": 34,
+              "right": 1330,
+              "bottom": 157
+            },
+            "textRects": [
+              {
+                "x": 1262.5,
+                "y": 132.578125,
+                "width": 67,
+                "height": 13,
+                "right": 1329.5,
+                "bottom": 145.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 67,
+            "clientWidth": 58
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "ייבוא Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 1203,
+              "y": 123,
+              "width": 60,
+              "height": 34,
+              "right": 1263,
+              "bottom": 157
+            },
+            "textRects": [
+              {
+                "x": 1203,
+                "y": 132.578125,
+                "width": 28,
+                "height": 13,
+                "right": 1231,
+                "bottom": 145.578125
+              },
+              {
+                "x": 1231,
+                "y": 132.578125,
+                "width": 24,
+                "height": 13,
+                "right": 1255,
+                "bottom": 145.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 59,
+            "clientWidth": 58
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "",
+            "ariaLabel": "ערבוב שאלות",
+            "rect": {
+              "x": 1164,
+              "y": 123,
+              "width": 32,
+              "height": 34,
+              "right": 1196,
+              "bottom": 157
+            },
+            "textRects": [],
+            "labelDisplay": "none",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 30,
+            "clientWidth": 30
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "פעולות נוספות לשאלות",
+            "rect": {
+              "x": 1135,
+              "y": 123,
+              "width": 26,
+              "height": 34,
+              "right": 1161,
+              "bottom": 157
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 24,
+            "clientWidth": 24
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "before-narrow-sidebar-he.png",
+        "sha256": "76e71796163d8351b756740b6e7d5ebc0470b82a2dd606791603f141eee3dbc8",
+        "bytes": 15035
+      },
+      "moreMenu": {
+        "opened": true,
+        "label": "ערבוב שאלות",
+        "rect": {
+          "x": 1144,
+          "y": 174,
+          "width": 174,
+          "height": 44
+        },
+        "ordinaryClick": true,
+        "focusReturned": true
+      },
+      "menuScreenshot": {
+        "file": "before-narrow-sidebar-he-more-menu.png",
+        "sha256": "b86f5bb5430e625cf6fc1ee5cdb608779f8cf344e91d74c1ec0b6cdc27b09459",
+        "bytes": 20071
+      },
+      "filePicker": {
+        "opened": true,
+        "multiple": false,
+        "accept": ".xlsx",
+        "fileChosen": false,
+        "ordinaryClick": true
+      }
+    },
+    {
+      "label": "before-ipad-drawer-en",
+      "variant": "before",
+      "device": "ipad-drawer",
+      "locale": "en",
+      "failures": [
+        "studio-question-library-button: painted label outside button bounds",
+        "studio-question-shuffle-button: label not painted"
+      ],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "ipad-drawer",
+            "width": 320,
+            "locale": "en"
+          },
+          "locale": "en",
+          "dir": "ltr",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "clientWidth": 1024
+        },
+        "row": {
+          "x": 35,
+          "y": 123,
+          "width": 280,
+          "height": 44,
+          "right": 315,
+          "bottom": 167
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "Question library",
+            "ariaLabel": null,
+            "rect": {
+              "x": 35,
+              "y": 123,
+              "width": 87.5,
+              "height": 44,
+              "right": 122.5,
+              "bottom": 167
+            },
+            "textRects": [
+              {
+                "x": 39.75,
+                "y": 137.578125,
+                "width": 86,
+                "height": 13,
+                "right": 125.75,
+                "bottom": 150.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 90,
+            "clientWidth": 86
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "Import Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 129.5,
+              "y": 123,
+              "width": 87.5,
+              "height": 44,
+              "right": 217,
+              "bottom": 167
+            },
+            "textRects": [
+              {
+                "x": 143.75,
+                "y": 137.578125,
+                "width": 67,
+                "height": 13,
+                "right": 210.75,
+                "bottom": 150.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 86,
+            "clientWidth": 86
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "",
+            "ariaLabel": "Shuffle questions",
+            "rect": {
+              "x": 224,
+              "y": 123,
+              "width": 44,
+              "height": 44,
+              "right": 268,
+              "bottom": 167
+            },
+            "textRects": [],
+            "labelDisplay": "none",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "More question actions",
+            "rect": {
+              "x": 271,
+              "y": 123,
+              "width": 44,
+              "height": 44,
+              "right": 315,
+              "bottom": 167
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "before-ipad-drawer-en.png",
+        "sha256": "4995aeca35b1946016baa65f21b3a07c96ddab43607c40cec5bf3a6e3d1e217a",
+        "bytes": 14440
+      }
+    },
+    {
+      "label": "before-ipad-drawer-he",
+      "variant": "before",
+      "device": "ipad-drawer",
+      "locale": "he",
+      "failures": [
+        "studio-question-shuffle-button: label not painted"
+      ],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "ipad-drawer",
+            "width": 320,
+            "locale": "he"
+          },
+          "locale": "he",
+          "dir": "rtl",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "clientWidth": 1024
+        },
+        "row": {
+          "x": 709,
+          "y": 123,
+          "width": 280,
+          "height": 44,
+          "right": 989,
+          "bottom": 167
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "ספריית שאלות",
+            "ariaLabel": null,
+            "rect": {
+              "x": 901.5,
+              "y": 123,
+              "width": 87.5,
+              "height": 44,
+              "right": 989,
+              "bottom": 167
+            },
+            "textRects": [
+              {
+                "x": 907.75,
+                "y": 137.578125,
+                "width": 67,
+                "height": 13,
+                "right": 974.75,
+                "bottom": 150.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 86,
+            "clientWidth": 86
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "ייבוא Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 807,
+              "y": 123,
+              "width": 87.5,
+              "height": 44,
+              "right": 894.5,
+              "bottom": 167
+            },
+            "textRects": [
+              {
+                "x": 814,
+                "y": 137.578125,
+                "width": 28,
+                "height": 13,
+                "right": 842,
+                "bottom": 150.578125
+              },
+              {
+                "x": 842,
+                "y": 137.578125,
+                "width": 24,
+                "height": 13,
+                "right": 866,
+                "bottom": 150.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 86,
+            "clientWidth": 86
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "",
+            "ariaLabel": "ערבוב שאלות",
+            "rect": {
+              "x": 756,
+              "y": 123,
+              "width": 44,
+              "height": 44,
+              "right": 800,
+              "bottom": 167
+            },
+            "textRects": [],
+            "labelDisplay": "none",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "פעולות נוספות לשאלות",
+            "rect": {
+              "x": 709,
+              "y": 123,
+              "width": 44,
+              "height": 44,
+              "right": 753,
+              "bottom": 167
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "before-ipad-drawer-he.png",
+        "sha256": "c3b7e9a959a5fb45df6d0b2339020475ca333735b57704876977184170aa45f8",
+        "bytes": 14242
+      }
+    },
+    {
+      "label": "before-wide-drawer-en",
+      "variant": "before",
+      "device": "wide-drawer",
+      "locale": "en",
+      "failures": [
+        "studio-question-shuffle-button: label not painted"
+      ],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "wide-drawer",
+            "width": 480,
+            "locale": "en"
+          },
+          "locale": "en",
+          "dir": "ltr",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "clientWidth": 1365
+        },
+        "row": {
+          "x": 35,
+          "y": 123,
+          "width": 440,
+          "height": 34,
+          "right": 475,
+          "bottom": 157
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "Question library",
+            "ariaLabel": null,
+            "rect": {
+              "x": 35,
+              "y": 123,
+              "width": 182.5,
+              "height": 34,
+              "right": 217.5,
+              "bottom": 157
+            },
+            "textRects": [
+              {
+                "x": 94.75,
+                "y": 132.578125,
+                "width": 86,
+                "height": 13,
+                "right": 180.75,
+                "bottom": 145.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 181,
+            "clientWidth": 181
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "Import Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 224.5,
+              "y": 123,
+              "width": 182.5,
+              "height": 34,
+              "right": 407,
+              "bottom": 157
+            },
+            "textRects": [
+              {
+                "x": 293.75,
+                "y": 132.578125,
+                "width": 67,
+                "height": 13,
+                "right": 360.75,
+                "bottom": 145.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 181,
+            "clientWidth": 181
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "",
+            "ariaLabel": "Shuffle questions",
+            "rect": {
+              "x": 414,
+              "y": 123,
+              "width": 32,
+              "height": 34,
+              "right": 446,
+              "bottom": 157
+            },
+            "textRects": [],
+            "labelDisplay": "none",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 30,
+            "clientWidth": 30
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "More question actions",
+            "rect": {
+              "x": 449,
+              "y": 123,
+              "width": 26,
+              "height": 34,
+              "right": 475,
+              "bottom": 157
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 24,
+            "clientWidth": 24
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "before-wide-drawer-en.png",
+        "sha256": "ffb3978eb29ee86a8d771e2b96099d8cee75d4275429ad7c636333ff55f95722",
+        "bytes": 15832
+      }
+    },
+    {
+      "label": "before-wide-drawer-he",
+      "variant": "before",
+      "device": "wide-drawer",
+      "locale": "he",
+      "failures": [
+        "studio-question-shuffle-button: label not painted"
+      ],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "wide-drawer",
+            "width": 480,
+            "locale": "he"
+          },
+          "locale": "he",
+          "dir": "rtl",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "clientWidth": 1365
+        },
+        "row": {
+          "x": 890,
+          "y": 123,
+          "width": 440,
+          "height": 34,
+          "right": 1330,
+          "bottom": 157
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "ספריית שאלות",
+            "ariaLabel": null,
+            "rect": {
+              "x": 1147.5,
+              "y": 123,
+              "width": 182.5,
+              "height": 34,
+              "right": 1330,
+              "bottom": 157
+            },
+            "textRects": [
+              {
+                "x": 1193.75,
+                "y": 132.578125,
+                "width": 67,
+                "height": 13,
+                "right": 1260.75,
+                "bottom": 145.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 181,
+            "clientWidth": 181
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "ייבוא Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 958,
+              "y": 123,
+              "width": 182.5,
+              "height": 34,
+              "right": 1140.5,
+              "bottom": 157
+            },
+            "textRects": [
+              {
+                "x": 1011.75,
+                "y": 132.578125,
+                "width": 28,
+                "height": 13,
+                "right": 1039.75,
+                "bottom": 145.578125
+              },
+              {
+                "x": 1039.75,
+                "y": 132.578125,
+                "width": 24,
+                "height": 13,
+                "right": 1063.75,
+                "bottom": 145.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 181,
+            "clientWidth": 181
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "",
+            "ariaLabel": "ערבוב שאלות",
+            "rect": {
+              "x": 919,
+              "y": 123,
+              "width": 32,
+              "height": 34,
+              "right": 951,
+              "bottom": 157
+            },
+            "textRects": [],
+            "labelDisplay": "none",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 30,
+            "clientWidth": 30
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "פעולות נוספות לשאלות",
+            "rect": {
+              "x": 890,
+              "y": 123,
+              "width": 26,
+              "height": 34,
+              "right": 916,
+              "bottom": 157
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 24,
+            "clientWidth": 24
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "before-wide-drawer-he.png",
+        "sha256": "9a7364cb4ba43c5a5a6e8df3a8906a054ddd2eec339fa307d1342529ee08d909",
+        "bytes": 15278
+      }
+    },
+    {
+      "label": "before-phone-en",
+      "variant": "before",
+      "device": "phone",
+      "locale": "en",
+      "failures": [
+        "studio-question-shuffle-button: label not painted"
+      ],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "phone",
+            "width": 390,
+            "locale": "en"
+          },
+          "locale": "en",
+          "dir": "ltr",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "clientWidth": 390
+        },
+        "row": {
+          "x": 15,
+          "y": 144,
+          "width": 350,
+          "height": 44,
+          "right": 365,
+          "bottom": 188
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "Question library",
+            "ariaLabel": null,
+            "rect": {
+              "x": 15,
+              "y": 144,
+              "width": 122.5,
+              "height": 44,
+              "right": 137.5,
+              "bottom": 188
+            },
+            "textRects": [
+              {
+                "x": 44.5,
+                "y": 158.578125,
+                "width": 86,
+                "height": 13,
+                "right": 130.5,
+                "bottom": 171.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 121,
+            "clientWidth": 121
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "Import Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 144.5,
+              "y": 144,
+              "width": 122.5,
+              "height": 44,
+              "right": 267,
+              "bottom": 188
+            },
+            "textRects": [
+              {
+                "x": 183.75,
+                "y": 158.578125,
+                "width": 67,
+                "height": 13,
+                "right": 250.75,
+                "bottom": 171.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 121,
+            "clientWidth": 121
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "",
+            "ariaLabel": "Shuffle questions",
+            "rect": {
+              "x": 274,
+              "y": 144,
+              "width": 44,
+              "height": 44,
+              "right": 318,
+              "bottom": 188
+            },
+            "textRects": [],
+            "labelDisplay": "none",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "More question actions",
+            "rect": {
+              "x": 321,
+              "y": 144,
+              "width": 44,
+              "height": 44,
+              "right": 365,
+              "bottom": 188
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "before-phone-en.png",
+        "sha256": "a2755bd248492bba76b3ff38e0891b4ff6493cf2787e56f203efbec07841b0f1",
+        "bytes": 13502
+      }
+    },
+    {
+      "label": "before-phone-he",
+      "variant": "before",
+      "device": "phone",
+      "locale": "he",
+      "failures": [
+        "studio-question-shuffle-button: label not painted"
+      ],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "phone",
+            "width": 390,
+            "locale": "he"
+          },
+          "locale": "he",
+          "dir": "rtl",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "clientWidth": 390
+        },
+        "row": {
+          "x": 25,
+          "y": 144,
+          "width": 350,
+          "height": 44,
+          "right": 375,
+          "bottom": 188
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "ספריית שאלות",
+            "ariaLabel": null,
+            "rect": {
+              "x": 252.5,
+              "y": 144,
+              "width": 122.5,
+              "height": 44,
+              "right": 375,
+              "bottom": 188
+            },
+            "textRects": [
+              {
+                "x": 268.75,
+                "y": 158.578125,
+                "width": 67,
+                "height": 13,
+                "right": 335.75,
+                "bottom": 171.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 121,
+            "clientWidth": 121
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "ייבוא Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 123,
+              "y": 144,
+              "width": 122.5,
+              "height": 44,
+              "right": 245.5,
+              "bottom": 188
+            },
+            "textRects": [
+              {
+                "x": 146.75,
+                "y": 158.578125,
+                "width": 28,
+                "height": 13,
+                "right": 174.75,
+                "bottom": 171.578125
+              },
+              {
+                "x": 174.75,
+                "y": 158.578125,
+                "width": 24,
+                "height": 13,
+                "right": 198.75,
+                "bottom": 171.578125
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 121,
+            "clientWidth": 121
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "",
+            "ariaLabel": "ערבוב שאלות",
+            "rect": {
+              "x": 72,
+              "y": 144,
+              "width": 44,
+              "height": 44,
+              "right": 116,
+              "bottom": 188
+            },
+            "textRects": [],
+            "labelDisplay": "none",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "פעולות נוספות לשאלות",
+            "rect": {
+              "x": 25,
+              "y": 144,
+              "width": 44,
+              "height": 44,
+              "right": 69,
+              "bottom": 188
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "before-phone-he.png",
+        "sha256": "0bc8eb379a44874d675fa98c9a179e6c8ee10395a8fd80e1bb72ed84237ab41d",
+        "bytes": 13060
+      }
+    },
+    {
+      "label": "after-narrow-sidebar-en",
+      "variant": "after",
+      "device": "narrow-sidebar",
+      "locale": "en",
+      "failures": [],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "narrow-sidebar",
+            "width": 235,
+            "locale": "en"
+          },
+          "locale": "en",
+          "dir": "ltr",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "clientWidth": 1365
+        },
+        "row": {
+          "x": 35,
+          "y": 123,
+          "width": 195,
+          "height": 157,
+          "right": 230,
+          "bottom": 280
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "Question library",
+            "ariaLabel": null,
+            "rect": {
+              "x": 35,
+              "y": 123,
+              "width": 195,
+              "height": 44,
+              "right": 230,
+              "bottom": 167
+            },
+            "textRects": [
+              {
+                "x": 71,
+                "y": 136.25,
+                "width": 110,
+                "height": 17,
+                "right": 181,
+                "bottom": 153.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 193,
+            "clientWidth": 193
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "Import Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 35,
+              "y": 173,
+              "width": 195,
+              "height": 44,
+              "right": 230,
+              "bottom": 217
+            },
+            "textRects": [
+              {
+                "x": 71,
+                "y": 186.25,
+                "width": 86,
+                "height": 17,
+                "right": 157,
+                "bottom": 203.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 193,
+            "clientWidth": 193
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "Shuffle questions",
+            "ariaLabel": "Shuffle questions",
+            "rect": {
+              "x": 35,
+              "y": 223,
+              "width": 145,
+              "height": 57,
+              "right": 180,
+              "bottom": 280
+            },
+            "textRects": [
+              {
+                "x": 68,
+                "y": 234,
+                "width": 49,
+                "height": 17,
+                "right": 117,
+                "bottom": 251
+              },
+              {
+                "x": 68,
+                "y": 251.5,
+                "width": 69,
+                "height": 17,
+                "right": 137,
+                "bottom": 268.5
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 143,
+            "clientWidth": 143
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "More question actions",
+            "rect": {
+              "x": 186,
+              "y": 229.5,
+              "width": 44,
+              "height": 44,
+              "right": 230,
+              "bottom": 273.5
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "after-narrow-sidebar-en.png",
+        "sha256": "756a07d61c4d310c8f0dc4f1a2de023c45461fb751d981feb5d5acd6e260b627",
+        "bytes": 21100
+      },
+      "moreMenu": {
+        "opened": true,
+        "label": "Shuffle questions",
+        "rect": {
+          "x": 47,
+          "y": 291,
+          "width": 174,
+          "height": 44
+        },
+        "ordinaryClick": true,
+        "focusReturned": true
+      },
+      "menuScreenshot": {
+        "file": "after-narrow-sidebar-en-more-menu.png",
+        "sha256": "9c79103ed6b222a705cafa10412e70286f679474538e280f7f49d7b2f4dbb551",
+        "bytes": 27087
+      },
+      "filePicker": {
+        "opened": true,
+        "multiple": false,
+        "accept": ".xlsx",
+        "fileChosen": false,
+        "ordinaryClick": true
+      }
+    },
+    {
+      "label": "after-narrow-sidebar-he",
+      "variant": "after",
+      "device": "narrow-sidebar",
+      "locale": "he",
+      "failures": [],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "narrow-sidebar",
+            "width": 235,
+            "locale": "he"
+          },
+          "locale": "he",
+          "dir": "rtl",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "clientWidth": 1365
+        },
+        "row": {
+          "x": 1135,
+          "y": 123,
+          "width": 195,
+          "height": 144,
+          "right": 1330,
+          "bottom": 267
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "ספריית שאלות",
+            "ariaLabel": null,
+            "rect": {
+              "x": 1135,
+              "y": 123,
+              "width": 195,
+              "height": 44,
+              "right": 1330,
+              "bottom": 167
+            },
+            "textRects": [
+              {
+                "x": 1208,
+                "y": 136.25,
+                "width": 86,
+                "height": 17,
+                "right": 1294,
+                "bottom": 153.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 193,
+            "clientWidth": 193
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "ייבוא Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 1135,
+              "y": 173,
+              "width": 195,
+              "height": 44,
+              "right": 1330,
+              "bottom": 217
+            },
+            "textRects": [
+              {
+                "x": 1225,
+                "y": 186.25,
+                "width": 37,
+                "height": 17,
+                "right": 1262,
+                "bottom": 203.25
+              },
+              {
+                "x": 1262,
+                "y": 186.25,
+                "width": 32,
+                "height": 17,
+                "right": 1294,
+                "bottom": 203.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 193,
+            "clientWidth": 193
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "ערבוב שאלות",
+            "ariaLabel": "ערבוב שאלות",
+            "rect": {
+              "x": 1185,
+              "y": 223,
+              "width": 145,
+              "height": 44,
+              "right": 1330,
+              "bottom": 267
+            },
+            "textRects": [
+              {
+                "x": 1218,
+                "y": 236.25,
+                "width": 79,
+                "height": 17,
+                "right": 1297,
+                "bottom": 253.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 143,
+            "clientWidth": 143
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "פעולות נוספות לשאלות",
+            "rect": {
+              "x": 1135,
+              "y": 223,
+              "width": 44,
+              "height": 44,
+              "right": 1179,
+              "bottom": 267
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "after-narrow-sidebar-he.png",
+        "sha256": "ae8f5a17c65d018c8a5533a90036faad9c6ad55637a9298bc6ba01dc298e1581",
+        "bytes": 18684
+      },
+      "moreMenu": {
+        "opened": true,
+        "label": "ערבוב שאלות",
+        "rect": {
+          "x": 1144,
+          "y": 284,
+          "width": 174,
+          "height": 44
+        },
+        "ordinaryClick": true,
+        "focusReturned": true
+      },
+      "menuScreenshot": {
+        "file": "after-narrow-sidebar-he-more-menu.png",
+        "sha256": "160f243e374a9b357ff4ade32ee898287b5fa8da55ead5e91dc27d27c976b099",
+        "bytes": 23640
+      },
+      "filePicker": {
+        "opened": true,
+        "multiple": false,
+        "accept": ".xlsx",
+        "fileChosen": false,
+        "ordinaryClick": true
+      }
+    },
+    {
+      "label": "after-ipad-drawer-en",
+      "variant": "after",
+      "device": "ipad-drawer",
+      "locale": "en",
+      "failures": [],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "ipad-drawer",
+            "width": 320,
+            "locale": "en"
+          },
+          "locale": "en",
+          "dir": "ltr",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "clientWidth": 1024
+        },
+        "row": {
+          "x": 35,
+          "y": 123,
+          "width": 280,
+          "height": 144,
+          "right": 315,
+          "bottom": 267
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "Question library",
+            "ariaLabel": null,
+            "rect": {
+              "x": 35,
+              "y": 123,
+              "width": 280,
+              "height": 44,
+              "right": 315,
+              "bottom": 167
+            },
+            "textRects": [
+              {
+                "x": 71,
+                "y": 136.25,
+                "width": 110,
+                "height": 17,
+                "right": 181,
+                "bottom": 153.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 278,
+            "clientWidth": 278
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "Import Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 35,
+              "y": 173,
+              "width": 280,
+              "height": 44,
+              "right": 315,
+              "bottom": 217
+            },
+            "textRects": [
+              {
+                "x": 71,
+                "y": 186.25,
+                "width": 86,
+                "height": 17,
+                "right": 157,
+                "bottom": 203.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 278,
+            "clientWidth": 278
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "Shuffle questions",
+            "ariaLabel": "Shuffle questions",
+            "rect": {
+              "x": 35,
+              "y": 223,
+              "width": 230,
+              "height": 44,
+              "right": 265,
+              "bottom": 267
+            },
+            "textRects": [
+              {
+                "x": 68,
+                "y": 236.25,
+                "width": 121,
+                "height": 17,
+                "right": 189,
+                "bottom": 253.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 228,
+            "clientWidth": 228
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "More question actions",
+            "rect": {
+              "x": 271,
+              "y": 223,
+              "width": 44,
+              "height": 44,
+              "right": 315,
+              "bottom": 267
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "after-ipad-drawer-en.png",
+        "sha256": "0c6da5e45f7a520bb9bafee280f284a2cc32de580f13d3d0bd3b7f3e488e5861",
+        "bytes": 19617
+      }
+    },
+    {
+      "label": "after-ipad-drawer-he",
+      "variant": "after",
+      "device": "ipad-drawer",
+      "locale": "he",
+      "failures": [],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "ipad-drawer",
+            "width": 320,
+            "locale": "he"
+          },
+          "locale": "he",
+          "dir": "rtl",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "clientWidth": 1024
+        },
+        "row": {
+          "x": 709,
+          "y": 123,
+          "width": 280,
+          "height": 144,
+          "right": 989,
+          "bottom": 267
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "ספריית שאלות",
+            "ariaLabel": null,
+            "rect": {
+              "x": 709,
+              "y": 123,
+              "width": 280,
+              "height": 44,
+              "right": 989,
+              "bottom": 167
+            },
+            "textRects": [
+              {
+                "x": 867,
+                "y": 136.25,
+                "width": 86,
+                "height": 17,
+                "right": 953,
+                "bottom": 153.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 278,
+            "clientWidth": 278
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "ייבוא Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 709,
+              "y": 173,
+              "width": 280,
+              "height": 44,
+              "right": 989,
+              "bottom": 217
+            },
+            "textRects": [
+              {
+                "x": 884,
+                "y": 186.25,
+                "width": 37,
+                "height": 17,
+                "right": 921,
+                "bottom": 203.25
+              },
+              {
+                "x": 921,
+                "y": 186.25,
+                "width": 32,
+                "height": 17,
+                "right": 953,
+                "bottom": 203.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 278,
+            "clientWidth": 278
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "ערבוב שאלות",
+            "ariaLabel": "ערבוב שאלות",
+            "rect": {
+              "x": 759,
+              "y": 223,
+              "width": 230,
+              "height": 44,
+              "right": 989,
+              "bottom": 267
+            },
+            "textRects": [
+              {
+                "x": 877,
+                "y": 236.25,
+                "width": 79,
+                "height": 17,
+                "right": 956,
+                "bottom": 253.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 228,
+            "clientWidth": 228
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "פעולות נוספות לשאלות",
+            "rect": {
+              "x": 709,
+              "y": 223,
+              "width": 44,
+              "height": 44,
+              "right": 753,
+              "bottom": 267
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "after-ipad-drawer-he.png",
+        "sha256": "7f8423e8026b11c9e68e59aef07690c3c11b7044ed873c1426201519d7595d14",
+        "bytes": 17631
+      }
+    },
+    {
+      "label": "after-wide-drawer-en",
+      "variant": "after",
+      "device": "wide-drawer",
+      "locale": "en",
+      "failures": [],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "wide-drawer",
+            "width": 480,
+            "locale": "en"
+          },
+          "locale": "en",
+          "dir": "ltr",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "clientWidth": 1365
+        },
+        "row": {
+          "x": 35,
+          "y": 123,
+          "width": 440,
+          "height": 94,
+          "right": 475,
+          "bottom": 217
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "Question library",
+            "ariaLabel": null,
+            "rect": {
+              "x": 35,
+              "y": 123,
+              "width": 217,
+              "height": 44,
+              "right": 252,
+              "bottom": 167
+            },
+            "textRects": [
+              {
+                "x": 71,
+                "y": 136.25,
+                "width": 110,
+                "height": 17,
+                "right": 181,
+                "bottom": 153.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 215,
+            "clientWidth": 215
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "Import Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 258,
+              "y": 123,
+              "width": 217,
+              "height": 44,
+              "right": 475,
+              "bottom": 167
+            },
+            "textRects": [
+              {
+                "x": 294,
+                "y": 136.25,
+                "width": 86,
+                "height": 17,
+                "right": 380,
+                "bottom": 153.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 215,
+            "clientWidth": 215
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "Shuffle questions",
+            "ariaLabel": "Shuffle questions",
+            "rect": {
+              "x": 35,
+              "y": 173,
+              "width": 390,
+              "height": 44,
+              "right": 425,
+              "bottom": 217
+            },
+            "textRects": [
+              {
+                "x": 68,
+                "y": 186.25,
+                "width": 121,
+                "height": 17,
+                "right": 189,
+                "bottom": 203.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 388,
+            "clientWidth": 388
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "More question actions",
+            "rect": {
+              "x": 431,
+              "y": 173,
+              "width": 44,
+              "height": 44,
+              "right": 475,
+              "bottom": 217
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "after-wide-drawer-en.png",
+        "sha256": "318c8106f974fda6500d875cbe412c5f351ad7a0cb2a25596c8d00b8a7b98c58",
+        "bytes": 19382
+      }
+    },
+    {
+      "label": "after-wide-drawer-he",
+      "variant": "after",
+      "device": "wide-drawer",
+      "locale": "he",
+      "failures": [],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "wide-drawer",
+            "width": 480,
+            "locale": "he"
+          },
+          "locale": "he",
+          "dir": "rtl",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "clientWidth": 1365
+        },
+        "row": {
+          "x": 890,
+          "y": 123,
+          "width": 440,
+          "height": 94,
+          "right": 1330,
+          "bottom": 217
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "ספריית שאלות",
+            "ariaLabel": null,
+            "rect": {
+              "x": 1113,
+              "y": 123,
+              "width": 217,
+              "height": 44,
+              "right": 1330,
+              "bottom": 167
+            },
+            "textRects": [
+              {
+                "x": 1208,
+                "y": 136.25,
+                "width": 86,
+                "height": 17,
+                "right": 1294,
+                "bottom": 153.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 215,
+            "clientWidth": 215
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "ייבוא Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 890,
+              "y": 123,
+              "width": 217,
+              "height": 44,
+              "right": 1107,
+              "bottom": 167
+            },
+            "textRects": [
+              {
+                "x": 1002,
+                "y": 136.25,
+                "width": 37,
+                "height": 17,
+                "right": 1039,
+                "bottom": 153.25
+              },
+              {
+                "x": 1039,
+                "y": 136.25,
+                "width": 32,
+                "height": 17,
+                "right": 1071,
+                "bottom": 153.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 215,
+            "clientWidth": 215
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "ערבוב שאלות",
+            "ariaLabel": "ערבוב שאלות",
+            "rect": {
+              "x": 940,
+              "y": 173,
+              "width": 390,
+              "height": 44,
+              "right": 1330,
+              "bottom": 217
+            },
+            "textRects": [
+              {
+                "x": 1218,
+                "y": 186.25,
+                "width": 79,
+                "height": 17,
+                "right": 1297,
+                "bottom": 203.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 388,
+            "clientWidth": 388
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "פעולות נוספות לשאלות",
+            "rect": {
+              "x": 890,
+              "y": 173,
+              "width": 44,
+              "height": 44,
+              "right": 934,
+              "bottom": 217
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "after-wide-drawer-he.png",
+        "sha256": "2a12e5dbca542906b2e6f9ee81b28b6884383b24f2ceb962b2b918c600cdf83f",
+        "bytes": 17638
+      }
+    },
+    {
+      "label": "after-phone-en",
+      "variant": "after",
+      "device": "phone",
+      "locale": "en",
+      "failures": [],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "phone",
+            "width": 390,
+            "locale": "en"
+          },
+          "locale": "en",
+          "dir": "ltr",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "clientWidth": 390
+        },
+        "row": {
+          "x": 15,
+          "y": 144,
+          "width": 350,
+          "height": 144,
+          "right": 365,
+          "bottom": 288
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "Question library",
+            "ariaLabel": null,
+            "rect": {
+              "x": 15,
+              "y": 144,
+              "width": 350,
+              "height": 44,
+              "right": 365,
+              "bottom": 188
+            },
+            "textRects": [
+              {
+                "x": 51,
+                "y": 157.25,
+                "width": 110,
+                "height": 17,
+                "right": 161,
+                "bottom": 174.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 348,
+            "clientWidth": 348
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "Import Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 15,
+              "y": 194,
+              "width": 350,
+              "height": 44,
+              "right": 365,
+              "bottom": 238
+            },
+            "textRects": [
+              {
+                "x": 51,
+                "y": 207.25,
+                "width": 86,
+                "height": 17,
+                "right": 137,
+                "bottom": 224.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 348,
+            "clientWidth": 348
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "Shuffle questions",
+            "ariaLabel": "Shuffle questions",
+            "rect": {
+              "x": 15,
+              "y": 244,
+              "width": 300,
+              "height": 44,
+              "right": 315,
+              "bottom": 288
+            },
+            "textRects": [
+              {
+                "x": 48,
+                "y": 257.25,
+                "width": 121,
+                "height": 17,
+                "right": 169,
+                "bottom": 274.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 298,
+            "clientWidth": 298
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "More question actions",
+            "rect": {
+              "x": 321,
+              "y": 244,
+              "width": 44,
+              "height": 44,
+              "right": 365,
+              "bottom": 288
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "ltr",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "after-phone-en.png",
+        "sha256": "8394b3dd304cee51165ab7e907be4908409e729a34114427d2d623c5753b1c54",
+        "bytes": 17585
+      }
+    },
+    {
+      "label": "after-phone-he",
+      "variant": "after",
+      "device": "phone",
+      "locale": "he",
+      "failures": [],
+      "observation": {
+        "sample": {
+          "scenario": {
+            "id": "phone",
+            "width": 390,
+            "locale": "he"
+          },
+          "locale": "he",
+          "dir": "rtl",
+          "synthetic": true,
+          "status": {
+            "writes": 0,
+            "shuffles": 0,
+            "questionIds": [
+              "00000000-0000-4000-8000-000000000001",
+              "00000000-0000-4000-8000-000000000002"
+            ],
+            "customerData": false
+          }
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "clientWidth": 390
+        },
+        "row": {
+          "x": 25,
+          "y": 144,
+          "width": 350,
+          "height": 144,
+          "right": 375,
+          "bottom": 288
+        },
+        "buttons": [
+          {
+            "testId": "studio-question-library-button",
+            "text": "ספריית שאלות",
+            "ariaLabel": null,
+            "rect": {
+              "x": 25,
+              "y": 144,
+              "width": 350,
+              "height": 44,
+              "right": 375,
+              "bottom": 188
+            },
+            "textRects": [
+              {
+                "x": 253,
+                "y": 157.25,
+                "width": 86,
+                "height": 17,
+                "right": 339,
+                "bottom": 174.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 348,
+            "clientWidth": 348
+          },
+          {
+            "testId": "studio-question-import-button",
+            "text": "ייבוא Excel",
+            "ariaLabel": null,
+            "rect": {
+              "x": 25,
+              "y": 194,
+              "width": 350,
+              "height": 44,
+              "right": 375,
+              "bottom": 238
+            },
+            "textRects": [
+              {
+                "x": 270,
+                "y": 207.25,
+                "width": 37,
+                "height": 17,
+                "right": 307,
+                "bottom": 224.25
+              },
+              {
+                "x": 307,
+                "y": 207.25,
+                "width": 32,
+                "height": 17,
+                "right": 339,
+                "bottom": 224.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 348,
+            "clientWidth": 348
+          },
+          {
+            "testId": "studio-question-shuffle-button",
+            "text": "ערבוב שאלות",
+            "ariaLabel": "ערבוב שאלות",
+            "rect": {
+              "x": 75,
+              "y": 244,
+              "width": 300,
+              "height": 44,
+              "right": 375,
+              "bottom": 288
+            },
+            "textRects": [
+              {
+                "x": 263,
+                "y": 257.25,
+                "width": 79,
+                "height": 17,
+                "right": 342,
+                "bottom": 274.25
+              }
+            ],
+            "labelDisplay": "block",
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "17.5px",
+            "whiteSpace": "normal",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 298,
+            "clientWidth": 298
+          },
+          {
+            "testId": "studio-question-more-actions",
+            "text": "",
+            "ariaLabel": "פעולות נוספות לשאלות",
+            "rect": {
+              "x": 25,
+              "y": 244,
+              "width": 44,
+              "height": 44,
+              "right": 69,
+              "bottom": 288
+            },
+            "textRects": [],
+            "labelDisplay": null,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "lineHeight": "14.85px",
+            "whiteSpace": "nowrap",
+            "color": "rgb(113, 81, 211)",
+            "background": "rgb(255, 255, 255)",
+            "direction": "rtl",
+            "disabled": false,
+            "scrollWidth": 42,
+            "clientWidth": 42
+          }
+        ],
+        "fontsStatus": "loaded",
+        "rubikLoaded": true,
+        "menus": []
+      },
+      "screenshot": {
+        "file": "after-phone-he.png",
+        "sha256": "38ace1a66acaa9bcacca51c36e2895006914ec97a354af10cfb0f6c3a6a52d6d",
+        "bytes": 15642
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "before-narrow-sidebar-en.png",
+      "sha256": "11e2db6552b2536c807f303ce87f7056f5cef5e92f546e39cfded027ffcfff5c",
+      "bytes": 15308
+    },
+    {
+      "file": "before-narrow-sidebar-en-more-menu.png",
+      "sha256": "b90c09c9075326bfe975dde96e83c7c252370c804847a7ec05e704b96b7924d5",
+      "bytes": 21326
+    },
+    {
+      "file": "before-narrow-sidebar-he.png",
+      "sha256": "76e71796163d8351b756740b6e7d5ebc0470b82a2dd606791603f141eee3dbc8",
+      "bytes": 15035
+    },
+    {
+      "file": "before-narrow-sidebar-he-more-menu.png",
+      "sha256": "b86f5bb5430e625cf6fc1ee5cdb608779f8cf344e91d74c1ec0b6cdc27b09459",
+      "bytes": 20071
+    },
+    {
+      "file": "before-ipad-drawer-en.png",
+      "sha256": "4995aeca35b1946016baa65f21b3a07c96ddab43607c40cec5bf3a6e3d1e217a",
+      "bytes": 14440
+    },
+    {
+      "file": "before-ipad-drawer-he.png",
+      "sha256": "c3b7e9a959a5fb45df6d0b2339020475ca333735b57704876977184170aa45f8",
+      "bytes": 14242
+    },
+    {
+      "file": "before-wide-drawer-en.png",
+      "sha256": "ffb3978eb29ee86a8d771e2b96099d8cee75d4275429ad7c636333ff55f95722",
+      "bytes": 15832
+    },
+    {
+      "file": "before-wide-drawer-he.png",
+      "sha256": "9a7364cb4ba43c5a5a6e8df3a8906a054ddd2eec339fa307d1342529ee08d909",
+      "bytes": 15278
+    },
+    {
+      "file": "before-phone-en.png",
+      "sha256": "a2755bd248492bba76b3ff38e0891b4ff6493cf2787e56f203efbec07841b0f1",
+      "bytes": 13502
+    },
+    {
+      "file": "before-phone-he.png",
+      "sha256": "0bc8eb379a44874d675fa98c9a179e6c8ee10395a8fd80e1bb72ed84237ab41d",
+      "bytes": 13060
+    },
+    {
+      "file": "after-narrow-sidebar-en.png",
+      "sha256": "756a07d61c4d310c8f0dc4f1a2de023c45461fb751d981feb5d5acd6e260b627",
+      "bytes": 21100
+    },
+    {
+      "file": "after-narrow-sidebar-en-more-menu.png",
+      "sha256": "9c79103ed6b222a705cafa10412e70286f679474538e280f7f49d7b2f4dbb551",
+      "bytes": 27087
+    },
+    {
+      "file": "after-narrow-sidebar-he.png",
+      "sha256": "ae8f5a17c65d018c8a5533a90036faad9c6ad55637a9298bc6ba01dc298e1581",
+      "bytes": 18684
+    },
+    {
+      "file": "after-narrow-sidebar-he-more-menu.png",
+      "sha256": "160f243e374a9b357ff4ade32ee898287b5fa8da55ead5e91dc27d27c976b099",
+      "bytes": 23640
+    },
+    {
+      "file": "after-ipad-drawer-en.png",
+      "sha256": "0c6da5e45f7a520bb9bafee280f284a2cc32de580f13d3d0bd3b7f3e488e5861",
+      "bytes": 19617
+    },
+    {
+      "file": "after-ipad-drawer-he.png",
+      "sha256": "7f8423e8026b11c9e68e59aef07690c3c11b7044ed873c1426201519d7595d14",
+      "bytes": 17631
+    },
+    {
+      "file": "after-wide-drawer-en.png",
+      "sha256": "318c8106f974fda6500d875cbe412c5f351ad7a0cb2a25596c8d00b8a7b98c58",
+      "bytes": 19382
+    },
+    {
+      "file": "after-wide-drawer-he.png",
+      "sha256": "2a12e5dbca542906b2e6f9ee81b28b6884383b24f2ceb962b2b918c600cdf83f",
+      "bytes": 17638
+    },
+    {
+      "file": "after-phone-en.png",
+      "sha256": "8394b3dd304cee51165ab7e907be4908409e729a34114427d2d623c5753b1c54",
+      "bytes": 17585
+    },
+    {
+      "file": "after-phone-he.png",
+      "sha256": "38ace1a66acaa9bcacca51c36e2895006914ec97a354af10cfb0f6c3a6a52d6d",
+      "bytes": 15642
+    }
+  ],
+  "errors": [],
+  "blocked": [],
+  "synthetic": true,
+  "customerData": false,
+  "physicalDevice": false,
+  "independentQuality": false,
+  "browser": {
+    "name": "Chromium",
+    "version": "156.0.8078.4"
+  },
+  "inputHashesReverified": 3254,
+  "sourceUnchanged": true,
+  "candidateFailures": [],
+  "closed": true
+}

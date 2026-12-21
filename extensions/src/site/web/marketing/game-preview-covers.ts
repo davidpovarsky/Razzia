@@ -27,7 +27,10 @@ const covers = new Set<string>([
 
 export function gamePreviewCover(id: string): string | undefined {
   const celebrationArtwork = celebrationCover(id)
-  if (celebrationArtwork) return celebrationArtwork.url
+
+  if (celebrationArtwork) {
+    return celebrationArtwork.url
+  }
 
   if (id === "royal-quiz" || id === "mystery-noir") {
     return `/tadazz-show/originals/${id}/1.1.0/poster.webp`
@@ -42,6 +45,6 @@ export function gamePreviewCover(id: string): string | undefined {
   }
 
   return covers.has(id)
-    ? "/tadazz-show/catalogue-previews/" + id + ".webp"
+    ? `/tadazz-show/catalogue-previews/${id}.webp`
     : undefined
 }

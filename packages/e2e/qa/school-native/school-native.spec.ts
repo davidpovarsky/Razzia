@@ -985,7 +985,7 @@ test("School Files 1.1: eight original public questions with real votes, paused 
       finale.getByText("Keep the laughter. Take the memories.", {
         exact: true,
       }),
-    ).toBeVisible()
+    ).toHaveCount(0)
     await expect(finale.getByTestId("school-files-winner-score")).toHaveCount(0)
     await expect
       .poll(async () =>
