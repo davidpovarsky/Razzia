@@ -4,6 +4,7 @@ import { createHash, randomUUID } from "node:crypto"
 import { z } from "zod"
 import {
   authoredShowToNativeBundleDraft,
+  computeCanonicalBaseDigest,
   nativeBundleToAuthoredShow,
   createDefaultQuizExtrasV2,
   upgradeLegacyExtrasToV2,
@@ -15,6 +16,7 @@ import {
   type TadaShowV1,
 } from "../../core/index"
 import { showThemeRegistry } from "../../core/show-themes/registry"
+import { planGameThemeChange } from "../../core/show-themes/change"
 import { CompositeStorageService } from "./service"
 import { sidecarExists, type StorageInjections } from "./sidecar"
 import {
@@ -584,21 +586,57 @@ export function createStudioNativeAuthoring(
           policy,
         )
         const show = tadaShowV1Schema.parse(JSON.parse(patched))
-        for (const url of storedSemanticAdmission(show, policy).values()) {
-          permitted.add(url)
-        }
-        for (const url of urls(show)) {
-          if (!permitted.has(url)) {
-            throw new ToolError("VALIDATION_FAILED")
+        // Native game theme selection is a pure transaction on the saved
+        // document. Keep the existing semantic allowlist (applySemanticPatch
+        // above); do not round-trip untouched questions/scene metadata through
+        // the restricted OAuth draft authoring model.
+        const target = (() => {
+          if (input.patch.kind === "select-theme") {
+            const plan = planGameThemeChange({
+              defaults: original.extras.defaults,
+              items: original.extras.timeline,
+              posterUrl: original.extras.authoring?.posterUrl,
+              next: { ...input.patch.theme, overrides: {} },
+              registry: showThemeRegistry,
+            })
+
+            if (!plan) {
+              throw new ToolError("VALIDATION_FAILED")
+            }
+
+            const { id: _storageId, ...quizz } = original.quizz
+
+            return {
+              quizz,
+              extras: quizExtrasV2Schema.parse({
+                ...original.extras,
+                baseDigest: computeCanonicalBaseDigest(quizz),
+                defaults: { ...original.extras.defaults, ...plan.defaults },
+                authoring: {
+                  ...original.extras.authoring,
+                  posterUrl: plan.posterUrl,
+                },
+              }),
+            }
           }
-        }
-        const target = materialize(show, original, {
-          quizId,
-          operationDigest: digest,
-          ...(input.patch.kind === "duplicate-card"
-            ? { duplicate: input.patch }
-            : {}),
-        })
+
+          for (const url of storedSemanticAdmission(show, policy).values()) {
+            permitted.add(url)
+          }
+          for (const url of urls(show)) {
+            if (!permitted.has(url)) {
+              throw new ToolError("VALIDATION_FAILED")
+            }
+          }
+
+          return materialize(show, original, {
+            quizId,
+            operationDigest: digest,
+            ...(input.patch.kind === "duplicate-card"
+              ? { duplicate: input.patch }
+              : {}),
+          })
+        })()
         const nextExtras = {
           ...target.extras,
           quizId,
