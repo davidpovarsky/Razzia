@@ -103,6 +103,39 @@ describe("consent boundary", () => {
     expect(f.fetcher.mock.calls[0][1]?.method).toBeUndefined()
     f.client.discard()
   })
+  it("fails closed when the browser throws before returning a configuration promise", async () => {
+    const f = fixture("granted")
+    f.fetcher.mockImplementation(() => {
+      throw new TypeError("Document is navigating")
+    })
+    const initialized = f.client.initialize()
+    expect(f.client.initialize()).toBe(initialized)
+    await initialized
+    expect(f.client.snapshot()).toMatchObject({
+      configured: true,
+      enabled: false,
+    })
+    expect(f.client.observe("page.viewed")).toBe(false)
+    await f.client.flush()
+    expect(f.fetcher).toHaveBeenCalledTimes(1)
+    expect(f.uuid).not.toHaveBeenCalled()
+    expect(f.storage.setItem).not.toHaveBeenCalled()
+    f.client.discard()
+  })
+  it("fails closed when configuration fetch rejects", async () => {
+    const f = fixture("granted")
+    f.fetcher.mockRejectedValue(new TypeError("Configuration unavailable"))
+    await f.client.initialize()
+    expect(f.client.snapshot()).toMatchObject({
+      configured: true,
+      enabled: false,
+    })
+    expect(f.client.observe("page.viewed")).toBe(false)
+    await f.client.flush()
+    expect(f.fetcher).toHaveBeenCalledTimes(1)
+    expect(f.uuid).not.toHaveBeenCalled()
+    f.client.discard()
+  })
   it("does not replay pre-consent activity and sends only strict browser fields", async () => {
     const f = fixture()
     await f.client.initialize()

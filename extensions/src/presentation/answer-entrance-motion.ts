@@ -27,9 +27,11 @@ export function sharedAnswerCards(root: Element): HTMLElement[] {
 export function answerEntranceFrames(
   preset: SharedAnswerEntrancePreset,
   index: number,
-  width: number,
-  height: number,
-  badgeAnchor = 0.08,
+  ...[width, height, badgeAnchor = 0.08]: [
+    width: number,
+    height: number,
+    badgeAnchor?: number,
+  ]
 ): Keyframe[] {
   const directions = [
     [-0.43, -0.44, -22, 35],
@@ -174,8 +176,7 @@ function preserveSurface(target: Element, frames: Keyframe[]): Keyframe[] {
 export function planAnswerEntrance(
   preset: SharedAnswerEntrancePreset,
   cards: readonly HTMLElement[],
-  stage: HTMLElement,
-  baseDelay = 0,
+  ...[stage, baseDelay = 0]: [stage: HTMLElement, baseDelay?: number]
 ): AnswerEntranceTrack[] {
   const spec = ANSWER_ENTRANCE_LIBRARY[preset]
 

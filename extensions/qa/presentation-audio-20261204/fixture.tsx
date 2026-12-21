@@ -15,7 +15,10 @@ import {
   type CueId,
   type SoundtrackSlotId,
 } from "../../src/core/constants"
-import { SOUND_EFFECT_IDS, type SoundEffectId } from "../../src/core/sound-events"
+import {
+  SOUND_EFFECT_IDS,
+  type SoundEffectId,
+} from "../../src/core/sound-events"
 import type {
   AudioCueSetting,
   SoundtrackSetting,
@@ -28,7 +31,10 @@ interface AudioQa {
   configure: (patch: Partial<AudioCuePlayerProps>) => void
   audio: () => ReturnType<typeof createPlatformAudioExtras>
   inventory: () => {
-    music: Array<{ id: SoundtrackSlotId; setting: SoundtrackSetting | undefined }>
+    music: Array<{
+      id: SoundtrackSlotId
+      setting: SoundtrackSetting | undefined
+    }>
     cues: Array<{ id: CueId; setting: AudioCueSetting }>
     effects: Array<{
       id: SoundEffectId

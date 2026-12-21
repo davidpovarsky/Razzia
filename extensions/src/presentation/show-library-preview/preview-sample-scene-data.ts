@@ -4,8 +4,10 @@ import type { ActiveSceneData } from "../../core/studio-timeline-schema"
 export function previewSampleSceneData(
   kind: string | undefined,
   supplied: ActiveSceneData | null | undefined,
-  locale: string,
-  celebration?: "leaderboard" | "podium" | "winner" | "closing",
+  ...[locale, celebration]: [
+    locale: string,
+    celebration?: "leaderboard" | "podium" | "winner" | "closing",
+  ]
 ): ActiveSceneData | null | undefined {
   if (supplied?.leaderboard?.entries.length) {
     return supplied

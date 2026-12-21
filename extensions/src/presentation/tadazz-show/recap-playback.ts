@@ -29,8 +29,7 @@ export function recapElapsedMs(playback: RecapPlayback, now = Date.now()) {
 export function recapPageAt(
   elapsedMs: number,
   pages: number,
-  durationMs: number,
-  repeat = false,
+  ...[durationMs, repeat = false]: [durationMs: number, repeat?: boolean]
 ) {
   const count = Math.max(1, Math.floor(pages))
   const page = Math.floor(

@@ -209,7 +209,7 @@ test.beforeEach(({ baseURL }) => {
   }
 })
 
-const failures: ("503" | "network")[] = ["503", "network"]
+const failures: Array<"503" | "network"> = ["503", "network"]
 
 for (const failure of failures) {
   test(`Studio hides expired account content after transient ${failure} renewal failure and recovers through Retry`, async ({

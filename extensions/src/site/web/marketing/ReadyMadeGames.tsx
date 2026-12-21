@@ -90,9 +90,11 @@ export function ReadyMadeGames({
     remember = false,
   ) => {
     rememberScroll()
+
     if (remember) {
       rememberFilters?.(filters)
     }
+
     action(game)
   }
   const games = prioritiseCatalogue(
@@ -220,6 +222,7 @@ export function ReadyMadeGames({
             <label>
               {t("Duration")}
               <select
+                aria-label={t("Duration")}
                 value={filters.duration}
                 onChange={(e) =>
                   setFilters((f) => ({
@@ -237,6 +240,7 @@ export function ReadyMadeGames({
             <label>
               {t("Who is playing?")}
               <select
+                aria-label={t("Who is playing?")}
                 value={filters.audience}
                 onChange={(e) =>
                   setFilters((f) => ({
@@ -255,6 +259,7 @@ export function ReadyMadeGames({
             <label>
               {t("Game format")}
               <select
+                aria-label={t("Game format")}
                 value={filters.format}
                 onChange={(e) =>
                   setFilters((f) => ({
@@ -290,7 +295,7 @@ export function ReadyMadeGames({
             open={() => leave(open, game, true)}
             preview={() => leave(preview, game, true)}
             useGame={() => leave(useGame, game)}
-            busy={installing != null}
+            busy={installing !== null && installing !== undefined}
           />
         ))}
       </div>

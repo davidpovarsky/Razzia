@@ -357,6 +357,7 @@ export function PhoneInstructions({ data }: { data: FullShowInput }) {
       </section>
     )
   }
+
   if (theme?.definition.id === "perfect-pair") {
     return <PerfectPairInstructions data={data} />
   }
