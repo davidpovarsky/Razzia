@@ -47,7 +47,7 @@ jobs:
       - name: Setup original dependencies
         uses: ./.github/actions/setup
         with:
-          node-version: "26"
+          node-version: "26.15.1"
       - name: Install the actual Chromium browser
         run: pnpm --dir packages/e2e exec playwright install --with-deps chromium
       - name: Run the dedicated candidate and exact old-hook control

@@ -39,8 +39,8 @@ jobs:
           set -euo pipefail
           mkdir -p work/quality-lab/studio-question-export
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
-          docker pull node:26.15.0-bookworm
-          tql_node_image="$(docker image inspect --format '{{index .RepoDigests 0}}' node:26.15.0-bookworm)"
+          docker pull node:26.15.1-bookworm
+          tql_node_image="$(docker image inspect --format '{{index .RepoDigests 0}}' node:26.15.1-bookworm)"
           printf '%s\n' "$tql_node_image" > work/quality-lab/studio-question-export-base.txt
           docker build --file scripts/qa/studio-question-export-ci.Dockerfile --build-arg "TQL_NODE_IMAGE=$tql_node_image" --build-arg "TQL_CANDIDATE_SHA=$CANDIDATE_SHA" --iidfile work/quality-lab/studio-question-export-image.id .
 

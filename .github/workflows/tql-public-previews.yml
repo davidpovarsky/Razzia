@@ -27,7 +27,7 @@ jobs:
       - name: Setup original dependencies
         uses: ./.github/actions/setup
         with:
-          node-version: "26"
+          node-version: "26.15.1"
 
       - name: Install both actual browser engines
         run: pnpm --dir packages/e2e exec playwright install --with-deps chromium webkit

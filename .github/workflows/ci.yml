@@ -499,8 +499,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           # Pull the public base without inheriting a runner's registry login.
           export DOCKER_CONFIG="$(mktemp -d "$RUNNER_TEMP/tql-docker.XXXXXXXX")"
-          docker pull node:26-bookworm
-          tql_node_image="$(docker image inspect --format '{{index .RepoDigests 0}}' node:26-bookworm)"
+          docker pull node:26.15.1-bookworm
+          tql_node_image="$(docker image inspect --format '{{index .RepoDigests 0}}' node:26.15.1-bookworm)"
           printf '%s\n' "$tql_node_image" > work/quality-lab/managed-preview-base.txt
           docker build --file scripts/qa/managed-preview-ci.Dockerfile --build-arg "TQL_NODE_IMAGE=$tql_node_image" --build-arg "TQL_CANDIDATE_SHA=$CANDIDATE_SHA" --iidfile work/quality-lab/managed-preview-image.id .
 
@@ -560,8 +560,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           # Pull the public base without inheriting a runner's registry login.
           export DOCKER_CONFIG="$(mktemp -d "$RUNNER_TEMP/tql-docker.XXXXXXXX")"
-          docker pull node:26-bookworm
-          tql_node_image="$(docker image inspect --format '{{index .RepoDigests 0}}' node:26-bookworm)"
+          docker pull node:26.15.1-bookworm
+          tql_node_image="$(docker image inspect --format '{{index .RepoDigests 0}}' node:26.15.1-bookworm)"
           printf '%s\n' "$tql_node_image" > work/quality-lab/operator-base.txt
           docker build --file scripts/qa/managed-preview-ci.Dockerfile --build-arg "TQL_NODE_IMAGE=$tql_node_image" --build-arg "TQL_CANDIDATE_SHA=$CANDIDATE_SHA" --iidfile work/quality-lab/operator-image.id .
 
