@@ -4,6 +4,7 @@ import Button from "@razzia/web/components/Button"
 import { packageJson, packageRequest, type PackageReceipt } from "./package-api"
 import { PackageRuntimePreview } from "./PackageRuntimePreview"
 import { packageSaveText } from "./package-save-strings"
+import { SiteLink } from "../../../../../../../extensions/src/site/web/shared/SiteLink"
 
 interface CatalogEntry {
   upload: string
@@ -32,6 +33,7 @@ export function PackageManager({
   fullPage?: boolean
 }) {
   const { t, i18n } = useTranslation()
+  const focused = fullPage && Boolean(initialGameId)
   const saveText = packageSaveText(i18n.resolvedLanguage ?? i18n.language)
   const [enabled, setEnabled] = useState(false)
   const [capabilityError, setCapabilityError] = useState(false)
@@ -90,7 +92,7 @@ export function PackageManager({
           setPreview(true)
         }
 
-        if (!themesOnly) {
+        if (!themesOnly && !focused) {
           return reload(controller.signal)
         }
       })
@@ -109,6 +111,7 @@ export function PackageManager({
     initialUploadId,
     initialExpectedRevision,
     initialGameId,
+    focused,
   ])
   const run = async (task: () => Promise<void>) => {
     if (running.current) {
@@ -228,11 +231,65 @@ export function PackageManager({
     )
   }
 
+  if (focused && !receipt) {
+    return (
+      <div className="empty" data-testid="package-direct-status">
+        <p role={error || capabilityError ? "alert" : "status"}>
+          {error || capabilityError ? saveText.failed : saveText.loading}
+        </p>
+        {(error || capabilityError) && (
+          <button
+            className="btn primary"
+            type="button"
+            onClick={() => {
+              setError("")
+              setCapabilityRevision((value) => value + 1)
+            }}
+          >
+            {saveText.check}
+          </button>
+        )}
+      </div>
+    )
+  }
+
+  if (focused && receipt?.phase === "installed") {
+    return (
+      <article className="game-card" data-testid="package-direct-game">
+        <PackageRuntimePreview
+          key={`${receipt.uploadId}:${receipt.revision}:${initialGameId}`}
+          receipt={receipt}
+          initialGameId={initialGameId}
+          compact
+        />
+        <div className="site-game-body">
+          <div className="site-game-heading">
+            <h1 className="game-title" dir="auto">
+              {receipt.manifest.displayName}
+            </h1>
+          </div>
+          <p className="muted" role="status">
+            {t("extensions:packages.states.installed")}
+          </p>
+          <div className="button-row">
+            <SiteLink
+              className="btn primary"
+              href="/studio/games"
+              data-testid="package-open-games"
+            >
+              {saveText.games}
+            </SiteLink>
+          </div>
+        </div>
+      </article>
+    )
+  }
+
   if (!enabled && !file && !error && !fullPage) {
     return null
   }
 
-  return (
+  const manager = (
     <section
       className={
         themesOnly
@@ -408,7 +465,7 @@ export function PackageManager({
                   )
                   setReceipt(result)
 
-                  if (!themesOnly) {
+                  if (!themesOnly && !focused) {
                     await reload()
                   }
 
@@ -503,7 +560,7 @@ export function PackageManager({
             ))}
         </div>
       )}
-      {!themesOnly && catalog.length > 0 && (
+      {!focused && !themesOnly && catalog.length > 0 && (
         <ul
           className="space-y-2"
           aria-label={t("extensions:packages.installed")}
@@ -555,4 +612,5 @@ export function PackageManager({
       )}
     </section>
   )
+  return focused ? <div className="site-package-tools">{manager}</div> : manager
 }
