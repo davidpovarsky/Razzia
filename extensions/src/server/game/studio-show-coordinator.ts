@@ -310,7 +310,8 @@ export class StudioShowCoordinator {
       return
     }
 
-    this.timerDeadline = Date.now() + durationMs
+    const deadline = Date.now() + durationMs
+    this.timerDeadline = deadline
     this.timer = setTimeout(() => {
       this.timer = null
       this.timerDeadline = null
@@ -321,6 +322,16 @@ export class StudioShowCoordinator {
         this.epoch === expectedEpoch &&
         this.phase === "scene"
       ) {
+        // A timer callback may arrive before the wall-clock deadline.
+        // Preserve the authored hold instead of advancing early.
+        const remaining = deadline - Date.now()
+
+        if (remaining > 0) {
+          this.scheduleAutoAdvance(remaining, expectedEpoch)
+
+          return
+        }
+
         this.advanceScene()
       }
     }, durationMs)
@@ -331,15 +342,16 @@ export class StudioShowCoordinator {
       return false
     }
 
+    const pausedAt = Date.now()
     this.paused = true
-    this.pausedAt = Date.now()
+    this.pausedAt = pausedAt
 
     if (this.timer) {
       clearTimeout(this.timer)
       this.timer = null
       this.timerRemainingMs = Math.max(
         0,
-        (this.timerDeadline ?? Date.now()) - Date.now(),
+        (this.timerDeadline ?? pausedAt) - pausedAt,
       )
       this.timerDeadline = null
     }

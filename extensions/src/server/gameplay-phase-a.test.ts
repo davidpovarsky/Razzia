@@ -1,13 +1,21 @@
-import { EVENTS, QUIZZ_MODES } from "@razzia/common/constants"
+import {
+  createDefaultGameSettings,
+  EVENTS,
+  QUIZZ_MODES,
+} from "@razzia/common/constants"
 import type { Quizz } from "@razzia/common/types/game"
 import { STATUS } from "@razzia/common/types/game/status"
 import { CooldownTimer } from "@razzia/socket/services/game/cooldown-timer"
 import { PlayerManager } from "@razzia/socket/services/game/player-manager"
-import { RoundManager } from "@razzia/socket/services/game/round-manager"
+import {
+  RoundManager,
+  type RoundManagerOptions,
+} from "@razzia/socket/services/game/round-manager"
 import { createFakeIo } from "@razzia/socket/test/fake-io"
 import { SECOND_MS } from "@razzia/socket/utils/sleep"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import {
+  RESULT_PERCENTAGE_MS,
   computeCanonicalBaseDigest,
   createDefaultQuizExtras,
   duplicateQuestion,
@@ -19,6 +27,9 @@ import {
   type QuizExtrasV1,
 } from "../core/index"
 import { ExtensionGameSession } from "./game/session"
+import { GameRoster } from "./game/roster"
+import { GamePhoneController } from "./game/phone-controller"
+import { createShowRoundHooks } from "./game/round-policy"
 import { authoredScenePlayback } from "../presentation/media-completion-command"
 import { CompositeStorageError } from "./storage/error"
 import { CompositeStorageService } from "./storage/service"
@@ -117,6 +128,7 @@ describe("WAVE 2 / PHASE A - Authoritative Game Control, Interludes & Reveal Dat
     options: {
       withExtras?: boolean
       showLeaderboard?: boolean
+      onQuestionScored?: RoundManagerOptions["onQuestionScored"]
     } = {},
   ) => {
     const fake = createFakeIo()
@@ -204,6 +216,7 @@ describe("WAVE 2 / PHASE A - Authoritative Game Control, Interludes & Reveal Dat
         }
       },
       onNewQuestion: () => undefined,
+      onQuestionScored: options.onQuestionScored,
       onGameFinished: () => {
         gameFinished = true
       },
@@ -1234,6 +1247,219 @@ describe("WAVE 2 / PHASE A - Authoritative Game Control, Interludes & Reveal Dat
     })
   })
   describe("P0 authoritative pause/resume", () => {
+    it("records current-question history and gateway verdicts after an earlier-question revote", async () => {
+      const scoringHook: {
+        onQuestionScored?: RoundManagerOptions["onQuestionScored"]
+      } = {}
+      const callbackPersonalCounts: number[] = []
+      const quizz = createSampleQuiz()
+      const {
+        round,
+        session,
+        playerManager,
+        p1Socket,
+        p2Socket,
+        fake,
+        playerResults,
+        reachAnswers,
+        start,
+      } = setupGame(quizz, {
+        onQuestionScored: (scoredPlayers) => {
+          if (!scoringHook.onQuestionScored) {
+            throw new Error("Missing real score hook")
+          }
+
+          scoringHook.onQuestionScored(scoredPlayers)
+          callbackPersonalCounts.push(playerResults.length)
+        },
+      })
+
+      if (!session) {
+        throw new Error("Missing real extension session")
+      }
+
+      const unexpectedMutation = () => {
+        throw new Error("Unexpected phone or roster mutation")
+      }
+      const roster = new GameRoster({
+        players: {
+          getAll: () => playerManager.getAll(),
+          findByClientId: (id) => playerManager.findByClientId(id),
+        },
+        onPlayerRenamed: unexpectedMutation,
+        kickPlayer: unexpectedMutation,
+        onChange: unexpectedMutation,
+        setPhoneInviteOnly: unexpectedMutation,
+      })
+      roster.seed([
+        {
+          rosterPlayerId: "phone-alice",
+          displayName: "Alice",
+          phoneE164: null,
+        },
+        {
+          rosterPlayerId: "phone-bobby",
+          displayName: "Bobby",
+          phoneE164: null,
+        },
+      ])
+      for (const [socketId, rosterPlayerId] of [
+        ["p1", "phone-alice"],
+        ["p2", "phone-bobby"],
+      ] as const) {
+        const player = playerManager.findById(socketId)
+        const entry = roster.get(rosterPlayerId)
+
+        if (!player || !entry) {
+          throw new Error("Missing roster fixture identity")
+        }
+
+        entry.clientId = player.clientId
+        roster.clientIndex.set(player.clientId, rosterPlayerId)
+      }
+      scoringHook.onQuestionScored = createShowRoundHooks({
+        extensionSession: session,
+        showCoordinator: null,
+        isCreatingWorldsShow: false,
+        gameMode: quizz.gameMode,
+        round,
+        roster,
+        setLastDistribution: unexpectedMutation,
+        syncRosterScoresFromPlayers: () => roster.syncScores(),
+        broadcastHostPresence: unexpectedMutation,
+        broadcastExtensionState: unexpectedMutation,
+      }).onQuestionScored
+      const phone = new GamePhoneController({
+        gameId: "game-1",
+        inviteCode: "123456",
+        gameMode: quizz.gameMode,
+        quizz,
+        io: fake.io,
+        roster,
+        round,
+        players: playerManager,
+        started: () => round.isStarted(),
+        settings: createDefaultGameSettings,
+        locked: () => false,
+        session: () => session,
+        coordinator: () => null,
+        admitPhone: unexpectedMutation,
+        finishPhone: unexpectedMutation,
+        notifyPlayerUpdated: unexpectedMutation,
+        broadcastExtensionState: unexpectedMutation,
+        broadcastHostPresence: unexpectedMutation,
+        setPlayerDisconnected: unexpectedMutation,
+      })
+      await start()
+
+      round.selectAnswer(p1Socket, [0])
+      round.selectAnswer(p2Socket, [0])
+      await vi.advanceTimersByTimeAsync(SECOND_MS)
+      round.nextScreen()
+      round.endOrSkipInterlude()
+      await reachAnswers()
+      expect(round.currentQuestionIndex).toBe(1)
+
+      // Q1's retained verdicts intentionally oppose the upcoming Q0 revote.
+      round.selectAnswer(p1Socket, [0, 1, 3])
+      round.selectAnswer(p2Socket, [2])
+      await vi.advanceTimersByTimeAsync(SECOND_MS)
+      const laterHistory = structuredClone(round.getHistory(1))
+      expect(laterHistory).toMatchObject({
+        playerAnswers: [
+          { playerName: "Alice", correct: true, points: 1000 },
+          { playerName: "Bobby", correct: false, points: -0 },
+        ],
+      })
+
+      const previousEpoch = session.currentEpoch
+      expect(round.reopenQuestion(0)).toBe(true)
+      await reachAnswers()
+      const revoteEpoch = session.currentEpoch
+      expect(revoteEpoch).toBeGreaterThan(previousEpoch)
+      expect(round.getAnswerCount()).toBe(0)
+      round.selectAnswer(p1Socket, [1])
+      round.selectAnswer(p2Socket, [0])
+      await vi.advanceTimersByTimeAsync(SECOND_MS)
+
+      expect(playerResults.slice(-2)).toEqual(
+        expect.arrayContaining([
+          { id: "p1", correct: false, points: -0 },
+          { id: "p2", correct: true, points: 1000 },
+        ]),
+      )
+      expect(round.getHistory(0)).toMatchObject({
+        playerAnswers: [
+          {
+            playerName: "Alice",
+            answerIds: [1],
+            correct: false,
+            points: -0,
+          },
+          {
+            playerName: "Bobby",
+            answerIds: [0],
+            correct: true,
+            points: 1000,
+          },
+        ],
+      })
+      expect(callbackPersonalCounts.at(-1)).toBe(playerResults.length - 2)
+      expect(roster.verdicts.get("phone-alice")).toEqual({
+        epoch: revoteEpoch,
+        correct: false,
+        points: -0,
+      })
+      expect(roster.verdicts.get("phone-bobby")).toEqual({
+        epoch: revoteEpoch,
+        correct: true,
+        points: 1000,
+      })
+
+      const playback = session.getResultPlaybackSnapshot()
+
+      if (!playback) {
+        throw new Error("Missing real reveal clock")
+      }
+
+      expect(playback.elapsedMs).toBeLessThan(RESULT_PERCENTAGE_MS)
+      await vi.advanceTimersByTimeAsync(
+        RESULT_PERCENTAGE_MS - playback.elapsedMs - 1,
+      )
+      expect(phone.getQuestionStateForGateway("phone-alice")).toMatchObject({
+        epoch: revoteEpoch,
+        questionIndex: 0,
+        acceptingAnswers: false,
+        lastVerdict: null,
+        points: 1000,
+      })
+      expect(phone.getQuestionStateForGateway("phone-bobby")).toMatchObject({
+        epoch: revoteEpoch,
+        questionIndex: 0,
+        acceptingAnswers: false,
+        lastVerdict: null,
+        points: 0,
+      })
+      await vi.advanceTimersByTimeAsync(1)
+      expect(phone.getQuestionStateForGateway("phone-alice")).toMatchObject({
+        epoch: revoteEpoch,
+        questionIndex: 0,
+        lastVerdict: { epoch: revoteEpoch, correct: false, points: -0 },
+        points: 1000,
+      })
+      expect(phone.getQuestionStateForGateway("phone-bobby")).toMatchObject({
+        epoch: revoteEpoch,
+        questionIndex: 0,
+        lastVerdict: { epoch: revoteEpoch, correct: true, points: 1000 },
+        points: 1000,
+      })
+      expect(roster.get("phone-alice")?.points).toBe(1000)
+      expect(roster.get("phone-bobby")?.points).toBe(1000)
+      expect(round.getHistory(1)).toEqual(laterHistory)
+      expect(playerManager.findById("p1")?.points).toBe(1000)
+      expect(playerManager.findById("p2")?.points).toBe(1000)
+    })
+
     it("freezes the vote deadline, rejects paused votes, and resumes once", async () => {
       const { round, session, p1Socket, p2Socket, playerResults, start } =
         setupGame()

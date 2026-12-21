@@ -2,7 +2,14 @@ import { build } from "esbuild"
 import { build as buildStyles } from "vite"
 import { createRequire } from "node:module"
 import { createHash } from "node:crypto"
-import { readFile, mkdir, writeFile, stat, readdir } from "node:fs/promises"
+import {
+  readFile,
+  mkdir,
+  writeFile,
+  stat,
+  readdir,
+  realpath,
+} from "node:fs/promises"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import path from "node:path"
 import familyInterimArtwork from "../src/presentation/family-mixup/family-interim-assets.json" with { type: "json" }
@@ -243,14 +250,29 @@ for (const name of Object.keys(definitionsBuild.metafile.inputs)) {
   inputPaths.add(name)
 }
 const { showThemeRegistry } = await import(pathToFileURL(definitionsPath).href)
+// QA mounts the same dependency tree outside the source directory. Record
+// its logical location while hashing the exact files selected by esbuild.
+const modulesRoot = await realpath(path.join(root, "node_modules"))
 const source = await Promise.all(
-  [...inputPaths]
-    .sort((a, b) => a.localeCompare(b))
-    .map(async (name) => ({
-      path: name.replaceAll("\\", "/"),
-      sha256: hash(await readFile(path.resolve(root, name))),
-    })),
+  [...inputPaths].map(async (name) => {
+    const file = path.resolve(root, name)
+    const relative = path.relative(modulesRoot, file)
+    const logical =
+      !path.isAbsolute(relative) && !relative.startsWith(`..${path.sep}`)
+        ? path.join("node_modules", relative)
+        : name
+
+    return {
+      path: logical.replaceAll("\\", "/"),
+      sha256: hash(await readFile(file)),
+    }
+  }),
 )
+source.sort((a, b) => a.path.localeCompare(b.path))
+
+if (new Set(source.map((entry) => entry.path)).size !== source.length) {
+  throw new Error("Duplicate logical preview input path")
+}
 
 if (
   source.some(

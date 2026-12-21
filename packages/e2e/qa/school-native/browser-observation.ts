@@ -3,7 +3,7 @@ import type { Page, Locator } from "@playwright/test"
 // Serialized unchanged into the actual page. Read-only DOM/native-WAAPI
 // observation: no seek, finish, rate, clock, event, answer or result mutation.
 export function inspectSchoolSurface(
-  startButton?: Element,
+  target?: Element | { questionKey: string } | { frameWaitMs: number },
   request?: SchoolObservationRequest,
 ) {
   function paint(element: Element | null) {
@@ -219,11 +219,81 @@ export function inspectSchoolSurface(
     }
   }
 
+  if (target && "frameWaitMs" in target) {
+    const { frameWaitMs } = target
+
+    return new Promise<ReturnType<typeof readFrame>>((resolve, reject) => {
+      const timeout = new Error(
+        "The real School result observation exceeded its bounded evidence window",
+      )
+
+      if (
+        !Number.isFinite(frameWaitMs) ||
+        frameWaitMs <= 0 ||
+        frameWaitMs > 20_000
+      ) {
+        reject(timeout)
+
+        return
+      }
+
+      const expiresAt = performance.now() + frameWaitMs
+      let scheduled: number | undefined = undefined
+      const deadline = setTimeout(() => {
+        if (scheduled !== undefined) {
+          cancelAnimationFrame(scheduled)
+        }
+
+        reject(timeout)
+      }, frameWaitMs)
+
+      try {
+        // Let the renderer's already queued callback paint the labels before
+        // pairing them with the browser's native clock from the same frame.
+        scheduled = requestAnimationFrame(() => {
+          clearTimeout(deadline)
+
+          try {
+            if (performance.now() >= expiresAt) {
+              throw timeout
+            }
+
+            const observed = readFrame()
+
+            if (performance.now() >= expiresAt) {
+              throw timeout
+            }
+
+            resolve(observed)
+          } catch (error) {
+            reject(error instanceof Error ? error : new Error(String(error)))
+          }
+        })
+      } catch (error) {
+        clearTimeout(deadline)
+        reject(error instanceof Error ? error : new Error(String(error)))
+      }
+    })
+  }
+
   const frame = readFrame()
 
-  if (!startButton) {
+  if (!target) {
     return frame
   }
+
+  if ("questionKey" in target) {
+    // Keep the exact painted frame. A second trip to the browser can
+    // already see the next phase on slower WebKit displays.
+    return frame.nativeQuestionKey === target.questionKey &&
+      frame.scene === "question" &&
+      frame.cards.length === 0 &&
+      frame.headingPaint.presented
+      ? frame
+      : false
+  }
+
+  const startButton = target
 
   if (!request) {
     throw new Error("A finite School phase needs an explicit request")
@@ -294,7 +364,7 @@ export function inspectSchoolSurface(
       clearTimeout(deadline)
     }
 
-    startButton?.removeEventListener("click", onClick, true)
+    startButton.removeEventListener("click", onClick, true)
     record.disposedAt ??= Date.now()
   }
   function fail(message: string) {
@@ -481,12 +551,42 @@ export function inspectSchoolSurface(
   return frame
 }
 
-export type SchoolFrame = ReturnType<typeof inspectSchoolSurface>
+export type SchoolFrame = Exclude<
+  Awaited<ReturnType<typeof inspectSchoolSurface>>,
+  false
+>
 
-export const schoolFrame = (page: Page) =>
-  page.evaluate(inspectSchoolSurface, undefined)
+export async function schoolFrame(page: Page) {
+  const frame = await page.evaluate(inspectSchoolSurface, undefined)
 
-// Observe real frames during the existing result interval. Fifty-millisecond
+  if (!frame) {
+    throw new Error("School frame unavailable")
+  }
+
+  return frame
+}
+
+export async function schoolQuestionFrame(page: Page, questionKey: string) {
+  const handle = await page.waitForFunction(
+    inspectSchoolSurface,
+    { questionKey },
+    { polling: "raf", timeout: 20_000 },
+  )
+
+  try {
+    const frame = await handle.jsonValue()
+
+    if (!frame) {
+      throw new Error("No painted School question before voting")
+    }
+
+    return frame
+  } finally {
+    await handle.dispose()
+  }
+}
+
+// Observe painted frames during the existing result interval. Fifty-millisecond
 // read-only polls neither seek nor control the page's native animations.
 export async function observeReveal(
   page: Page,
@@ -497,7 +597,14 @@ export async function observeReveal(
   const start = Date.now()
 
   async function sampleUntilFinal(): Promise<void> {
-    const frame = await schoolFrame(page)
+    const frame = await page.evaluate(inspectSchoolSurface, {
+      frameWaitMs: 20_000 - (Date.now() - start),
+    })
+
+    if (!frame) {
+      throw new Error("School result frame unavailable")
+    }
+
     samples.push(frame)
     const clock = frame.clocks.at(0)
 

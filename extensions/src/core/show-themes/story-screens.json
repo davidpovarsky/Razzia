@@ -1,0 +1,52 @@
+[
+  {
+    "url": "/tadazz-show/story-20261213/01-opening-cover.png",
+    "sha256": "c2428f755d34481b9905c3f70d778d17cf02bf880e7218f9d526995d3e36b223",
+    "bytes": 3309484
+  },
+  {
+    "url": "/tadazz-show/story-20261213/02-text-question.png",
+    "sha256": "7e0529d0d490ce3ee490295185590923863dbf1f1b889664236856b73a7c4839",
+    "bytes": 2653023
+  },
+  {
+    "url": "/tadazz-show/story-20261213/03-picture-question.png",
+    "sha256": "7fe77aefdb9fad572813d47e06d0328b03f1f361de7f06967bb1e8e8f552fc32",
+    "bytes": 2381539
+  },
+  {
+    "url": "/tadazz-show/story-20261213/04-leaderboard.png",
+    "sha256": "dfb7448a35e1acbac83493dd249fda00f9d74d2394b40a83c1bd19d3ccd5f6e9",
+    "bytes": 2653042
+  },
+  {
+    "url": "/tadazz-show/story-20261213/05-voting-results.png",
+    "sha256": "c2a21a45463784300a296521140f2e5f2b634ab3381e1849f560a948d7c10fe4",
+    "bytes": 2635237
+  },
+  {
+    "url": "/tadazz-show/story-20261213/06-interim.png",
+    "sha256": "2083bc95ce0728e4cca1976c2bf2444545b7e44d5de719b614f8e6409d86a855",
+    "bytes": 2776375
+  },
+  {
+    "url": "/tadazz-show/story-20261213/07-round-introduction.png",
+    "sha256": "3cd525619dfb4660e83a7d5f46974ec2ae3fd4604e762e2e6c2f166f6b943183",
+    "bytes": 2881101
+  },
+  {
+    "url": "/tadazz-show/story-20261213/08-winner.png",
+    "sha256": "ce2dce4ecd5de4cb60daa98e7127bc531ef8677751b835e7fb2bf5bd8901672c",
+    "bytes": 3151386
+  },
+  {
+    "url": "/tadazz-show/story-20261213/09-podium.png",
+    "sha256": "7ac28c791c9226f0b0b0fba1a98dfdf8b8c51e63eaf5c341febeda6cf5c7f58e",
+    "bytes": 2837516
+  },
+  {
+    "url": "/tadazz-show/story-20261213/10-closing.png",
+    "sha256": "1109a5d402a85b068c258e3ecde49399b717f8adef75fe5ec7581b0a5adacf68",
+    "bytes": 2944676
+  }
+]

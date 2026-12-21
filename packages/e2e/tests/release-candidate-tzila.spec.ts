@@ -212,9 +212,9 @@ test("staged Tzila release has exact media, QR, roster, soundtrack and same-wind
       expect(label).toContain(name)
     }
   }
-  await expect(
-    page.getByText("+44 330 613 1984", { exact: true }),
-  ).toBeVisible()
+  const lobbyPhone = page.getByTestId("tadazz-lobby-phone")
+  await expect(lobbyPhone).toBeVisible()
+  await expect(lobbyPhone).toHaveText("0330 613 1984")
   await expect(lobbyDirectory.locator(".table-unit.connected")).toHaveCount(0)
   await expect(audio).toHaveCount(1)
   await expect(audio).toHaveAttribute(

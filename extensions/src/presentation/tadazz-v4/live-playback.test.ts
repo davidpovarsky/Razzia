@@ -195,15 +195,17 @@ describe("existing live result transport reconciliation", () => {
   })
 })
 
-describe("already committed vote-lock before a paused authoritative result", () => {
+describe("outgoing vote-lock before an authoritative result", () => {
   it("settles the outgoing lock only with a finite nonnegative result clock", () => {
-    for (const resultElapsedMs of [0, 1, 1125, 2999, 3000, 5000]) {
-      expect(
-        shouldSettleLockedResultTransition("vote-locked", {
-          paused: true,
-          resultElapsedMs,
-        }),
-      ).toBe(true)
+    for (const paused of [false, true]) {
+      for (const resultElapsedMs of [0, 1, 1125, 2999, 3000, 5000]) {
+        expect(
+          shouldSettleLockedResultTransition("vote-locked", {
+            paused,
+            resultElapsedMs,
+          }),
+        ).toBe(true)
+      }
     }
   })
 
@@ -227,7 +229,7 @@ describe("already committed vote-lock before a paused authoritative result", () 
     ).toBe(false)
   })
 
-  it("retains unqualified, running and imperative-preview pause behavior", () => {
+  it("retains vote-lock choreography without an authoritative result clock", () => {
     for (const resultElapsedMs of [
       undefined,
       -1,
@@ -243,12 +245,6 @@ describe("already committed vote-lock before a paused authoritative result", () 
       ).toBe(false)
     }
 
-    expect(
-      shouldSettleLockedResultTransition("vote-locked", {
-        paused: false,
-        resultElapsedMs: 1125,
-      }),
-    ).toBe(false)
     expect(shouldSettleLockedResultTransition("vote-locked", undefined)).toBe(
       false,
     )

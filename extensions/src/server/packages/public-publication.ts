@@ -173,7 +173,7 @@ export function bindPublicPackageShow(catalogueId: PublicPackageCatalogueId) {
   show.defaults = {
     ...show.defaults,
     showTheme: {
-      ...show.defaults?.showTheme,
+      ...show.defaults.showTheme,
       id: target.themeId,
       version: target.version,
     },

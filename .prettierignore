@@ -146,3 +146,13 @@ docs/design-reference/upstream/**
 /extensions/qa/original-packages-native-20261211/harness/after/fixture.tsx
 /extensions/qa/original-packages-native-20261211/harness/baseline/fixture.tsx
 /extensions/qa/original-packages-native-20261211/harness/scroll/fixture.tsx
+
+# Byte-exact imported originals, captured CSS receipts and versioned package input.
+# Verified by scripts/qa/immutable-lint-evidence.sha256 before formatting.
+/extensions/game-templates/staff-party/source/ORIGINAL_SOURCE_MANIFEST.json
+/extensions/game-templates/staff-party/source/original-staff-party.tada.json
+/extensions/qa/editor-toolbar-recovery-20261211/receipts/after-product-source.css
+/extensions/qa/editor-toolbar-recovery-20261211/receipts/before-product-source.css
+/extensions/theme-packages/number-quest-original/1.2.0/theme/theme.json
+/extensions/theme-packages/time-travellers-original/original-source/concepts.css
+/extensions/theme-packages/time-travellers-original/original-source/section.html

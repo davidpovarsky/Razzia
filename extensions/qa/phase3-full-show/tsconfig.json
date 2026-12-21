@@ -1,6 +1,7 @@
 {
   "extends": "../phase3-native-consent/tsconfig.json",
   "include": [
+    "../phase3-native-consent/env.d.ts",
     "./**/*.ts",
     "../../src/mcp-app/server/full-show-assets.ts",
     "../../src/mcp-app/server/full-show-selection.ts",
