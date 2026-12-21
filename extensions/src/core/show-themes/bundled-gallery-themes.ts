@@ -3,6 +3,10 @@ import classicManifest from "./classic.manifest.json" with { type: "json" }
 import originalAudioAssets from "./original-audio-assets.json" with { type: "json" }
 import galleryAssets from "./gallery-assets.json" with { type: "json" }
 import {
+  CELEBRATION_COVER_VERSION,
+  celebrationCover,
+} from "./celebration-cover-art"
+import {
   showThemeDefinitionSchema,
   type ShowThemeDefinition,
 } from "./definition"
@@ -612,16 +616,41 @@ const storyBuilderTheme = makeGalleryTheme({
   secondary: classicManifest.tokens.palette.gold,
 })
 
+const legacyCelebrations = celebrationContent.map((game) =>
+  makeGalleryTheme({
+    ...game.theme,
+    id: game.id,
+    catalogueId: game.id,
+    names: [...Array<string>(8).fill(game.title), celebrationNames[game.id]],
+    descriptions: Array<string>(9).fill(game.description),
+  }),
+)
+
+const celebrationCoverThemes = legacyCelebrations.map((previous) => {
+  const cover = celebrationCover(previous.id)
+  if (!cover) throw new Error(`Missing celebration cover: ${previous.id}`)
+  const theme = structuredClone(previous)
+  theme.version = CELEBRATION_COVER_VERSION
+  const assetId = `${theme.id}.approved.cover`
+  theme.assets.push({
+    id: assetId,
+    url: cover.url,
+    kind: "image",
+    sha256: cover.sha256,
+    bytes: cover.bytes,
+    rights: "owner-authorized",
+    provenance:
+      "Original generated photo-free celebration title artwork. Source SHA-256: " +
+      cover.source_sha256,
+    preload: "slot",
+  })
+  theme.posterAssetId = assetId
+  return showThemeDefinitionSchema.parse(theme)
+})
+
 export const bundledGalleryThemes = Object.freeze([
   ...styles.map(makeGalleryTheme),
-  ...celebrationContent.map((game) =>
-    makeGalleryTheme({
-      ...game.theme,
-      id: game.id,
-      catalogueId: game.id,
-      names: [...Array<string>(8).fill(game.title), celebrationNames[game.id]],
-      descriptions: Array<string>(9).fill(game.description),
-    }),
-  ),
+  ...legacyCelebrations,
+  ...celebrationCoverThemes,
   storyBuilderTheme,
 ])

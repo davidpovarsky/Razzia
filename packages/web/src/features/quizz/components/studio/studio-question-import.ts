@@ -16,6 +16,16 @@ export interface ImportedQuestion {
 
 export type QuestionInsertion = "append" | "after-selected" | "replace"
 
+/** Shared file admission for the existing-game Excel import control. */
+export function isQuestionWorkbookFile(name: string, size: number): boolean {
+  return (
+    name.toLowerCase().endsWith(".xlsx") &&
+    Number.isSafeInteger(size) &&
+    size > 0 &&
+    size <= 5 * 1024 * 1024
+  )
+}
+
 const lastQuestionIndex = (items: readonly TimelineItem[]) =>
   items.reduce(
     (last, item, index) => (item.kind === "question" ? index : last),

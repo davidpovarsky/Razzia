@@ -9,6 +9,7 @@ import {
 import {
   canReplaceImportedQuestions,
   countImportedDuplicates,
+  isQuestionWorkbookFile,
   mergeImportedQuestions,
   questionsFromPreflight,
 } from "./studio-question-import"
@@ -68,6 +69,21 @@ const imported = () => {
 }
 
 describe("in-editor question import", () => {
+  it.each([
+    ["questions.xlsx", 10050, true],
+    ["Tadazz_Simple_Example.xlsx", 10050, true],
+    ["שאלות.XLSX", 10050, true],
+    ["questions.xlsx", 5 * 1024 * 1024, true],
+    ["questions.xlsx", 5 * 1024 * 1024 + 1, false],
+    ["questions.xlsx.exe", 10050, false],
+    ["questions.xls", 10050, false],
+    ["questionsxlsx", 10050, false],
+    ["questions.xlsx", 0, false],
+    ["questions.xlsx", -1, false],
+  ] as const)("admits %s (%s bytes) only when valid", (name, size, valid) => {
+    expect(isQuestionWorkbookFile(name, size)).toBe(valid)
+  })
+
   it("appends real Excel questions without overwriting the current game, and undo/redo restores it", () => {
     const before = fixture()
     const original = structuredClone(before)
