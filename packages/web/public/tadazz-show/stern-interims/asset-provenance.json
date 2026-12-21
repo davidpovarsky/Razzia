@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "description": "Derived Stern interim art layers from the recovered approved round references.",
+  "derivation": {
+    "tool": "image_gen.imagegen",
+    "pixelIdenticalToOriginal": false,
+    "postGenerationImageEditing": false,
+    "sourceReferencesPreserved": true
+  },
+  "rendering": {
+    "coordinateSpace": "full-frame-normalized",
+    "backplate": "static",
+    "foreground": "RGBA transparent; original full-frame hero placement",
+    "titleBadgeSubtitleAndRule": "native editable UI; excluded from backplates",
+    "tinyEmptyAreaAlphaResidueMaximum": 1
+  },
+  "acceptance": "Candidate artwork inspected individually; actual native composition and animation acceptance pending.",
+  "assets": [
+    {
+      "file": "round-01-backplate.png",
+      "candidateFile": "round-01-backplate-v2.png",
+      "round": 1,
+      "layer": "backplate",
+      "sha256": "a8f49b9cb9d8d3365403d5d70b34a7f95ded394bbda886a1f4d0b2121ad03ee4",
+      "bytes": 1556575,
+      "width": 1674,
+      "height": 939,
+      "mode": "RGB",
+      "originalReference": {
+        "file": "round-01-family-stars.png",
+        "sha256": "d2cb610670d64b70092f8190897a12dd7085d3056c12502ac75f03037afb5cc8",
+        "width": 831,
+        "height": 466
+      },
+      "selectedGenerationVersion": 2
+    },
+    {
+      "file": "round-01-foreground.png",
+      "candidateFile": "round-01-foreground-v1.png",
+      "round": 1,
+      "layer": "foreground",
+      "sha256": "3fc4fad2218d542779199c6af8df95df5109287163a6058f1d9a8e2252a28070",
+      "bytes": 892711,
+      "width": 1676,
+      "height": 939,
+      "mode": "RGBA",
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "zeroPixels": 1119919,
+        "partialPixels": 453494,
+        "opaquePixels": 351,
+        "totalPixels": 1573764,
+        "rightQuarterMax": 1,
+        "visibleBoundsAlphaAbove8": [
+          52,
+          102,
+          940,
+          790
+        ]
+      },
+      "originalReference": {
+        "file": "round-01-family-stars.png",
+        "sha256": "d2cb610670d64b70092f8190897a12dd7085d3056c12502ac75f03037afb5cc8",
+        "width": 831,
+        "height": 466
+      },
+      "selectedGenerationVersion": 1
+    },
+    {
+      "file": "round-02-backplate.png",
+      "candidateFile": "round-02-backplate-v2.png",
+      "round": 2,
+      "layer": "backplate",
+      "sha256": "d0aaf4d0a1cfa1854edcde057ca05a63f1b2a7c4be5b0b7371b6fddb4c8abe5e",
+      "bytes": 1566208,
+      "width": 1675,
+      "height": 939,
+      "mode": "RGB",
+      "originalReference": {
+        "file": "round-02-family-roots.png",
+        "sha256": "802804a9ddacd1e803dbefc5c47a79064c9154b2903d8bdbb29cfefa51b94b8c",
+        "width": 831,
+        "height": 466
+      },
+      "selectedGenerationVersion": 2
+    },
+    {
+      "file": "round-02-foreground.png",
+      "candidateFile": "round-02-foreground-v1.png",
+      "round": 2,
+      "layer": "foreground",
+      "sha256": "6eb5a09d209e7ff69dd263ec80faa5d32de36eeadcfc3823484e78245dead267",
+      "bytes": 1127675,
+      "width": 1675,
+      "height": 939,
+      "mode": "RGBA",
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "zeroPixels": 1082791,
+        "partialPixels": 489335,
+        "opaquePixels": 699,
+        "totalPixels": 1572825,
+        "rightQuarterMax": 1,
+        "visibleBoundsAlphaAbove8": [
+          58,
+          64,
+          916,
+          810
+        ]
+      },
+      "originalReference": {
+        "file": "round-02-family-roots.png",
+        "sha256": "802804a9ddacd1e803dbefc5c47a79064c9154b2903d8bdbb29cfefa51b94b8c",
+        "width": 831,
+        "height": 466
+      },
+      "selectedGenerationVersion": 1
+    },
+    {
+      "file": "round-03-backplate.png",
+      "candidateFile": "round-03-backplate-v1.png",
+      "round": 3,
+      "layer": "backplate",
+      "sha256": "be7e89f4b903f9d6700a10653fbd288940ebc6a73f56aa549e554699c7315820",
+      "bytes": 1724188,
+      "width": 1673,
+      "height": 940,
+      "mode": "RGB",
+      "originalReference": {
+        "file": "round-03-memories.png",
+        "sha256": "fe25a47b2efaa47b027eb7782b0805557538a4460e8c42bf5ca721efd58fca0d",
+        "width": 834,
+        "height": 469
+      },
+      "selectedGenerationVersion": 1
+    },
+    {
+      "file": "round-03-foreground.png",
+      "candidateFile": "round-03-foreground-v1.png",
+      "round": 3,
+      "layer": "foreground",
+      "sha256": "38180d201c53964f42178f55f5f09a018c6f0efb98c3e2fb080a9fe23845e25f",
+      "bytes": 901197,
+      "width": 1673,
+      "height": 940,
+      "mode": "RGBA",
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "zeroPixels": 1175497,
+        "partialPixels": 396741,
+        "opaquePixels": 382,
+        "totalPixels": 1572620,
+        "rightQuarterMax": 1,
+        "visibleBoundsAlphaAbove8": [
+          83,
+          136,
+          952,
+          803
+        ]
+      },
+      "originalReference": {
+        "file": "round-03-memories.png",
+        "sha256": "fe25a47b2efaa47b027eb7782b0805557538a4460e8c42bf5ca721efd58fca0d",
+        "width": 834,
+        "height": 469
+      },
+      "selectedGenerationVersion": 1
+    },
+    {
+      "file": "round-04-backplate.png",
+      "candidateFile": "round-04-backplate-v1.png",
+      "round": 4,
+      "layer": "backplate",
+      "sha256": "325f5f904cde2cfb9272f8d592890f404712e8ea3d43b8df7c4b00f5e33416c4",
+      "bytes": 1497076,
+      "width": 1670,
+      "height": 941,
+      "mode": "RGB",
+      "originalReference": {
+        "file": "round-04-brain-challenge.png",
+        "sha256": "ff7087959d0be12001da001fb2c03bf669268793a1c50aae0bce0868464c6bd0",
+        "width": 832,
+        "height": 469
+      },
+      "selectedGenerationVersion": 1
+    },
+    {
+      "file": "round-04-foreground.png",
+      "candidateFile": "round-04-foreground-v1.png",
+      "round": 4,
+      "layer": "foreground",
+      "sha256": "a2ba76774f96eb9dc10c6a0b11a2a96e10c932add213cdd5580244c1c45b4602",
+      "bytes": 784465,
+      "width": 1670,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "zeroPixels": 1189343,
+        "partialPixels": 381915,
+        "opaquePixels": 212,
+        "totalPixels": 1571470,
+        "rightQuarterMax": 1,
+        "visibleBoundsAlphaAbove8": [
+          74,
+          119,
+          867,
+          747
+        ]
+      },
+      "originalReference": {
+        "file": "round-04-brain-challenge.png",
+        "sha256": "ff7087959d0be12001da001fb2c03bf669268793a1c50aae0bce0868464c6bd0",
+        "width": 832,
+        "height": 469
+      },
+      "selectedGenerationVersion": 1
+    }
+  ]
+}

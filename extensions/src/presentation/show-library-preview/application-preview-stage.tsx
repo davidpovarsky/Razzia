@@ -39,6 +39,7 @@ import {
 } from "../show-themes/context"
 import type { ScenePresenterProps } from "../scene-presenter"
 import { NativeClassicScene } from "./native-classic-scene"
+import { usesAuthoredNativeInterim } from "../../core/show-themes/native-interim"
 import { themeSlotForSceneKind } from "../show-themes/scene"
 import { TadazzV4StageAdapter } from "../tadazz-show/TadazzV4StageAdapter"
 import { TadazzOpening } from "../tadazz-show/TadazzOpening"
@@ -941,6 +942,7 @@ function NativeApplicationPreviewStage({
                       ref={stage}
                       direction={frame.locale === "he" ? "rtl" : "ltr"}
                       themeSlot={slot}
+                      authoredInterim={usesAuthoredNativeInterim(theme, safeConfig?.kind)}
                       labels={labels.labels}
                       v4Labels={
                         guessOffLook
@@ -983,7 +985,8 @@ function NativeApplicationPreviewStage({
                       customScreen={
                         auxiliary ??
                         (safeConfig &&
-                        scenePlan.some((step) => step.op === "custom") ? (
+                        (scenePlan.some((step) => step.op === "custom") ||
+                          usesAuthoredNativeInterim(theme, safeConfig.kind)) ? (
                           <NativeClassicScene
                             scene={safeConfig}
                             activeSceneData={activeSceneData}
