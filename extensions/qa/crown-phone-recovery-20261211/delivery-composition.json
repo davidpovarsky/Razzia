@@ -1,0 +1,55 @@
+{
+  "engineeringBase": "a533b805ea412d7ff8a4fdde142181a5558d2718",
+  "branch": "design/tadazz-crown-phone-qualified-20261211-a98c060f",
+  "originalProduct": "bfa62cdff0b226f8e1931746e9f07c68f340f1f3",
+  "composedProduct": "f685688596e1464dedc632c220df057b1f810107",
+  "originalQA": "b6e462873aeeba306b3cfaaf8cd4208cb9577479",
+  "composedQA": "1ddcae77313b66268ae8eb5e08ca93bde848bf62",
+  "productFiles": [
+    {
+      "path": "extensions/src/presentation/original-themes/RoyalWinnerName.tsx",
+      "capturedSha256": "9812bc086ce2b96d8afec3958a142681a9394cd3d029372a1a541d3308999547",
+      "composedSha256": "9812bc086ce2b96d8afec3958a142681a9394cd3d029372a1a541d3308999547",
+      "completeFileEqual": true
+    },
+    {
+      "path": "extensions/src/presentation/original-themes/approved-theme.css",
+      "capturedSha256": "c3708cda3b603fceb2cccfc1815bdcc5a9d1a932a50771e72b6d822da0af1808",
+      "composedSha256": "3caba18a3b58bb68bd97203b1e94c71c665aeac581739ea636b3d952c6577982",
+      "completeFileEqual": false
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx",
+      "capturedSha256": "65f6921f6afd0c8794d64ea9eaa407f7e98aaaac3a69812e3c1c330df9d5cec2",
+      "composedSha256": "5f9e8ec0a5388d23946236d251892711d70e6e49bf8ec61a3b8bd3c50cbe2500",
+      "completeFileEqual": false
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/stage-scene-caption.tsx",
+      "capturedSha256": "86f94429956d3c26bd9bdd10f92f2b6f418d2c438c0bbd75a85efaa1cab42cda",
+      "composedSha256": "86f94429956d3c26bd9bdd10f92f2b6f418d2c438c0bbd75a85efaa1cab42cda",
+      "completeFileEqual": true
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+      "capturedSha256": "1af0f2bb08ea501246bae1d9156a37c002792b2393664796c5a91995482c48c5",
+      "composedSha256": "38dd0953e7689a6141a5ad8e83f3c0f050124037db7b760ed7c8824400ee2832",
+      "completeFileEqual": false
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/native-stage-layout.test.ts",
+      "capturedSha256": "9987625f4f422d5db9f1fdb8c09e2b49e47e6524f37c6c24822ccb3bbd854a77",
+      "composedSha256": "9987625f4f422d5db9f1fdb8c09e2b49e47e6524f37c6c24822ccb3bbd854a77",
+      "completeFileEqual": true
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/native-stage-layout.tsx",
+      "capturedSha256": "528d9e78f8a63d567dba02f23f71f1605fab0e37ea4663a75d825e0989db18e8",
+      "composedSha256": "528d9e78f8a63d567dba02f23f71f1605fab0e37ea4663a75d825e0989db18e8",
+      "completeFileEqual": true
+    }
+  ],
+  "exactAddedRemovedLinesMatch": true,
+  "scope": "Only original seven-file Crown phone edit is composed. Existing Engineering/Stern/AP source is preserved; no new runtime claim for this composition. Original captured reports remain unchanged.",
+  "originalEmptyFixtureFailurePreserved": true
+}

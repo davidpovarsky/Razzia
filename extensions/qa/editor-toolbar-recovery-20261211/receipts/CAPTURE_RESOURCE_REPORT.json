@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/extensions/qa/editor-toolbar-recovery-20261211/sealed-capture.mjs",
+    "capture",
+    "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f",
+    "9dc663096a38adde6a0874a956ad61be2fb665c9",
+    "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed",
+    "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-04"
+  ],
+  "initialAvailableBytes": 7132315648,
+  "initialFreeDiskBytes": 6818541568,
+  "finalFreeDiskBytes": 6743547904,
+  "elapsedSeconds": 24.864,
+  "peakOwnedRssBytes": 727179264,
+  "budgetStop": null,
+  "returncode": 0,
+  "remainingOwnedPids": [],
+  "log": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed.log",
+  "output": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed"
+}

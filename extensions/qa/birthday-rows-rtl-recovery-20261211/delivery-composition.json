@@ -1,0 +1,35 @@
+{
+  "base": "ca9b2c9b24325319748bc60f2a8fb2a113a75b21",
+  "baseContainsImmutableEngineering": "d57877f625ac97c0fef4b952b238c32cf9698b76",
+  "branch": "design/tadazz-birthday-rows-qualified-20261211-a98c060f",
+  "capturedCombinedSource": "cf35d5f5880f0b003b022b1a77e2f10513f3f3ec",
+  "replays": [
+    {
+      "original": "71a23a6800d7261ede916a018bdee67171821aa5",
+      "composed": "7896a61b7f930d62d5e8a729acbbe37506f92c19"
+    },
+    {
+      "original": "bc80445e74be4598d30b1cd3962d872f43c1621c",
+      "composed": "f673dc3c3cfd5cc50d16732bd5e6e9ca52a05209"
+    },
+    {
+      "original": "4ff1619fcffe9463a57ed43487e256bbc3b0cec7",
+      "composed": "c6b11300ee0a72af23ebe471f9ca1718e96a547b"
+    }
+  ],
+  "files": [
+    {
+      "path": "extensions/src/presentation/tadazz-v4/components.tsx",
+      "capturedSha256": "b4f18b3961e8ed98a2466be1b618daed1e160c05f055af6321b4d5958e0e916f",
+      "composedSha256": "b4f18b3961e8ed98a2466be1b618daed1e160c05f055af6321b4d5958e0e916f",
+      "entireFileEqual": true
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/native-portrait.css",
+      "capturedSha256": "9e2608327d0d2e971c2c5e257066fb70a088858e841307b64a29634db79f21ca",
+      "composedSha256": "9e2608327d0d2e971c2c5e257066fb70a088858e841307b64a29634db79f21ca",
+      "entireFileEqual": true
+    }
+  ],
+  "scope": "Birthday rows and numeric bdi only. No Big12 product/source changes are included; its failed sibling cases stay in the original immutable report."
+}

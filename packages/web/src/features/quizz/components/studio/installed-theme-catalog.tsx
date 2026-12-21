@@ -69,8 +69,10 @@ export const useThemeCatalogStatus = () => useContext(ThemeCatalogContext)
 /** Each mounted account owns its catalog; no global registry or cross-account cache. */
 export function InstalledThemeCatalogProvider({
   children,
+  loadingFallback = <Loader />,
 }: {
   children: ReactNode
+  loadingFallback?: ReactNode
 }) {
   const owner = getClientId()
   const [catalogRevision, setCatalogRevision] = useState(0)
@@ -158,7 +160,7 @@ export function InstalledThemeCatalogProvider({
   }, [owner, catalogRevision])
 
   if (!result || result.owner !== owner) {
-    return <Loader />
+    return <>{loadingFallback}</>
   }
 
   return (

@@ -48,8 +48,9 @@ describe("occasion-first website", () => {
       "team-challenge",
       "torah-quiz",
       "retro-tv",
-    ])
+    ]) {
       expect(published.has(id)).toBe(false)
+    }
   })
   it("keeps approved celebration titles and prioritises their actual templates", () => {
     const expected = [
@@ -72,7 +73,8 @@ describe("occasion-first website", () => {
     expect(new Set(ordered.map((x) => x.id))).toEqual(
       new Set(publicDemoCatalogue.map((x) => x.id)),
     )
-    expect(ordered.slice(0, 4).map((x) => x.id)).toEqual([
+    expect(ordered.slice(0, 5).map((x) => x.id)).toEqual([
+      "great-guessoff",
       "perfect-pair",
       "birthday-spotlight",
       "through-the-years",

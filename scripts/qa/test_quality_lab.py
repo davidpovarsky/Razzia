@@ -67,6 +67,117 @@ class QualityEvidenceAdmission(unittest.TestCase):
         self.assertEqual(report["coverage"]["inventory"], 18)
         self.assertEqual(report["coverage"]["notRun"], 1)
 
+    def test_failed_result_verified_artifact_is_rendered_without_promotion(self):
+        before = self.result()
+        raw = self.root / "failed&original.log"
+        raw.write_bytes(b"Synthetic original failed command; not a product receipt.\n")
+        row = self.run["results"][0]
+        row["status"] = "FAIL"
+        row["artifact"] = {"path": raw.name, "sha256": hashlib.sha256(raw.read_bytes()).hexdigest()}
+        original = copy.deepcopy(self.run)
+        report = self.rejected("required evidence is FAIL")
+        failed = report["scenarios"][0]
+        self.assertEqual(failed["artifact"], {**row["artifact"], "bytes": raw.stat().st_size})
+        self.assertEqual((failed["reportedStatus"], failed["status"]), ("FAIL", "FAIL"))
+        self.assertEqual(failed["validationErrors"], [])
+        self.assertEqual(report["coverage"]["failed"], 1)
+        self.assertEqual(report["coverage"]["passed"], 17)
+        self.assertEqual(report["coverage"]["executed"], 18)
+        self.assertEqual(report["scenarios"][1:], before["scenarios"][1:])
+        self.assertEqual(self.run, original)
+        failed_html = render(report).split('<tr data-status="FAIL"', 1)[1].split("</tr>", 1)[0]
+        self.assertIn("<code>failed&amp;original.log</code>", failed_html)
+        self.assertIn(row["artifact"]["sha256"], failed_html)
+        self.assertIn("Reported: FAIL", failed_html)
+        self.assertNotIn("No verified artifact", failed_html)
+
+    def test_failed_result_without_artifact_remains_explicitly_unverified(self):
+        original = copy.deepcopy(self.run["results"][0])
+        for mode in ("omitted", "null"):
+            with self.subTest(mode=mode):
+                row = copy.deepcopy(original)
+                row["status"] = "FAIL"
+                if mode == "omitted":
+                    del row["artifact"]
+                else:
+                    row["artifact"] = None
+                self.run["results"][0] = row
+                report = self.rejected("required evidence is FAIL")
+                failed = report["scenarios"][0]
+                self.assertEqual((failed["reportedStatus"], failed["status"]), ("FAIL", "FAIL"))
+                self.assertIsNone(failed["artifact"])
+                self.assertEqual(failed["validationErrors"], [])
+                self.assertEqual(report["coverage"]["failed"], 1)
+                failed_html = render(report).split('<tr data-status="FAIL"', 1)[1].split("</tr>", 1)[0]
+                self.assertIn("No verified artifact", failed_html)
+
+    def test_failed_result_malformed_supplied_artifact_is_blocked(self):
+        row = self.run["results"][0]
+        row["status"] = "FAIL"
+        for name, artifact, reason in (
+            ("nonobject", "not a receipt", "Original artifact is missing"),
+            ("missing_path", {"sha256": self.artifact["sha256"]}, "artifact.path"),
+            ("invalid_digest", {"path": "original.log", "sha256": "not-a-digest"}, "Artifact digest"),
+            ("absolute", {**self.artifact, "path": str(self.root / "original.log")}, "Artifact path"),
+            ("traversal", {**self.artifact, "path": "../original.log"}, "Artifact path"),
+        ):
+            with self.subTest(fault=name):
+                row["artifact"] = artifact
+                report = self.rejected(reason)
+                failed = report["scenarios"][0]
+                self.assertEqual((failed["reportedStatus"], failed["status"]), ("FAIL", "BLOCKED"))
+                self.assertIsNone(failed["artifact"])
+                self.assertTrue(any(reason in error for error in failed["validationErrors"]))
+                self.assertEqual(report["coverage"]["passed"], 17)
+                self.assertEqual(report["coverage"]["blocked"], 1)
+
+    def test_failed_result_missing_tampered_empty_or_symlink_file_is_blocked(self):
+        row = self.run["results"][0]
+        row["status"] = "FAIL"
+        for fault, reason in (
+            ("missing", "Artifact does not exist"),
+            ("tampered", "readback digest mismatch"),
+            ("empty", "Original artifact is empty"),
+            ("symlink", "symlink"),
+        ):
+            with self.subTest(fault=fault):
+                raw = self.root / f"failed-{fault}.log"
+                raw.write_bytes(b"Synthetic failed result original.\n")
+                row["artifact"] = {"path": raw.name, "sha256": hashlib.sha256(raw.read_bytes()).hexdigest()}
+                if fault == "missing":
+                    raw.unlink()
+                elif fault == "tampered":
+                    raw.write_bytes(b"changed after receipt")
+                elif fault == "empty":
+                    raw.write_bytes(b"")
+                    row["artifact"]["sha256"] = hashlib.sha256(b"").hexdigest()
+                else:
+                    alias = self.root / "failed-alias.log"
+                    alias.symlink_to(raw)
+                    row["artifact"]["path"] = alias.name
+                report = self.rejected(reason)
+                failed = report["scenarios"][0]
+                self.assertEqual((failed["reportedStatus"], failed["status"]), ("FAIL", "BLOCKED"))
+                self.assertIsNone(failed["artifact"])
+                self.assertTrue(any(reason in error for error in failed["validationErrors"]))
+                self.assertEqual(report["coverage"]["passed"], 17)
+                self.assertEqual(report["coverage"]["blocked"], 1)
+
+    def test_failed_artifact_preserves_old_time_and_candidate_rejection(self):
+        row = self.run["results"][0]
+        row["status"] = "FAIL"
+        row["observedAt"] = (self.now - timedelta(hours=25)).isoformat()
+        report = self.rejected("required evidence is FAIL")
+        failed = report["scenarios"][0]
+        self.assertEqual((failed["reportedStatus"], failed["status"]), ("FAIL", "FAIL"))
+        self.assertEqual(failed["observedAt"], row["observedAt"])
+        self.assertEqual(failed["artifact"]["sha256"], self.artifact["sha256"])
+        self.assertEqual(failed["validationErrors"], [])
+        row["candidate"] = {**self.run["candidate"], "commit": "d" * 40}
+        blocked = self.rejected("Result candidate differs")["scenarios"][0]
+        self.assertEqual((blocked["reportedStatus"], blocked["status"]), ("FAIL", "BLOCKED"))
+        self.assertEqual(blocked["observedAt"], row["observedAt"])
+
     def test_no_original_artifact_is_blocked(self):
         self.run["results"][0]["artifact"] = None
         self.rejected("Original artifact is missing")

@@ -7,6 +7,12 @@ import {
   celebrationCover,
 } from "../show-themes/celebration-cover-art"
 
+type CelebrationShow = TadaShowV1 & {
+  defaults: {
+    showTheme: NonNullable<NonNullable<TadaShowV1["defaults"]>["showTheme"]>
+  }
+}
+
 export const celebrationGames = content
 
 export function celebrationGame(id: string) {
@@ -16,7 +22,7 @@ export function celebrationGame(id: string) {
 export function celebrationShow(
   game: (typeof celebrationGames)[number],
   { editable = false }: { editable?: boolean } = {},
-): TadaShowV1 {
+): CelebrationShow {
   const pause = { durationMs: 5000, advance: "manual" } as const
   const cards: TadaShowV1["cards"] = [
     {
@@ -27,14 +33,23 @@ export function celebrationShow(
       subtitle: `${game.subtitle} · ${game.headline}`,
       logoPosition: "hidden",
     },
-    {
-      ...pause,
-      key: "how-to-play",
-      kind: "transition",
-      title: "How to play",
-      description:
-        "Read the question on the shared screen. On the call, press the number of your answer. Correct quiz answers earn points. Opinion polls are just for fun.",
-    },
+    game.id === "perfect-pair"
+      ? {
+          ...pause,
+          key: "how-to-play",
+          kind: "animation",
+          preset: "phone-instructions",
+          // An absent authored title uses the native localized heading.
+          // A title added in the editor remains an explicit content override.
+        }
+      : {
+          ...pause,
+          key: "how-to-play",
+          kind: "transition",
+          title: "How to play",
+          description:
+            "Read the question on the shared screen. On the call, press the number of your answer. Correct quiz answers earn points. Opinion polls are just for fun.",
+        },
   ]
 
   game.rounds.forEach(([title, description], round) => {
@@ -70,19 +85,20 @@ export function celebrationShow(
         ? poll(key, question, { answers })
         : quiz(key, question, { answers, correct: knownAnswer ?? 1 })
       const visual = celebrationMedia(game.id, number)
+      const visualChoices = visual?.choices
       cards.push({
         ...card,
         ...(visual?.question
           ? { media: { type: "image" as const, url: visual.question } }
           : {}),
-        ...(visual?.choices
+        ...(visual && visualChoices
           ? {
               answers: card.answers.map((answer, index) => ({
                 ...answer,
                 display: visual.imageOnly
                   ? ("image" as const)
                   : ("both" as const),
-                imageUrl: visual.choices![index],
+                imageUrl: visualChoices[index],
                 alt: visual.imageOnly
                   ? `Example image ${index + 1}: ${answer.text}`
                   : answer.text,

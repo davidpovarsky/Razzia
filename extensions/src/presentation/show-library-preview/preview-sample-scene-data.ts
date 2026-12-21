@@ -1,11 +1,15 @@
 import type { ActiveSceneData } from "../../core/studio-timeline-schema"
 
+interface PreviewSampleSceneOptions {
+  locale: string
+  celebration?: "leaderboard" | "podium" | "winner" | "closing"
+}
+
 /** This data is only used by the readonly renderer, never by the game engine. */
 export function previewSampleSceneData(
   kind: string | undefined,
   supplied: ActiveSceneData | null | undefined,
-  locale: string,
-  celebration?: "leaderboard" | "podium" | "winner" | "closing",
+  { locale, celebration }: PreviewSampleSceneOptions,
 ): ActiveSceneData | null | undefined {
   if (supplied?.leaderboard?.entries.length) {
     return supplied
@@ -17,6 +21,7 @@ export function previewSampleSceneData(
   ) {
     return supplied
   }
+
   const sampleNames: Record<string, string> = {
     en: "Sample player",
     he: "שחקן לדוגמה",
@@ -28,8 +33,14 @@ export function previewSampleSceneData(
     tr: "Örnek oyuncu",
     vi: "Người chơi mẫu",
   }
-  const revealFromRank =
-    celebration === "podium" ? 3 : celebration === "leaderboard" ? 5 : undefined
+  let revealFromRank: 3 | 5 | undefined = undefined
+
+  if (celebration === "podium") {
+    revealFromRank = 3
+  } else if (celebration === "leaderboard") {
+    revealFromRank = 5
+  }
+
   const scores = [1480, 1320, 1150, 960, 830]
 
   return {
@@ -43,8 +54,7 @@ export function previewSampleSceneData(
       ...(revealFromRank ? { revealFromRank } : {}),
       entries: scores.slice(0, revealFromRank ?? 4).map((points, index) => ({
         rank: index + 1,
-        displayName:
-          (sampleNames[locale] ?? sampleNames.en) + " " + (index + 1),
+        displayName: `${sampleNames[locale] ?? sampleNames.en} ${index + 1}`,
         points,
       })),
     },

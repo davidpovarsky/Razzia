@@ -39,7 +39,9 @@ describe("Family catalogue authored playback", () => {
   })
 
   it("places every observation before its question and every reveal after its result", () => {
-    for (const step of sequence.filter((step) => step.card.kind === "media")) {
+    for (const step of sequence.filter(
+      (entry) => entry.card.kind === "media",
+    )) {
       const key = step.card.key.replace(/-(observe|reveal)$/, "")
       const question = sequence.find((entry) => entry.card.key === key)!
       expect(

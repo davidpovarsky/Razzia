@@ -1,4 +1,5 @@
 import { PackageNativeSceneMedia } from "@razzia/extensions/presentation/package-runtime/native-scene-media"
+import { usesAuthoredNativeInterim } from "@razzia/extensions/core/show-themes/native-interim"
 import { useServerClockOffset } from "./use-server-clock-offset"
 import { useResultRevealReady } from "./use-result-reveal-ready"
 import { resultPlaybackElapsed } from "./result-playback-clock"
@@ -1795,6 +1796,10 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                   <TadazzV4StageAdapter
                     ref={stageRef}
                     themeSlot={themeSlot}
+                    authoredInterim={usesAuthoredNativeInterim(
+                      theme,
+                      scene.kind === "scene" ? scene.scene.kind : undefined,
+                    )}
                     labels={labels}
                     v4Labels={
                       guessOffLook

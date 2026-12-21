@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "source": "Exact field projections of recorded original public GitHub metadata. All fields consumed by the guard are preserved; unrelated user/commit metadata is omitted. Corrected states are constructed explicitly by tests, not presented as observations.",
+  "records": {
+    "pr31": {
+      "sourceUrl": "https://api.github.com/repos/davidpovarsky/Razzia/pulls/31",
+      "observedAtUtc": "2026-12-08T18:56:14.222Z",
+      "responseContentSha256": "34f0d595de5ac4b8baf9d5fa446d955d08551305bbd9607085be1b7fa3265d11",
+      "response": {
+        "number": 31,
+        "state": "open",
+        "url": "https://api.github.com/repos/davidpovarsky/Razzia/pulls/31",
+        "head": {
+          "sha": "752b605643dcf0402049497347172c120c89fdf8"
+        },
+        "base": {
+          "ref": "integration/tadazz-unified-20261208",
+          "sha": "1b56b5091749c92242b7dd73cda991c8a9ca7b1b",
+          "repo": {
+            "full_name": "davidpovarsky/Razzia"
+          }
+        }
+      }
+    },
+    "branch_original": {
+      "sourceUrl": "https://api.github.com/repos/davidpovarsky/Razzia/branches/integration/tadazz-next-20261206",
+      "observedAtUtc": "2026-12-08T18:55:51.355Z",
+      "responseContentSha256": "cc294444aa121381836bb0d468a6a431ced3d06d281743eedd93357b954ad116",
+      "response": {
+        "name": "integration/tadazz-next-20261206",
+        "commit": {
+          "sha": "06e71ebee725134e4e7a1df78b48e2ff609a86d0"
+        },
+        "_links": {
+          "self": "https://api.github.com/repos/davidpovarsky/Razzia/branches/integration/tadazz-next-20261206"
+        },
+        "protected": true,
+        "protection": {
+          "enabled": true,
+          "required_status_checks": {
+            "enforcement_level": "everyone",
+            "contexts": [
+              "E2E / answers-only-normal",
+              "E2E / billing",
+              "E2E / branch-sync",
+              "E2E / cleanup",
+              "E2E / next-native",
+              "E2E / ordinary",
+              "E2E / p0-media-tzila",
+              "E2E / tadazz-show",
+              "E2E / ui-fidelity",
+              "E2E identity ledger (153 reviewed cases)",
+              "Lint & Format",
+              "Managed client previews",
+              "Operator E2E / 8 required original cases",
+              "Operator package / package-runtime",
+              "Operator package / package-sequence",
+              "Quality Lab TypeScript projects",
+              "Quality Lab concurrent rooms / 100",
+              "Quality Lab concurrent rooms / 20",
+              "Quality Lab concurrent rooms / 250",
+              "Quality Lab concurrent rooms / 50",
+              "Quality Lab golden journey",
+              "Quality Lab infrastructure",
+              "Quality Lab original Socket.IO protocol",
+              "Tests",
+              "platform-contract",
+              "Quality Lab production-major runtime / Node 24.22.1 x64",
+              "Quality Lab native account session / 4 browser controls",
+              "Quality Lab public previews / 11 original sources in 2 browsers"
+            ],
+            "checks": [
+              {
+                "context": "E2E / answers-only-normal",
+                "app_id": 15368
+              },
+              {
+                "context": "E2E / billing",
+                "app_id": 15368
+              },
+              {
+                "context": "E2E / branch-sync",
+                "app_id": 15368
+              },
+              {
+                "context": "E2E / cleanup",
+                "app_id": 15368
+              },
+              {
+                "context": "E2E / next-native",
+                "app_id": 15368
+              },
+              {
+                "context": "E2E / ordinary",
+                "app_id": 15368
+              },
+              {
+                "context": "E2E / p0-media-tzila",
+                "app_id": 15368
+              },
+              {
+                "context": "E2E / tadazz-show",
+                "app_id": 15368
+              },
+              {
+                "context": "E2E / ui-fidelity",
+                "app_id": 15368
+              },
+              {
+                "context": "E2E identity ledger (153 reviewed cases)",
+                "app_id": 15368
+              },
+              {
+                "context": "Lint & Format",
+                "app_id": 15368
+              },
+              {
+                "context": "Managed client previews",
+                "app_id": 15368
+              },
+              {
+                "context": "Operator E2E / 8 required original cases",
+                "app_id": 15368
+              },
+              {
+                "context": "Operator package / package-runtime",
+                "app_id": 15368
+              },
+              {
+                "context": "Operator package / package-sequence",
+                "app_id": 15368
+              },
+              {
+                "context": "Quality Lab TypeScript projects",
+                "app_id": 15368
+              },
+              {
+                "context": "Quality Lab concurrent rooms / 100",
+                "app_id": 15368
+              },
+              {
+                "context": "Quality Lab concurrent rooms / 20",
+                "app_id": 15368
+              },
+              {
+                "context": "Quality Lab concurrent rooms / 250",
+                "app_id": 15368
+              },
+              {
+                "context": "Quality Lab concurrent rooms / 50",
+                "app_id": 15368
+              },
+              {
+                "context": "Quality Lab golden journey",
+                "app_id": 15368
+              },
+              {
+                "context": "Quality Lab infrastructure",
+                "app_id": 15368
+              },
+              {
+                "context": "Quality Lab original Socket.IO protocol",
+                "app_id": 15368
+              },
+              {
+                "context": "Tests",
+                "app_id": 15368
+              },
+              {
+                "context": "platform-contract",
+                "app_id": 15368
+              },
+              {
+                "context": "Quality Lab production-major runtime / Node 24.22.1 x64",
+                "app_id": 15368
+              },
+              {
+                "context": "Quality Lab native account session / 4 browser controls",
+                "app_id": 15368
+              },
+              {
+                "context": "Quality Lab public previews / 11 original sources in 2 browsers",
+                "app_id": 15368
+              }
+            ]
+          }
+        }
+      }
+    },
+    "branch_current_base": {
+      "sourceUrl": "https://api.github.com/repos/davidpovarsky/Razzia/branches/integration/tadazz-unified-20261208",
+      "observedAtUtc": "2026-12-08T18:55:51.485Z",
+      "responseContentSha256": "9b7ae9f2a6003b542dc0368369aa9798b6031381ea5c995464b6c28321bd3491",
+      "response": {
+        "name": "integration/tadazz-unified-20261208",
+        "commit": {
+          "sha": "1b56b5091749c92242b7dd73cda991c8a9ca7b1b"
+        },
+        "_links": {
+          "self": "https://api.github.com/repos/davidpovarsky/Razzia/branches/integration/tadazz-unified-20261208"
+        },
+        "protected": false,
+        "protection": {
+          "enabled": false,
+          "required_status_checks": {
+            "enforcement_level": "off",
+            "contexts": [],
+            "checks": []
+          }
+        }
+      }
+    },
+    "repo_rulesets": {
+      "sourceUrl": "https://api.github.com/repos/davidpovarsky/Razzia/rulesets?includes_parents=true&per_page=100",
+      "observedAtUtc": "2026-12-08T18:55:51.474Z",
+      "responseContentSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "response": []
+    }
+  }
+}

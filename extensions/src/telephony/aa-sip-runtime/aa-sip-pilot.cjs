@@ -20,18 +20,18 @@ const MAX_BODY_BYTES = 1_024
 const MAINTENANCE_INTERVAL_MS = 15_000
 
 function readSecret(env, key) {
-  const file = env[key + "_FILE"]
+  const file = env[`${key}_FILE`]
 
   if (file && env[key]) {
-    throw new Error("Conflicting secret configuration for " + key)
+    throw new Error(`Conflicting secret configuration for ${key}`)
   }
 
-  let secret
+  let secret = undefined
 
   try {
     secret = file ? readFileSync(file, "utf8").replace(/\r?\n$/, "") : env[key]
   } catch {
-    throw new Error("Unable to read " + key + "_FILE")
+    throw new Error(`Unable to read ${key}_FILE`)
   }
 
   if (
@@ -39,7 +39,7 @@ function readSecret(env, key) {
     secret.trim() !== secret ||
     !/^[!-~]{32,256}$/.test(secret)
   ) {
-    throw new Error("Missing or malformed secret for " + key)
+    throw new Error(`Missing or malformed secret for ${key}`)
   }
 
   return secret
@@ -62,11 +62,11 @@ function readConfig(env = process.env) {
     throw new Error("TADA_AA_SIP_DID must be an E.164 number")
   }
 
-  let url
+  let url = undefined
 
   try {
     url = new URL(
-      env.TADA_RAZZIA_API_URL || "http://" + BIND_HOST + ":3000" + PILOT_PATH,
+      env.TADA_RAZZIA_API_URL || `http://${BIND_HOST}:3000${PILOT_PATH}`,
     )
   } catch {
     throw new Error("TADA_RAZZIA_API_URL must be a local pilot-phone URL")
@@ -176,7 +176,7 @@ async function parseBody(req) {
 }
 
 function createServer(config, backend = createBackend(config), options = {}) {
-  const expected = hashAuthorization("Bearer " + config.token)
+  const expected = hashAuthorization(`Bearer ${config.token}`)
   const expectedStatus = hashAuthorization(config.pilotSecret)
   const adapter = createCallAdapter({ backend })
   const reporter =
@@ -193,7 +193,7 @@ function createServer(config, backend = createBackend(config), options = {}) {
 
     try {
       reporter({
-        callId: "aa-sip:" + frame.callId,
+        callId: `aa-sip:${frame.callId}`,
         provider: "sip",
         ...(config.activityLineId ? { lineId: config.activityLineId } : {}),
         language: config.activityLanguage || "unknown",
@@ -295,8 +295,6 @@ function createServer(config, backend = createBackend(config), options = {}) {
             occurrence: "join_music",
           })
         }
-
-        return
       } catch {
         if (!res.destroyed) {
           reply(res, 503, HANGUP)

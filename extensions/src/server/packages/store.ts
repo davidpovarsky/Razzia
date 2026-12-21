@@ -8,7 +8,11 @@ import { z } from "zod"
 import type { ShowThemeDefinition } from "../../core/show-themes/definition"
 import { showThemeSelectionSchema } from "../../core/show-themes/selection"
 import type { ThemePrincipal } from "../show-themes/review"
-import { inspectPackage, packageThemeDefinitions } from "./preflight"
+import {
+  derivePackageContentLabels,
+  inspectPackage,
+  packageThemeDefinitions,
+} from "./preflight"
 import {
   normalizePackageDocument,
   packageMediaName,
@@ -26,6 +30,11 @@ import type { EnhancedBundle } from "../../core/bundle"
 import { packageManifestSchema } from "../../core/packages/manifest"
 import { PackageError } from "./error"
 import { enforcePackageStorageBudget } from "./storage-budget"
+import {
+  publicPackageInstallBytes,
+  readPublicationFile,
+  type VerifiedPublicPackage,
+} from "./public-publication"
 
 export { PackageError }
 
@@ -264,7 +273,11 @@ export class PackageStore {
 
     return this.details(p, upload)
   }
-  details(p: ThemePrincipal, upload: string) {
+  details(
+    p: ThemePrincipal,
+    upload: string,
+    options: { contentLabels?: boolean } = {},
+  ) {
     const row = this.own(p, upload)
     const report = row.report
       ? (JSON.parse(row.report) as ReturnType<typeof inspectPackage>["report"])
@@ -279,6 +292,9 @@ export class PackageStore {
       installedGames: JSON.parse(row.games) as string[],
       ...report,
       status: row.phase,
+      ...(options.contentLabels
+        ? { contentLabels: derivePackageContentLabels(this.readPackage(row)) }
+        : {}),
     }
   }
   list(p: ThemePrincipal) {
@@ -379,6 +395,113 @@ export class PackageStore {
     this.audit(p, upload, "build-accepted")
 
     return "preview-ready"
+  }
+  /** Adopt the already reviewed public build only through the ordinary account author. */
+  installPublicPackage(p: ThemePrincipal, publication: VerifiedPublicPackage) {
+    PackageStore.require(p, "author")
+    const pin = publication.context.publication
+    const bytes = publicPackageInstallBytes(publication)
+
+    if (
+      packageSha(bytes.source) !== pin.sourceDigest ||
+      packageSha(bytes.build) !== pin.buildDigest
+    ) {
+      throw new PackageError("PUBLIC_PACKAGE_INSTALL_PIN", 409)
+    }
+
+    const previous = this.db
+      .prepare(
+        "SELECT * FROM packages WHERE tenant=? AND package_id=? AND version=?",
+      )
+      .get(p.tenantId, pin.packageId, pin.packageVersion) as Row | undefined
+
+    if (
+      previous &&
+      (previous.source !== pin.sourceDigest ||
+        (previous.build !== null && previous.build !== pin.buildDigest))
+    ) {
+      throw new PackageError("PUBLIC_PACKAGE_VERSION_COLLISION", 409)
+    }
+
+    const upload =
+      previous?.upload ??
+      this.upload(
+        p,
+        bytes.source,
+        `public_${publication.context.publicationDigest}`,
+      ).uploadId
+    const row = this.own(p, upload)
+
+    if (
+      !["validated", "failed", "preview-ready", "installed"].includes(row.phase)
+    ) {
+      throw new PackageError("PACKAGE_INSTALL_STATE", 409)
+    }
+
+    const pkg = this.readPackage(row)
+    const buildPath = path.join(
+      this.tenantRoot(p.tenantId),
+      `${pin.buildDigest}.build.json`,
+    )
+
+    if (["preview-ready", "installed"].includes(row.phase)) {
+      if (
+        row.build !== pin.buildDigest ||
+        packageSha(readPublicationFile(buildPath, 8_000_000)) !==
+          pin.buildDigest
+      ) {
+        throw new PackageError("PUBLIC_PACKAGE_BUILD_COLLISION", 409)
+      }
+
+      return this.install(p, upload, row.revision, [pin.themeId])
+    }
+
+    enforcePackageStorageBudget(
+      this.tenantRoot(p.tenantId),
+      bytes.build.length +
+        pkg.manifest.files.reduce((sum, file) => sum + file.bytes, 0),
+    )
+
+    if (fs.existsSync(buildPath)) {
+      if (
+        packageSha(readPublicationFile(buildPath, 8_000_000)) !==
+        pin.buildDigest
+      ) {
+        throw new PackageError("PUBLIC_PACKAGE_BUILD_COLLISION", 409)
+      }
+    } else {
+      fs.writeFileSync(buildPath, bytes.build, { flag: "wx", mode: 0o600 })
+    }
+
+    this.stageObjects(p.tenantId, pkg)
+    this.db.exec("BEGIN IMMEDIATE")
+
+    try {
+      const result = this.db
+        .prepare(
+          "UPDATE packages SET build=?,phase='preview-ready',revision=revision+1 WHERE tenant=? AND upload=? AND source=? AND revision=? AND phase IN ('validated','failed')",
+        )
+        .run(
+          pin.buildDigest,
+          p.tenantId,
+          upload,
+          pin.sourceDigest,
+          row.revision,
+        )
+
+      if (Number(result.changes) !== 1) {
+        throw new PackageError("PACKAGE_INSTALL_STATE", 409)
+      }
+
+      // This is a public publication receipt, not a fabricated account review.
+      this.audit(p, upload, "public-publication-build-adopted")
+      this.db.exec("COMMIT")
+    } catch (error) {
+      this.db.exec("ROLLBACK")
+      throw error
+    }
+
+    return this.install(p, upload, row.revision + 1, [pin.themeId])
   }
   private stageObjects(tenant: string, pkg: PortablePackage) {
     for (const file of pkg.manifest.files.filter(

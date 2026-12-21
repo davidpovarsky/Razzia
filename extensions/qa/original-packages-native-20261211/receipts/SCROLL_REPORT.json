@@ -1,0 +1,4148 @@
+{
+  "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+  "sourceUnchanged": true,
+  "syntheticData": true,
+  "customerData": false,
+  "newPackageCompilation": false,
+  "nativeHost": "extensions/src/presentation/package-runtime/ThemeSandboxHost.tsx",
+  "nativeFactory": "extensions/src/server/packages/runtime-access.ts",
+  "parentOrigin": "http://127.0.0.1:45430",
+  "childOrigin": "http://127.0.0.1:46245",
+  "buildDirectory": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/build-02",
+  "packageReceipts": [
+    {
+      "id": "number-quest-original",
+      "version": "1.2.0",
+      "bundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/0763e2626ab9aa306d1e1a322a4714a173ff01782026ca4a0d016e6ee0696688/jobs/0213a7f9-307f-4e54-bb65-cb4f2fea638a/bundle.json",
+      "sha256": "19bdd3bfc15c4ae31feec087a6cc0fc774865d7768178db66d3d5b63c6d8c731",
+      "jsSha256": "c04c9af5e6bb44dff2767264e13204560597315733479bd46557ea04b1fc96f3",
+      "cssSha256": "ff33d9b3ae25f40a54288a2db1fcf5090fdf32b926ecbdb1bbe9674464aad394",
+      "assetCount": 3
+    },
+    {
+      "id": "staff-party-original",
+      "version": "1.0.0",
+      "bundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/0763e2626ab9aa306d1e1a322a4714a173ff01782026ca4a0d016e6ee0696688/jobs/792bf185-6f1f-4c94-8440-2ba8ebd88bff/bundle.json",
+      "sha256": "4a25480f9e43722a2fa03f083662d5c49940017a2f9dda44f1a46c7355f80fe2",
+      "jsSha256": "3acd84d945c50c5a5a0ea6d2aac06a6ef216eb0a0f315670e4bfdffdc31644a6",
+      "cssSha256": "b715b0c8d3961b93fda17ecbd5f2e10935e1f85a98370e2631d5103b99ab66a8",
+      "assetCount": 3
+    },
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "bundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/0763e2626ab9aa306d1e1a322a4714a173ff01782026ca4a0d016e6ee0696688/jobs/49a5c2b5-4199-46b9-afd7-8e11892121f8/bundle.json",
+      "sha256": "f52ee0ce8fdffa88aa591b8a23cff433afa5b8a571f618972216a093cdea96e9",
+      "jsSha256": "a9ce7b85315867aa4bdd7978978fdb5130675815661b1433b059c579fea4367e",
+      "cssSha256": "c1b420e110326b67fa2a2f16c5e4f2c944d0c50332cbc5b273d55ce40d516b66",
+      "assetCount": 3
+    }
+  ],
+  "cases": [
+    {
+      "theme": "number-quest-original",
+      "scene": "question",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768,
+      "screenshots": [
+        "number-quest-en-desktop-question.png",
+        "number-quest-en-desktop-question-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "ltr",
+          "lang": "en",
+          "phase": "voting",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-number-quest-scene": "question"
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "height": 805,
+          "scrollY": 0
+        },
+        "text": "×\n7\n+\n3\n÷\n?\nNumber Quest\nQuestion 12 / 34\nRound 2\n25\nTime\nQA — Which answer matches the clue?\n1\nQA — First answer\n2\nQA — Second answer\n3\nQA — Third answer\n4\nQA — Fourth answer\n\nChoose your answer on your phone",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "nq-question-title",
+            "text": "QA — Which answer matches the clue?",
+            "x": 91.453125,
+            "y": 239.4375,
+            "width": 1182.09375,
+            "height": 166.5625,
+            "scrollWidth": 1182,
+            "clientWidth": 1182,
+            "font": "",
+            "fontSize": "73.71px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-question-foot",
+            "text": "Choose your answer on your phone",
+            "x": 91.453125,
+            "y": 744.265625,
+            "width": 1182.09375,
+            "height": 22.1875,
+            "scrollWidth": 1182,
+            "clientWidth": 1182,
+            "font": "",
+            "fontSize": "17.745px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 2,
+          "role": "manager",
+          "phase": "voting",
+          "locale": "en",
+          "reducedMotion": true,
+          "title": "Number Quest",
+          "question": "QA — Which answer matches the clue?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "QA — First answer"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "QA — Second answer"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "QA — Third answer"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "QA — Fourth answer"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "QA Team Aqua",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "QA Team Coral",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "QA Team Yellow",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "QA Team Lavender",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "QA Team Emerald",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "Submit",
+            "waiting": "Waiting for the host",
+            "results": "Results"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": {
+          "unavailable": "Error: browserContext.newCDPSession: This frame does not have a separate CDP session, it is a part of the parent frame's session",
+          "fallback": "native pointer-scroll viewport captures"
+        },
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 37,
+          "after": {
+            "stage": {
+              "dir": "ltr",
+              "lang": "en",
+              "phase": "voting",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-number-quest-scene": "question"
+            },
+            "viewport": {
+              "width": 1365,
+              "height": 768
+            },
+            "document": {
+              "width": 1365,
+              "height": 805,
+              "scrollY": 37
+            },
+            "text": "×\n7\n+\n3\n÷\n?\nNumber Quest\nQuestion 12 / 34\nRound 2\n25\nTime\nQA — Which answer matches the clue?\n1\nQA — First answer\n2\nQA — Second answer\n3\nQA — Third answer\n4\nQA — Fourth answer\n\nChoose your answer on your phone",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "nq-question-title",
+                "text": "QA — Which answer matches the clue?",
+                "x": 91.453125,
+                "y": 202.4375,
+                "width": 1182.09375,
+                "height": 166.5625,
+                "scrollWidth": 1182,
+                "clientWidth": 1182,
+                "font": "",
+                "fontSize": "73.71px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "nq-question-foot",
+                "text": "Choose your answer on your phone",
+                "x": 91.453125,
+                "y": 707.265625,
+                "width": 1182.09375,
+                "height": 22.1875,
+                "scrollWidth": 1182,
+                "clientWidth": 1182,
+                "font": "",
+                "fontSize": "17.745px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "number-quest-en-desktop-question-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "number-quest-original",
+      "scene": "leaderboard",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768,
+      "screenshots": [
+        "number-quest-en-desktop-leaderboard.png",
+        "number-quest-en-desktop-leaderboard-inner-list-scrolled.png",
+        "number-quest-en-desktop-leaderboard-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "ltr",
+          "lang": "en",
+          "phase": "leaderboard",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-number-quest-scene": "leaderboard"
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "height": 797,
+          "scrollY": 0
+        },
+        "text": "×\n7\n+\n3\n÷\n?\nNumber Quest\n\nTHE SCORES ARE IN\n\nLeaderboard\n1\nQA Team Aqua\n18,200 Points\n2\nQA Team Coral\n16,700 Points\n3\nQA Team Yellow\n14,900 Points\n4\nQA Team Lavender\n12,600 Points\n5\nQA Team Emerald\n9,800 Points",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "nq-eyebrow",
+            "text": "The scores are in",
+            "x": 163.796875,
+            "y": 135.921875,
+            "width": 1037.390625,
+            "height": 20.46875,
+            "scrollWidth": 1037,
+            "clientWidth": 1037,
+            "font": "",
+            "fontSize": "16.38px",
+            "color": "rgb(231, 255, 84)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "nq-section-title",
+            "text": "Leaderboard",
+            "x": 163.796875,
+            "y": 170.890625,
+            "width": 1037.390625,
+            "height": 62.625,
+            "scrollWidth": 1037,
+            "clientWidth": 1037,
+            "font": "",
+            "fontSize": "58px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "OL",
+            "classes": "nq-leaderboard",
+            "text": "1QA Team Aqua18,200 Points2QA Team Coral16,700 Points3QA Team Yellow14,900 Points4QA Team Lavender12,600 Points5QA Team Emerald9,800 Points",
+            "x": 163.796875,
+            "y": 259.609375,
+            "width": 1037.390625,
+            "height": 499.1875,
+            "scrollWidth": 1037,
+            "clientWidth": 1037,
+            "font": "",
+            "fontSize": "20.475px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "1QA Team Aqua18,200 Points",
+            "x": 169.796875,
+            "y": 263.609375,
+            "width": 1025.390625,
+            "height": 101.375,
+            "scrollWidth": 1023,
+            "clientWidth": 1023,
+            "font": "",
+            "fontSize": "30.03px",
+            "color": "rgb(17, 25, 71)",
+            "background": "rgb(231, 255, 84)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "2QA Team Coral16,700 Points",
+            "x": 169.796875,
+            "y": 374.984375,
+            "width": 1025.390625,
+            "height": 90.609375,
+            "scrollWidth": 1023,
+            "clientWidth": 1023,
+            "font": "",
+            "fontSize": "30.03px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.127451 0.168627 0.415686)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "3QA Team Yellow14,900 Points",
+            "x": 169.796875,
+            "y": 475.59375,
+            "width": 1025.390625,
+            "height": 90.609375,
+            "scrollWidth": 1023,
+            "clientWidth": 1023,
+            "font": "",
+            "fontSize": "30.03px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.127451 0.168627 0.415686)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "4QA Team Lavender12,600 Points",
+            "x": 169.796875,
+            "y": 576.203125,
+            "width": 1025.390625,
+            "height": 90.609375,
+            "scrollWidth": 1023,
+            "clientWidth": 1023,
+            "font": "",
+            "fontSize": "30.03px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.127451 0.168627 0.415686)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "5QA Team Emerald9,800 Points",
+            "x": 169.796875,
+            "y": 676.8125,
+            "width": 1025.390625,
+            "height": 90.609375,
+            "scrollWidth": 1023,
+            "clientWidth": 1023,
+            "font": "",
+            "fontSize": "30.03px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.127451 0.168627 0.415686)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-leaderboard",
+          "epoch": 1,
+          "sequence": 3,
+          "role": "manager",
+          "phase": "leaderboard",
+          "locale": "en",
+          "reducedMotion": true,
+          "title": "Number Quest",
+          "question": "QA — Which answer matches the clue?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "QA — First answer"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "QA — Second answer"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "QA — Third answer"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "QA — Fourth answer"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "QA Team Aqua",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "QA Team Coral",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "QA Team Yellow",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "QA Team Lavender",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "QA Team Emerald",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "Submit",
+            "waiting": "Waiting for the host",
+            "results": "Results"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": {
+          "unavailable": "Error: browserContext.newCDPSession: This frame does not have a separate CDP session, it is a part of the parent frame's session",
+          "fallback": "native pointer-scroll viewport captures"
+        },
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 29,
+          "after": {
+            "stage": {
+              "dir": "ltr",
+              "lang": "en",
+              "phase": "leaderboard",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-number-quest-scene": "leaderboard"
+            },
+            "viewport": {
+              "width": 1365,
+              "height": 768
+            },
+            "document": {
+              "width": 1365,
+              "height": 797,
+              "scrollY": 29
+            },
+            "text": "×\n7\n+\n3\n÷\n?\nNumber Quest\n\nTHE SCORES ARE IN\n\nLeaderboard\n1\nQA Team Aqua\n18,200 Points\n2\nQA Team Coral\n16,700 Points\n3\nQA Team Yellow\n14,900 Points\n4\nQA Team Lavender\n12,600 Points\n5\nQA Team Emerald\n9,800 Points",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "P",
+                "classes": "nq-eyebrow",
+                "text": "The scores are in",
+                "x": 163.796875,
+                "y": 106.921875,
+                "width": 1037.390625,
+                "height": 20.46875,
+                "scrollWidth": 1037,
+                "clientWidth": 1037,
+                "font": "",
+                "fontSize": "16.38px",
+                "color": "rgb(231, 255, 84)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "H1",
+                "classes": "nq-section-title",
+                "text": "Leaderboard",
+                "x": 163.796875,
+                "y": 141.890625,
+                "width": 1037.390625,
+                "height": 62.625,
+                "scrollWidth": 1037,
+                "clientWidth": 1037,
+                "font": "",
+                "fontSize": "58px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "OL",
+                "classes": "nq-leaderboard",
+                "text": "1QA Team Aqua18,200 Points2QA Team Coral16,700 Points3QA Team Yellow14,900 Points4QA Team Lavender12,600 Points5QA Team Emerald9,800 Points",
+                "x": 163.796875,
+                "y": 230.609375,
+                "width": 1037.390625,
+                "height": 499.1875,
+                "scrollWidth": 1037,
+                "clientWidth": 1037,
+                "font": "",
+                "fontSize": "20.475px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "1QA Team Aqua18,200 Points",
+                "x": 169.796875,
+                "y": 216.609375,
+                "width": 1025.390625,
+                "height": 101.375,
+                "scrollWidth": 1023,
+                "clientWidth": 1023,
+                "font": "",
+                "fontSize": "30.03px",
+                "color": "rgb(17, 25, 71)",
+                "background": "rgb(231, 255, 84)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "2QA Team Coral16,700 Points",
+                "x": 169.796875,
+                "y": 327.984375,
+                "width": 1025.390625,
+                "height": 90.609375,
+                "scrollWidth": 1023,
+                "clientWidth": 1023,
+                "font": "",
+                "fontSize": "30.03px",
+                "color": "rgb(255, 249, 235)",
+                "background": "color(srgb 0.127451 0.168627 0.415686)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "3QA Team Yellow14,900 Points",
+                "x": 169.796875,
+                "y": 428.59375,
+                "width": 1025.390625,
+                "height": 90.609375,
+                "scrollWidth": 1023,
+                "clientWidth": 1023,
+                "font": "",
+                "fontSize": "30.03px",
+                "color": "rgb(255, 249, 235)",
+                "background": "color(srgb 0.127451 0.168627 0.415686)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "4QA Team Lavender12,600 Points",
+                "x": 169.796875,
+                "y": 529.203125,
+                "width": 1025.390625,
+                "height": 90.609375,
+                "scrollWidth": 1023,
+                "clientWidth": 1023,
+                "font": "",
+                "fontSize": "30.03px",
+                "color": "rgb(255, 249, 235)",
+                "background": "color(srgb 0.127451 0.168627 0.415686)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "5QA Team Emerald9,800 Points",
+                "x": 169.796875,
+                "y": 629.8125,
+                "width": 1025.390625,
+                "height": 90.609375,
+                "scrollWidth": 1023,
+                "clientWidth": 1023,
+                "font": "",
+                "fontSize": "30.03px",
+                "color": "rgb(255, 249, 235)",
+                "background": "color(srgb 0.127451 0.168627 0.415686)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "number-quest-en-desktop-leaderboard-document-scrolled.png"
+        },
+        "internal": {
+          "input": "actual Playwright mouse wheel over native list",
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 518,
+            "clientHeight": 499,
+            "overflow": "auto"
+          },
+          "after": {
+            "scrollTop": 18,
+            "scrollHeight": 518,
+            "clientHeight": 499,
+            "list": {
+              "top": 259.609375,
+              "bottom": 758.796875
+            },
+            "last": {
+              "text": "5QA Team Emerald9,800 Points",
+              "top": 658.8125,
+              "bottom": 749.421875
+            }
+          },
+          "file": "number-quest-en-desktop-leaderboard-inner-list-scrolled.png"
+        }
+      }
+    },
+    {
+      "theme": "number-quest-original",
+      "scene": "results",
+      "locale": "he",
+      "size": "ipad",
+      "width": 1024,
+      "height": 768,
+      "stress": true,
+      "screenshots": [
+        "number-quest-he-ipad-results.png",
+        "number-quest-he-ipad-results-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-number-quest-scene": "results"
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "height": 807,
+          "scrollY": 0
+        },
+        "text": "×\n7\n+\n3\n÷\n?\nמסע המספרים\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "nq-question-title",
+            "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+            "x": 68.59375,
+            "y": 209.09375,
+            "width": 886.8125,
+            "height": 187.453125,
+            "scrollWidth": 887,
+            "clientWidth": 887,
+            "font": "",
+            "fontSize": "55.296px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-question-foot",
+            "text": "20 משיבים · ההצבעה נסגרה",
+            "x": 68.59375,
+            "y": 751.46875,
+            "width": 886.8125,
+            "height": 16.640625,
+            "scrollWidth": 887,
+            "clientWidth": 887,
+            "font": "",
+            "fontSize": "13.312px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 4,
+          "role": "manager",
+          "phase": "results",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסע המספרים",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 39,
+          "after": {
+            "stage": {
+              "dir": "rtl",
+              "lang": "he",
+              "phase": "results",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-number-quest-scene": "results"
+            },
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "document": {
+              "width": 1024,
+              "height": 807,
+              "scrollY": 39
+            },
+            "text": "×\n7\n+\n3\n÷\n?\nמסע המספרים\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "nq-question-title",
+                "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+                "x": 68.59375,
+                "y": 170.09375,
+                "width": 886.8125,
+                "height": 187.453125,
+                "scrollWidth": 887,
+                "clientWidth": 887,
+                "font": "",
+                "fontSize": "55.296px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "nq-question-foot",
+                "text": "20 משיבים · ההצבעה נסגרה",
+                "x": 68.59375,
+                "y": 712.46875,
+                "width": 886.8125,
+                "height": 16.640625,
+                "scrollWidth": 887,
+                "clientWidth": 887,
+                "font": "",
+                "fontSize": "13.312px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "number-quest-he-ipad-results-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "number-quest-original",
+      "scene": "lobby",
+      "locale": "he",
+      "size": "ipad",
+      "width": 1024,
+      "height": 768,
+      "stress": true,
+      "screenshots": [
+        "number-quest-he-ipad-lobby.png",
+        "number-quest-he-ipad-lobby-inner-list-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "lobby",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-number-quest-scene": "lobby"
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "height": 768,
+          "scrollY": 0
+        },
+        "text": "×\n7\n+\n3\n÷\n?\nמסע המספרים\nהצטרפות\n\nאתם מוזמנים\n\nמסע המספרים\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n5 מחובר\n\nב\nבדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים\n✓\nצ\nצוות בדיקה אלמוג\n✓\nצ\nצוות בדיקה צהוב\n✓\nצ\nצוות בדיקה סגול\n✓\nצ\nצוות בדיקה ירוק\n✓\n\nממתינים למנחה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "nq-eyebrow",
+            "text": "אתם מוזמנים",
+            "x": 541.703125,
+            "y": 160.140625,
+            "width": 413.703125,
+            "height": 17.921875,
+            "scrollWidth": 414,
+            "clientWidth": 414,
+            "font": "",
+            "fontSize": "14.336px",
+            "color": "rgb(231, 255, 84)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "nq-section-title",
+            "text": "מסע המספרים",
+            "x": 541.703125,
+            "y": 189.0625,
+            "width": 413.703125,
+            "height": 47.546875,
+            "scrollWidth": 414,
+            "clientWidth": 414,
+            "font": "",
+            "fontSize": "44.032px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-join-label",
+            "text": "קוד המשחק",
+            "x": 541.703125,
+            "y": 256.421875,
+            "width": 413.703125,
+            "height": 15.984375,
+            "scrollWidth": 414,
+            "clientWidth": 414,
+            "font": "",
+            "fontSize": "12.8px",
+            "color": "rgb(119, 233, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-eyebrow",
+            "text": "השחקנים מצטרפים",
+            "x": 93.140625,
+            "y": 184.6875,
+            "width": 364.625,
+            "height": 17.921875,
+            "scrollWidth": 365,
+            "clientWidth": 365,
+            "font": "",
+            "fontSize": "14.336px",
+            "color": "rgb(231, 255, 84)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-player-count",
+            "text": "5 מחובר",
+            "x": 93.140625,
+            "y": 210.890625,
+            "width": 364.625,
+            "height": 38,
+            "scrollWidth": 365,
+            "clientWidth": 365,
+            "font": "",
+            "fontSize": "18.432px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "בבדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים✓",
+            "x": 93.140625,
+            "y": 260.859375,
+            "width": 359.625,
+            "height": 62.96875,
+            "scrollWidth": 358,
+            "clientWidth": 358,
+            "font": "",
+            "fontSize": "16.384px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה אלמוג✓",
+            "x": 93.140625,
+            "y": 332.828125,
+            "width": 359.625,
+            "height": 57,
+            "scrollWidth": 358,
+            "clientWidth": 358,
+            "font": "",
+            "fontSize": "16.384px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה צהוב✓",
+            "x": 93.140625,
+            "y": 398.828125,
+            "width": 359.625,
+            "height": 57,
+            "scrollWidth": 358,
+            "clientWidth": 358,
+            "font": "",
+            "fontSize": "16.384px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה סגול✓",
+            "x": 93.140625,
+            "y": 464.828125,
+            "width": 359.625,
+            "height": 57,
+            "scrollWidth": 358,
+            "clientWidth": 358,
+            "font": "",
+            "fontSize": "16.384px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה ירוק✓",
+            "x": 93.140625,
+            "y": 530.828125,
+            "width": 359.625,
+            "height": 57,
+            "scrollWidth": 358,
+            "clientWidth": 358,
+            "font": "",
+            "fontSize": "16.384px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-waiting",
+            "text": "ממתינים למנחה",
+            "x": 93.140625,
+            "y": 580.328125,
+            "width": 364.625,
+            "height": 15.34375,
+            "scrollWidth": 365,
+            "clientWidth": 365,
+            "font": "",
+            "fontSize": "12.288px",
+            "color": "rgb(201, 204, 221)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-lobby",
+          "epoch": 1,
+          "sequence": 5,
+          "role": "manager",
+          "phase": "lobby",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסע המספרים",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "lobby": {
+            "joinMode": "both",
+            "joinPrimary": "web",
+            "showPin": true,
+            "showQr": true,
+            "playerDisplay": "connected",
+            "animateConnections": false
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "joinCode": "123456",
+          "joinUrl": "https://tadazz.com/game",
+          "joinPhoneNumber": "+972-3-555-0100",
+          "roster": [
+            {
+              "id": "qa-player-0",
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "connected": true
+            },
+            {
+              "id": "qa-player-1",
+              "label": "צוות בדיקה אלמוג",
+              "connected": true
+            },
+            {
+              "id": "qa-player-2",
+              "label": "צוות בדיקה צהוב",
+              "connected": true
+            },
+            {
+              "id": "qa-player-3",
+              "label": "צוות בדיקה סגול",
+              "connected": true
+            },
+            {
+              "id": "qa-player-4",
+              "label": "צוות בדיקה ירוק",
+              "connected": true
+            }
+          ],
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 5
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": {
+          "input": "actual Playwright mouse wheel over native list",
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 331,
+            "clientHeight": 307,
+            "overflow": "auto"
+          },
+          "after": {
+            "scrollTop": 24,
+            "scrollHeight": 331,
+            "clientHeight": 307,
+            "list": {
+              "top": 260.859375,
+              "bottom": 568.046875
+            },
+            "last": {
+              "text": "צצוות בדיקה ירוק✓",
+              "top": 506.828125,
+              "bottom": 563.828125
+            }
+          },
+          "file": "number-quest-he-ipad-lobby-inner-list-scrolled.png"
+        }
+      }
+    },
+    {
+      "theme": "number-quest-original",
+      "scene": "leaderboard",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "stress": true,
+      "screenshots": [
+        "number-quest-he-phone-leaderboard.png",
+        "number-quest-he-phone-leaderboard-inner-list-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "leaderboard",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-number-quest-scene": "leaderboard"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 844,
+          "scrollY": 0
+        },
+        "text": "×\n7\n+\n3\n÷\n?\nמסע המספרים\n\nהניקוד הגיע\n\nטבלת המובילים\n1\nבדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים\n9,876,543 נקודות\n2\nצוות בדיקה אלמוג\n9,876,542 נקודות\n3\nצוות בדיקה צהוב\n8,765,432 נקודות\n4\nצוות בדיקה סגול\n12,600 נקודות\n5\nצוות בדיקה ירוק\n9,800 נקודות",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "nq-eyebrow",
+            "text": "הניקוד הגיע",
+            "x": 22,
+            "y": 145.125,
+            "width": 346,
+            "height": 15,
+            "scrollWidth": 346,
+            "clientWidth": 346,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(231, 255, 84)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "nq-section-title",
+            "text": "טבלת המובילים",
+            "x": 22,
+            "y": 167.125,
+            "width": 346,
+            "height": 30.234375,
+            "scrollWidth": 346,
+            "clientWidth": 346,
+            "font": "",
+            "fontSize": "28px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "OL",
+            "classes": "nq-leaderboard",
+            "text": "1בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים9,876,543 נקודות2צוות בדיקה אלמוג9,876,542 נקודות3צוות בדיקה צהוב8,765,432 נקודות4צוות בדיקה סגול12,600 נקודות5צוות בדיקה ירוק9,8",
+            "x": 22,
+            "y": 209.953125,
+            "width": 346,
+            "height": 565.46875,
+            "scrollWidth": 346,
+            "clientWidth": 346,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "1בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים9,876,543 נקודות",
+            "x": 28,
+            "y": 213.953125,
+            "width": 334,
+            "height": 146.75,
+            "scrollWidth": 332,
+            "clientWidth": 332,
+            "font": "",
+            "fontSize": "23px",
+            "color": "rgb(17, 25, 71)",
+            "background": "rgb(231, 255, 84)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "2צוות בדיקה אלמוג9,876,542 נקודות",
+            "x": 28,
+            "y": 370.703125,
+            "width": 334,
+            "height": 99.578125,
+            "scrollWidth": 332,
+            "clientWidth": 332,
+            "font": "",
+            "fontSize": "23px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.127451 0.168627 0.415686)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "3צוות בדיקה צהוב8,765,432 נקודות",
+            "x": 28,
+            "y": 480.28125,
+            "width": 334,
+            "height": 99.578125,
+            "scrollWidth": 332,
+            "clientWidth": 332,
+            "font": "",
+            "fontSize": "23px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.127451 0.168627 0.415686)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "4צוות בדיקה סגול12,600 נקודות",
+            "x": 28,
+            "y": 589.859375,
+            "width": 334,
+            "height": 99.578125,
+            "scrollWidth": 332,
+            "clientWidth": 332,
+            "font": "",
+            "fontSize": "23px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.127451 0.168627 0.415686)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "5צוות בדיקה ירוק9,800 נקודות",
+            "x": 28,
+            "y": 699.4375,
+            "width": 334,
+            "height": 99.578125,
+            "scrollWidth": 332,
+            "clientWidth": 332,
+            "font": "",
+            "fontSize": "23px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.127451 0.168627 0.415686)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-leaderboard",
+          "epoch": 1,
+          "sequence": 6,
+          "role": "manager",
+          "phase": "leaderboard",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסע המספרים",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 5
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 6
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": {
+          "input": "actual Playwright mouse wheel over native list",
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 599,
+            "clientHeight": 565,
+            "overflow": "auto"
+          },
+          "after": {
+            "scrollTop": 34,
+            "scrollHeight": 599,
+            "clientHeight": 565,
+            "list": {
+              "top": 209.953125,
+              "bottom": 775.421875
+            },
+            "last": {
+              "text": "5צוות בדיקה ירוק9,800 נקודות",
+              "top": 665.4375,
+              "bottom": 765.015625
+            }
+          },
+          "file": "number-quest-he-phone-leaderboard-inner-list-scrolled.png"
+        }
+      }
+    },
+    {
+      "theme": "staff-party-original",
+      "scene": "lobby",
+      "locale": "he",
+      "size": "ipad",
+      "width": 1024,
+      "height": 768,
+      "stress": true,
+      "screenshots": [
+        "staff-party-he-ipad-lobby.png",
+        "staff-party-he-ipad-lobby-inner-list-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "lobby",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-staff-party-scene": "lobby"
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "height": 768,
+          "scrollY": 0
+        },
+        "text": "מסיבת צוות\nהצטרפות\n\nאתם מוזמנים\n\nמסיבת צוות\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n5 מחובר\n\nב\nבדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים\n✓\nצ\nצוות בדיקה אלמוג\n✓\nצ\nצוות בדיקה צהוב\n✓\nצ\nצוות בדיקה סגול\n✓\nצ\nצוות בדיקה ירוק\n✓\n\nממתינים למנחה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "sp-eyebrow",
+            "text": "אתם מוזמנים",
+            "x": 535.046875,
+            "y": 138.234375,
+            "width": 430.59375,
+            "height": 18.640625,
+            "scrollWidth": 431,
+            "clientWidth": 431,
+            "font": "",
+            "fontSize": "14.336px",
+            "color": "rgb(204, 48, 31)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "sp-section-title",
+            "text": "מסיבת צוות",
+            "x": 535.046875,
+            "y": 167.875,
+            "width": 430.59375,
+            "height": 47.546875,
+            "scrollWidth": 431,
+            "clientWidth": 431,
+            "font": "",
+            "fontSize": "44.032px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-join-label",
+            "text": "קוד המשחק",
+            "x": 535.046875,
+            "y": 235.234375,
+            "width": 430.59375,
+            "height": 17.296875,
+            "scrollWidth": 431,
+            "clientWidth": 431,
+            "font": "",
+            "fontSize": "13.312px",
+            "color": "rgb(204, 48, 31)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-eyebrow",
+            "text": "השחקנים מצטרפים",
+            "x": 83.90625,
+            "y": 173.78125,
+            "width": 379.515625,
+            "height": 18.640625,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "font": "",
+            "fontSize": "14.336px",
+            "color": "rgb(204, 48, 31)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-player-count",
+            "text": "5 מחובר",
+            "x": 83.90625,
+            "y": 200.96875,
+            "width": 379.515625,
+            "height": 40.734375,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "font": "",
+            "fontSize": "19px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "בבדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים✓",
+            "x": 83.90625,
+            "y": 254.046875,
+            "width": 374.515625,
+            "height": 67.1875,
+            "scrollWidth": 375,
+            "clientWidth": 375,
+            "font": "",
+            "fontSize": "17px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה אלמוג✓",
+            "x": 83.90625,
+            "y": 330.234375,
+            "width": 374.515625,
+            "height": 59,
+            "scrollWidth": 375,
+            "clientWidth": 375,
+            "font": "",
+            "fontSize": "17px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה צהוב✓",
+            "x": 83.90625,
+            "y": 398.234375,
+            "width": 374.515625,
+            "height": 59,
+            "scrollWidth": 375,
+            "clientWidth": 375,
+            "font": "",
+            "fontSize": "17px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה סגול✓",
+            "x": 83.90625,
+            "y": 466.234375,
+            "width": 374.515625,
+            "height": 59,
+            "scrollWidth": 375,
+            "clientWidth": 375,
+            "font": "",
+            "fontSize": "17px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה ירוק✓",
+            "x": 83.90625,
+            "y": 534.234375,
+            "width": 374.515625,
+            "height": 59,
+            "scrollWidth": 375,
+            "clientWidth": 375,
+            "font": "",
+            "fontSize": "17px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-waiting",
+            "text": "ממתינים למנחה",
+            "x": 83.90625,
+            "y": 575.234375,
+            "width": 379.515625,
+            "height": 18.1875,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "font": "",
+            "fontSize": "14px",
+            "color": "rgb(75, 88, 93)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-lobby",
+          "epoch": 1,
+          "sequence": 2,
+          "role": "manager",
+          "phase": "lobby",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסיבת צוות",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "lobby": {
+            "joinMode": "both",
+            "joinPrimary": "web",
+            "showPin": true,
+            "showQr": true,
+            "playerDisplay": "connected",
+            "animateConnections": false
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "joinCode": "123456",
+          "joinUrl": "https://tadazz.com/game",
+          "joinPhoneNumber": "+972-3-555-0100",
+          "roster": [
+            {
+              "id": "qa-player-0",
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "connected": true
+            },
+            {
+              "id": "qa-player-1",
+              "label": "צוות בדיקה אלמוג",
+              "connected": true
+            },
+            {
+              "id": "qa-player-2",
+              "label": "צוות בדיקה צהוב",
+              "connected": true
+            },
+            {
+              "id": "qa-player-3",
+              "label": "צוות בדיקה סגול",
+              "connected": true
+            },
+            {
+              "id": "qa-player-4",
+              "label": "צוות בדיקה ירוק",
+              "connected": true
+            }
+          ],
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": {
+          "input": "actual Playwright mouse wheel over native list",
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 343,
+            "clientHeight": 307,
+            "overflow": "auto"
+          },
+          "after": {
+            "scrollTop": 36,
+            "scrollHeight": 343,
+            "clientHeight": 307,
+            "list": {
+              "top": 254.046875,
+              "bottom": 561.234375
+            },
+            "last": {
+              "text": "צצוות בדיקה ירוק✓",
+              "top": 498.234375,
+              "bottom": 557.234375
+            }
+          },
+          "file": "staff-party-he-ipad-lobby-inner-list-scrolled.png"
+        }
+      }
+    },
+    {
+      "theme": "staff-party-original",
+      "scene": "leaderboard",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "stress": true,
+      "screenshots": [
+        "staff-party-he-phone-leaderboard.png",
+        "staff-party-he-phone-leaderboard-inner-list-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "leaderboard",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-staff-party-scene": "leaderboard"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 844,
+          "scrollY": 0
+        },
+        "text": "מחוץ למשרד\n\nהניקוד הגיע\n\nטבלת המובילים\n1\nבדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים\n9,876,543 נקודות\n2\nצוות בדיקה אלמוג\n9,876,542 נקודות\n3\nצוות בדיקה צהוב\n8,765,432 נקודות\n4\nצוות בדיקה סגול\n12,600 נקודות\n5\nצוות בדיקה ירוק\n9,800 נקודות",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "sp-eyebrow",
+            "text": "הניקוד הגיע",
+            "x": 20,
+            "y": 133.75,
+            "width": 350,
+            "height": 16.890625,
+            "scrollWidth": 350,
+            "clientWidth": 350,
+            "font": "",
+            "fontSize": "13px",
+            "color": "rgb(204, 48, 31)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "sp-section-title",
+            "text": "טבלת המובילים",
+            "x": 20,
+            "y": 157.890625,
+            "width": 350,
+            "height": 31.3125,
+            "scrollWidth": 350,
+            "clientWidth": 350,
+            "font": "",
+            "fontSize": "29px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "OL",
+            "classes": "sp-leaderboard",
+            "text": "1בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים9,876,543 נקודות2צוות בדיקה אלמוג9,876,542 נקודות3צוות בדיקה צהוב8,765,432 נקודות4צוות בדיקה סגול12,600 נקודות5צוות בדיקה ירוק9,8",
+            "x": 20,
+            "y": 202.25,
+            "width": 350,
+            "height": 548.59375,
+            "scrollWidth": 350,
+            "clientWidth": 350,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "1בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים9,876,543 נקודות",
+            "x": 28,
+            "y": 206.25,
+            "width": 334,
+            "height": 160.859375,
+            "scrollWidth": 323,
+            "clientWidth": 323,
+            "font": "",
+            "fontSize": "24px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgb(255, 217, 64)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "2צוות בדיקה אלמוג9,876,542 נקודות",
+            "x": 28,
+            "y": 379.109375,
+            "width": 334,
+            "height": 98.484375,
+            "scrollWidth": 323,
+            "clientWidth": 323,
+            "font": "",
+            "fontSize": "24px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgb(255, 245, 227)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "3צוות בדיקה צהוב8,765,432 נקודות",
+            "x": 28,
+            "y": 489.59375,
+            "width": 334,
+            "height": 98.484375,
+            "scrollWidth": 323,
+            "clientWidth": 323,
+            "font": "",
+            "fontSize": "24px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgb(255, 245, 227)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "4צוות בדיקה סגול12,600 נקודות",
+            "x": 28,
+            "y": 600.078125,
+            "width": 334,
+            "height": 98.484375,
+            "scrollWidth": 323,
+            "clientWidth": 323,
+            "font": "",
+            "fontSize": "24px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgb(255, 245, 227)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "5צוות בדיקה ירוק9,800 נקודות",
+            "x": 28,
+            "y": 710.5625,
+            "width": 334,
+            "height": 98.484375,
+            "scrollWidth": 323,
+            "clientWidth": 323,
+            "font": "",
+            "fontSize": "24px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgb(255, 245, 227)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-leaderboard",
+          "epoch": 1,
+          "sequence": 3,
+          "role": "manager",
+          "phase": "leaderboard",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסיבת צוות",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": {
+          "input": "actual Playwright mouse wheel over native list",
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 617,
+            "clientHeight": 549,
+            "overflow": "auto"
+          },
+          "after": {
+            "scrollTop": 68,
+            "scrollHeight": 617,
+            "clientHeight": 549,
+            "list": {
+              "top": 202.25,
+              "bottom": 750.84375
+            },
+            "last": {
+              "text": "5צוות בדיקה ירוק9,800 נקודות",
+              "top": 642.5625,
+              "bottom": 741.046875
+            }
+          },
+          "file": "staff-party-he-phone-leaderboard-inner-list-scrolled.png"
+        }
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "question",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768,
+      "screenshots": [
+        "time-travellers-en-desktop-question.png",
+        "time-travellers-en-desktop-question-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "ltr",
+          "lang": "en",
+          "phase": "voting",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "question"
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "height": 824,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nTime Travellers\nQuestion 12 / 34\nRound 2\n25\nTime\nQA — Which answer matches the clue?\n1\nQA — First answer\n2\nQA — Second answer\n3\nQA — Third answer\n4\nQA — Fourth answer\n\nChoose your answer on your phone",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "tt-question-title",
+            "text": "QA — Which answer matches the clue?",
+            "x": 134.390625,
+            "y": 262.21875,
+            "width": 1096.21875,
+            "height": 68.78125,
+            "scrollWidth": 1096,
+            "clientWidth": 1096,
+            "font": "",
+            "fontSize": "49.14px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-question-foot",
+            "text": "Choose your answer on your phone",
+            "x": 134.390625,
+            "y": 696.84375,
+            "width": 1096.21875,
+            "height": 22.1875,
+            "scrollWidth": 1096,
+            "clientWidth": 1096,
+            "font": "",
+            "fontSize": "17.745px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 2,
+          "role": "manager",
+          "phase": "voting",
+          "locale": "en",
+          "reducedMotion": true,
+          "title": "Time Travellers",
+          "question": "QA — Which answer matches the clue?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "QA — First answer"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "QA — Second answer"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "QA — Third answer"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "QA — Fourth answer"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "QA Team Aqua",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "QA Team Coral",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "QA Team Yellow",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "QA Team Lavender",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "QA Team Emerald",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "Submit",
+            "waiting": "Waiting for the host",
+            "results": "Results"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": {
+          "unavailable": "Error: browserContext.newCDPSession: This frame does not have a separate CDP session, it is a part of the parent frame's session",
+          "fallback": "native pointer-scroll viewport captures"
+        },
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 56,
+          "after": {
+            "stage": {
+              "dir": "ltr",
+              "lang": "en",
+              "phase": "voting",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-time-travellers-scene": "question"
+            },
+            "viewport": {
+              "width": 1365,
+              "height": 768
+            },
+            "document": {
+              "width": 1365,
+              "height": 824,
+              "scrollY": 56
+            },
+            "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nTime Travellers\nQuestion 12 / 34\nRound 2\n25\nTime\nQA — Which answer matches the clue?\n1\nQA — First answer\n2\nQA — Second answer\n3\nQA — Third answer\n4\nQA — Fourth answer\n\nChoose your answer on your phone",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "tt-question-title",
+                "text": "QA — Which answer matches the clue?",
+                "x": 134.390625,
+                "y": 206.21875,
+                "width": 1096.21875,
+                "height": 68.78125,
+                "scrollWidth": 1096,
+                "clientWidth": 1096,
+                "font": "",
+                "fontSize": "49.14px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-question-foot",
+                "text": "Choose your answer on your phone",
+                "x": 134.390625,
+                "y": 640.84375,
+                "width": 1096.21875,
+                "height": 22.1875,
+                "scrollWidth": 1096,
+                "clientWidth": 1096,
+                "font": "",
+                "fontSize": "17.745px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "time-travellers-en-desktop-question-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "leaderboard",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768,
+      "screenshots": [
+        "time-travellers-en-desktop-leaderboard.png",
+        "time-travellers-en-desktop-leaderboard-inner-list-scrolled.png",
+        "time-travellers-en-desktop-leaderboard-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "ltr",
+          "lang": "en",
+          "phase": "leaderboard",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "leaderboard"
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "height": 797,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nTime Travellers\n\nTHE SCORES ARE IN\n\nLeaderboard\n1\nQA Team Aqua\n18,200 Points\n2\nQA Team Coral\n16,700 Points\n3\nQA Team Yellow\n14,900 Points\n4\nQA Team Lavender\n12,600 Points\n5\nQA Team Emerald\n9,800 Points",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "tt-eyebrow",
+            "text": "The scores are in",
+            "x": 163.796875,
+            "y": 135.921875,
+            "width": 1037.390625,
+            "height": 20.46875,
+            "scrollWidth": 1037,
+            "clientWidth": 1037,
+            "font": "",
+            "fontSize": "16.38px",
+            "color": "rgb(240, 195, 79)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "tt-section-title",
+            "text": "Leaderboard",
+            "x": 163.796875,
+            "y": 170.890625,
+            "width": 1037.390625,
+            "height": 62.625,
+            "scrollWidth": 1037,
+            "clientWidth": 1037,
+            "font": "",
+            "fontSize": "58px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "OL",
+            "classes": "tt-leaderboard",
+            "text": "1QA Team Aqua18,200 Points2QA Team Coral16,700 Points3QA Team Yellow14,900 Points4QA Team Lavender12,600 Points5QA Team Emerald9,800 Points",
+            "x": 163.796875,
+            "y": 259.609375,
+            "width": 1037.390625,
+            "height": 499.1875,
+            "scrollWidth": 1037,
+            "clientWidth": 1037,
+            "font": "",
+            "fontSize": "20.475px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "1QA Team Aqua18,200 Points",
+            "x": 169.796875,
+            "y": 263.609375,
+            "width": 1025.390625,
+            "height": 101.375,
+            "scrollWidth": 1023,
+            "clientWidth": 1023,
+            "font": "",
+            "fontSize": "30.03px",
+            "color": "rgb(48, 42, 39)",
+            "background": "rgb(240, 195, 79)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "2QA Team Coral16,700 Points",
+            "x": 169.796875,
+            "y": 374.984375,
+            "width": 1025.390625,
+            "height": 90.609375,
+            "scrollWidth": 1023,
+            "clientWidth": 1023,
+            "font": "",
+            "fontSize": "30.03px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.143137 0.32549 0.327451)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "3QA Team Yellow14,900 Points",
+            "x": 169.796875,
+            "y": 475.59375,
+            "width": 1025.390625,
+            "height": 90.609375,
+            "scrollWidth": 1023,
+            "clientWidth": 1023,
+            "font": "",
+            "fontSize": "30.03px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.143137 0.32549 0.327451)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "4QA Team Lavender12,600 Points",
+            "x": 169.796875,
+            "y": 576.203125,
+            "width": 1025.390625,
+            "height": 90.609375,
+            "scrollWidth": 1023,
+            "clientWidth": 1023,
+            "font": "",
+            "fontSize": "30.03px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.143137 0.32549 0.327451)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "5QA Team Emerald9,800 Points",
+            "x": 169.796875,
+            "y": 676.8125,
+            "width": 1025.390625,
+            "height": 90.609375,
+            "scrollWidth": 1023,
+            "clientWidth": 1023,
+            "font": "",
+            "fontSize": "30.03px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.143137 0.32549 0.327451)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-leaderboard",
+          "epoch": 1,
+          "sequence": 3,
+          "role": "manager",
+          "phase": "leaderboard",
+          "locale": "en",
+          "reducedMotion": true,
+          "title": "Time Travellers",
+          "question": "QA — Which answer matches the clue?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "QA — First answer"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "QA — Second answer"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "QA — Third answer"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "QA — Fourth answer"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "QA Team Aqua",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "QA Team Coral",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "QA Team Yellow",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "QA Team Lavender",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "QA Team Emerald",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "Submit",
+            "waiting": "Waiting for the host",
+            "results": "Results"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": {
+          "unavailable": "Error: browserContext.newCDPSession: This frame does not have a separate CDP session, it is a part of the parent frame's session",
+          "fallback": "native pointer-scroll viewport captures"
+        },
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 29,
+          "after": {
+            "stage": {
+              "dir": "ltr",
+              "lang": "en",
+              "phase": "leaderboard",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-time-travellers-scene": "leaderboard"
+            },
+            "viewport": {
+              "width": 1365,
+              "height": 768
+            },
+            "document": {
+              "width": 1365,
+              "height": 797,
+              "scrollY": 29
+            },
+            "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nTime Travellers\n\nTHE SCORES ARE IN\n\nLeaderboard\n1\nQA Team Aqua\n18,200 Points\n2\nQA Team Coral\n16,700 Points\n3\nQA Team Yellow\n14,900 Points\n4\nQA Team Lavender\n12,600 Points\n5\nQA Team Emerald\n9,800 Points",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "P",
+                "classes": "tt-eyebrow",
+                "text": "The scores are in",
+                "x": 163.796875,
+                "y": 106.921875,
+                "width": 1037.390625,
+                "height": 20.46875,
+                "scrollWidth": 1037,
+                "clientWidth": 1037,
+                "font": "",
+                "fontSize": "16.38px",
+                "color": "rgb(240, 195, 79)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "H1",
+                "classes": "tt-section-title",
+                "text": "Leaderboard",
+                "x": 163.796875,
+                "y": 141.890625,
+                "width": 1037.390625,
+                "height": 62.625,
+                "scrollWidth": 1037,
+                "clientWidth": 1037,
+                "font": "",
+                "fontSize": "58px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "OL",
+                "classes": "tt-leaderboard",
+                "text": "1QA Team Aqua18,200 Points2QA Team Coral16,700 Points3QA Team Yellow14,900 Points4QA Team Lavender12,600 Points5QA Team Emerald9,800 Points",
+                "x": 163.796875,
+                "y": 230.609375,
+                "width": 1037.390625,
+                "height": 499.1875,
+                "scrollWidth": 1037,
+                "clientWidth": 1037,
+                "font": "",
+                "fontSize": "20.475px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "1QA Team Aqua18,200 Points",
+                "x": 169.796875,
+                "y": 216.609375,
+                "width": 1025.390625,
+                "height": 101.375,
+                "scrollWidth": 1023,
+                "clientWidth": 1023,
+                "font": "",
+                "fontSize": "30.03px",
+                "color": "rgb(48, 42, 39)",
+                "background": "rgb(240, 195, 79)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "2QA Team Coral16,700 Points",
+                "x": 169.796875,
+                "y": 327.984375,
+                "width": 1025.390625,
+                "height": 90.609375,
+                "scrollWidth": 1023,
+                "clientWidth": 1023,
+                "font": "",
+                "fontSize": "30.03px",
+                "color": "rgb(255, 249, 235)",
+                "background": "color(srgb 0.143137 0.32549 0.327451)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "3QA Team Yellow14,900 Points",
+                "x": 169.796875,
+                "y": 428.59375,
+                "width": 1025.390625,
+                "height": 90.609375,
+                "scrollWidth": 1023,
+                "clientWidth": 1023,
+                "font": "",
+                "fontSize": "30.03px",
+                "color": "rgb(255, 249, 235)",
+                "background": "color(srgb 0.143137 0.32549 0.327451)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "4QA Team Lavender12,600 Points",
+                "x": 169.796875,
+                "y": 529.203125,
+                "width": 1025.390625,
+                "height": 90.609375,
+                "scrollWidth": 1023,
+                "clientWidth": 1023,
+                "font": "",
+                "fontSize": "30.03px",
+                "color": "rgb(255, 249, 235)",
+                "background": "color(srgb 0.143137 0.32549 0.327451)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "5QA Team Emerald9,800 Points",
+                "x": 169.796875,
+                "y": 629.8125,
+                "width": 1025.390625,
+                "height": 90.609375,
+                "scrollWidth": 1023,
+                "clientWidth": 1023,
+                "font": "",
+                "fontSize": "30.03px",
+                "color": "rgb(255, 249, 235)",
+                "background": "color(srgb 0.143137 0.32549 0.327451)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "time-travellers-en-desktop-leaderboard-document-scrolled.png"
+        },
+        "internal": {
+          "input": "actual Playwright mouse wheel over native list",
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 518,
+            "clientHeight": 499,
+            "overflow": "auto"
+          },
+          "after": {
+            "scrollTop": 18,
+            "scrollHeight": 518,
+            "clientHeight": 499,
+            "list": {
+              "top": 259.609375,
+              "bottom": 758.796875
+            },
+            "last": {
+              "text": "5QA Team Emerald9,800 Points",
+              "top": 658.8125,
+              "bottom": 749.421875
+            }
+          },
+          "file": "time-travellers-en-desktop-leaderboard-inner-list-scrolled.png"
+        }
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "results",
+      "locale": "he",
+      "size": "ipad",
+      "width": 1024,
+      "height": 768,
+      "stress": true,
+      "screenshots": [
+        "time-travellers-he-ipad-results.png",
+        "time-travellers-he-ipad-results-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "results"
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "height": 867,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "tt-question-title",
+            "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+            "x": 101.3125,
+            "y": 223.140625,
+            "width": 821.375,
+            "height": 124.921875,
+            "scrollWidth": 821,
+            "clientWidth": 821,
+            "font": "",
+            "fontSize": "36.864px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-question-foot",
+            "text": "20 משיבים · ההצבעה נסגרה",
+            "x": 101.3125,
+            "y": 755.03125,
+            "width": 821.375,
+            "height": 16.640625,
+            "scrollWidth": 821,
+            "clientWidth": 821,
+            "font": "",
+            "fontSize": "13.312px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 4,
+          "role": "manager",
+          "phase": "results",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "נוסעים בזמן",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 99,
+          "after": {
+            "stage": {
+              "dir": "rtl",
+              "lang": "he",
+              "phase": "results",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-time-travellers-scene": "results"
+            },
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "document": {
+              "width": 1024,
+              "height": 867,
+              "scrollY": 99
+            },
+            "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "tt-question-title",
+                "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+                "x": 101.3125,
+                "y": 124.140625,
+                "width": 821.375,
+                "height": 124.921875,
+                "scrollWidth": 821,
+                "clientWidth": 821,
+                "font": "",
+                "fontSize": "36.864px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-question-foot",
+                "text": "20 משיבים · ההצבעה נסגרה",
+                "x": 101.3125,
+                "y": 656.03125,
+                "width": 821.375,
+                "height": 16.640625,
+                "scrollWidth": 821,
+                "clientWidth": 821,
+                "font": "",
+                "fontSize": "13.312px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "time-travellers-he-ipad-results-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "lobby",
+      "locale": "he",
+      "size": "ipad",
+      "width": 1024,
+      "height": 768,
+      "stress": true,
+      "screenshots": [
+        "time-travellers-he-ipad-lobby.png",
+        "time-travellers-he-ipad-lobby-inner-list-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "lobby",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "lobby"
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "height": 768,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nהצטרפות\n\nאתם מוזמנים\n\nנוסעים בזמן\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n5 מחובר\n\nב\nבדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים\n✓\nצ\nצוות בדיקה אלמוג\n✓\nצ\nצוות בדיקה צהוב\n✓\nצ\nצוות בדיקה סגול\n✓\nצ\nצוות בדיקה ירוק\n✓\n\nממתינים למנחה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "tt-eyebrow",
+            "text": "אתם מוזמנים",
+            "x": 541.703125,
+            "y": 160.140625,
+            "width": 413.703125,
+            "height": 17.921875,
+            "scrollWidth": 414,
+            "clientWidth": 414,
+            "font": "",
+            "fontSize": "14.336px",
+            "color": "rgb(240, 195, 79)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "tt-section-title",
+            "text": "נוסעים בזמן",
+            "x": 541.703125,
+            "y": 189.0625,
+            "width": 413.703125,
+            "height": 47.546875,
+            "scrollWidth": 414,
+            "clientWidth": 414,
+            "font": "",
+            "fontSize": "44.032px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-join-label",
+            "text": "קוד המשחק",
+            "x": 541.703125,
+            "y": 256.421875,
+            "width": 413.703125,
+            "height": 15.984375,
+            "scrollWidth": 414,
+            "clientWidth": 414,
+            "font": "",
+            "fontSize": "12.8px",
+            "color": "rgb(245, 232, 208)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-eyebrow",
+            "text": "השחקנים מצטרפים",
+            "x": 93.140625,
+            "y": 184.6875,
+            "width": 364.625,
+            "height": 17.921875,
+            "scrollWidth": 365,
+            "clientWidth": 365,
+            "font": "",
+            "fontSize": "14.336px",
+            "color": "rgb(240, 195, 79)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-player-count",
+            "text": "5 מחובר",
+            "x": 93.140625,
+            "y": 210.890625,
+            "width": 364.625,
+            "height": 38,
+            "scrollWidth": 365,
+            "clientWidth": 365,
+            "font": "",
+            "fontSize": "18.432px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "בבדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים✓",
+            "x": 93.140625,
+            "y": 260.859375,
+            "width": 359.625,
+            "height": 62.96875,
+            "scrollWidth": 358,
+            "clientWidth": 358,
+            "font": "",
+            "fontSize": "16.384px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה אלמוג✓",
+            "x": 93.140625,
+            "y": 332.828125,
+            "width": 359.625,
+            "height": 57,
+            "scrollWidth": 358,
+            "clientWidth": 358,
+            "font": "",
+            "fontSize": "16.384px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה צהוב✓",
+            "x": 93.140625,
+            "y": 398.828125,
+            "width": 359.625,
+            "height": 57,
+            "scrollWidth": 358,
+            "clientWidth": 358,
+            "font": "",
+            "fontSize": "16.384px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה סגול✓",
+            "x": 93.140625,
+            "y": 464.828125,
+            "width": 359.625,
+            "height": 57,
+            "scrollWidth": 358,
+            "clientWidth": 358,
+            "font": "",
+            "fontSize": "16.384px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה ירוק✓",
+            "x": 93.140625,
+            "y": 530.828125,
+            "width": 359.625,
+            "height": 57,
+            "scrollWidth": 358,
+            "clientWidth": 358,
+            "font": "",
+            "fontSize": "16.384px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-waiting",
+            "text": "ממתינים למנחה",
+            "x": 93.140625,
+            "y": 580.328125,
+            "width": 364.625,
+            "height": 15.34375,
+            "scrollWidth": 365,
+            "clientWidth": 365,
+            "font": "",
+            "fontSize": "12.288px",
+            "color": "rgb(201, 204, 221)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-lobby",
+          "epoch": 1,
+          "sequence": 5,
+          "role": "manager",
+          "phase": "lobby",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "נוסעים בזמן",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "lobby": {
+            "joinMode": "both",
+            "joinPrimary": "web",
+            "showPin": true,
+            "showQr": true,
+            "playerDisplay": "connected",
+            "animateConnections": false
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "joinCode": "123456",
+          "joinUrl": "https://tadazz.com/game",
+          "joinPhoneNumber": "+972-3-555-0100",
+          "roster": [
+            {
+              "id": "qa-player-0",
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "connected": true
+            },
+            {
+              "id": "qa-player-1",
+              "label": "צוות בדיקה אלמוג",
+              "connected": true
+            },
+            {
+              "id": "qa-player-2",
+              "label": "צוות בדיקה צהוב",
+              "connected": true
+            },
+            {
+              "id": "qa-player-3",
+              "label": "צוות בדיקה סגול",
+              "connected": true
+            },
+            {
+              "id": "qa-player-4",
+              "label": "צוות בדיקה ירוק",
+              "connected": true
+            }
+          ],
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 5
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": {
+          "input": "actual Playwright mouse wheel over native list",
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 331,
+            "clientHeight": 307,
+            "overflow": "auto"
+          },
+          "after": {
+            "scrollTop": 24,
+            "scrollHeight": 331,
+            "clientHeight": 307,
+            "list": {
+              "top": 260.859375,
+              "bottom": 568.046875
+            },
+            "last": {
+              "text": "צצוות בדיקה ירוק✓",
+              "top": 506.828125,
+              "bottom": 563.828125
+            }
+          },
+          "file": "time-travellers-he-ipad-lobby-inner-list-scrolled.png"
+        }
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "leaderboard",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "stress": true,
+      "screenshots": [
+        "time-travellers-he-phone-leaderboard.png",
+        "time-travellers-he-phone-leaderboard-inner-list-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "leaderboard",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "leaderboard"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 844,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\n\nהניקוד הגיע\n\nטבלת המובילים\n1\nבדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים\n9,876,543 נקודות\n2\nצוות בדיקה אלמוג\n9,876,542 נקודות\n3\nצוות בדיקה צהוב\n8,765,432 נקודות\n4\nצוות בדיקה סגול\n12,600 נקודות\n5\nצוות בדיקה ירוק\n9,800 נקודות",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "tt-eyebrow",
+            "text": "הניקוד הגיע",
+            "x": 22,
+            "y": 145.125,
+            "width": 346,
+            "height": 15,
+            "scrollWidth": 346,
+            "clientWidth": 346,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(240, 195, 79)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "tt-section-title",
+            "text": "טבלת המובילים",
+            "x": 22,
+            "y": 167.125,
+            "width": 346,
+            "height": 30.234375,
+            "scrollWidth": 346,
+            "clientWidth": 346,
+            "font": "",
+            "fontSize": "28px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "OL",
+            "classes": "tt-leaderboard",
+            "text": "1בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים9,876,543 נקודות2צוות בדיקה אלמוג9,876,542 נקודות3צוות בדיקה צהוב8,765,432 נקודות4צוות בדיקה סגול12,600 נקודות5צוות בדיקה ירוק9,8",
+            "x": 22,
+            "y": 209.953125,
+            "width": 346,
+            "height": 565.46875,
+            "scrollWidth": 346,
+            "clientWidth": 346,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "1בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים9,876,543 נקודות",
+            "x": 28,
+            "y": 213.953125,
+            "width": 334,
+            "height": 146.75,
+            "scrollWidth": 332,
+            "clientWidth": 332,
+            "font": "",
+            "fontSize": "23px",
+            "color": "rgb(48, 42, 39)",
+            "background": "rgb(240, 195, 79)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "2צוות בדיקה אלמוג9,876,542 נקודות",
+            "x": 28,
+            "y": 370.703125,
+            "width": 334,
+            "height": 99.578125,
+            "scrollWidth": 332,
+            "clientWidth": 332,
+            "font": "",
+            "fontSize": "23px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.143137 0.32549 0.327451)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "3צוות בדיקה צהוב8,765,432 נקודות",
+            "x": 28,
+            "y": 480.28125,
+            "width": 334,
+            "height": 99.578125,
+            "scrollWidth": 332,
+            "clientWidth": 332,
+            "font": "",
+            "fontSize": "23px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.143137 0.32549 0.327451)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "4צוות בדיקה סגול12,600 נקודות",
+            "x": 28,
+            "y": 589.859375,
+            "width": 334,
+            "height": 99.578125,
+            "scrollWidth": 332,
+            "clientWidth": 332,
+            "font": "",
+            "fontSize": "23px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.143137 0.32549 0.327451)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "5צוות בדיקה ירוק9,800 נקודות",
+            "x": 28,
+            "y": 699.4375,
+            "width": 334,
+            "height": 99.578125,
+            "scrollWidth": 332,
+            "clientWidth": 332,
+            "font": "",
+            "fontSize": "23px",
+            "color": "rgb(255, 249, 235)",
+            "background": "color(srgb 0.143137 0.32549 0.327451)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-leaderboard",
+          "epoch": 1,
+          "sequence": 6,
+          "role": "manager",
+          "phase": "leaderboard",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "נוסעים בזמן",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 5
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 6
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": {
+          "input": "actual Playwright mouse wheel over native list",
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 599,
+            "clientHeight": 565,
+            "overflow": "auto"
+          },
+          "after": {
+            "scrollTop": 34,
+            "scrollHeight": 599,
+            "clientHeight": 565,
+            "list": {
+              "top": 209.953125,
+              "bottom": 775.421875
+            },
+            "last": {
+              "text": "5צוות בדיקה ירוק9,800 נקודות",
+              "top": 665.4375,
+              "bottom": 765.015625
+            }
+          },
+          "file": "time-travellers-he-phone-leaderboard-inner-list-scrolled.png"
+        }
+      }
+    }
+  ],
+  "motions": [],
+  "requests": [
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/?theme=number-quest-original&runtime=http%3A%2F%2F127.0.0.1%3A46245%2Fnumber-quest-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/host.js"
+    },
+    {
+      "origin": "native-runtime",
+      "method": "GET",
+      "path": "/number-quest-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/?theme=staff-party-original&runtime=http%3A%2F%2F127.0.0.1%3A46245%2Fstaff-party-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/host.js"
+    },
+    {
+      "origin": "native-runtime",
+      "method": "GET",
+      "path": "/staff-party-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/?theme=time-travellers-original&runtime=http%3A%2F%2F127.0.0.1%3A46245%2Ftime-travellers-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/host.js"
+    },
+    {
+      "origin": "native-runtime",
+      "method": "GET",
+      "path": "/time-travellers-original"
+    }
+  ],
+  "blocked": [],
+  "errors": [],
+  "findings": [],
+  "cspReceipts": [
+    {
+      "theme": "number-quest-original",
+      "policy": "default-src 'none'; script-src 'sha256-wEya9ea7RN/ydnJk4TIEVgWXMVczR5vUZVfqBLH8lvM='; style-src 'sha256-/zPZs64l9ApUKIotsfz1CQ/fMrkm7L2xu+lnRGSq05Q=' 'nonce-R5YUz508DQ1RCOBNXw7WQkGw'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:45430; sandbox allow-scripts",
+      "htmlSha256": "e1044437c31accaa6e8f0c5d4b5287f7858f5083fdf653cc664a3d1d38d85871",
+      "exactRetainedJs": true,
+      "exactRetainedCss": true
+    },
+    {
+      "theme": "staff-party-original",
+      "policy": "default-src 'none'; script-src 'sha256-Os2E2UXFDFpaDqbSqsBqbvIW6woPMVZw5L/f/cMWRKY='; style-src 'sha256-txWwyNOWG5P9oX7L1fLhCTXh+FqYNw4mMdUQO5mrZqg=' 'nonce-yPDJmNMG_SPGfoM9bdj_cusK'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:45430; sandbox allow-scripts",
+      "htmlSha256": "5b6b516b537a9b04a68cc72c3736a8f1dd3184010ea5fe1d934871b2acb16cf8",
+      "exactRetainedJs": true,
+      "exactRetainedCss": true
+    },
+    {
+      "theme": "time-travellers-original",
+      "policy": "default-src 'none'; script-src 'sha256-qc57hTFYZ6pL3Xl4l4/bUTBnWBVmGxQzsFnFef6kNn4='; style-src 'sha256-wbQg4RAya2f6Ki8WxeTyyUTQxQMyy8Wyc9Vc5A1Ra2Y=' 'nonce-ztBHgajnrH0PIuUi_MYa9JLW'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:45430; sandbox allow-scripts",
+      "htmlSha256": "95f02da664c0685308de2ed755c0b6890527aa7691d78a7805c08d1d85e33658",
+      "exactRetainedJs": true,
+      "exactRetainedCss": true
+    }
+  ],
+  "limits": "Local source runtime acceptance only; no private install/select/save/reopen or production acceptance"
+}

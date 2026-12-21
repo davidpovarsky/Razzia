@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "kind": "NATIVE_FIXTURE_DRIVER_ACTUAL_FORMATTER_LINEAGE",
+  "status": "ACTUAL_FORMATTED_SOURCE_ACCEPTED_APPLICATION_NOT_QUALIFIED",
+  "preparedAtUtc": "2026-12-12T06:19:18.294053+00:00",
+  "sourceBase": "acde8dd4da4b6c33526dc0b74c885df20209bf69",
+  "sourceTree": "a61050543223d349e842d416d6dc15fe60efce4b",
+  "compositionParent": "acde8dd4da4b6c33526dc0b74c885df20209bf69",
+  "repositoryPath": "extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c19-design10-original-formatted.provenance.json",
+  "writePolicy": "ADD_ONLY_FAIL_IF_DESTINATION_EXISTS",
+  "publicationState": "PROPOSED_C20_ADDITIVE_RECORD_NOT_COMMITTED",
+  "actualSourceAcceptance": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design10-original-formatter-45bfb9f5/root-actual-source-review-v1/ROOT_DESIGN10_ACTUAL_POSTIMAGE_ACCEPTANCE_v1.json",
+    "bytes": 9095,
+    "sha256": "fd8e67efd8f624fc5e5846638257f3830990d3308ac6020f48d27243057da217"
+  },
+  "priorImmutableProposal": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design10-original-formatter-45bfb9f5/actual-lineage-source-proposal-v1/PROPOSED_ACTUAL_DESIGN10_FIXTURE_DRIVER_LINEAGE_v1.json",
+    "bytes": 4760,
+    "sha256": "81f023eb485b1858050409fc696f57f3e56fd7e3646363c4a294d241d74c8be4"
+  },
+  "priorImmutableCandidate": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design10-original-formatter-45bfb9f5/actual-lineage-source-proposal-v1/candidate/extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c19-design10-original-formatted.provenance.json",
+    "bytes": 16942,
+    "sha256": "3f6a9bec664e1f246b5189b8fd9fbdb055a317b0cf29486c326e7bf790726226"
+  },
+  "additiveRootAcceptanceCompanion": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design10-original-formatter-45bfb9f5/actual-lineage-source-proposal-v1/ROOT_ACTUAL_POSTIMAGE_ACCEPTANCE_COMPANION_v1.json",
+    "bytes": 3606,
+    "sha256": "19c6094b53a45f36287e08b45f7bc22a3da17d624b869c424b299dcf9bd190f6"
+  },
+  "immediateRawSuccessor": {
+    "repositoryPath": "extensions/qa/native-recovery-20261211/source-successors/fixture-c18-accepted-source-composition.provenance.json",
+    "record": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/c18-native-fixture-accepted-actual-base-composition-v1/candidate/extensions/qa/native-recovery-20261211/source-successors/fixture-c18-accepted-source-composition.provenance.json",
+      "bytes": 9809,
+      "sha256": "1ecc81c83746e07cc59feed6444f63d01ed0b5ecac3ba5a7c30436901d596582"
+    },
+    "recordStatus": "ACCEPTED_POLICY_SOURCE_COMPOSITION_UNFORMATTED_NOT_EXECUTED",
+    "rawFixture": {
+      "path": "extensions/qa/native-recovery-20261211/fixture.tsx",
+      "bytes": 20174,
+      "sha256": "07164f94bb7da5202f13ceab8fc60e76f0da7031bb6057941760fdc25bcc035b",
+      "gitBlob": "b09c40175ac54e8ce756e7b2e04c152c8c3c6eb8",
+      "changedByThisSuccessor": true,
+      "formattedAfterThisComposition": false
+    },
+    "recordPreservedByteForByte": true,
+    "sourceAuthority": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design10-original-formatter-45bfb9f5/root-source-review-v1/ROOT_DESIGN10_SOURCE_CONTROLLER_AND_INERT_STAGING_ACCEPTANCE_v1.json",
+      "bytes": 17806,
+      "sha256": "fa382289273fe3ae57734c5eb41e78ef9aca5eebc8d59ee61bf1503479f7cf99"
+    }
+  },
+  "priorActualFormattedPair": {
+    "repositoryPath": "extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c17-original-formatted.provenance.json",
+    "record": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-root-source-handoff-45bfb9f5/maintained9-native88-http1-v1/maintained9/postimages/extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c17-original-formatted.provenance.json",
+      "bytes": 3395,
+      "sha256": "29c43183b73912dc5084184e532350996238b49c341f89bffc9aa0a323fbceaa"
+    },
+    "fixture": {
+      "bytes": 17586,
+      "sha256": "00e2d13c0f9caabc38e6462c47f68c4472bea0e605238f8c2878c6a9d2dd6238",
+      "gitBlob": "1b96cf09721d390ffd289007b700a0843f8d7948"
+    },
+    "qualificationScope": "Historical acceptance remains restricted to that original source pair."
+  },
+  "selectedPair": {
+    "driver": {
+      "repositoryPath": "extensions/qa/native-recovery-20261211/native-check.mjs",
+      "bytes": 30234,
+      "sha256": "12af3e14e935794a73501a7cfc09fc542d57a47d2be8260cbecf2693cd776a56",
+      "gitBlob": "1327117eba1ebb898f347521bbfe79bb59a24d66",
+      "changedFromSourceBase": false,
+      "inDesign10FormatterScope": false
+    },
+    "fixture": {
+      "repositoryPath": "extensions/qa/native-recovery-20261211/fixture.tsx",
+      "bytes": 20112,
+      "sha256": "8d4427adc7b1ebfffbdf37a20664f2ce1976a1c2bfee82b87eed2617f178cac4",
+      "gitBlob": "1867c3e904b21ad210e4e1b12cacbd8ce97671cc",
+      "rawInputBytes": 20174,
+      "rawInputSha256": "07164f94bb7da5202f13ceab8fc60e76f0da7031bb6057941760fdc25bcc035b",
+      "formatterChange": "Two expression line wraps; error text, guard order, mapping callback and arithmetic preserved."
+    }
+  },
+  "originalFormatter": {
+    "job": "job_83086d70dfc5",
+    "unit": "tadazz-eng-design10-aws-c19-45bfb9f5-01.service",
+    "invocationId": "3b04318104514a508495195b0dc875bc",
+    "scopeCount": 10,
+    "inputMap": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design10-original-formatter-45bfb9f5/source-preparation-v1/DESIGN10_RAW_SOURCE_AND_CURRENT_C19_CONTEXT_INPUT_MAP_v1.json",
+      "bytes": 62340,
+      "sha256": "ccf91021ae7ad089bc47beac867742514b38d0ccdf73702c7240548ca6c30331"
+    },
+    "plan": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design10-original-formatter-45bfb9f5/source-preparation-v1/controller/PLAN.json",
+      "bytes": 63618,
+      "sha256": "fd1f6acb39e2c0b17523f89555824510718d744542958fd8d2ae2bc872121069"
+    },
+    "runtimePacket": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design10-original-formatter-45bfb9f5/source-preparation-v1/controller/PACKET.json",
+      "bytes": 4213,
+      "sha256": "8670d3473d6c0beae82d5cb7d11d1d5ffeb190ac2a22809aae20737ee7ed46b4"
+    },
+    "result": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design10-original-formatter-45bfb9f5/actual-result-v1/target-receipts/RESULT.json",
+      "bytes": 19867,
+      "sha256": "113bd9984dbdf498d39dcd6123528421f7188a283f58b4be9d37210b97a094d3"
+    },
+    "physicalClosure": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design10-original-formatter-45bfb9f5/actual-result-v1/target-receipts/CLOSURE.json",
+      "bytes": 10999,
+      "sha256": "0f8e1ec17370d49696d02150267b3006154b27b3e1b53d89bb31908ada378474"
+    },
+    "actualMap": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design10-original-formatter-45bfb9f5/actual-result-v1/ACTUAL_DESIGN10_FORMATTED_POSTIMAGE_MAP_v1.json",
+      "bytes": 21817,
+      "sha256": "bbf5f982e9d8e0873410ba95e6425c535ec320de5d65844c23d564ea592815cc"
+    },
+    "commands": [
+      {
+        "name": "formatter-debug-check",
+        "returncode": 0,
+        "naturalExit": true,
+        "boundSeconds": 20
+      },
+      {
+        "name": "formatter-write",
+        "returncode": 0,
+        "naturalExit": true,
+        "boundSeconds": 20
+      },
+      {
+        "name": "formatter-check",
+        "returncode": 0,
+        "naturalExit": true,
+        "boundSeconds": 20
+      }
+    ]
+  },
+  "historicalLineagesPreserved": [
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/native-check-c16-maintained.provenance.json",
+      "sha256": "9faa292b74226e7ccca7bfe64948a03e3dce2a7170acccbdf756ad9f29f51152",
+      "modified": false
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-mechanical.provenance.json",
+      "sha256": "8c81aa61abafc9ec89c923d6a64b49bb44a0be761c94bb9c587a8b75c18b2452",
+      "modified": false
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-production-types.provenance.json",
+      "sha256": "e47244b4b44a00964e5d6f7437ac367f154ac8c1c528ceaa4531af6b914113ab",
+      "modified": false
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-local-load-types.provenance.json",
+      "sha256": "a63784223db8d7acb56645f1d379205dbd3cf4c74a468342f9849bef43e82ae0",
+      "modified": false
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/legacy-factory-2fa.provenance.json",
+      "sha256": "be90e5395df5c65746bff95ce37322794f29b965caed84f53c745d14d0845668",
+      "modified": false
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c17-original-formatted.provenance.json",
+      "sha256": "29c43183b73912dc5084184e532350996238b49c341f89bffc9aa0a323fbceaa",
+      "modified": false
+    }
+  ],
+  "sourcePolicyBoundary": "The immutable raw source record retains its explicit accepted observable differences and remaining held findings; formatting does not erase or expand those dispositions.",
+  "remainingSourceBoundaries": [
+    "Existing root-element non-null assertion/absence failure remains unchanged.",
+    "Both raw background resolver input fields remain unchanged; no normalization, parsing or widening is added."
+  ],
+  "qualification": {
+    "actualPostimageSourceAccepted": true,
+    "actualSourceAcceptanceSha256": "fd8e67efd8f624fc5e5846638257f3830990d3308ac6020f48d27243057da217",
+    "originalFormatter": "PASS_ACTUAL_THREE_COMMANDS",
+    "physicalClosure": "PASS_ACTUAL",
+    "applicationCasesExecutedByFormatter": 0,
+    "typedLint": "NOT_RUN_ON_THIS_PAIR",
+    "typecheck": "NOT_RUN_ON_THIS_PAIR",
+    "browser": "NOT_RUN_ON_THIS_PAIR",
+    "visualAcceptance": false
+  },
+  "preservation": "Original captured scripts, snapshots, historical provenance and raw successor records retain their original bytes and source-specific meaning."
+}

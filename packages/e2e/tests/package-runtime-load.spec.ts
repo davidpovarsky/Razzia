@@ -53,30 +53,44 @@ test("concurrent package displays keep authoritative pause, results and reconnec
   })
   const displays: Page[] = []
   const loadMs: number[] = []
-  const participant = await joinIdleRuntimePlayer(
-    browser,
-    installed.inviteCode,
-    { gameId: installed.gameId, layout: style },
-  )
-  await expect(page.getByTestId("host-connected-counter")).toHaveText("1 / 1")
+  const failures: unknown[] = []
+  let participant:
+    Awaited<ReturnType<typeof joinIdleRuntimePlayer>> | undefined = undefined
 
   try {
+    participant = await joinIdleRuntimePlayer(browser, installed.inviteCode, {
+      gameId: installed.gameId,
+      layout: style,
+    })
+    await expect(page.getByTestId("host-connected-counter")).toHaveText("1 / 1")
+
     // Four concurrent navigations avoid a startup burst that measures the test
     // harness rather than steady-state renderer/socket fanout. All clients remain open.
     for (let batch = 0; batch < target / 4; batch += 1) {
-      await Promise.all(
+      const batchFailures: unknown[] = []
+      await Promise.allSettled(
         Array.from({ length: 4 }, async () => {
-          const display = await viewers.newPage()
-          displays.push(display)
-          const started = Date.now()
-          await display.goto(`/display/${installed.gameId}`)
-          await expectRuntimeLobby(display, installed.inviteCode, {
-            kind: "sandbox",
-            layout: style,
-          })
-          loadMs.push(Date.now() - started)
+          try {
+            const display = await viewers.newPage()
+            displays.push(display)
+            const started = Date.now()
+            await display.goto(`/display/${installed.gameId}`)
+            await expectRuntimeLobby(display, installed.inviteCode, {
+              kind: "sandbox",
+              layout: style,
+            })
+            loadMs.push(Date.now() - started)
+          } catch (error) {
+            batchFailures.push(error)
+            throw error
+          }
         }),
       )
+
+      if (batchFailures.length > 0) {
+        failures.push(...batchFailures.slice(1))
+        throw batchFailures[0]
+      }
     }
     expect(displays).toHaveLength(target)
     expect(viewers.pages()).toHaveLength(target)
@@ -145,7 +159,7 @@ test("concurrent package displays keep authoritative pause, results and reconnec
     await Promise.all(
       displays.map(async (display) => {
         await expect(
-          display.frameLocator("iframe").locator(".answers strong"),
+          display.frameLocator("iframe").getByRole("meter"),
         ).toHaveText(["0%", "0%", "0%", "0%", "0%"])
         await expect(
           display.getByTestId("package-runtime-fallback"),
@@ -183,40 +197,66 @@ test("concurrent package displays keep authoritative pause, results and reconnec
       contentType: "application/json",
     })
   } catch (error) {
-    const states = await Promise.all(
-      [page, ...displays].map(async (surface) =>
-        surface
-          .evaluate(() => ({
-            visible: document.visibilityState,
-            focused: document.hasFocus(),
-            failure:
-              document
-                .querySelector("[data-runtime-error]")
-                ?.getAttribute("data-runtime-error") ?? null,
-            connection:
-              document
-                .querySelector("[data-runtime-connection]")
-                ?.getAttribute("data-runtime-connection") ?? null,
-            phase:
-              document
-                .querySelector("[data-testid=tadazz-show]")
-                ?.getAttribute("data-show-scene") ?? null,
-            frames: document.querySelectorAll(
-              "[data-testid=package-runtime-frame]",
-            ).length,
-          }))
-          .catch(() => ({ unreachable: true })),
-      ),
-    )
-    console.log("RUNTIME_LOAD_FAILURE", JSON.stringify(states))
-    await info.attach("runtime-load-failure", {
-      body: JSON.stringify(states),
-      contentType: "application/json",
-    })
-    throw error
+    failures.unshift(error)
+
+    try {
+      const states = await Promise.all(
+        [page, ...displays].map(async (surface) =>
+          surface
+            .evaluate(() => ({
+              visible: document.visibilityState,
+              focused: document.hasFocus(),
+              failure:
+                document
+                  .querySelector("[data-runtime-error]")
+                  ?.getAttribute("data-runtime-error") ?? null,
+              connection:
+                document
+                  .querySelector("[data-runtime-connection]")
+                  ?.getAttribute("data-runtime-connection") ?? null,
+              phase:
+                document
+                  .querySelector("[data-testid=tadazz-show]")
+                  ?.getAttribute("data-show-scene") ?? null,
+              frames: document.querySelectorAll(
+                "[data-testid=package-runtime-frame]",
+              ).length,
+            }))
+            .catch(() => ({ unreachable: true })),
+        ),
+      )
+      console.log("RUNTIME_LOAD_FAILURE", JSON.stringify(states))
+      await info.attach("runtime-load-failure", {
+        body: JSON.stringify(states),
+        contentType: "application/json",
+      })
+    } catch (diagnosticError) {
+      failures.push(diagnosticError)
+    }
   } finally {
-    await viewers.close()
-    await participant.close()
+    for (const owned of [viewers, participant]) {
+      if (owned === undefined) {
+        continue
+      }
+
+      try {
+        await owned.close()
+      } catch (closeError) {
+        failures.push(closeError)
+      }
+    }
+  }
+
+  if (failures.length === 1) {
+    throw failures[0]
+  }
+
+  if (failures.length > 1) {
+    throw new AggregateError(
+      failures,
+      "Runtime display failure and cleanup errors",
+      { cause: failures[0] },
+    )
   }
 })
 
@@ -252,14 +292,17 @@ test("bounded heavy TSX stays responsive and missing renderer heartbeat falls ba
     ignoreHTTPSErrors: true,
     viewport: { width: 800, height: 600 },
   })
-  const participant = await joinIdleRuntimePlayer(
-    browser,
-    installed.inviteCode,
-    { gameId: installed.gameId, layout: style },
-  )
-  await expect(page.getByTestId("host-connected-counter")).toHaveText("1 / 1")
+  const failures: unknown[] = []
+  let participant:
+    Awaited<ReturnType<typeof joinIdleRuntimePlayer>> | undefined = undefined
 
   try {
+    participant = await joinIdleRuntimePlayer(browser, installed.inviteCode, {
+      gameId: installed.gameId,
+      layout: style,
+    })
+    await expect(page.getByTestId("host-connected-counter")).toHaveText("1 / 1")
+
     const display = await context.newPage()
     await display.goto(`/display/${installed.gameId}`)
     await expectRuntimeLobby(display, installed.inviteCode, {
@@ -385,8 +428,31 @@ test("bounded heavy TSX stays responsive and missing renderer heartbeat falls ba
       ),
       contentType: "application/json",
     })
+  } catch (error) {
+    failures.push(error)
   } finally {
-    await context.close()
-    await participant.close()
+    for (const owned of [context, participant]) {
+      if (owned === undefined) {
+        continue
+      }
+
+      try {
+        await owned.close()
+      } catch (closeError) {
+        failures.push(closeError)
+      }
+    }
+  }
+
+  if (failures.length === 1) {
+    throw failures[0]
+  }
+
+  if (failures.length > 1) {
+    throw new AggregateError(
+      failures,
+      "Runtime watchdog failure and cleanup errors",
+      { cause: failures[0] },
+    )
   }
 })

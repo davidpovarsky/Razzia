@@ -18,17 +18,22 @@ const BADGE_SELECTOR =
 /** Only outer semantic answer cards participate, even if a skin nests markers. */
 export function sharedAnswerCards(root: Element): HTMLElement[] {
   const nodes = Array.from(root.querySelectorAll<HTMLElement>(CARD_SELECTOR))
+
   return nodes.filter(
     (node) => !nodes.some((other) => other !== node && other.contains(node)),
   )
 }
 
+interface AnswerEntranceFrameOptions {
+  width: number
+  height: number
+  badgeAnchor?: number
+}
+
 export function answerEntranceFrames(
   preset: SharedAnswerEntrancePreset,
   index: number,
-  width: number,
-  height: number,
-  badgeAnchor = 0.08,
+  { width, height, badgeAnchor = 0.08 }: AnswerEntranceFrameOptions,
 ): Keyframe[] {
   const directions = [
     [-0.43, -0.44, -22, 35],
@@ -39,7 +44,7 @@ export function answerEntranceFrames(
   ] as const
   const [x, y, rotation, tilt] = directions[index % directions.length]
   const side = index % 2 === 0 ? -1 : 1
-  const px = (v: number) => Math.round(v) + "px"
+  const px = (v: number) => `${Math.round(v)}px`
 
   if (preset === "cascade-drop") {
     return [
@@ -75,8 +80,10 @@ export function answerEntranceFrames(
       { offset: 1, opacity: 1, transform: "none" },
     ]
   }
+
   if (preset === "magnetic-flip") {
     const pivot = side === -1 ? "left center" : "right center"
+
     return [
       {
         offset: 0,
@@ -114,11 +121,13 @@ export function answerEntranceFrames(
       },
     ]
   }
+
   const anchor = Math.min(1, Math.max(0, badgeAnchor))
   // A clip opens around the existing number rather than resizing or recreating
   // any theme's background, outline or text. Negative margins retain shadows.
   const narrow = `inset(-32px ${(1 - anchor - 0.13) * 100}% -32px ${(anchor - 0.13) * 100}%)`
   const full = "inset(-32px -32px -32px -32px)"
+
   return [
     { offset: 0, opacity: 0, clipPath: narrow },
     { offset: 0.12, opacity: 1, clipPath: narrow },
@@ -138,6 +147,7 @@ function preserveSurface(target: Element, frames: Keyframe[]): Keyframe[] {
   const baseTransform = style.transform !== "none" ? style.transform : ""
   const baseFilter = style.filter !== "none" ? style.filter : ""
   const opacity = Number(style.opacity)
+
   return frames.map((frame) => ({
     ...frame,
     ...(typeof frame.opacity === "number" && Number.isFinite(opacity)
@@ -163,15 +173,20 @@ function preserveSurface(target: Element, frames: Keyframe[]): Keyframe[] {
   }))
 }
 
-/** A finite animation plan consumed by the existing WAAPI owners. No timers,
- * theme-specific DOM replacements or independent scene lifecycle. */
+// A finite animation plan consumed by the existing WAAPI owners. No timers,
+// theme-specific DOM replacements or independent scene lifecycle.
+interface AnswerEntrancePlanOptions {
+  stage: HTMLElement
+  baseDelay?: number
+}
+
 export function planAnswerEntrance(
   preset: SharedAnswerEntrancePreset,
   cards: readonly HTMLElement[],
-  stage: HTMLElement,
-  baseDelay = 0,
+  { stage, baseDelay = 0 }: AnswerEntrancePlanOptions,
 ): AnswerEntranceTrack[] {
   const spec = ANSWER_ENTRANCE_LIBRARY[preset]
+
   return cards.flatMap((card, index) => {
     const delay = baseDelay + index * spec.staggerMs
     const badge = card.querySelector<HTMLElement>(BADGE_SELECTOR)
@@ -185,8 +200,13 @@ export function planAnswerEntrance(
     const track = (
       target: Element,
       frames: Keyframe[],
-      duration: number,
-      offset = 0,
+      {
+        duration,
+        offset = 0,
+      }: {
+        duration: number
+        offset: number | undefined
+      },
     ): AnswerEntranceTrack => ({
       target,
       frames: preserveSurface(target, frames),
@@ -196,16 +216,15 @@ export function planAnswerEntrance(
     const tracks = [
       track(
         card,
-        answerEntranceFrames(
-          preset,
-          index,
-          stage.clientWidth || 1920,
-          stage.clientHeight || 1080,
-          anchor,
-        ),
-        spec.durationMs,
+        answerEntranceFrames(preset, index, {
+          width: stage.clientWidth || 1920,
+          height: stage.clientHeight || 1080,
+          badgeAnchor: anchor,
+        }),
+        { duration: spec.durationMs, offset: undefined },
       ),
     ]
+
     if (preset === "snap-build") {
       if (badge) {
         tracks.push(
@@ -224,10 +243,11 @@ export function planAnswerEntrance(
               { offset: 0.77, opacity: 1, transform: "scale(.94)" },
               { opacity: 1, transform: "none" },
             ],
-            530,
+            { duration: 530, offset: undefined },
           ),
         )
       }
+
       // Prefer the outer content group on Classic, otherwise the actual
       // existing title/image markers. Never animate the result labels.
       const figure = card.querySelector(".answer-figure")
@@ -236,11 +256,14 @@ export function planAnswerEntrance(
           ".answer-title, .photo-option-label, .answer-image, .tdz-answer-card__caption, .tdz-answer-card__photo",
         ),
       )
-      const contents = figure
-        ? [figure]
-        : marked.length
-          ? marked
-          : Array.from(card.querySelectorAll("p, img"))
+      let contents = marked
+
+      if (figure) {
+        contents = [figure]
+      } else if (!marked.length) {
+        contents = Array.from(card.querySelectorAll("p, img"))
+      }
+
       for (const content of contents) {
         tracks.push(
           track(
@@ -250,12 +273,12 @@ export function planAnswerEntrance(
               { offset: 0.75, opacity: 1, transform: "translateX(3px)" },
               { opacity: 1, transform: "none" },
             ],
-            480,
-            390,
+            { duration: 480, offset: 390 },
           ),
         )
       }
     }
+
     return tracks
   })
 }

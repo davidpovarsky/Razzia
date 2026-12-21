@@ -13,7 +13,12 @@ import {
   getToken,
   isExpired,
 } from "@razzia/web/lib/session"
-import { packageJson } from "./package-api"
+import {
+  packageContentDisplayName,
+  packageContentLabelSchema,
+  type PackageContentLabel,
+} from "@razzia/extensions/core"
+import { packageJson, withPackageContentLabels } from "./package-api"
 import { packageSaveText } from "./package-save-strings"
 
 interface SaveOutcome {
@@ -28,10 +33,7 @@ interface SaveInspection {
   sourceDigest: string
   buildDigest: string | null
   title: string
-  contents: Array<{
-    id: string
-    kind: "game" | "declarative-theme" | "sandboxed-react-theme"
-  }>
+  contents: PackageContentLabel[]
   reviewed: boolean
   canInstall: boolean
   expiresAt: string
@@ -161,7 +163,7 @@ function parseInspection(value: unknown, requestId: string): SaveInspection {
     (item): SaveInspection["contents"][number] => {
       if (
         !object(item) ||
-        !exactKeys(item, ["id", "kind"]) ||
+        !exactKeys(item, ["id", "kind", "displayName", "displayNames"]) ||
         typeof item.id !== "string" ||
         !contentId.test(item.id) ||
         (item.kind !== "game" &&
@@ -171,7 +173,13 @@ function parseInspection(value: unknown, requestId: string): SaveInspection {
         throw new Error("PACKAGE_SAVE_RESPONSE")
       }
 
-      return { id: item.id, kind: item.kind }
+      const parsed = packageContentLabelSchema.safeParse(item)
+
+      if (!parsed.success) {
+        throw new Error("PACKAGE_SAVE_RESPONSE")
+      }
+
+      return parsed.data
     },
   )
 
@@ -301,10 +309,13 @@ export function PackageSaveConsent({ requestId }: { requestId: string }) {
     // A session can change between render and effect setup. The independent
     // monitor handles that race without issuing a read for the previous session.
     if (sameSession(bound, requestId)) {
-      void packageJson<unknown>(`/save-consents/${requestId}`, {
-        signal: controller.signal,
-        referrerPolicy: "no-referrer",
-      })
+      void packageJson<unknown>(
+        withPackageContentLabels(`/save-consents/${requestId}`),
+        {
+          signal: controller.signal,
+          referrerPolicy: "no-referrer",
+        },
+      )
         .then((raw) => {
           if (controller.signal.aborted) {
             return
@@ -568,7 +579,7 @@ export function PackageSaveConsent({ requestId }: { requestId: string }) {
                   {inspection.contents.map((item) => (
                     <li key={item.id}>
                       {item.kind === "game" ? text.game : text.theme}:{" "}
-                      <bdi>{item.id}</bdi>
+                      <bdi>{packageContentDisplayName(item, locale)}</bdi>
                     </li>
                   ))}
                 </ul>

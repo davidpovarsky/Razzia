@@ -1,0 +1,71 @@
+name: Studio autosave committed render
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/tql-studio-autosave.yml"
+      - ".github/actions/setup/**"
+      - ".github/actions/seal-artifact/**"
+      - "scripts/qa/ci_studio_autosave.py"
+      - "scripts/qa/ci_native_auth.py"
+      - "scripts/qa/quality_native_auth_ci.py"
+      - "scripts/qa/seal_artifact.py"
+      - "extensions/qa/studio-autosave-committed-render/**"
+      - "extensions/src/core/**"
+      - "extensions/src/editor/**"
+      - "extensions/package.json"
+      - "extensions/tsconfig.json"
+      - "extensions/qa/tsconfig.json"
+      - "packages/web/**"
+      - "packages/common/**"
+      - "packages/socket/**"
+      - "packages/e2e/package.json"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "tsconfig.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  studio-autosave:
+    name: Studio autosave / candidate and exact C21 control
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout the exact candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Setup original dependencies
+        uses: ./.github/actions/setup
+        with:
+          node-version: "26"
+      - name: Install the actual Chromium browser
+        run: pnpm --dir packages/e2e exec playwright install --with-deps chromium
+      - name: Run the dedicated candidate and exact old-hook control
+        env:
+          TQL_STUDIO_AUTOSAVE_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 scripts/qa/ci_studio_autosave.py --revision "$TQL_STUDIO_AUTOSAVE_REVISION"
+      - name: Verify the complete original evidence is within its bound
+        id: evidence
+        if: always()
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 scripts/qa/ci_studio_autosave.py --check-sealable
+      - name: Seal original candidate and old-hook evidence
+        if: always() && steps.evidence.outcome == 'success'
+        uses: ./.github/actions/seal-artifact
+        with:
+          name: studio-autosave-${{ github.event.pull_request.head.sha || github.sha }}
+          path: work/quality-lab/studio-autosave
+          if-no-files-found: error
+          retention-days: 14

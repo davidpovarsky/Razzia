@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/harness-catalogue-v1/native-check.mjs",
+    "/mnt/development/incoming/tadazz-shuffle-fix-20261211/source",
+    "/mnt/development/projects/tadazz-design-master-recovery-20261211-a98c060f",
+    "054bdf3f35281017ed473fb7888962f91040c704",
+    "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-06",
+    "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/harness-v1/fixture.tsx"
+  ],
+  "initialAvailableBytes": 7132307456,
+  "elapsedSeconds": 40.892,
+  "peakOwnedRssBytes": 905465856,
+  "budgetStop": null,
+  "returncode": 0,
+  "remainingOwnedPids": [],
+  "log": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-06.log",
+  "output": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-06"
+}

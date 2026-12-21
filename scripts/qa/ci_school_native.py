@@ -548,7 +548,7 @@ def continue_school(repository, candidate, output, dist):
     ):
         result = units.run(phase, argv, seconds, env={"TADAZZ_SCHOOL_NATIVE_RUN_ROOT": str(root),
                                                      "TADAZZ_SCHOOL_NATIVE_DIST": str(dist)}, unset=unset)
-        check.require(result["exit"] == 0, "School phase failed")
+        check.require_command_exit(result["exit"] == 0, phase, result["exit"])
         unchanged(repository, candidate, output, dist)
     check.require(check.file_record(repository / check.ORIGINAL_REPORT, repository) == check.load_json(output / "original-report.json", output),
                   "School changed original six-case report")
@@ -630,6 +630,7 @@ def main():
         code = 1
         record = {"phase": args.command, "status": "BLOCKED" if args.command == "continue" else "INCOMPLETE",
                   "at": now(), "errorType": type(error).__name__, "error": str(error), "candidate": args.candidate}
+        record.update(check.command_failure_outcome(error))
         if output.is_dir() and not output.is_symlink() and (output / "owner.json").is_file():
             path = output / (args.command + "-error-" + uuid.uuid4().hex + ".json")
             write_new(path, record)

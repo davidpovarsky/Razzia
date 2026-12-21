@@ -474,6 +474,7 @@ export const StudioSceneEditor = () => {
     timeline,
     scenes,
     registry,
+    activeThemeSelection,
     i18n.language,
   ])
 

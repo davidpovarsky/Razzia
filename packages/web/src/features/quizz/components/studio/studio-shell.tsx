@@ -21,6 +21,7 @@ import "./studio-next.css"
 import { StudioNextUiProvider, StudioNextReviewNotice } from "./studio-next-ui"
 import { StudioNextCatalogue } from "./studio-next-catalogue"
 import { StudioHelpProvider } from "./studio-help"
+import { StudioSupportNavigation } from "./studio-support-navigation"
 import { StudioPersistentWorkspace } from "./studio-persistent-workspace"
 
 const StudioContent = () => {
@@ -112,13 +113,17 @@ const StudioContent = () => {
     )
   }
 
+  const renderSelectedEditor = () => {
+    if (selectedTimelineItem?.kind === "question") {
+      return <QuestionEditor />
+    }
+
+    return selectedTimelineItem ? <StudioSceneEditor /> : null
+  }
+
   return (
     <StudioPersistentWorkspace>
-      {selectedTimelineItem?.kind === "question" ? (
-        <QuestionEditor />
-      ) : selectedTimelineItem ? (
-        <StudioSceneEditor />
-      ) : null}
+      {renderSelectedEditor()}
     </StudioPersistentWorkspace>
   )
 }
@@ -160,6 +165,7 @@ export const StudioShell = () => {
                   <StudioContent />
                 </div>
                 <StudioNextCatalogue />
+                <StudioSupportNavigation />
               </div>
             </StudioHelpProvider>
           </StudioNextUiProvider>

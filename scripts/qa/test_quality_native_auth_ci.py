@@ -64,7 +64,7 @@ class NativeAuthAdmission(unittest.TestCase):
             "files": [gate.file_record(p, self.dist) for p in sorted(self.dist.iterdir())],
         })
         self.write("unit-results.json", {
-            "success": True, "numTotalTests": 23, "numPassedTests": 23,
+            "success": True, "numTotalTests": 26, "numPassedTests": 26,
             "numFailedTests": 0, "numPendingTests": 0, "numTodoTests": 0,
             "testResults": [{
                 "name": str(self.repo / path), "status": "passed",
@@ -208,7 +208,7 @@ class NativeAuthAdmission(unittest.TestCase):
 
     def test_complete_synthetic_receipt_qualifies_only_the_declared_scope(self):
         result = self.qualify()
-        self.assertEqual((result["browserCases"], result["unitCases"]), (4, 23))
+        self.assertEqual((result["browserCases"], result["unitCases"]), (4, 26))
         self.assertFalse(result["productionAcceptance"])
         self.assertFalse(result["brandedAccountAcceptance"])
         self.assertFalse(result["original153Changed"])
@@ -420,9 +420,30 @@ class NativeAuthAdmission(unittest.TestCase):
         self.change("unit-results.json", rename)
         self.refuses()
 
-    def test_failed_unit_is_rejected_even_with_23_pass_count(self):
+    def test_failed_unit_is_rejected_even_with_26_pass_count(self):
         self.change("unit-results.json", lambda v:
                     v["testResults"][0]["assertionResults"][0].update(status="failed"))
+        self.refuses()
+
+    def test_missing_returning_session_case_is_rejected_with_green_totals(self):
+        def remove(value):
+            unit = next(x for x in value["testResults"] if x["name"].endswith("/session.test.ts"))
+            unit["assertionResults"].pop()
+        self.change("unit-results.json", remove)
+        self.refuses()
+
+    def test_duplicate_returning_session_case_cannot_replace_logout(self):
+        def duplicate(value):
+            unit = next(x for x in value["testResults"] if x["name"].endswith("/session.test.ts"))
+            unit["assertionResults"][-1]["fullName"] = unit["assertionResults"][-2]["fullName"]
+        self.change("unit-results.json", duplicate)
+        self.refuses()
+
+    def test_unknown_green_case_cannot_replace_returning_session(self):
+        def replace(value):
+            unit = next(x for x in value["testResults"] if x["name"].endswith("/session.test.ts"))
+            unit["assertionResults"][-1]["fullName"] = "unrelated green renewal case"
+        self.change("unit-results.json", replace)
         self.refuses()
 
     def test_wrong_account_mode_is_rejected(self):

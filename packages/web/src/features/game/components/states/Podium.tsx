@@ -114,7 +114,7 @@ const Podium = ({ data: { subject, top } }: Props) => {
         </div>
       )}
       <section className="relative mx-auto flex h-full min-h-0 w-full max-w-7xl flex-1 flex-col items-center justify-between overflow-hidden px-2">
-        <h2 className="anim-show line-clamp-2 text-center text-2xl font-bold text-white drop-shadow-lg sm:text-3xl md:text-4xl lg:text-5xl">
+        <h2 className="anim-show line-clamp-2 text-center text-2xl font-bold text-white sm:text-3xl md:text-4xl lg:text-5xl">
           {subject}
         </h2>
 
@@ -131,7 +131,7 @@ const Podium = ({ data: { subject, top } }: Props) => {
             >
               <p
                 className={clsx(
-                  "overflow-visible text-center text-2xl font-bold whitespace-nowrap text-white drop-shadow-lg md:text-4xl",
+                  "overflow-visible text-center text-2xl font-bold whitespace-nowrap text-white md:text-4xl",
                   {
                     "anim-balanced": apparition >= 4,
                   },
@@ -141,7 +141,7 @@ const Podium = ({ data: { subject, top } }: Props) => {
               </p>
               <div className="bg-primary flex h-full w-full flex-col items-center gap-4 rounded-t-xl pt-6 text-center shadow-2xl">
                 <Medal rank={2} />
-                <p className="text-3xl font-bold text-white drop-shadow-sm md:text-4xl">
+                <p className="text-primary-foreground text-3xl font-bold md:text-4xl">
                   {top[1].points}
                 </p>
               </div>
@@ -161,7 +161,7 @@ const Podium = ({ data: { subject, top } }: Props) => {
           >
             <p
               className={clsx(
-                "overflow-visible text-center text-2xl font-bold whitespace-nowrap text-white opacity-0 drop-shadow-lg md:text-4xl",
+                "overflow-visible text-center text-2xl font-bold whitespace-nowrap text-white opacity-0 md:text-4xl",
                 { "anim-balanced opacity-100": apparition >= 4 },
               )}
             >
@@ -169,7 +169,7 @@ const Podium = ({ data: { subject, top } }: Props) => {
             </p>
             <div className="bg-primary flex h-full w-full flex-col items-center gap-4 rounded-t-xl pt-6 text-center shadow-2xl">
               <Medal rank={1} />
-              <p className="text-3xl font-bold text-white drop-shadow-sm md:text-4xl">
+              <p className="text-primary-foreground text-3xl font-bold md:text-4xl">
                 {top[0].points}
               </p>
             </div>
@@ -186,7 +186,7 @@ const Podium = ({ data: { subject, top } }: Props) => {
             >
               <p
                 className={clsx(
-                  "overflow-visible text-center text-2xl font-bold whitespace-nowrap text-white drop-shadow-lg md:text-4xl",
+                  "overflow-visible text-center text-2xl font-bold whitespace-nowrap text-white md:text-4xl",
                   {
                     "anim-balanced": apparition >= 4,
                   },
@@ -197,7 +197,7 @@ const Podium = ({ data: { subject, top } }: Props) => {
               <div className="bg-primary flex h-full w-full flex-col items-center gap-4 rounded-t-xl pt-6 text-center shadow-2xl">
                 <Medal rank={3} />
 
-                <p className="text-3xl font-bold text-white drop-shadow-sm md:text-4xl">
+                <p className="text-primary-foreground text-3xl font-bold md:text-4xl">
                   {top[2].points}
                 </p>
               </div>

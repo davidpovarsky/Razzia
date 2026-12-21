@@ -117,8 +117,8 @@ export function useResponseReveal(
   const initialElapsedMs =
     resultPlaybackElapsed(extensionState, serverClockOffset) ?? 0
   const [elapsedMs, setElapsedMs] = useState(initialElapsedMs)
-  const [timelineState, setTimelineState] = useState(() => {
-    return calculateRevealState(
+  const [timelineState, setTimelineState] = useState(() =>
+    calculateRevealState(
       {
         timelineKey,
         targetPercentages,
@@ -127,8 +127,8 @@ export function useResponseReveal(
         isSurvey,
       },
       initialElapsedMs,
-    )
-  })
+    ),
+  )
 
   // Clear old answer bars, coloring, and animation state immediately on question or epoch changes
   if (prevQuestionKey !== currentQuestionKey) {
@@ -163,12 +163,14 @@ export function useResponseReveal(
         revealDistribution?.revealStartedAt ??
         (clientStartedAtRef.current || now)
 
-      const legacyElapsed =
-        revealDistribution?.revealStartedAt === undefined
-          ? Math.max(0, now - startedAt)
-          : serverClockOffset === undefined
-            ? 0
-            : Math.max(0, now + serverClockOffset - startedAt)
+      let legacyElapsed = 0
+
+      if (revealDistribution?.revealStartedAt === undefined) {
+        legacyElapsed = Math.max(0, now - startedAt)
+      } else if (serverClockOffset !== undefined) {
+        legacyElapsed = Math.max(0, now + serverClockOffset - startedAt)
+      }
+
       const elapsed =
         resultPlaybackElapsed(extensionState, serverClockOffset, now) ??
         legacyElapsed

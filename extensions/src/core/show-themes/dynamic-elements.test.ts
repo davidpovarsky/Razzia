@@ -68,7 +68,7 @@ describe("dynamic theme manifest and rendering contract", () => {
   })
   it("validates arbitrary data-only decorations and refuses invalid assets and placement", () => {
     const newId = "theme:new-decoration"
-    const asset = family.assets.find((asset) => asset.kind === "image")!
+    const asset = family.assets.find((entry) => entry.kind === "image")!
     const placement = {
       assetId: asset.id,
       slots: ["question"],

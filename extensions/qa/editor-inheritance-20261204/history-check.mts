@@ -3,11 +3,12 @@ import { readFile, writeFile, mkdir } from "node:fs/promises"
 import { resolve } from "node:path"
 import { execFileSync } from "node:child_process"
 import assert from "node:assert/strict"
+import { quizExtrasV2Schema } from "../../src/core/index.ts"
 
 const root = resolve(import.meta.dirname, "../../..")
 const out = resolve(root, ".presentation-themes-evidence/editor-qa/history")
 await mkdir(out, { recursive: true })
-const fixture = JSON.parse(
+const fixture: unknown = JSON.parse(
   await readFile(
     resolve(
       root,
@@ -16,12 +17,20 @@ const fixture = JSON.parse(
     "utf8",
   ),
 )
+assert(
+  typeof fixture === "object" &&
+    fixture !== null &&
+    "status" in fixture &&
+    "quizId" in fixture &&
+    typeof fixture.quizId === "string",
+)
 assert.equal(fixture.status, "passed")
+const { quizId } = fixture
 const bootstrap = await readFile(
   resolve(root, "scripts/qa/start-package-server.ts"),
   "utf8",
 )
-const password = bootstrap.match(/const password = "([^"]+)"/)?.[1]
+const password = /const password = "([^"]+)"/.exec(bootstrap)?.[1]
 assert(password)
 const browser = await chromium.launch({
   executablePath: "/opt/credit-monitor/browser/chrome",
@@ -45,30 +54,41 @@ page.on("console", (message) => {
     errors.push(message.text())
   }
 })
-let failure: string | undefined
+let failure: string | undefined = undefined
 
 try {
   const login = await page.request.post("/api/accounts/login", {
     data: { email: "package-author@example.invalid", password },
   })
   assert.equal(login.status(), 200)
-  const session = await login.json()
+  const session: unknown = await login.json()
+  assert(
+    typeof session === "object" &&
+      session !== null &&
+      "token" in session &&
+      typeof session.token === "string",
+  )
   await page.addInitScript((token) => {
     localStorage.setItem("token", token)
     localStorage.setItem("i18nextLng", "en")
   }, session.token)
-  const headers = { Authorization: "Bearer " + session.token }
+  const headers = { Authorization: `Bearer ${session.token}` }
   const extras = async () => {
     const response = await page.request.get(
-      "/api/extensions/quizzes/" + fixture.quizId,
+      `/api/extensions/quizzes/${quizId}`,
       { headers },
     )
     assert(response.ok())
 
-    return (await response.json()).extras
+    const body: unknown = await response.json()
+    assert(typeof body === "object" && body !== null && "extras" in body)
+    const parsedExtras = quizExtrasV2Schema.parse(body.extras)
+    assert.deepEqual(parsedExtras, body.extras)
+
+    return parsedExtras
   }
   const open = async () => {
-    await page.goto("/manager/quizz/" + fixture.quizId, {
+    await page.goto(`/manager/quizz/${quizId}`, {
       waitUntil: "domcontentloaded",
     })
     await page
@@ -88,8 +108,8 @@ try {
     ).toHaveAttribute("data-preview-theme", id, { timeout: 40000 })
   const history = async (action: "undo" | "redo") => {
     await page.getByTestId("studio-navigation-menu").click()
-    await expect(page.getByTestId("studio-" + action)).toBeEnabled()
-    await page.getByTestId("studio-" + action).click()
+    await expect(page.getByTestId(`studio-${action}`)).toBeEnabled()
+    await page.getByTestId(`studio-${action}`).click()
   }
   await open()
   await theme("family-mixup")
@@ -136,7 +156,7 @@ try {
     .poll(
       async () =>
         Object.values((await extras()).scenes).some(
-          (scene: any) =>
+          (scene) =>
             scene.kind === "transition" &&
             scene.durationMs === 9000 &&
             scene.title === "Inherited transition title",
@@ -146,10 +166,12 @@ try {
     .toBe(true)
   await open()
   const persisted = await extras()
+  assert(persisted.defaults.showTheme)
   assert.equal(persisted.defaults.showTheme.id, "family-mixup")
   const scene = Object.values(persisted.scenes).find(
-    (value: any) => value.kind === "transition",
-  ) as any
+    (value) => value.kind === "transition",
+  )
+  assert(scene)
   assert.equal(scene.durationMs, 9000)
   assert.equal(scene.title, "Inherited transition title")
   observations.push({ theme: persisted.defaults.showTheme, scene })
@@ -166,7 +188,9 @@ try {
   assert.deepEqual(errors, [])
 } catch (error) {
   failure = String((error as Error).stack ?? error)
-  await page.screenshot({ path: resolve(out, "failure.png") }).catch(() => {})
+  await page
+    .screenshot({ path: resolve(out, "failure.png") })
+    .catch(() => undefined)
   observations.push({
     dom: (await page.locator("body").innerText()).slice(0, 12000),
   })
@@ -181,7 +205,7 @@ const receipt = {
     cwd: root,
     encoding: "utf8",
   }).trim(),
-  quizId: fixture.quizId,
+  quizId,
   checks,
   errors,
   observations,

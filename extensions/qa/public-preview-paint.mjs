@@ -45,7 +45,8 @@ export function authoredPaintExpectation(id, card, theme) {
     id === "family-mixup" || (id === "classroom" && theme.version === "1.1.0")
   requireCondition(
     theme.version === "1.0.0" ||
-      (["family-mixup", "classroom"].includes(id) && theme.version === "1.1.0") ||
+      (["family-mixup", "classroom"].includes(id) &&
+        theme.version === "1.1.0") ||
       (Object.hasOwn(classicCoverRevisions, id) &&
         theme.version === classicCoverRevisions[id]),
     "Public theme revision has no reviewed native paint contract",

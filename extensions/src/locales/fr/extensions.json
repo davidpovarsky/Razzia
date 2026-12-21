@@ -509,7 +509,23 @@
       "mergeError": "Échec de l’importation. Le jeu reste inchangé.",
       "questionOnly": "Ce fichier contient un spectacle complet ou des scènes liées non prises en charge. Importez uniquement des questions ou utilisez l’importation complète.",
       "linked": "Cette question nécessite sa séquence originale d’observation, de révélation ou d’histoire.",
-      "personalise": "Personnalisation, photos approuvées ou réponses vérifiées requises."
+      "personalise": "Personnalisation, photos approuvées ou réponses vérifiées requises.",
+      "export": {
+        "button": "Télécharger le fichier Excel",
+        "scope": "Questions à télécharger",
+        "selected": "Questions sélectionnées",
+        "game": "Toutes les questions de ce jeu",
+        "description": "Contient le texte des questions, les réponses, les bonnes réponses, les temps de réponse et les types de questions.",
+        "summary": "Questions exportables : {{ready}} sur {{total}}",
+        "excluded": "Non incluses : {{count}}",
+        "media": "Ajoutez cette question depuis la bibliothèque pour conserver ses images et ses médias.",
+        "settings": "Ajoutez cette question depuis la bibliothèque pour conserver ses paramètres.",
+        "type": "Ajoutez cette question depuis la bibliothèque pour conserver son type.",
+        "invalid": "Cette question ne peut pas être incluse dans un fichier Excel simple.",
+        "download": "Télécharger les questions ({{count}})",
+        "error": "Impossible de télécharger les questions. Veuillez réessayer.",
+        "limit": "Vous pouvez télécharger jusqu’à {{count}} questions par fichier Excel."
+      }
     },
     "editing": {
       "fixedQuestionLeadIn": "La question s’affiche d’abord. Les réponses et le minuteur apparaissent ensemble après 2 secondes, dans chaque jeu et chaque thème.",

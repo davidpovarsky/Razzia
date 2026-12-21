@@ -16,9 +16,9 @@ import {
 } from "@razzia/extensions/core"
 import { resolveTadazzAudioPolicy } from "@razzia/extensions/presentation"
 
-/** One editor component, with three existing engine-owned playback stages.
- * Keep the persisted event IDs for old shows and imported sound packs.
- */
+// One editor component, with three existing engine-owned playback stages.
+// Keep the persisted event IDs for old shows and imported sound packs.
+//
 export const TIMER_SOUND_STAGES = [
   "timer-tick",
   "timer-urgent",
@@ -26,7 +26,11 @@ export const TIMER_SOUND_STAGES = [
 ] as const
 
 type TimerStage = (typeof TIMER_SOUND_STAGES)[number]
-type StageSound = { url?: string; volume: number; loop: boolean }
+interface StageSound {
+  url?: string
+  volume: number
+  loop: boolean
+}
 
 export function visibleSoundEffectIds(ids: readonly SoundEffectId[]) {
   return ids.filter((id) => id !== "timer-urgent" && id !== "timer-final")
@@ -34,7 +38,11 @@ export function visibleSoundEffectIds(ids: readonly SoundEffectId[]) {
 
 export function timerSoundMode(effects?: CardSoundEffects) {
   const modes = TIMER_SOUND_STAGES.map((id) => effects?.[id]?.mode ?? "inherit")
-  if (modes.every((mode) => mode === "mute")) return "mute"
+
+  if (modes.every((mode) => mode === "mute")) {
+    return "mute"
+  }
+
   return modes.every((mode) => mode === "inherit") ? "inherit" : "custom"
 }
 
@@ -46,6 +54,7 @@ export function timerSoundSummary(
   resolve: (id: TimerStage) => StageSound,
 ): StageSound {
   const tracks = timerSoundTracks(resolve)
+
   return {
     url:
       tracks.find((track) => track.url && track.volume > 0)?.url ??
@@ -60,10 +69,10 @@ type TimerSoundChange =
   | { mode: "volume"; volume: number }
   | { mode: "recording"; url: string }
 
-/** All three stages change atomically; gain changes preserve each recording
- * and their relative levels. Unrelated effects, including timer-end, survive.
- * Opening the editor or selecting an inherited pack never rewrites the profile.
- */
+// All three stages change atomically; gain changes preserve each recording
+// and their relative levels. Unrelated effects, including timer-end, survive.
+// Opening the editor or selecting an inherited pack never rewrites the profile.
+//
 export function editTimerSound(
   effects: CardSoundEffects | undefined,
   resolve: (id: TimerStage) => StageSound,
@@ -74,33 +83,54 @@ export function editTimerSound(
   const defaults = [0.27, 0.34, 0.42] as const
   TIMER_SOUND_STAGES.forEach((id, index) => {
     const stage = resolve(id)
-    if (change.mode === "inherit") {
-      delete next[id]
-    } else if (change.mode === "mute") {
-      next[id] = { mode: "mute", volume: 0, loop: false }
-    } else if (change.mode === "recording") {
-      next[id] = {
-        mode: "custom",
-        url: change.url,
-        volume: peak > 0 ? stage.volume : defaults[index],
-        loop: false,
-      }
-    } else if (change.mode === "volume" && stage.url) {
-      next[id] = {
-        mode: "custom",
-        url: stage.url,
-        volume: Math.max(
-          0,
-          Math.min(
-            1,
-            change.volume *
-              (peak > 0 ? stage.volume / peak : defaults[index] / defaults[2]),
-          ),
-        ),
-        loop: false,
-      }
+
+    switch (change.mode) {
+      case "inherit":
+        Reflect.deleteProperty(next, id)
+
+        break
+
+      case "mute":
+        next[id] = { mode: "mute", volume: 0, loop: false }
+
+        break
+
+      case "recording":
+        next[id] = {
+          mode: "custom",
+          url: change.url,
+          volume: peak > 0 ? stage.volume : defaults[index],
+          loop: false,
+        }
+
+        break
+
+      case "volume":
+        if (stage.url) {
+          next[id] = {
+            mode: "custom",
+            url: stage.url,
+            volume: Math.max(
+              0,
+              Math.min(
+                1,
+                change.volume *
+                  (peak > 0
+                    ? stage.volume / peak
+                    : defaults[index] / defaults[2]),
+              ),
+            ),
+            loop: false,
+          }
+        }
+
+        break
+
+      default:
+        break
     }
   })
+
   return next
 }
 
@@ -177,7 +207,7 @@ export function clearCurrentThemeSound(
 /** Recording names, not event/slot names, so a pack change is visible immediately. */
 export function soundRecordingName(
   url: string,
-  catalog: readonly { url: string; name: string }[] = [],
+  catalog: ReadonlyArray<{ url: string; name: string }> = [],
 ): string {
   const item = catalog.find((entry) => entry.url === url)
 
@@ -191,7 +221,7 @@ export function soundRecordingName(
   try {
     decoded = decodeURIComponent(filename)
   } catch {
-    /* retain the literal file name */
+    /* Retain the literal file name */
   }
 
   if (!url.startsWith("/sounds/") && !url.startsWith("/tadazz-show/")) {
@@ -256,7 +286,7 @@ export function inheritedCardMusic(
 export function cardEffectGroups(
   kind: "quiz" | "survey" | "scene",
   scene?: SceneConfig,
-): { key: string; ids: SoundEffectId[] }[] {
+): Array<{ key: string; ids: SoundEffectId[] }> {
   if (kind !== "scene") {
     return [
       { key: "question", ids: ["story-begin", "story-live-hold"] },

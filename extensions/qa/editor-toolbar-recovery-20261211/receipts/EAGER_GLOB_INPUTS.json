@@ -1,0 +1,232 @@
+{
+  "source": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/i18n.ts",
+  "sourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+  "exactReplacement": "import.meta.glob(\"./locales/*/*.json\", { eager: true })",
+  "inputs": [
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/de/common.json",
+      "sha256": "58a1dd893ef5659fb7979558245c5b5675ad7af24a294223e608ebba7b8921e7",
+      "bytes": 848
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/de/errors.json",
+      "sha256": "4740ee0d4d1c3ae6cf17dfc9f09fd5521beff76dbc079bbcfba107b4eedb1b17",
+      "bytes": 3966
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/de/game.json",
+      "sha256": "6eec8717f1ec72cf15964fc4f96019ab0c8f5927ea46b834914ebc8894a4dbb7",
+      "bytes": 2072
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/de/manager.json",
+      "sha256": "1a05d01798ebb5998f3b8808338d9a115b251e6391a7a6a8a4cb86d9a6d9ac7f",
+      "bytes": 1729
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/de/quizz.json",
+      "sha256": "0b225476962ae761575f37a69bd2684491ac29e2d7632a663f961a48b1ea15eb",
+      "bytes": 4368
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/en/common.json",
+      "sha256": "93b77c738e02844b4ca1f821aa682db0dc597bf6547c6e205ef0ef2b8522de27",
+      "bytes": 780
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/en/errors.json",
+      "sha256": "de9cce08a9e691783c821b896ec99f951456dd5a15f4d575ce8410c492dbfef4",
+      "bytes": 3519
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/en/game.json",
+      "sha256": "9bbcc3d265fdafb143103651a1a44198029a2b51fdbca5f8971df1a22229ff5b",
+      "bytes": 2121
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/en/manager.json",
+      "sha256": "33a1f82fb264efb4be9b627a2ebad556ff012372ec0185a7e2e8233e89b6576f",
+      "bytes": 1582
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/en/quizz.json",
+      "sha256": "2ef859485879d6e021071369886eb0ea13308409f20fe8d2e02c56611368cc5b",
+      "bytes": 4075
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/es/common.json",
+      "sha256": "ff704f428a4f67e4e45b2f37a3400e12e4c8f191174090d8e5692b4cc030d95e",
+      "bytes": 837
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/es/errors.json",
+      "sha256": "4c63c07e1b4bf839720c61c543a3f2374980a6c9e7fb4efee943367f6e395aca",
+      "bytes": 3973
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/es/game.json",
+      "sha256": "7263e12bbdaad68a9eadafd21b175b416d0d9ab69bf249d03fae5b29b1093fc6",
+      "bytes": 2103
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/es/manager.json",
+      "sha256": "642025a1ceb3615306c8d40f472498445b02160cdc789963bba5913c2f6d7f9e",
+      "bytes": 1838
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/es/quizz.json",
+      "sha256": "c85c48a0d4092d3e3955414d23e0f8e69308015a0262176a5bd8ee57bb112a4c",
+      "bytes": 4500
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/fr/common.json",
+      "sha256": "b69483ab9968a67db02662ad6f7fcbdc8091df3cc35495cf1d71537e381f1207",
+      "bytes": 834
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/fr/errors.json",
+      "sha256": "b2391cf9dc1c76cd8e90121809935a4955d015964ef531c23d923e2a21e282ec",
+      "bytes": 3921
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/fr/game.json",
+      "sha256": "1fbe6449131c086552c57d4b99e5de0a31eaaeea797b6c7fb3653aba81c14360",
+      "bytes": 2179
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/fr/manager.json",
+      "sha256": "ec8e5c71205e8d574dc4a1eb1b56c613b02c95f28f6a462f75414234f42a31ac",
+      "bytes": 1697
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/fr/quizz.json",
+      "sha256": "98e3c53921e446bda50631c868ffa7f3e1ccb160a4ca96f110ae856cac4dab07",
+      "bytes": 4497
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/he/common.json",
+      "sha256": "d96d8313313fc9628e40e19ebf4fac24aefba24a577bccd904ad3208838ca812",
+      "bytes": 917
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/he/errors.json",
+      "sha256": "6db3669cb2943c089507900e1e11a9941962d2942d6e6691f53b2f7fad706cff",
+      "bytes": 4485
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/he/game.json",
+      "sha256": "99eab28936286ba9f5c070cf9597873bde93233a5b0389fd3a24ec2ba89bddb8",
+      "bytes": 2461
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/he/manager.json",
+      "sha256": "4300533756891bf6a660702065ad1b5f3c996ff9cff1f935e4d63e46530603cd",
+      "bytes": 1893
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/he/quizz.json",
+      "sha256": "e0411a6618fc8170f3dcfb3b2725dfc763e2e0e3f95529b1e3ccb58a1ea082e6",
+      "bytes": 5051
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/it/common.json",
+      "sha256": "c5078ac14aa6835bdb5efb85cceca94b89f0cfe9e1470da568a025983ec450a6",
+      "bytes": 818
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/it/errors.json",
+      "sha256": "77d4784e33b129b00b72e8c3760c4d20450a74fc0450996c4c38405cdbe5f5ba",
+      "bytes": 3799
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/it/game.json",
+      "sha256": "bacf12837ceff9f3f7316dc8c39a6c57d2f4f693abf15fd94bfaad2a5ed96b46",
+      "bytes": 2114
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/it/manager.json",
+      "sha256": "bc60d9ac8f0081ad38150a17f7150730db0bbe8aa6b358810acfd4a5bab79be9",
+      "bytes": 1711
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/it/quizz.json",
+      "sha256": "041307f6566e732a990ab57ec9e128842882a18714e782079709d46e9a7552bf",
+      "bytes": 4370
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/ja/common.json",
+      "sha256": "063e12c847cefa9ff00c8611c57a20bcac06f51b25efbecefe1d6f8e1e51c050",
+      "bytes": 877
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/ja/errors.json",
+      "sha256": "50ab2ab9cb89bf336a5d08579db6f0571d700f8b0b4e5917d5ee907abbd104f6",
+      "bytes": 4659
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/ja/game.json",
+      "sha256": "f90c5596d7be3cf96c3336d1d3641f03224513d75eac70a31f84d308eec5c67f",
+      "bytes": 2310
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/ja/manager.json",
+      "sha256": "03fbdc19d20e06b10b0e8486aee74044c5bfa4fc168f4c050dbb84f36adad128",
+      "bytes": 1885
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/ja/quizz.json",
+      "sha256": "8f1c5b21fea72e25f70e9a213c79fdadd924d2fbf70016a1e8bca81121759762",
+      "bytes": 4681
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/tr/common.json",
+      "sha256": "de453e183a0231cc1792376b1b652b09a398cccf48c2363a7759e9a62f2ddded",
+      "bytes": 818
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/tr/errors.json",
+      "sha256": "13d18c2987189d63cb9cc9c2c5829ab4139a87fede7072295f8c497cc4d83f62",
+      "bytes": 3644
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/tr/game.json",
+      "sha256": "4a69d08c78c5c7f419b579fba6ae22897382790a6668e03cf735fd4c6b9a51db",
+      "bytes": 2210
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/tr/manager.json",
+      "sha256": "d5e7870be27c5300a730c876f27f5b11964fc8085067ec4ccd0ff946bc86c30c",
+      "bytes": 1681
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/tr/quizz.json",
+      "sha256": "4a4548b0222457909b4d5739b74b1b994e29f9397c1cfffdc7d21dca1192d8e8",
+      "bytes": 4357
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/vi/common.json",
+      "sha256": "be2a5877d752200d38cef5b40eb4ea640655068786a3575ab6ed6ba9f272b6aa",
+      "bytes": 907
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/vi/errors.json",
+      "sha256": "57921508b29087f8b753f3020c1eb2adf581a863a4e16e315b47ee45c8308331",
+      "bytes": 4281
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/vi/game.json",
+      "sha256": "45d19eedfe4c756b891cb41e6c4e7e51a7f87c08fb733bc9304dfcd3a92a6cb0",
+      "bytes": 2394
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/vi/manager.json",
+      "sha256": "ee921443e041723a6bab1f8ca16df97dbf583f92064fd4ab80d448a3534277c9",
+      "bytes": 1862
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/packages/web/src/locales/vi/quizz.json",
+      "sha256": "f8b875317d8460d630ec89d43a7d06760ea3a2dbc2eba9bded5675866dd7e275",
+      "bytes": 4795
+    }
+  ]
+}

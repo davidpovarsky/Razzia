@@ -14,11 +14,11 @@ export function HowItWorksIllustration({ kind }: { kind: Illustration }) {
       focusable="false"
     >
       <defs>
-        <linearGradient id={id + "-stage"} x2="1" y2="1">
+        <linearGradient id={`${id}-stage`} x2="1" y2="1">
           <stop stopColor="#45218a" />
           <stop offset="1" stopColor="#170936" />
         </linearGradient>
-        <linearGradient id={id + "-gold"} x2="1" y2="1">
+        <linearGradient id={`${id}-gold`} x2="1" y2="1">
           <stop stopColor="#fff1b4" />
           <stop offset=".55" stopColor="#e9ba50" />
           <stop offset="1" stopColor="#a96925" />
@@ -83,7 +83,7 @@ export function HowItWorksIllustration({ kind }: { kind: Illustration }) {
             width="146"
             height="84"
             rx="6"
-            fill={"url(#" + id + "-stage)"}
+            fill={`url(#${id}-stage)`}
           />
           <path
             d="M86 65L112 61 139 145 118 145Z"
@@ -286,7 +286,7 @@ export function HowItWorksIllustration({ kind }: { kind: Illustration }) {
             y="24"
             width="252"
             height="137"
-            fill={"url(#" + id + "-stage)"}
+            fill={`url(#${id}-stage)`}
           />
           <path
             d="M34 24h44l54 137H99zM286 24h-44l-54 137h33z"
@@ -313,7 +313,7 @@ export function HowItWorksIllustration({ kind }: { kind: Illustration }) {
           <rect x="118" y="119" width="84" height="16" rx="4" fill="#744aa2" />
           <path
             d="M134 49h52v21c0 20-14 31-26 31s-26-11-26-31z"
-            fill={"url(#" + id + "-gold)"}
+            fill={`url(#${id}-gold)`}
           />
           <path
             d="M134 57h-14q-9 27 19 28M186 57h14q9 27-19 28"
@@ -346,7 +346,7 @@ export function HowItWorksIllustration({ kind }: { kind: Illustration }) {
               height="11"
               rx="1.5"
               fill={["#e5ff37", "#d575ed", "#eec95d", "#7d90ff"][i % 4]}
-              transform={"rotate(" + i * 37 + " " + x + " " + y + ")"}
+              transform={`rotate(${i * 37} ${x} ${y})`}
             />
           ))}
           <rect x="23" y="16" width="274" height="9" rx="4" fill="#c0b1d2" />

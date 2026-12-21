@@ -234,7 +234,7 @@ export function TadazzSurveyCards({
           stage: "animating" as const,
           progress: 0,
           isRevealed: false,
-          displayPercentages: {} as Record<number, number>,
+          displayPercentages: {},
         })
   const isFinal = resultStage && currentReveal.isRevealed
   const slot = resultStage

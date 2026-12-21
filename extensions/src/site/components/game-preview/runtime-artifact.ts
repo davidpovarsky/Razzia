@@ -5,21 +5,30 @@ export interface RuntimeArtifact {
   sha256: string
 }
 
+interface RuntimeArtifactReadOptions {
+  publicExample: boolean | "managed-client"
+  token: string | null | undefined
+  request?: typeof fetch
+  managedHeaders?: HeadersInit
+}
+
 function canRecover(status: number) {
   return status === 404 || status === 408 || status === 429 || status >= 500
 }
 
-/** The deployed web and API bundles may briefly be on different revisions.
- * Both routes serve the same public immutable renderer, never game data.
- * Always verify the expected build bytes before importing either response.
- */
+// The deployed web and API bundles may briefly be on different revisions.
+// Both routes serve the same public immutable renderer, never game data.
+// Always verify the expected build bytes before importing either response.
+//
 export async function readRuntimeArtifact(
   file: RuntimeArtifact,
   signal: AbortSignal,
-  publicExample: boolean | "managed-client",
-  token: string | null | undefined,
-  request: typeof fetch = fetch,
-  managedHeaders: HeadersInit = {},
+  {
+    publicExample,
+    token,
+    request = fetch,
+    managedHeaders = {},
+  }: RuntimeArtifactReadOptions,
 ): Promise<ArrayBuffer> {
   if (
     !["renderer.mjs", "renderer.css"].includes(file.name) ||
@@ -34,23 +43,22 @@ export async function readRuntimeArtifact(
   signal.throwIfAborted()
   const api =
     publicExample === "managed-client"
-      ? "/api/client-access/preview/runtime/" + file.sha256 + "/" + file.name
-      : "/api/extensions/preview/" +
-        (publicExample ? "public-runtime" : "runtime") +
-        "/" +
-        file.sha256 +
-        "/" +
-        file.name
-  let response: Response | undefined
+      ? `/api/client-access/preview/runtime/${file.sha256}/${file.name}`
+      : `/api/extensions/preview/${
+          publicExample ? "public-runtime" : "runtime"
+        }/${file.sha256}/${file.name}`
+  let response: Response | undefined = undefined
 
   try {
+    let headers = managedHeaders
+
+    if (publicExample !== "managed-client") {
+      headers =
+        token && !publicExample ? { Authorization: `Bearer ${token}` } : {}
+    }
+
     response = await request(api, {
-      headers:
-        publicExample === "managed-client"
-          ? managedHeaders
-          : token && !publicExample
-            ? { Authorization: "Bearer " + token }
-            : {},
+      headers,
       signal: AbortSignal.any([signal, AbortSignal.timeout(12_000)]),
       credentials: "same-origin",
       cache: "no-store",
@@ -78,7 +86,7 @@ export async function readRuntimeArtifact(
   ) {
     signal.throwIfAborted()
     // No account token or cookies are sent to the public static asset route.
-    response = await request("/tadazz-application-runtime/" + file.name, {
+    response = await request(`/tadazz-application-runtime/${file.name}`, {
       signal: AbortSignal.any([signal, AbortSignal.timeout(12_000)]),
       credentials: "omit",
       cache: "no-store",

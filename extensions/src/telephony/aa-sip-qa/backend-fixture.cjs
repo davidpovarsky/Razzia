@@ -100,7 +100,7 @@ async function route(req, res) {
     chunks.push(chunk)
   }
   const frame = JSON.parse(Buffer.concat(chunks))
-  const phone = frame.phone
+  const { phone } = frame
   const records = frame.inviteCode
     ? { code: frame.inviteCode, room: rooms.get(frame.inviteCode) }
     : roomById.get(frame.gameId)
@@ -116,13 +116,13 @@ async function route(req, res) {
     if (!player) {
       player = { id: randomUUID(), phone, answered: false, points: 0 }
       room.players.set(phone, player)
-      counters.joins++
+      counters.joins += 1
     } else {
-      counters.reconnects++
+      counters.reconnects += 1
     }
 
     if (!player.callId) {
-      active++
+      active += 1
       peakActive = Math.max(active, peakActive)
     }
 
@@ -136,24 +136,24 @@ async function route(req, res) {
     frame.rosterPlayerId !== player.id ||
     frame.callId !== player.callId
   ) {
-    counters.bindingErrors++
+    counters.bindingErrors += 1
 
     return reply(res, 403, {})
   }
 
   if (frame.action === "hangup") {
-    counters.hangups++
-    active--
+    counters.hangups += 1
+    active -= 1
     player.callId = null
 
     return reply(res, 200, { ok: true })
   }
 
   if (frame.action === "join_or_poll") {
-    counters.polls++
+    counters.polls += 1
     const latency = performance.now() - started
     const bucket = timeBounds.findIndex((ms) => latency <= ms)
-    pollHistogram[bucket < 0 ? timeBounds.length : bucket]++
+    pollHistogram[bucket < 0 ? timeBounds.length : bucket] += 1
 
     return reply(res, 200, state(room, code, player))
   }
@@ -169,12 +169,12 @@ async function route(req, res) {
     const correct = frame.answerIndex === room.answer
 
     if (accepted) {
-      counters.accepted++
-      counters[correct ? "correct" : "wrong"]++
+      counters.accepted += 1
+      counters[correct ? "correct" : "wrong"] += 1
       player.answered = true
       player.points += correct ? 1 : 0
     } else {
-      counters.duplicateAnswers++
+      counters.duplicateAnswers += 1
     }
 
     return reply(res, 200, { ...state(room, code, player), accepted, correct })
@@ -185,7 +185,7 @@ async function route(req, res) {
 
 createServer((req, res) => {
   route(req, res).catch(() => {
-    counters.failures++
+    counters.failures += 1
 
     if (!res.headersSent) {
       reply(res, 500, {})

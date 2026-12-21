@@ -13,7 +13,7 @@ export const audienceChoices = [
   "Organisations",
 ] as const
 
-export type ExtraFilters = {
+export interface ExtraFilters {
   duration: (typeof durationChoices)[number]
   format: (typeof formatChoices)[number]
   audience: (typeof audienceChoices)[number]
@@ -25,19 +25,24 @@ export const defaultExtraFilters: ExtraFilters = {
   audience: "",
 }
 
-export function restoreExtraFilters(
-  value: Partial<ExtraFilters> | null | undefined,
-): ExtraFilters {
+export function restoreExtraFilters(value: unknown): ExtraFilters {
+  const stored = typeof value === "object" && value !== null ? value : null
+  const duration =
+    stored !== null && "duration" in stored ? stored.duration : undefined
+  const restoredDuration =
+    durationChoices.find((choice) => choice === duration) ?? ""
+  const format =
+    stored !== null && "format" in stored ? stored.format : undefined
+  const restoredFormat = formatChoices.find((choice) => choice === format) ?? ""
+  const audience =
+    stored !== null && "audience" in stored ? stored.audience : undefined
+  const restoredAudience =
+    audienceChoices.find((choice) => choice === audience) ?? ""
+
   return {
-    duration: durationChoices.includes(value?.duration ?? "")
-      ? (value?.duration ?? "")
-      : "",
-    format: formatChoices.includes(value?.format ?? "")
-      ? (value?.format ?? "")
-      : "",
-    audience: audienceChoices.includes(value?.audience ?? "")
-      ? (value?.audience ?? "")
-      : "",
+    duration: restoredDuration,
+    format: restoredFormat,
+    audience: restoredAudience,
   }
 }
 
@@ -52,10 +57,16 @@ export function matchesExtraFilters(
     (!filters.audience || game.audience.includes(filters.audience)) &&
     (!filters.duration ||
       (Number.isFinite(duration) &&
-        (filters.duration === "short"
-          ? duration <= 15
-          : filters.duration === "medium"
-            ? duration > 15 && duration <= 30
-            : duration > 30)))
+        (() => {
+          if (filters.duration === "short") {
+            return duration <= 15
+          }
+
+          if (filters.duration === "medium") {
+            return duration > 15 && duration <= 30
+          }
+
+          return duration > 30
+        })()))
   )
 }

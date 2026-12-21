@@ -357,7 +357,7 @@ export function createOAuthProtocol(options: OAuthCryptoOptions) {
       authorization: string | null,
     ): Record<string, string> {
       let id = fields.client_id
-      let secret: string | undefined
+      let secret: string | undefined = undefined
       let method: "none" | "client_secret_post" | "client_secret_basic" = "none"
 
       if (authorization !== null) {
@@ -373,7 +373,7 @@ export function createOAuthProtocol(options: OAuthCryptoOptions) {
           return fail("invalid_client")
         }
 
-        const encoded = match[1]
+        const [, encoded] = match
         const decoded = Buffer.from(encoded, "base64")
 
         if (decoded.toString("base64") !== encoded) {

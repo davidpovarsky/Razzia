@@ -150,13 +150,17 @@ export function QuestionLivePreview({
       }
 
       if (finishAt === null || current.elapsedMs < finishAt) {
-        const boundary =
-          current.elapsedMs < QUESTION_LEAD_IN_MS
-            ? QUESTION_LEAD_IN_MS
-            : current.deadlineMs !== null &&
-                current.elapsedMs < current.deadlineMs
-              ? current.deadlineMs
-              : finishAt
+        let boundary = finishAt
+
+        if (current.elapsedMs < QUESTION_LEAD_IN_MS) {
+          boundary = QUESTION_LEAD_IN_MS
+        } else if (
+          current.deadlineMs !== null &&
+          current.elapsedMs < current.deadlineMs
+        ) {
+          boundary = current.deadlineMs
+        }
+
         timer = setTimeout(
           tick,
           boundary === null
@@ -369,14 +373,20 @@ export function QuestionLivePreview({
   }
 
   // A result frame starts at zero after voting; manual tabs retain their final snapshot.
-  const previewElapsedMs =
-    animatedQuestion === question
-      ? phase === "results"
-        ? Math.max(0, playback.elapsedMs - (playback.deadlineMs ?? 0))
-        : playback.elapsedMs
-      : phase === "results"
-        ? resultDurationMs
-        : 0
+  let previewElapsedMs = 0
+
+  if (animatedQuestion === question) {
+    if (phase === "results") {
+      previewElapsedMs = Math.max(
+        0,
+        playback.elapsedMs - (playback.deadlineMs ?? 0),
+      )
+    } else {
+      previewElapsedMs = playback.elapsedMs
+    }
+  } else if (phase === "results") {
+    previewElapsedMs = resultDurationMs
+  }
 
   const stageContent = (
     <StudioCanvasEditor

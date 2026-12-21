@@ -7,11 +7,12 @@ describe("device-aware social login choices", () => {
       "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)",
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0)",
       "iPad",
-    ])
+    ]) {
       expect(orderedSocialProviders(["google", "apple"], ua)).toEqual([
         "apple",
         "google",
       ])
+    }
   })
   it("prefers Google elsewhere and never invents an unavailable method", () => {
     expect(orderedSocialProviders(["apple", "google"], "Android")).toEqual([

@@ -1,0 +1,89 @@
+{
+  "sourceCommit": "28e4c1e5582bfaa42c8d3262dc508493c052c85d",
+  "scope": "Actual public Birthday Preview Q5 result and closed-state recovery, developer visual review only",
+  "independentAcceptance": false,
+  "productionChanged": false,
+  "physicalDevice": false,
+  "images": [
+    {
+      "file": "before-production-2fa-birthday-q5-he.png",
+      "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+      "sha256": "3a7d970ef5152ef9cd9c5df211fb60d6fd3cc5842b2aaadc943b7f9d0f2e4f51",
+      "bytes": 114998,
+      "originalEvidencePath": "/var/lib/sentinelx/uploads/tadazz-quality-recovery-333f-visual-20261211/capture-b29761269a774e21b52c1904ab762097.png",
+      "meaning": "Independent Quality production capture; reported55asset binding; image digest independently rechecked"
+    },
+    {
+      "file": "failed-candidate-4f07-collapsed-photos.png",
+      "sourceCommit": "4f07ac9930f29c3b6f840a17d209c96067020d9d",
+      "sha256": "67474f60a2aa90d74471192025d91298291bc50da36cf3825fe3cb668529f94b",
+      "bytes": 156296,
+      "originalEvidencePath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-02/capture/chromium-he-chapter18-portrait-expanded.png",
+      "meaning": "Retained genuine failed candidate; equal-specificity adopted stylesheet collapse"
+    },
+    {
+      "file": "after-birthday-q5-he-portrait.png",
+      "sourceCommit": "28e4c1e5582bfaa42c8d3262dc508493c052c85d",
+      "sha256": "5a476dac3c88a207c48443880fa563fc47ebffad1f020fcf4e6b08978871f913",
+      "bytes": 145879,
+      "originalEvidencePath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-04/capture/chromium-he-chapter18-portrait-expanded.png",
+      "meaning": "Actual public expanded portrait before local answer scroll"
+    },
+    {
+      "file": "after-birthday-q5-he-scrolled.png",
+      "sourceCommit": "28e4c1e5582bfaa42c8d3262dc508493c052c85d",
+      "sha256": "40cfe03fc1da1669bea37ebc19c463c1f330cc6950bcbf6c1cb40212e56e8f29",
+      "bytes": 152417,
+      "originalEvidencePath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-04/capture/chromium-he-chapter18-real-wheel.png",
+      "meaning": "Actual Chromium wheel0to103; lower answer numbers visible"
+    },
+    {
+      "file": "after-birthday-closed-he.png",
+      "sourceCommit": "28e4c1e5582bfaa42c8d3262dc508493c052c85d",
+      "sha256": "b3e1d70a84912766f9a103f130c2e4b27d4c6e176cbc2b998a12827ebd2a9b81",
+      "bytes": 126737,
+      "originalEvidencePath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-04/capture/chromium-he-chapter17-adjacent-state.png",
+      "meaning": "Actual native voteLocked chapter17/75; separate centered status"
+    },
+    {
+      "file": "after-birthday-q5-he-webkit.png",
+      "sourceCommit": "28e4c1e5582bfaa42c8d3262dc508493c052c85d",
+      "sha256": "555f5074ff29dd85e04ef4f71f6f660e7fe5ce00cde0e4d17260c3e6ca57c55f",
+      "bytes": 126698,
+      "originalEvidencePath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-04/capture/webkit-he-chapter18-real-wheel.png",
+      "meaning": "Actual WebKit public result and wheel; viewport emulation"
+    },
+    {
+      "file": "after-birthday-q5-projector-control.png",
+      "sourceCommit": "28e4c1e5582bfaa42c8d3262dc508493c052c85d",
+      "sha256": "45ec0117525fe23b188d90d6a11edf257f879d236c97bfac5fd7d16f374a8326",
+      "bytes": 437892,
+      "originalEvidencePath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-04/capture/chromium-he-chapter18-projector.png",
+      "meaning": "Actual1920x1080 public native preview; canonical landscape control"
+    },
+    {
+      "file": "after-birthday-opening-control.png",
+      "sourceCommit": "28e4c1e5582bfaa42c8d3262dc508493c052c85d",
+      "sha256": "6b8aecf49c1a4e005d6a618e4c3a3200133b0fe43bf9ab4884ab77815c5fb071",
+      "bytes": 174704,
+      "originalEvidencePath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-04/capture/chromium-he-opening-admission-control.png",
+      "meaning": "Original opening preserved; no new portrait admission for this scene"
+    }
+  ],
+  "sourceCommits": [
+    "1157bb439a4842ea7c62384ee10831b6fbdb0709",
+    "db66480b3e737667d67d80fef39119cd1a35a8a0",
+    "4f07ac9930f29c3b6f840a17d209c96067020d9d",
+    "2273aec856be1f7bc80c6697a6cb77101a064e78",
+    "8ef37b75fb618dc86e4adef23721362f6fde052d",
+    "8d047c2cb73ec70e558bc54558dd6e1e4b72717a",
+    "28e4c1e5582bfaa42c8d3262dc508493c052c85d"
+  ],
+  "notes": [
+    "Privacy clearance3c31 is separate and not accepted by this wave",
+    "Real source API and actual MarketingSite/global ActivityPrivacy/session; no injected consent or account state",
+    "Canonical runtime digest and source input verification retained in receipts",
+    "Long result answer list scrolls locally; no all-content-at-once claim",
+    "Original opening and landscape are preservation controls, not all-scenes acceptance"
+  ]
+}

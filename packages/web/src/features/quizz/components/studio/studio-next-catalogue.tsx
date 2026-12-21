@@ -38,6 +38,13 @@ function CatalogueContent() {
     Number(duration) < 5 ||
     Number(duration) > 3600
   const q = card.kind === "quiz" || card.kind === "survey"
+  const timerVisibilityLabel = () => {
+    if (enabled) {
+      return he ? "הטיימר מוצג" : "Timer visible"
+    }
+
+    return he ? "הטיימר מוסתר" : "Timer hidden"
+  }
 
   return (
     <Dialog
@@ -245,15 +252,7 @@ function CatalogueContent() {
               <span>{he ? "הצגת הטיימר" : "Show timer"}</span>
               <Switch checked={enabled} onCheckedChange={setEnabled} />
             </label>
-            <p>
-              {enabled
-                ? he
-                  ? "הטיימר מוצג"
-                  : "Timer visible"
-                : he
-                  ? "הטיימר מוסתר"
-                  : "Timer hidden"}
-            </p>
+            <p>{timerVisibilityLabel()}</p>
           </section>
           <section className="studio-next-sample-card">
             <h3>{he ? "שפה חזותית אחת" : "One visual language"}</h3>

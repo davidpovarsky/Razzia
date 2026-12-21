@@ -1,0 +1,156 @@
+{
+  "productSource": "45dbbadda66f394edccdc1a7b8ce010b8cc7bedb",
+  "baseSource": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+  "evidenceRoot": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1",
+  "images": [
+    {
+      "file": "before-sports-ranking-he.png",
+      "source": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+      "original": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-current-01/current-sports-long-ranking-he.png",
+      "bytes": 2188805,
+      "sha256": "6185f1efcdd7ce1c22f4b22d5d2576c5b69f5747d4c1f093dc6e49ecfa4cbe80"
+    },
+    {
+      "file": "after-sports-ranking-he.png",
+      "source": "45dbbadda66f394edccdc1a7b8ce010b8cc7bedb",
+      "original": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-candidate-02/candidate-sports-long-ranking-he.png",
+      "bytes": 2191503,
+      "sha256": "9f45bc8aaf30012bce499c25443155770c140709f2a44a0f141575f82f7d8e65"
+    },
+    {
+      "file": "before-royal-live-scores-he.png",
+      "source": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+      "original": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-current-01/current-royal-countdown-long-scores-he.png",
+      "bytes": 1568782,
+      "sha256": "528e3b7776bb98008eeef5936c201ed22b4d4919aac2fa8a27f0257914356593"
+    },
+    {
+      "file": "after-royal-live-scores-he.png",
+      "source": "45dbbadda66f394edccdc1a7b8ce010b8cc7bedb",
+      "original": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-final-sealed-01/candidate-royal-countdown-long-scores-he.png",
+      "bytes": 1488960,
+      "sha256": "1180a343d7be984b764291ee098bb4f162ac041adb005612ceb9607728986bc5"
+    },
+    {
+      "file": "before-sports-live-scores-en.png",
+      "source": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+      "original": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-current-01/current-sports-countdown-long-scores-en.png",
+      "bytes": 1992901,
+      "sha256": "adf819efca075b677d97739d29cea4bc73a7f7b12c6e255632d4c44a5b9af7e9"
+    },
+    {
+      "file": "after-sports-live-scores-en.png",
+      "source": "45dbbadda66f394edccdc1a7b8ce010b8cc7bedb",
+      "original": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-candidate-02/candidate-sports-countdown-long-scores-en.png",
+      "bytes": 1979188,
+      "sha256": "6b117813c0027dee9a72ddd7b8b4212eac45d519a415e1aab2a64c7342b89216"
+    }
+  ],
+  "sourceFiles": [
+    "extensions/src/presentation/original-themes/ApprovedThemeScene.tsx",
+    "extensions/src/presentation/original-themes/approved-theme.css"
+  ],
+  "runtimeReports": [
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-current-01/NATIVE_REPORT.json",
+      "sha256": "73f97af0b591b6ee441e1ab3ceed815becf512376d15ae546e8f8e5cce4c79dc",
+      "rawStatus": "CAPTURE_WITH_FINDINGS",
+      "source": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+      "cases": 10,
+      "screenshots": 10,
+      "resource": {
+        "command": [
+          "/usr/local/bin/node",
+          "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/harness/native-check.mjs",
+          "/mnt/development/incoming/tadazz-shuffle-fix-20261211/source",
+          "/mnt/development/incoming/tadazz-shuffle-fix-20261211/source",
+          "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+          "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-current-01",
+          "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/harness/fixture.tsx"
+        ],
+        "elapsedSeconds": 29.878,
+        "peakOwnedRssBytes": 520617984,
+        "budgetStop": null,
+        "returncode": 0,
+        "log": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-current-01.log",
+        "output": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-current-01"
+      }
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-candidate-01/NATIVE_REPORT.json",
+      "sha256": "59f577ddebdc5a19707ab15f0a998c4c9225deba8c655f36a6fa8222a621a888",
+      "rawStatus": "CAPTURE_WITH_FINDINGS",
+      "source": "27164a09eab9b9a1bfbac44a1f7b9e463d8c6af3",
+      "cases": 12,
+      "screenshots": 12,
+      "resource": {
+        "command": [
+          "/usr/local/bin/node",
+          "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/harness-candidate-01/native-check.mjs",
+          "/mnt/development/incoming/tadazz-shuffle-fix-20261211/source",
+          "/mnt/development/projects/tadazz-design-ap-scores-recovery-20261211-a98c060f",
+          "27164a09eab9b9a1bfbac44a1f7b9e463d8c6af3",
+          "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-candidate-01",
+          "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/harness-candidate-01/fixture.tsx"
+        ],
+        "elapsedSeconds": 45.967,
+        "peakOwnedRssBytes": 540823552,
+        "budgetStop": null,
+        "returncode": 0,
+        "log": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-candidate-01.log",
+        "output": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-candidate-01"
+      }
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-candidate-02/NATIVE_REPORT.json",
+      "sha256": "99f5a786545e5095eb9ced0823157be690b7c57d6547f2831cbe19b2f12d333f",
+      "rawStatus": "CAPTURED_AWAITING_VISUAL_REVIEW",
+      "source": "45dbbadda66f394edccdc1a7b8ce010b8cc7bedb",
+      "cases": 7,
+      "screenshots": 7,
+      "resource": {
+        "command": [
+          "/usr/local/bin/node",
+          "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/harness-candidate-02/native-check.mjs",
+          "/mnt/development/incoming/tadazz-shuffle-fix-20261211/source",
+          "/mnt/development/projects/tadazz-design-ap-scores-recovery-20261211-a98c060f",
+          "45dbbadda66f394edccdc1a7b8ce010b8cc7bedb",
+          "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-candidate-02",
+          "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/harness-candidate-02/fixture.tsx"
+        ],
+        "elapsedSeconds": 29.925,
+        "peakOwnedRssBytes": 577368064,
+        "budgetStop": null,
+        "returncode": 0,
+        "log": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-candidate-02.log",
+        "output": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-candidate-02"
+      }
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-final-sealed-01/NATIVE_REPORT.json",
+      "sha256": "44b30f43e693d958b3837bb0a21f3cf248c1076f33a2b5b3c8db437f7a6c9bd1",
+      "rawStatus": "CAPTURED_AWAITING_VISUAL_REVIEW",
+      "source": "45dbbadda66f394edccdc1a7b8ce010b8cc7bedb",
+      "cases": 1,
+      "screenshots": 1,
+      "resource": {
+        "command": [
+          "/usr/local/bin/node",
+          "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/harness-final-sealed-01/native-check.mjs",
+          "/mnt/development/incoming/tadazz-shuffle-fix-20261211/source",
+          "/mnt/development/projects/tadazz-design-ap-scores-recovery-20261211-a98c060f",
+          "45dbbadda66f394edccdc1a7b8ce010b8cc7bedb",
+          "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-final-sealed-01",
+          "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/harness-final-sealed-01/fixture.tsx"
+        ],
+        "elapsedSeconds": 9.274,
+        "peakOwnedRssBytes": 216043520,
+        "budgetStop": null,
+        "returncode": 0,
+        "log": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-final-sealed-01.log",
+        "output": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/apv4-original-audit-v1/native-final-sealed-01"
+      }
+    }
+  ],
+  "allGalleryAfterImagesAtFinalProductSource": true
+}

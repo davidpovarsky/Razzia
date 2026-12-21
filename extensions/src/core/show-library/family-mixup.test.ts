@@ -115,8 +115,9 @@ describe("The Great Family Mix-Up public show", () => {
       const card = familyMixupRounds[Number(number) - 1]
       expect(card.kind, card.key).toBe("quiz")
 
-      if (card.kind !== "quiz")
+      if (card.kind !== "quiz") {
         throw new Error(`Expected scored question ${number}`)
+      }
 
       expect(card.correctAnswers, card.key).toHaveLength(1)
       expect(card.answers[card.correctAnswers[0] - 1].text, card.key).toBe(
@@ -124,7 +125,7 @@ describe("The Great Family Mix-Up public show", () => {
       )
     }
     expect(familyMixupRounds[9].question).toBe("Which animal has three hearts?")
-    const duck = familyMixupRounds[5]
+    const [, , , , , duck] = familyMixupRounds
     expect(duck.answers[3].imageUrl).toBe(duck.media?.url)
     expect(familyVaultClues).toHaveLength(4)
     expect(familyMixupRounds[47].question).toContain("triangle sides")
@@ -137,16 +138,22 @@ describe("The Great Family Mix-Up public show", () => {
   })
 
   it("places six introductions and leaderboards after precisely 16, 32 and 48 questions", () => {
-    const cards = makeShow().cards
+    const { cards } = makeShow()
     let answered = 0
     const introPositions: number[] = []
     const leaderboardPositions: number[] = []
     for (const card of cards) {
-      if (card.kind === "quiz" || card.kind === "survey") answered += 1
+      if (card.kind === "quiz" || card.kind === "survey") {
+        answered += 1
+      }
 
-      if (card.kind === "transition") introPositions.push(answered)
+      if (card.kind === "transition") {
+        introPositions.push(answered)
+      }
 
-      if (card.kind === "leaderboard") leaderboardPositions.push(answered)
+      if (card.kind === "leaderboard") {
+        leaderboardPositions.push(answered)
+      }
     }
     expect(introPositions).toEqual([0, 8, 16, 24, 32, 40])
     expect(leaderboardPositions).toEqual([16, 32, 48])
@@ -161,7 +168,7 @@ describe("The Great Family Mix-Up public show", () => {
   })
 
   it("separates finite observation clips from voting and keeps memory clues off the voting screen", () => {
-    const cards = makeShow().cards
+    const { cards } = makeShow()
     const observationNumbers = [4, 18, 20, 22, 35, 38, 43]
     for (const number of observationNumbers) {
       const key = `family-q${String(number).padStart(2, "0")}`
@@ -170,8 +177,9 @@ describe("The Great Family Mix-Up public show", () => {
       expect(clip.key).toBe(`${key}-observe`)
       expect(clip.kind).toBe("media")
 
-      if (clip.kind !== "media")
+      if (clip.kind !== "media") {
         throw new Error(`Missing observation for ${key}`)
+      }
 
       expect(clip.mediaType).toBe("video")
       expect(clip.advance).toBe("onMediaEnd")
@@ -211,9 +219,11 @@ describe("The Great Family Mix-Up public show", () => {
       compiled.diagnostics.filter((entry) => entry.severity === "error"),
     ).toEqual([])
 
-    if (!compiled.bundleDraft) throw new Error("Expected a native bundle")
+    if (!compiled.bundleDraft) {
+      throw new Error("Expected a native bundle")
+    }
 
-    const questions = compiled.bundleDraft.quizz.questions
+    const { questions } = compiled.bundleDraft.quizz
     expect(questions).toHaveLength(48)
     expect(questions[9].solutions).toEqual([1])
     expect(questions[47].solutions).toEqual([0])
@@ -245,8 +255,9 @@ describe("The Great Family Mix-Up public show", () => {
       "family-bookends-test",
     )
 
-    if (!compiled.bundleDraft)
+    if (!compiled.bundleDraft) {
       throw new Error(JSON.stringify(compiled.diagnostics))
+    }
 
     const restored = tadaShowV1Schema.parse(
       nativeBundleToAuthoredShow(compiled.bundleDraft),
@@ -256,8 +267,9 @@ describe("The Great Family Mix-Up public show", () => {
       "family-bookends-reinstalled",
     )
 
-    if (!installed.bundleDraft)
+    if (!installed.bundleDraft) {
       throw new Error(JSON.stringify(installed.diagnostics))
+    }
 
     const scenes = Object.values(installed.bundleDraft.extras.scenes).filter(
       (scene) => scene.kind === "opening" || scene.kind === "closing",
@@ -292,8 +304,9 @@ describe("The Great Family Mix-Up public show", () => {
       "family-rounds-test",
     )
 
-    if (!compiled.bundleDraft)
+    if (!compiled.bundleDraft) {
       throw new Error(JSON.stringify(compiled.diagnostics))
+    }
 
     const restored = tadaShowV1Schema.parse(
       nativeBundleToAuthoredShow(compiled.bundleDraft),
@@ -303,14 +316,15 @@ describe("The Great Family Mix-Up public show", () => {
       "family-rounds-reinstalled",
     )
 
-    if (!installed.bundleDraft)
+    if (!installed.bundleDraft) {
       throw new Error(JSON.stringify(installed.diagnostics))
+    }
 
     const scenes = Object.values(installed.bundleDraft.extras.scenes).filter(
       (scene) => scene.kind === "transition",
     )
     expect(scenes).toHaveLength(6)
-    scenes.forEach((scene, index) => {
+    for (const [index, scene] of scenes.entries()) {
       expect(scene.id).toMatch(/^[0-9a-f-]{36}$/u)
       const [step] = planTransition(
         null,
@@ -323,10 +337,11 @@ describe("The Great Family Mix-Up public show", () => {
         interlude: { title: scene.title },
       })
 
-      if (step.op !== "playZZWipe" || !step.interlude)
+      if (step.op !== "playZZWipe" || !step.interlude) {
         throw new Error(
           `Expected native wipe into interlude for ${scene.title}`,
         )
+      }
 
       const html = renderToStaticMarkup(
         createElement(FamilyMixupScene, {
@@ -339,8 +354,8 @@ describe("The Great Family Mix-Up public show", () => {
       ).slice(6, -7)
       expect(html).toContain(expectedTitle)
       expect(html).not.toContain("fm-event-eyebrow")
-    })
-    const title = familyMixupSections[5]
+    }
+    const [, , , , , title] = familyMixupSections
     for (const extra of [
       { roundNumber: 2, round: 3, id: "family-round-4" },
       { round: 3, id: "family-round-4" },
@@ -359,14 +374,22 @@ describe("The Great Family Mix-Up public show", () => {
   it("references real local PNG and MP4 bytes with labelled answer pictures and useful image descriptions", () => {
     const urls = new Set<string>()
     for (const card of makeShow().cards) {
-      if (card.kind === "media") urls.add(card.mediaUrl!)
+      if (card.kind === "media") {
+        urls.add(card.mediaUrl!)
+      }
 
-      if (card.kind !== "quiz" && card.kind !== "survey") continue
+      if (card.kind !== "quiz" && card.kind !== "survey") {
+        continue
+      }
 
-      if (card.media) urls.add(card.media.url)
+      if (card.media) {
+        urls.add(card.media.url)
+      }
 
       for (const answer of card.answers) {
-        if (!answer.imageUrl) continue
+        if (!answer.imageUrl) {
+          continue
+        }
 
         urls.add(answer.imageUrl)
         expect(answer.display).toBe("both")

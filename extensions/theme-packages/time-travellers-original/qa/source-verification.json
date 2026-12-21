@@ -1,0 +1,30 @@
+{
+  "status": "NOT_ACCEPTED",
+  "implementationBase": "5b199533ec1962e6de5059a10350cf0081df426b",
+  "packageId": "time-travellers-original",
+  "version": "1.0.0",
+  "sourceTests": {
+    "node": 12,
+    "passed": true,
+    "svgGeometryPairs": 10,
+    "exactGeometry": true
+  },
+  "nativeBuild": "NOT_RUN",
+  "chromium": "NOT_RUN",
+  "webkit": "NOT_RUN",
+  "physicalDevices": "NOT_RUN",
+  "audioReview": "NOT_RUN",
+  "animationVideo": "NOT_RUN",
+  "independentQA": "PENDING",
+  "deployment": "NOT_DEPLOYED",
+  "blocking": [
+    "Native year-overlay alignment at all viewport ratios must be personally checked.",
+    "Full task1221202064179252 contains22scene requirements; this bounded eight-scene renderer does not claim completion of missing dedicated memory/mystery/suspense/curtain formats."
+  ],
+  "commonRemaining": [
+    "Native compiler/type contract must pass against exact base.",
+    "Review long/short EN+HE text,2–5 image/text answers,surveys,QR/phone modes and actual standings/winner ties.",
+    "Desktop/tablet/phone/wide projector inChromiumandWebKit; physicaldevice testing separate.",
+    "Originalsoundtrack andtransition timing not claimed completed; platformaudio authority retained."
+  ]
+}

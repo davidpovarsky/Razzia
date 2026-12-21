@@ -7,6 +7,7 @@ import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import type { TadazzV4Data, TadazzV4Answer } from "./types"
 import { themeAdapterAsset, useOptionalShowTheme } from "../show-themes/context"
+import { PerfectPairInstructions } from "../perfect-pair-instructions/PerfectPairInstructions"
 
 export const FULL_SHOW_SCENES = [
   "company-opening",
@@ -324,6 +325,11 @@ export function Directory({ data }: { data: FullShowInput }) {
 
 export function PhoneInstructions({ data }: { data: FullShowInput }) {
   const text = useFullShowText()
+  const theme = useOptionalShowTheme()
+
+  if (theme?.definition.id === "perfect-pair") {
+    return <PerfectPairInstructions data={data} />
+  }
 
   return (
     <>

@@ -91,10 +91,9 @@ export function HowToPlay({ compact = false }: { compact?: boolean }) {
         {t("One laptop. One shared screen. Everyone joins in.")}
       </p>
       <div
-        className={
-          "explainer-grid customer-steps illustrated-steps" +
-          (compact ? " compact-steps" : " detailed-steps")
-        }
+        className={`explainer-grid customer-steps illustrated-steps ${
+          compact ? "compact-steps" : "detailed-steps"
+        }`}
       >
         {(compact ? homeSteps : detailedSteps).map((step, index) => (
           <article className="explain-card illustrated-step" key={step.title}>
@@ -106,7 +105,7 @@ export function HowToPlay({ compact = false }: { compact?: boolean }) {
             </div>
             <h3>{t(step.title)}</h3>
             <p>{t(step.copy)}</p>
-            {"browse" in step && step.browse && (
+            {"browse" in step && (
               <SiteLink
                 className="text-btn illustrated-browse"
                 href="/?view=store"

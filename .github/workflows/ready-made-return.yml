@@ -1,0 +1,80 @@
+name: Ready-made public return
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        description: Refresh is evidence only; browser requires the committed manifest.
+        options: [both, refresh, browser]
+        default: both
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ready-made-return-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  public_return:
+    name: Ready-made / ${{ matrix.operation }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        operation: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.operation == 'refresh' && '["refresh"]' || github.event_name == 'workflow_dispatch' && inputs.operation == 'browser' && '["browser"]' || '["refresh","browser"]') }}
+    env:
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      TQL_PACKAGE_CI_ISOLATED: "1"
+      READY_MADE_OPERATION: ${{ matrix.operation }}
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Verify the new admission controls
+        run: python3 -B -m unittest discover -s scripts/qa -p test_ready_made_return_ci.py -v
+
+      - name: Verify the original canonical native asset
+        run: python3 -B scripts/qa/quality_original_assets.py --output work/quality-lab/ready-made-source-assets.json
+
+      - name: Build an exact-source tool image without application execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/quality-lab/ready-made-return
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          docker pull node:26-bookworm
+          tql_node_image="$(docker image inspect --format '{{index .RepoDigests 0}}' node:26-bookworm)"
+          printf '%s\n' "$tql_node_image" > work/quality-lab/ready-made-base.txt
+          docker build --file scripts/qa/ready-made-return-ci.Dockerfile --build-arg "TQL_NODE_IMAGE=$tql_node_image" --build-arg "TQL_CANDIDATE_SHA=$CANDIDATE_SHA" --iidfile work/quality-lab/ready-made-image.id .
+
+      - name: Execute exactly the selected isolated operation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B scripts/qa/ci_ready_made_return.py "$READY_MADE_OPERATION" --image "$(cat work/quality-lab/ready-made-image.id)"
+
+      - name: Preserve only sealed original evidence
+        if: always()
+        uses: ./.github/actions/seal-artifact
+        with:
+          name: ready-made-${{ matrix.operation }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            work/quality-lab/ready-made-source-assets.json
+            work/quality-lab/ready-made-base.txt
+            work/quality-lab/ready-made-image.id
+            work/quality-lab/ready-made-return/${{ matrix.operation }}/*.json
+            work/quality-lab/ready-made-return/${{ matrix.operation }}/*.log
+            work/quality-lab/ready-made-return/${{ matrix.operation }}/container-resources
+            work/quality-lab/ready-made-return/${{ matrix.operation }}/generated
+            work/quality-lab/ready-made-return/${{ matrix.operation }}/verified
+            work/quality-lab/ready-made-return/${{ matrix.operation }}/workspace/docs/extensions/qa-evidence/unified-site-20261110
+          if-no-files-found: error
+          retention-days: 14

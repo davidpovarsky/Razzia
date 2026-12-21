@@ -78,9 +78,11 @@ describe("authored answer image treatment", () => {
     )
     expect(compiled.ok, JSON.stringify(compiled.diagnostics)).toBe(true)
 
-    if (!compiled.bundleDraft) throw new Error("Expected native bundle")
+    if (!compiled.bundleDraft) {
+      throw new Error("Expected native bundle")
+    }
 
-    const questionId = compiled.bundleDraft.extras.questionIds[5]
+    const [, , , , , questionId] = compiled.bundleDraft.extras.questionIds
     expect(
       compiled.bundleDraft.extras.perQuestion[questionId].answerVisuals?.map(
         (item) => item.imageTreatment,
@@ -100,7 +102,7 @@ describe("authored answer image treatment", () => {
     const visuals = Array.from({ length: 4 }, (_, answerIndex) => ({
       ...visual,
       answerIndex,
-      url: "/media/new-art-" + answerIndex + ".png",
+      url: `/media/new-art-${answerIndex}.png`,
       imageTreatment: "silhouette" as const,
     }))
     const question = buildStageQuestion({
@@ -161,7 +163,9 @@ describe("authored answer image treatment", () => {
     const show = tadaShowV1Schema.parse(getPublicDemo("family-mixup")!.show)
     const compiled = authoredShowToNativeBundleDraft(show, "silhouette-results")
 
-    if (!compiled.bundleDraft) throw new Error("Expected native bundle")
+    if (!compiled.bundleDraft) {
+      throw new Error("Expected native bundle")
+    }
 
     const { quizz, extras } = compiled.bundleDraft
     const questionIndex = 5

@@ -27,8 +27,17 @@ const Layers = createContext<{ target: HTMLElement | null; enabled: boolean }>({
   enabled: false,
 })
 
+interface ViewportSlotEnvelope extends Omit<ExtensionStateEnvelope, "extras"> {
+  extras?: ExtensionStateEnvelope["extras"]
+}
+
 export function viewportSlot(
   envelope: ExtensionStateEnvelope | null,
+  status?: string,
+): ShowThemeSlotId
+
+export function viewportSlot(
+  envelope: ViewportSlotEnvelope | null,
   status?: string,
 ): ShowThemeSlotId {
   if (envelope?.phase === "scene") {

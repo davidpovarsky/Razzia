@@ -87,28 +87,40 @@ export function elementStyleCss(
       )
       const custom = parsedCustom.success ? parsedCustom.data : undefined
       const customName = `tadazz-editable-${scope}-${index}`
-      const name =
-        v.effect === "fade"
-          ? "tadazz-editable-fade"
-          : v.effect === "scale"
-            ? "tadazz-editable-scale"
-            : v.effect === "float"
-              ? "tadazz-editable-float"
-              : custom
-                ? customName
-                : v.effect
-                  ? nativeMotion[v.effect]
-                  : undefined
+      const name = (() => {
+        if (v.effect === "fade") {
+          return "tadazz-editable-fade"
+        }
+
+        if (v.effect === "scale") {
+          return "tadazz-editable-scale"
+        }
+
+        if (v.effect === "float") {
+          return "tadazz-editable-float"
+        }
+
+        if (custom) {
+          return customName
+        }
+
+        return v.effect ? nativeMotion[v.effect] : undefined
+      })()
       const duration =
         v.effectDurationMs ??
         custom?.durationMs ??
         (v.effect === "float" ? 4000 : 900)
-      const animation =
-        v.effect === "none"
-          ? "none"
-          : name
-            ? `${name} ${duration}ms ${custom?.easing ?? (v.effect === "float" ? "ease-in-out" : "ease-out")} ${custom?.loop || v.effect === "float" ? "infinite alternate" : "both"}`
-            : undefined
+      const animation = (() => {
+        if (v.effect === "none") {
+          return "none"
+        }
+
+        if (name) {
+          return `${name} ${duration}ms ${custom?.easing ?? (v.effect === "float" ? "ease-in-out" : "ease-out")} ${custom?.loop || v.effect === "float" ? "infinite alternate" : "both"}`
+        }
+
+        return undefined
+      })()
       const motion = animation
         ? `
         ${target}{animation:${animation}!important}

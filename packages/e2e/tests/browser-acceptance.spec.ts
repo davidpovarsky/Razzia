@@ -593,151 +593,369 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
       "utf-8",
     )
 
-    // 2. Both independent editing sessions must read the same current baseline.
-    const openInitialSession = async (session: Page) => {
-      await openQuizzTab(session)
-      const [loaded] = await Promise.all([
-        session.waitForResponse(
+    type SaveMilestone =
+      | "opening_sessions"
+      | "baselines_loaded"
+      | "session1_editing"
+      | "before_first_manual_save"
+      | "after_first_manual_save"
+      | "first_disk_read"
+      | "later_conflict_flow"
+      | "final_disk_read"
+    type ObservedRevision = number | null | "unavailable"
+    type SaveRequest = import("@playwright/test").Request
+    type SaveResponse = import("@playwright/test").Response
+    interface SaveObservation {
+      ordinal: number
+      session: "session1" | "session2"
+      requestMilestone: SaveMilestone
+      expectedRevision: ObservedRevision
+      status: number | null
+      responseOrdinal: number | null
+      responseMilestone: SaveMilestone | null
+      receiptRevision: number | "not_observed" | "pending" | "unavailable"
+    }
+    const putLimit = 32
+    const observedPuts: SaveObservation[] = []
+    const pendingPuts = new Map<SaveRequest, SaveObservation>()
+    const detachListeners: Array<() => void> = []
+    const milestones: Array<{
+      name: SaveMilestone
+      observedPuts: number
+      observedResponses: number
+      diskRevision: ObservedRevision
+    }> = []
+    let milestone: SaveMilestone = "opening_sessions"
+    let observedResponses = 0
+    let overflowObserved = false
+    let observationFailed = false
+    let observationClosed = false
+    const savePath = `/api/extensions/quizzes/${quizzId}`
+    const observedRevision = (value: unknown): ObservedRevision => {
+      if (value === null) {
+        return null
+      }
+
+      if (
+        typeof value === "number" &&
+        Number.isSafeInteger(value) &&
+        value > 0
+      ) {
+        return value
+      }
+
+      return "unavailable"
+    }
+    const mark = (name: SaveMilestone, diskRevision?: unknown) => {
+      milestone = name
+      milestones.push({
+        name,
+        observedPuts: observedPuts.length,
+        observedResponses,
+        diskRevision: observedRevision(diskRevision),
+      })
+    }
+    const observeSaves = (session: Page, label: "session1" | "session2") => {
+      const onRequest = (request: SaveRequest) => {
+        if (
+          observationClosed ||
+          request.method() !== "PUT" ||
+          new URL(request.url()).pathname !== savePath
+        ) {
+          return
+        }
+
+        if (observedPuts.length === putLimit) {
+          overflowObserved = true
+
+          return
+        }
+
+        let expectedRevision: ObservedRevision = "unavailable"
+
+        try {
+          const payload: unknown = request.postDataJSON()
+
+          if (
+            typeof payload === "object" &&
+            payload !== null &&
+            "expectedRevision" in payload
+          ) {
+            expectedRevision = observedRevision(payload.expectedRevision)
+          }
+        } catch {
+          observationFailed = true
+        }
+
+        const observation: SaveObservation = {
+          ordinal: observedPuts.length + 1,
+          session: label,
+          requestMilestone: milestone,
+          expectedRevision,
+          status: null,
+          responseOrdinal: null,
+          responseMilestone: null,
+          receiptRevision: "not_observed",
+        }
+        observedPuts.push(observation)
+        pendingPuts.set(request, observation)
+      }
+      const onResponse = (response: SaveResponse) => {
+        const observation = pendingPuts.get(response.request())
+
+        if (observationClosed || observation?.responseOrdinal !== null) {
+          return
+        }
+
+        observedResponses += 1
+        observation.responseOrdinal = observedResponses
+        observation.responseMilestone = milestone
+        const status = response.status()
+        observation.status =
+          Number.isInteger(status) && status >= 100 && status <= 599
+            ? status
+            : null
+
+        if (status !== 200) {
+          observation.receiptRevision = "unavailable"
+
+          return
+        }
+
+        observation.receiptRevision = "pending"
+        void response.json().then(
+          (payload: unknown) => {
+            if (observationClosed) {
+              return
+            }
+
+            if (
+              typeof payload === "object" &&
+              payload !== null &&
+              "revision" in payload
+            ) {
+              const revision = observedRevision(payload.revision)
+
+              if (typeof revision === "number") {
+                observation.receiptRevision = revision
+
+                return
+              }
+            }
+
+            observation.receiptRevision = "unavailable"
+          },
+          () => {
+            if (!observationClosed) {
+              observation.receiptRevision = "unavailable"
+            }
+          },
+        )
+      }
+      detachListeners.push(
+        () => session.off("request", onRequest),
+        () => session.off("response", onResponse),
+      )
+      session.on("request", onRequest)
+      session.on("response", onResponse)
+    }
+
+    try {
+      // 2. Both independent editing sessions must read the same current baseline.
+      const openInitialSession = async (session: Page) => {
+        await openQuizzTab(session)
+        const [loaded] = await Promise.all([
+          session.waitForResponse(
+            (response) =>
+              response.request().method() === "GET" &&
+              new URL(response.url()).pathname ===
+                `/api/extensions/quizzes/${quizzId}`,
+          ),
+          quizzRow(session, subject)
+            .getByRole("button", { name: t("manager:quizz.edit") })
+            .click(),
+        ])
+        expect(loaded.status()).toBe(200)
+        expect(
+          ((await loaded.json()) as { extras: unknown }).extras,
+        ).toMatchObject({
+          schemaVersion: 2,
+          revision: 1,
+          defaults: { leaderboardPolicy: "everyN" },
+          leaderboard: { mode: "everyN", everyN: 1 },
+        })
+        await expect(session).toHaveURL(
+          new RegExp(`/manager/quizz/${quizzId}$`, "u"),
+        )
+      }
+      mark("opening_sessions")
+      observeSaves(session1, "session1")
+      await openInitialSession(session1)
+      const session2 = await newPage()
+      observeSaves(session2, "session2")
+      await openInitialSession(session2)
+      mark("baselines_loaded")
+
+      // 3. Session 1 modifies Leaderboard everyN to 5 and saves (revision becomes 2)
+      mark("session1_editing")
+      await openStudioSettings(session1)
+      const everyN1 = session1.locator('[data-testid="every-n-input"]')
+      await expect(everyN1).toBeVisible()
+      await everyN1.fill("5")
+
+      mark("before_first_manual_save")
+      await saveStudioQuiz(session1, quizzId)
+      await expect(session1.getByTestId("editor-save-status")).toHaveText(
+        "Saved",
+      )
+
+      mark("after_first_manual_save")
+
+      // Verify disk revision advanced to 2
+      const diskSidecar1 = JSON.parse(
+        fs.readFileSync(join(sidecarDir, `${quizzId}.json`), "utf-8"),
+      ) as { revision: number; leaderboard?: { everyN?: number } }
+      mark("first_disk_read", diskSidecar1.revision)
+      expect(diskSidecar1.revision).toBe(2)
+      expect(diskSidecar1.leaderboard?.everyN).toBe(5)
+
+      mark("later_conflict_flow")
+
+      // 4. Session 2 (has expectedRevision 1) modifies everyN to 3 and tries to save -> 409 Conflict
+      await openStudioSettings(session2)
+      const everyN2 = session2.locator('[data-testid="every-n-input"]')
+      await expect(everyN2).toBeVisible()
+      await everyN2.fill("3")
+
+      const conflictPromise = session2.waitForResponse(
+        (res) =>
+          res.url().includes(`/api/extensions/quizzes/${quizzId}`) &&
+          res.status() === 409,
+      )
+      await session2.getByRole("button", { name: t("common:save") }).click()
+      await conflictPromise
+
+      // Conflict modal must appear
+      const conflictModal = session2.locator('[data-testid="conflict-modal"]')
+      await expect(conflictModal).toBeVisible()
+      await expect(
+        session2.locator('[data-testid="conflict-title"]'),
+      ).toBeVisible()
+
+      await saveScreenshots(session2, "gate3-editor-conflict-modal.png")
+
+      // 5. Step A: Test CANCEL in conflict modal
+      const cancelBtn = session2.locator(
+        '[data-testid="conflict-cancel-button"]',
+      )
+      await expect(cancelBtn).toBeVisible()
+      await cancelBtn.click()
+      await expect(conflictModal).toBeHidden()
+      // Verify user edits are preserved after cancel
+      await expect(everyN2).toHaveValue("3")
+
+      // 6. Step B: Test RELOAD in conflict modal
+      await session2.getByRole("button", { name: t("common:save") }).click()
+      await expect(conflictModal).toBeVisible()
+      const reloadBtn = session2.locator(
+        '[data-testid="conflict-reload-button"]',
+      )
+      await expect(reloadBtn).toBeVisible()
+      const [reloaded] = await Promise.all([
+        session2.waitForResponse(
           (response) =>
             response.request().method() === "GET" &&
             new URL(response.url()).pathname ===
               `/api/extensions/quizzes/${quizzId}`,
         ),
-        quizzRow(session, subject)
-          .getByRole("button", { name: t("manager:quizz.edit") })
-          .click(),
+        reloadBtn.click(),
       ])
-      expect(loaded.status()).toBe(200)
-      expect(
-        ((await loaded.json()) as { extras: unknown }).extras,
-      ).toMatchObject({
-        schemaVersion: 2,
-        revision: 1,
-        defaults: { leaderboardPolicy: "everyN" },
-        leaderboard: { mode: "everyN", everyN: 1 },
-      })
-      await expect(session).toHaveURL(
+      expect(reloaded.status()).toBe(200)
+      await expect(conflictModal).toBeHidden()
+      // Verify latest server value (5) reloaded into form
+      await expect(everyN2).toHaveValue("5")
+
+      // 7. Step C: Test CONFIRMED FORCE OVERWRITE
+      // Session 1 makes another change and saves (revision becomes 3)
+      await openQuizzTab(session1)
+      await quizzRow(session1, subject)
+        .getByRole("button", { name: t("manager:quizz.edit") })
+        .click()
+      await openStudioSettings(session1)
+      await session1.locator('[data-testid="every-n-input"]').fill("9")
+      await saveStudioQuiz(session1, quizzId)
+      await expect(session1.getByTestId("editor-save-status")).toHaveText(
+        "Saved",
+      )
+
+      // Now Session 2 edits everyN to 7 (has expectedRevision 2, server is 3)
+      await everyN2.fill("7")
+      await session2.getByRole("button", { name: t("common:save") }).click()
+      await expect(conflictModal).toBeVisible()
+
+      // Click Force Overwrite -> Confirmation banner appears
+      const overwriteBtn = session2.locator(
+        '[data-testid="conflict-overwrite-button"]',
+      )
+      await expect(overwriteBtn).toBeVisible()
+      await overwriteBtn.click()
+
+      const confirmOverwriteBtn = session2.locator(
+        '[data-testid="conflict-confirm-overwrite-button"]',
+      )
+      await expect(confirmOverwriteBtn).toBeVisible()
+      await saveScreenshots(session2, "gate3-editor-conflict-overwrite.png")
+
+      // Confirm Force Overwrite -> Saves with expectedRevision: null
+      const overwritePromise = session2.waitForResponse(
+        (res) =>
+          res.request().method() === "PUT" &&
+          new URL(res.url()).pathname === `/api/extensions/quizzes/${quizzId}`,
+      )
+      await confirmOverwriteBtn.click()
+      expect((await overwritePromise).status()).toBe(200)
+      await expect(session2).toHaveURL(
         new RegExp(`/manager/quizz/${quizzId}$`, "u"),
       )
+      await expect(session2.getByTestId("editor-save-status")).toHaveText(
+        "Saved",
+      )
+
+      // Verify disk has overwritten value with incremented revision
+      const diskSidecarFinal = JSON.parse(
+        fs.readFileSync(join(sidecarDir, `${quizzId}.json`), "utf-8"),
+      ) as { revision: number; leaderboard?: { everyN?: number } }
+      mark("final_disk_read", diskSidecarFinal.revision)
+      expect(diskSidecarFinal.revision).toBe(4)
+      expect(diskSidecarFinal.leaderboard?.everyN).toBe(7)
+    } finally {
+      observationClosed = true
+
+      for (const detach of detachListeners) {
+        try {
+          detach()
+        } catch {
+          observationFailed = true
+        }
+      }
+
+      pendingPuts.clear()
+
+      try {
+        console.info(
+          "SCENARIO3_SAVE_OBSERVATION_V1",
+          JSON.stringify({
+            putLimit,
+            overflowObserved,
+            observationFailed,
+            milestones,
+            puts: observedPuts,
+          }),
+        )
+      } catch {
+        // Diagnostic logging must not replace the original test outcome.
+      }
     }
-    await openInitialSession(session1)
-    const session2 = await newPage()
-    await openInitialSession(session2)
-
-    // 3. Session 1 modifies Leaderboard everyN to 5 and saves (revision becomes 2)
-    await openStudioSettings(session1)
-    const everyN1 = session1.locator('[data-testid="every-n-input"]')
-    await expect(everyN1).toBeVisible()
-    await everyN1.fill("5")
-
-    await saveStudioQuiz(session1, quizzId)
-    await expect(session1.getByTestId("editor-save-status")).toHaveText("Saved")
-
-    // Verify disk revision advanced to 2
-    const diskSidecar1 = JSON.parse(
-      fs.readFileSync(join(sidecarDir, `${quizzId}.json`), "utf-8"),
-    ) as { revision: number; leaderboard?: { everyN?: number } }
-    expect(diskSidecar1.revision).toBe(2)
-    expect(diskSidecar1.leaderboard?.everyN).toBe(5)
-
-    // 4. Session 2 (has expectedRevision 1) modifies everyN to 3 and tries to save -> 409 Conflict
-    await openStudioSettings(session2)
-    const everyN2 = session2.locator('[data-testid="every-n-input"]')
-    await expect(everyN2).toBeVisible()
-    await everyN2.fill("3")
-
-    const conflictPromise = session2.waitForResponse(
-      (res) =>
-        res.url().includes(`/api/extensions/quizzes/${quizzId}`) &&
-        res.status() === 409,
-    )
-    await session2.getByRole("button", { name: t("common:save") }).click()
-    await conflictPromise
-
-    // Conflict modal must appear
-    const conflictModal = session2.locator('[data-testid="conflict-modal"]')
-    await expect(conflictModal).toBeVisible()
-    await expect(
-      session2.locator('[data-testid="conflict-title"]'),
-    ).toBeVisible()
-
-    await saveScreenshots(session2, "gate3-editor-conflict-modal.png")
-
-    // 5. Step A: Test CANCEL in conflict modal
-    const cancelBtn = session2.locator('[data-testid="conflict-cancel-button"]')
-    await expect(cancelBtn).toBeVisible()
-    await cancelBtn.click()
-    await expect(conflictModal).toBeHidden()
-    // Verify user edits are preserved after cancel
-    await expect(everyN2).toHaveValue("3")
-
-    // 6. Step B: Test RELOAD in conflict modal
-    await session2.getByRole("button", { name: t("common:save") }).click()
-    await expect(conflictModal).toBeVisible()
-    const reloadBtn = session2.locator('[data-testid="conflict-reload-button"]')
-    await expect(reloadBtn).toBeVisible()
-    const [reloaded] = await Promise.all([
-      session2.waitForResponse(
-        (response) =>
-          response.request().method() === "GET" &&
-          new URL(response.url()).pathname ===
-            `/api/extensions/quizzes/${quizzId}`,
-      ),
-      reloadBtn.click(),
-    ])
-    expect(reloaded.status()).toBe(200)
-    await expect(conflictModal).toBeHidden()
-    // Verify latest server value (5) reloaded into form
-    await expect(everyN2).toHaveValue("5")
-
-    // 7. Step C: Test CONFIRMED FORCE OVERWRITE
-    // Session 1 makes another change and saves (revision becomes 3)
-    await openQuizzTab(session1)
-    await quizzRow(session1, subject)
-      .getByRole("button", { name: t("manager:quizz.edit") })
-      .click()
-    await openStudioSettings(session1)
-    await session1.locator('[data-testid="every-n-input"]').fill("9")
-    await saveStudioQuiz(session1, quizzId)
-    await expect(session1.getByTestId("editor-save-status")).toHaveText("Saved")
-
-    // Now Session 2 edits everyN to 7 (has expectedRevision 2, server is 3)
-    await everyN2.fill("7")
-    await session2.getByRole("button", { name: t("common:save") }).click()
-    await expect(conflictModal).toBeVisible()
-
-    // Click Force Overwrite -> Confirmation banner appears
-    const overwriteBtn = session2.locator(
-      '[data-testid="conflict-overwrite-button"]',
-    )
-    await expect(overwriteBtn).toBeVisible()
-    await overwriteBtn.click()
-
-    const confirmOverwriteBtn = session2.locator(
-      '[data-testid="conflict-confirm-overwrite-button"]',
-    )
-    await expect(confirmOverwriteBtn).toBeVisible()
-    await saveScreenshots(session2, "gate3-editor-conflict-overwrite.png")
-
-    // Confirm Force Overwrite -> Saves with expectedRevision: null
-    const overwritePromise = session2.waitForResponse(
-      (res) =>
-        res.request().method() === "PUT" &&
-        new URL(res.url()).pathname === `/api/extensions/quizzes/${quizzId}`,
-    )
-    await confirmOverwriteBtn.click()
-    expect((await overwritePromise).status()).toBe(200)
-    await expect(session2).toHaveURL(
-      new RegExp(`/manager/quizz/${quizzId}$`, "u"),
-    )
-    await expect(session2.getByTestId("editor-save-status")).toHaveText("Saved")
-
-    // Verify disk has overwritten value with incremented revision
-    const diskSidecarFinal = JSON.parse(
-      fs.readFileSync(join(sidecarDir, `${quizzId}.json`), "utf-8"),
-    ) as { revision: number; leaderboard?: { everyN?: number } }
-    expect(diskSidecarFinal.revision).toBe(4)
-    expect(diskSidecarFinal.leaderboard?.everyN).toBe(7)
   })
 
   test("Scenario 4: Live Gameplay - Manager + 2 Web Players + Simulated Phone, Teams, Reveal & Reconnect", async ({

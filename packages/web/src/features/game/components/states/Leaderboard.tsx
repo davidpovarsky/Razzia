@@ -23,7 +23,7 @@ const AnimatedPoints = ({ from, to }: { from: number; to: number }) => {
     return unsubscribe
   }, [to, spring, display])
 
-  return <span className="drop-shadow-md">{displayValue}</span>
+  return <span className="shrink-0">{displayValue}</span>
 }
 
 const StreakBadge = ({ streak }: { streak: number }) => {
@@ -40,7 +40,7 @@ const StreakBadge = ({ streak }: { streak: number }) => {
           transition={{ type: "spring", stiffness: 400, damping: 20 }}
           role="img"
           aria-label={t("game:streak")}
-          className="ml-2 flex items-center gap-1 rounded-full bg-amber-700 p-1"
+          className="ml-2 flex shrink-0 items-center gap-1 rounded-full bg-amber-700 p-1"
         >
           <Fire className="size-7" />
         </motion.div>
@@ -92,10 +92,10 @@ const Leaderboard = ({ data: { oldLeaderboard, leaderboard } }: Props) => {
                   damping: 25,
                 },
               }}
-              className="bg-primary text-primary-foreground flex w-full justify-between rounded-xl p-2 text-xl font-bold sm:p-3 sm:text-2xl md:text-3xl"
+              className="bg-primary text-primary-foreground flex w-full items-center justify-between gap-3 rounded-xl p-2 text-xl font-bold sm:p-3 sm:text-2xl md:text-3xl"
             >
-              <span className="flex items-center gap-2 truncate drop-shadow-md">
-                {username}
+              <span className="flex min-w-0 flex-1 items-center gap-2 truncate">
+                <span className="min-w-0 truncate">{username}</span>
                 <StreakBadge streak={streak} />
               </span>
               {isAnimating ? (
@@ -104,7 +104,7 @@ const Leaderboard = ({ data: { oldLeaderboard, leaderboard } }: Props) => {
                   to={leaderboard.find((u) => u.id === id)?.points ?? 0}
                 />
               ) : (
-                <span className="drop-shadow-md">{points}</span>
+                <span className="shrink-0">{points}</span>
               )}
             </motion.div>
           ))}
@@ -114,7 +114,7 @@ const Leaderboard = ({ data: { oldLeaderboard, leaderboard } }: Props) => {
 
   return (
     <section className="relative mx-auto flex h-full min-h-0 w-full max-w-4xl flex-1 flex-col items-center justify-center overflow-hidden px-2 py-2">
-      <h2 className="mb-3 text-3xl font-bold text-white drop-shadow-md sm:mb-6 sm:text-4xl md:text-5xl">
+      <h2 className="mb-3 text-3xl font-bold text-white sm:mb-6 sm:text-4xl md:text-5xl">
         {t("game:leaderboard")}
       </h2>
       <TeamLeaderboardAdapter players={leaderboard}>

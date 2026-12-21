@@ -90,10 +90,8 @@ describe("six retained design samples", () => {
     )!
     expect(first.kind).toBe("quiz")
 
-    if (first.kind === "quiz") {
-      expect(first.question).toContain(
-        "Use the metal key, not the code, coin or lever",
-      )
-    }
+    expect(first.question).toContain(
+      "Use the metal key, not the code, coin or lever",
+    )
   })
 })

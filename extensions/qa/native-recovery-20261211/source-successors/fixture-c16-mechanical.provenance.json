@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSED_PARTIAL_MECHANICAL_SOURCE_SUCCESSOR_NOT_EXECUTED",
+  "candidateParent": "618ded0f09df76a749ca3c422489819a5d718602",
+  "predecessorAtC16": {
+    "path": "extensions/qa/native-recovery-20261211/fixture.tsx",
+    "bytes": 16295,
+    "sha256": "bc235595be0d33f40348cca49babfb4ed53ffee0dc2a2e01604c54062fb32f30",
+    "gitBlob": "c95aeba1adb9ac7d3c1cc915347abb6e2ac5b36c",
+    "mode": "100644"
+  },
+  "proposedFixture": {
+    "path": "extensions/qa/native-recovery-20261211/fixture.tsx",
+    "bytes": 16867,
+    "sha256": "d9158f51db2e2ce5a1d52d87434447e2f7201b493e4ed675e6ad5bb229da7158",
+    "gitBlob": "6d2224e4b25851191c30f642152dbfd36dd4f30c",
+    "mode": "100644"
+  },
+  "historicalRecord": {
+    "path": "extensions/qa/fixture-type-context/legacy-factory-2fa.provenance.json",
+    "gitBlob": "75f27b344e412f8e4c5d19aea972130d25236d07",
+    "sha256": "be90e5395df5c65746bff95ce37322794f29b965caed84f53c745d14d0845668",
+    "bytes": 4726,
+    "unchanged": true
+  },
+  "historicalConsumer": {
+    "source": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+    "path": "extensions/qa/native-recovery-20261211/fixture.tsx",
+    "sha256": "bc235595be0d33f40348cca49babfb4ed53ffee0dc2a2e01604c54062fb32f30",
+    "bytes": 16295,
+    "gitBlob": "c95aeba1adb9ac7d3c1cc915347abb6e2ac5b36c"
+  },
+  "historicalProducer": {
+    "source": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+    "path": "extensions/qa/native-recovery-20261211/native-check.mjs",
+    "sha256": "97cd680ee396a2e779a094e9432f09da81db0a806389174890a749beadce0d80",
+    "bytes": 29040,
+    "gitBlob": "46ecfa6c2c5cfac2ec2c53040af44657d02fc111"
+  },
+  "legacyOriginal": {
+    "source": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+    "path": "extensions/src/core/show-library/celebration-games.ts",
+    "sha256": "a0a5fb2b99a8efffa40d08edb816bc457db3262e70e652260ede00bbb6b21367",
+    "bytes": 5004,
+    "gitBlob": "1daac21e10e296efbef79abeb0c77b64f10bc272"
+  },
+  "dependencySemantics": "The actual native producer loads exact2fa factory bytes, then resolves its relative imports from the selected current source's extensions/src/core/show-library directory. This projection models that hybrid contract, not an all-2fa transitive graph.",
+  "sourceOnlyDisposition": {
+    "originalErrors": 235,
+    "proposedMechanicalFindings": 43,
+    "explicitResidualOriginalFindings": 192,
+    "lintExecuted": false,
+    "residualCategories": {
+      "missing-value-runtime-contract": 2,
+      "unsafe-or-any-contract": 179,
+      "unknown-value-coercion": 6,
+      "schema-or-component-api": 4,
+      "guard-versus-type-model": 1
+    }
+  },
+  "preservation": {
+    "importsAndFactoryBindings": "All original imports and style import order are byte-identical, including @qa/legacy-factory.",
+    "caseData": "EN/HE names and answers, all numeric scores/counts/percentages, scene identifiers, labels, media/control flags and converter UUID retain their original values.",
+    "componentTree": "Same lexical JSX/type-tag sequence; actual component tree and props were read. Only inert onClose body changes from empty to explicit undefined.",
+    "heightAssignment": "Capture el.style before evaluating config, matching original assignment-reference evaluation. Keep original surface getter reads, branch ordering, and the exact any-valued height-plus-px expression. No new fallback or coercion.",
+    "otherTernaries": "Immediate IIFEs keep every lazy scene comparison in its original expression position, including nativeScene within route object. Slot/key return annotations are only the literal unions already present in the old branches.",
+    "counters": "generation/serial are existing local numbers. Standalone increments become +=1. For ownGeneration, adapter.current is read first, generation increments second, then its new value is bound, preserving original declarator order.",
+    "promiseFrame": "The same two requestAnimationFrame calls and void resolution remain; only the ignored executor return is omitted.",
+    "errorHandling": "Existing errors, throws, conditions, failure guard and error pushes remain. Catch unknown annotation is erased; String(error) and its returned push result are unchanged.",
+    "publicFixtureAPI": "finish/pause/resume/replay/sample/unmount suffix is byte-identical. All eight awaits remain in the same original flow.",
+    "outstandingTypes": "All 27 explicit any findings and their broad contracts remain; no cast, runtime decoder, invented default, schema parse or guard removal was introduced.",
+    "runtimeAcceptance": "No module, formatter, lint, type, browser, Node, server or case execution; 43/192 describes original diagnostic disposition, not observed post-lint counts."
+  },
+  "companionDriverProposal": {
+    "preparedPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/c16-maintained-native-driver-source-v1/PREPARED.json",
+    "preparedSha256": "c2129a8919e5b0897905c616399cc3b8628fb2c3b38f5c6ebb9eda5c4a5cd263",
+    "relationship": "The separate driver packet accurately records its own C16 fixture baseline. This later fixture proposal is independently additive; future execution must bind the actually selected driver and fixture pair."
+  },
+  "historicalCapturesAndResultsModified": false,
+  "runtimeExecuted": false,
+  "visualAcceptance": null,
+  "candidateCommit": null
+}

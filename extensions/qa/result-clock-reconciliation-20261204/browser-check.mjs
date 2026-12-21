@@ -11,12 +11,13 @@ const here = path.dirname(fileURLToPath(import.meta.url)),
   root = path.resolve(here, "../../..")
 const colorBaseline = process.env.QA_COLOR_BASELINE === "1"
 const engine = process.env.QA_BROWSER ?? "chromium",
-  baseline = process.env.QA_BASELINE === "1"
+  baseline = process.env.QA_BASELINE === "1",
+  phasePrefix = baseline ? "before-" : "after-"
 const out = path.join(
   root,
   ".presentation-themes-evidence",
   "result-clock-reconciliation",
-  (colorBaseline ? "before-color-" : baseline ? "before-" : "after-") + engine,
+  (colorBaseline ? "before-color-" : phasePrefix) + engine,
 )
 await mkdir(out, { recursive: true })
 await build({
@@ -126,8 +127,11 @@ const server = createServer(async (req, res) => {
     res.end()
   }
 })
-await new Promise((r) => server.listen(0, "127.0.0.1", r))
-let browser, failure
+await new Promise((r) => {
+  server.listen(0, "127.0.0.1", r)
+})
+let browser = undefined,
+  failure = undefined
 
 try {
   browser = await (engine === "webkit" ? webkit : chromium).launch(
@@ -143,11 +147,14 @@ try {
     viewport: { width: 1280, height: 720 },
   })
   page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
-  await page.goto("http://127.0.0.1:" + server.address().port)
-  await page.waitForFunction(() => !!window.revealQA)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
+  await page.waitForFunction(() => Boolean(window.revealQA))
   const call = (method, ...args) =>
     page.evaluate(
-      async ({ method, args }) => window.revealQA[method](...args),
+      ({ method: fixtureMethod, args: fixtureArgs }) =>
+        new Promise((resolve) => {
+          resolve(window.revealQA[fixtureMethod](...fixtureArgs))
+        }),
       { method, args },
     )
   const sample = () => call("sample")
@@ -312,8 +319,9 @@ try {
       await call("patch", { resultElapsedMs: 1200, elapsedMs: 1200 })
       hidden(await sample())
       checks.push(
-        "authoritative paused correction restores the embargo with reducedMotion=" +
-          reduced,
+        `authoritative paused correction restores the embargo with reducedMotion=${
+          reduced
+        }`,
       )
     }
     await call("unmount")
@@ -325,7 +333,9 @@ try {
   failure = String(e.stack ?? e)
 } finally {
   await browser?.close()
-  await new Promise((r) => server.close(r))
+  await new Promise((r) => {
+    server.close(r)
+  })
 }
 
 const sourcePaths = [

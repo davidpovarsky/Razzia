@@ -138,7 +138,7 @@ describe("theme visual inheritance", () => {
       roles: { player: { slots: { question: { inheritance: "inherited" } } } },
     }
     const scope = updateScopedTheme(undefined, family, overrides)
-    const serialized = JSON.parse(JSON.stringify(scope))
+    const serialized: unknown = JSON.parse(JSON.stringify(scope))
     expect(
       resolveShowTheme({ selection: show, scope: serialized, role: "manager" })
         .slots.question.inheritance,

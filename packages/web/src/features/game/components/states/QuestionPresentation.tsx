@@ -50,7 +50,7 @@ export function NativeQuestionHeading({
         data-native-question-heading
         data-studio-element="title"
         className={clsx(
-          "max-w-5xl text-center leading-tight font-bold break-words text-[color:var(--show-theme-foreground,#fff)] drop-shadow-lg",
+          "max-w-5xl text-center leading-tight font-bold break-words text-[color:var(--show-theme-foreground,#fff)]",
           (() => {
             if (isUltraCompact) {
               return "text-lg sm:text-xl"

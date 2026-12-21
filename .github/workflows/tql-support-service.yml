@@ -1,0 +1,53 @@
+name: Support service original 89
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main, "integration/tadazz-next-*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  support-service:
+    name: Support service / original 89
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout the exact candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Select the original Node release
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "24.22.0"
+          check-latest: false
+      - name: Admit the current host and run the original ten-file selection once
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 \
+            /usr/bin/python3 -B "$GITHUB_WORKSPACE/scripts/qa/ci_support_service.py" \
+            --revision "$CANDIDATE_SHA" --repository "$GITHUB_REPOSITORY" \
+            --repository-path "$GITHUB_WORKSPACE" --event-name "$GITHUB_EVENT_NAME" \
+            --event-path "$GITHUB_EVENT_PATH" --run-id "$GITHUB_RUN_ID" \
+            --run-attempt "$GITHUB_RUN_ATTEMPT" --node "$(command -v node)" \
+            --export-uid "$(id -u)" --export-gid "$(id -g)"
+      - name: Seal all original hosted evidence
+        if: always()
+        uses: ./.github/actions/seal-artifact
+        with:
+          name: support-service89-${{ github.event.pull_request.head.sha || github.sha }}
+          path: work/quality-lab/support-service
+          if-no-files-found: error
+          retention-days: 14

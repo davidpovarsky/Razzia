@@ -35,13 +35,14 @@ export async function verifyMcpRevealAudio({
       "Original issuer/AppBridge/native stage and actual media; no mocked Audio, no live votes, no human-listening claim",
     checks: [],
   }
-  const file = path.join(evidence, engine + "-" + theme + "-reveal-audio.json")
+  const file = path.join(evidence, `${engine}-${theme}-reveal-audio.json`)
   const publish = () =>
-    fs.writeFileSync(file, JSON.stringify(witness, null, 2) + "\n")
+    fs.writeFileSync(file, `${JSON.stringify(witness, null, 2)}\n`)
   const check = (name, passed, observed) => {
     witness.checks.push({ name, passed: Boolean(passed), observed })
     publish()
   }
+
   try {
     const before = await readRecord()
     scenario.selection.context.locale = "en"
@@ -86,6 +87,7 @@ export async function verifyMcpRevealAudio({
           ?.shadowRoot ?? document
       const clock = () => {
         const stage = root().querySelector("[data-full-show-chapter]")
+
         return {
           at: performance.now(),
           chapter: stage?.getAttribute("data-full-show-chapter"),
@@ -121,11 +123,14 @@ export async function verifyMcpRevealAudio({
       )
       const tracked = []
       const observe = (element) => {
-        if (tracked.includes(element)) return tracked.indexOf(element)
+        if (tracked.includes(element)) {
+          return tracked.indexOf(element)
+        }
+
         const index = tracked.push(element) - 1
         for (const name of ["playing", "timeupdate", "ended", "pause"]) {
           element.addEventListener(name, () => {
-            if (!probe.done)
+            if (!probe.done) {
               probe.mediaEvents.push({
                 ...clock(),
                 event: name,
@@ -137,13 +142,17 @@ export async function verifyMcpRevealAudio({
                 loop: element.loop,
                 paused: element.paused,
               })
+            }
           })
         }
+
         return index
       }
-      for (const element of window.__nativeAudio) observe(element)
+      for (const element of window.__nativeAudio) {
+        observe(element)
+      }
       const playing = HTMLMediaElement.prototype.play
-      HTMLMediaElement.prototype.play = function (...args) {
+      HTMLMediaElement.prototype.play = function play(...args) {
         const index = observe(this)
         const attempt = {
           ...clock(),
@@ -156,7 +165,8 @@ export async function verifyMcpRevealAudio({
         }
         probe.plays.push(attempt)
         const result = playing.apply(this, args)
-        if (result?.then)
+
+        if (result?.then) {
           result.then(
             () => {
               attempt.status = "resolved"
@@ -169,12 +179,18 @@ export async function verifyMcpRevealAudio({
               attempt.error = error?.name ?? String(error)
             },
           )
+        }
+
         return result
       }
       let previous = ""
       const sample = () => {
-        if (probe.done) return
+        if (probe.done) {
+          return
+        }
+
         const state = clock()
+
         if (state.chapter?.endsWith(":results")) {
           const media = tracked
             .map((element, index) => ({
@@ -203,15 +219,19 @@ export async function verifyMcpRevealAudio({
             elapsed: state.elapsed,
             media: media.map((a) => [a.index, a.src, a.volume, a.paused]),
           })
+
           if (signature !== previous) {
             probe.samples.push({ ...state, media })
             previous = signature
           }
+
           if (state.elapsed >= 4200) {
             probe.done = true
+
             return
           }
         }
+
         requestAnimationFrame(sample)
       }
       sample()
@@ -223,6 +243,7 @@ export async function verifyMcpRevealAudio({
       )
       .waitFor()
     await iframe.getByTestId("full-show-demo-reveal").click()
+
     if (transport) {
       await child.waitForFunction(
         () =>
@@ -240,6 +261,7 @@ export async function verifyMcpRevealAudio({
             '[data-testid="full-show-native-surface"]',
           ).shadowRoot
           const stage = scope.querySelector("[data-full-show-chapter]")
+
           return {
             elapsed: Number(stage.getAttribute("data-playback-elapsed")),
             at: performance.now(),
@@ -288,6 +310,7 @@ export async function verifyMcpRevealAudio({
       await iframe.getByTestId("full-show-pause").click()
       await iframe.locator('[data-playback-paused="false"]').waitFor()
     }
+
     await child.waitForFunction(
       () => window.__mcpRevealAudio?.done,
       undefined,
@@ -309,9 +332,11 @@ export async function verifyMcpRevealAudio({
         group.push(media)
         grouped.set(media.src, group)
       }
-      for (const [url, elements] of grouped)
-        if (elements.length > 1)
+      for (const [url, elements] of grouped) {
+        if (elements.length > 1) {
           overlaps.push({ elapsed: sample.elapsed, url, elements })
+        }
+      }
     }
     witness.overlaps = overlaps
     const effects = observed.mediaEvents.filter(
@@ -408,9 +433,11 @@ export async function verifyMcpRevealAudio({
       resultEvents.filter((e) => e.name === "survey-reveal").length === 1,
       resultEvents.filter((e) => e.name === "survey-reveal"),
     )
+
     if (transport && !survey) {
       const replayAt = await child.evaluate(() => {
         window.__mcpRevealAudio.done = false
+
         return performance.now()
       })
       await iframe.getByTestId("full-show-replay").click()
@@ -425,6 +452,7 @@ export async function verifyMcpRevealAudio({
           '[data-testid="full-show-native-surface"]',
         ).shadowRoot
         const stage = scope.querySelector("[data-full-show-chapter]")
+
         return {
           elapsed: Number(stage.getAttribute("data-playback-elapsed")),
           events: window.__mcpRevealAudio.events.filter(
@@ -510,8 +538,9 @@ export async function verifyMcpRevealAudio({
         replay.media.filter((event) => normalize(event.src) === correctUrl),
       )
     }
+
     await iframe.locator(".widget-native-stage").screenshot({
-      path: path.join(evidence, engine + "-" + theme + "-reveal-audio.png"),
+      path: path.join(evidence, `${engine}-${theme}-reveal-audio.png`),
       animations: "allow",
     })
     const after = await readRecord()
@@ -535,17 +564,24 @@ export async function verifyMcpRevealAudio({
       "PASS",
       JSON.stringify(witness.checks.filter((c) => !c.passed)),
     )
+
     return witness
   } catch (error) {
     witness.status = "FAIL"
     witness.error = String(error.stack ?? error)
+
     try {
       const child = page.frames().find((f) => f.url().endsWith("/widget"))
-      if (child)
+
+      if (child) {
         witness.lastObserved = await child.evaluate(
           () => window.__mcpRevealAudio ?? null,
         )
-    } catch {}
+      }
+    } catch {
+      // Preserve the original failure if diagnostic capture also fails.
+    }
+
     publish()
     throw error
   }

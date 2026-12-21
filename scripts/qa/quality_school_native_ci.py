@@ -40,12 +40,21 @@ ORIGINAL_REPORT = "work/ci-e2e/tadazz-show/playwright-report.json"
 CONFIG = "packages/e2e/playwright.school-native.config.ts"
 ORIGINAL_CONFIG = "packages/e2e/playwright.tadazz-show.config.ts"
 ROUTING = "packages/e2e/ci-case-routing.json"
-ROUTING_SHA = "27447764f4f3f83fa21c7956e92a2b2f20cd0277121745e77dacb309b9abfea2"
+# The original153 baseline and all original lane arrays remain exact.
+# This routing adds only the separately admitted ordinary Studio support case.
+# Previous whole-file SHA256:27447764f4f3f83fa21c7956e92a2b2f20cd0277121745e77dacb309b9abfea2.
+ROUTING_SHA = "751cf8a67cab258b30afca9de0ae81ccbb6302268546f4e1a2b37371d3b4fd38"
 CONFIG_SHA = "0d2d209cf0cd5aeccbab04c586cc42b460ee033e12e79ec8f38e00fc32e08dae"
 ORIGINAL_CONFIG_SHA = "914d80aca079d9db93b54c66768a858ea65702a9a027cb161eef9b561a4b4791"
+# Historical 9eb449928baf77cb1bc2dc8af011b348d3d6fbbb oracle qualification.
+# Keep its pin as provenance; it is not current-source execution acceptance.
+SCHOOL_ORACLE_PREDECESSOR_SHA = "8262ad84d00d93b358f5c1d9090cd64eae25b9062186316bcf0fb7028e166abf"
+# eaafbc8629ff6185467b232c29ff34628b8105b5 follows authored product 2549ece:
+# its sole oracle delta removes the obsolete closing subtitle. The strict
+# authored-object and browser absence assertions remain required.
 QUALIFIED_SCHOOL_QA = {
     "packages/e2e/qa/school-native/global-setup.ts": "811291d16a43bd3112782b45c2f3b30baaf428663a4f748d472fc54062a2cbef",
-    "packages/e2e/qa/school-native/oracles.ts": "8262ad84d00d93b358f5c1d9090cd64eae25b9062186316bcf0fb7028e166abf",
+    "packages/e2e/qa/school-native/oracles.ts": "5d89d6173875ec079f54c888c7b489e74fc3309e084cfab10930c13de158967f",
     "packages/e2e/qa/school-native/oracles.test.ts": "e2f99c79490539db5fdb5e9781fe215cad5025f6fd6ad2c9e800ca953ba5239a",
 }
 BUILD_ARGV = ("pnpm", "--filter", "@razzia/web", "exec", "vite", "build", "--config",
@@ -116,6 +125,41 @@ PURE_ARGV = ("pnpm", "--filter", "@razzia/socket", "exec", "node", "--import", "
              "--test", "--test-reporter=tap", "../e2e/qa/school-native/oracles.test.ts")
 OWNERSHIP_POSITIVE = "import subprocess,sys,os; p=subprocess.Popen([sys.executable,'-c','import time;time.sleep(1)'],start_new_session=True); p.wait()"
 OWNERSHIP_NEGATIVE = "import subprocess,sys; subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)'],start_new_session=True)"
+
+
+# Only failures created in this module can contribute public command metadata.
+_COMMAND_OUTCOME_TOKEN = object()
+_COMMAND_OUTCOME_PHASES = (
+    "ownership-positive", "ownership-negative", "original", "verifier-controls",
+    "pure-controls", "discovery-command", "school-command",
+)
+
+
+def require_command_exit(condition, phase, exit_code):
+    if not condition:
+        error = ValueError("Command phase failed")
+        error._school_command_outcome = (_COMMAND_OUTCOME_TOKEN, phase, exit_code)
+        raise error
+
+
+def command_failure_outcome(error):
+    """Project only token-bound phase/exit metadata, never exception text."""
+    if type(error) is not ValueError:
+        return {}
+    attributes = object.__getattribute__(error, "__dict__")
+    if type(attributes) is not dict or len(attributes) != 1:
+        return {}
+    name, metadata = next(iter(dict.items(attributes)))
+    if type(name) is not str or name != "_school_command_outcome":
+        return {}
+    if type(metadata) is not tuple or len(metadata) != 3:
+        return {}
+    token, phase, exit_code = metadata
+    if token is not _COMMAND_OUTCOME_TOKEN or type(phase) is not str or phase not in _COMMAND_OUTCOME_PHASES:
+        return {}
+    if type(exit_code) is not int or not -255 <= exit_code <= 255:
+        return {}
+    return {"commandOutcome": {"phase": phase, "exitCode": exit_code, "classification": "EXIT_MISMATCH"}}
 
 
 def obj(value):
@@ -468,8 +512,8 @@ def verify_command(directory, root, argv, cwd, bound, expected_exit=0, residual_
             raise ValueError("Ownership counterexample was falsely admitted")
     else:
         verify_unit_records(intent, samples, command, interventions)
-    require(command["exit"] in expected_exit if isinstance(expected_exit, tuple) else command["exit"] == expected_exit,
-            "Original command failed")
+    require_command_exit(command["exit"] in expected_exit if isinstance(expected_exit, tuple) else command["exit"] == expected_exit,
+                         directory.name, command["exit"])
     for name in ("stdout", "stderr"):
         require(file_record(directory / name, root) == command[name], "Command log bytes changed")
     return command
@@ -772,7 +816,7 @@ def verify_seed(seed, imported):
         0: {"key": "welcome", "kind": "opening", "title": "Class Files", "subtitle": "Choose your answer. Share the moment.", "durationMs": 4000, "advance": "auto"},
         5: {"key": "halfway", "kind": "transition", "title": "Keep the momentum", "description": "There is still time for a surprise.", "durationMs": 2500, "advance": "auto"},
         10: {"key": "final-scores", "kind": "leaderboard", "title": "Your moment to shine", "durationMs": 6000, "advance": "manual"},
-        11: {"key": "thank-you", "kind": "closing", "title": "Thanks for playing together!", "subtitle": "Keep the laughter. Take the memories.", "durationMs": 5000, "advance": "manual"},
+        11: {"key": "thank-you", "kind": "closing", "title": "Thanks for playing together!", "durationMs": 5000, "advance": "manual"},
     }
     require(all(same_json(cards[index], value) for index, value in expected_scenes.items()), "Authored non-question scene changed")
     authored = [x for x in cards if x["kind"] in ("quiz", "survey")]
@@ -819,7 +863,15 @@ def verify_wires(value, seed):
             number(event["observedAt"])
         states = [event for event in wire if event["name"] == "extensions:state"]
         require(states and states[-1]["data"].get("phase") == "finished", "Native participant did not finish")
-        steps = [event["data"].get("extras", {}).get("activeTimelineStep", {}).get("id") for event in states]
+        steps = []
+        for event in states:
+            extras = event["data"].get("extras", {})
+            require(type(extras) is dict, "Passive state extras must be an object")
+            step = extras.get("activeTimelineStep", {})
+            if step is None:
+                continue
+            require(type(step) is dict, "Passive timeline step must be an object")
+            steps.append(step.get("id"))
         steps = [item for item in steps if isinstance(item, str)]
         require([item for index, item in enumerate(steps) if index == 0 or item != steps[index - 1]] == timeline,
                 "Original twelve-step journey not observed by each participant")
@@ -1242,6 +1294,7 @@ def main():
     except Exception as error:
         result = {"schema": SCHEMA, "status": "INCOMPLETE", "candidate": args.candidate,
                   "errorType": type(error).__name__, "error": str(error)}
+        result.update(command_failure_outcome(error))
     finally:
         signal.alarm(0)
         signal.signal(signal.SIGALRM, old_handler)

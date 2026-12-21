@@ -10,6 +10,7 @@ import {
 
 import type { UploadedMedia } from "@razzia/common/types/game"
 import type { NativeCreationPort } from "./creation-reservation"
+import type { VerifiedPublicPackage } from "../packages/public-publication"
 
 export interface StorageInjections {
   getPath: (subPath?: string) => string
@@ -18,6 +19,8 @@ export interface StorageInjections {
   updateQuizz: (id: string, data: unknown) => { id: string }
   deleteQuizz: (id: string) => void
   listMedia?: () => UploadedMedia[]
+  /** Native active-account author scope only; never a public request's principal. */
+  installPublicPackage?: (publication: VerifiedPublicPackage) => void
   /** Resolved only inside the trusted active-account scope; never caller input. */
   getThemeDefinitions?: () => readonly ShowThemeDefinition[]
   getInstalledAssets?: () => ReadonlyArray<

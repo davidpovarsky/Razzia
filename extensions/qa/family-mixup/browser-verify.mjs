@@ -80,12 +80,14 @@ const captures = new Map([
   [46, "square-grid"],
   [48, "vault-finale"],
 ])
-let server
-let browser
-let currentPage
+let server = undefined
+let browser = undefined
+let currentPage = undefined
 let serverLog = ""
 const pause = (milliseconds) =>
-  new Promise((resolve) => setTimeout(resolve, milliseconds))
+  new Promise((resolve) => {
+    setTimeout(resolve, milliseconds)
+  })
 const persist = () =>
   writeFile(path.join(output, "report.json"), JSON.stringify(report, null, 2))
 function check(condition, message, evidence) {
@@ -418,7 +420,7 @@ async function layout(page, label) {
   return evidence
 }
 
-async function questionIdentity(page, phase) {
+async function questionIdentity(page, expectedPhase) {
   const evidence = await page
     .getByTestId("catalogue-native-stage")
     .evaluate((element, phase) => {
@@ -448,13 +450,13 @@ async function questionIdentity(page, phase) {
         sameText: baseline?.text === text,
         count: element.querySelectorAll(".fm-question-text").length,
       }
-    }, phase)
+    }, expectedPhase)
   check(
     evidence.panel &&
       evidence.heading &&
       evidence.count === 1 &&
       evidence.sameText !== false,
-    `${phase}: question panel and heading retain their identity`,
+    `${expectedPhase}: question panel and heading retain their identity`,
     evidence,
   )
 

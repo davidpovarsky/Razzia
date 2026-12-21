@@ -62,8 +62,10 @@ const sample: TadazzV4Data = {
 function render(
   family: ApprovedThemeId,
   scene: TadazzV4Scene,
-  data: TadazzV4Data = sample,
-  version = "1.1.0",
+  {
+    data = sample,
+    version = "1.1.0",
+  }: { data?: TadazzV4Data; version?: string } = {},
 ) {
   const theme = resolveShowTheme({
     selection: { id: family, version, overrides: {} },
@@ -84,8 +86,8 @@ function render(
 }
 
 function questionFrom(markup: string) {
-  return markup.match(
-    /<section[^>]*data-testid="tadazz-question-panel"[\s\S]*?<\/section>/,
+  return /<section[^>]*data-testid="tadazz-question-panel"[\s\S]*?<\/section>/.exec(
+    markup,
   )?.[0]
 }
 
@@ -96,9 +98,9 @@ describe("approved theme version boundary and live content", () => {
       expect(isApprovedTheme(family, "1.1.0")).toBe(true)
       expect(isApprovedTheme(family, "1.0.0")).toBe(false)
       expect(render(family, "countdown")).toContain(`${family}-approved-stage`)
-      expect(render(family, "countdown", sample, "1.0.0")).not.toContain(
-        "ap-world",
-      )
+      expect(
+        render(family, "countdown", { data: sample, version: "1.0.0" }),
+      ).not.toContain("ap-world")
     },
   )
 
@@ -131,7 +133,7 @@ describe("approved theme version boundary and live content", () => {
       )
       expect(render(family, "countdown")).toContain("271")
       expect(
-        render(family, "countdown", { ...sample, teams: [] }),
+        render(family, "countdown", { data: { ...sample, teams: [] } }),
       ).not.toContain('data-testid="approved-live-scores"')
       expect(render(family, "voting-open")).not.toContain(
         'class="og-clock countdown-floater"',
@@ -149,16 +151,20 @@ describe("approved theme version boundary and live content", () => {
           alt: `Authored image ${index + 1}`,
         }))
         const html = render(family, "picture-answers", {
-          ...sample,
-          answers,
-          answerCount: count,
+          data: {
+            ...sample,
+            answers,
+            answerCount: count,
+          },
         })
         expect(html.match(/data-testid="tadazz-card-\d"/g)).toHaveLength(count)
         expect(
           html.match(/class="og-choice-image answer-image"/g),
         ).toHaveLength(count)
         expect(html).toContain('data-ap-picture-answers="true"')
-        for (const answer of answers) expect(html).toContain(answer.alt)
+        for (const answer of answers) {
+          expect(html).toContain(answer.alt)
+        }
       }
     },
   )
@@ -187,7 +193,7 @@ describe("approved theme version boundary and live content", () => {
         },
       ]
       for (const scene of ["voting-open", "survey-results"] as const) {
-        const html = render(family, scene, { ...sample, answers })
+        const html = render(family, scene, { data: { ...sample, answers } })
         expect(
           html.match(/class="og-choice-image answer-image"/g),
         ).toHaveLength(2)
@@ -210,33 +216,41 @@ describe("approved theme version boundary and live content", () => {
       expect(quiz).toContain("Correct answer")
       expect(quiz).toContain('class="answer-result-badge"')
       const multiple = render(family, "survey-results", {
-        ...sample,
-        solutions: [0, 2],
+        data: {
+          ...sample,
+          solutions: [0, 2],
+        },
       })
       expect(multiple.match(/is-correct/g)).toHaveLength(2)
       const tie = render(family, "survey-results", {
-        ...sample,
-        mode: "survey",
-        solutions: undefined,
-        counts: [4, 4, 1, 1],
+        data: {
+          ...sample,
+          mode: "survey",
+          solutions: undefined,
+          counts: [4, 4, 1, 1],
+        },
       })
       expect(tie.match(/is-favourite/g)).toHaveLength(2)
       expect(tie).toContain("Joint favourites")
       expect(tie).not.toContain("is-correct")
       const zero = render(family, "survey-results", {
-        ...sample,
-        mode: "survey",
-        solutions: undefined,
-        counts: [0, 0, 0, 0],
+        data: {
+          ...sample,
+          mode: "survey",
+          solutions: undefined,
+          counts: [0, 0, 0, 0],
+        },
       })
       expect(zero).not.toContain("is-favourite")
       expect(zero.match(/data-target-percentage="0"/g)).toHaveLength(4)
       expect(
         render(family, "top-pick", {
-          ...sample,
-          mode: "survey",
-          solutions: undefined,
-          counts: [0, 0, 0, 0],
+          data: {
+            ...sample,
+            mode: "survey",
+            solutions: undefined,
+            counts: [0, 0, 0, 0],
+          },
         }),
       ).toContain("No votes")
     },
@@ -264,7 +278,9 @@ describe("approved theme version boundary and live content", () => {
         "grand-finale",
       ] as const) {
         expect(
-          render(family, scene, { ...sample, winners: sample.answers }),
+          render(family, scene, {
+            data: { ...sample, winners: sample.answers },
+          }),
         ).toContain("approved-")
       }
       expect(render(family, "leaderboard")).toContain("Real alpha")
@@ -283,22 +299,22 @@ describe("approved theme version boundary and live content", () => {
         [0, "00:00"],
       ] as const) {
         const html = render(family, "countdown", {
-          ...sample,
-          remainingSeconds,
+          data: {
+            ...sample,
+            remainingSeconds,
+          },
         })
         expect(html).toContain('data-clock-format="mm:ss"')
         expect(html).toContain('role="timer"')
         expect(
-          html.match(/class="countdown-value"[^>]*>([^<]*)<\/span>/)?.[1],
+          /class="countdown-value"[^>]*>([^<]*)<\/span>/.exec(html)?.[1],
         ).toBe(expected)
       }
       expect(
-        render(
-          family,
-          "countdown",
-          { ...sample, remainingSeconds: 65 },
-          "1.0.0",
-        ),
+        render(family, "countdown", {
+          data: { ...sample, remainingSeconds: 65 },
+          version: "1.0.0",
+        }),
       ).toMatch(/class="countdown-value"[^>]*>65<\/span>/)
     },
   )
@@ -307,8 +323,10 @@ describe("approved theme version boundary and live content", () => {
     "keeps %s authored notes while removing generic presentation labels",
     (family) => {
       const results = render(family, "survey-results", {
-        ...sample,
-        note: "An authored explanation of the answer.",
+        data: {
+          ...sample,
+          note: "An authored explanation of the answer.",
+        },
       })
       expect(results).toContain("An authored explanation of the answer.")
       expect(render(family, "voting-open")).toContain(
