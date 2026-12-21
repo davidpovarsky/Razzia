@@ -1,5 +1,66 @@
 # Tadazz · מערכת משחקים
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`codex/tadazz-prior-fixes-20261220-a293f6`)
+
+- **מאגר:** `davidpovarsky/Razzia` · **ענף:** `codex/tadazz-prior-fixes-20261220-a293f6` · **בסיס מסונכרן:** `69d6be22e898` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `6,594` · **תיקיות קוד:** `331`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (codex/tadazz-prior-fixes-20261220-a293f6)
+
+```text
+  .agents/  (11)
+  .dockerignore
+  .env.example
+  .eslintignore
+  .github/  (26)
+  .gitignore
+  .prettierignore
+  .prettierrc.json
+  .vscode/  (2)
+  AGENTS.md
+  CLAUDE.md
+  CODE_ATLAS.md
+  Dockerfile
+  EVIDENCE_ARCHIVE.md
+  GEMINI.md
+  LICENSE
+  README.md
+  TADAZZ_LICENSE.md
+  TZILA_FIVE_OPTION_ACCEPTANCE.md
+  assets/  (10)
+  compose.yml
+  deploy/  (18)
+  docker/  (3)
+  docs/  (982)
+  extensions/  (3710)
+  oxlint.config.ts
+  package.json
+  packages/  (1619)
+  pnpm-lock.yaml
+  pnpm-workspace.yaml
+  scripts/  (139)
+  services/  (51)
+  tsconfig.json
+  vitest.config.ts
+```
+
+### התפלגות נתיבים (codex/tadazz-prior-fixes-20261220-a293f6)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| משאבים ונכסים | 2577 | `.agents/skills/tadazz-theme-creator/assets/theme-template/example.json` · `.dockerignore` |
+| מימוש | 1408 | `.agents/skills/tadazz-theme-creator/scripts/validate_theme.py` · `deploy/continuous/acceptance.test.mjs` |
+| מסכים וממשק | 1036 | `docs/activity-intelligence/evidence/cloud-v5-journey-synthetic-owned-preview.png` · `docs/activity-intelligence/evidence/journey-verified-synthetic-owned-preview.png` |
+| בדיקות | 680 | `.agents/skills/tadazz-theme-creator/tests/test_validate_theme.py` · `docs/extensions/plans/editor-hebrew-20261118/native-he-scenes.fixture.test.ts` |
+| שירותים וליבה | 445 | `.agents/skills/tadazz-theme-creator/assets/theme-template/client-brief.example.json` · `docs/activity-intelligence/evidence/cloud-v5-timeline-synthetic-retained-client-timeline.png` |
+| תיעוד | 320 | `.agents/skills/tadazz-theme-creator/SKILL.md` · `.agents/skills/tadazz-theme-creator/references/installation.md` |
+| מודלים וחוזים | 87 | `.agents/skills/tadazz-theme-creator/assets/theme-template/theme-manifest.schema.json` · `docs/extensions/plans/editor-hebrew-20261118/media-picker-audio/types.log.raw.gz` |
+| בנייה וכלים | 41 | `.agents/skills/tadazz-theme-creator/agents/openai.yaml` · `.github/CONTRIBUTING.md` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
