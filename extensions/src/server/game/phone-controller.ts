@@ -69,6 +69,7 @@ export interface PhoneGamePorts {
     identity: string,
     callId: string,
     join: () => string | null,
+    licenceIdentity?: string,
   ): string | null
   finishPhone(callId: string | undefined): void
   notifyPlayerUpdated(previous: string, player: Player, timedOut: boolean): void
@@ -495,6 +496,13 @@ export class GamePhoneController {
       ? normalizePhoneE164(input.phoneRaw)
       : null
 
+    // Caller identity comes only from the authenticated phone gateway, not a
+    // host-entered roster phone number. Anonymous rebinds are room-scoped.
+    const licenceIdentity = (rosterId: string) =>
+      normalizedPhone
+        ? `phone:${normalizedPhone}`
+        : `anonymous:${this.gameId}:${rosterId}`
+
     let rosterEntry = input.rosterPlayerId
       ? this.roster.entries.get(input.rosterPlayerId)
       : undefined
@@ -535,6 +543,7 @@ export class GamePhoneController {
           `roster:${rosterEntry.rosterPlayerId}`,
           input.callId,
           () => null,
+          licenceIdentity(rosterEntry.rosterPlayerId),
         )
 
         if (billingError) {
@@ -603,22 +612,27 @@ export class GamePhoneController {
       emit: (_event: string) => false,
     } as unknown as Socket
 
-    const joinErr = this.ports.admitPhone(`roster:${rId}`, input.callId, () => {
-      if (!rosterEntry) {
-        return this.playerManager.join(fakeSocket, displayName)
-      }
+    const joinErr = this.ports.admitPhone(
+      `roster:${rId}`,
+      input.callId,
+      () => {
+        if (!rosterEntry) {
+          return this.playerManager.join(fakeSocket, displayName)
+        }
 
-      // Only the actual resolved row can use the roster-specific native limit.
-      // Recheck inside the existing admission callback, before any Player event.
-      if (
-        this.roster.entries.get(rId) !== rosterEntry ||
-        rosterEntry.displayName !== displayName
-      ) {
-        return "errors:invalidRequest"
-      }
+        // Only the actual resolved row can use the roster-specific native limit.
+        // Recheck inside the existing admission callback, before any Player event.
+        if (
+          this.roster.entries.get(rId) !== rosterEntry ||
+          rosterEntry.displayName !== displayName
+        ) {
+          return "errors:invalidRequest"
+        }
 
-      return this.playerManager.joinResolvedRoster(fakeSocket, displayName)
-    })
+        return this.playerManager.joinResolvedRoster(fakeSocket, displayName)
+      },
+      licenceIdentity(rId),
+    )
 
     if (joinErr) {
       return this.rejected(input.callId, joinErr)

@@ -11,20 +11,32 @@ import sys
 import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "extensions/qa"))
+sys.dont_write_bytecode = True
+from _sdk_cache import (add_cache_arguments, split_cache_arguments, load_cache_config, cache_identity,
+                        check_source_cache, check_cache_receipt, render_cache_remote, cache_forward_arguments, preflight_cache)
+CACHE_ARGS, remaining = split_cache_arguments(sys.argv[1:])
+sys.argv = [sys.argv[0], *remaining]
 BASE = ROOT / "docs/extensions/plans/phase3-takeover-20261117"
 if len(sys.argv) != 2 or not re.fullmatch(r"tadazz-codex-[a-f0-9]{12}-[a-f0-9]{8}", sys.argv[1]):
     raise SystemExit("Pass the qualified source run directory name")
 source_run = sys.argv[1]
 inputs = json.loads((BASE / source_run / "input-manifest.json").read_text(encoding="utf8"))
+CACHE_CONFIG = load_cache_config(CACHE_ARGS, ROOT, inputs["sha"])
+check_source_cache(CACHE_CONFIG, inputs)
+preflight_cache(CACHE_CONFIG)
 run = f"tadazz-codex-browser-{inputs['sha'][:12]}-{uuid.uuid4().hex[:8]}"
 evidence = BASE / run
 evidence.mkdir()
 config = {"sha": inputs["sha"], "manifest": inputs["files"], "sourceRun": source_run, "run": run}
+if CACHE_CONFIG is not None:
+    config["sdkCache"] = CACHE_CONFIG
 REMOTE = r'''
 import hashlib,json,pathlib,shutil,subprocess,time
 c=CONFIG
-old="tadazz-phase2-20261116"
+old=c["sdkCache"]["qaContainer"] if c.get("sdkCache") else "tadazz-phase2-20261116"
 facts=json.loads(subprocess.check_output(["docker","inspect",old]))[0]
+sdk_cache_container(facts)
 assert facts["State"]["Running"] and facts["HostConfig"]["NetworkMode"]=="none"
 mount=next(m for m in facts["Mounts"] if m["Destination"]=="/evidence")
 assert mount["Type"]=="bind" and mount["RW"]
@@ -41,7 +53,7 @@ assert (rootfs/"cleanup").is_dir() and (rootfs/"root/.cache/ms-playwright").is_d
 # runc refuses magic /proc links as bind sources. Read the small SDK cache into
 # this run's owned evidence, and bind the real existing overlay root read-only.
 assert shutil.disk_usage(owned).free > 160*1024*1024
-original_deps=pathlib.Path(old_root)/"tmp/phase3-999ed90c/deps"
+original_deps=pathlib.Path(c["sdkCache"]["path"]) if c.get("sdkCache") else pathlib.Path(old_root)/"tmp/phase3-999ed90c/deps"
 def dependency_hashes(root):
     return {p.relative_to(root).as_posix(): ('link:'+p.readlink().as_posix() if p.is_symlink() else hashlib.sha256(p.read_bytes()).hexdigest()) for p in root.rglob('*') if p.is_symlink() or p.is_file()}
 expected_deps=dependency_hashes(original_deps)
@@ -107,18 +119,19 @@ try:
     receipt={"sha":c["sha"],"container":container,"network":"none","sourceReadOnly":True,"sourceFileCount":len(before),"allSourceHashesVerifiedBeforeAfter":before==after==c["manifest"],"sdkCacheFileCount":len(expected_deps),"sdkCacheHashesVerifiedBeforeAfter":dependency_hashes(deps)==expected_deps,"sdkCacheManifestSha256":hashlib.sha256(json.dumps(expected_deps,sort_keys=True).encode()).hexdigest(),"command":argv,"exit":result.returncode,"seconds":round(time.time()-started,3),"stdout":result.stdout,"stderr":result.stderr,"evidenceHostDirectory":str(owned),"customerMountAccessed":False,"productionChanged":False}
     receipt.update({'sourceRun':c['sourceRun'],'webArtifacts':web_before,'webArtifactsUnchanged':web_before==web_after})
     receipt.update({'widgetArtifacts':widget_before,'widgetArtifactsUnchanged':widget_before==widget_after,'widgetManifestSha256':widget_before['full-show-artifact.json']['sha256'],'widgetHtmlSha256':widget_before['full-show.html']['sha256']})
-    print(json.dumps(receipt,indent=2))
+    print(json.dumps(sdk_cache_receipt(receipt),indent=2))
 finally:
     subprocess.run(["docker","stop","--time","10",container],capture_output=True,check=True)
 '''
-remote = REMOTE.replace("c=CONFIG", "c=" + repr(config))
-result = subprocess.run(["ssh", "-i", str(pathlib.Path.home()/".ssh/tadazz_oracle_2026"), "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "ubuntu@132.145.25.168", "sudo -n python3 -"], input=remote, capture_output=True, text=True, encoding="utf8", timeout=420)
+remote = render_cache_remote(REMOTE, config)
+result = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "tadazz-prod", "sudo -n python3 -"], input=remote, capture_output=True, text=True, encoding="utf8", timeout=420)
 (evidence / "controller.stdout.log").write_text(result.stdout, encoding="utf8", newline="\n")
 (evidence / "controller.stderr.log").write_text(result.stderr, encoding="utf8", newline="\n")
 if result.returncode:
     print(result.stderr[-4000:])
     raise SystemExit(result.returncode)
 receipt=json.loads(result.stdout)
+check_cache_receipt(CACHE_CONFIG, receipt)
 (evidence / "receipt.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf8",newline="\n")
 print(json.dumps({"sha":receipt["sha"],"evidence":str(evidence),"exit":receipt["exit"],"seconds":receipt["seconds"],"allSourceHashesVerifiedBeforeAfter":receipt["allSourceHashesVerifiedBeforeAfter"]},indent=2))
 raise SystemExit(0 if receipt["exit"]==0 and receipt["allSourceHashesVerifiedBeforeAfter"] and receipt["sdkCacheHashesVerifiedBeforeAfter"] and receipt['webArtifactsUnchanged'] and receipt['widgetArtifactsUnchanged'] else 1)

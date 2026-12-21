@@ -5,6 +5,7 @@ import {
   quizExtrasV2Schema,
   normalizeLegacyStageLook,
   type AnyQuizExtras,
+  type ShowThemeDefinition,
 } from "../../core/index"
 
 import type { UploadedMedia } from "@razzia/common/types/game"
@@ -17,6 +18,11 @@ export interface StorageInjections {
   updateQuizz: (id: string, data: unknown) => { id: string }
   deleteQuizz: (id: string) => void
   listMedia?: () => UploadedMedia[]
+  /** Resolved only inside the trusted active-account scope; never caller input. */
+  getThemeDefinitions?: () => readonly ShowThemeDefinition[]
+  getInstalledAssets?: () => ReadonlyArray<
+    ShowThemeDefinition["assets"][number]
+  >
   /** Trusted owner-bound retained-theme check, shared with native media deletion. */
   isThemeMediaReferenced?: (name: string) => boolean
   /** Physical creation is opt-in at actual native composition; Map stagers omit it. */
@@ -75,8 +81,8 @@ function withoutUploadTransportMetadata(value: unknown): unknown {
     return value
   }
 
-  let changed = false
-  const mediaCatalog = record.mediaCatalog.map((entry: unknown) => {
+  const originalCatalog: unknown[] = record.mediaCatalog
+  const mediaCatalog = originalCatalog.map((entry) => {
     if (typeof entry !== "object" || entry === null || Array.isArray(entry)) {
       return entry
     }
@@ -88,12 +94,13 @@ function withoutUploadTransportMetadata(value: unknown): unknown {
     const item = { ...(entry as Record<string, unknown>) }
     delete item.format
     delete item.size
-    changed = true
 
     return item
   })
 
-  return changed ? { ...record, mediaCatalog } : value
+  return mediaCatalog.some((entry, index) => entry !== originalCatalog[index])
+    ? { ...record, mediaCatalog }
+    : value
 }
 
 export const readSidecar = (

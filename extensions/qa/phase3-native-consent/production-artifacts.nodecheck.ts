@@ -56,7 +56,7 @@ function fixture() {
     csp: {
       connectDomains: ["https://tadazz.com"],
       resourceDomains: ["https://tadazz.com"],
-      frameDomains: [],
+      frameDomains: [] as string[],
       baseUriDomains: ["https://tadazz.com"],
     },
     physicalSources: source,
@@ -264,4 +264,50 @@ test("reviewed media needs exact deployed bytes, theme, purpose and live file id
   assert.equal(result.builtinAssets.resolveAsset(ref, context), undefined)
   assert.equal(result.builtinAssets.resolveStoredUrl(url, context), undefined)
   assert.throws(() => result.assertAssets(principal, theme, [url]))
+})
+
+test("isolated package runtime origin must match the pinned artifact, while public URL admission stays exact", (t) => {
+  const f = fixture()
+  t.after(f.cleanup)
+  const runtimeOrigin = "https://runtime.example"
+  assert.throws(() =>
+    readProductionFullShowArtifacts({ ...f.seal(), runtimeOrigin }),
+  )
+  f.manifest.csp.frameDomains = [runtimeOrigin]
+  const options = { ...f.seal(), runtimeOrigin }
+  const result = readProductionFullShowArtifacts(options)
+  assert.deepEqual(result.resource.csp.frameDomains, [runtimeOrigin])
+  assert.equal(
+    preparePreviewUiResource(result.resource).domain,
+    "https://tadazz.com",
+  )
+  assert.equal(
+    result.publicAsset("/logo.svg")?.url,
+    "https://tadazz.com/logo.svg",
+  )
+  assert.equal(
+    result.publicAsset("https://foreign.example/logo.svg"),
+    undefined,
+  )
+  assert.equal(result.publicAsset("https://tadazz.com/api/accounts"), undefined)
+  assert.equal(result.publicAsset("/logo.svg?credential=no"), undefined)
+  assert.throws(() =>
+    readProductionFullShowArtifacts({
+      ...options,
+      runtimeOrigin: "https://different.example",
+    }),
+  )
+  assert.throws(() =>
+    readProductionFullShowArtifacts({
+      ...options,
+      runtimeOrigin: "https://tadazz.com",
+    }),
+  )
+  f.manifest.csp.frameDomains = ["https://*.example"]
+  assert.throws(() =>
+    readProductionFullShowArtifacts({
+      ...f.seal(),
+      runtimeOrigin: "https://*.example",
+    }),
+  )
 })

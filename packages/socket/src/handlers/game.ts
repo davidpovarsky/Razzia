@@ -169,7 +169,11 @@ export const gameSocketHandlers = ({ io, socket }: SocketContext) => {
     const playerGame = registry.getGameByPlayerSocketId(socket.id)
 
     if (playerGame) {
-      playerGame.setPlayerDisconnected(socket.id, reason === "ping timeout")
+      playerGame.setPlayerDisconnected(
+        socket.id,
+        reason === "ping timeout",
+        "native-disconnect",
+      )
 
       return
     }

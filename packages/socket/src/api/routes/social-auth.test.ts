@@ -10,7 +10,7 @@ import { auth } from "./auth"
 
 const origin = "https://tadazz.test"
 const pair = generateKeyPairSync("ec", { namedCurve: "prime256v1" })
-let directory: string
+let directory = ""
 beforeEach(() => {
   closeAccountDb()
   directory = mkdtempSync(join(tmpdir(), "tadazz-social-route-"))
@@ -28,7 +28,7 @@ beforeEach(() => {
   vi.stubEnv("TADAZZ_APPLE_PRIVATE_KEY_FILE", "")
   vi.stubEnv(
     "TADAZZ_APPLE_PRIVATE_KEY",
-    pair.privateKey.export({ format: "pem", type: "pkcs8" }).toString(),
+    pair.privateKey.export({ format: "pem", type: "pkcs8" }),
   )
 })
 afterEach(() => {
@@ -46,12 +46,14 @@ const cookies = (response: Response) =>
   response.headers.getSetCookie().map((value) => value.split(";")[0])
 
 function fixture() {
-  const exchange = vi.fn(async (config: { provider: "google" | "apple" }) => ({
-    provider: config.provider,
-    subject: "verified-fixture-subject",
-    email: "route@example.invalid",
-    emailAuthoritative: true,
-  }))
+  const exchange = vi.fn((config: { provider: "google" | "apple" }) =>
+    Promise.resolve({
+      provider: config.provider,
+      subject: "verified-fixture-subject",
+      email: "route@example.invalid",
+      emailAuthoritative: true,
+    }),
+  )
 
   return { app: createSocialAuthRoutes({ exchange }), exchange }
 }
@@ -267,4 +269,25 @@ describe("social login HTTP boundary", () => {
     expect(duplicate.headers.get("location")).toContain("social=failed")
     expect(exchange).not.toHaveBeenCalled()
   })
+  it.each([
+    [2048, 200],
+    [2049, 400],
+  ] as const)(
+    "keeps the initiation body limit at %i bytes",
+    async (bytes, status) => {
+      const { app } = fixture()
+      const response = await app.request(`${origin}/google/start`, {
+        method: "POST",
+        headers: jsonHeaders,
+        body: JSON.stringify({ returnTo: "/studio" }).padEnd(bytes, " "),
+      })
+
+      expect(response.status).toBe(status)
+      expect(
+        getAccountDb()
+          .prepare("SELECT COUNT(*) AS count FROM social_login_flows")
+          .get()!.count,
+      ).toBe(status === 200 ? 1 : 0)
+    },
+  )
 })

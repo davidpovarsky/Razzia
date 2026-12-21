@@ -10,6 +10,10 @@ import fs from "node:fs"
 import { join } from "node:path"
 import { createPackageFixture } from "../../../extensions/src/testkit/package-fixtures"
 import { packageSha } from "../../../extensions/src/server/packages/archive"
+import {
+  expectRuntimeLobby,
+  expectRuntimePlayerWait,
+} from "../utils/package-lobby"
 
 interface SequenceObservation {
   marker: string
@@ -430,14 +434,11 @@ test("package question sequence, persistent iframe and real SDK failure recovery
     const hostToolbar = page.getByTestId("manager-control-toolbar")
     await expect(hostStage).toHaveAttribute("data-show-scene", "lobby")
     await expect(hostToolbar).toHaveAttribute("data-host-lobby", "true")
-    // The approved shared join screen owns lobby even for installed packages.
-    // Its actual room PIN must remain available before the real package starts.
-    const hostLobby = page.getByTestId("tadazz-screen-lobby")
-    await expect(hostLobby).toBeVisible()
-    await expect(hostLobby.getByTestId("tadazz-lobby-pin")).toHaveText(
-      game.inviteCode,
-    )
-    await expect(page.getByTestId("package-runtime-frame")).toHaveCount(0)
+    // The declared lobby uses the real SDK while the engine retains room authority.
+    await expectRuntimeLobby(page, game.inviteCode, {
+      kind: "sandbox",
+      layout: style,
+    })
     const player = await playerContext.newPage()
     await player.goto(
       `http://127.0.0.1:3190/game?pin=${game.inviteCode}&lng=en`,
@@ -447,15 +448,11 @@ test("package question sequence, persistent iframe and real SDK failure recovery
     await expect(player).toHaveURL(
       new URL(game.gameId, "http://127.0.0.1:3190/party/").href,
     )
-    // SHOW_ROOM keeps joined players in their native waiting screen; the
-    // shared lobby/PIN is the host/projector surface, not a player stage.
-    const playerStage = player.getByTestId("tadazz-show")
-    await expect(playerStage).toHaveAttribute("data-role", "player")
-    await expect(playerStage).toHaveAttribute("data-show-scene", "wait")
-    const playerWait = player.getByTestId("tadazz-screen-wait")
-    await expect(playerWait).toBeVisible()
-    await expect(playerWait).toHaveText("Waiting for players")
-    await expect(player.getByTestId("package-runtime-frame")).toHaveCount(0)
+    // Joined players remain in wait without receiving a new PIN or answer authority.
+    await expectRuntimePlayerWait(player, game.gameId, {
+      kind: "sandbox",
+      layout: style,
+    })
     await expect(page.getByTestId("host-connected-counter")).toHaveText(
       /^1\s*\/\s*1$/u,
     )

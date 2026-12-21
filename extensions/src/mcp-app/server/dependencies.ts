@@ -1,3 +1,5 @@
+import type { ShowThemeDefinition } from "../../core/show-themes/definition.ts"
+import type { ShowThemeRegistry } from "../../core/show-themes/registry.ts"
 import type { StudioGamePort } from "./studio-games.ts"
 import type { SemanticDraftPort } from "./semantic-drafts.ts"
 import type { SemanticAuthoringPolicy } from "../contracts/semantic-edit.ts"
@@ -74,6 +76,18 @@ export interface DraftRepository {
 }
 
 export interface AuthoringPolicy {
+  /** Trusted account catalog; resolve only after principal authentication. */
+  readonly installedThemes?: (
+    accountId: string,
+  ) => readonly ShowThemeDefinition[]
+  /** Per-operation exact registry, never the process-wide installed catalog. */
+  readonly themeRegistry?: ShowThemeRegistry
+  /** Installed game package media, including files absent from theme assets. */
+  readonly installedAssets?: (
+    accountId: string,
+  ) => ReadonlyArray<ShowThemeDefinition["assets"][number]>
+  /** Exact private media references from the authenticated account catalog. */
+  readonly allowedPrivateAssetUrls?: ReadonlySet<string>
   readonly semantic?: SemanticAuthoringPolicy
   trustedDefaults?: unknown
   allowedPublicAssetUrls: ReadonlySet<string>

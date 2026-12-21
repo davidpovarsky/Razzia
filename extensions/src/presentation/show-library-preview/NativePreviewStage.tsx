@@ -347,6 +347,7 @@ export function NativePreviewStage({
       >
         <TadazzV4StageAdapter
           ref={attachStage}
+          direction={locale === "he" ? "rtl" : "ltr"}
           labels={labels.labels}
           v4Labels={labels.v4Labels}
           reducedMotion={

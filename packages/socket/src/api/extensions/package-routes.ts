@@ -1,3 +1,4 @@
+import { readMcpPreviewMediaSource } from "@razzia/socket/services/mcp-preview-media"
 import { Hono } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { HTTPException } from "hono/http-exception"
@@ -9,6 +10,9 @@ import {
   PackageError,
   inspectPackage,
   issueRuntimeAccess,
+  readMcpPreviewMediaAccess,
+  assertMcpPreviewMediaBytes,
+  mcpPreviewAncestors,
   normalizePackageDocument,
   packageMediaName,
   packageReviewSchema,
@@ -45,6 +49,83 @@ const revisionSchema = z.strictObject({
 })
 const app = new Hono<ApiEnv>()
 let activeImports = 0
+// Explicit short-lived content capability, independent of account cookies and live game commands.
+app.get("/mcp-preview-media/:ticket/:name", (c) => {
+  try {
+    const claim = readMcpPreviewMediaAccess(
+      c.req.param("ticket"),
+      packageRuntimeSecret(),
+    )
+    const ancestors = mcpPreviewAncestors(claim.parentOrigin)
+    const origin = c.req.header("origin")
+
+    if (origin && !ancestors.includes(origin)) {
+      return c.body(null, 403)
+    }
+
+    if (claim.sourceUrl.slice(7) !== c.req.param("name")) {
+      return c.body(null, 403)
+    }
+
+    const source = readMcpPreviewMediaSource(claim.ownerId, claim.sourceUrl)
+    assertMcpPreviewMediaBytes(claim, source.bytes)
+
+    if (source.contentType !== claim.contentType) {
+      return c.body(null, 403)
+    }
+
+    c.header("Cache-Control", "private, no-store")
+    c.header("Referrer-Policy", "no-referrer")
+    c.header("X-Content-Type-Options", "nosniff")
+    c.header("Content-Type", source.contentType)
+    c.header("Accept-Ranges", "bytes")
+    c.header("Vary", "Origin")
+
+    if (origin) {
+      c.header("Access-Control-Allow-Origin", origin)
+    }
+
+    const range = c.req.header("range")
+
+    if (range) {
+      const match = /^bytes=([0-9]*)-([0-9]*)$/u.exec(range)
+
+      if (!match || (!match[1] && !match[2])) {
+        return c.body(null, 416)
+      }
+
+      const size = source.bytes.byteLength
+      const start = match[1]
+        ? Number(match[1])
+        : Math.max(0, size - Number(match[2]))
+      const end = match[1] && match[2] ? Number(match[2]) : size - 1
+
+      if (
+        !Number.isSafeInteger(start) ||
+        !Number.isSafeInteger(end) ||
+        start < 0 ||
+        start > end ||
+        start >= size
+      ) {
+        c.header("Content-Range", `bytes */${size}`)
+
+        return c.body(null, 416)
+      }
+
+      const stop = Math.min(size - 1, end)
+      c.header("Content-Range", `bytes ${start}-${stop}/${size}`)
+
+      return c.body(
+        Uint8Array.from(source.bytes.subarray(start, stop + 1)).buffer,
+        206,
+      )
+    }
+
+    return c.body(Uint8Array.from(source.bytes).buffer, 200)
+  } catch {
+    return c.body(null, 403)
+  }
+})
 app.use("*", async (c, next) => {
   c.header("Cache-Control", "private, no-store")
 

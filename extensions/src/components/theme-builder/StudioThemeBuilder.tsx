@@ -8,14 +8,21 @@ import {
   PlatformScope,
   Select,
 } from "../../platform-ui"
-import { getNativeShowLibrary } from "../../core/show-library/native-library"
+import {
+  createShowThemeRegistry,
+  showThemeRegistry,
+} from "../../core/show-themes/registry"
+import {
+  showThemeText,
+  type ShowThemeDefinition,
+} from "../../core/show-themes/definition"
 import { getToken } from "@razzia/web/lib/session"
 import { siteRequest } from "../../site/adapters/client"
 import type { PreviewLocale } from "../../presentation/show-library-preview/i18n"
 import { createBuilderClient, type BuilderReceipt } from "./client"
 import {
   ThemeBuilderShell,
-  createNativeBuilderDocument,
+  createThemeBuilderDocument,
 } from "./ThemeBuilderShell"
 import { builderText } from "./strings"
 import { nativeBuilderText } from "./NativeLibraryPanel"
@@ -118,8 +125,11 @@ function AccountThemeBuilder({ accountId }: { accountId: string }) {
     [dirty, setDirty] = useState(false),
     [pending, setPending] = useState(false)
   const [destination, setDestination] = useState<string | null>(null),
-    [family, setFamily] = useState("razzia-original"),
+    [family, setFamily] = useState("razzia-original@1.0.0"),
     [name, setName] = useState(text("title"))
+  const [families, setFamilies] = useState<readonly ShowThemeDefinition[]>(() =>
+    showThemeRegistry.list(),
+  )
   const openRequest = useRef<AbortController | null>(null)
   useEffect(() => () => openRequest.current?.abort(), [])
   const changed = useCallback((value: boolean) => setDirty(value), [])
@@ -140,6 +150,7 @@ function AccountThemeBuilder({ accountId }: { accountId: string }) {
     setLoaded(false)
     setFailed(false)
     setCanAuthor(false)
+    setFamilies(showThemeRegistry.list())
     void siteRequest<{ workspaces: Record<string, string[]> }>(
       "/api/themes/workspaces",
       { signal: abort.signal },
@@ -161,10 +172,18 @@ function AccountThemeBuilder({ accountId }: { accountId: string }) {
           return
         }
 
-        const documents = await client.list(abort.signal)
+        const [documents, themeCatalog] = await Promise.all([
+          client.list(abort.signal),
+          siteRequest<{ definitions: unknown[] }>(
+            `/api/themes/builder/${encodeURIComponent(workspaceId)}/catalog`,
+            { signal: abort.signal },
+          ),
+        ])
+        const registry = createShowThemeRegistry(themeCatalog.definitions)
 
         if (!abort.signal.aborted) {
           setCanAuthor(true)
+          setFamilies(registry.list())
           setCatalog(documents)
         }
       })
@@ -205,7 +224,16 @@ function AccountThemeBuilder({ accountId }: { accountId: string }) {
       const receipt =
         id === "new"
           ? {
-              document: createNativeBuilderDocument(family, name),
+              document: createThemeBuilderDocument(
+                families.find(
+                  (definition) =>
+                    `${definition.id}@${definition.version}` === family,
+                ) ??
+                  (() => {
+                    throw new Error("theme-builder:unknown-family")
+                  })(),
+                name,
+              ),
               revision: 0,
               digest: "",
             }
@@ -314,16 +342,18 @@ function AccountThemeBuilder({ accountId }: { accountId: string }) {
                 disabled={pending || !canAuthor}
                 onChange={(event) => setFamily(event.target.value)}
               >
-                {Array.from(
-                  new Map(
-                    getNativeShowLibrary().families.map((item) => [
-                      item.ref.id,
-                      item,
-                    ]),
-                  ).values(),
-                ).map((item) => (
-                  <option key={item.ref.id} value={item.ref.id}>
-                    {nativeBuilderText(locale, item.definition.nameKey)}
+                {families.map((definition) => (
+                  <option
+                    key={`${definition.id}@${definition.version}`}
+                    value={`${definition.id}@${definition.version}`}
+                  >
+                    {showThemeText(
+                      definition,
+                      definition.nameKey,
+                      locale,
+                      (key) => nativeBuilderText(locale, key),
+                    )}{" "}
+                    · {definition.version}
                   </option>
                 ))}
               </Select>

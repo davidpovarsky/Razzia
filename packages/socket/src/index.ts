@@ -71,9 +71,15 @@ async function startServer() {
 
   createSocketServer(server)
 
-  server.listen(WS_PORT, () => {
-    console.log(`Server running on port ${WS_PORT}`)
-  })
+  server.listen(
+    {
+      port: WS_PORT,
+      ...(process.env.SOCKET_HOST ? { host: process.env.SOCKET_HOST } : {}),
+    },
+    () => {
+      console.log(`Server running on port ${WS_PORT}`)
+    },
+  )
 
   process.on("SIGINT", () => {
     Registry.getInstance().cleanup()

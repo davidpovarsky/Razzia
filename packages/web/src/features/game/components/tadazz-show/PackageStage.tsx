@@ -1,4 +1,9 @@
 import {
+  packageMediaLayers,
+  packageMediaSlots,
+} from "@razzia/extensions/presentation/package-runtime/media-slots"
+import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -17,12 +22,19 @@ import {
   packageUsesSandboxForPhase,
   projectPackageClock,
   projectPackageScene,
+  projectPackagePresentation,
+  packageSceneImageUrls,
   projectPackageLobbyAccess,
   selectPackageFrame,
   useShowTheme,
   type ShowScene,
 } from "@razzia/extensions/presentation"
-import type { RuntimeSnapshot } from "@razzia/extensions/core"
+import type {
+  RuntimeSnapshot,
+  CardStageAnimations,
+  QuestionDecoration,
+} from "@razzia/extensions/core"
+import { themeSlotForScene } from "@razzia/extensions/presentation/show-themes/scene"
 import type { BackgroundFill } from "@razzia/extensions/core/background-fill"
 import { usePackageBackgroundFill } from "@razzia/extensions/presentation/package-runtime/use-package-background-fill"
 import { requestAuthHeaders } from "@razzia/web/lib/request-auth"
@@ -55,10 +67,18 @@ export function PackageStage({
   serverTime,
   serverClockOffset = 0,
   onSubmit,
+  onResolveStoryTie,
   onFallback,
+  onRuntimeStateChange,
+  backgroundPresentation: incomingBackgroundPresentation,
   backgroundUrl: incomingBackgroundUrl,
   backgroundFill: incomingBackgroundFill,
   trustedOverlay,
+  trustedMedia,
+  stageAnimations,
+  questionDecoration,
+  answerEntranceKey,
+  answerEntranceElapsedMs,
   lobbyData,
   phaseElapsedMs: incomingPhaseElapsedMs,
   revealStage: incomingRevealStage,
@@ -78,11 +98,21 @@ export function PackageStage({
   serverTime: number
   serverClockOffset?: number
   onSubmit: (keys: number[]) => void
+  onResolveStoryTie?: (candidateIndex: number) => void
   children: ReactNode
   onFallback: () => void
+  onRuntimeStateChange?: (state: "loading" | "active" | "fallback") => void
+  backgroundPresentation?: NonNullable<
+    RuntimeSnapshot["presentation"]
+  >["background"]
   backgroundUrl?: string
   backgroundFill?: BackgroundFill
   trustedOverlay?: ReactNode
+  trustedMedia?: ReactNode
+  stageAnimations?: CardStageAnimations
+  questionDecoration?: QuestionDecoration
+  answerEntranceKey?: string
+  answerEntranceElapsedMs?: number
   lobbyData?: PublicLobbyDirectory
   phaseElapsedMs?: number
   revealStage?: "pending" | "audience" | "correct"
@@ -108,6 +138,7 @@ export function PackageStage({
     deadline: incomingDeadline,
     backgroundUrl: incomingBackgroundUrl,
     backgroundFill: incomingBackgroundFill,
+    backgroundPresentation: incomingBackgroundPresentation,
     phaseElapsedMs: incomingPhaseElapsedMs,
     revealStage: incomingRevealStage,
   })
@@ -120,6 +151,7 @@ export function PackageStage({
     deadline,
     backgroundUrl,
     backgroundFill,
+    backgroundPresentation,
     phaseElapsedMs,
     revealStage,
   } = presentation
@@ -164,7 +196,18 @@ export function PackageStage({
   }
 
   const frameKey = JSON.stringify([frame.scope, frame.generation])
-  const mountedFrameKey = useRef<string | null>(null)
+  // Project newly arriving images into the prepared document in place.
+  // Unmounting it while media loads spends the root-owned reading interval
+  // on another bootstrap and replaces the visible question. Cold admission
+  // still waits for all initial assets; failed media still uses native fallback.
+  const [mountedFrameKey, setMountedFrameKey] = useState<string | null>(null)
+  const observeRuntimeViewport = useCallback(
+    (element: HTMLDivElement | null) => {
+      observeViewport(element)
+      setMountedFrameKey(element ? frameKey : null)
+    },
+    [observeViewport, frameKey],
+  )
   // Keep the already loaded document and ticket through preparation and reading.
   const capabilityLifetime = frame.scene.kind === "other" ? scene.key : frameKey
   const capabilityKey = `${roomId}/${sourceDigest}/${theme.definition.id}@${theme.definition.version}/${theme.definition.runtime?.buildDigest ?? ""}`
@@ -215,6 +258,28 @@ export function PackageStage({
           (option) => option.imageUrl ?? "",
         )
       : []),
+    ...packageSceneImageUrls(scene),
+    ...[
+      theme.slots[themeSlotForScene(scene)].logoAssetId,
+      theme.slots[themeSlotForScene(scene)].mediaAssetId,
+      theme.slots[themeSlotForScene(scene)].overlayAssetId,
+    ].map(
+      (id) =>
+        theme.definition.assets.find(
+          (asset) => asset.id === id && asset.kind === "image",
+        )?.url ?? "",
+    ),
+    ...(theme.editableElements ?? []).map(
+      (element) =>
+        element.placement?.imageUrl ??
+        theme.definition.assets.find(
+          (asset) => asset.id === element.placement?.assetId,
+        )?.url ??
+        "",
+    ),
+    ...Object.values(theme.elements ?? {}).map(
+      (element) => element.imageUrl ?? "",
+    ),
     questionImage ?? "",
     backgroundFill ? "" : (backgroundUrl ?? ""),
   ].join("|")
@@ -281,7 +346,8 @@ export function PackageStage({
     const controller = new AbortController()
     void Promise.all(
       imageUrls.map(async (image) => {
-        if (!image.startsWith("/media/")) {
+        // Only already admitted same-origin platform media is converted to data.
+        if (!/^\/(media|tadazz-show)\//u.test(image)) {
           return null
         }
 
@@ -355,8 +421,7 @@ export function PackageStage({
     sandboxSupported &&
     !capabilityUnavailable &&
     !assetsUnavailable &&
-    (capabilityPending ||
-      (assetsPending && mountedFrameKey.current !== frameKey))
+    (capabilityPending || (assetsPending && mountedFrameKey !== frameKey))
   const available = Boolean(
     sandboxSupported &&
     !pending &&
@@ -393,18 +458,32 @@ export function PackageStage({
         pending,
       })
     : available
-  // Project newly arriving images into the prepared document in place.
-  // Unmounting it while media loads spends the root-owned reading interval
-  // on another bootstrap and replaces the visible question. Cold admission
-  // still waits for all initial assets; failed media still uses native fallback.
-  useLayoutEffect(() => {
-    mountedFrameKey.current = usingSandbox ? frameKey : null
-  }, [usingSandbox, frameKey])
   const awaitingSandbox =
     questionFamily &&
     packageQuestionContentSupported(content) === true &&
     pending &&
     !usingSandbox
+  const runtimeStateCallback = useRef(onRuntimeStateChange)
+  useLayoutEffect(() => {
+    runtimeStateCallback.current = onRuntimeStateChange
+  }, [onRuntimeStateChange])
+  useLayoutEffect(() => {
+    runtimeStateCallback.current?.(
+      retainingRuntimeFallback
+        ? "fallback"
+        : usingSandbox
+          ? "active"
+          : awaitingSandbox || pending
+            ? "loading"
+            : "fallback",
+    )
+  }, [
+    usingSandbox,
+    awaitingSandbox,
+    pending,
+    retainingRuntimeFallback,
+    frameKey,
+  ])
   const wasSandbox = useRef(false)
   const wasAwaitingSandbox = useRef(false)
   const fallbackCallback = useRef(onFallback)
@@ -458,6 +537,26 @@ export function PackageStage({
             }),
           }
         : {}),
+      presentation: projectPackagePresentation({
+        theme,
+        slot: themeSlotForScene(scene),
+        images,
+        stageAnimations,
+        questionDecoration,
+        scene,
+        background: backgroundPresentation,
+        answerEntranceKey: answerEntranceKey ?? `${roomId}:${questionId}`,
+        answerEntranceElapsedMs,
+      }),
+      mediaSlots: packageMediaSlots({ theme, scene, questionDecoration }),
+      canResolveStoryTie:
+        role === "manager" &&
+        phase === "interlude" &&
+        !paused &&
+        scene.kind === "scene" &&
+        Boolean(scene.activeSceneData?.fullShow?.tieCandidates?.length) &&
+        (scene.activeSceneData?.fullShow?.tieResolvedIndex ?? null) === null &&
+        Boolean(onResolveStoryTie),
       locale: i18n.language,
       reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
       serverTime,
@@ -480,17 +579,24 @@ export function PackageStage({
       phase,
       voteLocked,
       backgroundUrl,
+      backgroundPresentation,
       fillImage,
       lobbyData,
       phaseElapsedMs,
       revealStage,
       images,
       i18n.language,
+      theme,
+      stageAnimations,
+      questionDecoration,
+      answerEntranceKey,
+      answerEntranceElapsedMs,
       deadline,
       serverTime,
       remainingMs,
       paused,
       canAnswer,
+      onResolveStoryTie,
       t,
     ],
   )
@@ -537,13 +643,34 @@ export function PackageStage({
   }
 
   return (
-    <div ref={observeViewport} className="relative h-full w-full">
+    <div ref={observeRuntimeViewport} className="relative h-full w-full">
       <ThemeSandboxHost
         key={frameKey}
         url={url}
         snapshot={snapshot}
         title={t("extensions:packages.theme")}
         onAnswer={(ids) => onSubmit(ids.map(Number))}
+        onEstimation={(value) => onSubmit([value])}
+        onResolveStoryTie={onResolveStoryTie}
+        minimumSnapshotMetadataVersion={
+          ["lobby", "opening", "closing"].includes(phase) ||
+          Boolean(snapshot.fullShow?.tieCandidates?.length) ||
+          snapshot.questionType === "estimation" ||
+          snapshot.media?.type === "video" ||
+          snapshot.media?.type === "lottie" ||
+          snapshot.media?.type === "audio"
+            ? 3
+            : undefined
+        }
+        trustedMedia={trustedMedia}
+        trustedMediaSlots={packageMediaLayers({
+          theme,
+          scene,
+          questionDecoration,
+          paused,
+          elapsedMs:
+            scene.kind === "voting" ? answerEntranceElapsedMs : phaseElapsedMs,
+        })}
         onAudioCue={(cue) => {
           // The frame requests only presentation effects; music/timer/result cues
           // are driven by existing core events, never by an uploaded renderer.
@@ -566,6 +693,8 @@ export function PackageStage({
           )
         }}
         onFallback={() => {
+          runtimeStateCallback.current?.("fallback")
+
           if (questionFamily) {
             if (questionAdmission.reject(questionIdentity)) {
               // Notify the host after its replacement native stage mounts.

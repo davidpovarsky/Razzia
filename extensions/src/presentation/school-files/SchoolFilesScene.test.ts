@@ -13,6 +13,7 @@ import {
   TadazzCountdownScreen,
 } from "../tadazz-show/native-scene-screens"
 import type { TadazzV4Data, TadazzV4Scene } from "../tadazz-v4/types"
+import { TadazzV4Stage } from "../tadazz-v4/TadazzV4Stage"
 import {
   SchoolFilesWinner,
   SchoolFilesPlaybackProvider,
@@ -361,5 +362,62 @@ describe("original School Files composition on native controls", () => {
     ])
     frames[0].transform = "translateX(99px)"
     expect(correctRevealFrames("school-files")[0].transform).toBe("none")
+  })
+})
+
+describe("actual native School scene playback context", () => {
+  const frameTag = (html: string) =>
+    /<div class="sf-original bms-stage"[^>]*>/u.exec(visible(html))?.at(0)
+
+  it("passes the live pause and reduced-motion context through the actual native Stage", () => {
+    for (const paused of [false, true]) {
+      const html = render(
+        createElement(TadazzV4Stage, {
+          initialScene: "question",
+          initialData: question,
+          livePlayback: { paused },
+          reducedMotion: true,
+        }),
+      )
+      const tag = frameTag(html)
+      expect(tag).toBeDefined()
+      expect(tag).toContain(`data-paused="${String(paused)}"`)
+      expect(tag).toContain('data-reduced-motion="true"')
+      expect(visible(html)).toContain("What is 8 × 6?")
+    }
+  })
+
+  it("preserves explicit scene pause precedence and imperative fallback", () => {
+    for (const livePaused of [undefined, false, true]) {
+      for (const scenePaused of [undefined, false, true]) {
+        const html = render(
+          createElement(TadazzV4Stage, {
+            initialScene: "question",
+            initialData: { ...question, scenePaused },
+            livePlayback:
+              livePaused === undefined ? undefined : { paused: livePaused },
+          }),
+        )
+        const tag = frameTag(html)
+        expect(tag).toBeDefined()
+        expect(tag).toContain(
+          `data-paused="${String(scenePaused ?? livePaused ?? false)}"`,
+        )
+      }
+    }
+  })
+
+  it("does not redirect a saved 1.0 classic stage through the native School context", () => {
+    const html = render(
+      createElement(TadazzV4Stage, {
+        initialScene: "question",
+        initialData: question,
+        livePlayback: { paused: true },
+      }),
+      "question",
+      { version: "1.0.0" },
+    )
+    expect(frameTag(html)).toBeUndefined()
+    expect(visible(html)).toContain("What is 8 × 6?")
   })
 })

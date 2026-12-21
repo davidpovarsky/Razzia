@@ -17,12 +17,12 @@ const locale=new URLSearchParams(location.search).get("locale")??"en"
 document.documentElement.lang=locale;document.documentElement.dir=locale==="he"?"rtl":"ltr"
 window.__pickerQA=window.__catalogQA={observed:[],plays:[],progress:[],associations:[],selected:null}
 const qa=window.__catalogQA,OriginalAudio=window.Audio
-window.Audio=function(url?:string){
+window.Audio=new Proxy(OriginalAudio,{construct(_target,[url]:ConstructorParameters<typeof OriginalAudio>){
  const element=new OriginalAudio(url),original=element.play.bind(element)
  element.play=()=>{qa.plays.push({url:element.src,loop:element.loop});return original()}
  for(const name of ["loadedmetadata","timeupdate","ended"])element.addEventListener(name,()=>qa.progress.push({event:name,url:element.src,time:element.currentTime,loop:element.loop,duration:element.duration,volume:element.volume}))
  qa.observed.push(element);return element
-} as typeof Audio
+}})
 await i18next.init({lng:locale,fallbackLng:"en",resources,defaultNS:"common",interpolation:{escapeValue:false}})
 const query=new QueryClient({defaultOptions:{queries:{retry:false,staleTime:Infinity}}})
 function Fixture(){

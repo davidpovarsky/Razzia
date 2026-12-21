@@ -36,6 +36,8 @@ import type { SceneDescriptor } from "../tadazz-show/presentation-scene"
 import { GoldTrophy } from "../tadazz-show/GoldTrophy"
 import interimArtwork from "./family-interim-assets.json" with { type: "json" }
 import { familyLeaderboardPages } from "./leaderboard-reveal"
+import { FamilyRoundStars } from "./FamilyRoundStars"
+import "./family-winner-celebration.css"
 
 const pad = (value: number) => String(Math.max(0, value)).padStart(2, "0")
 const questions = new Set<TadazzV4Scene>([
@@ -356,8 +358,12 @@ function FamilyQuestion({
     >
       {data.showQuestionNumber !== false && data.number ? (
         <div className="fm-round-pill">
-          {data.mode === "survey" ? "FAMILY SURVEY" : labels.questionLabel}{" "}
-          <b>{pad(data.number)}</b>
+          {data.round && (
+            <span>
+              {labels.storyRound} {pad(data.round)} ·
+            </span>
+          )}
+          {labels.questionLabel} <b>{pad(data.number)}</b>
           {data.totalQuestions ? (
             <span>/ {pad(data.totalQuestions)}</span>
           ) : null}
@@ -413,10 +419,23 @@ function FamilyQuestion({
 }
 
 /** Only decorative foreground art; no baked titles or player data. */
-type FamilyInterimArt = keyof typeof interimArtwork
+type FamilyInterimArt = keyof typeof interimArtwork | "stars"
+
+export function familyRoundHeading(title?: string) {
+  const match = title
+    ?.trim()
+    .match(/^((?:סיבוב|round)\s+\d+)\s*[|:–—-]\s*(.+)$/iu)
+
+  return match ? { label: match[1], title: match[2] } : undefined
+}
 
 export function familyInterimArt(title?: string): FamilyInterimArt | undefined {
-  switch (title?.trim().toLowerCase().replace(/\s+/g, " ")) {
+  const topic = (familyRoundHeading(title)?.title ?? title)
+    ?.trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+
+  switch (topic) {
     case "inside 13 castlewood":
       return "castlewood"
 
@@ -438,6 +457,14 @@ export function familyInterimArt(title?: string): FamilyInterimArt | undefined {
       return "verdict"
 
     default:
+      if (topic && /כוכב|\bstars?\b/u.test(topic)) {
+        return "stars"
+      }
+
+      if (topic && /שורשים|עץ משפחה|\broots\b|family tree/u.test(topic)) {
+        return "freunds"
+      }
+
       return undefined
   }
 }
@@ -501,7 +528,17 @@ function FamilyFeatureArt({
       data-family-art={art}
       aria-hidden="true"
     >
-      <img src={editable.style?.imageUrl ?? interimArtwork[art].url} alt="" />
+      {art === "stars" && !editable.style?.imageUrl ? (
+        <FamilyRoundStars />
+      ) : (
+        <img
+          src={
+            editable.style?.imageUrl ??
+            (art === "stars" ? undefined : interimArtwork[art].url)
+          }
+          alt=""
+        />
+      )}
     </div>
   )
 }
@@ -515,6 +552,7 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
   const closing = scene.kind === "closing"
   const decorated = scene.kind === "transition"
   const art = decorated ? familyInterimArt(scene.title) : undefined
+  const roundHeading = decorated ? familyRoundHeading(scene.title) : undefined
   let heading: ReactNode = scene.title
 
   if (familyOpening) {
@@ -529,7 +567,7 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
     heading = (
       <StageFitText
         as="span"
-        text={scene.title ?? ""}
+        text={roundHeading?.title ?? scene.title ?? ""}
         className="fm-feature-fit"
         minFontSize={54}
       />
@@ -539,12 +577,17 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
   return (
     <FamilyFrame
       slot={themeSlotForSceneKind(scene.kind)}
-      className={`fm-event ${decorated ? "fm-feature-event fm-calm" : ""} ${art ? "fm-refined-interim" : ""} ${opening ? "fm-opening" : ""} ${closing ? "fm-closing" : ""}`}
+      className={`fm-event ${decorated ? "fm-feature-event fm-calm" : ""} ${art ? "fm-refined-interim" : ""} ${roundHeading ? "fm-round-interim" : ""} ${opening ? "fm-opening" : ""} ${closing ? "fm-closing" : ""}`}
     >
       <section
         className="fm-event-copy interlude-panel"
         key={scene.id ?? scene.title}
       >
+        {roundHeading && (
+          <p className="fm-round-heading" dir="auto">
+            {roundHeading.label}
+          </p>
+        )}
         <h1
           className="fm-event-title interlude-title"
           data-studio-element="title"
@@ -552,7 +595,7 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
         >
           {heading}
         </h1>
-        {!usesDemoCopy &&
+        {(!usesDemoCopy || Boolean(roundHeading)) &&
           (scene.subtitle || scene.description) &&
           (scene.subtitle || scene.description) !== scene.title && (
             <p
@@ -769,6 +812,12 @@ function FamilyWinnerCelebration({ paused }: { paused: boolean }) {
     "#f59338",
     "#e9b5f3",
   ]
+  const stars = [
+    { left: 4, top: 12, size: 280, delay: 150, duration: 6200, tilt: -8 },
+    { left: 18, top: 66, size: 210, delay: 450, duration: 7100, tilt: 7 },
+    { left: 68, top: 7, size: 230, delay: 800, duration: 6800, tilt: -6 },
+    { left: 81, top: 66, size: 250, delay: 1100, duration: 7600, tilt: 9 },
+  ]
 
   return (
     <>
@@ -800,6 +849,26 @@ function FamilyWinnerCelebration({ paused }: { paused: boolean }) {
             }
           />
         ))}
+        {stars.map(({ left, top, size, delay, duration, tilt }) => (
+          <div
+            key={`${left}:${top}`}
+            className="fm-winner-stars"
+            data-winner-star-art="faceted-svg"
+            style={
+              {
+                left: `${left}%`,
+                top: `${top}%`,
+                width: size,
+                height: size,
+                "--fm-winner-star-delay": `${delay}ms`,
+                "--fm-winner-star-duration": `${duration}ms`,
+                "--fm-winner-star-tilt": `${tilt}deg`,
+              } as CSSProperties
+            }
+          >
+            <FamilyRoundStars />
+          </div>
+        ))}
         {Array.from({ length: 72 }, (_, index) => (
           <i
             key={index}
@@ -829,6 +898,7 @@ export function FamilyMixupWinner({
   title,
   subtitle,
   points,
+  scoreText,
   winnerLabel = "WINNER!",
   thanksLabel,
   paused = false,
@@ -838,6 +908,7 @@ export function FamilyMixupWinner({
   title: string
   subtitle?: string
   points?: string
+  scoreText?: string
   winnerLabel?: string
   thanksLabel: string
   paused?: boolean
@@ -848,14 +919,20 @@ export function FamilyMixupWinner({
   const normalizeTitle = (value: string) =>
     value.trim().replace(/\s+/g, " ").toLowerCase()
   const headline = name || thanksLabel
-  const repeatsHeading = [showTitle || demoTitle, brandTitle, headline].some(
-    (candidate) => normalizeTitle(candidate) === normalizeTitle(title),
-  )
+  const repeatsHeading = [
+    showTitle || demoTitle,
+    brandTitle,
+    headline,
+    winnerLabel,
+  ].some((candidate) => normalizeTitle(candidate) === normalizeTitle(title))
 
   return (
     <FamilyFrame
       slot="closing"
-      className="fm-champion fm-feature-winner fm-calm"
+      className={[
+        "fm-champion fm-feature-winner fm-calm",
+        name ? "fm-winner-active" : "",
+      ].join(" ")}
     >
       <section className="fm-event-copy" data-winner-paused={paused}>
         {name && title && !repeatsHeading && (
@@ -884,8 +961,12 @@ export function FamilyMixupWinner({
           </h1>
           {score !== undefined && (
             <div className="fm-champion-score">
-              {score.toLocaleString()}
-              <small>{points || "POINTS"}</small>
+              {scoreText ?? (
+                <>
+                  {score.toLocaleString()}
+                  <small>{points || "POINTS"}</small>
+                </>
+              )}
             </div>
           )}
         </div>

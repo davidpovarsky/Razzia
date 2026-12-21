@@ -7,7 +7,10 @@ export function previewSampleSceneData(
   locale: string,
   celebration?: "leaderboard" | "podium" | "winner" | "closing",
 ): ActiveSceneData | null | undefined {
-  if (supplied?.leaderboard?.entries.length) return supplied
+  if (supplied?.leaderboard?.entries.length) {
+    return supplied
+  }
+
   if (
     celebration === "closing" ||
     (kind !== "leaderboard" && kind !== "closing" && celebration !== "winner")

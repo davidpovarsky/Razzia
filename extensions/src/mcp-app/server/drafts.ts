@@ -1,5 +1,6 @@
 import { canonicalJson } from "../contracts/canonical.ts"
 import { authoredJson, draftData, locale } from "../contracts/schemas.ts"
+import { resolveAuthoringPolicy } from "./authoring-policy.ts"
 import { normalizeStoredDraft } from "./authoring.ts"
 import type { Dependencies, VerifiedPrincipal } from "./dependencies.ts"
 import { ToolError, unavailable } from "./errors.ts"
@@ -11,7 +12,11 @@ const storedDraft = draftData
   })
   .strict()
 
-export function checkedDraft(raw: unknown, deps: Dependencies) {
+export function checkedDraft(
+  raw: unknown,
+  deps: Dependencies,
+  accountId?: string,
+) {
   if (!deps.authoring) {
     throw unavailable()
   }
@@ -20,7 +25,7 @@ export function checkedDraft(raw: unknown, deps: Dependencies) {
     const record = storedDraft.parse(raw)
     const checked = normalizeStoredDraft(
       record.authoredShowJson,
-      deps.authoring,
+      resolveAuthoringPolicy(deps.authoring, accountId),
     )
 
     if (
@@ -54,7 +59,7 @@ export async function readDraft(
     throw new ToolError("NOT_FOUND")
   }
 
-  const record = checkedDraft(raw, deps)
+  const record = checkedDraft(raw, deps, p.accountId)
 
   if (record.draftId !== id) {
     throw new ToolError("INTERNAL")

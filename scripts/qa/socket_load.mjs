@@ -2,9 +2,10 @@
 import assert from "node:assert/strict"
 import { parseSocketLoadOptions } from "./socket_load_options.mjs"
 import { createDriverShutdownObservation } from "./socket_shutdown_observation.mjs"
+import { waitForLoadFixtureReady } from "./socket_load_startup.mjs"
 import { spawn, execFileSync } from "node:child_process"
 import { createRequire } from "node:module"
-import { randomUUID, createHash } from "node:crypto"
+import { randomUUID, randomBytes, createHash } from "node:crypto"
 import {
   mkdirSync,
   existsSync,
@@ -16,7 +17,6 @@ import {
 import { resolve, dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { availableParallelism, loadavg } from "node:os"
-import { createServer } from "node:net"
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..")
 const require = createRequire(
@@ -30,7 +30,7 @@ const load = parseSocketLoadOptions(
 const { count, roomCount, seatsPerRoom, output } = load
 assert.equal(process.env.TQL_LOAD_ISOLATED, "1")
 assert.notEqual(process.env.NODE_ENV, "production")
-const api = "http://127.0.0.1:39532"
+let api = null
 const config = join(root, "packages/e2e/.config")
 const phasePath = join(output, "phase.txt")
 const sockets = [],
@@ -288,7 +288,7 @@ const receipt = {
     billingEnabled: false,
     activityEnabled: true,
     gameSpeed: 1,
-    apiPort: 39532,
+    apiPort: null,
     joinConcurrency: 10,
   },
   hostBefore: {
@@ -315,6 +315,7 @@ const receipt = {
       "packages/socket/src/services/activity-store.ts",
       "extensions/src/server/game/audience.ts",
       "extensions/qa/site-fixture-server.ts",
+      "scripts/qa/socket_load_startup.mjs",
     ].map((path) => [path, digest(readFileSync(join(root, path)))]),
   ),
   limitations: [
@@ -349,22 +350,22 @@ try {
     !existsSync(config),
     "Existing isolated config must be preserved; choose a clean owned worktree",
   )
-  await new Promise((done, reject) => {
-    const probe = createServer()
-    probe.once("error", reject)
-    probe.listen(39532, "127.0.0.1", () => probe.close(done))
-  })
   mkdirSync(config, { recursive: true, mode: 0o700 })
   writeFileSync(join(config, "tql-load-owned"), "isolated")
   ownedConfig = true
   mark("startup")
+  const startupBeganMs = Date.now()
+  const startupDeadline = startupBeganMs + 60000
+  const startupBeganAt = new Date(startupBeganMs).toISOString()
+  const startupChallenge = randomBytes(32).toString("hex")
   const env = {
     ...process.env,
     NODE_ENV: "test",
     CONFIG_PATH: config,
     MANAGER_PASSWORD: "e2e-password",
     JWT_SECRET: "quality-lab-isolated-native-engine-secret-only",
-    SOCKET_PORT: "39532",
+    SOCKET_PORT: "0",
+    TQL_LOAD_STARTUP_CHALLENGE: startupChallenge,
     GAME_SPEED: "1",
     TADAZZ_ACCOUNTS_ENABLED: "false",
     TADAZZ_BILLING_ENABLED: "false",
@@ -393,24 +394,59 @@ try {
     {
       cwd: root,
       env,
-      stdio: ["ignore", "pipe", "pipe"],
+      stdio: ["ignore", "pipe", "pipe", "ipc"],
     },
   )
   shutdownObservation.bindChild(child.pid)
   const serverLog = createWriteStream(join(output, "server.log"))
   child.stdout.pipe(serverLog)
   child.stderr.pipe(serverLog)
+  const startupBinding = await waitForLoadFixtureReady(
+    child,
+    startupChallenge,
+    startupDeadline - Date.now(),
+  )
+  api = `http://${startupBinding.boundHost}:${startupBinding.boundPort}`
+  receipt.config.apiPort = startupBinding.boundPort
+  receipt.startupBinding = {
+    ...startupBinding,
+    origin: api,
+    beganAt: startupBeganAt,
+    readyReceivedAt: now(),
+    budgetMs: 60000,
+  }
   await until(
     async () => {
       try {
-        return (await call("/health")).status === "ok"
+        const remaining = startupDeadline - Date.now()
+        assert(remaining > 0, "Timed out: original server startup")
+
+        const response = await fetch(`${api}/api/health`, {
+          method: "GET",
+          signal: AbortSignal.timeout(Math.min(15000, remaining)),
+          headers: { Origin: api },
+        })
+        const value = await response.json()
+
+        return response.ok && value.status === "ok"
       } catch {
         return false
       }
     },
     "original server startup",
-    60000,
+    startupDeadline - Date.now(),
   )
+  assert.equal(child.exitCode, null)
+  assert.equal(child.signalCode, null)
+  const healthVerifiedMs = Date.now()
+  assert(
+    healthVerifiedMs < startupDeadline,
+    "Timed out: original server startup",
+  )
+  receipt.startupBinding.healthVerifiedAt = new Date(
+    healthVerifiedMs,
+  ).toISOString()
+  receipt.startupBinding.elapsedMs = healthVerifiedMs - startupBeganMs
   mark("warmup")
   async function warmupProbe() {
     await call("/health")

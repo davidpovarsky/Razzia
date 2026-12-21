@@ -48,6 +48,7 @@
     "server/**/*.ts",
     "tests/server/**/*.ts",
     "first-party/**/*.ts",
-    "tests/first-party/**/*.ts"
+    "tests/first-party/**/*.ts",
+    "../presentation/tadazz-css.d.ts"
   ]
 }

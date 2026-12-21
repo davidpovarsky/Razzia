@@ -74,6 +74,20 @@ export function BillingPanel(props: BillingPanelProps) {
             <p key={licence.id} className="text-sm">
               {t("eventPlanDetails", { participants: licence.participants })} ·{" "}
               {new Date(licence.expiresAt).toLocaleDateString()}
+              {licence.uniqueParticipantsUsed !== undefined && (
+                <>
+                  {" · "}
+                  {t("licenceUnique", {
+                    count: licence.uniqueParticipantsUsed,
+                    limit: licence.participants,
+                  })}
+                  {" · "}
+                  {t("licencePractice", {
+                    count: licence.practiceParticipantsUsed ?? 0,
+                    limit: licence.practiceParticipantLimit ?? 5,
+                  })}
+                </>
+              )}
             </p>
           ))}
           {data.subscriptions.map((sub) => (

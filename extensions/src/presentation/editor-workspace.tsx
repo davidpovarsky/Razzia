@@ -161,9 +161,11 @@ export function EditorWorkspace({
     // A rail toggle is not inert while its drawer is open. Move focus before
     // hiding the drawer, avoiding WebKit retaining focus on a hidden button.
     // Canvas triggers are inert until commit and use the deferred path below.
+
     if (returnTo?.isConnected && !returnTo.closest("[inert],[hidden]")) {
       returnTo.focus({ preventScroll: true })
     }
+
     pendingCloseFocus.current =
       document.activeElement === returnTo
         ? null
@@ -173,13 +175,18 @@ export function EditorWorkspace({
 
   useLayoutEffect(() => {
     const pending = pendingCloseFocus.current
-    if (!pending || modalPanel) return
+
+    if (!pending || modalPanel) {
+      return
+    }
+
     pendingCloseFocus.current = null
     // Restore only after the closed state has committed. Never displace a
     // later explicit focus outside the dismissed drawer.
     cancelAnimationFrame(focusFrame.current)
     focusFrame.current = requestAnimationFrame(() => {
       const focused = document.activeElement
+
       if (
         (focused === pending.previous ||
           focused === document.body ||

@@ -20,8 +20,7 @@ const request = (path: string, token = secret) =>
     method: "POST",
     headers: { "X-Tadazz-Release-Key": token },
   })
-let directory: string
-
+let directory = ""
 describe("atomic native room admission during a release", () => {
   beforeEach(() => {
     directory = mkdtempSync(join(tmpdir(), "tadazz-drain-"))

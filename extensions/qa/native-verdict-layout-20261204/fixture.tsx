@@ -8,7 +8,33 @@ import Button from "../../../packages/web/src/components/Button"
 import { ShowThemeScope } from "../../src/presentation/show-themes/context"
 import { resolveShowTheme } from "../../src/core/show-themes/resolve"
 import { TadazzV4Stage } from "../../src/presentation/tadazz-v4/TadazzV4Stage"
-import type { TadazzV4StageHandle } from "../../src/presentation/tadazz-v4/types"
+import type {
+  TadazzV4StageHandle,
+  TadazzV4Data,
+  TadazzV4Cue,
+} from "../../src/presentation/tadazz-v4/types"
+interface VerdictConfig {
+  dir?: "ltr" | "rtl"
+  theme?: string
+  version?: string
+  survey?: boolean
+  elapsedMs?: TadazzV4Data["resultElapsedMs"]
+  reduced?: boolean
+  paused?: boolean
+}
+type RecordedCue = TadazzV4Cue & { at: number }
+
+function requireFixtureValue<Value>(
+  value: Value | null | undefined,
+  message: string,
+): Value {
+  if (value === null || value === undefined) {
+    throw new Error(message)
+  }
+
+  return value
+}
+
 const i18n = i18next.createInstance()
 await i18n.init({
   lng: "en",
@@ -16,15 +42,17 @@ await i18n.init({
   resources: { en: { translation: {} } },
   interpolation: { escapeValue: false },
 })
-const root = createRoot(document.getElementById("root")!)
+const root = createRoot(
+  requireFixtureValue(document.getElementById("root"), "Missing fixture root"),
+)
 let serial = 0,
-  config: any = {},
+  config: VerdictConfig = {},
   stage = createRef<TadazzV4StageHandle>(),
-  cues: any[] = []
+  cues: RecordedCue[] = []
 const frame = () =>
-  new Promise<void>((r) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => r())),
-  )
+  new Promise<void>((r) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => r()))
+  })
 function render() {
   document.documentElement.dir = config.dir ?? "ltr"
   const theme = resolveShowTheme({
@@ -33,12 +61,12 @@ function render() {
       version: config.version ?? "1.1.0",
       overrides: {},
     },
-    role: "audience",
+    role: "spectator",
   })
-  const data: any = {
+  const data: TadazzV4Data = {
     question:
       config.dir === "rtl" ? "איזו תשובה נכונה?" : "Which answer is correct?",
-    questionKey: "badge:" + serial,
+    questionKey: `badge:${serial}`,
     number: 1,
     totalQuestions: 2,
     answerCount: 5,
@@ -68,11 +96,11 @@ function render() {
               ref={stage}
               initialScene="survey-results"
               initialData={data}
-              reducedMotion={!!config.reduced}
+              reducedMotion={Boolean(config.reduced)}
               livePlayback={{
                 paused: config.paused !== false,
                 resultElapsedMs: config.elapsedMs ?? 0,
-                transportKey: "qa:" + serial,
+                transportKey: `qa:${serial}`,
               }}
               onCue={(cue) => cues.push({ ...cue, at: performance.now() })}
             />
@@ -103,10 +131,19 @@ function geometry() {
   return {
     cards: [...document.querySelectorAll<HTMLElement>("[data-v4-choice]")].map(
       (node) => {
-        const badge = node.querySelector<HTMLElement>(".answer-result-badge")!,
-          title = node.querySelector<HTMLElement>(".answer-title")!,
-          pct = node.querySelector<HTMLElement>(".result-percentage")!,
-          bar = node.querySelector<HTMLElement>(".result-track")!
+        const badge = requireFixtureValue(
+            node.querySelector<HTMLElement>(".answer-result-badge"),
+            "Missing badge element",
+          ),
+          title = requireFixtureValue(
+            node.querySelector<HTMLElement>(".answer-title"),
+            "Missing title element",
+          ),
+          pct = requireFixtureValue(
+            node.querySelector<HTMLElement>(".result-percentage"),
+            "Missing pct element",
+          ),
+          bar = node.querySelector<HTMLElement>(".result-track")
 
         return {
           index: node.dataset.v4Choice,
@@ -145,18 +182,20 @@ function geometry() {
 }
 Object.assign(window, {
   badgeQA: {
-    async load(next: any) {
+    async load(next: VerdictConfig) {
       config = next
-      serial++
+      serial += 1
       cues = []
       stage = createRef<TadazzV4StageHandle>()
       render()
       await frame()
-      await new Promise((r) => setTimeout(r, 120))
+      await new Promise((r) => {
+        setTimeout(r, 120)
+      })
 
       return geometry()
     },
-    async patch(next: any) {
+    async patch(next: VerdictConfig) {
       config = { ...config, ...next }
       render()
       await frame()

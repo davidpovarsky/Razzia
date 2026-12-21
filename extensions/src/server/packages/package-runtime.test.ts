@@ -472,6 +472,17 @@ describe("portable package trust boundary", () => {
       store.readMedia(author.tenantId, asset.split("/").at(-1)!),
     ).not.toBeNull()
     expect(store.readMedia("tenant-b", asset.split("/").at(-1)!)).toBeNull()
+    const installedAssets = store.installedMediaCatalog(author.tenantId)
+    expect(
+      installedAssets.some(
+        (item) =>
+          item.url === asset &&
+          item.sha256 === fixture.manifest.files[0].sha256,
+      ),
+    ).toBe(true)
+    expect(installedAssets.some((item) => item.kind === "audio")).toBe(true)
+    expect(store.installedMediaCatalog("tenant-b")).toEqual([])
+
     const other = { ...author, tenantId: "tenant-b" }
     const upload = preparedUpload(
       store,

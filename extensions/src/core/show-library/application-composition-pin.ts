@@ -81,9 +81,12 @@ export function applicationCardThemeScope(
   }
 
   const merge = (
-    a: Pick<ThemeOverrides, "slots" | "audio" | "elements">,
-    b: Pick<ThemeOverrides, "slots" | "audio" | "elements">,
+    a: Pick<ThemeOverrides, "slots" | "audio" | "elements" | "answerEntrance">,
+    b: Pick<ThemeOverrides, "slots" | "audio" | "elements" | "answerEntrance">,
   ) => ({
+    ...((b.answerEntrance ?? a.answerEntrance)
+      ? { answerEntrance: b.answerEntrance ?? a.answerEntrance }
+      : {}),
     slots: { ...a.slots, ...b.slots },
     audio: { ...a.audio, ...b.audio },
     ...(a.elements || b.elements
@@ -134,13 +137,19 @@ export function projectApplicationComposition(
       .map((element) => element.id) ?? [],
   )
   const stripPrivateElements = (value: unknown) => {
-    if (!value || typeof value !== "object" || !("elements" in value)) return
+    if (!value || typeof value !== "object" || !("elements" in value)) {
+      return
+    }
 
     const elements = value.elements
 
-    if (!elements || typeof elements !== "object") return
+    if (!elements || typeof elements !== "object") {
+      return
+    }
 
-    for (const id of privateIds) Reflect.deleteProperty(elements, id)
+    for (const id of privateIds) {
+      Reflect.deleteProperty(elements, id)
+    }
   }
   const publicRoles = (value: {
     roles?: { manager?: unknown; player?: unknown; spectator?: unknown }

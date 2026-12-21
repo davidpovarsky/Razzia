@@ -1,33 +1,19 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Preserve runtime guards for sparse legacy/authored snapshots at the extension boundary.
 import {
-  EXTENSION_EVENTS,
   resolveCardStageAnimations,
   resolveQuestionDecoration,
   type CardStageAnimations,
-  type ExtensionStateEnvelope,
   type QuestionDecoration,
   type QuestionEntrance as QuestionEntranceConfig,
 } from "@razzia/extensions/core"
-import {
-  getAuthoritativeEnvelope,
-  useExtensionState,
-} from "@razzia/web/features/game/contexts/extension-state-context"
-import { useEvent } from "@razzia/web/features/game/contexts/socket-context"
+import { useExtensionState } from "@razzia/web/features/game/contexts/extension-state-context"
 import { useState, useEffect } from "react"
 
 export function useQuestionPresentation(
   question: string,
   phase: "answers" | "show",
 ) {
-  const [extensionState, setExtensionState] =
-    useState<ExtensionStateEnvelope | null>(null)
-  const effectiveExtensionState = getAuthoritativeEnvelope(
-    extensionState,
-    useExtensionState(),
-  )
-  useEvent(EXTENSION_EVENTS.STATE, (payload: ExtensionStateEnvelope) =>
-    setExtensionState(payload),
-  )
+  const effectiveExtensionState = useExtensionState()
   const defaultsObj = effectiveExtensionState?.extras?.defaults as
     | {
         stageAnimations?: CardStageAnimations

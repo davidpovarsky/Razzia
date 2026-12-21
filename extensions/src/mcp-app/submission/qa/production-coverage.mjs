@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url"
 import { createRequire } from "node:module"
 import { createHash, randomBytes } from "node:crypto"
 import { spawnSync } from "node:child_process"
-import { createServer } from "node:http"
+import "node:http"
 
 const mcpRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -62,7 +62,7 @@ const receipt = {
   status: "running",
 }
 const record = () =>
-  fs.writeFileSync(receiptPath, JSON.stringify(receipt, null, 2) + "\n", {
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`, {
     mode: 0o600,
   })
 need(
@@ -73,26 +73,24 @@ need(
 )
 record()
 let stage = "preflight",
-  browser,
-  loginContext,
-  hostContext,
-  server,
-  mcp,
-  auth,
-  nativeToken,
-  credentials,
-  page
-let currentPacket,
-  widgetHtml,
-  allowedDraft,
+  browser = undefined,
+  loginContext = undefined
+const hostContext = undefined,
+  server = undefined
+let mcp = undefined,
+  auth = undefined,
+  nativeToken = undefined,
+  credentials = undefined,
+  page = undefined
+let allowedDraft = undefined,
   accessExpiry = 0,
-  tokens,
-  refreshPending
+  tokens = undefined,
+  refreshPending = undefined
 
 function loadDedicatedCredentials() {
   const script =
     "import json,sys; from pathlib import Path; p=Path('/home/ubuntu/.config/tadazz-social-auth-20261129'); json.dump({'reviewer':json.loads((p/'directory-reviewer.credentials.json').read_text()),'client':json.loads((p/'claude-client.credentials.json').read_text())},sys.stdout)"
-  const quote = (value) => "'" + value.replaceAll("'", "'\\''") + "'"
+  const quote = (value) => `'${value.replaceAll("'", "'\\''")}'`
   const result = spawnSync(
     "C:\\Windows\\System32\\OpenSSH\\ssh.exe",
     [
@@ -104,12 +102,12 @@ function loadDedicatedCredentials() {
       "-i",
       "C:\\Users\\DAVID\\.ssh\\tadazz_oracle_2026",
       "ubuntu@132.145.25.168",
-      "sudo -n python3 -c " + quote(script),
+      `sudo -n python3 -c ${quote(script)}`,
     ],
     { stdio: ["ignore", "pipe", "pipe"], timeout: 30000, maxBuffer: 32768 },
   )
   need(result.status === 0, "PRIVATE_CREDENTIAL_READ_FAILED")
-  let parsed
+  let parsed = undefined
 
   try {
     parsed = JSON.parse(result.stdout.toString("utf8"))
@@ -136,7 +134,7 @@ function loadDedicatedCredentials() {
 }
 
 async function tokenRequest(fields) {
-  const response = await fetch(origin + "/oauth/token", {
+  const response = await fetch(`${origin}/oauth/token`, {
     method: "POST",
     redirect: "error",
     headers: { "content-type": "application/x-www-form-urlencoded" },
@@ -144,11 +142,11 @@ async function tokenRequest(fields) {
       ...fields,
       client_id: expectedClient,
       client_secret: credentials.client.clientSecret,
-      resource: origin + "/mcp",
+      resource: `${origin}/mcp`,
     }),
     signal: AbortSignal.timeout(20000),
   })
-  need(response.status === 200, "TOKEN_EXCHANGE_FAILED_" + response.status)
+  need(response.status === 200, `TOKEN_EXCHANGE_FAILED_${response.status}`)
   const body = await response.json()
   need(
     typeof body.access_token === "string" &&
@@ -209,7 +207,7 @@ async function call(name, args, allowBlocked = false) {
   record()
 
   if (!allowBlocked) {
-    need(item.ok, "TOOL_FAILED_" + name + "_" + (item.errorCode ?? "UNKNOWN"))
+    need(item.ok, `TOOL_FAILED_${name}_${item.errorCode ?? "UNKNOWN"}`)
   }
 
   return result
@@ -221,7 +219,7 @@ try {
   )
   const requireMcp = createRequire(path.join(mcpRoot, "package.json"))
   const { chromium } = requireExtensions("@playwright/test")
-  const { build } = requireExtensions("esbuild")
+  void requireExtensions("esbuild").build
   const { Client, StreamableHTTPClientTransport } = requireMcp(
     "@modelcontextprotocol/client",
   )
@@ -257,7 +255,7 @@ try {
     "acceptance-927bc4db-20261129/acceptance.json"
   credentials = loadDedicatedCredentials()
   stage = "reviewer_login"
-  await page.goto(origin + "/login", { waitUntil: "domcontentloaded" })
+  await page.goto(`${origin}/login`, { waitUntil: "domcontentloaded" })
   await page
     .locator('.account-fields input[type="email"]')
     .fill(credentials.reviewer.email)
@@ -278,8 +276,8 @@ try {
   await page.waitForURL((u) => u.pathname.startsWith("/studio"))
   nativeToken = await page.evaluate(() => window.localStorage.getItem("token"))
   need(typeof nativeToken === "string", "NATIVE_SESSION_MISSING")
-  const meResponse = await fetch(origin + "/api/accounts/me", {
-    headers: { Authorization: "Bearer " + nativeToken },
+  const meResponse = await fetch(`${origin}/api/accounts/me`, {
+    headers: { Authorization: `Bearer ${nativeToken}` },
     redirect: "error",
     signal: AbortSignal.timeout(15000),
   })
@@ -297,11 +295,11 @@ try {
     verifier: randomBytes(32).toString("base64url"),
     state: randomBytes(24).toString("base64url"),
   }
-  let callbackResult
+  let callbackResult = undefined
   const callbackPromise = new Promise((resolve) => {
     callbackResult = resolve
   })
-  await page.route(callback + "**", async (route) => {
+  await page.route(`${callback}**`, async (route) => {
     const url = new URL(route.request().url())
     callbackResult(url)
     await route.fulfill({
@@ -310,13 +308,13 @@ try {
       body: "<!doctype html><title>Owner acceptance callback</title><p>OAuth response captured by the isolated owner test harness.</p>",
     })
   })
-  const authorization = new URL(origin + "/oauth/authorize")
+  const authorization = new URL(`${origin}/oauth/authorize`)
   authorization.search = new URLSearchParams({
     response_type: "code",
     client_id: expectedClient,
     redirect_uri: callback,
     scope: scopes.join(" "),
-    resource: origin + "/mcp",
+    resource: `${origin}/mcp`,
     state: auth.state,
     code_challenge: createHash("sha256")
       .update(auth.verifier)
@@ -335,7 +333,7 @@ try {
     .getByText(expectedClient, { exact: true })
     .waitFor({ state: "visible" })
   await page.getByRole("button", { name: "Allow access", exact: true }).click()
-  let callbackTimer
+  let callbackTimer = undefined
   const returned = await Promise.race([
     callbackPromise,
     new Promise((_, reject) => {
@@ -348,7 +346,7 @@ try {
   need(
     returned.origin + returned.pathname === callback &&
       returned.searchParams.get("state") === auth.state &&
-      returned.searchParams.get("iss") === origin + "/oauth",
+      returned.searchParams.get("iss") === `${origin}/oauth`,
     "CALLBACK_BINDING_FAILED",
   )
   const code = returned.searchParams.get("code")
@@ -374,7 +372,7 @@ try {
     version: "0.2.0",
   })
   await mcp.connect(
-    new StreamableHTTPClientTransport(new URL(origin + "/mcp"), {
+    new StreamableHTTPClientTransport(new URL(`${origin}/mcp`), {
       authProvider: {
         token: async () => {
           if (Date.now() >= accessExpiry - 30000) {
@@ -580,7 +578,7 @@ try {
       redirect: "error",
       signal: AbortSignal.timeout(20000),
     })
-    need(response.status === 200, "EXPORT_DOWNLOAD_FAILED_" + response.status)
+    need(response.status === 200, `EXPORT_DOWNLOAD_FAILED_${response.status}`)
     const bytes = Buffer.from(await response.arrayBuffer())
     need(
       bytes.length === value.bytes && sha(bytes) === value.sha256,
@@ -608,9 +606,9 @@ try {
 
   stage = "saved_native_game_preservation"
   const savedResponse = await fetch(
-    origin + "/api/quizz/" + encodeURIComponent(receipt.originalSave.quizId),
+    `${origin}/api/quizz/${encodeURIComponent(receipt.originalSave.quizId)}`,
     {
-      headers: { Authorization: "Bearer " + nativeToken },
+      headers: { Authorization: `Bearer ${nativeToken}` },
       redirect: "error",
       signal: AbortSignal.timeout(15000),
     },
@@ -675,7 +673,7 @@ try {
         filename,
         totalBytes: bytes.length,
         sha256: sha(bytes),
-        idempotencyKey: key(filename + ":begin"),
+        idempotencyKey: key(`${filename}:begin`),
       })
     ).structuredContent.data
     need(
@@ -684,29 +682,38 @@ try {
         begun.chunkBytes <= 24000,
       "PACKAGE_TRANSFER_CONTRACT_INVALID",
     )
-    for (let offset = 0; offset < bytes.length; offset += begun.chunkBytes) {
-      const chunk = bytes.subarray(
-        offset,
-        Math.min(bytes.length, offset + begun.chunkBytes),
-      )
-      const result = (
-        await call("write_package_upload_chunk", {
-          transferId: begun.transferId,
+    {
+      const uploadPackageChunks = async (offset = 0) => {
+        if (!(offset < bytes.length)) {
+          return
+        }
+
+        const chunk = bytes.subarray(
           offset,
-          bytesBase64: chunk.toString("base64"),
-          sha256: sha(chunk),
-          idempotencyKey: key(filename + ":chunk:" + offset),
-        })
-      ).structuredContent.data
-      need(
-        result.receivedBytes === offset + chunk.length,
-        "PACKAGE_CHUNK_ACK_MISMATCH",
-      )
+          Math.min(bytes.length, offset + begun.chunkBytes),
+        )
+        const result = (
+          await call("write_package_upload_chunk", {
+            transferId: begun.transferId,
+            offset,
+            bytesBase64: chunk.toString("base64"),
+            sha256: sha(chunk),
+            idempotencyKey: key(`${filename}:chunk:${offset}`),
+          })
+        ).structuredContent.data
+        need(
+          result.receivedBytes === offset + chunk.length,
+          "PACKAGE_CHUNK_ACK_MISMATCH",
+        )
+
+        return uploadPackageChunks(offset + begun.chunkBytes)
+      }
+      await uploadPackageChunks()
     }
     const complete = (
       await call("complete_package_upload", {
         transferId: begun.transferId,
-        idempotencyKey: key(filename + ":complete"),
+        idempotencyKey: key(`${filename}:complete`),
       })
     ).structuredContent.data
     safeStatus("upload complete", complete)
@@ -726,15 +733,22 @@ try {
     })
   ).structuredContent.data
   safeStatus("build requested", packageStatus)
-  for (
-    let attempt = 0;
-    packageStatus.phase === "building" && attempt < 30;
-    attempt++
-  ) {
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-    packageStatus = (
-      await call("get_package_status", { uploadId: packageStatus.uploadId })
-    ).structuredContent.data
+  {
+    const pollPackageBuild = async (attempt = 0) => {
+      if (!(packageStatus.phase === "building" && attempt < 30)) {
+        return
+      }
+
+      await new Promise((resolve) => {
+        setTimeout(resolve, 1500)
+      })
+      packageStatus = (
+        await call("get_package_status", { uploadId: packageStatus.uploadId })
+      ).structuredContent.data
+
+      return pollPackageBuild(attempt + 1)
+    }
+    await pollPackageBuild()
   }
   safeStatus("build terminal state", packageStatus)
 
@@ -746,7 +760,7 @@ try {
         item.kind === "sandboxed-react-theme",
     )
     need(game && theme, "PACKAGE_REQUIRED_CONTENT_MISSING")
-    const preview = await call(
+    const capturedPackagePreview = await call(
       "preview_package",
       {
         uploadId: packageStatus.uploadId,
@@ -757,15 +771,19 @@ try {
       true,
     )
     receipt.packagePreview = {
-      ok: preview.structuredContent?.ok === true && !preview.isError,
+      ok:
+        capturedPackagePreview.structuredContent?.ok === true &&
+        !capturedPackagePreview.isError,
       uploadId: packageStatus.uploadId,
       revision: packageStatus.revision,
       gameId: game.id,
-      errorCode: preview.structuredContent?.error?.code,
+      errorCode: capturedPackagePreview.structuredContent?.error?.code,
     }
 
     if (receipt.packagePreview.ok) {
-      const url = new URL(preview.structuredContent.data.previewUrl)
+      const url = new URL(
+        capturedPackagePreview.structuredContent.data.previewUrl,
+      )
       need(url.origin === origin, "PACKAGE_PREVIEW_ORIGIN_REJECTED")
       const response = await page.goto(url.href, {
         waitUntil: "domcontentloaded",
@@ -777,7 +795,7 @@ try {
       )
     }
 
-    const exported = await call(
+    const capturedPackageExport = await call(
       "export_package",
       {
         uploadId: packageStatus.uploadId,
@@ -787,8 +805,11 @@ try {
       true,
     )
 
-    if (exported.structuredContent?.ok && !exported.isError) {
-      const value = exported.structuredContent.data
+    if (
+      capturedPackageExport.structuredContent?.ok &&
+      !capturedPackageExport.isError
+    ) {
+      const value = capturedPackageExport.structuredContent.data
       receipt.packageExport = {
         ok: true,
         uploadId: value.uploadId,
@@ -807,7 +828,7 @@ try {
         })
         need(
           response.status === 200,
-          "PACKAGE_EXPORT_DOWNLOAD_FAILED_" + response.status,
+          `PACKAGE_EXPORT_DOWNLOAD_FAILED_${response.status}`,
         )
         const bytes = Buffer.from(await response.arrayBuffer())
         need(
@@ -824,7 +845,7 @@ try {
     } else {
       receipt.packageExport = {
         ok: false,
-        errorCode: exported.structuredContent?.error?.code,
+        errorCode: capturedPackageExport.structuredContent?.error?.code,
       }
     }
 
@@ -866,7 +887,7 @@ try {
       uploadId: packageStatus.uploadId,
       revision: packageStatus.revision,
     }
-    const exported = await call(
+    const capturedQuizExport = await call(
       "export_package",
       {
         uploadId: packageStatus.uploadId,
@@ -876,8 +897,10 @@ try {
       true,
     )
     receipt.packageExport = {
-      ok: exported.structuredContent?.ok === true && !exported.isError,
-      errorCode: exported.structuredContent?.error?.code,
+      ok:
+        capturedQuizExport.structuredContent?.ok === true &&
+        !capturedQuizExport.isError,
+      errorCode: capturedQuizExport.structuredContent?.error?.code,
     }
   }
 
@@ -900,9 +923,9 @@ try {
   }
   stage = "final_native_game_preservation"
   const finalResponse = await fetch(
-    origin + "/api/quizz/" + encodeURIComponent(receipt.originalSave.quizId),
+    `${origin}/api/quizz/${encodeURIComponent(receipt.originalSave.quizId)}`,
     {
-      headers: { Authorization: "Bearer " + nativeToken },
+      headers: { Authorization: `Bearer ${nativeToken}` },
       redirect: "error",
       signal: AbortSignal.timeout(15000),
     },
@@ -966,11 +989,13 @@ try {
 
   process.exitCode = 1
 } finally {
-  await mcp?.close().catch(() => {})
+  await mcp?.close().catch(() => {
+    /* Best-effort cleanup keeps the original ignored rejection. */
+  })
 
   if (tokens?.refresh_token && credentials) {
     try {
-      const response = await fetch(origin + "/oauth/revoke", {
+      const response = await fetch(`${origin}/oauth/revoke`, {
         method: "POST",
         headers: { "content-type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({
@@ -989,10 +1014,10 @@ try {
 
   if (nativeToken) {
     try {
-      const response = await fetch(origin + "/api/auth/logout", {
+      const response = await fetch(`${origin}/api/auth/logout`, {
         method: "POST",
         headers: {
-          Authorization: "Bearer " + nativeToken,
+          Authorization: `Bearer ${nativeToken}`,
           "Content-Type": "application/json",
           Origin: origin,
         },
@@ -1016,12 +1041,20 @@ try {
     process.exitCode = 1
   }
 
-  await hostContext?.close().catch(() => {})
-  await loginContext?.close().catch(() => {})
-  await browser?.close().catch(() => {})
+  await hostContext?.close().catch(() => {
+    /* Best-effort cleanup keeps the original ignored rejection. */
+  })
+  await loginContext?.close().catch(() => {
+    /* Best-effort cleanup keeps the original ignored rejection. */
+  })
+  await browser?.close().catch(() => {
+    /* Best-effort cleanup keeps the original ignored rejection. */
+  })
 
   if (server) {
-    await new Promise((resolve) => server.close(resolve))
+    await new Promise((resolve) => {
+      server.close(resolve)
+    })
   }
 
   credentials = undefined

@@ -1,0 +1,128 @@
+/* The public demo renders inside a ShadowRoot. Keep the approved winner
+   artwork in that scope; a document-level adapter stylesheet cannot reach it. */
+.ggo-native[data-ggo-phase="winner"] .tzv4-stage .stage-bg {
+  background-image: url("/tadazz-show/v4/show-stage.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+.ggo-native[data-ggo-phase="winner"] .tzv4-stage .veil {
+  opacity: 0.1 !important;
+}
+.ggo-native[data-ggo-phase="winner"]
+  .tz-screen[data-testid="tadazz-finale-screen"]::before {
+  background: linear-gradient(
+    180deg,
+    #0a023840 0%,
+    #17014360 48%,
+    #07021bd3 100%
+  ) !important;
+  backdrop-filter: none !important;
+}
+.ggo-native[data-ggo-phase="winner"] .tz-win-logo {
+  width: 460px !important;
+  top: 90px !important;
+  filter: drop-shadow(0 0 30px #d452fff0) !important;
+}
+.ggo-native[data-ggo-phase="winner"] .tz-win-headline {
+  top: 685px !important;
+  color: #f0d7ff !important;
+}
+.ggo-native[data-ggo-phase="winner"] .tz-win-name {
+  font-size: 103px !important;
+  color: #ecff4d !important;
+  text-shadow:
+    0 0 35px #deff7fba,
+    0 0 90px #ceff4b74 !important;
+}
+.ggo-native .ggo-winner-decoration {
+  position: absolute;
+  z-index: 22;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ggo-native .ggo-winner-light {
+  position: absolute;
+  top: -35%;
+  width: 36%;
+  height: 118%;
+  opacity: 0.78;
+  background: linear-gradient(
+    180deg,
+    #fff6a37a,
+    #d785ff3a 40%,
+    transparent 100%
+  );
+  filter: blur(17px);
+  mix-blend-mode: screen;
+  clip-path: polygon(44% 0, 58% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 0%;
+  animation: ggo-public-winner-beams 5s ease-in-out infinite alternate;
+}
+.ggo-native .ggo-winner-light-left {
+  left: 9%;
+  transform: rotate(18deg);
+}
+.ggo-native .ggo-winner-light-right {
+  right: 9%;
+  transform: rotate(-18deg);
+  animation-delay: -2s;
+}
+.ggo-native .ggo-winner-z {
+  position: absolute;
+  top: 34%;
+  color: #fff4d8;
+  opacity: 0.42;
+  font-family: "Rubik", sans-serif;
+  font-size: clamp(55px, 11vw, 148px);
+  font-weight: 1000;
+  transform: rotate(-17deg);
+  text-shadow:
+    0 0 36px #ffb6f6,
+    0 0 56px #926aff;
+}
+.ggo-native .ggo-winner-z-left {
+  left: 9%;
+  color: #45bbff;
+}
+.ggo-native .ggo-winner-z-right {
+  right: 9%;
+  color: #e9ff53;
+  transform: rotate(17deg);
+}
+.ggo-native .ggo-winner-trophy {
+  position: absolute;
+  z-index: 23;
+  left: 50%;
+  top: 24%;
+  width: 24%;
+  height: 37%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 0 26px #ffce5866);
+}
+.ggo-native .ggo-winner-trophy-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@keyframes ggo-public-winner-beams {
+  from {
+    opacity: 0.5;
+    filter: blur(23px);
+  }
+  to {
+    opacity: 0.9;
+    filter: blur(12px);
+  }
+}
+@media (max-width: 700px) {
+  .ggo-native .ggo-winner-z {
+    font-size: 7vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ggo-native .ggo-winner-light {
+    animation: none !important;
+  }
+}

@@ -114,6 +114,221 @@ heartbeats fall back to the compiled stage while retaining game state. Browser
 isolation does not provide a hard CPU/GPU scheduling quota; performance review
 and device testing remain required.
 
+## Shared presentation SDK
+
+Executable themes import from `@tadazz/theme-sdk`. The platform bundles this
+module with the immutable package build. It supplies behavior through semantic
+components and hooks; the theme supplies its CSS, artwork and layout. Installing
+an external theme does not select a different game engine or a separate Studio
+editing model.
+
+The archive manifest, `sandbox.runtimeApi` and message envelope retain version
+
+1. The current SDK separately advertises `snapshotMetadataVersion: 3`. The host
+   sends the additional public fields only after negotiation. Existing immutable
+   packages keep their original SDK and validated contract; rebuilding a new
+   package version picks up the current SDK. Never rewrite an installed build to
+   upgrade it.
+
+### Components and hooks
+
+All components accept the normal HTML props for their rendered element unless a
+specific prop is documented below. Theme CSS remains in control of layout,
+colors, borders and typography. The SDK supplies Studio markers, state,
+accessibility labels, shared motion and input rules.
+
+| Export                                                                 | Contract                                                                                                                                                                                                  |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ThemeStage({background?})`                                            | Stage container with locale, text direction, phase, pause and reduced-motion attributes. It paints the shared resolved backdrop by default; `background={false}` opts into a custom background placement. |
+| `ThemeBackground`                                                      | The same resolved backdrop for an explicit custom position inside a theme.                                                                                                                                |
+| `QuestionTitle`                                                        | Heading tied to the `title` Studio element and question entrance. Defaults to `snapshot.question`; children can provide a scene title.                                                                    |
+| `AnswerCard({answerId})`                                               | Display answer surface tied to the exact public answer ID, shared entrance, correctness state and Studio answer element.                                                                                  |
+| `AnswerBadge({answerId})`                                              | Badge with its own entrance/Studio marker; default text is the answer's one-based position.                                                                                                               |
+| `AnswerContent({answerId})`                                            | Answer text/image according to the authored text, image or combined display mode. Custom children retain the semantic content marker.                                                                     |
+| `AnswerButton({answerId})`                                             | Player choice control. It maintains the shared single/multiple selection, honors voting/pause/lock state and supplies pressed/disabled semantics.                                                         |
+| `SubmitButton`                                                         | Submits the current shared choice selection through the existing answer route. It is disabled until a choice can be submitted.                                                                            |
+| `EstimationInput`                                                      | Numeric or slider input using the published minimum, maximum and step. The caller controls the entered value and submits with `submitEstimation(value)`.                                                  |
+| `Timer({format?})`                                                     | Formats the host's remaining time; it does not start another countdown.                                                                                                                                   |
+| `ResultMeter({answerId})`                                              | Accessible percentage readout from the public reveal state.                                                                                                                                               |
+| `ResultFill({answerId})`                                               | Full-card percentage fill. Use a positioned parent; theme CSS can set `--tadazz-result-color` and `--tadazz-result-opacity`.                                                                              |
+| `Leaderboard`                                                          | Public ordered standings. An optional child function `(leader, index) => ReactNode` customizes each row.                                                                                                  |
+| `RoomJoin({showQR?, qrSize?})`                                         | Localized public joining details and an actual QR code for the permitted join URL.                                                                                                                        |
+| `StoryTieChoices`                                                      | Presents public story tie candidates and the permitted manager resolution action. The default buttons use the authenticated host callback; optional children customize each candidate.                    |
+| `ThemeMedia({mediaKey?, assetId?})`                                    | Places the trusted media player in the theme's layout. With no key it uses the primary media; a key or asset ID selects an admitted named slot. Give the container a real size.                           |
+| `ThemeQuestionDecoration`                                              | Shared question decoration, including a trusted Lottie slot where selected.                                                                                                                               |
+| `ThemeElement({elementId, image?})`                                    | Applies the declared custom element's Studio markers and optional bound image. IDs use `theme:...`.                                                                                                       |
+| `ThemeDecorations`                                                     | Renders the declared positioned image decorations for the active slot and role.                                                                                                                           |
+| `ThemeMotion({preset, durationMs?, delayMs?, motionKey?, elapsedMs?})` | Applies a shared stage entrance to its children with host clock/pause/reduced-motion behavior.                                                                                                            |
+| `themeControlLabels(locale)`                                           | Localized native control labels for a custom layout.                                                                                                                                                      |
+| `useThemeSDK()` / `useThemeSnapshot()`                                 | Read the current SDK or public snapshot in nested components.                                                                                                                                             |
+| `useAnswerSelection()`                                                 | Returns `selected`, `canSubmit`, `toggle(id)`, `clear()` and `submit()` for a custom player layout.                                                                                                       |
+| `useThemeElement(id)`                                                  | Returns the admitted declaration, bounded style, resolved image and semantic attributes for a custom element. Spread `attributes` onto the actual visible element.                                        |
+| `useThemeAnimation(ref, snapshot, preset, options?)`                   | Applies a shared stage entrance to existing markup. Options are `durationMs`, `delayMs`, `key` and `elapsedMs`.                                                                                           |
+
+`ThemeSDK` exposes `snapshot`, `asset(id)`, `submitAnswer(optionIds)`,
+`submitEstimation(value)`, `openJoinLink()`, `resolveStoryTie(candidateIndex)`
+and `requestAudioCue(cueId)`. `asset` resolves an
+inventoried embedded package asset; it does not grant arbitrary file or URL
+access. Player intents are checked by the SDK, authenticated host and original
+server input owner. A custom `onClick` on an input component replaces that
+component's default click handler; use the shared selection hook if customizing
+that behavior. `openJoinLink()` requests the current admitted joining URL through
+its host; it cannot choose an arbitrary destination or open a popup directly
+from the isolated frame. `resolveStoryTie` accepts a candidate array offset only
+when the live manager snapshot grants `canResolveStoryTie`; the host maps it to
+the native tie resolver. Preview and player frames cannot resolve ties.
+
+A small choice layout can use the engine without adopting a platform design:
+
+```tsx
+import {
+  ThemeStage,
+  QuestionTitle,
+  AnswerCard,
+  AnswerBadge,
+  AnswerContent,
+  AnswerButton,
+  SubmitButton,
+  ResultFill,
+  ResultMeter,
+  Timer,
+  type ThemeSDK,
+} from "@tadazz/theme-sdk"
+import "./style.css"
+
+export default function Stage({ snapshot }: ThemeSDK) {
+  const voting = snapshot.role === "player" && snapshot.phase === "voting"
+  return (
+    <ThemeStage className="my-stage">
+      <QuestionTitle />
+      <div className="my-answers" data-studio-element="answers">
+        {snapshot.answers.map((answer) =>
+          voting ? (
+            <AnswerButton
+              key={answer.id}
+              answerId={answer.id}
+              className="my-card"
+            />
+          ) : (
+            <AnswerCard
+              key={answer.id}
+              answerId={answer.id}
+              className="my-card"
+            >
+              <AnswerBadge answerId={answer.id} />
+              <AnswerContent answerId={answer.id} />
+              <ResultFill answerId={answer.id} />
+              <ResultMeter answerId={answer.id} />
+            </AnswerCard>
+          ),
+        )}
+      </div>
+      {voting && <SubmitButton />}
+      <Timer />
+    </ThemeStage>
+  )
+}
+```
+
+Set `.my-card { position: relative; }` for the result fill, then design the
+stage/cards with ordinary CSS. The generated portable starter adds numeric
+input, joining, admitted media, declared artwork and the other scene content.
+Its source is generated by
+[`package-theme-source.ts`](../../extensions/src/testkit/package-theme-source.ts).
+
+### Answer entrances and animation ownership
+
+`ANSWER_ENTRANCE_LIBRARY` contains the shared names and descriptions;
+`ANSWER_ENTRANCE_PRESETS` contains the accepted values. Set a theme default with
+`defaultAnswerEntrance`, or choose `selection.overrides.answerEntrance` in
+Studio/Theme Builder. Global, role and per-card overrides use the same resolver
+as compiled themes.
+
+| Preset          | Behavior                                                                                |
+| --------------- | --------------------------------------------------------------------------------------- |
+| `cascade-drop`  | Cards arrive from different directions in sequence and settle into their own positions. |
+| `magnetic-flip` | Cards turn into view one after another and settle into the layout.                      |
+| `snap-build`    | Each card assembles in stages, with the card, content and badge following one another.  |
+| `native`        | Uses the theme's normal answer entrance and any selected standard stage animation.      |
+
+The SDK automatically animates `AnswerCard`/`AnswerButton` and their semantic
+parts. A theme that already owns its markup may add the equivalent markers:
+`data-tadazz-answer={answer.id}` on each card, `data-tadazz-answer-badge` on its
+badge and `data-tadazz-answer-content` on its content. Keep these elements inside
+the SDK-mounted tree. Do not start a second entrance effect on the same elements.
+
+`presentation.answerEntranceKey` identifies the visible answer sequence;
+`presentation.answerEntranceElapsedMs` supplies its elapsed time. Heartbeats,
+clock snapshots, pause/resume and reconnects do not restart an already painted
+entrance. Late admission settles at the current position. Reduced motion settles
+immediately, and player controls remain immediately available. Standard question,
+answer, badge and results entrances come from `presentation.stageAnimations`;
+`STAGE_ANIMATION_PRESETS` lists the shared presets for custom placements.
+
+### Public content across game and scene types
+
+Use the snapshot fields appropriate to the current role and phase. Optional
+fields are absent when their content is unavailable or has not been revealed.
+This is the same public projection used for preview and live play.
+
+| Content                           | Public fields                                                                                                                                                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Single and multiple choice        | `questionType`, `question`, `questionNote`, `answers`, `canAnswer`; answer fields include admitted artwork, display mode, alt text and image treatment.                                                                  |
+| Numeric estimation                | `estimation` with `min`, `max`, `step`, `inputMode`; revealed statistics in `estimationResult`. Send a finite in-range value with `submitEstimation`.                                                                    |
+| Main media and overlays           | `media` and `mediaSlots` describe admitted image/video/audio/Lottie slots by key, type and fit. Use `ThemeMedia`; source URLs and playback authority stay with the host.                                                 |
+| Interlude, title and timed scenes | `cardKind`, `cardTitle`, `scene` with subtitle, description, timing, layout, preset and recap items; `phaseElapsedMs` and `remainingMs` come from the host clock.                                                        |
+| Answer recap                      | `answerRecap` contains public completed questions, winning/correct options where revealed, counts, percentages, badges and paging settings.                                                                              |
+| Full show scenes                  | `fullShow` carries public winners/contestants, admitted event artwork, resolved selections, connected tables, representatives, seating and round/group state where applicable.                                           |
+| Lobby                             | `lobby`, permitted joining fields, `lobbyInstructions` and the permitted public `roster`.                                                                                                                                |
+| Team/final/personal views         | `teams`, `leaders`, `finalLeaderboard`, `personalResult`, `personalSummary` and `summary`.                                                                                                                               |
+| Appearance                        | `presentation` contains resolved design tokens/palette, active slot variant, shared entrances, background fit/treatment, editable-element policy and bounded element overrides. Images are admitted embedded image data. |
+
+A theme can implement every declared phase with its own design, including
+numeric questions and questions with video/audio. `sandbox.slots[phase] =
+"classic"` remains an explicit author choice to reuse the compiled stage for
+that phase. Trusted media is composed into the theme's reported slot rather
+than replacing its question or scene. The host still controls playback,
+completion, timing and audio. A slot report only changes the position of an
+already admitted media item; it cannot load another asset.
+
+### Studio and Theme Builder
+
+Installed theme versions appear in the same Theme Builder family selector and
+Studio theme catalogue as built-ins. Each selection is an exact `id@version`.
+Shared answer entrances, visual slots, audio events, per-card/role overrides,
+editable elements, history, save, publish and restore use the existing document
+and composition paths.
+
+An external builder document contains `themeDefinition`, a snapshot of that
+exact installed definition for local authoring. It is covered by the document
+digest. Publication compares the snapshot with the current workspace's installed
+immutable definition and pins the actual runtime build digest. The snapshot
+cannot register code, replace a built-in definition, install a package or make
+another workspace's theme available. Published compositions retain their exact
+source/build identity when reopened or used by a game.
+
+Custom editable elements are declared in the theme's `editableElements`. Give
+each a stable `theme:` ID, localized label and explicit allowed properties. Use
+`ThemeElement` or spread `useThemeElement(id).attributes` onto custom markup.
+Declared placement can add an admitted image decoration to specified slots and
+roles. Studio applies the same bounded style properties and locked policy to
+compiled and executable themes; a draft cannot widen the base declaration's
+allowed properties.
+
+In the authoring canvas, semantic elements support selection, outlines, hover,
+inline content editing and local design reset through the SDK bridge. Bounded
+`ELEMENT_SELECT` messages are enabled only by the Studio editing context. Live
+rooms and ordinary playback do not accept editing messages. Package code has no
+save or content-write authority; the parent Studio editor owns history and
+validated content changes.
+
+The authenticated builder catalogue is
+`GET /api/themes/builder/:tenantId/catalog`. Local preview of another installed
+theme uses `POST /api/extensions/preview/quizzes/:id/theme` with `{id, version}`.
+It resolves the current account's source, admitted media and immutable runtime
+context without saving or changing the game. Account/revision checks and runtime
+ticket renewal continue through playback and subsequent authoring changes.
+
 ## Errors and storage
 
 400 malformed requests/idempotency/selection; 401 missing or invalid manager
@@ -139,7 +354,7 @@ directories consistently; restore them together.
 GET `/uploads/:upload/preview/:themeId` returns a validated declarative definition
 only after decoder/build readiness. It issues a five-minute HttpOnly media-only
 capability bound to exact source/build/tenant; it never replaces an account
-session. The existing trusted Classic preview consumes those assets. Assigned
+session. The preview uses the admitted theme renderer with those assets. Assigned
 reviewers can open `packageWorkspace=ASSIGNED_TENANT` alongside `packageUpload`;
 the server validates the grant independently of that query/header. Multiple
 themes in one package have an explicit preview selector.
@@ -164,13 +379,13 @@ process; excess requests receive 429 `PACKAGE_IMPORT_BUSY` and Retry-After.
 Media decoders validate actual images/audio/video, and FreeType opens WOFF2 in
 the networkless resource-limited worker. Bounded Lottie validation is reused.
 The renderer accepts React style attributes; executable script/style blocks
-remain hash-bound. Scene video/Lottie and core audio remain composed by the
-trusted foreground owner outside the iframe. Numeric/question-video slots use
-the existing native stage. The bootstrap is retried until authenticated READY;
+remain hash-bound. Scene/question video, Lottie and core audio remain composed by the
+trusted foreground owner outside the iframe, positioned by `ThemeMedia` slots.
+Numeric questions use the same bounded native input path through the SDK. The bootstrap is retried until authenticated READY;
 missing handshake/heartbeat still triggers the five-second fallback deadline.
 
 Generated machine-readable contracts are shipped with the examples as
 `package-manifest.schema.json` and `package-runtime.schema.json`. Review uses
 `packageReviewSchema`, and install input is the strict Zod object beside the
-route. These contracts and the endpoint table describe the implemented v1 API;
+route. These contracts and the endpoint table describe the package API v1 and its negotiated snapshot metadata;
 the broader endpoint names in the original plan were illustrative.

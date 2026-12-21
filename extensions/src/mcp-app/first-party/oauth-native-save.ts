@@ -266,11 +266,15 @@ export function createNativeSaveAdapter(
 
     return { base, extras: bundle.extras }
   }
-  const checked = (value: unknown): SaveRecord => {
+  const checked = (value: unknown, accountId: string): SaveRecord => {
     const parsed = saveRecordSchema.parse(value)
     const record = {
       ...parsed,
-      draft: checkedDraft(parsed.draft, { authoring: options.authoring }),
+      draft: checkedDraft(
+        parsed.draft,
+        { authoring: options.authoring },
+        accountId,
+      ),
     }
     protocol.checkNativeSaveMac("intent", intentValue(record), record.intentMac)
     nativeBundle(record)
@@ -378,15 +382,17 @@ export function createNativeSaveAdapter(
         ...(raw.locale === null ? {} : { locale: raw.locale }),
       },
       { authoring: options.authoring },
+      owner,
     )
   }
   // eslint-disable-next-line max-params -- The lookup binds one SQL transaction to the exact grant, request key and digest.
   const readOperation = (
     db: DatabaseSync,
-    grantId: string,
+    scope: { grantId: string; accountId: string },
     key: string,
     inputDigest: string,
   ) => {
+    const { grantId, accountId } = scope
     const row = db
       .prepare(
         "SELECT digest,outcome FROM operations WHERE grant_id=? AND kind='save' AND request_key=?",
@@ -405,7 +411,7 @@ export function createNativeSaveAdapter(
       throw unavailable()
     }
 
-    const record = checked(JSON.parse(row.outcome))
+    const record = checked(JSON.parse(row.outcome), accountId)
 
     if (
       record.requestKey !== key ||
@@ -500,7 +506,7 @@ export function createNativeSaveAdapter(
       outcomeMac: null,
     }
     saved.outcomeMac = protocol.nativeSaveMac("outcome", outcomeValue(saved))
-    store(db, p.grantId, checked(saved))
+    store(db, p.grantId, checked(saved, p.accountId))
     ledger.audit(db, p.grantId, "save-native-completed", mutation)
     authority(db, p)
 
@@ -553,7 +559,7 @@ export function createNativeSaveAdapter(
             const grant = authority(db, p)
             const existing = readOperation(
               db,
-              p.grantId,
+              p,
               mutation.idempotencyKey,
               mutation.inputDigest,
             )
@@ -616,7 +622,10 @@ export function createNativeSaveAdapter(
                   "intent",
                   intentValue(renewed),
                 )
-                const authorized = checked(authorizeRequest(renewed, p))
+                const authorized = checked(
+                  authorizeRequest(renewed, p),
+                  p.accountId,
+                )
                 freshAuthorization(db, p, authorized)
                 store(db, p.grantId, authorized)
                 // Existing browser URLs may still inspect their historical
@@ -696,7 +705,7 @@ export function createNativeSaveAdapter(
               p.grantId,
               record.requestKey,
               record.inputDigest,
-              canonicalJson(checked(record)),
+              canonicalJson(checked(record, p.accountId)),
             )
 
             if (options.requireFirstPartyConsent) {
@@ -747,7 +756,7 @@ export function createNativeSaveAdapter(
             authority(db, p)
             const record = readOperation(
               db,
-              p.grantId,
+              p,
               mutation.idempotencyKey,
               mutation.inputDigest,
             )
@@ -788,7 +797,7 @@ export function createNativeSaveAdapter(
             authority(db, p)
             const record = readOperation(
               db,
-              p.grantId,
+              p,
               mutation.idempotencyKey,
               mutation.inputDigest,
             )
@@ -873,7 +882,7 @@ export function createNativeSaveAdapter(
     const mapping = mappingSchema.parse(JSON.parse(raw.outcome))
     const record = readOperation(
       db,
-      grantId,
+      { grantId, accountId: p.accountId },
       mapping.requestKey,
       mapping.inputDigest,
     )
@@ -985,7 +994,7 @@ export function createNativeSaveAdapter(
           approvalValue(record),
         )
         record.state = "approved"
-        store(db, id.slice(0, 32), checked(record))
+        store(db, id.slice(0, 32), checked(record, p.accountId))
         ledger.audit(db, id.slice(0, 32), "save-consent-approved", {
           idempotencyKey: record.requestKey,
           inputDigest: record.inputDigest,

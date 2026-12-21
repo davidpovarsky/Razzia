@@ -21,7 +21,9 @@ test("concurrent package displays keep authoritative pause, results and reconnec
 }, info) => {
   test.setTimeout(420_000)
   const style = `${browserName}-load-${Date.now()}`
-  const installed = await installRuntimeFixture(request, style, browserName)
+  const installed = await installRuntimeFixture(request, style, {
+    project: browserName,
+  })
   await page.addInitScript((token) => {
     if (
       window !== window.top ||
@@ -35,7 +37,10 @@ test("concurrent package displays keep authoritative pause, results and reconnec
   await page.goto(`/party/manager/${installed.gameId}`)
   await page.getByTestId("platform-opening-start").click()
   await page.getByTestId("platform-opening-skip").click()
-  await expectRuntimeLobby(page, installed.inviteCode)
+  await expectRuntimeLobby(page, installed.inviteCode, {
+    kind: "sandbox",
+    layout: style,
+  })
   // Forty real Chromium clients qualify fanout. Forty WPE tabs exceed this
   // shared host's 8 GiB cap even at 400x300; retain that failed capacity probe
   // in evidence and qualify twenty WebKit clients at full 800x600 instead.
@@ -51,7 +56,7 @@ test("concurrent package displays keep authoritative pause, results and reconnec
   const participant = await joinIdleRuntimePlayer(
     browser,
     installed.inviteCode,
-    installed.gameId,
+    { gameId: installed.gameId, layout: style },
   )
   await expect(page.getByTestId("host-connected-counter")).toHaveText("1 / 1")
 
@@ -65,7 +70,10 @@ test("concurrent package displays keep authoritative pause, results and reconnec
           displays.push(display)
           const started = Date.now()
           await display.goto(`/display/${installed.gameId}`)
-          await expectRuntimeLobby(display, installed.inviteCode)
+          await expectRuntimeLobby(display, installed.inviteCode, {
+            kind: "sandbox",
+            layout: style,
+          })
           loadMs.push(Date.now() - started)
         }),
       )
@@ -219,12 +227,10 @@ test("bounded heavy TSX stays responsive and missing renderer heartbeat falls ba
   browserName,
 }, info) => {
   const style = `${browserName}-heavy-${Date.now()}`
-  const installed = await installRuntimeFixture(
-    request,
-    style,
-    browserName,
-    true,
-  )
+  const installed = await installRuntimeFixture(request, style, {
+    project: browserName,
+    heavy: true,
+  })
   await page.addInitScript((token) => {
     if (
       window !== window.top ||
@@ -238,7 +244,10 @@ test("bounded heavy TSX stays responsive and missing renderer heartbeat falls ba
   await page.goto(`/party/manager/${installed.gameId}`)
   await page.getByTestId("platform-opening-start").click()
   await page.getByTestId("platform-opening-skip").click()
-  await expectRuntimeLobby(page, installed.inviteCode)
+  await expectRuntimeLobby(page, installed.inviteCode, {
+    kind: "sandbox",
+    layout: style,
+  })
   const context = await browser.newContext({
     ignoreHTTPSErrors: true,
     viewport: { width: 800, height: 600 },
@@ -246,14 +255,17 @@ test("bounded heavy TSX stays responsive and missing renderer heartbeat falls ba
   const participant = await joinIdleRuntimePlayer(
     browser,
     installed.inviteCode,
-    installed.gameId,
+    { gameId: installed.gameId, layout: style },
   )
   await expect(page.getByTestId("host-connected-counter")).toHaveText("1 / 1")
 
   try {
     const display = await context.newPage()
     await display.goto(`/display/${installed.gameId}`)
-    await expectRuntimeLobby(display, installed.inviteCode)
+    await expectRuntimeLobby(display, installed.inviteCode, {
+      kind: "sandbox",
+      layout: style,
+    })
     await page.getByRole("button", { name: "Start", exact: true }).click()
     await expect(page.getByTestId("tadazz-show")).toHaveAttribute(
       "data-voting-open",

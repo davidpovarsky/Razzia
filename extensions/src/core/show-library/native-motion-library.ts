@@ -1,5 +1,10 @@
 import { z } from "zod"
 import {
+  ANSWER_ENTRANCE_PRESETS,
+  ANSWER_ENTRANCE_LIBRARY,
+  answerEntrancePresetSchema,
+} from "../answer-entrances"
+import {
   cardStageAnimationsSchema,
   QUESTION_DECORATION_PRESETS,
   questionDecorationSchema,
@@ -28,6 +33,11 @@ const library = freeze({
     defaults: stageAnimationSlotSchema.parse({ preset }),
     configurationSlots: Object.keys(cardStageAnimationsSchema.shape),
     source: "extensions/src/core/card-appearance.ts#stageAnimationSlotSchema",
+  })),
+  answerEntrances: ANSWER_ENTRANCE_PRESETS.map((preset) => ({
+    preset,
+    ...ANSWER_ENTRANCE_LIBRARY[preset],
+    configurationSlots: ["answerEntrance"],
   })),
   questionDecorations: QUESTION_DECORATION_PRESETS.map((preset) => ({
     preset,
@@ -69,6 +79,10 @@ const readPage = createNativeLibraryPager(
       collection: "stageEntrances" as const,
       value,
     })),
+    ...library.answerEntrances.map((value) => ({
+      collection: "answerEntrances" as const,
+      value,
+    })),
     ...library.questionDecorations.map((value) => ({
       collection: "questionDecorations" as const,
       value,
@@ -85,6 +99,11 @@ const settingSchema = z.discriminatedUnion("kind", [
     schemaVersion: z.literal(1),
     kind: z.literal("stage-entrance"),
     settings: stageAnimationSlotSchema,
+  }),
+  z.strictObject({
+    schemaVersion: z.literal(1),
+    kind: z.literal("answer-entrance"),
+    settings: z.strictObject({ preset: answerEntrancePresetSchema }),
   }),
   z.strictObject({
     schemaVersion: z.literal(1),

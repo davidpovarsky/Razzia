@@ -10,7 +10,8 @@ import {
   createDefaultShowTheme,
   showThemeSelectionSchema,
 } from "../../core/show-themes/selection.ts"
-import { getNativeShowLibrary } from "../../core/show-library/native-library.ts"
+import { showThemeRegistry } from "../../core/show-themes/registry.ts"
+import { privateThemeAssetUrl } from "./authoring-policy.ts"
 import { deriveAuthoredShowPreviewIdentityMap } from "../../core/show-library/identity.ts"
 import { canonicalJson, finiteJson } from "../contracts/canonical.ts"
 import {
@@ -31,10 +32,12 @@ const reject = () => new ToolError("VALIDATION_FAILED")
 const same = (left: unknown, right: unknown) =>
   canonicalJson(left === undefined ? null : left) ===
   canonicalJson(right === undefined ? null : right)
-const knownTheme = (theme: { id: string; version: string }) =>
-  getNativeShowLibrary().families.some(
-    (family) =>
-      family.ref.id === theme.id && family.ref.version === theme.version,
+const knownTheme = (
+  theme: { id: string; version: string },
+  policy: AuthoringPolicy,
+) =>
+  Boolean(
+    (policy.themeRegistry ?? showThemeRegistry).get(theme.id, theme.version),
   )
 const record = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === "object" && !Array.isArray(value)
@@ -50,13 +53,13 @@ export function readSemanticShow(raw: string): TadaShowV1 {
   return input
 }
 
-export function semanticTheme(show: TadaShowV1) {
+export function semanticTheme(show: TadaShowV1, policy: AuthoringPolicy) {
   const selected = showThemeSelectionSchema.parse(
     show.defaults?.showTheme ?? createDefaultShowTheme(),
   )
   const theme = { id: selected.id, version: selected.version }
 
-  if (!knownTheme(theme)) {
+  if (!knownTheme(theme, policy)) {
     throw reject()
   }
 
@@ -65,20 +68,30 @@ export function semanticTheme(show: TadaShowV1) {
 
 const contextFor = (
   show: TadaShowV1,
-  purpose: SemanticAssetPurpose,
-  operation: SemanticAssetOperation,
-): SemanticAssetContext => ({ theme: semanticTheme(show), purpose, operation })
+  context: { purpose: SemanticAssetPurpose; operation: SemanticAssetOperation },
+  policy: AuthoringPolicy,
+): SemanticAssetContext => ({
+  theme: semanticTheme(show, policy),
+  ...context,
+})
 
 function checkedAsset(
   item: ResolvedSemanticAsset | undefined,
   context: SemanticAssetContext,
+  policy: AuthoringPolicy,
 ): ResolvedSemanticAsset {
   if (!item) {
     throw reject()
   }
 
   const ref = semanticAssetRefSchema.parse(item.ref)
-  const url = new URL(item.publicUrl)
+  const privateAsset =
+    privateThemeAssetUrl(item.publicUrl) &&
+    policy.allowedPrivateAssetUrls?.has(item.publicUrl)
+  const url = new URL(
+    item.publicUrl,
+    privateAsset ? "https://private.invalid" : undefined,
+  )
 
   if (
     !same(ref.theme, context.theme) ||
@@ -105,7 +118,11 @@ function resolveSemanticAsset(
     throw new ToolError("DEPENDENCY_UNAVAILABLE")
   }
 
-  const result = checkedAsset(resolver.resolveAsset(ref, context), context)
+  const result = checkedAsset(
+    resolver.resolveAsset(ref, context),
+    context,
+    policy,
+  )
 
   if (!same(result.ref, ref)) {
     throw reject()
@@ -114,6 +131,7 @@ function resolveSemanticAsset(
   const reverse = checkedAsset(
     resolver.resolveStoredUrl(result.publicUrl, context),
     context,
+    policy,
   )
 
   if (!same(reverse, result)) {
@@ -134,7 +152,11 @@ function resolveStored(
     throw reject()
   }
 
-  const result = checkedAsset(resolver.resolveStoredUrl(url, context), context)
+  const result = checkedAsset(
+    resolver.resolveStoredUrl(url, context),
+    context,
+    policy,
+  )
 
   if (result.publicUrl !== url) {
     throw reject()
@@ -192,14 +214,18 @@ export function storedSemanticAdmission(
       if (key === "showTheme") {
         const selected = showThemeSelectionSchema.parse(value)
 
-        if (!knownTheme(selected)) {
+        if (!knownTheme(selected, policy)) {
           throw reject()
         }
 
         const url = selected.overrides.audio?.answersMusic?.mediaUrl
 
         if (url) {
-          resolveStored(policy, url, contextFor(show, "audio", operation))
+          resolveStored(
+            policy,
+            url,
+            contextFor(show, { purpose: "audio", operation }, policy),
+          )
         }
       } else {
         const background = tadazzShowBackgroundSchema.parse(value)
@@ -211,7 +237,7 @@ export function storedSemanticAdmission(
         resolveStored(
           policy,
           background.staticUrl,
-          contextFor(show, "background", operation),
+          contextFor(show, { purpose: "background", operation }, policy),
         )
       }
     }
@@ -222,7 +248,11 @@ export function storedSemanticAdmission(
     show.defaults?.showTheme?.overrides?.audio?.answersMusic?.mediaUrl
 
   if (music && !same(actual, baseline)) {
-    resolveStored(policy, music, contextFor(show, "audio", operation))
+    resolveStored(
+      policy,
+      music,
+      contextFor(show, { purpose: "audio", operation }, policy),
+    )
   }
 
   const allowed = new Map<string, string>()
@@ -249,11 +279,43 @@ export function storedSemanticAdmission(
           purpose = "answer-image"
         }
 
-        if (next.some((part) => /audio|music/iu.test(part))) {
+        if (
+          next.some((part) => /audio|music/iu.test(part)) ||
+          path.at(-1) === "song"
+        ) {
           purpose = "audio"
         }
 
-        resolveStored(policy, child, contextFor(show, purpose, operation))
+        // Media kind comes from the authored field, never from an arbitrary URL.
+        // Images remain the only candidates for backgrounds and answer pictures.
+        if (record(value)) {
+          let mediaKind: unknown = null
+
+          if (key === "mediaUrl") {
+            mediaKind = value.mediaType
+          } else if (key === "url" && path.at(-1) === "media") {
+            mediaKind = value.type
+          } else if (key === "url" && path.at(-1) === "interlude") {
+            mediaKind = value.kind
+          }
+
+          if (mediaKind === "video" || mediaKind === "audio") {
+            purpose = mediaKind
+          }
+        }
+
+        if (
+          key === "lottieUrl" ||
+          (key === "assetUrl" && path.at(-2) === "overlayAnimations")
+        ) {
+          purpose = "lottie"
+        }
+
+        resolveStored(
+          policy,
+          child,
+          contextFor(show, { purpose, operation }, policy),
+        )
         allowed.set(JSON.stringify(next), child)
       } else {
         inspectAssets(child, next)
@@ -287,7 +349,7 @@ export function storedSemanticAdmission(
       resolveStored(
         policy,
         answer.imageUrl,
-        contextFor(show, "answer-image", operation),
+        contextFor(show, { purpose: "answer-image", operation }, policy),
       )
       allowed.set(
         JSON.stringify([
@@ -363,7 +425,7 @@ export function applySemanticPatch(
       break
 
     case "select-theme": {
-      if (!knownTheme(patch.theme)) {
+      if (!knownTheme(patch.theme, policy)) {
         throw reject()
       }
 
@@ -387,7 +449,7 @@ export function applySemanticPatch(
       const asset = resolveSemanticAsset(
         policy,
         patch.asset,
-        contextFor(show, "audio", "store"),
+        contextFor(show, { purpose: "audio", operation: "store" }, policy),
       )
       const selected = selectedTheme(show)
       selected.overrides.audio ??= {}
@@ -401,7 +463,7 @@ export function applySemanticPatch(
       const asset = resolveSemanticAsset(
         policy,
         patch.asset,
-        contextFor(show, "background", "store"),
+        contextFor(show, { purpose: "background", operation: "store" }, policy),
       )
       const owner = defaults(show)
       owner.tadazzBackground = tadazzShowBackgroundSchema.parse({
@@ -426,7 +488,11 @@ export function applySemanticPatch(
         const asset = resolveSemanticAsset(
           policy,
           picture.asset,
-          contextFor(show, "answer-image", "store"),
+          contextFor(
+            show,
+            { purpose: "answer-image", operation: "store" },
+            policy,
+          ),
         )
         card.answers[index] = {
           ...answer,
@@ -645,7 +711,11 @@ export function listSemanticAssets(
   }
 
   const show = readSemanticShow(raw)
-  const context = contextFor(show, selection.purpose, "store")
+  const context = contextFor(
+    show,
+    { purpose: selection.purpose, operation: "store" },
+    policy,
+  )
   const values = resolver.listAssets(context, selection.language)
 
   if (values.length > 64) {

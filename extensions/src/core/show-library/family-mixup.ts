@@ -718,12 +718,16 @@ export function makeFamilyMixupCards(
 
     const before = observations[question.key]
 
-    if (before) cards.push(mediaCard(`${question.key}-observe`, before))
+    if (before) {
+      cards.push(mediaCard(`${question.key}-observe`, before))
+    }
 
     cards.push(question)
     const after = reveals[question.key]
 
-    if (after) cards.push(mediaCard(`${question.key}-reveal`, after))
+    if (after) {
+      cards.push(mediaCard(`${question.key}-reveal`, after))
+    }
 
     const completedQuestions = index + 1
 

@@ -3,6 +3,12 @@ import { useTranslation } from "react-i18next"
 import { PackageManager } from "@razzia/web/features/manager/components/packages/PackageManager"
 import { PackageSaveConsent } from "@razzia/web/features/manager/components/packages/PackageSaveConsent"
 import { SiteLink } from "../shared/SiteLink"
+import { ReferenceCanvas } from "../shared/ReferenceCanvas"
+import studio from "../../../../site-assets/studio.css?inline"
+import { corrections } from "../../themes/corrections"
+import { studioStyle } from "../../themes/studio"
+import { sitePlatformStyle } from "../../themes/platform"
+import { packageStyle } from "../../themes/packages"
 
 function readRouteString(params: unknown, key: string): string | undefined {
   if (typeof params !== "object" || params === null || Array.isArray(params)) {
@@ -49,21 +55,59 @@ export function StudioPackagePreview() {
     revision > 0
 
   return (
-    <PackagePage>
-      {valid ? (
-        <PackageManager
-          file={null}
-          onImported={() => undefined}
-          onFileConsumed={() => undefined}
-          initialUploadId={uploadId}
-          initialExpectedRevision={revision}
-          initialGameId={gameId}
-          fullPage
-        />
-      ) : (
-        <p role="alert">{t("extensions:packages.runtimeFailed")}</p>
-      )}
-    </PackagePage>
+    <ReferenceCanvas variant="studio" styles={studio}>
+      <style>
+        {corrections}
+        {studioStyle}
+        {sitePlatformStyle}
+        {packageStyle}
+      </style>
+      <main
+        className="site-package-preview-page"
+        style={{
+          width: "100%",
+          maxWidth: 760,
+          marginInline: "auto",
+          padding: "clamp(16px, 4vw, 32px)",
+        }}
+      >
+        <header
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginBottom: 24,
+          }}
+        >
+          <SiteLink href="/studio/games" aria-label="Tadazz">
+            <img
+              src="/tadazz-design-reference/marketing-logo.webp"
+              alt="Tadazz"
+              style={{ width: 120, maxWidth: "100%" }}
+            />
+          </SiteLink>
+          <SiteLink className="btn ghost" href="/studio/games">
+            {t("common:back")}
+          </SiteLink>
+        </header>
+        <div>
+          {valid ? (
+            <PackageManager
+              key={`${uploadId}:${revision}:${gameId}`}
+              file={null}
+              onImported={() => undefined}
+              onFileConsumed={() => undefined}
+              initialUploadId={uploadId}
+              initialExpectedRevision={revision}
+              initialGameId={gameId}
+              fullPage
+            />
+          ) : (
+            <p role="alert">{t("extensions:packages.runtimeFailed")}</p>
+          )}
+        </div>
+      </main>
+    </ReferenceCanvas>
   )
 }
 

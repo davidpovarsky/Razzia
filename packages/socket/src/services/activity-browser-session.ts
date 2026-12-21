@@ -16,7 +16,7 @@ export const activityCookieOptions = () => ({
 
 const key = () => process.env.TADAZZ_ACTIVITY_HMAC_KEY
 const signature = (payload: string) =>
-  createHmac("sha256", key()!)
+  createHmac("sha256", requiredActivityKey())
     .update(`activity-cookie-v1:${payload}`)
     .digest("hex")
 
@@ -78,4 +78,14 @@ export function createActivityBrowserSession(
   })
 
   return { raw, id }
+}
+
+function requiredActivityKey(): string {
+  const secret = key()
+
+  if (secret === undefined) {
+    throw new Error("Activity signing key is unavailable")
+  }
+
+  return secret
 }

@@ -2,6 +2,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { captureGamePoster } from "./capture-poster"
 import type { GamePreviewProvider, GamePreviewSession } from "./contracts"
 
+const { rasterizePreview } = vi.hoisted(() => ({
+  rasterizePreview: vi.fn<() => Promise<Blob>>(),
+}))
+vi.mock("../../../presentation/package-runtime/capture-raster", () => ({
+  rasterizePreview,
+}))
+
 const unavailable = {
   status: "unavailable",
   reason: "source-unavailable",
@@ -28,7 +35,50 @@ function request(provider: GamePreviewProvider) {
   }
 }
 
+function readyPoster() {
+  const frame = {}
+  const host = {
+    style: { cssText: "" },
+    setAttribute: vi.fn(),
+    remove: vi.fn(),
+    shadowRoot: { querySelector: vi.fn(() => frame) },
+  }
+  vi.stubGlobal("document", {
+    createElement: vi.fn(() => host),
+    body: { append: vi.fn() },
+  })
+  const mount = vi.fn<GamePreviewSession["mount"]>(() => Promise.resolve())
+  const dispose = vi.fn<GamePreviewSession["dispose"]>()
+  const seekChapter = vi.fn<GamePreviewSession["seekChapter"]>(() =>
+    Promise.resolve(),
+  )
+  const session = {
+    source: {
+      kind: "account-owned",
+      quizId: "poster-fixture",
+      immutableRevision: "1",
+    },
+    plan: {
+      resolution: { kind: "exact" },
+      capabilities: { seek: "deterministic" },
+    },
+    coverage: "full-show",
+    chapters: [{ id: "voting", phase: "voting", seek: "chapter-only" }],
+    mount,
+    dispose,
+    seekChapter,
+  } as unknown as GamePreviewSession
+  const provider = {
+    open: vi.fn<GamePreviewProvider["open"]>(() =>
+      Promise.resolve({ status: "ready", session }),
+    ),
+  }
+
+  return { provider, mount, dispose, seekChapter, host, frame, session }
+}
+
 beforeEach(() => {
+  rasterizePreview.mockReset()
   vi.stubGlobal("window", new EventTarget())
 })
 
@@ -179,5 +229,119 @@ describe("poster capture document lifecycle", () => {
     expect(provider.open).not.toHaveBeenCalled()
     expect(remove).toHaveBeenCalledWith("beforeunload", expect.any(Function))
     expect(remove).toHaveBeenCalledWith("pagehide", expect.any(Function))
+  })
+
+  it.each(["beforeunload", "pagehide", "caller"])(
+    "disposes a pending mount immediately on %s before readiness settles",
+    async (event) => {
+      const { provider, mount, dispose, seekChapter, host } = readyPoster()
+      const pending = Promise.withResolvers<undefined>()
+      mount.mockReturnValue(pending.promise)
+      dispose.mockImplementation(() => pending.resolve(undefined))
+      const remove = vi.spyOn(window, "removeEventListener")
+      const caller = new AbortController()
+      const result = captureGamePoster(request(provider), caller.signal)
+      const cancelled = expect(result).rejects.toMatchObject({
+        name: "AbortError",
+      })
+      await vi.waitFor(() => expect(mount).toHaveBeenCalledOnce())
+
+      if (event === "caller") {
+        caller.abort()
+      } else {
+        window.dispatchEvent(new Event(event))
+      }
+
+      try {
+        expect(dispose).toHaveBeenCalledOnce()
+      } finally {
+        // A failing implementation must still release the shared poster queue.
+        pending.resolve(undefined)
+        await cancelled
+      }
+
+      expect(dispose).toHaveBeenCalledOnce()
+      expect(host.remove).toHaveBeenCalledOnce()
+      expect(seekChapter).not.toHaveBeenCalled()
+      expect(rasterizePreview).not.toHaveBeenCalled()
+      expect(remove).toHaveBeenCalledWith("beforeunload", expect.any(Function))
+      expect(remove).toHaveBeenCalledWith("pagehide", expect.any(Function))
+    },
+  )
+
+  it.each(["synchronous", "asynchronous"])(
+    "observes %s disposal failure during pending mount cancellation",
+    async (mode) => {
+      const { provider, mount, dispose, seekChapter, host } = readyPoster()
+      const pending = Promise.withResolvers<undefined>()
+      const failure = new Error("Poster teardown failed")
+      mount.mockReturnValue(pending.promise)
+      dispose.mockImplementation(() => {
+        pending.resolve(undefined)
+
+        if (mode === "synchronous") {
+          throw failure
+        }
+
+        return Promise.reject(failure)
+      })
+      const caller = new AbortController()
+      const result = captureGamePoster(request(provider), caller.signal)
+      const failed = expect(result).rejects.toBe(failure)
+      await vi.waitFor(() => expect(mount).toHaveBeenCalledOnce())
+
+      expect(() => caller.abort()).not.toThrow()
+      await failed
+
+      expect(dispose).toHaveBeenCalledOnce()
+      expect(host.remove).toHaveBeenCalledOnce()
+      expect(seekChapter).not.toHaveBeenCalled()
+      expect(rasterizePreview).not.toHaveBeenCalled()
+    },
+  )
+
+  it("captures a ready frame and disposes it once without retaining departure listeners", async () => {
+    const { provider, mount, dispose, seekChapter, host, frame } = readyPoster()
+    const image = new Blob(["poster"], { type: "image/webp" })
+    rasterizePreview.mockResolvedValue(image)
+    const caller = new AbortController()
+    const remove = vi.spyOn(window, "removeEventListener")
+
+    await expect(
+      captureGamePoster(request(provider), caller.signal),
+    ).resolves.toBe(image)
+
+    expect(mount).toHaveBeenCalledWith(host, { muted: true })
+    expect(seekChapter).toHaveBeenCalledWith("voting", expect.any(AbortSignal))
+    expect(rasterizePreview).toHaveBeenCalledWith(
+      frame,
+      expect.objectContaining({ type: "image/webp" }),
+      expect.any(AbortSignal),
+    )
+    expect(dispose).toHaveBeenCalledOnce()
+    expect(host.remove).toHaveBeenCalledOnce()
+    expect(remove).toHaveBeenCalledWith("beforeunload", expect.any(Function))
+    expect(remove).toHaveBeenCalledWith("pagehide", expect.any(Function))
+
+    caller.abort()
+    window.dispatchEvent(new Event("pagehide"))
+    expect(dispose).toHaveBeenCalledOnce()
+    expect(host.remove).toHaveBeenCalledOnce()
+  })
+
+  it("uses the original renderer's composed poster without cloning a foreign document", async () => {
+    const { provider, session, dispose, host } = readyPoster()
+    const image = new Blob(["composed-theme-and-media"], { type: "image/webp" })
+    const capture = vi.fn(() => Promise.resolve(image))
+    session.capturePoster = capture
+
+    await expect(
+      captureGamePoster(request(provider), new AbortController().signal),
+    ).resolves.toBe(image)
+
+    expect(capture).toHaveBeenCalledWith(expect.any(AbortSignal))
+    expect(rasterizePreview).not.toHaveBeenCalled()
+    expect(dispose).toHaveBeenCalledOnce()
+    expect(host.remove).toHaveBeenCalledOnce()
   })
 })

@@ -9,6 +9,7 @@ export * from "./show-themes/index"
 export * from "./bundle"
 
 export * from "./card-appearance"
+export * from "./answer-entrances"
 
 export * from "./background-treatment"
 

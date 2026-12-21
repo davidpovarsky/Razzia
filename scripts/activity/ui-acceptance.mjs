@@ -27,7 +27,7 @@ const env = {
   WEB_PORT: String(webPort),
 }
 const children = []
-const start = (name, command, args, cwd = root) => {
+const start = (name, command, { args, cwd = root } = {}) => {
   const log = createWriteStream(resolve(output, `${name}.log`))
   const child = spawn(command, args, {
     cwd,
@@ -41,16 +41,32 @@ const start = (name, command, args, cwd = root) => {
   return child
 }
 const ready = async (url) => {
-  for (let attempt = 0; attempt < 120; attempt++) {
-    try {
-      const response = await fetch(url)
-
-      if (response.ok) {
-        return
+  {
+    async function probeReadiness(attempt) {
+      if (!(attempt < 120)) {
+        return false
       }
-    } catch {}
 
-    await new Promise((done) => setTimeout(done, 500))
+      try {
+        const response = await fetch(url)
+
+        if (response.ok) {
+          return true
+        }
+      } catch {
+        // A readiness probe may fail before the local listener accepts requests.
+      }
+
+      await new Promise((done) => {
+        setTimeout(done, 500)
+      })
+
+      return probeReadiness(attempt + 1)
+    }
+
+    if (await probeReadiness(0)) {
+      return
+    }
   }
   throw new Error(`Service not ready: ${url}`)
 }
@@ -58,21 +74,22 @@ const require = createRequire(
   new URL("../../extensions/package.json", import.meta.url),
 )
 const { chromium, expect } = require("@playwright/test")
-let browser, page
+let browser = undefined,
+  page = undefined
 const checks = [],
   errors = []
 
 try {
-  start("api", process.execPath, [
-    "--import",
-    resolve(root, "extensions/node_modules/tsx/dist/loader.mjs"),
-    "scripts/activity/serve-test-fixture.ts",
-  ])
+  start("api", process.execPath, {
+    args: [
+      "--import",
+      resolve(root, "extensions/node_modules/tsx/dist/loader.mjs"),
+      "scripts/activity/serve-test-fixture.ts",
+    ],
+  })
   await ready(`http://127.0.0.1:${apiPort}/api/activity/collect`)
-  start(
-    "vite",
-    process.execPath,
-    [
+  start("vite", process.execPath, {
+    args: [
       "--experimental-strip-types",
       "node_modules/vite/bin/vite.js",
       "--config",
@@ -82,8 +99,8 @@ try {
       "--port",
       String(webPort),
     ],
-    resolve(root, "packages/web"),
-  )
+    cwd: resolve(root, "packages/web"),
+  })
   await ready(`http://127.0.0.1:${webPort}`)
   let launch = { headless: true }
 
@@ -178,7 +195,11 @@ try {
           ? { reasonCode: "unknown", component: "unknown", pageKey: "studio" }
           : { pageKey: "studio" },
     }))
-    for (let batch = 0; batch < 3; batch++) {
+    async function sendActivityBatch(batch) {
+      if (!(batch < 3)) {
+        return 202
+      }
+
       const response = await fetch("/api/activity/collect", {
         method: "POST",
         headers,
@@ -195,9 +216,11 @@ try {
       if (response.status !== 202) {
         return response.status
       }
+
+      return sendActivityBatch(batch + 1)
     }
 
-    return 202
+    return await sendActivityBatch(0)
   })
   expect(receipt).toBe(202)
   await expect
@@ -403,7 +426,7 @@ try {
         path: resolve(output, "synthetic-failure.png"),
         fullPage: true,
       })
-      .catch(() => {})
+      .catch(() => undefined)
     writeFileSync(
       resolve(output, "failure-page.txt"),
       await page

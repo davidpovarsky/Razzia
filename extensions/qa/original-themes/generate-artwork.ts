@@ -51,9 +51,8 @@ const dots = (color: string, count: number, opacity = 0.3) =>
       `<circle cx="${(i * 479 + 87) % 1920}" cy="${(i * 197 + 61) % 1080}" r="${(i % 3) + 1}" fill="${color}" opacity="${opacity}"/>`,
   ).join("")
 
-const environments: Record<
-  OriginalThemeId,
-  (style: OriginalThemeStyle) => string
+const environments: Partial<
+  Record<OriginalThemeId, (style: OriginalThemeStyle) => string>
 > = {
   "royal-quiz": ({ accent, secondary }) => `
     <path d="M95 1080V480C95 15 1825 15 1825 480V1080M135 1080V490C135 65 1785 65 1785 490V1080" fill="none" stroke="${accent}" stroke-width="2" opacity=".43"/>
@@ -113,6 +112,12 @@ const environments: Record<
 
 function composition(style: OriginalThemeStyle, poster: boolean) {
   const { id, background, panel, accent, secondary, foreground } = style
+  const environment = environments[id]
+
+  if (!environment) {
+    throw new Error(`No authored geometric artwork for theme ${id}`)
+  }
+
   const title = xml(style.names[0] ?? id)
   let font = "Georgia,serif"
   let headlineRadius = 14
@@ -143,7 +148,7 @@ function composition(style: OriginalThemeStyle, poster: boolean) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="${title} original ${poster ? "cover" : "stage backdrop"}">
   <title>${title}</title><desc>Original source-controlled geometric stage art authored for Tadazz. No external imagery, fonts, scripts or remote resources.</desc>
   <defs><radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop stop-color="${panel}"/><stop offset="1" stop-color="${background}"/></radialGradient><linearGradient id="light" x2="0" y2="1"><stop stop-color="${accent}"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></linearGradient><linearGradient id="glass" x2="1" y2="1"><stop stop-color="${accent}" stop-opacity=".22"/><stop offset=".5" stop-color="${secondary}" stop-opacity=".04"/><stop offset="1" stop-color="${accent}" stop-opacity=".12"/></linearGradient></defs>
-  <rect width="1920" height="1080" fill="url(#bg)"/>${environments[id](style)}${headline}</svg>`
+  <rect width="1920" height="1080" fill="url(#bg)"/>${environment(style)}${headline}</svg>`
 }
 
 const browser = await chromium.launch({ headless: true })

@@ -35,7 +35,10 @@ export function NativeMediaPanel({
   label,
   brand,
 }: {
-  family: NativeShowLibraryFamily
+  family: Pick<
+    NativeShowLibraryFamily,
+    "ref" | "definition" | "visualSlots" | "audioEvents"
+  >
   section: ThemeOverrides
   change: (value: Pick<ThemeOverrides, "slots" | "audio">) => void
   readOnly: boolean

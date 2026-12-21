@@ -1,3 +1,10 @@
+import type {
+  ExtensionStateEnvelope,
+  ExtensionCommand,
+  PlatformOpeningSnapshot,
+  QuizExtrasV2,
+} from "../../src/core"
+import type { ExtensionCommandAck } from "../../../packages/common/src/types/game/socket"
 import { useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
 import { flushSync } from "react-dom"
@@ -16,6 +23,42 @@ import commonEnglish from "../../../packages/web/src/locales/en/common.json"
 import gameEnglish from "../../../packages/web/src/locales/en/game.json"
 import { sent, setConnected } from "./socket-fixture"
 
+interface OpeningOptions {
+  stage?: PlatformOpeningSnapshot["stage"]
+  paused?: boolean
+  manager?: boolean
+  legacy?: boolean
+  connected?: boolean
+}
+interface OpeningFixtureState extends Omit<ExtensionStateEnvelope, "extras"> {
+  extras: {
+    presentationLaunch: PlatformOpeningSnapshot
+    defaults: Pick<QuizExtrasV2["defaults"], "showTheme">
+  }
+}
+interface OpeningFixtureApi {
+  stage(value: PlatformOpeningSnapshot["stage"]): void
+  pause(value: boolean): void
+}
+// The local socket fixture records these native command/ACK packets.
+interface CommandRecord {
+  event: string
+  command: ExtensionCommand
+  ack?: (value: ExtensionCommandAck) => void
+  buffered: boolean
+}
+
+function requireFixtureValue<Value>(
+  value: Value | null | undefined,
+  message: string,
+): Value {
+  if (value === null || value === undefined) {
+    throw new Error(message)
+  }
+
+  return value
+}
+
 const i18n = i18next.createInstance()
 await i18n.init({
   lng: "en",
@@ -29,22 +72,25 @@ await i18n.init({
   },
   interpolation: { escapeValue: false },
 })
-const root = createRoot(document.getElementById("root")!)
+const root = createRoot(
+  requireFixtureValue(document.getElementById("root"), "Missing fixture root"),
+)
 let generation = 0,
-  api: any,
+  api: OpeningFixtureApi | undefined = undefined,
   fallbackStarts = 0,
   unlocks = 0
 window.addEventListener("tadazz:audio-unlock", () => {
   unlocks += 1
 })
-function Fixture({ options }: { options: any }) {
+function Fixture({ options }: { options: OpeningOptions }) {
   const stage = options.stage ?? "standby"
-  const [state, setState] = useState<any>({
+  const [state, setState] = useState<OpeningFixtureState>({
     v: 1,
-    gameId: "opening-fault-room-" + generation,
+    gameId: `opening-fault-room-${generation}`,
     seq: 1,
     epoch: 0,
     phase: "lobby",
+    startedAt: 1,
     extras: {
       presentationLaunch: {
         stage,
@@ -54,7 +100,13 @@ function Fixture({ options }: { options: any }) {
         showTheme: { id: "tadazz-classic", version: "1.0.0", overrides: {} },
       },
     },
-    pause: { paused: Boolean(options.paused) },
+    pause: {
+      paused: Boolean(options.paused),
+      remainingMs: null,
+      deadline: null,
+      phase: "lobby",
+      epoch: 0,
+    },
   })
   const manager = options.manager !== false
   const legacy = Boolean(options.legacy)
@@ -68,11 +120,11 @@ function Fixture({ options }: { options: any }) {
     currentQuestion: 0,
     onExit: presentation.exit,
   })
-  const launch = state.extras.presentationLaunch
+  const { presentationLaunch: launch } = state.extras
   api = {
-    stage: (value: string) =>
+    stage: (value: PlatformOpeningSnapshot["stage"]) =>
       flushSync(() =>
-        setState((old: any) => ({
+        setState((old) => ({
           ...old,
           seq: old.seq + 1,
           extras: {
@@ -86,9 +138,15 @@ function Fixture({ options }: { options: any }) {
       ),
     pause: (value: boolean) =>
       flushSync(() =>
-        setState((old: any) => ({
+        setState((old) => ({
           ...old,
-          pause: { paused: value, remainingMs: 10000 },
+          pause: {
+            paused: value,
+            remainingMs: 10000,
+            deadline: null,
+            phase: old.phase,
+            epoch: old.epoch,
+          },
         })),
       ),
   }
@@ -131,7 +189,7 @@ function Fixture({ options }: { options: any }) {
     </div>
   )
 }
-async function reset(options: any = {}) {
+async function reset(options: OpeningOptions = {}) {
   setConnected(false)
   generation += 1
   sent.length = 0
@@ -147,28 +205,33 @@ async function reset(options: any = {}) {
     ),
   )
   setConnected(options.connected ?? true)
-  await new Promise((resolve) =>
-    requestAnimationFrame(() => requestAnimationFrame(resolve)),
-  )
+  await new Promise((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(resolve))
+  })
 }
 Object.assign(window, {
   openingQa: {
     reset,
-    stage: (value: string) => api.stage(value),
-    pause: (value: boolean) => api.pause(value),
+    stage: (value: PlatformOpeningSnapshot["stage"]) =>
+      requireFixtureValue(api, "Fixture API is not mounted").stage(value),
+    pause: (value: boolean) =>
+      requireFixtureValue(api, "Fixture API is not mounted").pause(value),
     connect: setConnected,
     records: () =>
-      sent
+      (sent as CommandRecord[])
         .filter((row) => row.event === "extensions:command")
         .map(({ command, ack, buffered }) => ({
           command,
           hasAck: Boolean(ack),
           buffered,
         })),
-    ack: (index: number, success = true) =>
-      sent
-        .filter((row) => row.event === "extensions:command")
-        [index]?.ack?.({ success }),
+    ack: (index: number, success = true) => {
+      const records = (sent as CommandRecord[]).filter(
+        (row) => row.event === "extensions:command",
+      )
+
+      return records[index]?.ack?.({ success })
+    },
     counts: () => ({ fallbackStarts, unlocks }),
   },
 })

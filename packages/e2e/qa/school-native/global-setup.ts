@@ -13,6 +13,7 @@ import {
   array,
   assertAuthoredSchool,
   assertNativeQuestions,
+  assertSchoolLibraryListing,
   record,
   SCHOOL_THEME,
   SCHOOL_TIMELINE_KINDS,
@@ -109,6 +110,7 @@ export default async function seedSchoolNative(config: FullConfig) {
         .filter((row) => row.subject === SCHOOL_TITLE).length,
       0,
     )
+    const importStartedAt = Date.now()
     const importedResponse = await api.post("/api/extensions/import", {
       headers,
       data: bundle,
@@ -170,12 +172,13 @@ export default async function seedSchoolNative(config: FullConfig) {
     assert.deepEqual(jsonValue(normalizedExtras), jsonValue(expectedExtras))
     const after = await api.get("/api/quizz", { headers })
     assert.equal(after.status(), 200)
-    assert.deepEqual(
-      array(record(await after.json()).quizz)
-        .map(record)
-        .filter((row) => row.subject === SCHOOL_TITLE),
-      [{ id: quizId, subject: SCHOOL_TITLE }],
-    )
+    const listed: unknown = await after.json()
+    const listingWindow = { importStartedAt, listedAt: Date.now() }
+    receipt.libraryObservation = listingWindow
+    receipt.libraryListing = assertSchoolLibraryListing(listed, {
+      quizId,
+      ...listingWindow,
+    })
     writePrivateJson(join(owned.config, "school-seed.json"), {
       quizId,
       quiz,

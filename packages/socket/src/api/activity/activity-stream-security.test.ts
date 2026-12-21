@@ -9,15 +9,13 @@ import { closeAccountDb, getAccountDb } from "../../services/account-db"
 import { revokeAccountSession } from "../../services/account-auth"
 import { mintToken, verifyToken } from "../../services/auth"
 import { createActivityRouter } from "./index"
-
-let directory: string,
-  store: ActivityStore,
-  accountId: string,
-  token: string,
-  sid: string
-const readers: ReadableStreamDefaultReader<Uint8Array>[] = []
+let directory = "",
+  store: ActivityStore | undefined = undefined,
+  accountId = "",
+  token = "",
+  sid = ""
+const readers: Array<ReadableStreamDefaultReader<Uint8Array>> = []
 const decode = (value?: Uint8Array) => new TextDecoder().decode(value)
-
 beforeEach(async () => {
   closeAccountDb()
   directory = mkdtempSync(join(tmpdir(), "activity-stream-security-"))
@@ -41,30 +39,29 @@ beforeEach(async () => {
       Date.now(),
     )
   const session = await mintToken(accountId, SESSION_ROLES.MANAGER)
-  token = session.token
+  ;({ token } = session)
   sid = (await verifyToken(token)).sid!
   store = new ActivityStore(join(directory, "activity.sqlite"))
 })
-
 afterEach(async () => {
-  for (const reader of readers.splice(0))
+  for (const reader of readers.splice(0)) {
     await reader.cancel().catch(() => undefined)
-  store.close()
+  }
+  fixtureStore().close()
   closeAccountDb()
   vi.unstubAllEnvs()
   rmSync(directory, { recursive: true, force: true })
 })
-
 function seed(
   tenantId = accountId,
   count = 1,
   occurredAt = new Date(Date.now() - 1000).toISOString(),
 ) {
   const ids: string[] = []
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < count; i += 1) {
     const eventId = randomUUID()
     ids.push(eventId)
-    const receipt = store.enqueue({
+    const receipt = fixtureStore().enqueue({
       schemaVersion: 1,
       eventId,
       name: "auth.login",
@@ -91,13 +88,12 @@ function seed(
     })
     expect(receipt.accepted).toBe(true)
   }
-  store.drain(500)
+  fixtureStore().drain(500)
 
   return ids
 }
-
 function app() {
-  return createActivityRouter({ store: () => store })
+  return createActivityRouter({ store: () => fixtureStore() })
 }
 const headers = () => ({ Authorization: `Bearer ${token}` })
 async function open(router = app(), after = 0, query = "") {
@@ -110,16 +106,16 @@ async function open(router = app(), after = 0, query = "") {
 
   return reader
 }
-
 describe("live activity authorization and replay across real account sessions", () => {
   it("tails newly persisted events beyond the opening timestamp when no upper bound is supplied", async () => {
     const reader = await open()
     expect(decode((await reader.read()).value)).toContain("event: heartbeat")
-    await new Promise((resolve) => setTimeout(resolve, 10))
+    await new Promise((resolve) => {
+      setTimeout(resolve, 10)
+    })
     const [id] = seed(accountId, 1, new Date().toISOString())
     expect(decode((await reader.read()).value)).toContain(id)
   }, 5000)
-
   it("preserves an explicit historical upper bound instead of streaming later activity", async () => {
     const [included] = seed(
       accountId,
@@ -137,7 +133,6 @@ describe("live activity authorization and replay across real account sessions", 
     expect(event).not.toContain(excluded)
     expect(decode((await reader.read()).value)).toContain("event: heartbeat")
   })
-
   it.each([
     "logout",
     "account-disabled",
@@ -153,23 +148,30 @@ describe("live activity authorization and replay across real account sessions", 
       expect(decode((await reader.read()).value)).toContain("event: activity")
       expect(decode((await reader.read()).value)).toContain("event: heartbeat")
 
-      if (reason === "logout") revokeAccountSession(sid)
+      if (reason === "logout") {
+        revokeAccountSession(sid)
+      }
 
-      if (reason === "account-disabled")
+      if (reason === "account-disabled") {
         getAccountDb()
           .prepare("UPDATE accounts SET disabled=1 WHERE id=?")
           .run(accountId)
+      }
 
-      if (reason === "admin-removed") vi.stubEnv("TADAZZ_ACTIVITY_ADMINS", "")
+      if (reason === "admin-removed") {
+        vi.stubEnv("TADAZZ_ACTIVITY_ADMINS", "")
+      }
 
-      if (reason === "scope-changed")
+      if (reason === "scope-changed") {
         vi.stubEnv(
           "TADAZZ_ACTIVITY_ADMIN_TENANTS",
           JSON.stringify({ [accountId]: ["different-tenant"] }),
         )
+      }
 
-      if (reason === "feature-disabled")
+      if (reason === "feature-disabled") {
         vi.stubEnv("TADAZZ_ACTIVITY_ENABLED", "false")
+      }
 
       seed()
       expect(await reader.read()).toEqual({ value: undefined, done: true })
@@ -182,31 +184,43 @@ describe("live activity authorization and replay across real account sessions", 
         const next = reconnect.body!.getReader()
         readers.push(next)
         expect(decode((await next.read()).value)).toContain("event: heartbeat")
-      } else
+      } else {
         expect(reconnect.status).toBe(
-          reason === "logout" || reason === "account-disabled"
-            ? 401
-            : reason === "feature-disabled"
-              ? 503
-              : 403,
+          (() => {
+            if (reason === "logout" || reason === "account-disabled") {
+              return 401
+            }
+
+            if (reason === "feature-disabled") {
+              return 503
+            }
+
+            return 403
+          })(),
         )
+      }
     },
     5000,
   )
-
   it("revalidates a buffered batch when an administrator is revoked between emitted records", async () => {
     seed(accountId, 4)
     let checks = 0
     const router = createActivityRouter({
-      store: () => store,
-      isAccountActive: () => ++checks <= 4,
+      store: () => fixtureStore(),
+      isAccountActive: () => {
+        checks += 1
+
+        return checks <= 4
+      },
     })
     const reader = await open(router)
     let text = ""
     for (;;) {
       const chunk = await reader.read()
 
-      if (chunk.done) break
+      if (chunk.done) {
+        break
+      }
 
       text += decode(chunk.value)
     }
@@ -215,14 +229,13 @@ describe("live activity authorization and replay across real account sessions", 
     expect(text.match(/event: activity/gu) ?? []).toHaveLength(2)
     expect(text).not.toContain("event: heartbeat")
   })
-
   it("reconnects at a durable cursor across store restart without replaying another tenant or prior records", async () => {
     seed("other-tenant", 3)
     seed(accountId, 203)
     const router = app(),
       first = await open(router)
     const ids: number[] = []
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 200; i += 1) {
       const text = decode((await first.read()).value)
       expect(text).not.toContain("other-tenant")
       const match = /^id: (\d+)/mu.exec(text)
@@ -231,10 +244,10 @@ describe("live activity authorization and replay across real account sessions", 
     }
     expect(decode((await first.read()).value)).toContain("event: heartbeat")
     await first.cancel()
-    store.close()
+    fixtureStore().close()
     store = new ActivityStore(join(directory, "activity.sqlite"))
     const second = await open(router, ids.at(-1))
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 3; i += 1) {
       const text = decode((await second.read()).value)
       expect(text).not.toContain("other-tenant")
       ids.push(Number(/^id: (\d+)/mu.exec(text)![1]))
@@ -245,3 +258,11 @@ describe("live activity authorization and replay across real account sessions", 
     expect(decode((await second.read()).value)).toContain("event: heartbeat")
   })
 })
+
+function fixtureStore(): ActivityStore {
+  if (store === undefined) {
+    throw new Error("Test fixture has not been initialized")
+  }
+
+  return store
+}

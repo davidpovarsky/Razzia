@@ -2,7 +2,13 @@ import { createHash } from "node:crypto"
 import { isEventLicence, type BillingUsage } from "../../core/billing"
 import type { BillingDatabase } from "./database"
 import { BillingError } from "./errors"
-import { activeGrants, remainingGames } from "./grants"
+import { activeGrants, remainingGames, licenceParticipantLimit } from "./grants"
+import {
+  admitLicenceIdentity,
+  PRACTICE_PARTICIPANT_LIMIT,
+  usesUniqueParticipants,
+  type LicenceRoomMode,
+} from "./unique-participants"
 import { phoneSeconds } from "./phone-meter"
 import { JoinRejected } from "./join-rejected"
 
@@ -15,6 +21,9 @@ interface GameRow {
   phone_minutes: number
   plan_id: string
   source_quiz_id: string | null
+  unique_participants: number
+  room_mode: LicenceRoomMode
+  grant_participants: number
 }
 
 export class Entitlements {
@@ -25,7 +34,7 @@ export class Entitlements {
   private game(tenantId: string, gameId: string): GameRow | undefined {
     const row = this.db.sql
       .prepare(
-        "SELECT b.*,g.plan_id FROM billing_games b JOIN billing_grants g ON g.id=b.grant_id WHERE b.game_id=? AND g.tenant_id=b.tenant_id",
+        "SELECT b.*,g.plan_id,g.unique_participants,g.participants AS grant_participants FROM billing_games b JOIN billing_grants g ON g.id=b.grant_id WHERE b.game_id=? AND g.tenant_id=b.tenant_id",
       )
       .get(gameId) as GameRow | undefined
 
@@ -42,6 +51,7 @@ export class Entitlements {
     now: number,
     minimum = 0,
     sourceQuizId?: string,
+    mode?: LicenceRoomMode,
   ): GameRow {
     const existing = this.game(tenantId, gameId)
 
@@ -49,6 +59,27 @@ export class Entitlements {
       throw new BillingError("invalidRequest", 400)
     }
 
+    if (existing && mode !== undefined && mode !== existing.room_mode) {
+      throw new BillingError("invalidRequest", 400)
+    }
+
+    if (existing && isEventLicence(existing.plan_id)) {
+      // An opened room must not silently move to a different licence on renewal.
+      if (
+        existing.started_at === null &&
+        !activeGrants(this.db, tenantId, now).some(
+          (g) =>
+            g.id === existing.grant_id &&
+            g.sourceQuizId === existing.source_quiz_id,
+        )
+      ) {
+        throw new BillingError("noGames")
+      }
+
+      return existing
+    }
+
+    const roomMode = existing?.room_mode ?? mode ?? "live"
     const quizId = existing?.source_quiz_id ?? sourceQuizId ?? null
 
     if (existing?.started_at !== null && existing) {
@@ -72,6 +103,9 @@ export class Entitlements {
     const grant = grants.find(
       (g) =>
         Math.max(g.participants, extraParticipants) >= minimum &&
+        (roomMode !== "practice" ||
+          (isEventLicence(g.planId) &&
+            usesUniqueParticipants(this.db, g.id))) &&
         (isEventLicence(g.planId)
           ? Boolean(quizId && g.sourceQuizId === quizId)
           : remainingGames(this.db, g) > 0) &&
@@ -86,19 +120,34 @@ export class Entitlements {
       throw new BillingError("noGames")
     }
 
+    const unique = usesUniqueParticipants(this.db, grant.id)
+    let limit = Math.max(grant.participants, extraParticipants)
+
+    if (roomMode === "practice") {
+      limit = PRACTICE_PARTICIPANT_LIMIT
+    } else if (unique) {
+      limit = licenceParticipantLimit(this.db, {
+        tenantId,
+        grantId: grant.id,
+        base: grant.participants,
+        now,
+      })
+    }
+
     this.db.sql
       .prepare(
-        `INSERT INTO billing_games (game_id,tenant_id,grant_id,participants,phone_minutes,source_quiz_id)
-      VALUES (?,?,?,?,?,?) ON CONFLICT(game_id) DO UPDATE SET grant_id=excluded.grant_id,
+        `INSERT INTO billing_games (game_id,tenant_id,grant_id,participants,phone_minutes,source_quiz_id,room_mode)
+      VALUES (?,?,?,?,?,?,?) ON CONFLICT(game_id) DO UPDATE SET grant_id=excluded.grant_id,
       participants=excluded.participants,phone_minutes=excluded.phone_minutes,source_quiz_id=excluded.source_quiz_id`,
       )
       .run(
         gameId,
         tenantId,
         grant.id,
-        Math.max(grant.participants, extraParticipants),
+        limit,
         Math.max(grant.phoneMinutes, extraPhoneMinutes),
         quizId,
+        roomMode,
       )
 
     const bound = this.game(tenantId, gameId)
@@ -109,14 +158,16 @@ export class Entitlements {
 
     return bound
   }
+  // oxlint-disable-next-line eslint/max-params -- Explicit room reservation coordinates.
   reserve(
     tenantId: string,
     gameId: string,
     now = Date.now(),
     sourceQuizId?: string,
+    mode: LicenceRoomMode = "live",
   ) {
     this.db.transaction(() => {
-      this.bind(tenantId, gameId, now, 0, sourceQuizId)
+      this.bind(tenantId, gameId, now, 0, sourceQuizId, mode)
     })
   }
   start(tenantId: string, gameId: string, now = Date.now()) {
@@ -149,9 +200,9 @@ export class Entitlements {
     gameId: string,
     identity: string,
     action: () => string | null,
+    licenceIdentity = identity,
+    rebind = false,
   ): string | null {
-    const key = createHash("sha256").update(identity).digest("hex")
-
     try {
       this.db.transaction(() => {
         const existing = this.game(tenantId, gameId)
@@ -171,6 +222,35 @@ export class Entitlements {
           throw new BillingError("noGames")
         }
 
+        // Legacy room rebinds already passed native roster admission. For the
+        // new policy, a different verified client/device must consume a seat.
+        if (rebind && game.unique_participants !== 1) {
+          const result = action()
+
+          if (result) {
+            throw new JoinRejected(result)
+          }
+
+          return
+        }
+
+        const unique = game.unique_participants === 1
+        const key = unique
+          ? admitLicenceIdentity(this.db, {
+              grantId: game.grant_id,
+              mode: game.room_mode,
+              identity: licenceIdentity,
+              limit:
+                game.room_mode === "practice"
+                  ? PRACTICE_PARTICIPANT_LIMIT
+                  : licenceParticipantLimit(this.db, {
+                      tenantId,
+                      grantId: game.grant_id,
+                      base: game.grant_participants,
+                      now,
+                    }),
+            })
+          : createHash("sha256").update(identity).digest("hex")
         const known = this.db.sql
           .prepare(
             "SELECT 1 FROM billing_participants WHERE game_id=? AND identity=?",
@@ -178,7 +258,7 @@ export class Entitlements {
           .get(gameId, key)
 
         if (!known) {
-          if (this.count(gameId) >= game.participants) {
+          if (!unique && this.count(gameId) >= game.participants) {
             throw new BillingError("participantLimit")
           }
 
@@ -262,16 +342,32 @@ export class Entitlements {
       throw new BillingError("notFound", 404)
     }
   }
+  private gameParticipantLimit(game: GameRow, now: number): number {
+    if (game.unique_participants !== 1) {
+      return game.participants
+    }
+
+    if (game.room_mode === "practice") {
+      return PRACTICE_PARTICIPANT_LIMIT
+    }
+
+    return licenceParticipantLimit(this.db, {
+      tenantId: game.tenant_id,
+      grantId: game.grant_id,
+      base: game.grant_participants,
+      now,
+    })
+  }
   usage(tenantId: string): BillingUsage[] {
     return (
       this.db.sql
         .prepare(
-          "SELECT b.*,g.plan_id FROM billing_games b JOIN billing_grants g ON g.id=b.grant_id WHERE b.tenant_id=? AND g.tenant_id=b.tenant_id ORDER BY b.rowid DESC LIMIT 100",
+          "SELECT b.*,g.plan_id,g.unique_participants,g.participants AS grant_participants FROM billing_games b JOIN billing_grants g ON g.id=b.grant_id WHERE b.tenant_id=? AND g.tenant_id=b.tenant_id ORDER BY b.rowid DESC LIMIT 100",
         )
         .all(tenantId) as unknown as GameRow[]
     ).map((game) => ({
       gameId: game.game_id,
-      participantLimit: game.participants,
+      participantLimit: this.gameParticipantLimit(game, Date.now()),
       participants: this.count(game.game_id),
       started: game.started_at !== null,
       phoneMinutes: game.phone_minutes,

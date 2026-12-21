@@ -12,7 +12,7 @@ import {
   type Status,
   type StatusDataMap,
 } from "@razzia/common/types/game/status"
-import type { AnyQuizExtras } from "../../core/index"
+import type { AnyQuizExtras, ExtensionStateEnvelope } from "../../core/index"
 import type { PlayerScoreInfo } from "../../gameplay/index"
 import type { ExtensionGameSession } from "./session"
 import type { StudioShowCoordinator } from "./studio-show-coordinator"
@@ -157,12 +157,17 @@ export function broadcastSessionSnapshot({
   managerId,
   players,
   spectatorIds,
+  publishPublic,
 }: {
   session: ExtensionGameSession | null
   io: Server
   managerId: string
   players: Player[]
   spectatorIds: Iterable<string>
+  publishPublic?: (
+    snapshot: ExtensionStateEnvelope,
+    recipients: string[],
+  ) => void
 }) {
   if (!session) {
     return
@@ -193,7 +198,11 @@ export function broadcastSessionSnapshot({
   // An empty Socket.IO room union broadcasts to the entire server. Preserve
   // the exact explicit audience, including the legitimate empty-room case.
   if (recipients.length > 0) {
-    io.to(recipients).emit(EVENTS.EXTENSIONS.STATE, playerSnapshot)
+    if (publishPublic) {
+      publishPublic(playerSnapshot, recipients)
+    } else {
+      io.to(recipients).emit(EVENTS.EXTENSIONS.STATE, playerSnapshot)
+    }
   }
 }
 

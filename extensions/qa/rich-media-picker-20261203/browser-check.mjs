@@ -1,3 +1,4 @@
+import { writeFixtureLocales } from "../fixture-locales.mjs"
 import assert from "node:assert/strict"
 import { createServer } from "node:http"
 import { mkdir, readFile, writeFile } from "node:fs/promises"
@@ -12,29 +13,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, "../../..")
 const output = path.join(here, "browser-output")
 await mkdir(output, { recursive: true })
-const resources = {}
-for (const locale of ["en", "he", "fr", "de", "es", "it", "ja", "tr", "vi"]) {
-  resources[locale] = {
-    extensions: JSON.parse(
-      await readFile(
-        path.join(root, "extensions/src/locales", locale, "extensions.json"),
-        "utf8",
-      ),
-    ),
-  }
-  for (const ns of ["common", "quizz", "errors"]) {
-    resources[locale][ns] = JSON.parse(
-      await readFile(
-        path.join(root, "packages/web/src/locales", locale, ns + ".json"),
-        "utf8",
-      ),
-    )
-  }
-}
-await writeFile(
-  path.join(here, "fixture-locales.json"),
-  JSON.stringify(resources),
-)
+await writeFixtureLocales(root, here)
 const aliases = {
   "@razzia/web/features/quizz/contexts/quizz-editor-context": path.join(
     here,
@@ -117,7 +96,7 @@ wav.writeUInt16LE(2, 32)
 wav.writeUInt16LE(16, 34)
 wav.write("data", 36)
 wav.writeUInt32LE(wav.length - 44, 40)
-for (let i = 0; i < Math.floor(samples); i++) {
+for (let i = 0; i < Math.floor(samples); i += 1) {
   wav.writeInt16LE(
     Math.round(Math.sin((i * 2 * Math.PI * 220) / sampleRate) * 900),
     44 + i * 2,
@@ -147,7 +126,9 @@ const server = createServer(async (req, res) => {
 
   if (url.pathname.startsWith("/media/") && url.pathname.endsWith(".wav")) {
     if (url.pathname === "/media/slow.wav") {
-      await new Promise((resolve) => setTimeout(resolve, 1600))
+      await new Promise((resolve) => {
+        setTimeout(resolve, 1600)
+      })
     }
 
     res.writeHead(200, {
@@ -181,7 +162,7 @@ const server = createServer(async (req, res) => {
     url.pathname.startsWith("/tadazz-show/") ||
     url.pathname.startsWith("/sounds/")
   ) {
-    const filename = path.resolve(site, "." + url.pathname)
+    const filename = path.resolve(site, `.${url.pathname}`)
 
     if (filename.startsWith(site + path.sep) && existsSync(filename)) {
       const extension = path.extname(filename)
@@ -212,8 +193,10 @@ const server = createServer(async (req, res) => {
     '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="stylesheet" href="/fixture.css"/></head><body><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>',
   )
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
-const origin = "http://127.0.0.1:" + server.address().port
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
+const origin = `http://127.0.0.1:${server.address().port}`
 const browser = await chromium.launch({
   executablePath:
     process.env.PICKER_QA_CHROME ?? "/opt/credit-monitor/browser/chrome",
@@ -233,7 +216,7 @@ const report = {
 const checkpoint = () =>
   writeFile(
     path.join(here, "browser-results.json"),
-    JSON.stringify(report, null, 2) + "\n",
+    `${JSON.stringify(report, null, 2)}\n`,
   )
 const mark = (name, details = {}) => {
   report.checks.push({ name, passed: true, ...details })
@@ -241,7 +224,7 @@ const mark = (name, details = {}) => {
 }
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
 page.on("pageerror", (error) => report.pageErrors.push(String(error)))
-const active = () =>
+const _active = () =>
   page.evaluate(() =>
     window.__pickerQA.observed.filter(
       (audio) => !audio.paused && !audio.ended && audio.currentTime > 0.05,
@@ -276,7 +259,7 @@ try {
   const volume = page.getByRole("slider", { name: "Preview volume" })
   await volume.focus()
   await volume.press("Home")
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 5; i += 1) {
     await volume.press("ArrowRight")
   }
   await page.getByRole("button", { name: "Mute", exact: true }).click()
@@ -477,7 +460,7 @@ try {
   await expect(dialog).toBeHidden()
   await expect(page.locator("#open-picker")).toBeFocused()
   mark("Escape closes the dialog and restores opener focus")
-  await page.goto(origin + "?accept=audio&disable-builtins=1")
+  await page.goto(`${origin}?accept=audio&disable-builtins=1`)
   await page.locator("#open-picker").click()
   await page
     .getByRole("button", { name: "Built-in media", exact: true })
@@ -498,7 +481,7 @@ try {
     "field type and explicit builtin restrictions disable both selection and audition",
   )
   await page.keyboard.press("Escape")
-  await page.goto(origin + "?locale=he")
+  await page.goto(`${origin}?locale=he`)
   await page.setViewportSize({ width: 390, height: 844 })
   await page.locator("#open-picker").click()
   await page.getByTestId("media-preview-calm.wav").click()
@@ -565,7 +548,7 @@ try {
     "selection preserves the shared callback contract, closes the dialog and releases audition",
   )
   for (const locale of ["en", "fr", "de", "es", "it", "ja", "tr", "vi"]) {
-    await page.goto(origin + "?locale=" + locale)
+    await page.goto(`${origin}?locale=${locale}`)
     await page.locator("#open-picker").click()
     const content = await page.getByRole("dialog").innerText()
     assert(
@@ -587,7 +570,7 @@ try {
       quality: 85,
       fullPage: true,
     })
-    .catch(() => {})
+    .catch(() => undefined)
   console.log(report.failure)
   process.exitCode = 1
 } finally {

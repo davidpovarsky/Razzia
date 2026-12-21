@@ -121,6 +121,9 @@ jobs:
       - name: Verify original operator and Quality Lab negative controls
         run: python3 -m unittest discover -s scripts/qa -p 'test_*.py' -v
 
+      - name: Verify owned load fixture port handoff
+        run: node --test --test-concurrency=1 --test-reporter=tap scripts/qa/socket_load_startup.test.mjs
+
       - name: Verify isolated release and recovery protections
         run: python3 -m unittest discover -s scripts/activity -p 'test_*.py' -v
 
@@ -199,6 +202,7 @@ jobs:
     env:
       CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       TQL_SOCKET_CI_ISOLATED: "1"
+      TQL_SHUTDOWN_OBSERVE: "1"
       NODE_ENV: "test"
     steps:
       - name: Checkout candidate head
@@ -228,6 +232,7 @@ jobs:
     env:
       CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       TQL_SOCKET_CI_ISOLATED: "1"
+      TQL_SHUTDOWN_OBSERVE: "1"
       NODE_ENV: "test"
     steps:
       - name: Checkout candidate head
@@ -295,9 +300,13 @@ jobs:
 
       - name: Verify real fixture shutdown and genuine Activity persistence
         if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        env:
+          TQL_SHUTDOWN_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+          TQL_SHUTDOWN_TEST_EVIDENCE: ${{ runner.temp }}/tql-production-major-runtime/fixture-shutdown-observation
         shell: bash
         run: |
           set -o pipefail
+          mkdir -m 700 -- "$TQL_SHUTDOWN_TEST_EVIDENCE"
           pnpm --dir extensions exec vitest run src/server/tql-fixture-shutdown.test.ts --maxWorkers=1 2>&1 | tee "$RUNNER_TEMP/tql-production-major-runtime/lifecycle.log"
 
       - name: Verify original 20/250 and the actual wrong-score fault on Node 24
@@ -613,6 +622,11 @@ jobs:
             browsers: chromium
             buildOrdinarySite: true
             remoteQa: "1"
+          - lane: native-family-entrance
+            config: playwright.family-entrance.config.ts
+            browsers: chromium
+            buildOrdinarySite: false
+            remoteQa: "1"
           - lane: answers-only-normal
             config: playwright.answers-only-acceptance.config.ts
             browsers: chromium
@@ -630,6 +644,14 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
 
+      - name: Prepare School continuation provenance and ownership
+        if: matrix.lane == 'tadazz-show'
+        run: >-
+          python3 scripts/qa/ci_school_native.py prepare
+          --repo-root .
+          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
+          --output work/ci-e2e/tadazz-show/school-native
+
       - name: Verify exact dedicated discovery
         shell: bash
         run: |
@@ -645,10 +667,33 @@ jobs:
         run: python3 scripts/qa/quality_original_assets.py --output "work/ci-e2e/${{ matrix.lane }}/original-assets.json"
 
       - name: Build ordinary frontend for preview servers
+        id: native_build
         if: matrix.buildOrdinarySite
         env:
           TADAZZ_SITE_ENABLED: "false"
         run: pnpm --filter @razzia/web exec vite build --config ../../extensions/site.vite.config.ts --configLoader runner
+
+      - name: Capture original build for School continuation
+        if: always() && matrix.lane == 'tadazz-show'
+        run: >-
+          python3 scripts/qa/ci_school_native.py capture-build
+          --repo-root .
+          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
+          --output work/ci-e2e/tadazz-show/school-native
+          --dist packages/web/dist
+          --build-step-outcome "${{ steps.native_build.outcome }}"
+
+      - name: Build exact Family entrance account preview
+        if: matrix.lane == 'native-family-entrance'
+        env:
+          TADAZZ_SITE_ENABLED: "true"
+          VITE_TADAZZ_INLINE_GAME_PREVIEW: "true"
+          VITE_TADAZZ_THEME_BUILDER_ENABLED: "true"
+          WEB_PORT: "3290"
+          SOCKET_PORT: "3291"
+        run: |
+          pnpm --dir extensions preview:build
+          pnpm --filter @razzia/web exec vite build --config ../../extensions/site.vite.config.ts --configLoader runner
 
       - name: Get Playwright version
         id: playwright
@@ -685,11 +730,45 @@ jobs:
         run: |
           evidence="work/ci-e2e/${{ matrix.lane }}"
           mapfile -t files < "$evidence/selectors.txt"
-          pnpm test:e2e --config="${{ matrix.config }}" "${files[@]}" --reporter=list,json,github
+          if [[ "${{ matrix.lane }}" == "tadazz-show" ]]; then
+            python3 scripts/qa/ci_school_native.py run-original \
+              --repo-root . \
+              --candidate "${{ github.event.pull_request.head.sha || github.sha }}" \
+              --output "$evidence/school-native" \
+              -- pnpm test:e2e --config="${{ matrix.config }}" "${files[@]}" --reporter=list,json,github
+          else
+            pnpm test:e2e --config="${{ matrix.config }}" "${files[@]}" --reporter=list,json,github
+          fi
 
       - name: Verify exact actual results
         if: always() && steps.run.outcome != 'skipped'
         run: python3 scripts/qa/ci-e2e-routing.py verify-result "${{ matrix.lane }}" "$PLAYWRIGHT_JSON_OUTPUT_FILE" > "work/ci-e2e/${{ matrix.lane }}/result-verification.json"
+
+      - name: Continue with the two School native cases
+        if: always() && !cancelled() && matrix.lane == 'tadazz-show'
+        run: >-
+          python3 scripts/qa/ci_school_native.py continue
+          --repo-root .
+          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
+          --output work/ci-e2e/tadazz-show/school-native
+          --dist packages/web/dist
+
+      - name: Finalize owned native resources and preserve evidence
+        if: always() && matrix.lane == 'tadazz-show'
+        run: >-
+          python3 scripts/qa/ci_school_native.py finalize
+          --repo-root .
+          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
+          --output work/ci-e2e/tadazz-show/school-native
+
+      - name: Require exact School continuation evidence
+        if: always() && matrix.lane == 'tadazz-show'
+        run: >-
+          python3 scripts/qa/quality_school_native_ci.py verify
+          --repo-root .
+          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
+          --output work/ci-e2e/tadazz-show/school-native
+          --dist packages/web/dist
 
       - name: Upload Playwright evidence
         if: always()
@@ -702,6 +781,7 @@ jobs:
             work/next-acceptance-results
             work/ui-fidelity-results
             work/tadazz-show-results
+            .parity-evidence/family-entrance-browser
           retention-days: 7
 
   operator_e2e:

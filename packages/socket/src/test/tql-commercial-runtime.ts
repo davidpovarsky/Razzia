@@ -105,9 +105,14 @@ async function fixture(seats: number) {
 
   return { tenant, token, quiz, grantId }
 }
-async function room(token: string, quiz: string) {
+async function room(
+  token: string,
+  quiz: string,
+  mode: "live" | "practice" = "live",
+) {
   const response = await http("/games", token, {
     quizzId: quiz,
+    mode,
     requestId: crypto.randomUUID(),
   })
   expect(response.status).toBe(201)

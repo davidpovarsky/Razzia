@@ -44,6 +44,7 @@ describe("TQL independent commercial licence acceptance (real HTTP and Socket.IO
           first.native.joinOrRebindPhoneCaller({
             callId: `synthetic-${f.tenant}-${n}`,
             fallbackName: `TQL phone ${n}`,
+            phoneRaw: `+1650555${String(n).padStart(4, "0")}`,
           }).ok,
         ).toBe(true)
       }
@@ -64,8 +65,16 @@ describe("TQL independent commercial licence acceptance (real HTTP and Socket.IO
         second.native.joinOrRebindPhoneCaller({
           callId: `synthetic-repeat-${f.tenant}`,
           fallbackName: "TQL repeat",
+          phoneRaw: "+16505550002",
         }).ok,
       ).toBe(true)
+      expect(
+        second.native.joinOrRebindPhoneCaller({
+          callId: "new-distinct",
+          phoneRaw: "+16505550999",
+          fallbackName: "New distinct",
+        }).error,
+      ).toContain("participantLimit")
       const secondHost = await hostStart(f.token, second.gameId)
       const snapshot = requireBilling().snapshot(f.tenant)
       expect(snapshot.eventLicences).toContainEqual(
@@ -74,6 +83,7 @@ describe("TQL independent commercial licence acceptance (real HTTP and Socket.IO
           status: "active",
           sourceQuizId: f.quiz,
           participants: seats,
+          uniqueParticipantsUsed: seats,
         }),
       )
       expect(
@@ -100,6 +110,7 @@ describe("TQL independent commercial licence acceptance (real HTTP and Socket.IO
         second.native.joinOrRebindPhoneCaller({
           callId: `synthetic-continuity-${f.tenant}`,
           fallbackName: "TQL continuity",
+          phoneRaw: "+16505550002",
         }).ok,
       ).toBe(true)
       secondHost.disconnect()
@@ -107,6 +118,125 @@ describe("TQL independent commercial licence acceptance (real HTTP and Socket.IO
     },
     30000,
   )
+  it("practice participants are limited across rooms and counted anew in live mode", async () => {
+    const f = await fixture(50)
+    const practice = await room(f.token, f.quiz, "practice")
+    const second = await room(f.token, f.quiz, "practice")
+    for (let n = 0; n < 5; n += 1) {
+      expect(
+        practice.native.joinOrRebindPhoneCaller({
+          callId: `practice-${n}`,
+          phoneRaw: `+1650555010${n}`,
+          fallbackName: `Tester ${n}`,
+        }).ok,
+      ).toBe(true)
+    }
+    expect(
+      second.native.joinOrRebindPhoneCaller({
+        callId: "practice-return",
+        phoneRaw: "+16505550100",
+        fallbackName: "Return",
+      }).ok,
+    ).toBe(true)
+    expect(
+      second.native.joinOrRebindPhoneCaller({
+        callId: "practice-sixth",
+        phoneRaw: "+16505550105",
+        fallbackName: "Sixth",
+      }).error,
+    ).toContain("practiceParticipantLimit")
+    expect(requireBilling().snapshot(f.tenant).eventLicences).toContainEqual(
+      expect.objectContaining({
+        id: f.grantId,
+        uniqueParticipantsUsed: 0,
+        practiceParticipantsUsed: 5,
+      }),
+    )
+    const live = await room(f.token, f.quiz)
+    expect(
+      live.native.joinOrRebindPhoneCaller({
+        callId: "live-from-practice",
+        phoneRaw: "+16505550100",
+        fallbackName: "Tester",
+      }).ok,
+    ).toBe(true)
+    expect(requireBilling().snapshot(f.tenant).eventLicences).toContainEqual(
+      expect.objectContaining({
+        id: f.grantId,
+        uniqueParticipantsUsed: 1,
+        practiceParticipantsUsed: 5,
+      }),
+    )
+    for (const r of [practice, second, live]) {
+      Registry.getInstance().removeGame(r.gameId)
+    }
+  })
+  it("parallel web joins in two rooms share the last live seat, and returning browser identities remain free", async () => {
+    const f = await fixture(20)
+    const a = await room(f.token, f.quiz)
+    const b = await room(f.token, f.quiz)
+    for (let n = 0; n < 19; n += 1) {
+      expect(
+        a.native.joinOrRebindPhoneCaller({
+          callId: `fill-${n}`,
+          phoneRaw: `+1650555${String(n).padStart(4, "0")}`,
+          fallbackName: `Caller ${n}`,
+        }).ok,
+      ).toBe(true)
+    }
+    const tokens = await Promise.all(
+      [0, 1].map(
+        async () =>
+          (await mintToken(crypto.randomUUID(), SESSION_ROLES.PLAYER)).token,
+      ),
+    )
+    async function joinWeb(token: string, r: typeof a, username: string) {
+      const response = await http("/games/join", token, {
+        inviteCode: r.inviteCode,
+        username,
+      })
+      expect(response.status).toBe(200)
+      const { ticket } = (await response.json()) as { ticket: string }
+      const socket = await client(token)
+      const result = new Promise<{ ok: boolean; error?: unknown }>(
+        (resolve, reject) => {
+          const timer = setTimeout(
+            () => reject(new Error("Missing join response")),
+            5000,
+          )
+          socket.once(EVENTS.GAME.SUCCESS_JOIN, () => {
+            clearTimeout(timer)
+            resolve({ ok: true })
+          })
+          socket.once(EVENTS.GAME.RESET, (error: unknown) => {
+            clearTimeout(timer)
+            resolve({ ok: false, error })
+          })
+        },
+      )
+      socket.emit(EVENTS.PLAYER.LOGIN, { ticket })
+      const outcome = await result
+      socket.disconnect()
+
+      return outcome
+    }
+    const results = await Promise.all([
+      joinWeb(tokens[0], a, "Web A"),
+      joinWeb(tokens[1], b, "Web B"),
+    ])
+    expect(results.filter((r) => r.ok)).toHaveLength(1)
+    expect(results.find((r) => !r.ok)?.error).toContain("participantLimit")
+    const won = results[0].ok ? 0 : 1
+    expect(
+      (await joinWeb(tokens[won], won === 0 ? b : a, "Returning Web")).ok,
+    ).toBe(true)
+    expect(requireBilling().snapshot(f.tenant).eventLicences).toContainEqual(
+      expect.objectContaining({ id: f.grantId, uniqueParticipantsUsed: 20 }),
+    )
+    for (const r of [a, b]) {
+      Registry.getInstance().removeGame(r.gameId)
+    }
+  })
   it("TQL-04-RETRY: a corrected rejected admission can reuse the same still-connected provider call", async () => {
     const f = await fixture(20)
     const r = await room(f.token, f.quiz)

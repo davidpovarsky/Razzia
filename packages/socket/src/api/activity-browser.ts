@@ -14,20 +14,24 @@ import {
   readActivityBrowserSession,
   createActivityBrowserSession,
 } from "../services/activity-browser-session"
-
-const buckets = new Map<string, { at: number; count: number }>()
+const buckets = new Map<
+  string,
+  {
+    at: number
+    count: number
+  }
+>()
 const key = () => process.env.TADAZZ_ACTIVITY_HMAC_KEY
 const enabled = () =>
   activityEnabled() &&
   process.env.TADAZZ_ACTIVITY_BROWSER_ENABLED === "true" &&
   (key()?.length ?? 0) >= 32
-
 function limited(id: string, ceiling: number): boolean {
   const now = Date.now()
 
   if (buckets.size > 1000) {
     for (const [entry, value] of buckets) {
-      if (now - value.at >= 60_000) {
+      if (now - value.at >= 60000) {
         buckets.delete(entry)
       }
     }
@@ -35,7 +39,7 @@ function limited(id: string, ceiling: number): boolean {
 
   const value = buckets.get(id)
 
-  if (!value || now - value.at >= 60_000) {
+  if (!value || now - value.at >= 60000) {
     if (buckets.size >= 5000) {
       return true
     }
@@ -45,7 +49,7 @@ function limited(id: string, ceiling: number): boolean {
     return false
   }
 
-  value.count++
+  value.count += 1
 
   return value.count > ceiling
 }
@@ -87,7 +91,7 @@ export const activityBrowser = new Hono()
   })
   .use(
     bodyLimit({
-      maxSize: 32_768,
+      maxSize: 32768,
       onError: (c) => c.json({ error: "activity-batch-too-large" }, 413),
     }),
   )
@@ -100,7 +104,7 @@ export const activityBrowser = new Hono()
       return c.json({ error: "rate-limited" }, 429)
     }
 
-    let body: unknown
+    let body: unknown = undefined
 
     try {
       body = await c.req.json()
@@ -113,7 +117,7 @@ export const activityBrowser = new Hono()
     if (
       !result.success ||
       result.data.events.some(
-        (event) => Date.parse(event.occurredAt) < Date.now() - 86_400_000,
+        (event) => Date.parse(event.occurredAt) < Date.now() - 86400000,
       )
     ) {
       return c.json({ error: "invalid-activity-batch" }, 400)
@@ -147,8 +151,7 @@ export const activityBrowser = new Hono()
         sessionId,
         metadata: event.metadata,
         ...(event.name === "editor.previewed" ||
-        (event.name === "error.client" &&
-          event.metadata.previewKind !== undefined)
+        (event.name === "error.client" && hasPreviewKind(event.metadata))
           ? {
               mode:
                 event.metadata.previewKind === "demo"
@@ -177,3 +180,7 @@ export const activityBrowser = new Hono()
 
     return c.json({ accepted: receipts.length }, 202)
   })
+
+function hasPreviewKind(metadata: { previewKind?: unknown }): boolean {
+  return metadata.previewKind !== undefined
+}

@@ -33,6 +33,9 @@ async function start() {
     { readProductionFullShowArtifacts },
     { createFullShowPreviewPortV3 },
     { createNativePackageAuthoring },
+    { createNativePackagePreviewDelivery },
+    { installedThemeDefinitions },
+    { installedPackageAssets },
   ] = await Promise.all([
     import("./index.ts"),
     import("../first-party/index.ts"),
@@ -40,6 +43,9 @@ async function start() {
     import("./production-artifacts.ts"),
     import("../server/full-show-frame.ts"),
     import("./package-authoring.ts"),
+    import("./package-preview.ts"),
+    import("@razzia/socket/services/theme-installation"),
+    import("@razzia/socket/services/package-installation"),
   ])
   const { origin } = new URL(crypto.config.issuer)
   const preview = readProductionFullShowArtifacts({
@@ -47,6 +53,7 @@ async function start() {
     manifestSha256: __TADAZZ_FULL_SHOW_MANIFEST_SHA256__,
     publicDirectory: "/app/web",
     origin,
+    runtimeOrigin: process.env.TADAZZ_PACKAGE_RUNTIME_ORIGIN,
   })
 
   if (process.env.TADAZZ_INLINE_GAME_PREVIEW_ENABLED === "true") {
@@ -58,6 +65,8 @@ async function start() {
   const capabilities = await createProductionMcpCapabilities({
     clientIds: new Set(crypto.clients.map((client) => client.clientId)),
     semantic: { assets: preview.builtinAssets },
+    installedThemes: installedThemeDefinitions,
+    installedAssets: installedPackageAssets,
   })
   const host = await createNativeConsentHost({
     enabled: true,
@@ -76,6 +85,11 @@ async function start() {
           {
             rendererBuildId: preview.rendererBuildId,
             assertAssets: preview.assertAssets,
+            deliver: createNativePackagePreviewDelivery({
+              origin,
+              runtimeOrigin: process.env.TADAZZ_PACKAGE_RUNTIME_ORIGIN,
+              publicAsset: (url) => preview.publicAsset(url),
+            }),
           },
         ),
       fullShowUiResourceV3: preview.resource,

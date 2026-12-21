@@ -169,7 +169,10 @@ export function AnswerPercentageLabel({
           data-studio-element="results"
           className="flex flex-col items-end text-right leading-tight"
         >
-          <span className="text-base font-extrabold whitespace-nowrap tabular-nums drop-shadow-md md:text-xl" dir="ltr">
+          <span
+            className="text-base font-extrabold whitespace-nowrap tabular-nums drop-shadow-md md:text-xl"
+            dir="ltr"
+          >
             {percentage}%
           </span>
           {count !== undefined && (

@@ -3,7 +3,25 @@
   "compilerOptions": {
     "allowJs": true,
     "checkJs": false,
-    "types": ["node", "vite/client"]
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@razzia/common/*": ["../../packages/common/src/*"],
+      "@razzia/e2e/*": ["../../packages/e2e/*"],
+      "@razzia/extensions": ["../src/index.ts"],
+      "@razzia/extensions/*": ["../src/*"],
+      "@razzia/socket/*": ["../../packages/socket/src/*"],
+      "@razzia/web/*": ["../../packages/web/src/*"],
+      "/renderer.mjs": ["./fixture-type-context/application-renderer.d.mts"],
+      "@qa-source/site/components/game-preview/contracts": [
+        "./fixture-type-context/frozen-6aea/source/extensions/src/site/components/game-preview/contracts.ts"
+      ],
+      "@qa-source/site/components/game-preview/public-provider": [
+        "./fixture-type-context/frozen-6aea/public-provider.d.ts"
+      ],
+      "@qa-source/server/api/public-preview-source": [
+        "./fixture-type-context/frozen-6aea/public-preview-source.d.ts"
+      ]
+    }
   },
   "include": [
     "**/*.ts",

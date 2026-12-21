@@ -253,10 +253,14 @@ The protocol still exposes the existing authoring resources:
 - `tadazz://authoring/v1/schema.json` is generated from the actual native
   `tadaShowV1Schema`, so its card schema already covers the eleven kinds.
   Native schema breadth does not bypass narrower MCP admission policy.
-- `tadazz://authoring/v1/guide.md` retains the existing generic format,
-  references, semantic-edit, media-rights and demo-preview guidance.
-  V5 workflow detail is in the tool descriptions, capabilities, this document
-  and the new packaged skill.
+- `tadazz://authoring/v1/guide.md` includes the shared package presentation SDK,
+  snapshot v3 content, semantic animation/Studio components, trusted media slots
+  and exact installed-theme authoring. It retains the format, semantic-edit,
+  media-rights and demo-preview requirements. Native and external game creation
+  use the same engine; each operation still requires its current account authority.
+  SDK upgrades require a new immutable package source/build version. V5 workflow
+  detail remains in tool descriptions, capabilities, this document and the
+  packaged skill.
 - Preview App resources remain controlled by their actual configured renderer
   adapters. No MCP prompts are registered or added by Studio V5.
 

@@ -1,7 +1,7 @@
-/** Phase 1 only: explicitly marked production QA browser acceptance.
- * Prepare freely; execute only after the release owner's row-preservation gate.
- * No account/session creation, business writes, payment, room, email or revocation.
- */
+// Phase 1 only: explicitly marked production QA browser acceptance.
+// Prepare freely; execute only after the release owner's row-preservation gate.
+// No account/session creation, business writes, payment, room, email or revocation.
+//
 import { createRequire } from "node:module"
 import { readFileSync, lstatSync, mkdirSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
@@ -20,11 +20,11 @@ const checks = [],
   requestFailures = new WeakMap(),
   inspectedRequests = new WeakSet(),
   acceptedPageIds = new Set()
-let browser,
-  context,
-  page,
+let browser = undefined,
+  context = undefined,
+  page = undefined,
   token = "",
-  output,
+  output = undefined,
   stage = "configuration",
   fatal = "",
   substep = "configuration",
@@ -35,7 +35,7 @@ let consent = false,
   acceptedPosts = 0,
   pageErrors = 0,
   healthReads = 0
-let lastOverview,
+let lastOverview = undefined,
   eventCount = 0
 const fail = (code) => {
   const error = new Error(code)
@@ -58,7 +58,7 @@ const privateText = (path) => {
   return readFileSync(path, "utf8")
 }
 const bounded = async (promise, code, milliseconds = 10000) => {
-  let deadline
+  let deadline = undefined
 
   try {
     return await Promise.race([
@@ -111,7 +111,7 @@ const timer = setTimeout(() => {
 
   if (browser) {
     void bounded(browser.close(), "deadline-browser-close-timeout").catch(
-      () => {},
+      () => undefined,
     )
   }
 }, 8 * 60_000)
@@ -143,7 +143,7 @@ try {
   assert(typeof fixture.tokenFile === "string", "private-token-file-required")
   token = privateText(resolve(fixture.tokenFile)).trim()
   assert(token.length >= 20 && token.length <= 8192, "invalid-session-token")
-  let claims
+  let claims = undefined
 
   try {
     claims = JSON.parse(
@@ -288,14 +288,14 @@ try {
         return route.abort("blockedbyclient")
       }
 
-      collectorPosts++
+      collectorPosts += 1
     }
 
     await route.continue()
   })
   context.on("page", (tab) =>
     tab.on("pageerror", () => {
-      pageErrors++
+      pageErrors += 1
     }),
   )
   context.on("request", (request) => {
@@ -329,7 +329,7 @@ try {
     }
 
     if (url.pathname.endsWith("/health")) {
-      healthReads++
+      healthReads += 1
     }
 
     if (
@@ -337,7 +337,7 @@ try {
       response.request().method() === "POST" &&
       response.status() === 202
     ) {
-      acceptedPosts++
+      acceptedPosts += 1
       for (const event of response.request().postDataJSON().events) {
         if (event.name === "page.viewed") {
           acceptedPageIds.add(event.eventId)
@@ -363,7 +363,7 @@ try {
     const cancelledAndSuperseded = () => {
       const failed =
         requestFailures.get(request) ?? request.failure()?.errorText
-      let newer
+      let newer = undefined
 
       try {
         newer = latestRequests.get(request.frame().page())?.get(url.pathname)
@@ -428,7 +428,7 @@ try {
       15000,
     ).catch((error) => {
       if (cancelledAndSuperseded()) {
-        cancelledResponses++
+        cancelledResponses += 1
 
         return
       }

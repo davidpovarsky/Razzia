@@ -11,5 +11,6 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true
-  }
+  },
+  "include": ["**/*", "../../extensions/src/presentation/tadazz-css.d.ts"]
 }

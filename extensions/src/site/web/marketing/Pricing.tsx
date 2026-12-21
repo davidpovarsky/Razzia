@@ -160,6 +160,13 @@ export function Pricing({ custom }: { custom: () => void }) {
               )}
             </p>
           )}
+          {policyDays && (
+            <p className="note">
+              {t(
+                "Each licence covers unique participants across all sessions, plus 5 practice participants. Returning participants do not use another place.",
+              )}
+            </p>
+          )}
           <SiteLink
             className={purchasesOpen ? "btn btn-primary" : "btn btn-outline"}
             href="/studio/account"

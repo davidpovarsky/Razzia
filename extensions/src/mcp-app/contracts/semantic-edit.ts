@@ -16,6 +16,8 @@ export const semanticAssetPurposeSchema = z.enum([
   "background",
   "answer-image",
   "audio",
+  "video",
+  "lottie",
 ])
 
 export const semanticAssetRefSchema = z.strictObject({
@@ -123,9 +125,19 @@ export const semanticMutationResultSchema = draftData
 export const semanticAssetChoiceSchema = z.strictObject({
   ref: semanticAssetRefSchema,
   publicUrl: z
-    .url()
+    .string()
     .max(2048)
     .refine((value) => {
+      if (/^\/media\/[A-Za-z0-9_-]+\.[A-Za-z0-9]+$/u.test(value)) {
+        return true
+      }
+
+      const parsed = z.url().safeParse(value)
+
+      if (!parsed.success) {
+        return false
+      }
+
       const url = new URL(value)
 
       return (
@@ -186,7 +198,7 @@ export interface ResolvedSemanticAsset {
 
 export type SemanticAssetChoice = z.infer<typeof semanticAssetChoiceSchema>
 
-/** Deployment-owned public built-in catalog. Metadata alone grants no rights. */
+/** Deployment-owned asset catalog. Private references require account-scoped admission. */
 export interface SemanticAssetResolver {
   resolveAsset(
     ref: SemanticAssetRef,

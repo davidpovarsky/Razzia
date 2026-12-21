@@ -390,7 +390,8 @@ function Fixture() {
                 id: "synthetic-media",
                 kind: "media",
                 title: "Synthetic media scene",
-                durationSeconds: 8,
+                durationMs: 8000,
+                advance: "auto",
                 mediaUrl:
                   options.mediaUrl ??
                   `/tadazz-show/originals/${stateRef.current.family}/1.1.0/backdrop.webp`,

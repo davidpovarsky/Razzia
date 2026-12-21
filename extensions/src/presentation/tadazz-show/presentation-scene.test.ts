@@ -651,13 +651,13 @@ describe("approved question strips use current public team totals", () => {
     { id: "carnival-pop", version: APPROVED_THEME_VERSION },
     { id: "royal-quiz", version: "1.1.1" },
     { id: "unknown", version: APPROVED_THEME_VERSION },
-  ])("does not add a strip to $id@$version", (selection) => {
+  ])("publishes the same public team totals for $id@$version", (selection) => {
     const question = stageQuestion(
       scoredScene({
         envelope: scoreEnvelope({ defaults: { showTheme: selection } }),
       }),
     )
-    expect(question).toHaveProperty("teams", undefined)
+    expect(question.teams).toEqual(expected)
   })
 
   it.each([

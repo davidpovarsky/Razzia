@@ -1,5 +1,6 @@
 /** Isolated synthetic-account acceptance server. Never loads production data. */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { Server } from "node:http"
 import { resolve } from "node:path"
 import { createRequire } from "node:module"
 import { pathToFileURL } from "node:url"
@@ -40,15 +41,36 @@ const { withAccount } =
   await import("../../packages/socket/src/services/account-scope")
 const { initConfig } = await import("../../packages/socket/src/services/config")
 const reuse = process.env.ACTIVITY_FIXTURE_REUSE === "1"
-let admin: { id: string; email: string },
-  customer: { id: string; email: string }
+
+interface FixtureAccount {
+  id: string
+  email: string
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null
+}
+
+function isVerifiedAccount(value: unknown): value is FixtureAccount {
+  return (
+    isRecord(value) &&
+    typeof value.id === "string" &&
+    typeof value.email === "string" &&
+    Boolean(value.verified_at) &&
+    value.disabled === 0
+  )
+}
+
+let admin: FixtureAccount | undefined = undefined,
+  customer: FixtureAccount | undefined = undefined
 
 if (reuse) {
-  const existing = JSON.parse(
+  const existing: unknown = JSON.parse(
     readFileSync(resolve(process.env.CONFIG_PATH, "fixture.json"), "utf8"),
   )
 
   if (
+    !isRecord(existing) ||
     existing.mode !== "synthetic_acceptance" ||
     existing.adminEmail !== "activity-admin@example.test" ||
     existing.customerEmail !== "activity-customer@example.test" ||
@@ -64,31 +86,22 @@ if (reuse) {
   const known = getAccountDb().prepare(
     "SELECT id,email,verified_at,disabled FROM accounts WHERE id=? AND email=?",
   )
-  const accounts = [
+  const [existingAdmin, existingCustomer] = [
     known.get(existing.adminId, existing.adminEmail),
     known.get(existing.customerId, existing.customerEmail),
-  ] as Array<
-    | {
-        id: string
-        email: string
-        verified_at: number | null
-        disabled: number
-      }
-    | undefined
-  >
+  ]
 
   if (
-    accounts.some(
-      (account) => !account || !account.verified_at || account.disabled !== 0,
-    )
+    !isVerifiedAccount(existingAdmin) ||
+    !isVerifiedAccount(existingCustomer)
   ) {
     throw new Error(
       "Reuse requires matching verified active synthetic accounts",
     )
   }
 
-  admin = { id: accounts[0]!.id, email: accounts[0]!.email }
-  customer = { id: accounts[1]!.id, email: accounts[1]!.email }
+  admin = { id: existingAdmin.id, email: existingAdmin.email }
+  customer = { id: existingCustomer.id, email: existingCustomer.email }
 } else {
   admin = await registerAccount(
     "activity-admin@example.test",
@@ -98,12 +111,15 @@ if (reuse) {
     "activity-customer@example.test",
     "Activity-Acceptance-2026!",
   )
-  for (const account of [admin, customer]) {
+  const initializeAccount = async (account: FixtureAccount) => {
     getAccountDb()
       .prepare("UPDATE accounts SET verified_at=? WHERE id=?")
       .run(Date.now(), account.id)
     await withAccount(account.id, () => initConfig())
   }
+
+  await initializeAccount(admin)
+  await initializeAccount(customer)
 }
 
 Object.assign(process.env, {
@@ -114,9 +130,18 @@ Object.assign(process.env, {
 const fixtureRequire = createRequire(
   new URL("../../packages/socket/package.json", import.meta.url),
 )
-const { createAdaptorServer } = await import(
+const adaptorModule: unknown = await import(
   pathToFileURL(fixtureRequire.resolve("@hono/node-server")).href
 )
+
+if (
+  !isRecord(adaptorModule) ||
+  typeof adaptorModule.createAdaptorServer !== "function"
+) {
+  throw new Error("The isolated fixture requires the Hono server adaptor")
+}
+
+const { createAdaptorServer } = adaptorModule
 const { app, createSocketServer } =
   await import("../../packages/socket/src/app")
 // Explicit isolated synthetic fixture only; production keeps sanitized errors.
@@ -130,23 +155,30 @@ const { startActivity, stopActivity } =
 const { default: Registry } =
   await import("../../packages/socket/src/services/registry")
 startActivity()
-const server = createAdaptorServer({
-  fetch: (request: Request) => {
-    if (
-      request.method === "POST" &&
-      request.url.includes("/api/activity/collect")
-    ) {
-      console.log(
-        "Synthetic collector origin",
-        request.headers.get("origin"),
-        "host",
-        request.headers.get("host"),
-      )
-    }
+const server: unknown = Reflect.apply(createAdaptorServer, undefined, [
+  {
+    fetch: (request: Request) => {
+      if (
+        request.method === "POST" &&
+        request.url.includes("/api/activity/collect")
+      ) {
+        console.log(
+          "Synthetic collector origin",
+          request.headers.get("origin"),
+          "host",
+          request.headers.get("host"),
+        )
+      }
 
-    return app.fetch(request)
+      return app.fetch(request)
+    },
   },
-})
+])
+
+if (!(server instanceof Server)) {
+  throw new Error("The isolated fixture requires a Node HTTP server")
+}
+
 const io = createSocketServer(server)
 const port = Number(process.env.SOCKET_PORT ?? 49361)
 const receipt = {

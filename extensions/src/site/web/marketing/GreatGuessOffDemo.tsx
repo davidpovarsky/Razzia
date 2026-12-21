@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { flushSync } from "react-dom"
+import { GoldTrophy } from "../../../presentation/tadazz-show/GoldTrophy"
 import { PresentationControls } from "../../../platform-ui"
 import { GameViewer } from "../../components/game-viewer/GameViewer"
 import {
@@ -19,6 +20,7 @@ import type { TadazzV4Cue } from "../../../presentation/tadazz-v4/types"
 import { useCatalogueAudio } from "./use-catalogue-audio"
 import type { SoundtrackSlotId } from "../../../core/constants"
 import { createQuestionLeadIn } from "../../../presentation/question-lead-in"
+import winnerCss from "./great-guessoff-winner.css?inline"
 import v4Css from "../../../presentation/tadazz-v4/tadazz-v4.css?inline"
 import v4LayoutCss from "../../../presentation/tadazz-v4/source-layout.css?inline"
 import v4FullShowCss from "../../../presentation/tadazz-v4/full-show.css?inline"
@@ -140,6 +142,7 @@ const nativeStageCss = [
   v4FullShowCss,
   v4LayoutCss,
   v4Css,
+  winnerCss,
 ].join("\n")
 
 const stageQuestion = (q: Question, index: number): StageQuestion => ({
@@ -679,7 +682,22 @@ export function GreatGuessOffDemo({ onClose }: { onClose: () => void }) {
             reducedMotion={reducedMotion}
             backdropUrl="/tadazz-show/v4/question-bg.webp"
           />
-          {phase === "winner" && <GuessOffWinnerDecoration />}
+          {phase === "winner" && (
+            <>
+              <GuessOffWinnerDecoration />
+              <div
+                className="ggo-winner-trophy"
+                data-testid="ggo-winner-trophy"
+                aria-hidden="true"
+              >
+                <GoldTrophy
+                  paused={reducedMotion}
+                  polished
+                  className="ggo-winner-trophy-icon"
+                />
+              </div>
+            </>
+          )}
         </div>
       </GameViewer>
     </section>

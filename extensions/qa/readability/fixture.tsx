@@ -1,3 +1,8 @@
+import type {
+  TadazzV4Data,
+  TadazzV4Answer,
+  TadazzV4Scene,
+} from "../../src/presentation/tadazz-v4/types"
 import React from "react"
 import { createRoot } from "react-dom/client"
 import { flushSync } from "react-dom"
@@ -11,6 +16,36 @@ import { resolveShowTheme } from "../../src/core/show-themes/resolve"
 import { showThemeRegistry } from "../../src/core/show-themes/registry"
 import AnswerButton from "../../../packages/web/src/features/game/components/AnswerButton"
 import "../../src/presentation/tadazz-show/guess-off-stage.css"
+interface NativeReadabilityConfig {
+  titles?: string[]
+  rtl?: boolean
+  large?: boolean
+  images?: boolean
+  results?: boolean
+}
+interface ReadabilityConfig extends NativeReadabilityConfig {
+  id: string
+  version: string
+  broken?: boolean
+  scene?: TadazzV4Scene
+  question?: string
+  page?: number
+  mode?: TadazzV4Data["mode"]
+  picture?: boolean
+  guessOff?: boolean
+}
+
+function requireFixtureValue<Value>(
+  value: Value | null | undefined,
+  message: string,
+): Value {
+  if (value === null || value === undefined) {
+    throw new Error(message)
+  }
+
+  return value
+}
+
 const i18n = i18next.createInstance()
 await i18n.init({
   lng: "en",
@@ -18,41 +53,43 @@ await i18n.init({
   resources: { en: { translation: {} } },
   interpolation: { escapeValue: false },
 })
-const root = createRoot(document.getElementById("root")!)
-const img =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="380"><rect width="500" height="380" fill="#b4d7ec"/><circle cx="250" cy="180" r="120" fill="#e4a13e"/><text x="250" y="340" text-anchor="middle" font-size="36">Answer image</text></svg>',
-  )
+const root = createRoot(
+  requireFixtureValue(document.getElementById("root"), "Missing fixture root"),
+)
+const img = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="380"><rect width="500" height="380" fill="#b4d7ec"/><circle cx="250" cy="180" r="120" fill="#e4a13e"/><text x="250" y="340" text-anchor="middle" font-size="36">Answer image</text></svg>',
+)}`
 let revision = 0
 Object.assign(window, {
   readabilityThemes: showThemeRegistry
     .list()
     .filter((x) => x.rendererId !== "razzia-native-stage")
     .map((x) => ({ id: x.id, version: x.version, renderer: x.rendererId })),
-  runReadability: (config: any) => {
+  runReadability: (config: ReadabilityConfig) => {
     const theme = resolveShowTheme({
       selection: { id: config.id, version: config.version },
       role: "manager",
     })
-    const titles = config.titles || [
+    const titles = config.titles ?? [
       "Getting everyone ready",
       "Finding missing things",
       "Last-minute changes",
       "Actually getting out the door",
     ]
-    const answers = titles.map((title: string, index: number) => ({
-      title,
-      ...(config.images
-        ? {
-            imageUrl:
-              config.broken && index === 0 ? "/readability-missing.png" : img,
-            display: "both",
-          }
-        : {}),
-    }))
+    const answers = titles.map<TadazzV4Answer>(
+      (title: string, index: number) => ({
+        title,
+        ...(config.images
+          ? {
+              imageUrl:
+                config.broken && index === 0 ? "/readability-missing.png" : img,
+              display: "both",
+            }
+          : {}),
+      }),
+    )
     const results = config.scene === "survey-results" || config.results
-    const data = {
+    const data: TadazzV4Data = {
       question:
         config.question ||
         "What causes the biggest delay when the whole family is going out?",
@@ -82,18 +119,16 @@ Object.assign(window, {
       },
     }
     document.documentElement.dir = config.rtl ? "rtl" : "ltr"
-    flushSync(() =>
+    flushSync(() => {
       root.render(
         <I18nextProvider i18n={i18n}>
           <ShowThemeScope theme={theme}>
             <div
-              className={
-                "readability-fixture " + (config.guessOff ? "ggo-native" : "")
-              }
+              className={`readability-fixture ${config.guessOff ? "ggo-native" : ""}`}
               data-ggo-media={config.images ? "image" : "text"}
             >
               <TadazzV4Stage
-                key={++revision}
+                key={(revision += 1)}
                 initialScene={config.scene || "voting-open"}
                 initialData={data}
                 reducedMotion
@@ -102,11 +137,11 @@ Object.assign(window, {
             </div>
           </ShowThemeScope>
         </I18nextProvider>,
-      ),
-    )
+      )
+    })
   },
-  runNativeReadability: (config: any) => {
-    const answers = config.titles || [
+  runNativeReadability: (config: NativeReadabilityConfig) => {
+    const answers = config.titles ?? [
       "Getting everyone ready",
       "Finding missing things",
       "Last-minute changes",

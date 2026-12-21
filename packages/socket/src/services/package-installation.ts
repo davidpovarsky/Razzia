@@ -61,3 +61,10 @@ export function installedPackageThemes(tenant: string, active = false) {
         .filter((d) => !d.sandbox || packageRuntimeEnabled())
     : []
 }
+
+/** All media owned by installed package versions; source and object digests stay pinned. */
+export function installedPackageAssets(tenant: string) {
+  return packageInstallerEnabled()
+    ? packageStore().installedMediaCatalog(tenant)
+    : []
+}

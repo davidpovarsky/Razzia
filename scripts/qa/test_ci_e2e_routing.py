@@ -68,6 +68,15 @@ class ReviewedCaseIdentity(unittest.TestCase):
         routing.validate_reviewed_identities(self.ledger, self.identities)
         self.assertEqual(len(self.identities), 153)
 
+    def test_family_addition_is_required_in_dedicated_lane_only(self):
+        ledger = routing.read_ledger()
+        lane = routing.selected_lane(ledger, "native-family-entrance")
+        expected = [("chromium", "native-family-entrance.spec.ts", "native Family default runs sequential entrances in a real three-role room")]
+        self.assertEqual(routing.expected_identities(lane), expected)
+        self.assertNotIn(expected[0], routing.expected_identities(routing.selected_lane(ledger, "generic-discovery")))
+        with self.assertRaises(AssertionError):
+            routing.require_exact_identities([], expected)
+
     def test_unreviewed_rename_is_rejected(self):
         actual = list(self.identities)
         actual[0] = (actual[0][0], actual[0][1] + " silently weakened")

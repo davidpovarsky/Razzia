@@ -3,7 +3,8 @@
 import { createInstance } from "i18next"
 import { z } from "zod"
 import publicExample from "../../core/show-library/approved-public-example.json" with { type: "json" }
-import { getNativeShowLibrary } from "../../core/show-library/native-library.ts"
+import { showThemeRegistry } from "../../core/show-themes/registry.ts"
+import { resolveAuthoringPolicy } from "../server/authoring-policy.ts"
 import { tadaShowV1Schema } from "../../core/show-authoring-schema.ts"
 import { getExtensionResources } from "../../locales/index.ts"
 import { freeze } from "../../core/show-library/primitives.ts"
@@ -53,6 +54,22 @@ export function createTextDraftExportPolicy(
 ): FirstPartyExportPolicy {
   const stableAuthoring: AuthoringPolicy = Object.freeze({
     allowedPublicAssetUrls: immutableStrings(authoring.allowedPublicAssetUrls),
+    ...(authoring.installedAssets
+      ? { installedAssets: authoring.installedAssets.bind(authoring) }
+      : {}),
+    ...(authoring.installedThemes
+      ? { installedThemes: authoring.installedThemes.bind(authoring) }
+      : {}),
+    ...(authoring.themeRegistry
+      ? { themeRegistry: authoring.themeRegistry }
+      : {}),
+    ...(authoring.allowedPrivateAssetUrls
+      ? {
+          allowedPrivateAssetUrls: immutableStrings(
+            authoring.allowedPrivateAssetUrls,
+          ),
+        }
+      : {}),
     ...(authoring.semantic
       ? { semantic: snapshotSemanticPolicy(authoring.semantic) }
       : {}),
@@ -66,11 +83,6 @@ export function createTextDraftExportPolicy(
   })
   const allowedClients = new Set(clientIds)
   const supportedFormats = new Set<string>(["tada-json", "enhanced-bundle"])
-  const themes = new Set(
-    getNativeShowLibrary().families.map(
-      (family) => `${family.ref.id}@${family.ref.version}`,
-    ),
-  )
   const ownerId = z.uuid()
 
   return Object.freeze<FirstPartyExportPolicy>({
@@ -86,17 +98,24 @@ export function createTextDraftExportPolicy(
           return false
         }
 
+        const scoped = resolveAuthoringPolicy(
+          stableAuthoring,
+          context.accountId,
+        )
         const normalized = normalizeStoredDraft(
           draft.authoredShowJson,
-          stableAuthoring,
+          scoped,
           "json-reference-export",
         )
 
         return (
           normalized.authoredShowJson === draft.authoredShowJson &&
           canonicalJson(normalized.summary) === canonicalJson(draft.summary) &&
-          themes.has(
-            `${normalized.summary.themeId}@${normalized.summary.themeVersion}`,
+          Boolean(
+            (scoped.themeRegistry ?? showThemeRegistry).get(
+              normalized.summary.themeId,
+              normalized.summary.themeVersion,
+            ),
           )
         )
       } catch {
@@ -109,11 +128,19 @@ export function createTextDraftExportPolicy(
 export async function createProductionMcpCapabilities(options: {
   readonly clientIds: ReadonlySet<string>
   readonly semantic?: SemanticAuthoringPolicy
+  readonly installedThemes?: AuthoringPolicy["installedThemes"]
+  readonly installedAssets?: AuthoringPolicy["installedAssets"]
 }) {
   // The existing authoring validator denies arbitrary media/URLs/settings. A
   // preview's built-in assets do not grant arbitrary raw URL or binary export rights.
   const authoring: AuthoringPolicy = Object.freeze({
     allowedPublicAssetUrls: immutableStrings(new Set<string>()),
+    ...(options.installedAssets
+      ? { installedAssets: options.installedAssets, semantic: {} }
+      : {}),
+    ...(options.installedThemes
+      ? { installedThemes: options.installedThemes, semantic: {} }
+      : {}),
     ...(options.semantic
       ? { semantic: snapshotSemanticPolicy(options.semantic) }
       : {}),
@@ -132,6 +159,9 @@ export async function createProductionMcpCapabilities(options: {
     (card) => card.kind === "quiz" || card.kind === "survey",
   ).length
   const catalog: FirstPartyCatalogOptions = {
+    ...(options.installedThemes
+      ? { installedThemes: options.installedThemes }
+      : {}),
     // The native account profile has no persisted language field. Use the
     // application's English fallback for metadata; draft/preview locale is
     // separately validated and does not change account authority.

@@ -11,8 +11,7 @@ import { expectRuntimePlayerWait } from "./package-lobby"
 export async function installRuntimeFixture(
   request: APIRequestContext,
   style: string,
-  project: string,
-  heavy = false,
+  { project, heavy = false }: { project: string; heavy?: boolean },
 ) {
   const author = await loginPackageAccount(request, project)
   const reviewer = await loginPackageAccount(request, project, "reviewer")
@@ -148,7 +147,7 @@ export async function installRuntimeFixture(
 export async function joinIdleRuntimePlayer(
   browser: Browser,
   inviteCode: string,
-  gameId: string,
+  { gameId, layout }: { gameId: string; layout: string },
 ) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -159,7 +158,7 @@ export async function joinIdleRuntimePlayer(
     .getByPlaceholder("Username here")
     .fill("Runtime load participant")
   await player.getByRole("button", { name: "Submit", exact: true }).click()
-  await expectRuntimePlayerWait(player, gameId)
+  await expectRuntimePlayerWait(player, gameId, { kind: "sandbox", layout })
 
   return context
 }

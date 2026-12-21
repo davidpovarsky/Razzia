@@ -39,8 +39,6 @@ import uuid
 
 
 CONFIG_ROOT = Path("/var/lib/tadazz-release-5312660/config")
-# Same runtime base qualified by stage-mcp-site.py; independent of the live rollback image.
-QUALIFIED_BUILD_BASE_IMAGE = "sha256:417cc204da575626fb32c9a74435802e5222c3ef86fbce1578414bfa61ab4346"
 PUBLIC_ORIGIN = "https://tadazz.com"
 # Initial consent advertises the ordered tool-scope union (server/http.ts).
 MCP_SCOPES = (
@@ -56,11 +54,11 @@ ENV_OVERRIDES = {
     "TADAZZ_MCP_SERVICE_ENABLED": "true",
     "TADAZZ_INLINE_GAME_PREVIEW_ENABLED": "true",
 }
+# Exact owner-curated publishedGameIds in core/show-library/public-demo-catalogue.ts.
+# Historical original themes retain their independent authored-show qualification.
 PUBLIC_CATALOGUE_IDS = (
-    "great-guessoff", "crowd", "quiz", "story", "picture", "truth", "finale", "family", "classroom", "team",
-    "family-mixup",
-    "royal-quiz", "neon-arcade", "retro-tv", "magic-storybook",
-    "crystal-future", "carnival-pop", "sports-arena", "mystery-noir",
+    "great-guessoff", "story", "family-mixup", "perfect-pair", "birthday-spotlight",
+    "through-the-years", "the-big-12", "classroom", "number-quest", "time-travellers", "around-the-world",
 )
 ORIGINAL_THEME_IDS = (
     "royal-quiz", "neon-arcade", "retro-tv", "magic-storybook",
@@ -349,7 +347,7 @@ def package_runtime_identity(args):
     return {**options, "operatorSha256": sha256(Path(__file__).resolve())}
 
 
-def validate_package_runtime_container(args, container):
+def validate_package_runtime_container(args, container, docker=None):
     """One separately pinned, read-only runtime; never a general mount exception."""
     options = package_runtime_options(args)
     require(options is not None and container["Id"] == options["container"] and
@@ -358,7 +356,7 @@ def validate_package_runtime_container(args, container):
     state = container["State"]
     require(state.get("Running") is True and not state.get("Paused") and not state.get("Restarting"),
             "PACKAGE_RUNTIME_NOT_STABLE_RUNNING")
-    image = docker_api("GET", "/images/" + options["image"] + "/json")
+    image = (docker or docker_api)("GET", "/images/" + options["image"] + "/json")
     require(image["Id"] == options["image"], "PACKAGE_RUNTIME_IMAGE_CHANGED")
     config, host = container["Config"], container["HostConfig"]
     labels = image["Config"].get("Labels") or {}
@@ -488,40 +486,107 @@ def decode_logs(raw, tty=False):
     return b"".join(parts).decode("utf-8", errors="replace")
 
 
-def game_count_evidence(original):
-    started = dt.datetime.fromisoformat(original["State"]["StartedAt"].replace("Z", "+00:00"))
-    query = urllib.parse.urlencode({"stdout": 1, "stderr": 1, "timestamps": 1, "since": int(started.timestamp()), "tail": "all"})
-    raw = docker_bytes("GET", "/containers/" + original["Id"] + "/logs?" + query, limit=MAX_LOG_BYTES)
-    logs = decode_logs(raw, bool(original["Config"].get("Tty")))
-    # Original native entrypoint uses this exact wording; match the timestamped
-    # line from the pinned production container, not an arbitrary log substring.
-    native_startup = False
-    for line in logs.splitlines():
-        match = re.fullmatch(r"([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,9})?(?:Z|[+-][0-9]{2}:[0-9]{2})) Server running on port 3001", line)
-        if match:
-            try:
-                startup_at = dt.datetime.fromisoformat(match.group(1).replace("Z", "+00:00"))
-            except ValueError:
-                continue
-            if startup_at >= started:
-                native_startup = True
-    require(native_startup or "Socket server is running" in logs or "Server is running" in logs or "Tadazz protected native host listening on loopback" in logs, "LOG_STARTUP_NOT_RETAINED")
-    witnesses = []
-    for line in logs.splitlines():
-        match = re.search(r"(?:Total games:|Remaining games:)\s*(\d+)", line)
-        if match:
-            timestamp = line.split(" ", 1)[0]
-            parsed = dt.datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
-            require(parsed >= started - dt.timedelta(seconds=1), "ROOM_LOG_PRECEDES_START")
-            witnesses.append((int(match.group(1)), timestamp))
-    if witnesses:
-        require(witnesses[-1][0] == 0, "ACTIVE_ROOMS_PRESENT")
-    # Registry emits on every add/remove, not as a heartbeat. Retain age honestly;
-    # a stale quiet zero is not a fresh authoritative in-process registry query.
-    return {"count": 0, "source": "complete-retained-container-log-events" if witnesses else "retained-startup-empty-registry-no-subsequent-game-events",
-            "lastCountAt": witnesses[-1][1] if witnesses else original["State"]["StartedAt"],
-            "observedAt": dt.datetime.now(dt.timezone.utc).isoformat(), "logBytes": len(raw),
+def native_activity_status(original):
+    """Read the authenticated native registry; logs never establish an empty room set.
+
+    The release owner holds its own admission flag across the full transaction.
+    This read does not acquire or release that flag and never disconnects a room.
+    """
+    def same_container(current):
+        require(current.get("Id") == original.get("Id") and current.get("Image") == original.get("Image") and
+                current.get("Config") == original.get("Config") and
+                current.get("HostConfig") == original.get("HostConfig") and
+                current.get("Mounts") == original.get("Mounts") and
+                current.get("State", {}).get("StartedAt") == original.get("State", {}).get("StartedAt") and
+                current.get("State", {}).get("Running") is True and
+                not current.get("State", {}).get("Paused") and not current.get("State", {}).get("Restarting"),
+                "ROOM_CONTAINER_IDENTITY_CHANGED")
+
+    same_container(inspect("tadazz"))
+    environment = env_map(original["Config"].get("Env"))
+    key = environment.get("TADAZZ_ACTIVITY_OPERATOR_KEY", "")
+    require(isinstance(key, str) and 32 <= len(key) <= 256 and key.isascii() and
+            all(33 <= ord(char) <= 126 for char in key), "ROOM_OPERATOR_KEY_UNAVAILABLE")
+    expected_revision = environment.get("TADAZZ_RELEASE_REVISION", "unknown")
+    require(expected_revision == "unknown" or
+            isinstance(expected_revision, str) and SHA_RE.fullmatch(expected_revision),
+            "ROOM_REVISION_ENV_INVALID")
+    url = LOCAL_ORIGIN + "/api/internal/activity-release"
+    query = urllib.request.Request(
+        url, method="GET",
+        headers={"Host": "tadazz.com", "Accept": "application/json", "Accept-Encoding": "identity",
+                 "Cache-Control": "no-store", "X-Tadazz-Release-Key": key})
+    began = dt.datetime.now(dt.timezone.utc)
+    deadline_start = time.monotonic()
+    try:
+        response = HTTP.open(query, timeout=5)
+    except urllib.error.HTTPError as error:
+        code = error.code
+        error.close()
+        raise GateError("ROOM_STATUS_HTTP_" + str(code)) from None
+    except (OSError, ValueError, http.client.HTTPException):
+        raise GateError("ROOM_STATUS_UNAVAILABLE") from None
+    try:
+        with response:
+            require(response.status == 200, "ROOM_STATUS_HTTP_" + str(response.status))
+            require(response.geturl() == url and not response.headers.get("location"), "ROOM_STATUS_REDIRECT")
+            require(response.headers.get("content-type", "").split(";", 1)[0].strip().lower() == "application/json" and
+                    response.headers.get("cache-control") == "no-store", "ROOM_STATUS_HEADERS")
+            raw = bytearray()
+            while True:
+                require(time.monotonic() - deadline_start <= 5, "ROOM_STATUS_DEADLINE")
+                # read1 performs at most one socket read. A trickling peer cannot
+                # extend a full-body read indefinitely; each socket read also has
+                # the five-second timeout passed to open().
+                chunk = response.read1(4097 - len(raw))
+                raw.extend(chunk)
+                require(time.monotonic() - deadline_start <= 5, "ROOM_STATUS_DEADLINE")
+                require(len(raw) <= 4096, "ROOM_STATUS_BODY_LIMIT")
+                if not chunk:
+                    break
+    except GateError:
+        raise
+    except (OSError, ValueError, http.client.HTTPException):
+        raise GateError("ROOM_STATUS_UNAVAILABLE") from None
+    ended = dt.datetime.now(dt.timezone.utc)
+    require(time.monotonic() - deadline_start <= 5, "ROOM_STATUS_DEADLINE")
+    try:
+        def unique_fields(pairs):
+            result = {}
+            for name, field in pairs:
+                if name in result:
+                    raise ValueError("duplicate room status field")
+                result[name] = field
+            return result
+        value = json.loads(raw, object_pairs_hook=unique_fields)
+    except (ValueError, UnicodeError):
+        raise GateError("ROOM_STATUS_JSON_INVALID") from None
+    require(isinstance(value, dict) and set(value) == {"draining", "activeRooms", "checkedAt", "revision"} and
+            type(value["draining"]) is bool and type(value["activeRooms"]) is int and value["activeRooms"] >= 0 and
+            isinstance(value["checkedAt"], str) and
+            re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,9})?Z", value["checkedAt"]),
+            "ROOM_STATUS_SCHEMA")
+    try:
+        checked = dt.datetime.fromisoformat(value["checkedAt"].replace("Z", "+00:00"))
+    except ValueError:
+        raise GateError("ROOM_STATUS_SCHEMA") from None
+    require(began - dt.timedelta(seconds=1) <= checked <= ended + dt.timedelta(seconds=1),
+            "ROOM_STATUS_STALE")
+    require(value["revision"] == expected_revision, "ROOM_STATUS_REVISION_MISMATCH")
+    same_container(inspect("tadazz"))
+    return {"count": value["activeRooms"], "source": "authenticated-native-registry",
+            "container": original["Id"], "image": original["Image"], "lastCountAt": value["checkedAt"],
+            "observedAt": ended.isoformat(), "reportedRevision": expected_revision,
+            "reportedRevisionBoundToContainerEnvironment": True,
+            "newRoomAdmissionHeld": value["draining"], "requiresOwnedDrainAcrossCutover": True,
             "checkStopRaceEliminated": False}
+
+
+def game_count_evidence(original, *, require_draining=False):
+    status = native_activity_status(original)
+    require(status["count"] == 0, "ACTIVE_ROOMS_PRESENT")
+    require(not require_draining or status["newRoomAdmissionHeld"] is True, "ROOM_ADMISSION_NOT_HELD")
+    return status
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -956,13 +1021,66 @@ def validate_config(args, config_root=CONFIG_ROOT):
     return data
 
 
-def acquire_deploy_lock():
+def acquire_deploy_lock(inherited_fd=None, lock_path=Path("/run/lock/tadazz-mcp-deploy.lock")):
+    """Own the canonical flock, or duplicate a verified parent's held flock.
+
+    An inherited descriptor must already refer to an exclusive flock on this
+    exact private regular file. Reopening the path is never a substitute for
+    sharing its open file description. Closing our duplicate leaves the parent
+    owner locked across helper boundaries; no helper calls LOCK_UN. All three
+    production CLIs require root; synthetic library callers use their own UID.
+    """
     import fcntl
-    fd = os.open("/run/lock/tadazz-mcp-deploy.lock", os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0), 0o600)
-    info = os.fstat(fd)
-    require(stat.S_ISREG(info.st_mode) and info.st_uid == 0 and info.st_nlink == 1 and stat.S_IMODE(info.st_mode) == 0o600, "DEPLOY_LOCK_UNSAFE")
-    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    return fd
+    path = Path(lock_path)
+    plain_path(path.parent)
+    require(path.is_absolute() and path == Path(os.path.normpath(path)), "DEPLOY_LOCK_PATH_UNSAFE")
+    owned = None
+
+    def identity(fd):
+        current, info = path.lstat(), os.fstat(fd)
+        require(stat.S_ISREG(current.st_mode) and stat.S_ISREG(info.st_mode) and
+                info.st_uid == os.geteuid() and info.st_nlink == 1 and stat.S_IMODE(info.st_mode) == 0o600 and
+                (current.st_dev, current.st_ino) == (info.st_dev, info.st_ino) and
+                fcntl.fcntl(fd, fcntl.F_GETFL) & os.O_ACCMODE == os.O_RDWR,
+                "DEPLOY_LOCK_UNSAFE")
+        return info
+
+    def held_exclusively(fd, info):
+        records = []
+        for line in Path(f"/proc/self/fdinfo/{fd}").read_text().splitlines():
+            if line.startswith("lock:") and " FLOCK " in line:
+                records.append(line.split())
+        require(len(records) == 1 and len(records[0]) == 9, "INHERITED_RELEASE_LOCK_NOT_HELD")
+        fields = records[0]
+        require(fields[2:5] == ["FLOCK", "ADVISORY", "WRITE"] and
+                fields[5].isdigit() and int(fields[5]) in {os.getpid(), os.getppid()} and
+                fields[7:] == ["0", "EOF"], "INHERITED_RELEASE_LOCK_NOT_EXCLUSIVE")
+        device = fields[6].split(":")
+        require(len(device) == 3 and
+                (int(device[0], 16), int(device[1], 16), int(device[2])) ==
+                (os.major(info.st_dev), os.minor(info.st_dev), info.st_ino),
+                "INHERITED_RELEASE_LOCK_IDENTITY_CHANGED")
+
+    try:
+        if inherited_fd is None:
+            owned = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+            identity(owned)
+            fcntl.flock(owned, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        else:
+            require(type(inherited_fd) is int and inherited_fd >= 3, "INHERITED_RELEASE_LOCK_FD_INVALID")
+            info = identity(inherited_fd)
+            held_exclusively(inherited_fd, info)
+            # This succeeds only for the same inherited open file description;
+            # a separately opened FD conflicts even within the same process.
+            fcntl.flock(inherited_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            owned = os.dup(inherited_fd)
+            held_exclusively(owned, identity(owned))
+        identity(owned)
+        return owned
+    except BaseException:
+        if owned is not None:
+            os.close(owned)
+        raise
 
 
 def clone_boot(args, original, image, work, run_id, result):
@@ -1183,7 +1301,7 @@ def validate_qualification(args, original, image):
 
 
 def qualify_backup(args, stage, original, image, others):
-    lock_fd = acquire_deploy_lock()
+    lock_fd = acquire_deploy_lock(getattr(args, "release_lock_fd", None))
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
     work = stage / ("backup-qualification-" + run_id)
     work.mkdir(mode=0o700)
@@ -1202,7 +1320,7 @@ def qualify_backup(args, stage, original, image, others):
             report["packageRuntime"] = package_runtime_probes(args)
         fresh, _, fresh_others = baseline(args)
         require(fresh["Config"] == original["Config"] and fresh["HostConfig"] == original["HostConfig"] and fresh_others == others, "PREFLIGHT_CHANGED_BEFORE_STOP")
-        report["roomGate"] = game_count_evidence(fresh)
+        report["roomGate"] = game_count_evidence(fresh, require_draining=True)
         report["phase"] = "archive"
         stop_requested = True
         stopped_at = time.monotonic()
@@ -1248,10 +1366,12 @@ def qualify_backup(args, stage, original, image, others):
 
 
 def validate_stage_identity(args, manifest):
-    # The build is qualified against a fixed runtime base. The independently
-    # pinned live image may be a newer release and remains the rollback target.
+    # Build and live rollback identities are explicit independent pins. A source
+    # or image change requires fresh matching stage/proxy/restore qualification.
+    expected_base = getattr(args, "expected_build_base_image", None)
+    require(isinstance(expected_base, str) and IMAGE_RE.fullmatch(expected_base), "BUILD_BASE_PIN_REQUIRED")
     require(manifest.get("sourceSha") == args.revision and
-            manifest.get("baseImage") == QUALIFIED_BUILD_BASE_IMAGE, "STAGE_SOURCE_BASE_MISMATCH")
+            manifest.get("baseImage") == expected_base, "STAGE_SOURCE_BASE_MISMATCH")
     require(manifest.get("format") == "tadazz-mcp-stage" and manifest.get("version") == 2 and
             manifest.get("imageId") == args.image_sha256, "STAGE_CANDIDATE_IMAGE_MISMATCH")
 
@@ -1480,7 +1600,7 @@ def rollback_container(original, replacement_id, failed_name, report):
 
 
 def deploy(args, stage, config, original, image, others):
-    lock_fd = acquire_deploy_lock()
+    lock_fd = acquire_deploy_lock(getattr(args, "release_lock_fd", None))
     qualification = validate_qualification(args, original, image)
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
     work = stage / ("deployment-" + run_id)
@@ -1507,7 +1627,7 @@ def deploy(args, stage, config, original, image, others):
         fresh, fresh_image, fresh_others = baseline(args)
         require(fresh["Config"] == original["Config"] and fresh["HostConfig"] == original["HostConfig"] and fresh_others == others and fresh_image["Id"] == image["Id"], "PREFLIGHT_CHANGED_BEFORE_STOP")
         validate_config(args)
-        report["roomGate"] = game_count_evidence(fresh)
+        report["roomGate"] = game_count_evidence(fresh, require_draining=True)
         report["phase"] = "stop-and-backup"
         stop_requested = True
         docker_api("POST", "/containers/" + original["Id"] + "/stop?t=35")
@@ -1586,78 +1706,124 @@ def deploy(args, stage, config, original, image, others):
 
 
 def game_count_self_tests():
-    """Only synthetic framed log bytes; never contact Docker or a live service."""
+    """Only synthetic HTTP/Docker facts; no keys, network or live data are accessed."""
     checks = []
-    original = {"Id": "a" * 64, "Config": {"Tty": False},
-                "State": {"StartedAt": "2026-11-12T03:38:48.157101207Z"}}
-    startup = "2026-11-12T03:38:49.826768702Z Server running on port 3001\n"
-    zero = "2026-11-12T12:01:30.941422185Z Removed 1 empty game(s). Remaining games: 0\n"
-    positive = "2026-11-12T12:02:30.941422185Z Game synthetic added. Total games: 1\n"
-    saved_reader = globals()["docker_bytes"]
+    key = "synthetic-room-operator-key-0123456789"
+    original = {"Id": "a" * 64, "Image": "sha256:" + "b" * 64,
+                "Config": {"Env": ["TADAZZ_ACTIVITY_OPERATOR_KEY=" + key]},
+                "HostConfig": {"NetworkMode": "bridge"}, "Mounts": [],
+                "State": {"StartedAt": "2026-11-12T03:38:48.157101207Z", "Running": True}}
+    saved = {name: globals()[name] for name in ("HTTP", "inspect")}
+    config = {}
+    calls = []
 
-    def framed(value):
-        payload = value.encode()
-        return b"\x01\x00\x00\x00" + struct.pack(">I", len(payload)) + payload
+    class Response:
+        def __init__(self, value):
+            self.status = config.get("status", 200)
+            self.headers = config.get("headers", {"content-type": "application/json", "cache-control": "no-store"})
+            self.raw = config.get("raw", json.dumps(value).encode())
+        def __enter__(self):
+            return self
+        def __exit__(self, *unused):
+            return False
+        def geturl(self):
+            return config.get("url", LOCAL_ORIGIN + "/api/internal/activity-release")
+        def read1(self, limit):
+            require(1 <= limit <= 4097, "SELFTEST_ROOM_BODY_BOUND_CHANGED")
+            chunk, self.raw = self.raw[:limit], self.raw[limit:]
+            return chunk
 
-    def probe(raw, expected_failure=None):
-        def only_logs(method, path, body=None, limit=None):
-            parsed = urllib.parse.urlsplit(path)
-            query = urllib.parse.parse_qs(parsed.query)
-            require(method == "GET" and body is None and
-                    parsed.path == "/containers/" + original["Id"] + "/logs" and
-                    query == {"stdout": ["1"], "stderr": ["1"], "timestamps": ["1"],
-                              "since": [str(int(dt.datetime.fromisoformat(original["State"]["StartedAt"].replace("Z", "+00:00")).timestamp()))],
-                              "tail": ["all"]} and limit == MAX_LOG_BYTES,
-                    "SELFTEST_ROOM_LOG_REQUEST_CHANGED")
-            return raw
-        globals()["docker_bytes"] = only_logs
+    class Client:
+        def open(self, query, timeout):
+            calls.append(query)
+            require(query.full_url == LOCAL_ORIGIN + "/api/internal/activity-release" and
+                    query.get_method() == "GET" and query.get_header("X-tadazz-release-key") == key and
+                    query.get_header("Host") == "tadazz.com" and timeout == 5,
+                    "SELFTEST_ROOM_REQUEST_CHANGED")
+            if config.get("network_error"):
+                raise OSError("synthetic failure containing " + key)
+            now = dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=config.get("age", 0))
+            value = {"draining": config.get("draining", True), "activeRooms": 0,
+                     "checkedAt": now.isoformat().replace("+00:00", "Z"), "revision": "unknown"}
+            value.update(config.get("value", {}))
+            for field in config.get("remove", []):
+                value.pop(field)
+            return Response(value)
+
+    def probe(change=None, failure=None, require_draining=False, source=None):
+        config.clear()
+        config.update(change or {})
+        calls.clear()
+        container = copy.deepcopy(source or original)
+        inspected = 0
+        def inspect_synthetic(name):
+            nonlocal inspected
+            require(name == "tadazz", "SELFTEST_ROOM_INSPECT_SCOPE")
+            inspected += 1
+            current = copy.deepcopy(container)
+            if config.get("identity_phase") == inspected:
+                current.update(config.get("identity_change", {"Image": "sha256:" + "c" * 64}))
+            return current
+        globals().update(HTTP=Client(), inspect=inspect_synthetic)
         try:
-            result = game_count_evidence(original)
+            result = game_count_evidence(container, require_draining=require_draining)
         except GateError as error:
-            require(expected_failure == str(error), "SELFTEST_ROOM_GATE_WRONG_FAILURE")
+            require(str(error) == failure and key not in str(error), "SELFTEST_ROOM_WRONG_FAILURE")
             return None
-        require(expected_failure is None, "SELFTEST_ROOM_GATE_ACCEPTED_UNSAFE_LOG")
+        require(failure is None, "SELFTEST_ROOM_ACCEPTED_UNSAFE_STATE")
+        require(key not in json.dumps(result), "SELFTEST_ROOM_SECRET_LEAK")
         return result
 
     try:
-        result = probe(framed(startup + zero))
-        require(result["count"] == 0 and
-                result["source"] == "complete-retained-container-log-events" and
-                result["lastCountAt"] == zero.split(" ", 1)[0] and
-                result["checkStopRaceEliminated"] is False,
-                "SELFTEST_NATIVE_STARTUP_ZERO")
-        checks.append("native-exact-startup-complete-log-zero-preserves-age-and-race-limit")
-        result = probe(framed(startup))
-        require(result["source"] == "retained-startup-empty-registry-no-subsequent-game-events" and
-                result["count"] == 0, "SELFTEST_NATIVE_STARTUP_EMPTY")
-        checks.append("native-startup-only-retains-existing-empty-registry-rule")
-        probe(framed(zero), "LOG_STARTUP_NOT_RETAINED")
-        checks.append("room-zero-without-startup-rejected")
-        for false_marker in (startup.replace("port 3001", "port 3000"),
-                             startup.replace(" Server running", " Untrusted prefix Server running")):
-            probe(framed(false_marker + zero), "LOG_STARTUP_NOT_RETAINED")
-        checks.append("unmatched-or-embedded-native-startup-rejected")
-        for invalid_startup in ("garbage Server running on port 3001\n",
-                                "2026-99-99T03:38:49Z Server running on port 3001\n"):
-            probe(framed(invalid_startup), "LOG_STARTUP_NOT_RETAINED")
-        checks.append("native-startup-invalid-timestamp-only-rejected")
-        probe(framed(startup.replace("2026-11-12T03:38:49", "2026-11-11T03:38:49")),
-              "LOG_STARTUP_NOT_RETAINED")
-        checks.append("native-startup-before-current-container-only-rejected")
-        probe(framed(startup + zero + positive), "ACTIVE_ROOMS_PRESENT")
-        checks.append("room-nonzero-after-native-startup-rejected")
-        probe(framed(startup + zero)[:-1], "LOG_FRAME_TRUNCATED")
-        checks.append("truncated-room-log-frame-rejected")
-        probe(framed(startup + zero.replace("2026-11-12T12:01:30", "2026-11-11T12:01:30")),
-              "ROOM_LOG_PRECEDES_START")
-        checks.append("room-count-before-current-start-rejected")
-        for legacy in ("Socket server is running", "Server is running",
-                       "Tadazz protected native host listening on loopback"):
-            result = probe(framed("2026-11-12T03:38:49.826768702Z " + legacy + "\n" + zero))
-            require(result["count"] == 0, "SELFTEST_LEGACY_STARTUP_REJECTED")
-        checks.append("existing-startup-recognizers-preserved")
+        result = probe({"draining": False})
+        require(result["count"] == 0 and result["source"] == "authenticated-native-registry" and
+                result["reportedRevision"] == "unknown" and result["newRoomAdmissionHeld"] is False and
+                result["checkStopRaceEliminated"] is False, "SELFTEST_ROOM_LIVE_STATUS")
+        checks.append("fresh-authenticated-registry-zero-bound-to-exact-container")
+        require(probe(require_draining=True)["newRoomAdmissionHeld"] is True, "SELFTEST_ROOM_DRAINED_ZERO")
+        checks.append("held-admission-zero-is-required-before-stop")
+        cases = [
+            ({"draining": False}, "ROOM_ADMISSION_NOT_HELD"),
+            ({"value": {"activeRooms": 1}}, "ACTIVE_ROOMS_PRESENT"),
+            ({"value": {"activeRooms": False}}, "ROOM_STATUS_SCHEMA"),
+            ({"value": {"activeRooms": "0"}}, "ROOM_STATUS_SCHEMA"),
+            ({"value": {"activeRooms": -1}}, "ROOM_STATUS_SCHEMA"),
+            ({"value": {"draining": 1}}, "ROOM_STATUS_SCHEMA"),
+            ({"remove": ["activeRooms"]}, "ROOM_STATUS_SCHEMA"),
+            ({"value": {"unexpected": "private"}}, "ROOM_STATUS_SCHEMA"),
+            ({"value": {"checkedAt": "2026-99-99T03:38:49Z"}}, "ROOM_STATUS_SCHEMA"),
+            ({"value": {"checkedAt": "yesterday"}}, "ROOM_STATUS_SCHEMA"),
+            ({"age": -30}, "ROOM_STATUS_STALE"),
+            ({"age": 30}, "ROOM_STATUS_STALE"),
+            ({"value": {"revision": "c" * 40}}, "ROOM_STATUS_REVISION_MISMATCH"),
+            ({"status": 302}, "ROOM_STATUS_HTTP_302"),
+            ({"status": 404}, "ROOM_STATUS_HTTP_404"),
+            ({"url": "https://foreign.example"}, "ROOM_STATUS_REDIRECT"),
+            ({"headers": {"content-type": "application/json", "cache-control": "no-store", "location": "/elsewhere"}}, "ROOM_STATUS_REDIRECT"),
+            ({"headers": {"content-type": "text/html", "cache-control": "no-store"}}, "ROOM_STATUS_HEADERS"),
+            ({"headers": {"content-type": "application/json", "cache-control": "public"}}, "ROOM_STATUS_HEADERS"),
+            ({"raw": b"x" * 4097}, "ROOM_STATUS_BODY_LIMIT"),
+            ({"raw": b"{"}, "ROOM_STATUS_JSON_INVALID"),
+            ({"raw": b'{"activeRooms":1,"activeRooms":0}'}, "ROOM_STATUS_JSON_INVALID"),
+            ({"raw": b"[]"}, "ROOM_STATUS_SCHEMA"),
+            ({"network_error": True}, "ROOM_STATUS_UNAVAILABLE"),
+            ({"identity_phase": 1}, "ROOM_CONTAINER_IDENTITY_CHANGED"),
+            ({"identity_phase": 2}, "ROOM_CONTAINER_IDENTITY_CHANGED"),
+        ]
+        for change, failure in cases:
+            probe(change, failure, require_draining=True)
+            checks.append("native-room-rejects-" + failure.lower())
+        for bad_key in ("", "short", "x" * 257, "x" * 32 + "\nInjected: bad"):
+            changed = copy.deepcopy(original)
+            changed["Config"]["Env"] = ["TADAZZ_ACTIVITY_OPERATOR_KEY=" + bad_key]
+            probe(failure="ROOM_OPERATOR_KEY_UNAVAILABLE", source=changed)
+            require(not calls, "SELFTEST_ROOM_REQUEST_WITH_INVALID_KEY")
+        checks.append("missing-invalid-or-header-injected-key-rejected-before-request")
+        require(NoRedirect().redirect_request(None, None, 302, "", {}, "https://foreign.example") is None,
+                "SELFTEST_ROOM_REDIRECT_HANDLER_CHANGED")
+        checks.append("authenticated-request-never-follows-redirect-or-prints-key")
     finally:
-        globals()["docker_bytes"] = saved_reader
+        globals().update(saved)
     return checks
 
 
@@ -1667,9 +1833,10 @@ def deployment_identity_self_tests():
     args = argparse.Namespace(revision="b" * 40, image="tadazz:mcp-selftest",
                               image_sha256="sha256:" + "c" * 64,
                               expected_image="sha256:" + "d" * 64,
+                              expected_build_base_image="sha256:" + "9" * 64,
                               expected_container="e" * 64,
                               expected_gateway="f" * 64, expected_running_count=2)
-    manifest = {"sourceSha": args.revision, "baseImage": QUALIFIED_BUILD_BASE_IMAGE,
+    manifest = {"sourceSha": args.revision, "baseImage": args.expected_build_base_image,
                 "format": "tadazz-mcp-stage", "version": 2, "imageId": args.image_sha256}
 
     def rejected(operation, expected):
@@ -1680,7 +1847,7 @@ def deployment_identity_self_tests():
             return
         raise GateError("SELFTEST_DEPLOY_IDENTITY_ACCEPTED_CHANGED_PIN")
 
-    require(args.expected_image != QUALIFIED_BUILD_BASE_IMAGE, "SELFTEST_DISTINCT_IMAGE_FIXTURE")
+    require(args.expected_image != args.expected_build_base_image, "SELFTEST_DISTINCT_IMAGE_FIXTURE")
     validate_stage_identity(args, manifest)
     checks.append("qualified-build-base-independent-of-newer-live-rollback-image")
     for field, value in (("baseImage", args.expected_image), ("baseImage", "sha256:" + "a" * 64),
@@ -1728,7 +1895,7 @@ def deployment_identity_self_tests():
                 set(others) == {args.expected_gateway}, "SELFTEST_DEPLOY_IDENTITY_BASELINE")
         checks.append("different-live-image-retained-as-exact-baseline")
         for field, value, failure in (
-                ("expected_image", QUALIFIED_BUILD_BASE_IMAGE, "PRODUCTION_IDENTITY_CHANGED"),
+                ("expected_image", args.expected_build_base_image, "PRODUCTION_IDENTITY_CHANGED"),
                 ("expected_container", "a" * 64, "PRODUCTION_IDENTITY_CHANGED"),
                 ("image_sha256", "sha256:" + "a" * 64, "CANDIDATE_IMAGE_PIN_MISMATCH"),
                 ("expected_gateway", "a" * 64, "GATEWAY_IDENTITY_CHANGED"),
@@ -2307,11 +2474,14 @@ def main():
         return self_test()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--action", choices=("preflight", "qualify-backup", "deploy"), default="preflight")
+    parser.add_argument("--release-lock-fd", type=int, help="Inherited verified canonical flock FD from the release transaction owner")
     parser.add_argument("--image", required=True)
     parser.add_argument("--image-sha256", required=True)
     parser.add_argument("--revision", required=True)
     parser.add_argument("--expected-container", required=True)
     parser.add_argument("--expected-image", required=True)
+    parser.add_argument("--expected-build-base-image", required=True,
+                        help="Immutable base image qualified by the matching stage/proxy receipt, independent of rollback image")
     parser.add_argument("--expected-gateway", required=True)
     parser.add_argument("--expected-running-count", type=int, default=7)
     parser.add_argument("--release-dir", required=True)

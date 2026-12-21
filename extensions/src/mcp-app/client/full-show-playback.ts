@@ -10,6 +10,51 @@ export interface FullShowQuestionPresentation {
   readonly epoch: number
 }
 
+/** Native cards and installed renderers expose the same question timing to the owner. */
+export function fullShowQuestionTiming(frame: FullShowFrameV3) {
+  const { content } = frame
+
+  if (content.kind === "question") {
+    return {
+      id: content.frame.question.id,
+      phase: content.frame.phase,
+      seconds: content.frame.seconds,
+    }
+  }
+
+  if (
+    content.kind !== "runtime" ||
+    ![
+      "question",
+      "answerCards",
+      "voting",
+      "voteLocked",
+      "results",
+      "personalResult",
+    ].includes(content.snapshot.phase)
+  ) {
+    return null
+  }
+
+  const chapter = frame.inventory.chapters.find(
+    (item) => item.id === frame.inventory.selectedChapterId,
+  )
+
+  const remainingSeconds =
+    content.snapshot.remainingMs > 0
+      ? content.snapshot.remainingMs / 1000
+      : null
+
+  return {
+    id: content.snapshot.questionId,
+    phase: content.snapshot.phase,
+    seconds:
+      chapter?.kind === "voting" && chapter.duration.kind === "known"
+        ? chapter.duration.milliseconds / 1000
+        : remainingSeconds,
+  }
+}
+
 /** The native demo clock owns elapsed time; React only observes its snapshots. */
 export function createFullShowPlayback(now?: () => number) {
   const clock = createDemoClock(now)
@@ -26,12 +71,13 @@ export function createFullShowPlayback(now?: () => number) {
     questionPresentation,
   })
   function presentationFor(frame: FullShowFrameV3) {
-    return frame.content.kind === "question" &&
-      frame.content.frame.phase === "question"
+    const question = fullShowQuestionTiming(frame)
+
+    return question?.phase === "question"
       ? {
           draftId: frame.inventory.draftId,
           chapterId: frame.inventory.selectedChapterId,
-          questionId: frame.content.frame.question.id,
+          questionId: question.id,
           revision: frame.inventory.revision,
           epoch: clock.snapshot().epoch,
         }
@@ -41,12 +87,10 @@ export function createFullShowPlayback(now?: () => number) {
     clock.replay()
     questionPresentation = presentationFor(frame)
 
-    if (
-      frame.content.kind === "question" &&
-      frame.content.frame.phase === "voting" &&
-      frame.content.frame.seconds !== null
-    ) {
-      clock.startVoting(frame.content.frame.seconds)
+    const question = fullShowQuestionTiming(frame)
+
+    if (question?.phase === "voting" && question.seconds !== null) {
+      clock.startVoting(question.seconds)
     }
 
     if (carryMs > 0) {
@@ -86,12 +130,10 @@ export function createFullShowPlayback(now?: () => number) {
         const continuedQuestion =
           !replay &&
           previousFrame?.inventory.draftId === frame.inventory.draftId &&
-          previousFrame.content.kind === "question" &&
-          frame.content.kind === "question" &&
-          previousFrame.content.frame.question.id ===
-            frame.content.frame.question.id &&
-          previousFrame.content.frame.phase === "question" &&
-          frame.content.frame.phase === "voting"
+          fullShowQuestionTiming(previousFrame)?.id ===
+            fullShowQuestionTiming(frame)?.id &&
+          fullShowQuestionTiming(previousFrame)?.phase === "question" &&
+          fullShowQuestionTiming(frame)?.phase === "voting"
         const carryMs = continuedQuestion
           ? Math.max(0, clock.snapshot().elapsedMs - QUESTION_LEAD_IN_MS)
           : 0

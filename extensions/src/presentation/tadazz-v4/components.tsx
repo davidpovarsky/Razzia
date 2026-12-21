@@ -977,7 +977,11 @@ export function StageSceneV4({
       {scene === "question" && (
         <>
           <div className="rail top" />
-          <div className="hud-focus" data-testid="tadazz-status">
+          <div
+            className="hud-focus tzv4-sr-status"
+            data-testid="tadazz-status"
+            role="status"
+          >
             {tx.focus}
           </div>
         </>

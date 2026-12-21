@@ -16,9 +16,11 @@ import {
   classifyActivityActor,
   parseActivityActorConfig,
 } from "./activity-privacy"
-
 type Row = Record<string, string | number | null>
-type Cursor = { at: number; row: number }
+interface Cursor {
+  at: number
+  row: number
+}
 type Emit = (
   event: ActivityEventInput,
 ) => Pick<ActivityIngestReceipt, "accepted" | "retryable" | "reason">
@@ -27,11 +29,11 @@ const validTime = (n: unknown): n is number =>
   typeof n === "number" &&
   Number.isSafeInteger(n) &&
   n > 0 &&
-  n <= Date.now() + 60_000
+  n <= Date.now() + 60000
 
-/** Read-only source scans. Only the activity store's private cursor advances.
- * Source timestamps describe exactly the recorded fact; an expiring session is
- * never converted into a fabricated login or human code-redemption event. */
+// Read-only source scans. Only the activity store's private cursor advances.
+// Source timestamps describe exactly the recorded fact; an expiring session is
+// never converted into a fabricated login or human code-redemption event.
 export class AccountActivityReconciler {
   private blocked = false
   constructor(
@@ -44,15 +46,24 @@ export class AccountActivityReconciler {
       .prepare(
         "SELECT value FROM activity_meta WHERE key='collection_started_at'",
       )
-      .get() as { value: string } | undefined
+      .get() as
+      | {
+          value: string
+        }
+      | undefined
 
     return row ? Date.parse(row.value) : Date.now()
   }
   private actor(
     id: string,
     at: number,
-    managedClient = false,
-    owner?: string,
+    {
+      managedClient = false,
+      owner,
+    }: {
+      managedClient?: boolean
+      owner?: string
+    } = {},
   ): ActivityActorClass {
     const config = parseActivityActorConfig()
     const actor =
@@ -71,7 +82,11 @@ export class AccountActivityReconciler {
   private cursor(source: string): Cursor {
     const row = this.target.db
       .prepare("SELECT value FROM activity_meta WHERE key=?")
-      .get(cursorKey(source)) as { value: string } | undefined
+      .get(cursorKey(source)) as
+      | {
+          value: string
+        }
+      | undefined
 
     if (!row) {
       return { at: 0, row: 0 }
@@ -100,9 +115,15 @@ export class AccountActivityReconciler {
   private scan(
     source: string,
     sql: string,
-    limit: number,
-    toEvent: (row: Row) => ActivityEventInput | null,
-    before?: number,
+    {
+      limit,
+      toEvent,
+      before,
+    }: {
+      limit: number
+      toEvent: (row: Row) => ActivityEventInput | null
+      before?: number
+    },
   ) {
     const cursor = this.cursor(source)
     const rows = this.source
@@ -131,20 +152,23 @@ export class AccountActivityReconciler {
       }
 
       const receipt = this.emit(event)
+
       // The store returns an accepted duplicate for erased/expired replay. Such
       // terminal receipts advance without resurrecting personal activity.
-
       if (!receipt.accepted) {
         this.blocked = true
 
         break
       }
 
-      this.save(source, { at: Number(row.at), row: Number(row.cursor) })
-      accepted++
+      this.save(source, { at: row.at, row: Number(row.cursor) })
+      accepted += 1
     }
 
     return accepted
+  }
+  private isBlocked(): boolean {
+    return this.blocked
   }
   reconcile(limit = 50) {
     this.blocked = false
@@ -173,77 +197,81 @@ export class AccountActivityReconciler {
     accepted += this.scan(
       "accounts",
       `SELECT rowid cursor,id,created_at at FROM accounts WHERE created_at>? OR (created_at=? AND rowid>?) ORDER BY created_at,rowid LIMIT ?`,
-      bounded,
-      (row) => ({
-        ...base(row),
-        name: "auth.signup",
-        tenantId: String(row.id),
-        accountId: String(row.id),
-        actorClass: this.actor(String(row.id), Number(row.at)),
-        outcome: "success",
-        dedupKey: `signup:${row.id}`,
-        metadata: { method: "unknown", provenance: "accounts" },
-      }),
+      {
+        limit: bounded,
+        toEvent: (row) => ({
+          ...base(row),
+          name: "auth.signup",
+          tenantId: String(row.id),
+          accountId: String(row.id),
+          actorClass: this.actor(String(row.id), Number(row.at)),
+          outcome: "success",
+          dedupKey: `signup:${row.id}`,
+          metadata: { method: "unknown", provenance: "accounts" },
+        }),
+      },
     )
     accepted += this.scan(
       "assignments",
       `SELECT g.rowid cursor,g.client_id,g.quiz_id,g.assigned_at at,c.owner_id FROM managed_client_games g JOIN managed_clients c ON c.id=g.client_id WHERE g.assigned_at>? OR (g.assigned_at=? AND g.rowid>?) ORDER BY g.assigned_at,g.rowid LIMIT ?`,
-      bounded,
-      (row) => ({
-        ...base(row),
-        name: "client.game.assigned",
-        tenantId: String(row.owner_id),
-        accountId: String(row.owner_id),
-        clientId: String(row.client_id),
-        quizId: String(row.quiz_id),
-        actorClass: this.actor(String(row.owner_id), Number(row.at)),
-        outcome: "success",
-        dedupKey: `assignment:${row.client_id}:${row.quiz_id}:${row.at}`,
-        metadata: { provenance: "managed_client_games", assignmentCount: 1 },
-      }),
+      {
+        limit: bounded,
+        toEvent: (row) => ({
+          ...base(row),
+          name: "client.game.assigned",
+          tenantId: String(row.owner_id),
+          accountId: String(row.owner_id),
+          clientId: String(row.client_id),
+          quizId: String(row.quiz_id),
+          actorClass: this.actor(String(row.owner_id), Number(row.at)),
+          outcome: "success",
+          dedupKey: `assignment:${row.client_id}:${row.quiz_id}:${row.at}`,
+          metadata: { provenance: "managed_client_games", assignmentCount: 1 },
+        }),
+      },
     )
     // Baseline history only. Live redemptions already use the native sid's
     // pseudonym; hashing their stored digest again would count a second session.
     accepted += this.scan(
       "sessions",
       `SELECT s.rowid cursor,s.digest,s.client_id,s.created_at at,c.owner_id FROM managed_client_sessions s JOIN managed_clients c ON c.id=s.client_id WHERE (s.created_at>? OR (s.created_at=? AND s.rowid>?)) AND s.created_at<? ORDER BY s.created_at,s.rowid LIMIT ?`,
-      bounded,
-      (row) => {
-        const sessionId = activityPseudonym(
-          "session",
-          `historical-managed-session:${row.digest}`,
-        )
+      {
+        limit: bounded,
+        toEvent: (row) => {
+          const sessionId = activityPseudonym(
+            "session",
+            `historical-managed-session:${row.digest}`,
+          )
 
-        if (!sessionId) {
-          return null
-        }
+          if (!sessionId) {
+            return null
+          }
 
-        return {
-          ...base(row),
-          name: "client.session.recorded",
-          tenantId: String(row.owner_id),
-          accountId: null,
-          clientId: String(row.client_id),
-          sessionId,
-          actorClass: this.actor(
-            String(row.client_id),
-            Number(row.at),
-            true,
-            String(row.owner_id),
-          ),
-          outcome: "observed",
-          dedupKey: `client-session:${sessionId}`,
-          metadata: { provenance: "managed_client_sessions" },
-        }
+          return {
+            ...base(row),
+            name: "client.session.recorded",
+            tenantId: String(row.owner_id),
+            accountId: null,
+            clientId: String(row.client_id),
+            sessionId,
+            actorClass: this.actor(String(row.client_id), Number(row.at), {
+              managedClient: true,
+              owner: String(row.owner_id),
+            }),
+            outcome: "observed",
+            dedupKey: `client-session:${sessionId}`,
+            metadata: { provenance: "managed_client_sessions" },
+          }
+        },
+        before: this.cutoff(),
       },
-      this.cutoff(),
     )
     this.target.db
       .prepare(
         "INSERT INTO activity_meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
       )
       .run(
-        this.blocked
+        this.isBlocked()
           ? "account_reconcile.last_failure_at"
           : "account_reconcile.last_success_at",
         new Date().toISOString(),
@@ -253,8 +281,8 @@ export class AccountActivityReconciler {
   }
 }
 
-let reconciler: AccountActivityReconciler | undefined
-let timer: ReturnType<typeof setInterval> | undefined
+let reconciler: AccountActivityReconciler | undefined = undefined
+let timer: ReturnType<typeof setInterval> | undefined = undefined
 
 export function reconcileAccountActivity(limit = 50): number {
   if (!activityEnabled() || !accountsEnabled()) {
@@ -297,10 +325,10 @@ export function startAccountActivityReconciliation(): boolean {
       try {
         reconcileAccountActivity()
       } catch {
-        /* next bounded pass retries the unchanged durable cursor */
+        /* Next bounded pass retries the unchanged durable cursor */
       }
-    }, 30_000)
-    timer.unref?.()
+    }, 30000)
+    timer.unref()
 
     return true
   } catch {

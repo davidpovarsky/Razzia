@@ -23,7 +23,8 @@ import time
 import uuid
 
 
-BASE_IMAGE = "sha256:417cc204da575626fb32c9a74435802e5222c3ef86fbce1578414bfa61ab4346"
+IMAGE_RE = re.compile(r"sha256:[a-f0-9]{64}")
+PACKAGE_RUNTIME_ORIGIN = "https://www.tadazz.com"
 EVIDENCE_ROOT = Path("/home/ubuntu/tadazz-phase2-20261116/evidence")
 ORIGIN = "https://tadazz.com"
 # Initial consent advertises the ordered tool-scope union (server/http.ts).
@@ -34,11 +35,11 @@ MCP_SCOPES = (
 MCP_CHALLENGE = ('Bearer resource_metadata="' + ORIGIN +
                  '/.well-known/oauth-protected-resource", scope="' + " ".join(MCP_SCOPES) + '"')
 HASH = re.compile(r"[a-f0-9]{64}")
+# Exact owner-curated publishedGameIds in core/show-library/public-demo-catalogue.ts.
+# Historical original themes retain their independent authored-show qualification.
 PUBLIC_CATALOGUE_IDS = (
-    "great-guessoff", "crowd", "quiz", "story", "picture", "truth", "finale", "family", "classroom", "team",
-    "family-mixup",
-    "royal-quiz", "neon-arcade", "retro-tv", "magic-storybook",
-    "crystal-future", "carnival-pop", "sports-arena", "mystery-noir",
+    "great-guessoff", "story", "family-mixup", "perfect-pair", "birthday-spotlight",
+    "through-the-years", "the-big-12", "classroom", "number-quest", "time-travellers", "around-the-world",
 )
 NATIVE_APPLICATION_RENDERERS = ("tadazz-classic-stage", "razzia-native-stage", "tadazz-original-stage")
 ORIGINAL_THEME_IDS = (
@@ -298,10 +299,12 @@ def verify_application_matrix(receipt):
     need(package_command[-2:] == ["node", NATIVE_APP_PROBE] and
          "TADAZZ_REMOTE_QA=1" in package_command, "NATIVE_APPLICATION_PACKAGE_GATE_MISSING")
     site_command = checks.get("native-site-build", {}).get("command", [])
-    need("VITE_TADAZZ_INLINE_GAME_PREVIEW=true" in site_command and
-         not any(value in site_command for value in (
-             "VITE_TADAZZ_THEME_BUILDER_ENABLED=true", "TADAZZ_THEME_INSTALLER_ENABLED=true",
-             "TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED=true")), "NATIVE_APPLICATION_FLAGS_MISMATCH")
+    for name in ("VITE_TADAZZ_INLINE_GAME_PREVIEW", "VITE_TADAZZ_THEME_BUILDER_ENABLED"):
+        need([value for value in site_command if value.startswith(name + "=")] == [name + "=true"],
+             "NATIVE_APPLICATION_FLAGS_MISMATCH")
+    need(not any(value in site_command for value in (
+        "TADAZZ_THEME_INSTALLER_ENABLED=true", "TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED=true")),
+        "NATIVE_APPLICATION_FLAGS_MISMATCH")
 
 
 def verify_application_metadata(bundle, source_manifest, backend_artifact, web_files):
@@ -829,6 +832,7 @@ def synthetic_smoke(stage, image, revision, suffix, native_files):
     environment = {"CONFIG_PATH": "/app/config", "SOCKET_PORT": "3001", "NODE_ENV": "production",
                    "TMPDIR": "/tmp", "TADAZZ_MCP_SERVICE_ENABLED": "true", "TADAZZ_ACCOUNTS_ENABLED": "true",
                    "TADAZZ_INLINE_GAME_PREVIEW_ENABLED": "true",
+                   "TADAZZ_PACKAGE_RUNTIME_ORIGIN": PACKAGE_RUNTIME_ORIGIN,
                    "JWT_SECRET": "synthetic-stage-" + secrets.token_hex(32),
                    "RESEND_API_KEY": "qa-no-network", "TADAZZ_AUTH_EMAIL_FROM": "qa@example.invalid"}
     command = ["docker", "create", "--pull=never", "--name", name, "--network", "none",
@@ -896,12 +900,80 @@ def synthetic_smoke(stage, image, revision, suffix, native_files):
     return result
 
 
+def verify_widget_resource_policy(widget):
+    need(widget.get("origin") == ORIGIN and widget.get("resourceUri") == "ui://tadazz/full-show/v3.html" and
+         widget.get("mimeType") == "text/html;profile=mcp-app" and
+         widget.get("csp") == {"connectDomains": [ORIGIN], "resourceDomains": [ORIGIN],
+                               "frameDomains": [PACKAGE_RUNTIME_ORIGIN], "baseUriDomains": [ORIGIN]},
+         "WIDGET_RESOURCE_POLICY_MISMATCH")
+
+
+def verify_build_base(base, expected):
+    need(isinstance(expected, str) and IMAGE_RE.fullmatch(expected), "BASE_IMAGE_PIN_REQUIRED")
+    need(base.get("Id") == expected and base.get("Os") == "linux" and base.get("Architecture") == "arm64",
+         "BASE_IMAGE_MISMATCH")
+
+
+def qualified_nginx_config(original):
+    # Initial images have no MCP include; later qualified releases already have
+    # this exact directive. Never duplicate it or accept an altered include.
+    include = "    include /etc/nginx/tadazz/mcp-routes.conf;"
+    lines = original.splitlines()
+    mentions = [line for line in lines if "mcp-routes.conf" in line]
+    need(original.count("server {") == 1 and
+         original.count("root /app/web;") == 1 and original.count("listen 3000;") == 1 and
+         original.count("include /etc/nginx/tadazz/server.conf;") == 1 and
+         (not mentions or (mentions == [include] and
+                           original.count("server {\n" + include + "\n") == 1)), "BASE_NGINX_SHAPE_CHANGED")
+    configured = original if mentions else original.replace("server {", "server {\n" + include, 1)
+    need(configured.count(include) == 1, "BASE_NGINX_SHAPE_CHANGED")
+    return configured
+
+
+def qualified_evidence_root(args, identities, source_files):
+    """Bind the selected QA route to complete receipt provenance, never a path hint."""
+    container = getattr(args, "qa_container", None)
+    root = getattr(args, "qa_evidence_root", None)
+    need((container is None) == (root is None), "QA_ROUTE_PAIR_REQUIRED")
+    explicit = container is not None
+    if explicit:
+        need(isinstance(container, str) and
+             re.fullmatch(r"tadazz-qa-source-[a-z0-9][a-z0-9-]{0,95}", container),
+             "QA_CONTAINER_NAMESPACE")
+        need(root == "/home/ubuntu/" + container + "/evidence", "QA_EVIDENCE_ROOT_MISMATCH")
+    else:
+        container, root = "tadazz-phase2-20261116", str(EVIDENCE_ROOT)
+    need(bool(identities), "QA_PROVENANCE_REQUIRED")
+    if all(identity is None for identity in identities):
+        need(not explicit, "EXPLICIT_QA_REQUIRES_PROVENANCE")
+        return Path(root), None
+    identity = identities[0]
+    need(isinstance(identity, dict) and all(value == identity for value in identities),
+         "QA_RECEIPT_PROVENANCE_DIFFERS")
+    need(identity.get("qaContainer") == container and identity.get("evidenceRoot") == root,
+         "QA_RECEIPT_ROUTE_MISMATCH")
+    need(identity.get("format") == "tadazz-sdk-cache-v1" and
+         identity.get("environmentKind") == "fresh-frozen-lock" and
+         re.fullmatch(r"sha256:[a-f0-9]{64}", str(identity.get("qaImage", ""))) and
+         all(re.fullmatch(r"[a-f0-9]{64}", str(identity.get(key, ""))) for key in
+             ("manifestSha256", "treeSha256")) and
+         re.fullmatch(r"/home/ubuntu/tadazz-qa-sdk-[a-z0-9][a-z0-9-]{0,95}/cache",
+                      str(identity.get("cachePath", ""))), "QA_CACHE_IDENTITY_INVALID")
+    inputs = identity.get("inputHashes")
+    need(isinstance(inputs, dict) and set(inputs) == {
+             "extensions/src/mcp-app/package.json", "extensions/src/mcp-app/pnpm-lock.yaml"} and
+         all(re.fullmatch(r"[a-f0-9]{64}", str(pin)) and source_files.get(name) == pin
+             for name, pin in inputs.items()), "QA_CACHE_SOURCE_LOCK_MISMATCH")
+    need(identity.get("sdkVersions") == {"server": "2.4.0", "client": "2.4.0", "core": "2.4.0"} and
+         re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", str(identity.get("nodeVersion", ""))),
+         "QA_CACHE_TOOLCHAIN_MISMATCH")
+    return Path(root), identity
+
+
 def qualify_inputs(args):
     need(re.fullmatch(r"[a-f0-9]{40}", args.revision), "REVISION_NOT_EXACT")
     for value in (args.source_run, args.web_source_run):
         need(re.fullmatch(r"tadazz-codex-" + args.revision[:12] + r"-[a-f0-9]{8}", value), "SOURCE_RUN_NOT_EXACT")
-    source = plain(EVIDENCE_ROOT / args.source_run / "source", directory=True)
-    web_source = plain(EVIDENCE_ROOT / args.web_source_run / "source", directory=True)
     receipts = {key: json_file(getattr(args, key + "_receipt"))
                 for key in ("host", "launch", "web", "browser", "full_show", "proxy", "originals")}
     required = {"native-http", "native-types", "native-lint", "native-format"}
@@ -915,10 +987,17 @@ def qualify_inputs(args):
         other = matrix_receipt(receipts["web"], args.revision, args.web_source_run, "native-consent",
                                required | {"native-widget-build", "native-site-build"} | NATIVE_APP_CHECKS)
     need(manifest == other, "SOURCE_INPUTS_DIFFER")
+    evidence_root, sdk_identity = qualified_evidence_root(
+        args, [receipt.get("sdkCache") for receipt in receipts.values()], manifest)
+    if sdk_identity is not None:
+        need(all(receipt.get("sdkCacheHashesVerifiedBeforeAfter") is True for receipt in receipts.values()),
+             "QA_CACHE_VERIFICATION_MISSING")
+    source = plain(evidence_root / args.source_run / "source", directory=True)
+    web_source = plain(evidence_root / args.web_source_run / "source", directory=True)
     verify_source(source, manifest)
     if web_source != source:
         verify_source(web_source, manifest)
-    built = plain(EVIDENCE_ROOT / args.source_run / "fixtures/native-host-build", directory=True)
+    built = plain(evidence_root / args.source_run / "fixtures/native-host-build", directory=True)
     artifact = json_file(built / "artifact.json")
     backend = read_bytes(built / "index.cjs")
     need(artifact.get("format") == "tadazz-native-host-artifact" and artifact.get("version") == 1 and
@@ -930,10 +1009,7 @@ def qualify_inputs(args):
     widget_pin = digest(widget_bytes)
     need(artifact.get("fullShowManifestSha256") == widget_pin and widget.get("sha256") == digest(widget_html) and
          widget.get("bytes") == len(widget_html), "BACKEND_WIDGET_PIN_MISMATCH")
-    need(widget.get("origin") == ORIGIN and widget.get("resourceUri") == "ui://tadazz/full-show/v3.html" and
-         widget.get("mimeType") == "text/html;profile=mcp-app" and
-         widget.get("csp") == {"connectDomains": [ORIGIN], "resourceDomains": [ORIGIN],
-                               "frameDomains": [], "baseUriDomains": [ORIGIN]}, "WIDGET_RESOURCE_POLICY_MISMATCH")
+    verify_widget_resource_policy(widget)
     need(widget.get("rendererBuildId") == digest(json.dumps(widget["physicalSources"], ensure_ascii=False,
                                                            separators=(",", ":")).encode()), "WIDGET_BUILD_ID_MISMATCH")
     for group in ("physicalSources", "publicAssets"):
@@ -1000,6 +1076,7 @@ def qualify_inputs(args):
                                  {"web": web_files, "widget": tree(widget_root),
                                   "application": tree(native_root), "backend": tree(built)})
     return {"source": source, "webSource": web_source, "manifest": manifest, "built": built,
+            "qaEvidenceRoot": str(evidence_root), "sdkCache": sdk_identity,
             "artifact": artifact, "widget": widget, "widgetPin": widget_pin, "widgetRoot": widget_root,
             "webRoot": web_root, "webFiles": web_files, "receipts": receipts,
             "nativeApplication": native_application, "nativeRoot": native_root, "originalThemes": originals}
@@ -1007,7 +1084,7 @@ def qualify_inputs(args):
 
 def stage_release(args):
     need(os.name == "posix" and os.geteuid() == 0, "LINUX_ROOT_REQUIRED")
-    need(args.base_image == BASE_IMAGE, "UNREVIEWED_BASE_IMAGE")
+    need(isinstance(args.base_image, str) and IMAGE_RE.fullmatch(args.base_image), "BASE_IMAGE_PIN_REQUIRED")
     need(re.fullmatch(r"/home/ubuntu/tadazz-mcp-(?:candidate|release)-[a-zA-Z0-9-]+", args.release_dir), "RELEASE_PATH_REJECTED")
     image_tag = re.fullmatch(r"tadazz:mcp-([a-f0-9]{7,40})-[0-9]{8}(?:-[a-f0-9]{1,8})?", args.image)
     need(image_tag and args.revision.startswith(image_tag.group(1)), "IMAGE_TAG_REJECTED")
@@ -1017,7 +1094,7 @@ def stage_release(args):
     need(shutil.disk_usage(stage.parent).free > 2 * 1024**3, "INSUFFICIENT_STAGING_SPACE")
     inputs = qualify_inputs(args)
     base = docker_inspect("image", args.base_image)
-    need(base["Id"] == BASE_IMAGE and base.get("Os") == "linux" and base.get("Architecture") == "arm64", "BASE_IMAGE_MISMATCH")
+    verify_build_base(base, args.base_image)
     # Refuse even a reversible tag overwrite: every candidate remains reviewable.
     probe = subprocess.run(["docker", "image", "inspect", args.image], capture_output=True, timeout=15)
     need(probe.returncode != 0, "IMAGE_TAG_ALREADY_EXISTS")
@@ -1052,11 +1129,9 @@ def stage_release(args):
              "--label", "com.tadazz.mcp.staging=" + suffix, args.base_image])
         run(["docker", "cp", extractor + ":/etc/nginx/http.d/default.conf", str(stage / "nginx/default-original.conf")])
         original = read_bytes(stage / "nginx/default-original.conf", 65536).decode()
-        need(original.count("server {") == 1 and "mcp-routes.conf" not in original and
-             "root /app/web;" in original and "listen 3000;" in original and
-             "include /etc/nginx/tadazz/server.conf;" in original, "BASE_NGINX_SHAPE_CHANGED")
+        configured = qualified_nginx_config(original)
         os.chmod(stage / "nginx/default-original.conf", 0o600)
-        write_new(stage / "nginx/default.conf", original.replace("server {", "server {\n    include /etc/nginx/tadazz/mcp-routes.conf;", 1).encode())
+        write_new(stage / "nginx/default.conf", configured.encode())
         write_new(stage / "nginx/000-mcp-upstream.conf", b"upstream tadazz_native_mcp { server 127.0.0.1:3001; }\n")
         dockerfile = f'''FROM {args.base_image}
 LABEL org.opencontainers.image.revision={args.revision}
@@ -1090,6 +1165,7 @@ RUN chmod -R a+rX /app/web && chmod 600 /app/socket/index.cjs /app/mcp/full-show
         stage_manifest = {
             "format": "tadazz-mcp-stage", "version": 2, "sourceSha": args.revision,
             "sourceRun": args.source_run, "webSourceRun": args.web_source_run,
+            "qaEvidenceRoot": inputs["qaEvidenceRoot"], "sdkCache": inputs["sdkCache"],
             "baseImage": args.base_image, "image": args.image, "imageId": built_image["Id"],
             "backendSha256": inputs["artifact"]["sha256"],
             "widgetManifestSha256": inputs["widgetPin"], "widgetHtmlSha256": inputs["widget"]["sha256"],
@@ -1479,17 +1555,25 @@ def self_test_application_gate():
     matrix = {"checks": [
         {"label": "native-application-preview-build", "command": ["node", NATIVE_APP_BUILDER, "--verify-manifest"]},
         {"label": "native-application-package", "command": ["-e", "TADAZZ_REMOTE_QA=1", "node", NATIVE_APP_PROBE]},
-        {"label": "native-site-build", "command": ["-e", "VITE_TADAZZ_INLINE_GAME_PREVIEW=true", "vite"]},
+        {"label": "native-site-build", "command": ["-e", "VITE_TADAZZ_INLINE_GAME_PREVIEW=true",
+                                                   "-e", "VITE_TADAZZ_THEME_BUILDER_ENABLED=true", "vite"]},
     ]}
     verify_application_matrix(matrix)
-    for failure in ("no-verification", "no-package-check", "theme-builder-activation"):
+    for failure in ("no-verification", "no-package-check", "missing-theme-builder", "conflicting-theme-builder",
+                    "duplicate-inline-flag", "unqualified-theme-installer"):
         value = json.loads(json.dumps(matrix))
         if failure == "no-verification":
             value["checks"][0]["command"].pop()
         elif failure == "no-package-check":
             value["checks"].pop(1)
+        elif failure == "missing-theme-builder":
+            value["checks"][2]["command"].remove("VITE_TADAZZ_THEME_BUILDER_ENABLED=true")
+        elif failure == "conflicting-theme-builder":
+            value["checks"][2]["command"].append("VITE_TADAZZ_THEME_BUILDER_ENABLED=false")
+        elif failure == "duplicate-inline-flag":
+            value["checks"][2]["command"].append("VITE_TADAZZ_INLINE_GAME_PREVIEW=true")
         else:
-            value["checks"][2]["command"].append("VITE_TADAZZ_THEME_BUILDER_ENABLED=true")
+            value["checks"][2]["command"].append("TADAZZ_THEME_INSTALLER_ENABLED=true")
         try:
             verify_application_matrix(value)
         except GateError:
@@ -1504,12 +1588,13 @@ def self_test_proxy_gate():
     source_run = "tadazz-codex-" + revision[:12] + "-12345678"
     manifest = {path: "b" * 64 for path in (*PROXY_INPUTS, PROXY_CONTROLLER)}
     sdk_pin = "c" * 64
+    base_image = "sha256:" + "d" * 64
     stdout = "# TADAZZ_PROXY_PRIVACY_PROOF " + json.dumps(PROXY_PRIVACY_PROOF) + "\n"
     stdout += "# tests 1\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n"
     sample = {
         "sha": revision, "baseSha": revision, "exactSourceSha": revision,
         "sourceRun": source_run, "immutable": True, "combinedImmutableGate": True,
-        "exit": 0, "network": "none", "runnerImage": BASE_IMAGE,
+        "exit": 0, "network": "none", "runnerImage": base_image,
         "sourceReadOnly": True, "overlayReadOnly": True,
         "productionChanged": False, "customerDataAccessed": False,
         "baseHashesUnchanged": True, "newFileHashesUnchanged": True,
@@ -1520,7 +1605,7 @@ def self_test_proxy_gate():
         "command": ["node", "--test", "/overlay/extensions/qa/phase3-native-consent/nginx-routing.nodecheck.ts"],
         "stdout": stdout, "privacyProof": PROXY_PRIVACY_PROOF,
     }
-    binding = (revision, source_run, manifest, BASE_IMAGE, sdk_pin)
+    binding = (revision, source_run, manifest, base_image, sdk_pin)
     verify_proxy(sample, binding)
     witnessed = []
     for failure in ("precommit", "missing-proof", "controls-not-exercised", "changed-config", "changed-source", "wrong-sdk", "wrong-image", "skipped"):
@@ -1709,10 +1794,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-run", required=True)
     parser.add_argument("--web-source-run")
+    parser.add_argument("--qa-container")
+    parser.add_argument("--qa-evidence-root")
     parser.add_argument("--revision", required=True)
     parser.add_argument("--release-dir", required=True)
     parser.add_argument("--image", required=True)
-    parser.add_argument("--base-image", default=BASE_IMAGE)
+    parser.add_argument("--base-image", required=True, help="Reviewed immutable image ID used by the matching proxy qualification; no tag or default")
     for name in ("host", "launch", "web", "browser", "full-show", "proxy", "originals"):
         parser.add_argument("--" + name + "-receipt", required=True)
     args = parser.parse_args()

@@ -61,7 +61,7 @@ const receipt = {
   status: "running",
 }
 const record = () =>
-  fs.writeFileSync(receiptPath, JSON.stringify(receipt, null, 2) + "\n", {
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`, {
     mode: 0o600,
   })
 need(
@@ -71,26 +71,26 @@ need(
 )
 record()
 let stage = "preflight",
-  browser,
-  loginContext,
-  hostContext,
-  server,
-  mcp,
-  auth,
-  nativeToken,
-  credentials,
-  page
-let currentPacket,
-  widgetHtml,
-  allowedDraft,
+  browser = undefined,
+  loginContext = undefined,
+  hostContext = undefined,
+  server = undefined,
+  mcp = undefined,
+  auth = undefined,
+  nativeToken = undefined,
+  credentials = undefined,
+  page = undefined
+let currentPacket = undefined,
+  widgetHtml = undefined,
+  allowedDraft = undefined,
   accessExpiry = 0,
-  tokens,
-  refreshPending
+  tokens = undefined,
+  refreshPending = undefined
 
 function loadDedicatedCredentials() {
   const script =
     "import json,sys; from pathlib import Path; p=Path('/home/ubuntu/.config/tadazz-social-auth-20261129'); json.dump({'reviewer':json.loads((p/'directory-reviewer.credentials.json').read_text()),'client':json.loads((p/'claude-client.credentials.json').read_text())},sys.stdout)"
-  const quote = (value) => "'" + value.replaceAll("'", "'\\''") + "'"
+  const quote = (value) => `'${value.replaceAll("'", "'\\''")}'`
   const result = spawnSync(
     "C:\\Windows\\System32\\OpenSSH\\ssh.exe",
     [
@@ -102,12 +102,12 @@ function loadDedicatedCredentials() {
       "-i",
       "C:\\Users\\DAVID\\.ssh\\tadazz_oracle_2026",
       "ubuntu@132.145.25.168",
-      "sudo -n python3 -c " + quote(script),
+      `sudo -n python3 -c ${quote(script)}`,
     ],
     { stdio: ["ignore", "pipe", "pipe"], timeout: 30000, maxBuffer: 32768 },
   )
   need(result.status === 0, "PRIVATE_CREDENTIAL_READ_FAILED")
-  let parsed
+  let parsed = undefined
 
   try {
     parsed = JSON.parse(result.stdout.toString("utf8"))
@@ -134,7 +134,7 @@ function loadDedicatedCredentials() {
 }
 
 async function tokenRequest(fields) {
-  const response = await fetch(origin + "/oauth/token", {
+  const response = await fetch(`${origin}/oauth/token`, {
     method: "POST",
     redirect: "error",
     headers: { "content-type": "application/x-www-form-urlencoded" },
@@ -142,11 +142,11 @@ async function tokenRequest(fields) {
       ...fields,
       client_id: expectedClient,
       client_secret: credentials.client.clientSecret,
-      resource: origin + "/mcp",
+      resource: `${origin}/mcp`,
     }),
     signal: AbortSignal.timeout(20000),
   })
-  need(response.status === 200, "TOKEN_EXCHANGE_FAILED_" + response.status)
+  need(response.status === 200, `TOKEN_EXCHANGE_FAILED_${response.status}`)
   const body = await response.json()
   need(
     typeof body.access_token === "string" &&
@@ -195,7 +195,7 @@ async function call(name, args) {
   }
   receipt.calls.push(item)
   record()
-  need(item.ok, "TOOL_FAILED_" + name + "_" + (item.errorCode ?? "UNKNOWN"))
+  need(item.ok, `TOOL_FAILED_${name}_${item.errorCode ?? "UNKNOWN"}`)
 
   return result
 }
@@ -297,10 +297,14 @@ async function startHost(build) {
     server.once("error", reject)
     server.listen(0, "127.0.0.1", resolve)
   })
-  auth.hostOrigin = "http://127.0.0.1:" + server.address().port
+  auth.hostOrigin = `http://127.0.0.1:${server.address().port}`
 }
 
-async function previewAndCapture(page, revision, title, filename, chapterId) {
+async function previewAndCapture(
+  capturePage,
+  revision,
+  { title, filename, chapterId },
+) {
   const selection = {
     contractVersion: "0.1.0",
     selectionVersion: 3,
@@ -336,9 +340,11 @@ async function previewAndCapture(page, revision, title, filename, chapterId) {
     "PREVIEW_REVISION_MISMATCH",
   )
   currentPacket = { selection, result }
-  await page.goto(auth.hostOrigin, { waitUntil: "domcontentloaded" })
-  await page.locator('html[data-host-ready="true"]').waitFor({ timeout: 30000 })
-  const frame = page.frameLocator("#tadazz-response")
+  await capturePage.goto(auth.hostOrigin, { waitUntil: "domcontentloaded" })
+  await capturePage
+    .locator('html[data-host-ready="true"]')
+    .waitFor({ timeout: 30000 })
+  const frame = capturePage.frameLocator("#tadazz-response")
   await frame
     .getByText(title, { exact: true })
     .first()
@@ -350,9 +356,9 @@ async function previewAndCapture(page, revision, title, filename, chapterId) {
     .locator(".widget-header-actions button:not(:disabled)")
     .first()
     .waitFor({ state: "visible", timeout: 20000 })
-  await page.waitForTimeout(6500)
+  await capturePage.waitForTimeout(6500)
   const target = path.join(output, filename)
-  await page.locator("#tadazz-response").screenshot({ path: target })
+  await capturePage.locator("#tadazz-response").screenshot({ path: target })
   const png = fs.readFileSync(target)
   need(png.readUInt32BE(16) >= 1000, "SCREENSHOT_TOO_NARROW")
   receipt.screenshots.push({
@@ -365,7 +371,7 @@ async function previewAndCapture(page, revision, title, filename, chapterId) {
     source: "actual server response in local SDK AppBridge host",
   })
   record()
-  await page.evaluate(() => window.__reviewHost.dispose())
+  await capturePage.evaluate(() => window.__reviewHost.dispose())
 
   return inventory
 }
@@ -412,7 +418,7 @@ try {
     "acceptance-927bc4db-20261129/acceptance.json"
   credentials = loadDedicatedCredentials()
   stage = "reviewer_login"
-  await page.goto(origin + "/login", { waitUntil: "domcontentloaded" })
+  await page.goto(`${origin}/login`, { waitUntil: "domcontentloaded" })
   await page
     .locator('.account-fields input[type="email"]')
     .fill(credentials.reviewer.email)
@@ -433,8 +439,8 @@ try {
   await page.waitForURL((u) => u.pathname.startsWith("/studio"))
   nativeToken = await page.evaluate(() => window.localStorage.getItem("token"))
   need(typeof nativeToken === "string", "NATIVE_SESSION_MISSING")
-  const meResponse = await fetch(origin + "/api/accounts/me", {
-    headers: { Authorization: "Bearer " + nativeToken },
+  const meResponse = await fetch(`${origin}/api/accounts/me`, {
+    headers: { Authorization: `Bearer ${nativeToken}` },
     redirect: "error",
     signal: AbortSignal.timeout(15000),
   })
@@ -452,11 +458,11 @@ try {
     verifier: randomBytes(32).toString("base64url"),
     state: randomBytes(24).toString("base64url"),
   }
-  let callbackResult
+  let callbackResult = undefined
   const callbackPromise = new Promise((resolve) => {
     callbackResult = resolve
   })
-  await page.route(callback + "**", async (route) => {
+  await page.route(`${callback}**`, async (route) => {
     const url = new URL(route.request().url())
     callbackResult(url)
     await route.fulfill({
@@ -465,13 +471,13 @@ try {
       body: "<!doctype html><title>Owner acceptance callback</title><p>OAuth response captured by the isolated owner test harness.</p>",
     })
   })
-  const authorization = new URL(origin + "/oauth/authorize")
+  const authorization = new URL(`${origin}/oauth/authorize`)
   authorization.search = new URLSearchParams({
     response_type: "code",
     client_id: expectedClient,
     redirect_uri: callback,
     scope: scopes.join(" "),
-    resource: origin + "/mcp",
+    resource: `${origin}/mcp`,
     state: auth.state,
     code_challenge: createHash("sha256")
       .update(auth.verifier)
@@ -490,7 +496,7 @@ try {
     .getByText(expectedClient, { exact: true })
     .waitFor({ state: "visible" })
   await page.getByRole("button", { name: "Allow access", exact: true }).click()
-  let callbackTimer
+  let callbackTimer = undefined
   const returned = await Promise.race([
     callbackPromise,
     new Promise((_, reject) => {
@@ -503,7 +509,7 @@ try {
   need(
     returned.origin + returned.pathname === callback &&
       returned.searchParams.get("state") === auth.state &&
-      returned.searchParams.get("iss") === origin + "/oauth",
+      returned.searchParams.get("iss") === `${origin}/oauth`,
     "CALLBACK_BINDING_FAILED",
   )
   const code = returned.searchParams.get("code")
@@ -529,7 +535,7 @@ try {
     version: "0.2.0",
   })
   await mcp.connect(
-    new StreamableHTTPClientTransport(new URL(origin + "/mcp"), {
+    new StreamableHTTPClientTransport(new URL(`${origin}/mcp`), {
       authProvider: {
         token: async () => {
           if (Date.now() >= accessExpiry - 30000) {
@@ -638,9 +644,9 @@ try {
   )
   stage = "native_saved_game_readback"
   const savedResponse = await fetch(
-    origin + "/api/quizz/" + encodeURIComponent(saved.quizId),
+    `${origin}/api/quizz/${encodeURIComponent(saved.quizId)}`,
     {
-      headers: { Authorization: "Bearer " + nativeToken },
+      headers: { Authorization: `Bearer ${nativeToken}` },
       redirect: "error",
       signal: AbortSignal.timeout(15000),
     },
@@ -655,7 +661,7 @@ try {
   )
   fs.writeFileSync(
     path.join(output, "native-saved-game-readback.json"),
-    JSON.stringify(savedData, null, 2) + "\n",
+    `${JSON.stringify(savedData, null, 2)}\n`,
     { mode: 0o600 },
   )
   receipt.nativeSavedGameReadback = {
@@ -682,27 +688,36 @@ try {
     recordVideo: { dir: output, size: { width: 1440, height: 1180 } },
   })
   const hostPage = await hostContext.newPage()
-  const inventory = await previewAndCapture(
-    hostPage,
-    draft.revision,
-    fixture.title,
-    "01-settled-question-1.png",
-  )
+  const inventory = await previewAndCapture(hostPage, draft.revision, {
+    title: fixture.title,
+    filename: "01-settled-question-1.png",
+    chapterId: undefined,
+  })
   need(inventory.chapters.length >= 3, "THREE_RETURNED_CHAPTERS_REQUIRED")
   receipt.returnedChapterSelection = {
     source: "preview_show._meta[tadazz/full-show-v3].inventory",
     chapterIds: inventory.chapters.slice(0, 3).map((chapter) => chapter.id),
   }
-  for (const index of [1, 2]) {
-    const chapterId = inventory.chapters[index].id
-    need(typeof chapterId === "string", "RETURNED_CHAPTER_ID_MISSING")
-    await previewAndCapture(
-      hostPage,
-      draft.revision,
-      fixture.title,
-      "0" + (index + 1) + "-settled-question-" + (index + 1) + ".png",
-      chapterId,
-    )
+  {
+    const serialValues = [1, 2]
+    const captureSettledQuestions = async (serialPosition = 0) => {
+      if (serialPosition >= serialValues.length) {
+        return
+      }
+
+      const index = serialValues[serialPosition]
+
+      const chapterId = inventory.chapters[index].id
+      need(typeof chapterId === "string", "RETURNED_CHAPTER_ID_MISSING")
+      await previewAndCapture(hostPage, draft.revision, {
+        title: fixture.title,
+        filename: `0${index + 1}-settled-question-${index + 1}.png`,
+        chapterId,
+      })
+
+      return captureSettledQuestions(serialPosition + 1)
+    }
+    await captureSettledQuestions()
   }
   const after = (await call("get_game_draft", { draftId: allowedDraft }))
     .structuredContent.data
@@ -769,11 +784,13 @@ try {
 
   process.exitCode = 1
 } finally {
-  await mcp?.close().catch(() => {})
+  await mcp?.close().catch(() => {
+    /* Best-effort cleanup keeps the original ignored rejection. */
+  })
 
   if (tokens?.refresh_token && credentials) {
     try {
-      const response = await fetch(origin + "/oauth/revoke", {
+      const response = await fetch(`${origin}/oauth/revoke`, {
         method: "POST",
         headers: { "content-type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({
@@ -792,10 +809,10 @@ try {
 
   if (nativeToken) {
     try {
-      const response = await fetch(origin + "/api/auth/logout", {
+      const response = await fetch(`${origin}/api/auth/logout`, {
         method: "POST",
         headers: {
-          Authorization: "Bearer " + nativeToken,
+          Authorization: `Bearer ${nativeToken}`,
           "Content-Type": "application/json",
           Origin: origin,
         },
@@ -819,12 +836,20 @@ try {
     process.exitCode = 1
   }
 
-  await hostContext?.close().catch(() => {})
-  await loginContext?.close().catch(() => {})
-  await browser?.close().catch(() => {})
+  await hostContext?.close().catch(() => {
+    /* Best-effort cleanup keeps the original ignored rejection. */
+  })
+  await loginContext?.close().catch(() => {
+    /* Best-effort cleanup keeps the original ignored rejection. */
+  })
+  await browser?.close().catch(() => {
+    /* Best-effort cleanup keeps the original ignored rejection. */
+  })
 
   if (server) {
-    await new Promise((resolve) => server.close(resolve))
+    await new Promise((resolve) => {
+      server.close(resolve)
+    })
   }
 
   credentials = undefined

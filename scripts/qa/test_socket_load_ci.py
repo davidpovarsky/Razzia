@@ -225,6 +225,106 @@ class SocketLoadEvidenceTests(unittest.TestCase):
         with self.assertRaises(lab.GateError):
             verify(changed, 1)
 
+    def dynamic_port_fixture(self):
+        """Synthetic new-protocol metadata on a copy, never an actual IPC run."""
+        receipt = deepcopy(self.original)
+        sources = {**self.sources, lab.STARTUP_HELPER: "a" * 64}
+        receipt["sourceSha256"] = sources
+        receipt["config"]["apiPort"] = 45678
+        began = next(row["at"] for row in receipt["checkpoints"] if row["phase"] == "startup")
+        pid = self.metrics[0]["pid"]
+        receipt["startupBinding"] = {
+            "protocolVersion": 1, "transport": "owned-child-ipc",
+            "requestedHost": "127.0.0.1", "requestedPort": 0,
+            "spawnedChildPid": pid, "reportedChildPid": pid,
+            "boundHost": "127.0.0.1", "boundPort": 45678,
+            "challengeSha256": "b" * 64, "receivedChallengeSha256": "b" * 64,
+            "origin": "http://127.0.0.1:45678", "beganAt": began,
+            "readyReceivedAt": began, "healthVerifiedAt": began,
+            "budgetMs": 60000, "elapsedMs": 0,
+        }
+        return receipt, sources
+
+    def verify_dynamic_port(self, receipt, sources, metrics=None):
+        return lab.verify_receipt(
+            receipt, self.metrics if metrics is None else metrics,
+            250, self.candidate, sources, self.harness,
+        )
+
+    def test_owned_port_metadata_preserves_original_functional_denominator(self):
+        receipt, sources = self.dynamic_port_fixture()
+        result = self.verify_dynamic_port(receipt, sources)
+        self.assertEqual(result["status"], "PASS")
+        self.assertEqual(result["acceptedAnswers"], 500)
+        self.assertEqual(result["refusedDuplicates"], 500)
+        self.assertEqual(result["exactDurableLedgers"], 2)
+        self.assertIsNone(result["latencyThreshold"])
+
+    def test_current_source_cannot_omit_readiness_or_downgrade_source_contract(self):
+        receipt, sources = self.dynamic_port_fixture()
+        del receipt["startupBinding"]
+        with self.assertRaisesRegex(lab.GateError, "Missing owned-child startup binding"):
+            self.verify_dynamic_port(receipt, sources)
+        receipt, sources = self.dynamic_port_fixture()
+        del receipt["sourceSha256"][lab.STARTUP_HELPER]
+        with self.assertRaisesRegex(lab.GateError, "Original source digests differ"):
+            self.verify_dynamic_port(receipt, {**self.sources, lab.STARTUP_HELPER: "a" * 64})
+
+    def test_readiness_cannot_replace_original_config_or_selected_port(self):
+        for field, value in (("apiPort", 45679), ("billingEnabled", True), ("gameSpeed", 5), ("extra", True)):
+            with self.subTest(field=field):
+                receipt, sources = self.dynamic_port_fixture()
+                receipt["config"][field] = value
+                with self.assertRaisesRegex(lab.GateError, "fixture config or actual bound port differs"):
+                    self.verify_dynamic_port(receipt, sources)
+
+    def test_readiness_rejects_wrong_endpoint_pid_challenge_and_extra_fields(self):
+        faults = [
+            ("requestedPort", 39532), ("requestedPort", False),
+            ("boundHost", "0.0.0.0"), ("boundPort", 0), ("boundPort", True),
+            ("boundPort", 65536), ("origin", "http://127.0.0.1:45679"),
+            ("reportedChildPid", -1), ("reportedChildPid", True),
+            ("challengeSha256", "not-a-hash"), ("receivedChallengeSha256", "c" * 64),
+            ("transport", "stdout"), ("protocolVersion", 2), ("protocolVersion", True), ("unexpected", True),
+        ]
+        for field, value in faults:
+            with self.subTest(field=field, value=value):
+                receipt, sources = self.dynamic_port_fixture()
+                receipt["startupBinding"][field] = value
+                with self.assertRaises(lab.GateError):
+                    self.verify_dynamic_port(receipt, sources)
+
+    def test_monitor_must_belong_to_the_authenticated_fixture_child(self):
+        receipt, sources = self.dynamic_port_fixture()
+        metrics = deepcopy(self.metrics)
+        metrics[0]["pid"] += 1
+        with self.assertRaisesRegex(lab.GateError, "monitor PID differs"):
+            self.verify_dynamic_port(receipt, sources, metrics)
+
+    def test_readiness_and_health_share_original60_second_budget(self):
+        for field, value in (("budgetMs", 120000), ("elapsedMs", 60000), ("elapsedMs", 1)):
+            with self.subTest(field=field, value=value):
+                receipt, sources = self.dynamic_port_fixture()
+                receipt["startupBinding"][field] = value
+                with self.assertRaises(lab.GateError):
+                    self.verify_dynamic_port(receipt, sources)
+        receipt, sources = self.dynamic_port_fixture()
+        receipt["startupBinding"]["readyReceivedAt"] = receipt["completedAt"]
+        with self.assertRaisesRegex(lab.GateError, "readiness/health order differs"):
+            self.verify_dynamic_port(receipt, sources)
+
+    def test_score_fault_admission_also_requires_current_source_readiness(self):
+        receipt, sources = self.dynamic_port_fixture()
+        receipt.update(status="FAIL", phase="answer-burst-1", actualParticipants=20, error="AssertionError: 501 !== 500")
+        receipt["participants"] = receipt["participants"][:20]
+        correct = next(row for row in receipt["participants"] if row["index"] % 2 == 0)
+        correct["resultPoints"][0]["points"] = 501
+        result = lab.verify_score_fault(receipt, 1, self.candidate, sources, self.harness)
+        self.assertEqual(result["status"], "DETECTED")
+        receipt["startupBinding"]["receivedChallengeSha256"] = "c" * 64
+        with self.assertRaisesRegex(lab.GateError, "Readiness challenge differs"):
+            lab.verify_score_fault(receipt, 1, self.candidate, sources, self.harness)
+
 
 if __name__ == "__main__":
     unittest.main()

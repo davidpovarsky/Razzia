@@ -20,7 +20,6 @@ import {
 } from "@razzia/extensions/core"
 import { insertGrant } from "../../../../extensions/src/server/billing/grants"
 import { plan } from "../../../../extensions/src/server/billing/test-fixture"
-
 const tenantA = crypto.randomUUID(),
   tenantB = crypto.randomUUID()
 const server = createAdaptorServer({ fetch: app.fetch })
@@ -112,7 +111,13 @@ beforeAll(async () => {
   await new Promise<void>((resolve) => {
     server.listen(0, "127.0.0.1", resolve)
   })
-  address = `http://127.0.0.1:${(server.address() as { port: number }).port}`
+  address = `http://127.0.0.1:${
+    (
+      server.address() as {
+        port: number
+      }
+    ).port
+  }`
 })
 afterAll(async () => {
   clients.forEach((socket) => {
@@ -137,7 +142,9 @@ describe("real authenticated billing/game integration", () => {
     const own = await request("/billing", tokenA)
     expect(own.status).toBe(200)
     expect(own.headers.get("cache-control")).toBe("no-store")
-    const a = (await own.json()) as { grants: unknown[] }
+    const a = (await own.json()) as {
+      grants: unknown[]
+    }
     const b = (await (await request("/billing", tokenB)).json()) as {
       grants: unknown[]
     }
@@ -161,7 +168,10 @@ describe("real authenticated billing/game integration", () => {
   it("creates an owned lobby through HTTP without spending the game", async () => {
     const result = await request("/games", tokenA, { quizzId: quizId })
     expect(result.status).toBe(201)
-    const data = (await result.json()) as { gameId: string; inviteCode: string }
+    const data = (await result.json()) as {
+      gameId: string
+      inviteCode: string
+    }
     ;({ gameId, inviteCode } = data)
     expect(requireBilling().snapshot(tenantA).grants[0].remainingGames).toBe(1)
     expect(requireBilling().snapshot(tenantB).games).toEqual([])
@@ -172,7 +182,9 @@ describe("real authenticated billing/game integration", () => {
       username: "Web Player",
     })
     expect(joined.status).toBe(200)
-    const { ticket } = (await joined.json()) as { ticket: string }
+    const { ticket } = (await joined.json()) as {
+      ticket: string
+    }
     const player = await client(playerToken)
     const accepted = waitFor(player, EVENTS.GAME.SUCCESS_JOIN)
     player.emit(EVENTS.PLAYER.LOGIN, { ticket })
@@ -265,10 +277,10 @@ describe("real authenticated billing/game integration", () => {
       expiresAt: null,
       transactionId: "synthetic-event-paid",
     })
-    const assign = (token: string, quizId: string) =>
+    const assign = (token: string, assignedQuizId: string) =>
       request("/billing/licences/assign", token, {
         grantId: "quiz-licence",
-        quizId,
+        quizId: assignedQuizId,
       })
     expect((await assign(tokenA, foreignQuiz)).status).toBe(404)
     expect((await assign(tokenB, foreignQuiz)).status).toBe(404)
@@ -284,13 +296,15 @@ describe("real authenticated billing/game integration", () => {
       ).status,
     ).toBe(401)
     const rooms: string[] = []
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < 2; i += 1) {
       const response = await request("/games", tokenA, {
         quizzId: eventQuiz,
         requestId: crypto.randomUUID(),
       })
       expect(response.status).toBe(201)
-      const room = (await response.json()) as { gameId: string }
+      const room = (await response.json()) as {
+        gameId: string
+      }
       rooms.push(room.gameId)
       const native = Registry.getInstance().getGameById(room.gameId)!
       expect(native.sourceQuizId).toBe(eventQuiz)

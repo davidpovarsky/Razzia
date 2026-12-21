@@ -1,3 +1,4 @@
+import { RuntimePosterCapture, registerRuntimeCapture } from "./runtime-capture"
 import {
   useEffect,
   useCallback,
@@ -8,6 +9,13 @@ import {
 } from "react"
 import {
   RendererMessageGuard,
+  packageChoiceAnswerAllowed,
+  packageEditableElementAllowed,
+  packageEstimationAnswerAllowed,
+  packageStoryTieAllowed,
+  type RuntimeMediaRect,
+  type RuntimeElementSelectionAction,
+  type RuntimeSnapshotMetadataVersion,
   runtimeSnapshotForCapabilities,
   runtimeSnapshotSchema,
   type RuntimeSnapshot,
@@ -17,6 +25,13 @@ export function ThemeSandboxHost({
   url,
   snapshot,
   onAnswer,
+  onEstimation,
+  onSelectElement,
+  onResolveStoryTie,
+  allowPosterCapture = false,
+  trustedMedia,
+  trustedMediaSlots,
+  minimumSnapshotMetadataVersion,
   onAudioCue,
   onReady,
   onFallback,
@@ -27,6 +42,19 @@ export function ThemeSandboxHost({
   url: string
   snapshot: RuntimeSnapshot
   onAnswer: (ids: string[]) => void
+  onEstimation?: (value: number) => void
+  onResolveStoryTie?: (candidateIndex: number) => void
+  /** Read-only application previews may request pixels through the trusted bridge. */
+  allowPosterCapture?: boolean
+  onSelectElement?: (
+    elementId: string,
+    rect?: RuntimeMediaRect | null,
+    action?: RuntimeElementSelectionAction,
+  ) => void
+  /** Trusted native media rendered in the SDK's declared viewport slot. */
+  trustedMedia?: ReactNode
+  trustedMediaSlots?: Readonly<Record<string, ReactNode>>
+  minimumSnapshotMetadataVersion?: RuntimeSnapshotMetadataVersion
   onAudioCue?: (id: string) => void
   /** Fires once after the frame's authenticated READY, not its load event. */
   onReady?: () => void
@@ -39,14 +67,46 @@ export function ThemeSandboxHost({
   const current = useRef({
     snapshot,
     onAnswer,
+    onEstimation,
+    onResolveStoryTie,
+    onSelectElement,
+    minimumSnapshotMetadataVersion,
     onAudioCue,
     onReady,
     onFallback,
   })
   useLayoutEffect(() => {
-    current.current = { snapshot, onAnswer, onAudioCue, onReady, onFallback }
-  }, [snapshot, onAnswer, onAudioCue, onReady, onFallback])
+    current.current = {
+      snapshot,
+      onAnswer,
+      onEstimation,
+      onResolveStoryTie,
+      onSelectElement,
+      minimumSnapshotMetadataVersion,
+      onAudioCue,
+      onReady,
+      onFallback,
+    }
+  }, [
+    snapshot,
+    onAnswer,
+    onEstimation,
+    onResolveStoryTie,
+    onSelectElement,
+    minimumSnapshotMetadataVersion,
+    onAudioCue,
+    onReady,
+    onFallback,
+  ])
   const [failed, setFailed] = useState(false)
+  const [ready, setReady] = useState(false)
+  const [metadataVersion, setMetadataVersion] = useState<
+    RuntimeSnapshotMetadataVersion | undefined
+  >()
+  const [mediaLayouts, setMediaLayouts] = useState<
+    Record<string, RuntimeMediaRect>
+  >({})
+  const [joinFallbackHref, setJoinFallbackHref] = useState("")
   const [failureCode, setFailureCode] = useState("")
   const fail = useCallback((code: string) => {
     setFailureCode(code)
@@ -63,8 +123,22 @@ export function ThemeSandboxHost({
     ready: boolean
     loaded: boolean
     lastHealth: number
-    snapshotMetadataVersion?: 1 | 2
+    snapshotMetadataVersion?: RuntimeSnapshotMetadataVersion
+    notified: boolean
+    negotiationTimer?: ReturnType<typeof setTimeout>
   } | null>(null)
+  const [captures] = useState(
+    () =>
+      new RuntimePosterCapture((message) => {
+        const target = frame.current?.contentWindow
+
+        if (!connection.current?.ready || !target) {
+          throw new Error("Preview capture frame unavailable")
+        }
+
+        target.postMessage(message, "*")
+      }),
+  )
   useLayoutEffect(() => {
     const { origin } = new URL(url)
 
@@ -88,6 +162,8 @@ export function ThemeSandboxHost({
       if (!state || !frame.current?.contentWindow) {
         return
       }
+
+      captures.reset()
 
       const parsed = runtimeSnapshotSchema.safeParse(current.current.snapshot)
 
@@ -121,7 +197,7 @@ export function ThemeSandboxHost({
         "*",
       )
     },
-    [fail],
+    [captures, fail],
   )
   useLayoutEffect(() => {
     const { origin } = new URL(url)
@@ -136,6 +212,10 @@ export function ThemeSandboxHost({
     }
 
     setFailed(false)
+    setReady(false)
+    setMetadataVersion(undefined)
+    setMediaLayouts({})
+    setJoinFallbackHref("")
     const channel = Array.from(
       crypto.getRandomValues(new Uint8Array(32)),
       (b) => b.toString(16).padStart(2, "0"),
@@ -147,13 +227,52 @@ export function ThemeSandboxHost({
       ready: false,
       loaded: false,
       lastHealth: Date.now(),
+      notified: false,
     }
     connection.current = connectionState
     const createdAt = Date.now()
+    const notifyReady = () => {
+      if (!connectionState.ready || connectionState.notified) {
+        return
+      }
+
+      const required = current.current.minimumSnapshotMetadataVersion
+
+      if (
+        required &&
+        (connectionState.snapshotMetadataVersion ?? 0) < required
+      ) {
+        connectionState.negotiationTimer ??= setTimeout(() => {
+          fail("SDK_CAPABILITY_UNSUPPORTED")
+        }, 500)
+
+        return
+      }
+
+      clearTimeout(connectionState.negotiationTimer)
+      connectionState.negotiationTimer = undefined
+      connectionState.notified = true
+      setReady(true)
+      current.current.onReady?.()
+    }
     const listener = (event: MessageEvent) => {
       if (
         event.source !== frame.current?.contentWindow ||
         event.origin !== "null"
+      ) {
+        return
+      }
+
+      const active = current.current.snapshot
+
+      if (
+        captures.accept(event.data, {
+          channel: connectionState.channel,
+          roomId: active.roomId,
+          questionId: active.questionId,
+          role: active.role,
+          epoch: active.epoch,
+        })
       ) {
         return
       }
@@ -169,23 +288,57 @@ export function ThemeSandboxHost({
       }
 
       if (data.type === "READY") {
-        const firstReady = !connectionState.ready
         connectionState.ready = true
         connectionState.loaded = true
         connectionState.lastHealth = Date.now()
         send()
 
-        if (firstReady) {
-          current.current.onReady?.()
-        }
+        notifyReady()
       } else if (data.type === "RENDER_HEALTH") {
         connectionState.loaded = true
         connectionState.lastHealth = Date.now()
       } else if (data.type === "RUNTIME_CAPABILITIES") {
-        connectionState.snapshotMetadataVersion = data.snapshotMetadataVersion
+        connectionState.snapshotMetadataVersion = Math.max(
+          connectionState.snapshotMetadataVersion ?? 1,
+          data.snapshotMetadataVersion,
+        ) as RuntimeSnapshotMetadataVersion
+        setMetadataVersion(connectionState.snapshotMetadataVersion)
 
         if (connectionState.ready) {
           send()
+          notifyReady()
+        }
+      } else if (data.type === "JOIN_INTENT") {
+        const { snapshot: activeSnapshot } = current.current
+        const { userActivation } = navigator as {
+          userActivation?: UserActivation
+        }
+
+        if (
+          connectionState.snapshotMetadataVersion !== 3 ||
+          activeSnapshot.phase !== "lobby" ||
+          !activeSnapshot.joinUrl ||
+          !userActivation?.isActive
+        ) {
+          return
+        }
+
+        const target = new URL(activeSnapshot.joinUrl, window.location.origin)
+
+        if (
+          target.origin !== window.location.origin ||
+          target.pathname !== "/game" ||
+          target.search ||
+          target.hash
+        ) {
+          return
+        }
+
+        const opened = window.open(target.href, "_blank", "noopener,noreferrer")
+
+        // The fallback remains a real host link when browser popup policy blocks a message-triggered open.
+        if (!opened) {
+          setJoinFallbackHref(target.href)
         }
       } else if (data.type === "RUNTIME_ERROR") {
         fail("RENDER_FAILED")
@@ -193,15 +346,77 @@ export function ThemeSandboxHost({
         const s = current.current.snapshot
 
         if (
-          s.role === "player" &&
-          s.canAnswer &&
-          !s.paused &&
           data.questionId === s.questionId &&
-          new Set(data.optionIds).size === data.optionIds.length &&
-          data.optionIds.every((id) => s.answers.some((a) => a.id === id))
+          packageChoiceAnswerAllowed(s, data.optionIds)
         ) {
           current.current.onAnswer(data.optionIds)
         }
+      } else if (data.type === "ESTIMATION_ANSWER_INTENT") {
+        if (
+          connectionState.snapshotMetadataVersion === 3 &&
+          packageEstimationAnswerAllowed(current.current.snapshot, data.value)
+        ) {
+          current.current.onEstimation?.(data.value)
+        }
+      } else if (data.type === "STORY_TIE_INTENT") {
+        if (
+          connectionState.snapshotMetadataVersion === 3 &&
+          packageStoryTieAllowed(current.current.snapshot, data.candidateIndex)
+        ) {
+          current.current.onResolveStoryTie?.(data.candidateIndex)
+        }
+      } else if (data.type === "ELEMENT_SELECT") {
+        if (
+          connectionState.snapshotMetadataVersion === 3 &&
+          packageEditableElementAllowed(
+            current.current.snapshot,
+            data.elementId,
+          )
+        ) {
+          current.current.onSelectElement?.(
+            data.elementId,
+            data.rect,
+            data.action,
+          )
+        }
+      } else if (
+        data.type === "MEDIA_LAYOUT" ||
+        data.type === "MEDIA_LAYOUT_BATCH"
+      ) {
+        if (connectionState.snapshotMetadataVersion !== 3) {
+          return
+        }
+
+        const { snapshot: activeSnapshot } = current.current
+        const admitted = new Set(
+          [
+            activeSnapshot.media?.key,
+            ...(activeSnapshot.mediaSlots ?? []).map((slot) => slot.key),
+          ].filter(Boolean),
+        )
+        const layouts = data.type === "MEDIA_LAYOUT" ? [data] : data.layouts
+        setMediaLayouts((previous) => {
+          const next = new Map(
+            Object.entries(previous).filter(([key]) => admitted.has(key)),
+          )
+          for (const layout of layouts) {
+            if (!admitted.has(layout.mediaKey)) {
+              continue
+            }
+
+            if (
+              layout.rect &&
+              layout.rect.width > 0 &&
+              layout.rect.height > 0
+            ) {
+              next.set(layout.mediaKey, layout.rect)
+            } else {
+              next.delete(layout.mediaKey)
+            }
+          }
+
+          return Object.fromEntries(next)
+        })
       } else {
         current.current.onAudioCue?.(data.cueId)
       }
@@ -228,14 +443,58 @@ export function ThemeSandboxHost({
     return () => {
       window.removeEventListener("message", listener)
       clearInterval(watch)
+      clearTimeout(connectionState.negotiationTimer)
+      captures.reset()
       connection.current = null
     }
-  }, [url, send, fail])
+  }, [url, send, fail, captures])
   useEffect(() => {
     if (connection.current?.ready) {
       send()
     }
   }, [snapshot, send])
+  useLayoutEffect(() => {
+    captures.reset()
+  }, [captures, snapshot])
+  useLayoutEffect(() => {
+    const target = frame.current
+
+    if (!allowPosterCapture || failed || !ready || !target) {
+      return
+    }
+
+    const unregister = registerRuntimeCapture(target, (signal) => {
+      const state = connection.current
+      const active = current.current.snapshot
+
+      if (!state?.notified) {
+        throw new Error("Preview capture frame is not ready")
+      }
+
+      // The trusted capture listener sees this state before its request.
+      send()
+
+      return captures.request(
+        {
+          channel: state.channel,
+          roomId: active.roomId,
+          questionId: active.questionId,
+          role: active.role,
+          epoch: active.epoch,
+        },
+        {
+          width: target.clientWidth,
+          height: target.clientHeight,
+        },
+        signal,
+      )
+    })
+
+    return () => {
+      unregister()
+      captures.reset()
+    }
+  }, [allowPosterCapture, captures, failed, ready, send])
 
   if (failed) {
     return (
@@ -273,8 +532,59 @@ export function ThemeSandboxHost({
         }}
         onError={() => fail("FRAME_LOAD_FAILED")}
         data-testid="package-runtime-frame"
+        data-runtime-metadata={metadataVersion}
+        aria-busy={!ready}
+        style={{
+          visibility:
+            minimumSnapshotMetadataVersion && !ready ? "hidden" : "visible",
+        }}
         className="h-full w-full border-0"
       />
+      {ready &&
+        Object.entries(mediaLayouts).map(([key, rect]) => {
+          const active =
+            snapshot.media?.key === key ||
+            snapshot.mediaSlots?.some((slot) => slot.key === key)
+          const media =
+            snapshot.media?.key === key
+              ? trustedMedia
+              : trustedMediaSlots?.[key]
+
+          if (!active || !media) {
+            return null
+          }
+
+          return (
+            <div
+              key={key}
+              data-testid="package-runtime-media"
+              data-runtime-media-key={key}
+              style={{
+                position: "absolute",
+                left: `${String(rect.x * 100)}%`,
+                top: `${String(rect.y * 100)}%`,
+                width: `${String(rect.width * 100)}%`,
+                height: `${String(rect.height * 100)}%`,
+                overflow: "hidden",
+                zIndex: 2,
+              }}
+            >
+              {media}
+            </div>
+          )
+        })}
+      {joinFallbackHref && snapshot.phase === "lobby" && (
+        <a
+          href={joinFallbackHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute right-4 bottom-4 z-10 rounded bg-white px-4 py-2 text-black underline"
+          onClick={() => setJoinFallbackHref("")}
+          data-testid="package-runtime-join-link"
+        >
+          {new URL(joinFallbackHref).host}/game
+        </a>
+      )}
       {overlay}
     </>
   )

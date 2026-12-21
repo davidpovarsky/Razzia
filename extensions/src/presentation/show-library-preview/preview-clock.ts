@@ -27,7 +27,9 @@ export function previewCountdownRemainingMs(
   clock: Pick<DemoClockSnapshot, "elapsedMs" | "deadlineMs">,
   seconds: number | null,
 ): number | undefined {
-  if (seconds === null || seconds <= 0) return undefined
+  if (seconds === null || seconds <= 0) {
+    return undefined
+  }
 
   if (!Number.isFinite(seconds)) {
     throw new Error("show-preview:invalid-clock")

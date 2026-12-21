@@ -1,0 +1,250 @@
+{
+  "scope": "Client room/role authority; real React hook/stores/consumers with synthetic inbound listeners",
+  "base": "46763b5530e35f03ea8196f2b27a173ee02c7bd9",
+  "task": "1219850415011820",
+  "broaderTaskComplete": false,
+  "negativeControl": {
+    "path": "/mnt/development/projects/tadazz-reconcile-wave-20261208-zaik9t23/reconnect-room-scope-20261208/baseline-source-46763-v3/receipt.json",
+    "sha256": "5d1ee8ee50603e44fa7cde611856d0faedf0203fb667d207947b1a1fe79db188",
+    "status": "FAIL",
+    "passed": 15,
+    "total": 30
+  },
+  "accepted": {
+    "path": "/mnt/development/projects/tadazz-reconcile-wave-20261208-zaik9t23/reconnect-room-scope-20261208/fixed-source-final/receipt.json",
+    "sha256": "7a9d1d20dc403e27ff239078d7c188b8ae0c7cf44bd06a2cf744c3432d8f7871",
+    "status": "PASS",
+    "passed": 30,
+    "total": 30
+  },
+  "orderedNamesAndExpectedValuesUnchanged": true,
+  "checks": [
+    {
+      "name": "Player awaiting B does not inherit cached manager A",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Player B accepts its first lower-epoch envelope despite cached manager A",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Player accepts current room B",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "Foreign high-epoch A cannot overwrite B at hook or consumers",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Same-room lower sequence is ignored",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "Same-room duplicate sequence is ignored",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "Same-room older epoch is ignored even with higher sequence",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "Same-room new sequence is accepted",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "Same-room new epoch is accepted with reset sequence",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "Manager retains its current-room store authority",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "Manager ignores local envelope older than its current-room store",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "Manager accepts newer local envelope in its room",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "Manager accepts newer current-room store updates",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "Manager entering B does not inherit cached manager A",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Manager entering B accepts its first lower-epoch envelope",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Manager in B ignores foreign A envelope",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Role change to player clears previously accepted manager snapshot",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Player accepts public same-room snapshot independently of manager cache",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Room change clears previously accepted room B snapshot",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Room C ignores delayed room B envelope",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Room C accepts its first envelope with reset epoch and sequence",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Missing room identity admits no envelope",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Public spectator-like connection does not use manager cache",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Foreign host presence is ignored",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Matching host presence is accepted",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "Current-room roster request is accepted",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "Late previous-room roster response cannot overwrite current room",
+      "before": false,
+      "after": true
+    },
+    {
+      "name": "Real socket stays disconnected",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "State subscriptions are cleaned up",
+      "before": true,
+      "after": true
+    },
+    {
+      "name": "Presence subscriptions are cleaned up",
+      "before": true,
+      "after": true
+    }
+  ],
+  "focusedLint": {
+    "path": "/mnt/development/projects/tadazz-reconcile-wave-20261208-zaik9t23/reconnect-room-scope-20261208/focused-lint-v3.json",
+    "sha256": "93d0bab12035d791badd9339f9a14040bedd3fc9e98b05269b0f37282f149cb1",
+    "exitCode": 0,
+    "files": 8,
+    "rules": 233,
+    "typeAware": true,
+    "typeCheck": true,
+    "errors": 0,
+    "warnings": [
+      {
+        "message": "Cannot call impure function during render",
+        "code": "react(purity)",
+        "severity": "warning",
+        "url": "https://oxc.rs/docs/guide/usage/linter/rules/react/purity.html",
+        "help": "`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component re-renders",
+        "note": "React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/purity",
+        "filename": "packages/web/src/features/game/components/GameWrapper.tsx",
+        "labels": [
+          {
+            "label": "Cannot call impure function",
+            "span": {
+              "offset": 18554,
+              "length": 10,
+              "line": 538,
+              "column": 35
+            }
+          }
+        ]
+      }
+    ],
+    "unchangedBaselineWarningLine": "                                  Date.now() - extensionState.startedAt,"
+  },
+  "runtime": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unexpectedRequests": [],
+    "socketConnected": false,
+    "cleanup": {
+      "browserClosed": true,
+      "listenerClosed": true
+    }
+  },
+  "sourceFiles": [
+    {
+      "file": "packages/web/src/features/game/components/GameWrapper.tsx",
+      "sha256": "66950a07c08194474ff29d54c348b8946e3b2ed847f90a1ff74eaa801ed6b630"
+    },
+    {
+      "file": "packages/web/src/features/game/components/tadazz-show/use-game-extension-connection.ts",
+      "sha256": "4afa7b7ed4db3f84a8611c3ed9eb2dc49fe62aa75f96249f4f89abbdd5cc2fbd"
+    },
+    {
+      "file": "packages/web/src/features/game/components/tadazz-show/use-question-presentation.ts",
+      "sha256": "0bad6317c2849dc5b119bbaea4e1d16bc64da4289446bcede776657160c7f9a0"
+    },
+    {
+      "file": "packages/web/src/features/game/contexts/extension-state-context.tsx",
+      "sha256": "c37cfd5c7cabeb44cc3eb92013d4b9d53ad481bdcb5edf87b1315bb2b1e9101a"
+    },
+    {
+      "file": "packages/web/src/pages/party/manager/$gameId.tsx",
+      "sha256": "c47fab4746929185503d568dc2935f59759a32cc0d8c05f9c43ee901fceafd71"
+    },
+    {
+      "file": "extensions/qa/reconnect-room-scope-20261208/fixture.tsx",
+      "sha256": "0ae77d286a0a465acb9fb429a908d15dcc5e50776fa88a248737c65ffd553f15"
+    },
+    {
+      "file": "extensions/qa/reconnect-room-scope-20261208/mock-roster.ts",
+      "sha256": "0b45ba0486ed0bf8ecd8c8391c57085b81fb32205096a6f13a32dc588024659d"
+    },
+    {
+      "file": "extensions/qa/reconnect-room-scope-20261208/browser-check.mjs",
+      "sha256": "40dae60b88d17a18b2af87df6ed74d45b203db22e3612d6ac7a1ef9d5cbfb772"
+    }
+  ]
+}

@@ -10,7 +10,6 @@ import {
   createDefaultQuizExtrasV2,
   quizExtrasV2Schema,
   PLATFORM_CUE_URLS,
-  showThemeRegistry,
 } from "../../../extensions/src/core"
 import { join } from "node:path"
 import { readSeededLegacyManagerToken } from "../utils/seed-legacy-manager"
@@ -30,7 +29,12 @@ import {
 async function seed(
   request: APIRequestContext,
   page: Page,
-  options: { legacy?: boolean; detailed?: boolean; unknown?: boolean } = {},
+  options: {
+    legacy?: boolean
+    detailed?: boolean
+    unknown?: boolean
+    retainedTheme?: boolean
+  } = {},
 ) {
   const { legacy = false, detailed = false } = options
   const token = readSeededLegacyManagerToken()
@@ -115,6 +119,16 @@ async function seed(
       version: "9.0.0",
       overrides: {},
     }
+  }
+
+  if (options.retainedTheme) {
+    extras.defaults.themeHistory = [
+      {
+        id: "razzia-original",
+        version: "1.0.0",
+        overrides: { audio: { lobby: { muted: true } } },
+      },
+    ]
   }
 
   const headers = { Authorization: `Bearer ${token}` }
@@ -540,11 +554,32 @@ test("Studio shows only registered built-in choices, previews locally, and persi
   await openStudioSettings(page)
   const settings = page.getByTestId("show-theme-settings")
   await expect(settings.getByTestId("show-theme-tadazz-classic")).toBeVisible()
-  await expect(settings.getByTestId("show-theme-razzia-original")).toBeVisible()
-  const registeredThemeIds = showThemeRegistry
-    .list()
-    .map((definition) => `show-theme-${definition.id}`)
+  // Fresh offers are curated; historical definitions stay available only for
+  // exact saved selections/history. Keep this independent of the picker helper.
+  const offeredThemeIds = [
+    "tadazz-classic",
+    "family-mixup",
+    "royal-quiz",
+    "neon-arcade",
+    "magic-storybook",
+    "sports-arena",
+    "mystery-noir",
+    "school-files",
+    "story-builder",
+    "number-quest",
+    "time-travellers",
+    "around-the-world",
+    "perfect-pair",
+    "birthday-spotlight",
+    "through-the-years",
+    "the-big-12",
+  ]
+  const registeredThemeIds = offeredThemeIds
+    .map((id) => `show-theme-${id}`)
     .sort()
+  await expect(settings.getByTestId("show-theme-razzia-original")).toHaveCount(
+    0,
+  )
   const themeChoices = settings.locator('[data-testid^="show-theme-"]')
   await expect(themeChoices).toHaveCount(registeredThemeIds.length)
   expect(
@@ -603,6 +638,41 @@ test("Studio shows only registered built-in choices, previews locally, and persi
       .getByTestId("theme-audio-answersMusic")
       .getByRole("button", { name: "Preview", exact: true }),
   ).toHaveCount(0)
+
+  const retained = await seed(request, page, { retainedTheme: true })
+  await page.goto(`/manager/quizz/${retained.quizId}`)
+  await openStudioSettings(page)
+  const retainedSettings = page.getByTestId("show-theme-settings")
+  const retainedChoices = retainedSettings.locator(
+    '[data-testid^="show-theme-"]',
+  )
+  await expect(retainedChoices).toHaveCount(registeredThemeIds.length + 1)
+  expect(
+    await retainedChoices.evaluateAll((choices) =>
+      choices.map((choice) => choice.getAttribute("data-testid") ?? "").sort(),
+    ),
+  ).toEqual([...registeredThemeIds, "show-theme-razzia-original"].sort())
+  const original = retainedSettings.getByTestId("show-theme-razzia-original")
+  await expect(original).toHaveAttribute("data-theme-version", "1.0.0")
+  await original.getByRole("button", { name: "Select", exact: true }).click()
+  await page
+    .getByRole("alertdialog")
+    .getByRole("button", { name: "Select", exact: true })
+    .click()
+  await saveStudioQuiz(page, retained.quizId)
+  const savedOriginal = await request.get(
+    `/api/extensions/quizzes/${retained.quizId}`,
+    { headers: { Authorization: `Bearer ${retained.token}` } },
+  )
+  expect(savedOriginal.ok()).toBe(true)
+  const originalData = (await savedOriginal.json()) as { extras: unknown }
+  expect(
+    quizExtrasV2Schema.parse(originalData.extras).defaults.showTheme,
+  ).toEqual({
+    id: "razzia-original",
+    version: "1.0.0",
+    overrides: { audio: { lobby: { muted: true } } },
+  })
 })
 
 test("live theme shares all roles, fits five viewports, and restarts voting music only for a new question", async ({

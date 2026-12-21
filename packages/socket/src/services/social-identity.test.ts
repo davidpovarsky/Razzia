@@ -45,8 +45,8 @@ function token(
 
   return `${input}.${sign("RSA-SHA256", Buffer.from(input), rsa.privateKey).toString("base64url")}`
 }
-const fetchKeys = vi.fn<typeof fetch>(async () =>
-  Response.json({ keys: [jwk] }),
+const fetchKeys = vi.fn<typeof fetch>(() =>
+  Promise.resolve(Response.json({ keys: [jwk] })),
 )
 afterEach(() => {
   vi.unstubAllEnvs()
@@ -76,7 +76,11 @@ describe("provider configuration and protocol contracts", () => {
   })
   it("uses Google S256 and Apple code/form_post with independent state and nonce", () => {
     const g = new URL(
-      socialAuthorizationUrl(google, "state", "nonce", "verifier"),
+      socialAuthorizationUrl(google, {
+        state: "state",
+        nonce: "nonce",
+        verifier: "verifier",
+      }),
     )
     expect(g.searchParams.get("code_challenge_method")).toBe("S256")
     expect(g.searchParams.get("code_challenge")).not.toBe("verifier")
@@ -84,9 +88,7 @@ describe("provider configuration and protocol contracts", () => {
     const a = new URL(
       socialAuthorizationUrl(
         { ...google, provider: "apple" },
-        "state",
-        "nonce",
-        "unused",
+        { state: "state", nonce: "nonce", verifier: "unused" },
       ),
     )
     expect(a.searchParams.get("response_mode")).toBe("form_post")
@@ -134,7 +136,10 @@ describe("OIDC signature and claim validation", () => {
   it("accepts a genuine bound token and normalizes only its verified email", async () => {
     const verifier = new SocialIdentityVerifier(fetchKeys, () => clock)
     await expect(
-      verifier.verify(token(), google, "the-nonce", clock),
+      verifier.verify(token(), google, {
+        nonce: "the-nonce",
+        startedAt: clock,
+      }),
     ).resolves.toEqual({
       provider: "google",
       subject: "subject-1",
@@ -142,12 +147,10 @@ describe("OIDC signature and claim validation", () => {
       emailAuthoritative: false,
     })
     await expect(
-      verifier.verify(
-        token({ email_verified: false }),
-        google,
-        "the-nonce",
-        clock,
-      ),
+      verifier.verify(token({ email_verified: false }), google, {
+        nonce: "the-nonce",
+        startedAt: clock,
+      }),
     ).resolves.toMatchObject({ email: null })
     expect(fetchKeys).toHaveBeenCalledTimes(1)
   })
@@ -173,8 +176,7 @@ describe("OIDC signature and claim validation", () => {
         new SocialIdentityVerifier(fetchKeys, () => clock).verify(
           token(claims),
           google,
-          "the-nonce",
-          clock,
+          { nonce: "the-nonce", startedAt: clock },
         ),
       ).resolves.toMatchObject({ emailAuthoritative })
     },
@@ -198,8 +200,7 @@ describe("OIDC signature and claim validation", () => {
       new SocialIdentityVerifier(fetchKeys, () => clock).verify(
         token(claims),
         google,
-        "the-nonce",
-        clock,
+        { nonce: "the-nonce", startedAt: clock },
       ),
     ).rejects.toThrow()
   })
@@ -214,8 +215,7 @@ describe("OIDC signature and claim validation", () => {
       new SocialIdentityVerifier(fetchKeys, () => clock).verify(
         token({}, header),
         google,
-        "the-nonce",
-        clock,
+        { nonce: "the-nonce", startedAt: clock },
       ),
     ).rejects.toThrow()
   })
@@ -226,17 +226,15 @@ describe("OIDC signature and claim validation", () => {
       new SocialIdentityVerifier(fetchKeys, () => clock).verify(
         pieces.join("."),
         google,
-        "the-nonce",
-        clock,
+        { nonce: "the-nonce", startedAt: clock },
       ),
     ).rejects.toThrow()
-    const duplicate = async () => Response.json({ keys: [jwk, jwk] })
+    const duplicate = () => Promise.resolve(Response.json({ keys: [jwk, jwk] }))
     await expect(
       new SocialIdentityVerifier(duplicate as typeof fetch, () => clock).verify(
         token(),
         google,
-        "the-nonce",
-        clock,
+        { nonce: "the-nonce", startedAt: clock },
       ),
     ).rejects.toThrow()
   })
@@ -251,8 +249,7 @@ describe("OIDC signature and claim validation", () => {
           email_verified: "true",
         }),
         apple,
-        "the-nonce",
-        clock,
+        { nonce: "the-nonce", startedAt: clock },
       ),
     ).resolves.toMatchObject({
       provider: "apple",
@@ -263,8 +260,7 @@ describe("OIDC signature and claim validation", () => {
       verifier.verify(
         token({ iss: "https://appleid.apple.com", email: undefined }),
         apple,
-        "the-nonce",
-        clock,
+        { nonce: "the-nonce", startedAt: clock },
       ),
     ).resolves.toMatchObject({
       subject: "subject-1",
@@ -274,21 +270,29 @@ describe("OIDC signature and claim validation", () => {
   })
   it("exchanges a Google code with matching redirect and PKCE, never exposing other tokens", async () => {
     const requests: Array<{ url: string; init?: RequestInit }> = []
-    const request: typeof fetch = async (url, init) => {
-      requests.push({ url: String(url), init })
+    const request: typeof fetch = (url, init) => {
+      const requestUrl = url instanceof Request ? url.url : url.toString()
+      requests.push({ url: requestUrl, init })
 
-      return String(url).endsWith("/token")
-        ? Response.json({
-            id_token: token(),
-            access_token: "must-not-persist",
-            refresh_token: "must-not-persist",
-          })
-        : Response.json({ keys: [jwk] })
+      return Promise.resolve(
+        requestUrl.endsWith("/token")
+          ? Response.json({
+              id_token: token(),
+              access_token: "must-not-persist",
+              refresh_token: "must-not-persist",
+            })
+          : Response.json({ keys: [jwk] }),
+      )
     }
     const identity = await new SocialIdentityVerifier(
       request,
       () => clock,
-    ).exchange(google, "single-use-code", "the-nonce", "verifier", clock)
+    ).exchange(google, {
+      code: "single-use-code",
+      nonce: "the-nonce",
+      verifier: "verifier",
+      startedAt: clock,
+    })
     expect(identity).toEqual({
       provider: "google",
       subject: "subject-1",
@@ -301,28 +305,124 @@ describe("OIDC signature and claim validation", () => {
     expect(requests[0].init?.redirect).toBe("error")
   })
   it("bounds key responses and refuses token-server failures", async () => {
-    const huge = async () => new Response(" ".repeat(65537))
+    const huge = () => Promise.resolve(new Response(" ".repeat(65537)))
     await expect(
       new SocialIdentityVerifier(huge as typeof fetch, () => clock).verify(
         token(),
         google,
-        "the-nonce",
-        clock,
+        { nonce: "the-nonce", startedAt: clock },
       ),
     ).rejects.toThrow()
-    const failed = async () =>
-      Response.json(
-        { error: "invalid_client", secret: "private" },
-        { status: 400 },
+    const failed = () =>
+      Promise.resolve(
+        Response.json(
+          { error: "invalid_client", secret: "private" },
+          { status: 400 },
+        ),
       )
     await expect(
-      new SocialIdentityVerifier(failed as typeof fetch).exchange(
-        google,
-        "code",
-        "nonce",
-        "verifier",
-        clock,
-      ),
+      new SocialIdentityVerifier(failed as typeof fetch).exchange(google, {
+        code: "code",
+        nonce: "nonce",
+        verifier: "verifier",
+        startedAt: clock,
+      }),
     ).rejects.toThrow("social-provider-failed")
   })
+  it("rejects an incomplete Google exchange before contacting the provider", async () => {
+    const request = vi.fn<typeof fetch>()
+
+    await expect(
+      new SocialIdentityVerifier(request, () => clock).exchange(
+        { ...google, clientSecret: undefined },
+        {
+          code: "code",
+          nonce: "nonce",
+          verifier: "verifier",
+          startedAt: clock,
+        },
+      ),
+    ).rejects.toThrow("social-provider-unavailable")
+    expect(request).not.toHaveBeenCalled()
+  })
+
+  it.each(["success", "oversize", "read-error"] as const)(
+    "retains reader ownership and cancels exactly once after %s",
+    async (outcome) => {
+      const failure = new Error("fixture-read-failed")
+      const stream = new ReadableStream<Uint8Array>({
+        start(controller) {
+          if (outcome === "read-error") {
+            controller.error(failure)
+
+            return
+          }
+
+          controller.enqueue(
+            Buffer.from(
+              outcome === "oversize"
+                ? " ".repeat(65537)
+                : JSON.stringify({ keys: [jwk] }),
+            ),
+          )
+
+          if (outcome === "success") {
+            controller.close()
+          }
+        },
+      })
+      const response = new Response(stream)
+      const originalGetReader = stream.getReader.bind(stream)
+      const trackReader = () => {
+        const reader = originalGetReader()
+
+        return {
+          reader,
+          read: vi.spyOn(reader, "read"),
+          cancel: vi.spyOn(reader, "cancel"),
+          release: vi.spyOn(reader, "releaseLock"),
+        }
+      }
+      const tracked: Array<ReturnType<typeof trackReader>> = []
+      const getReader = vi.spyOn(stream, "getReader").mockImplementation(() => {
+        const entry = trackReader()
+        tracked.push(entry)
+
+        return entry.reader
+      })
+      const request: typeof fetch = () => Promise.resolve(response)
+
+      try {
+        const result = new SocialIdentityVerifier(request, () => clock).verify(
+          token(),
+          google,
+          { nonce: "the-nonce", startedAt: clock },
+        )
+
+        if (outcome === "success") {
+          await expect(result).resolves.toMatchObject({ subject: "subject-1" })
+        } else if (outcome === "oversize") {
+          await expect(result).rejects.toThrow("social-provider-failed")
+        } else {
+          await expect(result).rejects.toBe(failure)
+        }
+
+        expect(getReader).toHaveBeenCalledTimes(1)
+        expect(tracked).toHaveLength(1)
+        const [entry] = tracked
+        expect(entry.read).toHaveBeenCalledTimes(outcome === "success" ? 2 : 1)
+        expect(entry.cancel).toHaveBeenCalledTimes(1)
+        expect(entry.release).not.toHaveBeenCalled()
+        expect(stream.locked).toBe(true)
+      } finally {
+        getReader.mockRestore()
+        for (const entry of tracked) {
+          entry.read.mockRestore()
+          entry.cancel.mockRestore()
+          entry.release.mockRestore()
+          entry.reader.releaseLock()
+        }
+      }
+    },
+  )
 })

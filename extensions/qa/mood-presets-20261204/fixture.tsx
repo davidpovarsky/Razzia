@@ -32,13 +32,14 @@ await i18next.init({
 })
 const players: HTMLAudioElement[] = []
 const OriginalAudio = window.Audio
-window.Audio = function RecordingAudio(source?: string) {
-  const player = new OriginalAudio(source)
-  players.push(player)
+window.Audio = new Proxy(OriginalAudio, {
+  construct(_target, [source]: ConstructorParameters<typeof OriginalAudio>) {
+    const player = new OriginalAudio(source)
+    players.push(player)
 
-  return player
-} as typeof Audio
-window.Audio.prototype = OriginalAudio.prototype
+    return player
+  },
+})
 
 function Fixture() {
   const [quizzId, setGame] = useState("mood-synthetic-show-a")

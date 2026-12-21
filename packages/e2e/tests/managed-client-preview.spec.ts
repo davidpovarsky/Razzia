@@ -1,4 +1,6 @@
 /* oxlint-disable no-await-in-loop -- Real preview chapter and account transitions are sequential. */
+import type { readAccountPreviewSource } from "../../../extensions/src/server/api/account-preview-source"
+import type { QuizzWithId } from "../../common/src/types/game"
 import { test, expect, type Page } from "@playwright/test"
 import { observeAdvancingPreviewAudio } from "../fixtures/observe-preview-audio"
 import { EXTENSION_EVENTS } from "../../../extensions/src/core/constants"
@@ -7,12 +9,31 @@ import { packageSha } from "../../../extensions/src/server/packages/archive"
 import { inspectPackage } from "../../../extensions/src/server/packages"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-
+type PreviewSource = ReturnType<typeof readAccountPreviewSource>
+interface LaunchedRoom {
+  gameId: string
+  inviteCode: string
+}
+interface PackagePreviewSource extends PreviewSource {
+  packageContext: NonNullable<PreviewSource["packageContext"]>
+}
+interface RuntimeClaim {
+  scope: string
+  theme?: string
+  exp: number
+}
 const managed = { "X-Tadazz-Session": "managed-client" }
-type LiveState = {
+interface LiveState {
   phase: string
-  pause?: { paused: boolean }
-  extras: { resultPlayback?: { elapsedMs: number; sampledAt: number } }
+  pause?: {
+    paused: boolean
+  }
+  extras: {
+    resultPlayback?: {
+      elapsedMs: number
+      sampledAt: number
+    }
+  }
 }
 async function observeStates(page: Page) {
   const states: LiveState[] = []
@@ -20,17 +41,27 @@ async function observeStates(page: Page) {
     states.push(state),
   )
   const install = (eventName: string) => {
-    type ObservableSocket = {
+    interface ObservableSocket {
       on: (
         event: string,
         listener: (value: {
           phase: string
           epoch: number
           seq: number
-          pause?: { paused: boolean }
+          pause?: {
+            paused: boolean
+          }
           extras: {
-            resultPlayback?: { elapsedMs: number; sampledAt: number }
-            defaults?: { showTheme?: { id: string; version: string } }
+            resultPlayback?: {
+              elapsedMs: number
+              sampledAt: number
+            }
+            defaults?: {
+              showTheme?: {
+                id: string
+                version: string
+              }
+            }
           }
         }) => void,
       ) => void
@@ -42,7 +73,10 @@ async function observeStates(page: Page) {
     let current = scope.__socket
     const observed = new WeakSet<ObservableSocket>()
     const attach = (socket?: ObservableSocket) => {
-      if (!socket || observed.has(socket)) return
+      if (!socket || observed.has(socket)) {
+        return
+      }
+
       observed.add(socket)
       socket.on(eventName, (value) => {
         void scope.__qaExtensionReceived({
@@ -67,16 +101,16 @@ async function observeStates(page: Page) {
   }
   await page.addInitScript(install, EXTENSION_EVENTS.STATE)
   await page.evaluate(install, EXTENSION_EVENTS.STATE)
+
   return states
 }
-
 test("assigned client rehearses the canonical installed game with native private media, then opens its real room", async ({
   browser,
   request,
   browserName,
   baseURL,
 }, info) => {
-  test.setTimeout(300_000)
+  test.setTimeout(300000)
   const auth = await request.post("/api/accounts/login", {
     data: {
       email: "package-author@example.invalid",
@@ -84,19 +118,22 @@ test("assigned client rehearses the canonical installed game with native private
     },
   })
   expect(auth.ok()).toBe(true)
-  const owner = (await auth.json()) as { token: string }
+  const owner = (await auth.json()) as {
+    token: string
+  }
   const headers = { Authorization: `Bearer ${owner.token}` }
   // Optional immutable, previously sandbox-built synthetic fixture also covers
   // backward compatibility. The ordinary server upload/build/installation
   // validation below is identical for fresh and cached source archives.
   const cachedSource = process.env.TADAZZ_MANAGED_PREVIEW_PACKAGE
-  const fallbackStyle = browserName + "-client-preview"
+  const fallbackStyle = `${browserName}-client-preview`
   const fixture = cachedSource
     ? (() => {
         const bytes = readFileSync(cachedSource)
+
         return { ...inspectPackage(bytes).pkg, bytes }
       })()
-    : createPackageFixture("complete", fallbackStyle, "1.0." + Date.now())
+    : createPackageFixture("complete", fallbackStyle, `1.0.${Date.now()}`)
   const themeContent = fixture.manifest.contents.find(
     (item) => item.kind === "sandboxed-react-theme",
   )
@@ -107,33 +144,37 @@ test("assigned client rehearses the canonical installed game with native private
     data: fixture.bytes,
   })
   expect(upload.ok(), await upload.text()).toBe(true)
-  const { uploadId } = (await upload.json()) as { uploadId: string }
-  type PackageReceipt = {
+  const { uploadId } = (await upload.json()) as {
+    uploadId: string
+  }
+  interface PackageReceipt {
     phase: string
     revision: number
     installedGames: string[]
   }
   const readReceipt = async () =>
     (await (
-      await request.get("/api/packages/uploads/" + uploadId, { headers })
+      await request.get(`/api/packages/uploads/${uploadId}`, { headers })
     ).json()) as PackageReceipt
   let receipt = await readReceipt()
+
   if (receipt.phase !== "installed") {
     if (receipt.phase !== "preview-ready") {
       expect(
         (
-          await request.post("/api/packages/uploads/" + uploadId + "/build", {
+          await request.post(`/api/packages/uploads/${uploadId}/build`, {
             headers,
           })
         ).ok(),
       ).toBe(true)
       await expect
-        .poll(async () => (await readReceipt()).phase, { timeout: 120_000 })
+        .poll(async () => (await readReceipt()).phase, { timeout: 120000 })
         .toBe("preview-ready")
       receipt = await readReceipt()
     }
+
     const installation = await request.post(
-      "/api/packages/uploads/" + uploadId + "/install",
+      `/api/packages/uploads/${uploadId}/install`,
       {
         headers,
         data: {
@@ -145,17 +186,18 @@ test("assigned client rehearses the canonical installed game with native private
     expect(installation.ok(), await installation.text()).toBe(true)
     receipt = await readReceipt()
   }
+
   expect(receipt.phase).toBe("installed")
   const [quizId, unassignedId] = receipt.installedGames
   const sourcePath = `/api/extensions/preview/quizzes/${quizId}`
   const ownedPreview = await request.get(sourcePath, { headers })
   expect(ownedPreview.ok(), await ownedPreview.text()).toBe(true)
-  const ownedSource = await ownedPreview.json()
+  const ownedSource = (await ownedPreview.json()) as PackagePreviewSource
   expect(ownedSource.packageContext.definitions).toHaveLength(1)
-  const original = await (
+  const original = (await (
     await request.get(`/api/quizz/${quizId}`, { headers })
-  ).json()
-  const originalSidecar = await (
+  ).json()) as QuizzWithId
+  const originalSidecar: unknown = await (
     await request.get(`/api/extensions/quizzes/${quizId}`, { headers })
   ).json()
   const create = await request.post("/api/managed-clients", {
@@ -169,7 +211,9 @@ test("assigned client rehearses the canonical installed game with native private
   expect(create.status()).toBe(201)
   const created = (await create.json()) as {
     code: string
-    client: { id: string }
+    client: {
+      id: string
+    }
   }
   const context = await browser.newContext({
     baseURL,
@@ -189,13 +233,16 @@ test("assigned client rehearses the canonical installed game with native private
   )
   await context.addInitScript(() => {
     window.addEventListener("message", (event) => {
-      const data = event.data as {
-        type?: string
-        code?: string
-        snapshot?: unknown
-        snapshotMetadataVersion?: number
-        runtimeApi?: number
-      }
+      const data = event.data as
+        | {
+            type?: string
+            code?: string
+            snapshot?: unknown
+            snapshotMetadataVersion?: number
+            runtimeApi?: number
+          }
+        | undefined
+
       if (
         !data ||
         ![
@@ -206,8 +253,10 @@ test("assigned client rehearses the canonical installed game with native private
           "RUNTIME_ERROR",
           "RUNTIME_CAPABILITIES",
         ].includes(data.type ?? "")
-      )
+      ) {
         return
+      }
+
       const scope = window as unknown as {
         __qaPackageProtocol: (value: unknown) => Promise<void>
       }
@@ -227,6 +276,7 @@ test("assigned client rehearses the canonical installed game with native private
     })
   })
   let hostReceipts: LiveState[] = []
+
   try {
     await context.addCookies([
       {
@@ -239,14 +289,24 @@ test("assigned client rehearses the canonical installed game with native private
       },
     ])
     await context.addInitScript((token) => {
-      if (window !== window.top || !/^https?:$/u.test(location.protocol)) return
+      if (window !== window.top || !/^https?:$/u.test(location.protocol)) {
+        return
+      }
+
       localStorage.setItem("token", token)
       localStorage.setItem("i18nextLng", "en")
       const observed: HTMLMediaElement[] = []
       Object.defineProperty(window, "__qaPreviewAudio", { value: observed })
-      const play = HTMLMediaElement.prototype.play
-      HTMLMediaElement.prototype.play = function () {
-        if (!observed.includes(this)) observed.push(this)
+      const { play } = HTMLMediaElement.prototype as {
+        play: (this: HTMLMediaElement) => Promise<void>
+      }
+      HTMLMediaElement.prototype.play = function observePreviewAudioPlay(
+        this: HTMLMediaElement,
+      ) {
+        if (!observed.includes(this)) {
+          observed.push(this)
+        }
+
         return play.call(this)
       }
     }, owner.token)
@@ -264,8 +324,9 @@ test("assigned client rehearses the canonical installed game with native private
       if (
         new URL(req.url()).pathname.startsWith("/api/") &&
         req.headers().authorization
-      )
+      ) {
         leaks.push(new URL(req.url()).pathname)
+      }
     })
     await page.goto("/client")
     await page
@@ -289,23 +350,22 @@ test("assigned client rehearses the canonical installed game with native private
       { headers: managed },
     )
     expect(sourceResponse.status()).toBe(200)
-    const clientSource = await sourceResponse.json()
+    const clientSource = (await sourceResponse.json()) as PackagePreviewSource
     const scopedRuntime = new URL(
-      Object.values(clientSource.packageContext.runtimeUrls)[0] as string,
+      Object.values(clientSource.packageContext.runtimeUrls)[0],
     )
     const runtimeClaim = JSON.parse(
       Buffer.from(
-        scopedRuntime.searchParams.get("ticket")!.split(".")[0]!,
+        scopedRuntime.searchParams.get("ticket")!.split(".")[0],
         "base64url",
       ).toString(),
-    )
+    ) as RuntimeClaim
     expect(runtimeClaim.scope).toBe("theme")
     expect(runtimeClaim.theme).toBe(
       clientSource.packageContext.definitions[0].id,
     )
     expect(runtimeClaim.exp - Date.now()).toBeGreaterThan(0)
-    expect(runtimeClaim.exp - Date.now()).toBeLessThanOrEqual(300_000)
-
+    expect(runtimeClaim.exp - Date.now()).toBeLessThanOrEqual(300000)
     const withoutTickets = (value: typeof clientSource) => ({
       ...value,
       packageContext: { ...value.packageContext, runtimeUrls: {} },
@@ -331,8 +391,11 @@ test("assigned client rehearses the canonical installed game with native private
     const viewer = page.getByRole("dialog")
     const frame = viewer.frameLocator("iframe")
     const controls = viewer.getByTestId("game-preview-play-pause")
-    if ((await controls.getAttribute("aria-label")) === "Pause")
+
+    if ((await controls.getAttribute("aria-label")) === "Pause") {
       await controls.click()
+    }
+
     await expect(controls).toHaveAttribute("aria-label", "Resume")
     const timeline = viewer.getByRole("slider", {
       name: "Chapters",
@@ -341,6 +404,7 @@ test("assigned client rehearses the canonical installed game with native private
     const seek = async (target: number | "last") => {
       await timeline.press(target === "last" ? "End" : "Home")
       await expect(timeline).toHaveAttribute("aria-busy", "false")
+
       if (target !== "last") {
         for (let i = 0; i < target; i += 1) {
           await timeline.press("ArrowRight")
@@ -357,6 +421,7 @@ test("assigned client rehearses the canonical installed game with native private
     ] as const) {
       await seek(chapter)
       await expect(native).toBeVisible()
+
       if (phase === "voting" || phase === "results") {
         await expect(frame.locator("main")).toHaveAttribute("data-phase", phase)
         await expect(frame.locator("main")).toHaveAttribute(
@@ -383,8 +448,11 @@ test("assigned client rehearses the canonical installed game with native private
       )
       .toBe(true)
     const sound = viewer.getByTestId("game-preview-sound")
-    if ((await sound.getAttribute("aria-pressed")) !== "true")
+
+    if ((await sound.getAttribute("aria-pressed")) !== "true") {
       await sound.click()
+    }
+
     await expect(sound).toHaveAttribute("aria-pressed", "true")
     await controls.click()
     await expect(controls).toHaveAttribute("aria-label", "Pause")
@@ -394,7 +462,7 @@ test("assigned client rehearses the canonical installed game with native private
     expect(expectedAudio).toBeDefined()
     const firstAudio = await observeAdvancingPreviewAudio(
       page,
-      expectedAudio.url,
+      expectedAudio!.url,
     )
     expect(
       firstAudio,
@@ -419,8 +487,10 @@ test("assigned client rehearses the canonical installed game with native private
       const response = await fetch(url, { credentials: "same-origin" })
       const bytes = await response.arrayBuffer()
       const audio = new AudioContext()
+
       try {
         const buffer = await audio.decodeAudioData(bytes.slice(0))
+
         return {
           status: response.status,
           duration: buffer.duration,
@@ -430,7 +500,7 @@ test("assigned client rehearses the canonical installed game with native private
       } finally {
         await audio.close()
       }
-    }, audioAsset.url)
+    }, audioAsset!.url)
     expect(decoded.status).toBe(200)
     expect(decoded.duration).toBeGreaterThan(0.5)
     expect(decoded.channels).toBeGreaterThan(0)
@@ -441,7 +511,9 @@ test("assigned client rehearses the canonical installed game with native private
       .poll(() =>
         page.evaluate(() =>
           (
-            window as unknown as { __qaPreviewAudio: HTMLMediaElement[] }
+            window as unknown as {
+              __qaPreviewAudio: HTMLMediaElement[]
+            }
           ).__qaPreviewAudio.every((audio) => audio.paused),
         ),
       )
@@ -454,12 +526,12 @@ test("assigned client rehearses the canonical installed game with native private
         await request.get(`/api/extensions/quizzes/${quizId}`, { headers })
       ).json(),
     ).toEqual(originalSidecar)
-    let launchedRoom: { gameId: string; inviteCode: string } | undefined
+    let launchedRoom = undefined as LaunchedRoom | undefined
     await page.route(
       `**/api/client-access/games/${quizId}/launch`,
       async (route) => {
         const response = await route.fetch()
-        launchedRoom = await response.json()
+        launchedRoom = (await response.json()) as LaunchedRoom
         await route.fulfill({ response })
       },
       { times: 1 },
@@ -472,22 +544,28 @@ test("assigned client rehearses the canonical installed game with native private
     expect((await launched).status()).toBe(201)
     const roomPin = launchedRoom?.inviteCode ?? ""
     expect(roomPin).toMatch(/^\d{6}$/u)
-    await page.getByTestId("platform-opening-start").click({ timeout: 60_000 })
+    await page.getByTestId("platform-opening-start").click({ timeout: 60000 })
     await page.getByTestId("platform-opening-skip").click()
     await page
       .getByRole("button", { name: "Game settings", exact: true })
       .click()
     const settings = page.getByRole("dialog")
     const allAnswered = settings.getByTestId("settings-end-on-all-answered")
-    if ((await allAnswered.getAttribute("aria-checked")) === "true")
+
+    if ((await allAnswered.getAttribute("aria-checked")) === "true") {
       await allAnswered.click()
+    }
+
     await expect(allAnswered).toHaveAttribute("aria-checked", "false")
     const advance = settings.getByRole("switch", {
       name: "Auto-advance",
       exact: true,
     })
-    if ((await advance.getAttribute("aria-checked")) === "true")
+
+    if ((await advance.getAttribute("aria-checked")) === "true") {
       await advance.click()
+    }
+
     await expect(advance).toHaveAttribute("aria-checked", "false")
     await settings.getByRole("button", { name: "Save", exact: true }).click()
     await expect(settings).toBeHidden()
@@ -501,14 +579,17 @@ test("assigned client rehearses the canonical installed game with native private
     await expect(hostLobby.getByTestId("tadazz-lobby-pin")).toHaveText(roomPin)
     await expect(page.getByTestId("package-runtime-frame")).toHaveCount(0)
     const guestJoin = page.getByTestId("host-guest-join-toggle")
-    if ((await guestJoin.getAttribute("aria-checked")) !== "true")
+
+    if ((await guestJoin.getAttribute("aria-checked")) !== "true") {
       await guestJoin.click()
+    }
+
     await expect(guestJoin).toHaveAttribute("aria-checked", "true")
     const popup = page.waitForEvent("popup")
     await page.getByTestId("host-open-display-btn").click()
     const display = await popup
     const displayStates = await observeStates(display)
-    await display.waitForLoadState("domcontentloaded", { timeout: 60_000 })
+    await display.waitForLoadState("domcontentloaded", { timeout: 60000 })
     display.on("pageerror", (error) => errors.push(error.message))
     await display.setViewportSize({ width: 1280, height: 720 })
     await expect(display.getByTestId("audience-display")).toHaveAttribute(
@@ -530,11 +611,20 @@ test("assigned client rehearses the canonical installed game with native private
       viewport: { width: 390, height: 844 },
     })
     let capturingEmbargo = true
-    const prematureVerdicts: { kind: string }[] = []
+    const prematureVerdicts: Array<{
+      kind: string
+    }> = []
     await participantContext.exposeBinding(
       "__qaObservedVerdict",
-      (_source, value: { kind: string }) => {
-        if (capturingEmbargo) prematureVerdicts.push(value)
+      (
+        _source,
+        value: {
+          kind: string
+        },
+      ) => {
+        if (capturingEmbargo) {
+          prematureVerdicts.push(value)
+        }
       },
     )
     await participantContext.addInitScript(() => {
@@ -552,12 +642,20 @@ test("assigned client rehearses the canonical installed game with native private
           painted = true
           void observed.__qaObservedVerdict({ kind: "native-verdict-painted" })
         }
+
         requestAnimationFrame(observePaint)
       }
       requestAnimationFrame(observePaint)
       window.addEventListener("message", (event) => {
         const message = event.data as
-          { type?: string; snapshot?: { personalResult?: unknown } } | undefined
+          | {
+              type?: string
+              snapshot?: {
+                personalResult?: unknown
+              }
+            }
+          | undefined
+
         if (
           (message?.type === "BOOTSTRAP" ||
             message?.type === "STATE_SNAPSHOT") &&
@@ -567,12 +665,20 @@ test("assigned client rehearses the canonical installed game with native private
         }
       })
       window.addEventListener("tadazz:sfx", (event) => {
-        const detail = (event as CustomEvent<{ name?: string }>).detail
-        if (detail?.name === "personal-correct")
+        const { detail } = event as CustomEvent<
+          | {
+              name?: string
+            }
+          | undefined
+        >
+
+        if (detail?.name === "personal-correct") {
           void observed.__qaObservedVerdict({ kind: "personal-correct-cue" })
+        }
       })
     })
-    let pausedResultMs: number | undefined
+    let pausedResultMs: number | undefined = undefined
+
     try {
       const player = await participantContext.newPage()
       const playerStates = await observeStates(player)
@@ -588,7 +694,7 @@ test("assigned client rehearses the canonical installed game with native private
       await expect(page.getByTestId("tadazz-show")).toHaveAttribute(
         "data-voting-open",
         "true",
-        { timeout: 40_000 },
+        { timeout: 40000 },
       )
       // The original live question must admit the installed renderer on every
       // role; a native fallback cannot satisfy this package acceptance test.
@@ -636,7 +742,10 @@ test("assigned client rehearses the canonical installed game with native private
           }
         ).__socket
         const pauseAtResponses = (state: { phase: string }) => {
-          if (state.phase !== "responses") return
+          if (state.phase !== "responses") {
+            return
+          }
+
           socket.off(eventName, pauseAtResponses)
           document
             .querySelector<HTMLButtonElement>(
@@ -655,10 +764,12 @@ test("assigned client rehearses the canonical installed game with native private
         const result = states.at(-1)
         expect(result?.phase).toBe("responses")
         expect(result?.extras.resultPlayback?.elapsedMs).toBeLessThan(3000)
-        if (pausedResultMs === undefined)
+
+        if (pausedResultMs === undefined) {
           pausedResultMs = result?.extras.resultPlayback?.elapsedMs
-        else
+        } else {
           expect(result?.extras.resultPlayback?.elapsedMs).toBe(pausedResultMs)
+        }
       }
       await expect(
         display.frameLocator("iframe").locator("[data-correct=true]"),
@@ -668,7 +779,6 @@ test("assigned client rehearses the canonical installed game with native private
         "data-game-paused",
         "true",
       )
-
       await expect(
         display.frameLocator("iframe").locator("main"),
       ).toHaveAttribute("data-phase", "results")
@@ -691,7 +801,6 @@ test("assigned client rehearses the canonical installed game with native private
       )
       expect(prematureVerdicts).toEqual([])
       capturingEmbargo = false
-
       await page.getByTestId("host-pause-resume-btn").click()
       await expect(
         display.frameLocator("iframe").locator("[data-correct=true]"),
@@ -713,6 +822,7 @@ test("assigned client rehearses the canonical installed game with native private
       await participantContext.close()
       await display.close()
     }
+
     await page.getByTestId("host-exit-btn").click()
     await page
       .getByRole("alertdialog")
@@ -731,9 +841,9 @@ test("assigned client rehearses the canonical installed game with native private
         )
       ).status(),
     ).toBe(401)
-    const deniedMedia = await context.request.get(audioAsset.url)
+    const deniedMedia = await context.request.get(audioAsset!.url)
     expect([401, 403, 404]).toContain(deniedMedia.status())
-    const replayedMedia = await context.request.get(audioAsset.url, {
+    const replayedMedia = await context.request.get(audioAsset!.url, {
       headers: {
         cookie: `tdz_theme_preview=pkg.${scopedRuntime.searchParams.get("ticket")}`,
       },

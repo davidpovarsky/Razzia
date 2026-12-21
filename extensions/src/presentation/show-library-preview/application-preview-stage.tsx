@@ -187,6 +187,11 @@ function NativeApplicationPreviewStage({
     frame.appearance && hasThemeSequence(frame.show.cards)
       ? frame.appearance
       : undefined
+  // The wire decoder creates a fresh scope map on clock updates. Only the
+  // active card binding is relevant to the resolved theme and stage lifecycle.
+  const cardScopeId = card
+    ? (frame.scopeIds?.[card.key] ?? card.key)
+    : undefined
   const theme = useMemo(
     () =>
       resolveShowTheme({
@@ -196,7 +201,7 @@ function NativeApplicationPreviewStage({
           : mixedAppearance
             ? applicationCardThemeScope(
                 mixedAppearance,
-                card ? (frame.scopeIds?.[card.key] ?? card.key) : undefined,
+                cardScopeId,
                 card?.themeOverrides,
               )
             : card?.themeOverrides,
@@ -207,7 +212,7 @@ function NativeApplicationPreviewStage({
     [
       activeSelection,
       mixedAppearance,
-      frame.scopeIds,
+      cardScopeId,
       card,
       frame.role,
       frame.stagePhase,
@@ -715,7 +720,8 @@ function NativeApplicationPreviewStage({
     theme,
     original,
     originalFamily,
-    questionPosition,
+    questionPosition?.number,
+    questionPosition?.total,
     scenePlan,
   ])
   useLayoutEffect(() => {
@@ -933,6 +939,7 @@ function NativeApplicationPreviewStage({
                     <TadazzV4StageAdapter
                       key={stageIdentity}
                       ref={stage}
+                      direction={frame.locale === "he" ? "rtl" : "ltr"}
                       themeSlot={slot}
                       labels={labels.labels}
                       v4Labels={

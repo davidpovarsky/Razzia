@@ -1,3 +1,9 @@
+import type { Socket as ClientSocket } from "socket.io-client"
+import type {
+  ClientToServerEvents,
+  ExtensionCommandAck,
+  ServerToClientEvents,
+} from "@razzia/common/types/game/socket"
 import assert from "node:assert/strict"
 import fs from "node:fs"
 import path from "node:path"
@@ -5,15 +11,144 @@ import { createHash, randomUUID } from "node:crypto"
 import { execFileSync } from "node:child_process"
 import { chromium, expect as baseExpect } from "@playwright/test"
 import { EVENTS } from "@razzia/common/constants"
-import { STATUS } from "@razzia/common/types/game/status"
+import { STATUS, type StatusDataMap } from "@razzia/common/types/game/status"
 import {
   computeCanonicalBaseDigest,
   createDefaultQuizExtrasV2,
   lobbyPresentationSchema,
+  type ExtensionCommand,
+  type ExtensionStateEnvelope,
+  type ActiveSceneData,
+  type PlatformOpeningSnapshot,
+  type SceneConfig,
 } from "../../../extensions/src/core"
 import { createGame } from "../../../packages/e2e/utils/manager"
 import { joinGame } from "../../../packages/e2e/utils/player"
 import { t } from "../../../packages/e2e/utils/i18n"
+
+type ObservedEvent =
+  | typeof EVENTS.EXTENSIONS.STATE
+  | typeof EVENTS.GAME.STATUS
+  | typeof EVENTS.GAME.UPDATE_QUESTION
+  | typeof EVENTS.MANAGER.STATUS_UPDATE
+  | typeof EVENTS.GAME.PLAYER_ANSWER
+  | typeof EVENTS.MANAGER.SUCCESS_RECONNECT
+  | typeof EVENTS.PLAYER.SUCCESS_RECONNECT
+
+// The wire observer records only the existing whitelist. Extension envelopes
+// use the native schema type rather than the legacy socket map's open payload.
+type ObservedData<Event extends ObservedEvent> =
+  Event extends typeof EVENTS.EXTENSIONS.STATE
+    ? FixtureEnvelope
+    : Parameters<ServerToClientEvents[Event]>[0]
+type Observation = {
+  [Event in ObservedEvent]: {
+    event: Event
+    data: ObservedData<Event>
+    at: number
+  }
+}[ObservedEvent]
+type ObservedPacket = {
+  [Event in ObservedEvent]: [event: Event, data: ObservedData<Event>]
+}[ObservedEvent]
+interface ResultObservation {
+  event: typeof EVENTS.GAME.STATUS
+  data: {
+    name: typeof STATUS.SHOW_RESULT
+    data: StatusDataMap[typeof STATUS.SHOW_RESULT]
+  }
+  at: number
+}
+// Polling must retain the original missing-data guards while a snapshot arrives.
+interface PendingObservation<Event extends ObservedEvent> {
+  data?: Partial<ObservedData<Event>>
+}
+type NativeSocket = ClientSocket<ServerToClientEvents, ClientToServerEvents>
+
+// The existing fixture intercepts Socket.IO 4.8.4's mutable emission boundary.
+// Payloads crossing this deliberately generic boundary are narrowed per event.
+interface InspectableSocket {
+  connected: NativeSocket["connected"]
+  connect(): InspectableSocket
+  disconnect(): InspectableSocket
+  emit: (
+    this: InspectableSocket,
+    event: string,
+    ...args: unknown[]
+  ) => InspectableSocket
+  sendBuffer: Array<
+    Omit<NativeSocket["sendBuffer"][number], "data"> & { data?: unknown[] }
+  >
+  flags: {
+    compress?: boolean
+    volatile?: boolean
+    timeout?: number
+    fromQueue?: boolean
+  }
+}
+
+interface FixtureEnvelope extends Omit<ExtensionStateEnvelope, "extras"> {
+  extras: {
+    currentScene?:
+      | (SceneConfig & {
+          preset?: Extract<SceneConfig, { kind: "animation" }>["preset"]
+        })
+      | null
+    presentationLaunch: PlatformOpeningSnapshot
+    activeTimelineStep: { stepIndex: number }
+    activeSceneData?: ActiveSceneData
+  }
+}
+type PendingEnvelope = Partial<Omit<FixtureEnvelope, "extras">> & {
+  extras?: Omit<FixtureEnvelope["extras"], "activeSceneData"> & {
+    activeSceneData?: Omit<ActiveSceneData, "leaderboard"> & {
+      leaderboard?: Partial<NonNullable<ActiveSceneData["leaderboard"]>>
+    }
+  }
+}
+interface CommandObservation {
+  command: ExtensionCommand
+  at: number
+  ackId?: string
+  ack?: ExtensionCommandAck
+  ackAt?: number
+}
+interface HostKeyTrace {
+  key: string
+  now: number
+  stamp: number
+  target?: string
+  testId?: string
+  active?: string
+  modal: boolean
+}
+interface JumpAdmission {
+  elapsedMs: number
+  primary?: boolean
+  previous?: boolean
+  jump?: boolean
+}
+interface HostDetails {
+  __socket: InspectableSocket
+  __qaHostKeys: HostKeyTrace[]
+  __qaRestoreJumpEmit?: () => void
+  __qaHeldJumpAck?: () => void
+  __qaJumpSentAt: number
+  __qaJumpAdmission: JumpAdmission
+}
+
+// This browser-realm boundary includes fixture-owned fields beyond the unrelated
+// tds-browser Window socket observer. The transport and wire payloads remain typed.
+type HostWindow = Window & HostDetails
+
+function requireObserved<Value>(
+  value: Value | null | undefined,
+  message: string,
+): Value {
+  assert(value !== null && value !== undefined, message)
+
+  return value
+}
 
 const baseURL = "http://127.0.0.1:33761"
 // The unaccelerated native start sequence exceeds Playwright's default 5 s matcher budget.
@@ -41,17 +176,12 @@ for (const page of [host, player, display]) {
 }
 const errors: string[] = []
 const checks: Array<{ name: string; passed: boolean; detail?: unknown }> = []
-const observations: Record<
-  string,
-  Array<{ event: string; data: any; at: number }>
-> = { host: [], player: [], display: [] }
-const commands: Array<{
-  command: any
-  at: number
-  ackId?: string
-  ack?: any
-  ackAt?: number
-}> = []
+const observations: Record<string, Observation[]> = {
+  host: [],
+  player: [],
+  display: [],
+}
+const commands: CommandObservation[] = []
 const connectionCounts = { host: 0, player: 0, display: 0 }
 for (const [role, page] of [
   ["host", host],
@@ -67,7 +197,10 @@ for (const [role, page] of [
       connections.set(sid, new Map())
     }
 
-    return connections.get(sid)!
+    return requireObserved(
+      connections.get(sid),
+      "Expected registered polling connection",
+    )
   }
   const receive = (
     text: string,
@@ -83,7 +216,7 @@ for (const [role, page] of [
       const row = pending.get(text.slice(2, start))
 
       if (row) {
-        row.ack = JSON.parse(text.slice(start))[0]
+        ;[row.ack] = JSON.parse(text.slice(start)) as [ExtensionCommandAck]
         row.ackAt = Date.now()
       }
 
@@ -94,7 +227,7 @@ for (const [role, page] of [
       return
     }
 
-    const [event, data] = JSON.parse(text.slice(start))
+    const [event, data] = JSON.parse(text.slice(start)) as ObservedPacket
 
     if (
       [
@@ -107,7 +240,7 @@ for (const [role, page] of [
         EVENTS.PLAYER.SUCCESS_RECONNECT,
       ].includes(event)
     ) {
-      observations[role].push({ event, data, at: Date.now() })
+      observations[role].push({ event, data, at: Date.now() } as Observation)
     }
   }
   const send = (
@@ -124,7 +257,10 @@ for (const [role, page] of [
       return
     }
 
-    const [event, data] = JSON.parse(text.slice(start))
+    const [event, data] = JSON.parse(text.slice(start)) as [
+      string,
+      ExtensionCommand,
+    ]
 
     if (event !== EVENTS.EXTENSIONS.COMMAND) {
       return
@@ -173,7 +309,8 @@ for (const [role, page] of [
           receive(packet, pendingFor(response.url()))
         }
       })
-      .catch(() => undefined) // An intentionally disconnected long poll may not have a response body.
+      // An intentionally disconnected long poll may not have a response body.
+      .catch(() => undefined)
   })
   page.on("websocket", (socket) => {
     if (new URL(socket.url()).pathname.replace(/\/$/u, "") !== "/ws") {
@@ -190,8 +327,9 @@ for (const [role, page] of [
     })
   })
 }
-const latest = (role: string, event: string) =>
-  observations[role].filter((row) => row.event === event).at(-1)
+const latest = <Event extends ObservedEvent>(role: string, event: Event) =>
+  observations[role].filter((row) => row.event === event).at(-1) as
+    Extract<Observation, { event: Event }> | undefined
 const state = () => latest("host", EVENTS.EXTENSIONS.STATE)?.data
 const playerResult = () =>
   observations.player
@@ -200,7 +338,7 @@ const playerResult = () =>
         row.event === EVENTS.GAME.STATUS &&
         row.data.name === STATUS.SHOW_RESULT,
     )
-    .at(-1)
+    .at(-1) as ResultObservation | undefined
 const pass = (name: string, detail?: unknown) => {
   checks.push({ name, passed: true, detail })
   console.log("PASS", name)
@@ -291,7 +429,7 @@ try {
     data: { password: "e2e-password" },
   })
   assert.equal(auth.status(), 200)
-  const { token } = await auth.json()
+  const { token } = (await auth.json()) as { token: string }
   const save = await host.request.post("/api/extensions/quizzes", {
     headers: { Authorization: `Bearer ${token}` },
     data: { quizz, extras },
@@ -341,16 +479,26 @@ try {
   await host.locator('[data-presentation-action="next"]').click()
   await expect.poll(() => commands.length).toBe(emptyStartCount + 1)
   await expect.poll(() => commands.at(-1)?.ack?.success).toBe(false)
-  assert.equal(state().phase, "lobby")
-  assert.equal(state().extras.presentationLaunch.stage, "lobby")
+  assert.equal(
+    requireObserved(state(), "Expected authoritative room state").phase,
+    "lobby",
+  )
+  assert.equal(
+    requireObserved(state(), "Expected authoritative room state").extras
+      .presentationLaunch.stage,
+    "lobby",
+  )
   await expect(host.getByTestId("host-command-feedback")).toBeVisible()
   pass(
     "empty native lobby rejects Start through its ACK without beginning the timeline",
   )
   const originalUrl = host.url()
-  gameId = /manager\/([^/?#]+)/u.exec(originalUrl)![1]
+  ;[, gameId] = requireObserved(
+    /manager\/([^/?#]+)/u.exec(originalUrl),
+    "Expected created manager room URL",
+  )
   await host.evaluate(() => {
-    const win = window as any
+    const win = window as unknown as HostWindow
     win.__qaHostKeys = []
     window.addEventListener(
       "keydown",
@@ -363,7 +511,8 @@ try {
           return
         }
 
-        const target = event.target as HTMLElement | null
+        const target = event.target as
+          (Element & { dataset?: DOMStringMap }) | null
         win.__qaHostKeys.push({
           key: event.key,
           now: Date.now(),
@@ -423,7 +572,10 @@ try {
   await expect.poll(() => commands.length).toBe(lobbyStartAt + 1)
   await expect.poll(() => commands.at(-1)?.ack?.success).toBe(true)
   await expect
-    .poll(() => state()?.extras?.currentScene?.preset)
+    .poll(
+      () =>
+        (state() as PendingEnvelope | undefined)?.extras?.currentScene?.preset,
+    )
     .toBe("round-one")
   pass(
     "enhanced lobby pointer Start uses canonical NEXT_SCREEN and reaches the authored first round",
@@ -478,10 +630,14 @@ try {
   await double("Enter")
   await expect(shell).toHaveAttribute("data-show-scene", "results")
   await expect(player.getByText("Nice!", { exact: true })).toBeVisible()
-  const firstResult = playerResult()!
-  const firstEnd = commands
-    .filter((row) => row.command.action === "END_ANSWER_TIMER")
-    .at(-1)!
+  const firstResult = requireObserved(
+    playerResult(),
+    "Expected first player result",
+  )
+  const firstEnd = requireObserved(
+    commands.filter((row) => row.command.action === "END_ANSWER_TIMER").at(-1),
+    "Expected End Timer command",
+  )
   await expect.poll(() => firstEnd.ack?.success).toBe(true)
   assert(firstResult.data.data.points > 0)
   assert.equal(firstResult.data.data.myPoints, firstResult.data.data.points)
@@ -512,13 +668,19 @@ try {
   await host.getByTestId("host-previous-screen-btn").click()
   await expect(host.getByRole("alertdialog")).toBeVisible()
   await expect(display.getByRole("alertdialog")).toHaveCount(0)
-  const previousEpoch = state().epoch
+  const previousEpoch = requireObserved(
+    state(),
+    "Expected authoritative room state",
+  ).epoch
   await host.getByTestId("confirm-reopen-question-btn").click()
   await expect.poll(() => state()?.epoch).toBeGreaterThan(previousEpoch)
   await expect(
     player.getByRole("button", { name: "1 One", exact: true }),
   ).toBeEnabled()
-  const reopenedEpoch = state().epoch
+  const reopenedEpoch = requireObserved(
+    state(),
+    "Expected authoritative room state",
+  ).epoch
   pass(
     "Previous requires the actual private confirmation and reopens the question under a fresh epoch",
     { previousEpoch, reopenedEpoch },
@@ -531,7 +693,11 @@ try {
   await expect
     .poll(
       () =>
-        latest("player", EVENTS.PLAYER.SUCCESS_RECONNECT)?.data?.player?.points,
+        (
+          latest("player", EVENTS.PLAYER.SUCCESS_RECONNECT) as
+            | PendingObservation<typeof EVENTS.PLAYER.SUCCESS_RECONNECT>
+            | undefined
+        )?.data?.player?.points,
     )
     .toBe(0)
   pass(
@@ -540,7 +706,9 @@ try {
 
   const countBeforeDisconnect = commands.length
   const generationBefore = connectionCounts.host
-  await host.evaluate(() => (window as any).__socket.disconnect())
+  await host.evaluate(() =>
+    (window as unknown as HostWindow).__socket.disconnect(),
+  )
   await expect(host.getByTestId("host-end-timer-btn")).toBeDisabled()
   await expect(host.getByTestId("host-command-feedback")).toContainText(
     "Disconnected",
@@ -549,16 +717,26 @@ try {
   await double("Enter")
   assert.equal(commands.length, countBeforeDisconnect)
   assert.equal(
-    await host.evaluate(() => (window as any).__socket.sendBuffer.length),
+    await host.evaluate(
+      () => (window as unknown as HostWindow).__socket.sendBuffer.length,
+    ),
     0,
   )
-  await host.evaluate(() => (window as any).__socket.connect())
+  await host.evaluate(() =>
+    (window as unknown as HostWindow).__socket.connect(),
+  )
   await expect
     .poll(() => connectionCounts.host)
     .toBeGreaterThan(generationBefore)
   await expect(host.getByTestId("host-end-timer-btn")).toBeEnabled()
-  assert.equal(state().gameId, gameId)
-  assert.equal(state().epoch, reopenedEpoch)
+  assert.equal(
+    requireObserved(state(), "Expected authoritative room state").gameId,
+    gameId,
+  )
+  assert.equal(
+    requireObserved(state(), "Expected authoritative room state").epoch,
+    reopenedEpoch,
+  )
   assert.equal(commands.length, countBeforeDisconnect)
   assert.equal(host.url(), originalUrl)
   pass(
@@ -572,7 +750,10 @@ try {
   await host.getByTestId("host-end-timer-btn").click()
   await expect(shell).toHaveAttribute("data-show-scene", "results")
   await expect(player.getByText("Nice!", { exact: true })).toBeVisible()
-  const replayResult = playerResult()!.data.data
+  const replayResult = requireObserved(
+    playerResult(),
+    "Expected observed player result",
+  ).data.data
   assert(replayResult.points > 0)
   assert.equal(replayResult.myPoints, replayResult.points)
   pass(
@@ -582,65 +763,88 @@ try {
 
   await next()
   await expect
-    .poll(() => state()?.extras?.currentScene?.preset)
+    .poll(
+      () =>
+        (state() as PendingEnvelope | undefined)?.extras?.currentScene?.preset,
+    )
     .toBe("round-two")
-  const roundTwoEpoch = state().epoch
+  const roundTwoEpoch = requireObserved(
+    state(),
+    "Expected authoritative room state",
+  ).epoch
   earlierInputTrace.push(
-    ...(await host.evaluate(() => (window as any).__qaHostKeys ?? [])),
+    ...(await host.evaluate(
+      () =>
+        (window as unknown as Window & Partial<HostDetails>).__qaHostKeys ?? [],
+    )),
   )
   await host.reload()
   await expect
-    .poll(() => state()?.extras?.currentScene?.preset)
+    .poll(
+      () =>
+        (state() as PendingEnvelope | undefined)?.extras?.currentScene?.preset,
+    )
     .toBe("round-two")
   await expect(host.getByTestId("manager-control-toolbar")).toBeVisible()
   await expect
-    .poll(() => latest("host", EVENTS.MANAGER.SUCCESS_RECONNECT)?.data?.gameId)
+    .poll(
+      () =>
+        (
+          latest("host", EVENTS.MANAGER.SUCCESS_RECONNECT) as
+            | PendingObservation<typeof EVENTS.MANAGER.SUCCESS_RECONNECT>
+            | undefined
+        )?.data?.gameId,
+    )
     .toBe(gameId)
-  assert.equal(state().epoch, roundTwoEpoch)
+  assert.equal(
+    requireObserved(state(), "Expected authoritative room state").epoch,
+    roundTwoEpoch,
+  )
   await host.screenshot({ path: path.join(out, "round-two-reconnected.png") })
   pass(
     "manager page reload rejoins the authored second-round scene without starting over or advancing it",
   )
 
   const beforeJump = commands.length
-  const beforeJumpEpoch = state().epoch
+  const beforeJumpEpoch = requireObserved(
+    state(),
+    "Expected authoritative room state",
+  ).epoch
   const beforeJumpObservations = observations.host.length
   await host.evaluate(() => {
-    const win = window as any
+    const win = window as unknown as HostWindow
     const socket = win.__socket
     const original = socket.emit
     win.__qaRestoreJumpEmit = () => {
       socket.emit = original
     }
-    socket.emit = function (event: string, ...args: any[]) {
+    socket.emit = function interceptJumpEmit(
+      this: InspectableSocket,
+      event: string,
+      ...args: unknown[]
+    ) {
       if (
-        args[0]?.action === "JUMP_TIMELINE" &&
+        (args[0] as ExtensionCommand | undefined)?.action === "JUMP_TIMELINE" &&
         typeof args.at(-1) === "function"
       ) {
-        const callback = args.at(-1)
+        const callback = args.at(-1) as (ack: ExtensionCommandAck) => void
         win.__qaJumpSentAt = Date.now()
         setTimeout(() => {
           win.__qaJumpAdmission = {
             elapsedMs: Date.now() - win.__qaJumpSentAt,
-            primary: (
-              document.querySelector(
-                '[data-presentation-action="next"]',
-              ) as HTMLButtonElement | null
+            primary: document.querySelector<HTMLButtonElement>(
+              '[data-presentation-action="next"]',
             )?.disabled,
-            previous: (
-              document.querySelector(
-                '[data-testid="host-previous-screen-btn"]',
-              ) as HTMLButtonElement | null
+            previous: document.querySelector<HTMLButtonElement>(
+              '[data-testid="host-previous-screen-btn"]',
             )?.disabled,
-            jump: (
-              document.querySelector(
-                '[data-testid="host-jump-to-slide"]',
-              ) as HTMLButtonElement | null
+            jump: document.querySelector<HTMLButtonElement>(
+              '[data-testid="host-jump-to-slide"]',
             )?.disabled,
           }
         }, 0)
         args[args.length - 1] = (ack: unknown) => {
-          win.__qaHeldJumpAck = () => callback(ack)
+          win.__qaHeldJumpAck = () => callback(ack as ExtensionCommandAck)
         }
       }
 
@@ -653,12 +857,22 @@ try {
   await expect.poll(() => commands.length).toBe(beforeJump + 1)
   await expect.poll(() => commands.at(-1)?.ack?.success).toBe(true)
   await host.waitForFunction(
-    () => typeof (window as any).__qaHeldJumpAck === "function",
+    () =>
+      typeof (window as unknown as HostWindow).__qaHeldJumpAck === "function",
   )
   assert.equal(commands.at(-1)?.command.action, "JUMP_TIMELINE")
-  assert.equal(state().extras.activeTimelineStep.stepIndex, 3)
-  assert.equal(state().epoch, beforeJumpEpoch + 1)
-  const admission = await host.evaluate(() => (window as any).__qaJumpAdmission)
+  assert.equal(
+    requireObserved(state(), "Expected authoritative room state").extras
+      .activeTimelineStep.stepIndex,
+    3,
+  )
+  assert.equal(
+    requireObserved(state(), "Expected authoritative room state").epoch,
+    beforeJumpEpoch + 1,
+  )
+  const admission = await host.evaluate(
+    () => (window as unknown as HostWindow).__qaJumpAdmission,
+  )
   assert(
     admission.elapsedMs < 3000,
     "Admission snapshot must precede the real ACK timeout",
@@ -672,21 +886,15 @@ try {
     { primary: true, previous: true, jump: true },
   )
   const locked = await host.evaluate(() => ({
-    elapsedMs: Date.now() - (window as any).__qaJumpSentAt,
-    primary: (
-      document.querySelector(
-        '[data-presentation-action="next"]',
-      ) as HTMLButtonElement | null
+    elapsedMs: Date.now() - (window as unknown as HostWindow).__qaJumpSentAt,
+    primary: document.querySelector<HTMLButtonElement>(
+      '[data-presentation-action="next"]',
     )?.disabled,
-    previous: (
-      document.querySelector(
-        '[data-testid="host-previous-screen-btn"]',
-      ) as HTMLButtonElement | null
+    previous: document.querySelector<HTMLButtonElement>(
+      '[data-testid="host-previous-screen-btn"]',
     )?.disabled,
-    jump: (
-      document.querySelector(
-        '[data-testid="host-jump-to-slide"]',
-      ) as HTMLButtonElement | null
+    jump: document.querySelector<HTMLButtonElement>(
+      '[data-testid="host-jump-to-slide"]',
     )?.disabled,
     feedback:
       document.querySelector('[data-testid="host-command-feedback"]')
@@ -716,19 +924,24 @@ try {
               row.event === EVENTS.EXTENSIONS.STATE &&
               row.data.epoch > beforeJumpEpoch,
           )
-          .map((row) => row.data.epoch),
+          .map((row) => (row.data as FixtureEnvelope).epoch),
       ),
     ],
     [beforeJumpEpoch + 1],
   )
   await host.evaluate(() => {
-    const win = window as any
+    const win = window as unknown as HostWindow
     {
       if (!win.__qaHeldJumpAck) {
         throw new Error("Expected the real JUMP ACK to be held")
       }
 
       win.__qaHeldJumpAck()
+
+      if (!win.__qaRestoreJumpEmit) {
+        throw new Error("Expected original socket emitter restoration")
+      }
+
       win.__qaRestoreJumpEmit()
       delete win.__qaHeldJumpAck
       delete win.__qaRestoreJumpEmit
@@ -738,9 +951,9 @@ try {
   if (timedOut) {
     await host.evaluate(
       () =>
-        new Promise<void>((resolve) =>
-          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-        ),
+        new Promise<void>((resolve) => {
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+        }),
     )
     await expect(host.getByTestId("host-command-feedback")).toContainText(
       "No acknowledgement",
@@ -758,7 +971,8 @@ try {
       locked,
       timedOut,
       fromEpoch: beforeJumpEpoch,
-      targetEpoch: state().epoch,
+      targetEpoch: requireObserved(state(), "Expected authoritative room state")
+        .epoch,
       keyboardPendingGate: "separate12-group actual component fault receipt",
     },
   )
@@ -769,15 +983,23 @@ try {
   await host.getByTestId("host-end-timer-btn").click()
   await expect(shell).toHaveAttribute("data-show-scene", "results")
   await expect(player.getByText("Nice!", { exact: true })).toBeVisible()
-  const secondResult = playerResult()!.data.data
+  const secondResult = requireObserved(
+    playerResult(),
+    "Expected observed player result",
+  ).data.data
   assert.equal(secondResult.myPoints, replayResult.points + secondResult.points)
   await next()
   await expect
-    .poll(() => state()?.extras?.currentScene?.kind)
+    .poll(
+      () =>
+        (state() as PendingEnvelope | undefined)?.extras?.currentScene?.kind,
+    )
     .toBe("leaderboard")
   await expect
     .poll(
-      () => state()?.extras?.activeSceneData?.leaderboard?.entries?.[0]?.points,
+      () =>
+        (state() as PendingEnvelope | undefined)?.extras?.activeSceneData
+          ?.leaderboard?.entries?.[0]?.points,
     )
     .toBe(secondResult.myPoints)
   await host.screenshot({ path: path.join(out, "two-round-final.png") })
@@ -838,7 +1060,11 @@ try {
   const inputTrace = [
     ...earlierInputTrace,
     ...(await host
-      .evaluate(() => (window as any).__qaHostKeys ?? [])
+      .evaluate(
+        () =>
+          (window as unknown as Window & Partial<HostDetails>).__qaHostKeys ??
+          [],
+      )
       .catch(() => [])),
   ]
   const receipt = {

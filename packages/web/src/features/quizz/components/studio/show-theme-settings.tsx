@@ -2,13 +2,17 @@ import { lazy, Suspense, useState } from "react"
 import { ChevronDown, Palette, SlidersHorizontal, Volume2 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import {
+  ANSWER_ENTRANCE_PRESETS,
+  ANSWER_ENTRANCE_LIBRARY,
+  answerEntrancePresetSchema,
   SHOW_THEME_AUDIO_EVENTS,
   SHOW_THEME_SLOTS,
   createDefaultShowTheme,
   isLegacyShowRollback,
   resetThemeScope,
   resolveShowTheme,
-  preserveCompatibleThemeAudio,
+  planGameThemeChange,
+  isQuizExtrasV2,
   showThemeText,
   type ShowThemeSelection,
   type ThemeOverrides,
@@ -60,7 +64,13 @@ const ThemePackageImporter = lazy(() =>
 
 export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
   const { t, i18n } = useTranslation()
-  const { defaults, timeline, updateDefaults, setActiveTab } = useStudioEditor()
+  const {
+    defaults,
+    updateDefaults,
+    setActiveTab,
+    captureStudioSnapshot,
+    editStudioContent,
+  } = useStudioEditor()
   const registry = useInstalledThemeCatalog()
   const available = useAvailableShowThemes()
   const catalog = useThemeCatalogStatus()
@@ -96,44 +106,39 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
     next: ShowThemeSelection,
     composition?: ApplicationCompositionPin,
   ) => {
-    const history = defaults.themeHistory ?? []
-    const archived = history.filter(
-      (item) =>
-        (item.id !== selected.id || item.version !== selected.version) &&
-        (item.id !== next.id || item.version !== next.version),
-    )
+    const snapshot = captureStudioSnapshot()
 
-    if (archived.length >= 32) {
+    if (!snapshot || !isQuizExtrasV2(snapshot.extras)) {
+      return false
+    }
+
+    const plan = planGameThemeChange({
+      defaults: snapshot.extras.defaults,
+      items: snapshot.extras.timeline,
+      posterUrl: snapshot.extras.authoring?.posterUrl,
+      next,
+      registry,
+      composition,
+    })
+
+    if (!plan) {
       setArchiveFull(true)
 
       return false
     }
 
-    const nextDefinition = registry.get(next.id, next.version)
-    const nextSelection: ShowThemeSelection = nextDefinition
-      ? preserveCompatibleThemeAudio({
-          current: selected,
-          next,
-          previousDefinition: theme.definition,
-          nextDefinition,
-        })
-      : { ...next, legacyPolicy: next.legacyPolicy ?? "preserve-saved" }
+    editStudioContent((draft) => {
+      if (!isQuizExtrasV2(draft.extras)) {
+        return
+      }
 
-    updateDefaults({
-      showTheme: nextSelection,
-      showComposition: composition,
-      showCompositionScopeAliases: timeline.some((item) =>
-        [item.themeAssignment?.round, item.themeAssignment?.card].some(
-          (choice) => typeof choice === "object" && choice.composition,
-        ),
-      )
-        ? defaults.showCompositionScopeAliases
-        : undefined,
-      motionKit: undefined,
-      themeHistory: defaults.showTheme
-        ? [...archived, structuredClone(selected)]
-        : history,
+      draft.extras.defaults = { ...draft.extras.defaults, ...plan.defaults }
+      draft.extras.authoring = {
+        ...draft.extras.authoring,
+        posterUrl: plan.posterUrl,
+      }
     })
+    setArchiveFull(false)
     setPending(null)
     setVersionChoices(null)
     setActiveTab("questions")
@@ -218,7 +223,7 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
               pin={defaults.showComposition}
               onSelect={(value) => {
                 if (!value) {
-                  updateDefaults({ showComposition: undefined })
+                  choose(selected)
                 } else {
                   choose(value.selection, value.pin)
                 }
@@ -397,6 +402,53 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
           </Button>
         </div>
         {showPreview && <ShowThemePreview />}
+        <>
+          <ConfigField>
+            <ConfigField.Label
+              label={i18n.dir() === "rtl" ? "כניסת תשובות" : "Answer entrance"}
+            />
+            <StudioSelect
+              dataTestId="studio-theme-answer-entrance"
+              ariaLabel={
+                i18n.dir() === "rtl" ? "כניסת תשובות" : "Answer entrance"
+              }
+              value={selected.overrides.answerEntrance ?? "__inherit"}
+              items={[
+                { value: "__inherit", label: t("extensions:themes.default") },
+                {
+                  value: "native",
+                  label:
+                    i18n.dir() === "rtl" ? "אנימציה מקורית" : "Original motion",
+                },
+                ...ANSWER_ENTRANCE_PRESETS.map((preset) => ({
+                  value: preset,
+                  label:
+                    i18n.dir() === "rtl"
+                      ? ANSWER_ENTRANCE_LIBRARY[preset].heName
+                      : ANSWER_ENTRANCE_LIBRARY[preset].name,
+                })),
+              ]}
+              onChange={(value) => {
+                const next = { ...selected.overrides }
+
+                if (value === "__inherit") {
+                  delete next.answerEntrance
+                } else {
+                  next.answerEntrance = answerEntrancePresetSchema.parse(value)
+                }
+
+                update(next)
+              }}
+            />
+            {theme.answerEntrance && theme.answerEntrance !== "native" && (
+              <ConfigField.Description>
+                {i18n.dir() === "rtl"
+                  ? ANSWER_ENTRANCE_LIBRARY[theme.answerEntrance].heDescription
+                  : ANSWER_ENTRANCE_LIBRARY[theme.answerEntrance].description}
+              </ConfigField.Description>
+            )}
+          </ConfigField>
+        </>
         {!isLegacyShowRollback(defaults) && (
           <>
             <details className="group border-accent rounded-lg border p-3">

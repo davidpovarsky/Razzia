@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { answerEntrancePresetSchema } from "../answer-entrances"
 import { familyMixupEditableElements } from "./family-mixup-editable-elements"
 import { isCompiledOriginalThemeVersion } from "./approved-theme-versions"
 import { runtimePinSchema, sandboxDefinitionSchema } from "../packages/protocol"
@@ -84,7 +85,7 @@ const audioEvent = z.strictObject({
   variants: z.array(audioVariant).min(1).max(32),
   customMedia: z.boolean(),
 })
-const asset = z.strictObject({
+const assetSchema = z.strictObject({
   id,
   url: themeAssetUrlSchema,
   kind: z.enum(["image", "video", "lottie", "audio"]),
@@ -190,6 +191,7 @@ export const showThemeDefinitionSchema = z
         "dark-on-light-with-selected-outline",
       ]),
     }),
+    defaultAnswerEntrance: answerEntrancePresetSchema.optional(),
     editableElements: themeEditableElementsSchema.optional(),
     slots: z.record(z.enum(SHOW_THEME_SLOTS), slot),
     audioEvents: z.record(z.enum(SHOW_THEME_AUDIO_EVENTS), audioEvent),
@@ -202,7 +204,7 @@ export const showThemeDefinitionSchema = z
         }),
       )
       .refine((value) => Object.keys(value).length <= 64),
-    assets: z.array(asset).min(1).max(256),
+    assets: z.array(assetSchema).min(1).max(256),
   })
   .superRefine((theme, ctx) => {
     if (
@@ -293,6 +295,7 @@ export const showThemeDefinitionSchema = z
           "tadazz-classic-stage",
           "tadazz-original-stage",
           "razzia-native-stage",
+          "tadazz-sandbox-stage",
         ].includes(theme.rendererId) ||
         (element.placement.assetId &&
           !theme.assets.some(
@@ -303,7 +306,7 @@ export const showThemeDefinitionSchema = z
         ctx.addIssue({
           code: "custom",
           message:
-            "Editable decoration requires a cinematic renderer and declared image asset",
+            "Editable decoration requires a supported renderer and declared image asset",
           path: ["editableElements", element.id, "placement"],
         })
       }
@@ -542,8 +545,8 @@ export function showThemeText(
   )
 }
 
-/** Published composition policy may lock native opt-ins or add bounded decorative image layers.
- * Never changes the original manifest identity, registry, gameplay bindings or renderer. */
+// Published composition policy may lock native opt-ins or add bounded decorative image layers.
+// Never changes the original manifest identity, registry, gameplay bindings or renderer.
 export function defaultEditableElements(
   definition: ShowThemeDefinition,
 ): readonly ThemeEditableElement[] {
@@ -573,6 +576,7 @@ export function resolveEditableElementPolicy(
       "tadazz-classic-stage",
       "tadazz-original-stage",
       "razzia-native-stage",
+      "tadazz-sandbox-stage",
     ].includes(definition.rendererId)
   ) {
     throw new Error("theme-builder:unsupported-editable-renderer")

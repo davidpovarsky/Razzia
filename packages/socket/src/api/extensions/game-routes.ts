@@ -31,6 +31,21 @@ import type { ActivityContext } from "@razzia/socket/services/activity-instrumen
 import { recordActivity } from "@razzia/socket/services/activity-runtime"
 import { rosterImportBodyLimit } from "./roster-import-body"
 
+function joinDenialReason(
+  error: string | undefined,
+  inviteOnly: boolean | undefined,
+  fallback?: string,
+) {
+  if (
+    error === "extensions:billing.errors.participantLimit" ||
+    error === "extensions:billing.errors.practiceParticipantLimit"
+  ) {
+    return "participant_limit"
+  }
+
+  return fallback ?? (inviteOnly ? "phone_invite_only" : "locked")
+}
+
 const upsertRosterBodySchema = z.object({
   rosterPlayerId: z.string().min(1).max(64).optional(),
   displayName: z.string().min(1).max(40),
@@ -390,11 +405,14 @@ export const gameExtensionRoutes = apiFactory
       // A shared-line welcome precedes room-code entry. Never attach it to a
       // coincidental sole open game or a retired fixed-room environment flag.
 
-      const game = body.gameId
-        ? Registry.getInstance().getGameById(body.gameId)
-        : body.inviteCode
-          ? Registry.getInstance().getGameByInviteCode(body.inviteCode)
-          : null
+      let game: Game | null | undefined = null
+
+      if (body.gameId) {
+        game = Registry.getInstance().getGameById(body.gameId)
+      } else if (body.inviteCode) {
+        game = Registry.getInstance().getGameByInviteCode(body.inviteCode)
+      }
+
       const configured = phoneLineMetadata(body.dialedNumber)
       const line = {
         lineId: body.lineId ?? configured.lineId,
@@ -520,9 +538,10 @@ export const gameExtensionRoutes = apiFactory
               {
                 ok: false,
                 error: joinRes.error ?? "errors:game.locked",
-                reason: game.settings.phoneInviteOnly
-                  ? "phone_invite_only"
-                  : "locked",
+                reason: joinDenialReason(
+                  joinRes.error,
+                  game.settings.phoneInviteOnly,
+                ),
               },
               StatusCodes.FORBIDDEN,
             )
@@ -552,7 +571,14 @@ export const gameExtensionRoutes = apiFactory
 
             if (!joinRes.ok || !joinRes.rosterPlayerId) {
               return c.json(
-                { ok: false, reason: "caller_admission_denied" },
+                {
+                  ok: false,
+                  reason: joinDenialReason(
+                    joinRes.error,
+                    game.settings.phoneInviteOnly,
+                    "caller_admission_denied",
+                  ),
+                },
                 StatusCodes.FORBIDDEN,
               )
             }
@@ -587,9 +613,10 @@ export const gameExtensionRoutes = apiFactory
               {
                 ok: false,
                 error: joinRes.error ?? "errors:game.locked",
-                reason: game.settings.phoneInviteOnly
-                  ? "phone_invite_only"
-                  : "locked",
+                reason: joinDenialReason(
+                  joinRes.error,
+                  game.settings.phoneInviteOnly,
+                ),
               },
               StatusCodes.FORBIDDEN,
             )

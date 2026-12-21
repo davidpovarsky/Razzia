@@ -1,3 +1,6 @@
+import { fullShowRuntimeContentSchema } from "./runtime-frame.ts"
+import { showThemeDefinitionSchema } from "../../core/show-themes/definition.ts"
+import { hashJson } from "./canonical.ts"
 // V3 current-frame boundary: no authored source, private notes or future cards.
 import { z } from "zod"
 import { CUE_IDS, SOUNDTRACK_SLOT_IDS } from "../../core/constants.ts"
@@ -16,14 +19,12 @@ import {
   SHOW_THEME_SLOTS,
   SHOW_THEME_AUDIO_EVENTS,
   themeVersionSchema,
+  themeIdSchema,
 } from "../../core/show-themes/selection.ts"
 import { nativePreviewVisualSettingsV2Schema } from "../../core/show-library/native-preview-renderer-v2-schema.ts"
 import { digest } from "./schemas.ts"
 import { findNativeShowLibraryFamily } from "../../core/show-library/native-library.ts"
-import {
-  ORIGINAL_THEME_IDS,
-  isOriginalThemeId,
-} from "../../core/show-themes/original-theme-families.ts"
+import { isOriginalThemeId } from "../../core/show-themes/original-theme-families.ts"
 
 export const FULL_SHOW_RESOURCE_V3 = "ui://tadazz/full-show/v3.html"
 
@@ -127,7 +128,8 @@ export const fullShowPresentationV3Schema = z.strictObject({
 
 export const fullShowThemeV3Schema = z
   .strictObject({
-    id: z.enum(["tadazz-classic", "razzia-original", ...ORIGINAL_THEME_IDS]),
+    id: themeIdSchema,
+    definition: showThemeDefinitionSchema.optional(),
     version: themeVersionSchema,
     definitionSha256: digest,
     audio: z
@@ -137,6 +139,7 @@ export const fullShowThemeV3Schema = z
       "tadazz-classic-stage",
       "razzia-native-stage",
       "tadazz-original-stage",
+      "tadazz-sandbox-stage",
     ]),
     slots: z.record(
       z.enum(SHOW_THEME_SLOTS),
@@ -150,6 +153,30 @@ export const fullShowThemeV3Schema = z
     ),
   })
   .superRefine((theme, ctx) => {
+    if (theme.definition) {
+      const { definition } = theme
+
+      if (
+        definition.id !== theme.id ||
+        definition.version !== theme.version ||
+        definition.rendererId !== theme.rendererId ||
+        hashJson(definition) !== theme.definitionSha256 ||
+        Object.entries(theme.slots).some(
+          ([id, slot]) =>
+            !definition.slots[
+              id as keyof typeof definition.slots
+            ].variants.some((variant) => variant.id === slot.variantId),
+        )
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          message: "full-show:definition-association",
+        })
+      }
+
+      return
+    }
+
     // Match an exact bundled version. Catalog upgrades must not be rejected by
     // a stale literal, and an arbitrary semantic version grants no renderer.
     if (!findNativeShowLibraryFamily(theme)) {
@@ -181,6 +208,7 @@ export const fullShowThemeV3Schema = z
   })
 
 const content = z.discriminatedUnion("kind", [
+  fullShowRuntimeContentSchema,
   z.strictObject({
     kind: z.literal("question"),
     frame: nativePreviewFrameV1Schema,
@@ -204,6 +232,50 @@ export const fullShowFrameV3Schema = z
     )
     const item = value.content
     const visuals = value.presentation.answerVisuals
+
+    if (item.kind === "runtime") {
+      const { definition } = value.theme
+      const { snapshot } = item
+      let phase = "interlude"
+
+      if (chapter?.kind === "interimResults") {
+        phase = "results"
+      } else if (
+        chapter &&
+        [
+          "question",
+          "answerCards",
+          "voting",
+          "voteLocked",
+          "results",
+          "opening",
+          "closing",
+          "leaderboard",
+        ].includes(chapter.kind)
+      ) {
+        phase = chapter.kind
+      }
+
+      if (
+        !chapter ||
+        definition?.kind !== "sandboxed-react" ||
+        !definition.runtime ||
+        new URL(item.runtimeUrl).searchParams.get("theme") !== definition.id ||
+        snapshot.phase !== phase ||
+        snapshot.role !== value.inventory.context.role ||
+        snapshot.locale !== value.inventory.context.locale ||
+        snapshot.questionId !== chapter.cardId ||
+        value.inventory.context.role === "player" ||
+        visuals.length > 0
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          message: "full-show:runtime-association",
+        })
+      }
+
+      return
+    }
 
     if (
       visuals.length &&

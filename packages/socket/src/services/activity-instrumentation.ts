@@ -40,7 +40,7 @@ function requestFacts(request?: Context): ActivityContext {
     requestCorrelations.set(request, correlationId)
   }
 
-  let peerAddress: string | undefined
+  let peerAddress: string | undefined = undefined
 
   try {
     peerAddress = getConnInfo(request).remote.address
@@ -173,10 +173,15 @@ export function activityFailure(
 export async function activityLogin(
   accountId: string,
   token: string,
-  request: Context,
-  method: "password" | "code" | "session" | "unknown",
+  {
+    context: request,
+    method,
+  }: {
+    context: Context
+    method: "password" | "code" | "session" | "unknown"
+  },
 ) {
-  let sessionId: string | undefined
+  let sessionId: string | undefined = undefined
 
   try {
     const claims = await verifyToken(token)

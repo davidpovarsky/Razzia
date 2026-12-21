@@ -17,9 +17,11 @@ node --import ./extensions/node_modules/tsx/dist/loader.mjs extensions/qa/packag
    or `playful`. The complete starter includes two games, ten questions and fifty
    answer images per game, a shared background, WAV audio, MP4 and Lottie scenes.
 2. Edit `theme/src/entry.tsx`, CSS, theme descriptor and authored game JSON. The
-   default component receives `ThemeSDK`; its `snapshot` is public presentation
-   state, `submitAnswer` is an intent and `asset` accesses declared package assets.
-   No scoring, timers, sockets, accounts or secrets belong in customer code.
+   default component receives `ThemeSDK`. Use the shared SDK components for
+   headings, answer cards, input, timer, result fill, joining and media slots;
+   supply your own CSS and artwork. `snapshot` is public presentation state,
+   `submitAnswer`/`submitEstimation` are bounded intents and `asset` accesses
+   declared package assets. The host owns scoring, clocks, media and accounts.
 3. Replace synthetic titles, IDs, provenance and rights. Keep all eight locale
    maps. Inventory every file in the manifest, including source/CSS. References
    in JSON, TSX imports and CSS URLs are relative to their declaring file.
@@ -29,10 +31,10 @@ node --import ./extensions/node_modules/tsx/dist/loader.mjs extensions/qa/packag
 5. Sign into the private staging manager, open **Quizz → Install TADAZZ Package**,
    choose the file, inspect contents and select **Build preview**. The separate
    operator broker must be running. No manual media uploads are necessary.
-6. Preview the actual isolated renderer. An independent assigned reviewer must
-   inspect licensing, content, accessibility and performance and submit the exact
-   digest/revision receipt described in the API document. A self-approval fails.
-   Game-only packages require successful media validation, not theme approval.
+6. Preview the actual isolated renderer in each declared role and phase. Private
+   installation requires successful validation/building, without a separate
+   human approval. Optional review uses an independent assigned reviewer and the
+   exact digest/revision receipt from the API document; self-review is rejected.
 7. Select contents, optionally skip demo games, then install. Fresh game IDs
    avoid overwriting existing quizzes. Skipping a required bundled theme needs
    the explicit Classic option. Select the installed game and start normally.
@@ -51,13 +53,31 @@ public URL. `fixtures DIR` produces all six examples. `schema FILE` and
 
 Only pinned React, React DOM, the SDK and relative inventoried modules resolve.
 No npm/package scripts, Node imports, computed dynamic imports or remote CSS.
-Use normal TSX components and CSS for distinct answer cards, timers and results.
-The snapshot clock is authoritative; do not create a second scoring clock.
-Images and WOFF2 may be embedded in the renderer. Manifest scene video/Lottie
-and audio run in the existing trusted foreground/media owner outside the iframe;
-direct customer `<video>`/audio network playback is deliberately unavailable.
-Numeric answers, question video and explicitly unsupported slots use the
-existing native stage. Declare each role/slot accurately.
+Use normal TSX components and CSS for distinct visual designs. `AnswerCard`,
+`AnswerBadge` and `AnswerContent` participate in the shared answer entrance
+selected in Studio or `defaultAnswerEntrance`. The same engine handles pause,
+reduced motion, replay and late rendering. `AnswerButton`/`SubmitButton` share
+single/multiple choice state; `EstimationInput` and `submitEstimation` use the
+native numeric input path. The snapshot clock remains authoritative.
+
+Images and WOFF2 can be embedded. `ThemeMedia` reserves a sized slot in your
+layout for admitted scene/question media, including video, audio and Lottie.
+The trusted host owns actual playback and completion outside the iframe.
+`ThemeQuestionDecoration` and `ThemeDecorations` reuse authored decorations.
+Declare each role/slot accurately; an explicit `classic` slot requests the
+compiled stage. An implemented numeric or media question retains your design.
+
+After installation, open `/studio/theme-builder` and choose the exact installed
+family/version to customize it. External themes use the same slots, audio,
+shared entrances, declared element properties, global/card/role overrides,
+history and publication paths. Use stable `theme:` element IDs with
+`ThemeElement` or `useThemeElement` for custom editable artwork. Native semantic
+components already carry the Studio canvas selection/editing markers.
+
+See the **Shared presentation SDK** section of `PACKAGE_RUNTIME_API.md` for the
+current public components, full scene fields and snapshot version negotiation.
+Older installed packages keep their immutable SDK build; build a new source
+version to adopt new SDK capabilities.
 
 For starter verification run `pnpm --filter @razzia/extensions exec vitest run src/server/packages/package-runtime.test.ts` in Oracle QA. The dedicated browser
 config and broker instructions are in the deployment document. Source examples

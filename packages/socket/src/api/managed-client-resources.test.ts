@@ -31,7 +31,6 @@ import {
 import Registry from "@razzia/socket/services/registry"
 import { closeThemeInstallationStore } from "@razzia/socket/services/theme-installation"
 import { createFakeIo } from "@razzia/socket/test/fake-io"
-
 const ownerId = "e5d037c9-435a-48f4-aae6-dc7ef017e268"
 const style = "managed-resources"
 const themeId = `fixture-${style}`
@@ -40,7 +39,6 @@ let ownerToken = ""
 let sourceDigest = ""
 let quizIds: string[] = []
 let fixture = createPackageFixture("complete", style)
-
 function request(
   path: string,
   options: {
@@ -70,7 +68,6 @@ function request(
       : { body: JSON.stringify(options.body) }),
   })
 }
-
 function cookie(response: Response, name: string) {
   const value = response.headers
     .getSetCookie()
@@ -85,7 +82,6 @@ function cookie(response: Response, name: string) {
 
   return value
 }
-
 async function clientRoom(quizId: string) {
   const created = await request("/managed-clients", {
     method: "POST",
@@ -116,7 +112,6 @@ async function clientRoom(quizId: string) {
 
   return { client, room, sessionCookie, roomCookie: cookie(launch, "tdz_room") }
 }
-
 beforeEach(async () => {
   closeAccountDb()
   closePackageStore()
@@ -180,12 +175,10 @@ beforeEach(async () => {
   quizIds = installed.installedGames
   expect(quizIds).toHaveLength(2)
 })
-
 afterEach(() => {
   for (const game of Registry.getInstance().getAllGames()) {
     Registry.getInstance().removeGame(game.gameId)
   }
-
   closePackageStore()
   closeThemeInstallationStore()
   closeAccountDb()
@@ -194,9 +187,8 @@ afterEach(() => {
   rmSync(directory, { recursive: true, force: true })
 })
 afterAll(() => Registry.getInstance().stopCleanupTask())
-
 it("uses the source game's latest saved roster for future managed-client rooms", async () => {
-  const quizId = quizIds[0]
+  const [quizId] = quizIds
   const access = await clientRoom(quizId)
   const savedParticipant = {
     rosterPlayerId: randomUUID(),
@@ -206,7 +198,9 @@ it("uses the source game's latest saved roster for future managed-client rooms",
   await withAccount(ownerId, () => {
     const extras = readSidecar(getPath, quizId)
 
-    if (!extras) throw new Error("Missing source game metadata")
+    if (!extras) {
+      throw new Error("Missing source game metadata")
+    }
 
     writeSidecar(getPath, quizId, {
       ...extras,
@@ -214,24 +208,23 @@ it("uses the source game's latest saved roster for future managed-client rooms",
       roster: { phoneInviteOnly: false, participants: [savedParticipant] },
     })
   })
-
   const ownerList = await request("/managed-clients", { bearer: ownerToken })
   expect(ownerList.status).toBe(200)
-  const ownerGames = (await ownerList.json()).games
+  const ownerGames = (
+    (await ownerList.json()) as { games: Array<{ id: string }> }
+  ).games
   expect(
     ownerGames.find((game: { id: string }) => game.id === quizId),
   ).toMatchObject({ savedRosterCount: 1 })
   expect(JSON.stringify(ownerGames)).not.toContain(savedParticipant.phoneE164)
-
   const clientList = await request("/client-access/games", {
     cookie: access.sessionCookie,
     managed: "managed-client",
   })
   expect(clientList.status).toBe(200)
-  expect((await clientList.json()).games[0]).not.toHaveProperty(
-    "savedRosterCount",
-  )
-
+  expect(
+    ((await clientList.json()) as { games: unknown[] }).games[0],
+  ).not.toHaveProperty("savedRosterCount")
   const next = await request(`/client-access/games/${quizId}/launch`, {
     method: "POST",
     managed: "managed-client",
@@ -245,13 +238,13 @@ it("uses the source game's latest saved roster for future managed-client rooms",
   expect(game?.findRosterByPhone(savedParticipant.phoneE164)).toMatchObject({
     rosterPlayerId: savedParticipant.rosterPlayerId,
     phoneE164: savedParticipant.phoneE164,
+    displayName: savedParticipant.displayName,
   })
   expect(game?.getRosterEntry(savedParticipant.rosterPlayerId)).toMatchObject({
     preRegistered: true,
     status: "not_joined",
   })
 })
-
 it("serves only room-referenced private images and music from the canonical content owner", async () => {
   const access = await clientRoom(quizIds[0])
   for (const file of fixture.manifest.files
@@ -287,7 +280,6 @@ it("serves only room-referenced private images and music from the canonical cont
   )
   expect(noRoom.status).toBe(401)
 })
-
 it("issues the selected runtime only for the current assigned host and fails closed on malformed or revoked client mode", async () => {
   const access = await clientRoom(quizIds[0])
   const second = await clientRoom(quizIds[1])
@@ -298,7 +290,13 @@ it("issues the selected runtime only for the current assigned host and fails clo
     managed: "managed-client",
   })
   expect(response.status).toBe(200)
-  const url = new URL(((await response.json()) as { url: string }).url)
+  const url = new URL(
+    (
+      (await response.json()) as {
+        url: string
+      }
+    ).url,
+  )
   expect(url.origin).toBe("https://runtime.example.test")
   expect(url.searchParams.get("theme")).toBe(themeId)
   expect(url.searchParams.get("ticket")).toBeTruthy()

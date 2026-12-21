@@ -84,6 +84,22 @@ const htmlScript = raw.replace(
 )
 const origin = process.env.TADAZZ_WIDGET_PUBLIC_ORIGIN ?? "https://tadazz.com"
 const parsed = new URL(origin)
+const runtimeOrigin =
+  process.env.TADAZZ_WIDGET_PACKAGE_RUNTIME_ORIGIN ??
+  process.env.TADAZZ_PACKAGE_RUNTIME_ORIGIN
+
+if (runtimeOrigin) {
+  const runtime = new URL(runtimeOrigin)
+
+  if (
+    runtime.protocol !== "https:" ||
+    runtime.origin !== runtimeOrigin ||
+    runtimeOrigin === origin ||
+    runtime.hostname.includes("*")
+  ) {
+    throw new Error("Exact isolated HTTPS package runtime origin required")
+  }
+}
 
 if (parsed.protocol !== "https:" || parsed.origin !== origin) {
   throw new Error("Exact HTTPS public origin required")
@@ -118,7 +134,7 @@ await writeFile(
       csp: {
         connectDomains: [origin],
         resourceDomains: [origin],
-        frameDomains: [],
+        frameDomains: runtimeOrigin ? [runtimeOrigin] : [],
         baseUriDomains: [origin],
       },
       physicalSources: sources,

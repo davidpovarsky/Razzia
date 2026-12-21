@@ -7,12 +7,49 @@ import { ShowThemeScope } from "../../src/presentation/show-themes/context"
 import { resolveShowTheme } from "../../src/core/show-themes/resolve"
 import { showThemeRegistry } from "../../src/core/show-themes/registry"
 import { TadazzV4Stage } from "../../src/presentation/tadazz-v4/TadazzV4Stage"
-import type { TadazzV4StageHandle } from "../../src/presentation/tadazz-v4/types"
+import type {
+  TadazzV4Answer,
+  TadazzV4Cue,
+  TadazzV4Data,
+  TadazzV4Scene,
+  TadazzV4StageHandle,
+} from "../../src/presentation/tadazz-v4/types"
 import { usePackageRevealClock } from "../../src/presentation/package-runtime/use-package-reveal"
 import { calculateRevealState } from "../../src/presentation/reveal-timeline"
 // BEGIN additive full-card paint import
 import { observeComposedPaint } from "./paint-observation"
 // END additive full-card paint import
+
+interface FixtureConfig {
+  theme?: string
+  version?: string
+  scene?: TadazzV4Scene
+  counts?: number[]
+  solutions?: number[]
+  survey?: boolean
+  showPercentages?: boolean
+  imageAnswers?: boolean
+  photo?: boolean
+  resultElapsedMs?: number
+  reduced?: boolean
+  livePaused?: boolean
+  package?: boolean
+  startedAt?: number
+  elapsedMs?: number
+  paused?: boolean
+}
+
+function requiredElement<T extends Element>(
+  element: T | null,
+  description: string,
+): T {
+  if (element === null) {
+    throw new Error(`Missing full-card fixture ${description}`)
+  }
+
+  return element
+}
+
 const i18n = i18next.createInstance()
 await i18n.init({
   lng: "en",
@@ -20,17 +57,19 @@ await i18n.init({
   resources: { en: { translation: {} } },
   interpolation: { escapeValue: false },
 })
-const root = createRoot(document.getElementById("root")!)
+const root = createRoot(
+  requiredElement(document.getElementById("root"), "root"),
+)
 let stage = createRef<TadazzV4StageHandle>()
 let serial = 0
-let config: any = {}
-let cues: any[] = []
-let completed: any[] = []
+let config: FixtureConfig = {}
+let cues: Array<TadazzV4Cue & { at: number }> = []
+let completed: number[] = []
 const frame = () =>
-  new Promise<void>((r) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => r())),
-  )
-function PackageProbe({ value }: { value: any }) {
+  new Promise<void>((r) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => r()))
+  })
+function PackageProbe({ value }: { value: FixtureConfig }) {
   const clock = usePackageRevealClock({
     active: true,
     identity: String(serial),
@@ -40,6 +79,7 @@ function PackageProbe({ value }: { value: any }) {
     hasCorrectAnswer: !value.survey,
     reducedMotion: Boolean(value.reduced),
   })
+
   return (
     <output
       data-package-stage={clock.stage}
@@ -53,32 +93,52 @@ function render() {
   const def = showThemeRegistry.get(
     config.theme ?? "family-mixup",
     config.version ?? "1.1.0",
-  )!
-  if (!def) throw Error("Missing theme")
+  )
+
+  if (!def) {
+    throw Error("Missing theme")
+  }
+
   const theme = resolveShowTheme({
     selection: { id: def.id, version: def.version, overrides: {} },
-    role: "audience",
+    role: "spectator",
   })
-  const data: any = {
+  const data: TadazzV4Data = {
     question: "Which answer matches this question?",
-    questionKey: "qa:" + serial,
+    questionKey: `qa:${serial}`,
     number: 1,
     answerCount: config.counts?.length ?? 4,
-    answers: Array.from({length: config.counts?.length ?? 4}, (_, index) => ({
-      title: ["Answer One", "Answer Two", "Answer Three", "Answer Four", "Answer Five"][index],
-      ...(config.imageAnswers ? {
-        imageUrl: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#849ac8"/><circle cx="200" cy="200" r="90" fill="#efce87"/></svg>'),
-        display: "both",
-      } : {}),
-    })),
+    answers: Array.from(
+      { length: config.counts?.length ?? 4 },
+      (_, index): TadazzV4Answer => ({
+        title: [
+          "Answer One",
+          "Answer Two",
+          "Answer Three",
+          "Answer Four",
+          "Answer Five",
+        ][index],
+        ...(config.imageAnswers
+          ? {
+              imageUrl: `data:image/svg+xml,${encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#849ac8"/><circle cx="200" cy="200" r="90" fill="#efce87"/></svg>',
+              )}`,
+              display: "both",
+            }
+          : {}),
+      }),
+    ),
     counts: config.counts ?? [20, 10, 60, 10],
     percentages: config.counts ?? [20, 10, 60, 10],
     solutions: config.survey ? undefined : (config.solutions ?? [2]),
     showPercentages: config.showPercentages,
-    ...(config.photo ? {
-      photoLayout: true,
-      questionImage: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23849ac8'/%3E%3Ccircle cx='200' cy='200' r='90' fill='%23efce87'/%3E%3C/svg%3E",
-    } : {}),
+    ...(config.photo
+      ? {
+          photoLayout: true,
+          questionImage:
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23849ac8'/%3E%3Ccircle cx='200' cy='200' r='90' fill='%23efce87'/%3E%3C/svg%3E",
+        }
+      : {}),
     mode: config.survey ? "survey" : "quiz",
     cardsAlreadyOnStage: true,
     questionAlreadyOnStage: true,
@@ -106,7 +166,7 @@ function render() {
           />
         </ShowThemeScope>
         {config.package ? (
-          <PackageProbe key={"p" + serial} value={config} />
+          <PackageProbe key={`p${serial}`} value={config} />
         ) : null}
       </I18nextProvider>,
     ),
@@ -120,20 +180,22 @@ Object.assign(window, {
       renderer: d.rendererId,
       slots: Object.keys(d.slots),
     })),
-    async load(next: any) {
+    async load(next: FixtureConfig) {
       config = next
-      serial++
+      serial += 1
       cues = []
       completed = []
       stage = createRef<TadazzV4StageHandle>()
       render()
       await frame()
+
       return { started: performance.now() }
     },
     async seek(ms: number) {
-      for (const a of document
-        .querySelector(".tzv4-stage")!
-        .getAnimations({ subtree: true })) {
+      for (const a of requiredElement(
+        document.querySelector(".tzv4-stage"),
+        "stage",
+      ).getAnimations({ subtree: true })) {
         a.pause()
         a.currentTime = ms
       }
@@ -148,7 +210,7 @@ Object.assign(window, {
     skip() {
       stage.current?.skipToEnd()
     },
-    async patch(next: any) {
+    async patch(next: Partial<FixtureConfig>) {
       config = { ...config, ...next }
       render()
       await frame()
@@ -185,17 +247,38 @@ Object.assign(window, {
             opacity: getComputedStyle(x).opacity,
           }),
         ),
-        percentages: [...document.querySelectorAll(".result-percentage, .photo-choice-result")].map(
-          (x) => x.textContent,
-        ),
-        cards: [...document.querySelectorAll<HTMLElement>('[data-v4="answer-cards"] [data-v4-choice]')].map(card => {
-          const layer = card.querySelector<HTMLElement>("[data-full-card-result-fill]")!
-          const fill = layer.querySelector<HTMLElement>(".result-track-fill")!
-          const label = card.querySelector<HTMLElement>(".result-percentage, .photo-choice-result")
-          const container = layer.parentElement!
+        percentages: [
+          ...document.querySelectorAll(
+            ".result-percentage, .photo-choice-result",
+          ),
+        ].map((x) => x.textContent),
+        cards: [
+          ...document.querySelectorAll<HTMLElement>(
+            '[data-v4="answer-cards"] [data-v4-choice]',
+          ),
+        ].map((card) => {
+          const layer = requiredElement(
+            card.querySelector<HTMLElement>("[data-full-card-result-fill]"),
+            "result layer",
+          )
+          const fill = requiredElement(
+            layer.querySelector<HTMLElement>(".result-track-fill"),
+            "result fill",
+          )
+          const label = card.querySelector<HTMLElement>(
+            ".result-percentage, .photo-choice-result",
+          )
+          const container = requiredElement(
+            layer.parentElement,
+            "result container",
+          )
           const style = getComputedStyle(fill)
-          const matrix = new DOMMatrix(style.transform === "none" ? undefined : style.transform)
-          const r = layer.getBoundingClientRect(), parent = container.getBoundingClientRect()
+          const matrix = new DOMMatrix(
+            style.transform === "none" ? undefined : style.transform,
+          )
+          const r = layer.getBoundingClientRect(),
+            parent = container.getBoundingClientRect()
+
           return {
             // BEGIN additive full-card element observations
             paint: {
@@ -205,12 +288,25 @@ Object.assign(window, {
               label: observeComposedPaint(label),
             },
             // END additive full-card element observations
-            index: card.dataset.v4Choice, correct: card.classList.contains("is-correct"), incorrect: card.classList.contains("is-incorrect"),
-            percentage: label?.textContent ?? "", labelVisible: label ? getComputedStyle(label).visibility === "visible" : false,
-            width: r.width, height: r.height, containerWidth: parent.width, containerHeight: parent.height,
-            progress: matrix.a, accent: getComputedStyle(card).getPropertyValue("--result-card-accent").trim(),
-            background: style.backgroundColor, layerOpacity: getComputedStyle(layer).opacity,
-            borderRadius: getComputedStyle(layer).borderRadius, stacking: getComputedStyle(layer).zIndex,
+            index: card.dataset.v4Choice,
+            correct: card.classList.contains("is-correct"),
+            incorrect: card.classList.contains("is-incorrect"),
+            percentage: label?.textContent ?? "",
+            labelVisible: label
+              ? getComputedStyle(label).visibility === "visible"
+              : false,
+            width: r.width,
+            height: r.height,
+            containerWidth: parent.width,
+            containerHeight: parent.height,
+            progress: matrix.a,
+            accent: getComputedStyle(card)
+              .getPropertyValue("--result-card-accent")
+              .trim(),
+            background: style.backgroundColor,
+            layerOpacity: getComputedStyle(layer).opacity,
+            borderRadius: getComputedStyle(layer).borderRadius,
+            stacking: getComputedStyle(layer).zIndex,
           }
         }),
         package: document

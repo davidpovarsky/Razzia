@@ -1,4 +1,15 @@
-import type { RuntimeSnapshot } from "../../core/packages/protocol"
+import { packageDecorationKey } from "./media-descriptors"
+import {
+  runtimeEstimationSchema,
+  runtimePresentationSchema,
+  type RuntimeSnapshot,
+} from "../../core/packages/protocol"
+import type { ResolvedShowTheme } from "../../core/show-themes/resolve"
+import type { ShowThemeSlotId } from "../../core/show-themes/selection"
+import type {
+  CardStageAnimations,
+  QuestionDecoration,
+} from "../../core/card-appearance"
 import type { PublicFullShowData } from "../../core/studio-timeline-schema"
 import type { ShowScene } from "../tadazz-show/presentation-scene"
 import { resultPercentageProgress } from "../reveal-timeline"
@@ -23,11 +34,26 @@ export interface PackageSceneProjectionInput {
   revealStage?: RuntimeSnapshot["revealStage"]
   reducedMotion?: boolean
   /** Only the already-public lobby directory, never raw roster records. */
-  lobby?: Pick<PublicFullShowData, "dialNumber" | "instructions" | "roster">
+  lobby?: PublicFullShowData
 }
 
 export type PackageSceneProjection = Pick<
   RuntimeSnapshot,
+  | "questionType"
+  | "questionNote"
+  | "questionImageAlt"
+  | "estimation"
+  | "estimationResult"
+  | "media"
+  | "scene"
+  | "answerRecap"
+  | "interimResults"
+  | "leaderboardRevealFromRank"
+  | "fullShow"
+  | "lobby"
+  | "teams"
+  | "personalSummary"
+  | "summary"
   | "phase"
   | "title"
   | "question"
@@ -64,6 +90,10 @@ export function packageRuntimePhase(
 ): RuntimeSnapshot["phase"] {
   if ((scene.kind === "wait" || scene.kind === "voting") && voteLocked) {
     return "voteLocked"
+  }
+
+  if (scene.kind === "voting" && scene.answersOnly) {
+    return "answerCards"
   }
 
   switch (scene.kind) {
@@ -193,6 +223,10 @@ export function projectPackageScene(
         label: option.label,
         percent: option.percentage,
         votes: option.count,
+        ...(option.alt ? { alt: option.alt } : {}),
+        ...(option.imageTreatment
+          ? { imageTreatment: option.imageTreatment }
+          : {}),
         ...(option.imageUrl && images[option.imageUrl]
           ? { image: images[option.imageUrl] }
           : {}),
@@ -201,6 +235,11 @@ export function projectPackageScene(
     : (question?.options ?? []).slice(0, 64).map((answer, index) => ({
         id: String(index),
         label: answer.label,
+        ...(answer.alt ? { alt: answer.alt } : {}),
+        ...(answer.display ? { display: answer.display } : {}),
+        ...(answer.imageTreatment
+          ? { imageTreatment: answer.imageTreatment }
+          : {}),
         ...(answer.image && images[answer.image]
           ? { image: images[answer.image] }
           : {}),
@@ -253,7 +292,149 @@ export function projectPackageScene(
     return []
   })()
 
+  const questionType =
+    "questionType" in scene &&
+    ["single", "multi", "estimation"].includes(scene.questionType ?? "")
+      ? (scene.questionType as RuntimeSnapshot["questionType"])
+      : undefined
+  const estimation =
+    scene.kind === "voting" && questionType === "estimation"
+      ? runtimeEstimationSchema.safeParse(
+          (() => {
+            const value = scene.options as Record<string, unknown> | undefined
+
+            return (
+              value && {
+                min: value.min,
+                max: value.max,
+                step: value.step,
+                inputMode: value.inputMode,
+              }
+            )
+          })(),
+        )
+      : undefined
+  const publicMedia = packageSceneMedia(scene)
+  const descriptor = scene.kind === "scene" ? scene.scene : undefined
+  const publicScene = descriptor
+    ? {
+        ...(descriptor.durationMs === undefined
+          ? {}
+          : { durationMs: descriptor.durationMs }),
+        ...(descriptor.durationSeconds === undefined
+          ? {}
+          : { durationSeconds: descriptor.durationSeconds }),
+        ...(descriptor.maxItemsPerPage === undefined
+          ? {}
+          : { maxItemsPerPage: descriptor.maxItemsPerPage }),
+        ...(descriptor.advance ? { advance: descriptor.advance } : {}),
+        ...(descriptor.stageLayout
+          ? { stageLayout: descriptor.stageLayout }
+          : {}),
+        ...(descriptor.textOverlay === undefined
+          ? {}
+          : { textOverlay: descriptor.textOverlay }),
+        ...(descriptor.subtitle
+          ? { subtitle: descriptor.subtitle.slice(0, 1000) }
+          : {}),
+        ...(descriptor.description
+          ? { description: descriptor.description.slice(0, 1000) }
+          : {}),
+        ...(descriptor.preset
+          ? { preset: descriptor.preset.slice(0, 160) }
+          : {}),
+        ...(Number.isSafeInteger(descriptor.round) &&
+        (descriptor.round ?? -1) >= 0
+          ? { round: descriptor.round }
+          : {}),
+        ...(Number.isSafeInteger(descriptor.roundNumber) &&
+        (descriptor.roundNumber ?? -1) >= 0
+          ? { roundNumber: descriptor.roundNumber }
+          : {}),
+        ...(descriptor.recapItems
+          ? {
+              recapItems: descriptor.recapItems.slice(0, 100).map((item) => ({
+                label: item.label.slice(0, 1000),
+                ...(item.image && images[item.image]
+                  ? { image: images[item.image] }
+                  : {}),
+              })),
+            }
+          : {}),
+      }
+    : undefined
+  const numeric =
+    scene.kind === "results" && questionType === "estimation"
+      ? scene.estimation
+      : undefined
+  const estimationResult = numeric
+    ? {
+        min: numeric.min,
+        max: numeric.max,
+        guessesCount:
+          input.revealStage === "pending" ? 0 : numeric.guessesCount,
+        ...(input.revealStage !== "pending"
+          ? {
+              ...(numeric.median === undefined
+                ? {}
+                : { median: numeric.median }),
+              ...(numeric.guesses
+                ? { guesses: numeric.guesses.slice(0, 2000) }
+                : {}),
+            }
+          : {}),
+        ...(input.revealStage === undefined || input.revealStage === "correct"
+          ? {
+              target: numeric.target,
+              ...(numeric.closestGuess === undefined
+                ? {}
+                : { closestGuess: numeric.closestGuess }),
+            }
+          : {}),
+      }
+    : undefined
+
+  const publicScenes = projectPublicSceneData(scene, images, input.lobby)
+
   return {
+    ...publicScenes,
+    ...(questionType ? { questionType } : {}),
+    ...(question?.photoAlt ? { questionImageAlt: question.photoAlt } : {}),
+    ...(scene.kind === "results" &&
+    scene.note &&
+    (input.revealStage === undefined || input.revealStage === "correct")
+      ? { questionNote: scene.note }
+      : {}),
+    ...(estimation?.success ? { estimation: estimation.data } : {}),
+    ...(estimationResult ? { estimationResult } : {}),
+    ...(publicMedia ? { media: publicMedia } : {}),
+    ...(publicScene ? { scene: publicScene } : {}),
+    ...(question?.teams
+      ? {
+          teams: question.teams.slice(0, 100).map((team) => ({
+            id: team.id,
+            label: team.name,
+            score: team.score,
+          })),
+        }
+      : {}),
+    ...(scene.kind === "player-result"
+      ? {
+          personalSummary: {
+            message: scene.message,
+            totalPoints: scene.myPoints,
+            aheadOfMe: scene.aheadOfMe,
+          },
+        }
+      : {}),
+    ...(scene.kind === "summary"
+      ? {
+          summary: {
+            totalPlayers: scene.totalPlayers,
+            totalQuestions: scene.totalQuestions,
+          },
+        }
+      : {}),
     phase: packageRuntimePhase(scene, input.voteLocked),
     ...(scene.kind === "results" && input.revealStage
       ? { revealStage: input.revealStage }
@@ -308,4 +489,340 @@ export function projectPackageScene(
         ? { correct: scene.correct, points: scene.points, rank: scene.rank }
         : null,
   }
+}
+
+/** A semantic media handle: URLs and playback authority remain in the native host. */
+export function packageSceneMedia(scene: ShowScene): RuntimeSnapshot["media"] {
+  const questionMedia =
+    scene.kind === "question" || scene.kind === "voting"
+      ? scene.media
+      : undefined
+  const descriptor = scene.kind === "scene" ? scene.scene : undefined
+  const interlude = scene.kind === "interlude" ? scene.interlude : undefined
+  const type =
+    questionMedia?.type ??
+    descriptor?.mediaType ??
+    (descriptor?.lottieUrl || descriptor?.overlayAnimations?.length
+      ? "lottie"
+      : interlude?.kind)
+  const present = Boolean(
+    questionMedia?.url ??
+    descriptor?.mediaUrl ??
+    descriptor?.lottieUrl ??
+    interlude?.url ??
+    (descriptor?.overlayAnimations?.length ? "overlays" : undefined),
+  )
+
+  if (
+    !present ||
+    !type ||
+    !["image", "video", "audio", "lottie"].includes(type)
+  ) {
+    return undefined
+  }
+
+  return {
+    key: `${scene.key.slice(0, 990)}:media`,
+    type: type as NonNullable<RuntimeSnapshot["media"]>["type"],
+    fit: descriptor?.mediaFit ?? "contain",
+  }
+}
+
+/** Use the resolved native choices, including Studio's role and per-card overrides. */
+export function projectPackagePresentation(input: {
+  theme: ResolvedShowTheme
+  editing?: boolean
+  slot: ShowThemeSlotId
+  images?: Readonly<Record<string, string>>
+  answerEntranceKey?: string
+  answerEntranceElapsedMs?: number
+  stageAnimations?: CardStageAnimations
+  questionDecoration?: QuestionDecoration
+  scene?: ShowScene
+  background?: NonNullable<RuntimeSnapshot["presentation"]>["background"]
+}): NonNullable<RuntimeSnapshot["presentation"]> {
+  const { theme, images = {} } = input
+  const admittedImages: Record<string, string> = {}
+  for (const element of theme.editableElements ?? []) {
+    const assetId = element.placement?.assetId
+    const url =
+      element.placement?.imageUrl ??
+      (assetId
+        ? theme.definition.assets.find((asset) => asset.id === assetId)?.url
+        : undefined)
+
+    if (url && images[url]) {
+      admittedImages[url] = images[url]
+
+      if (assetId) {
+        admittedImages[assetId] = images[url]
+      }
+    }
+  }
+  for (const value of Object.values(theme.elements ?? {})) {
+    if (value.imageUrl && images[value.imageUrl]) {
+      admittedImages[value.imageUrl] = images[value.imageUrl]
+    }
+  }
+  const activeSlot = theme.slots[input.slot]
+  for (const id of [
+    activeSlot.logoAssetId,
+    activeSlot.mediaAssetId,
+    activeSlot.overlayAssetId,
+  ]) {
+    const asset = theme.definition.assets.find((item) => item.id === id)
+
+    if (asset?.kind === "image" && images[asset.url]) {
+      admittedImages[asset.id] = images[asset.url]
+      admittedImages[asset.url] = images[asset.url]
+    }
+  }
+
+  return runtimePresentationSchema.parse({
+    background: input.background
+      ? {
+          fit: input.background.fit,
+          position: input.background.position,
+          overlayOpacity: input.background.overlayOpacity,
+          treatment: input.background.treatment,
+        }
+      : undefined,
+    editing: input.editing,
+    answerEntrance: theme.answerEntrance,
+    answerEntranceKey: input.answerEntranceKey,
+    answerEntranceElapsedMs:
+      input.answerEntranceElapsedMs === undefined
+        ? undefined
+        : Math.max(0, Math.min(86_400_000, input.answerEntranceElapsedMs)),
+    elements: theme.elements,
+    editableElements: theme.editableElements
+      ? [...theme.editableElements]
+      : undefined,
+    images: admittedImages,
+    tokens: theme.definition.tokens,
+    slot: input.slot,
+    animationId: theme.slots[input.slot].animationId,
+    stageAnimations: input.stageAnimations,
+    questionDecoration: input.questionDecoration
+      ? {
+          enabled: input.questionDecoration.enabled,
+          preset: input.questionDecoration.preset,
+          color: input.questionDecoration.color,
+          ...(input.questionDecoration.enabled &&
+          input.questionDecoration.preset === "lottie" &&
+          input.questionDecoration.lottieUrl &&
+          input.scene
+            ? { lottieKey: packageDecorationKey(input.scene) }
+            : {}),
+        }
+      : undefined,
+    slotVariant: {
+      id: theme.slots[input.slot].id,
+      inheritance: theme.slots[input.slot].inheritance,
+      surfaceTone: theme.slots[input.slot].surfaceTone,
+      logoAssetId: theme.slots[input.slot].logoAssetId,
+      mediaAssetId: theme.slots[input.slot].mediaAssetId,
+      overlayAssetId: theme.slots[input.slot].overlayAssetId,
+    },
+  })
+}
+
+function projectPublicSceneData(
+  scene: ShowScene,
+  images: Readonly<Record<string, string>>,
+  lobby?: PublicFullShowData,
+): Pick<
+  RuntimeSnapshot,
+  | "answerRecap"
+  | "interimResults"
+  | "leaderboardRevealFromRank"
+  | "fullShow"
+  | "lobby"
+> {
+  const result: Pick<
+    RuntimeSnapshot,
+    | "answerRecap"
+    | "interimResults"
+    | "leaderboardRevealFromRank"
+    | "fullShow"
+    | "lobby"
+  > = {}
+  const data = scene.kind === "scene" ? scene.activeSceneData : undefined
+  const recap = data?.answerRecap
+  const option = (
+    value: {
+      answerIndex?: number
+      label: string
+      count: number
+      percentage: number
+      imageUrl?: string
+      alt?: string
+      isCorrect?: boolean
+      imageTreatment?: "silhouette"
+    },
+    includeCorrect = false,
+  ) => ({
+    ...(value.answerIndex === undefined
+      ? {}
+      : { answerIndex: value.answerIndex }),
+    label: value.label,
+    count: value.count,
+    percentage: value.percentage,
+    ...(value.imageUrl && images[value.imageUrl]
+      ? { imageUrl: images[value.imageUrl] }
+      : {}),
+    ...(value.alt ? { alt: value.alt } : {}),
+    ...(includeCorrect && value.isCorrect !== undefined
+      ? { isCorrect: value.isCorrect }
+      : {}),
+    ...(value.imageTreatment ? { imageTreatment: value.imageTreatment } : {}),
+  })
+
+  if (data?.interimResults) {
+    const interim = data.interimResults
+    result.interimResults = {
+      sourceQuestionId: interim.sourceQuestionId,
+      questionText: interim.questionText,
+      totalResponders: interim.totalResponders,
+      options: interim.options.slice(0, 64).map((item) => option(item)),
+      ...(interim.winners ? { winners: interim.winners.slice(0, 64) } : {}),
+      ...(interim.isTie === undefined ? {} : { isTie: interim.isTie }),
+    }
+  }
+
+  if (data?.leaderboard?.revealFromRank) {
+    result.leaderboardRevealFromRank = data.leaderboard.revealFromRank
+  }
+
+  if (recap) {
+    result.answerRecap = {
+      title: recap.title,
+      subtitle: recap.subtitle,
+      fromQuestionNumber: recap.fromQuestionNumber,
+      toQuestionNumber: recap.toQuestionNumber,
+      totalQuestionsInRange: recap.totalQuestionsInRange,
+      completedQuestionsCount: recap.completedQuestionsCount,
+      mode: recap.mode,
+      maxItemsPerPage: recap.maxItemsPerPage,
+      showCounts: recap.showCounts,
+      showPercentages: recap.showPercentages,
+      items: recap.items.slice(0, 1024).map((item) => ({
+        questionId: item.questionId,
+        questionNumber: item.questionNumber,
+        questionText: item.questionText,
+        questionType: item.questionType,
+        playMode: item.playMode,
+        totalResponders: item.totalResponders,
+        badge: item.badge,
+        badgeType: item.badgeType,
+        isTie: item.isTie,
+        ...(item.questionImageUrl && images[item.questionImageUrl]
+          ? { questionImageUrl: images[item.questionImageUrl] }
+          : {}),
+        winningOptions: item.winningOptions.map((entry) => option(entry, true)),
+        ...(item.correctOptions
+          ? {
+              correctOptions: item.correctOptions.map((entry) =>
+                option(entry, true),
+              ),
+            }
+          : {}),
+      })),
+    }
+  }
+
+  const full = data?.fullShow
+
+  if (full) {
+    const artwork = (item: {
+      title: string
+      imageUrl?: string | null
+      alt?: string
+    }) => ({
+      title: item.title,
+      ...(item.alt ? { alt: item.alt } : {}),
+      ...(item.imageUrl && images[item.imageUrl]
+        ? { imageUrl: images[item.imageUrl] }
+        : {}),
+    })
+    result.fullShow = {
+      ...(full.winners ? { winners: full.winners.map(artwork) } : {}),
+      ...(full.contestants
+        ? { contestants: full.contestants.map(artwork) }
+        : {}),
+      voteCount: full.voteCount,
+      resolvedIndex: full.resolvedIndex,
+      ...(full.eventArtworkUrl && images[full.eventArtworkUrl]
+        ? { eventArtworkUrl: images[full.eventArtworkUrl] }
+        : {}),
+      ...(full.curtainLeftUrl && images[full.curtainLeftUrl]
+        ? { curtainLeftUrl: images[full.curtainLeftUrl] }
+        : {}),
+      ...(full.curtainRightUrl && images[full.curtainRightUrl]
+        ? { curtainRightUrl: images[full.curtainRightUrl] }
+        : {}),
+      storyRoles: full.storyRoles,
+      connectedTables: full.connectedTables,
+      representatives: full.representatives?.map((row) => ({
+        table: row.table,
+        name: row.name,
+      })),
+      seatingPlan: full.seatingPlan,
+      isLive: full.isLive,
+      tieCandidates: full.tieCandidates?.map((item) => option(item)),
+      tieResolvedIndex: full.tieResolvedIndex,
+      round: full.round,
+      completed: full.completed,
+      groupPage: full.groupPage,
+    }
+  }
+
+  if (scene.kind === "lobby" && lobby) {
+    result.lobby = {
+      joinMode: lobby.joinMode,
+      joinPrimary: lobby.joinPrimary,
+      showPin: lobby.showPin,
+      pinRequired: lobby.pinRequired,
+      showQr: lobby.showQr,
+      playerDisplay: lobby.playerDisplay,
+      animateConnections: lobby.animateConnections,
+      ...(lobby.dialNumbers
+        ? {
+            dialNumbers: { il: lobby.dialNumbers.il, uk: lobby.dialNumbers.uk },
+          }
+        : {}),
+    }
+  }
+
+  return result
+}
+
+/** All public picture-bearing scene data uses the same admitted asset pipeline. */
+export function packageSceneImageUrls(scene: ShowScene): string[] {
+  if (scene.kind !== "scene") {
+    return []
+  }
+
+  const data = scene.activeSceneData
+  const full = data?.fullShow
+
+  return [
+    ...new Set(
+      [
+        ...(scene.scene.recapItems ?? []).map((item) => item.image),
+        ...(data?.interimResults?.options ?? []).map((item) => item.imageUrl),
+        ...(data?.answerRecap?.items ?? []).flatMap((item) => [
+          item.questionImageUrl,
+          ...item.winningOptions.map((value) => value.imageUrl),
+          ...(item.correctOptions ?? []).map((value) => value.imageUrl),
+        ]),
+        ...(full?.winners ?? []).map((item) => item.imageUrl),
+        ...(full?.contestants ?? []).map((item) => item.imageUrl),
+        ...(full?.tieCandidates ?? []).map((item) => item.imageUrl),
+        full?.eventArtworkUrl,
+        full?.curtainLeftUrl,
+        full?.curtainRightUrl,
+      ].filter((url): url is string => Boolean(url)),
+    ),
+  ]
 }

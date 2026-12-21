@@ -13,6 +13,8 @@ import {
 import type { PreviewLocale } from "../../presentation/show-library-preview/i18n"
 import { previewText } from "../../presentation/show-library-preview/ui-strings"
 import { getNativeShowLibrary } from "../../core/show-library/native-library"
+import { showThemeRegistry } from "../../core/show-themes/registry"
+import type { ShowThemeDefinition } from "../../core/show-themes/definition"
 import { inspectCompositionReferences } from "../../core/show-library/composition-validation"
 import { type assetDescriptorSchema } from "../../core/show-library/schemas"
 import type { z } from "zod"
@@ -718,6 +720,15 @@ export function createNativeBuilderDocument(
     throw new Error("theme-builder:unknown-family")
   }
 
+  return createThemeBuilderDocument(family.definition, name)
+}
+
+/** Native and installed families use the same bounded composition editor. */
+export function createThemeBuilderDocument(
+  definition: ShowThemeDefinition,
+  name: string,
+): BuilderDocument {
+  const ref = { id: definition.id, version: definition.version }
   const id = `theme-${crypto.randomUUID()}`,
     registry = getApplicationShowLibrary()
 
@@ -727,15 +738,18 @@ export function createNativeBuilderDocument(
     id,
     name,
     registry,
+    ...(!showThemeRegistry.get(ref.id, ref.version)
+      ? { themeDefinition: definition }
+      : {}),
     content: {
       format: "tadazz-show-composition",
       schemaVersion: 1,
-      selection: { ...family.ref, overrides: {} },
+      selection: { ...ref, overrides: {} },
       composition: {
         schemaVersion: 1,
         id,
         version: "1.0.0",
-        baseTheme: family.ref,
+        baseTheme: ref,
         registry: { id: registry.id, version: registry.version },
         sections: {},
         roles: {},

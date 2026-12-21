@@ -110,14 +110,26 @@ describe("answer layout uses real content, never numeral artwork", () => {
     }
   })
   it("does not expose a photo-question verdict or fill before results", () => {
-    const html = renderToString(createElement(QuestionImageV4, {
-      data: { answers, mode: "quiz", solutions: [2], counts: [0, 1, 3, 0], questionImage: "/question.png" },
-      results: false,
-    }))
-    expect(html).not.toContain('is-correct')
-    expect(html).not.toContain('is-incorrect')
+    const html = renderToString(
+      createElement(QuestionImageV4, {
+        data: {
+          answers,
+          mode: "quiz",
+          solutions: [2],
+          counts: [0, 1, 3, 0],
+          questionImage: "/question.png",
+        },
+        results: false,
+      }),
+    )
+    expect(html).not.toContain("is-correct")
+    expect(html).not.toContain("is-incorrect")
     expect(html).not.toContain('class="photo-choice-result"')
-    expect(html.match(/data-full-card-result-fill="" aria-hidden="true" style="opacity:0"/g)).toHaveLength(4)
+    expect(
+      html.match(
+        /data-full-card-result-fill="" aria-hidden="true" style="opacity:0"/g,
+      ),
+    ).toHaveLength(4)
     expect(html.match(/scaleX\(0\)/g)).toHaveLength(4)
   })
   it("does not replace a text winner with a giant number", () => {

@@ -23,6 +23,29 @@ const isolated =
 // The pinned V3 widget CSP/base origin is the real production origin. Requests
 // still use only this fixture's reserved loopback port; no external host is hit.
 const origin = "https://tadazz.com"
+const runtimeOrigin = "https://www.tadazz.com"
+function checkedRuntimeOrigin(value: string | undefined): string {
+  assert.equal(
+    value,
+    runtimeOrigin,
+    "Qualified runtime origin is required by the mounted widget",
+  )
+
+  return runtimeOrigin
+}
+test("launcher fixture rejects missing or mismatched runtime origins", () => {
+  for (const value of [
+    undefined,
+    "",
+    "https://tadazz.com",
+    "http://www.tadazz.com",
+    "https://foreign.example",
+    "https://*.tadazz.com",
+  ]) {
+    assert.throws(() => checkedRuntimeOrigin(value))
+  }
+  assert.equal(checkedRuntimeOrigin(runtimeOrigin), runtimeOrigin)
+})
 function fixture() {
   const parent = realpathSync(tmpdir())
   const root = realpathSync(mkdtempSync(join(parent, "tadazz-launch-qa-")))
@@ -75,6 +98,9 @@ function child(root: string, port: number, enabled: boolean) {
     CONFIG_PATH: root,
     TADAZZ_ACCOUNTS_ENABLED: "true",
     TADAZZ_INLINE_GAME_PREVIEW_ENABLED: "true",
+    TADAZZ_PACKAGE_RUNTIME_ORIGIN: checkedRuntimeOrigin(
+      process.env.TADAZZ_PACKAGE_RUNTIME_ORIGIN,
+    ),
     JWT_SECRET: secret,
     RESEND_API_KEY: "qa-no-network",
     TADAZZ_AUTH_EMAIL_FROM: "qa@example.invalid",

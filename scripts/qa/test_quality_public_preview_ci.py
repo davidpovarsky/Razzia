@@ -410,6 +410,59 @@ class ResultControls(unittest.TestCase):
         self.rejected()
 
 
+class ClassicCoverRevisionControls(unittest.TestCase):
+    identifiers = ("perfect-pair", "birthday-spotlight", "through-the-years", "the-big-12")
+
+    def row(self, identifier, voting=True):
+        row = {"id": identifier, "firstQuestion": "Synthetic authored question"}
+        row["firstQuestionPaint"] = paint_receipt(row, voting=voting)
+        row["firstQuestionPaint"]["expected"]["themeVersion"] = "1.1.0"
+        return row
+
+    def test_four_reviewed_cover_revisions_retain_classic_question_and_voting_paint(self):
+        for identifier in self.identifiers:
+            for voting in (False, True):
+                with self.subTest(identifier=identifier, voting=voting):
+                    row = self.row(identifier, voting)
+                    actual = quality.verify_first_question_paint(row)
+                    self.assertEqual(actual, {
+                        "id": identifier, "phase": "voting" if voting else "question", "chapter": "1",
+                        "firstQuestionPaint": "COMPOSED_FOREGROUND_READY",
+                        "votingPaint": "COMPOSED_FOREGROUND_READY" if voting else "NOT_RUN",
+                        "actualRasterPaintClaim": False,
+                    })
+
+    def test_reviewed_covers_reject_other_versions(self):
+        for identifier in self.identifiers:
+            for version in ("0.9.0", "1.1.1", "1.2.0", "2.0.0", "1.1.0 "):
+                with self.subTest(identifier=identifier, version=version):
+                    row = self.row(identifier)
+                    row["firstQuestionPaint"]["expected"]["themeVersion"] = version
+                    with self.assertRaisesRegex(ValueError, "^Public theme has no reviewed native paint contract$"):
+                        quality.verify_first_question_paint(row)
+
+    def test_cover_allowlist_does_not_admit_unreviewed_classic_revisions(self):
+        for identifier in ("great-guessoff", "story", "number-quest", "time-travellers", "around-the-world"):
+            with self.subTest(identifier=identifier):
+                with self.assertRaisesRegex(ValueError, "^Public theme has no reviewed native paint contract$"):
+                    quality.verify_first_question_paint(self.row(identifier))
+
+    def test_reviewed_covers_require_classic_engine_and_absent_original_family(self):
+        for identifier in self.identifiers:
+            for section, field, value, error in (
+                ("expected", "engine", "tadazz-original-stage", "Public theme has no reviewed native paint contract"),
+                ("expected", "originalFamily", identifier, "Public theme has no reviewed native paint contract"),
+                ("final", "engine", "tadazz-original-stage", "Wrong or unready native stage"),
+                ("final", "nativeFamily", identifier, "Wrong or unready native stage"),
+                ("final", "nativeVersion", "1.1.0", "Wrong or unready native stage"),
+            ):
+                with self.subTest(identifier=identifier, section=section, field=field):
+                    row = self.row(identifier)
+                    row["firstQuestionPaint"][section][field] = value
+                    with self.assertRaisesRegex(ValueError, "^" + error + "$"):
+                        quality.verify_first_question_paint(row)
+
+
 class PaintSourceControls(unittest.TestCase):
     def test_exact_additive_projection_preserves_all_original_runner_bytes(self):
         projected = quality.original_runner_projection((REPOSITORY / quality.RUNNER).read_bytes())

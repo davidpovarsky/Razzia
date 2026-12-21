@@ -1025,7 +1025,7 @@
     "next": "NEXT",
     "v4": {
       "nextQuestion": "NEXT QUESTION",
-      "focus": "FOCUS",
+      "focus": "QUESTION ON SCREEN",
       "chooseOne": "CHOOSE ONE",
       "votesLocked": "VOTES LOCKED",
       "choiceSelected": "CHOICE SELECTED",

@@ -58,6 +58,7 @@ SOURCE_PATHS = (
     "scripts/qa/test_quality_preview_custody.py",
     "scripts/qa/quality_original_assets.py",
     "scripts/qa/socket_shutdown_observation.mjs",
+    "scripts/qa/socket_load_startup.mjs",
     ".github/workflows/tql-public-previews.yml",
     ".github/actions/setup/action.yml",
     ".github/actions/seal-artifact/action.yml",
@@ -302,7 +303,9 @@ def verify_first_question_paint(row):
               or (row["id"] == "classroom" and expected.get("themeVersion") == "1.1.0"))
     require(expected.get("themeId") == PAINT_THEMES[row["id"]]
             and expected.get("themeVersion") in (
-                ("1.0.0", "1.1.0") if row["id"] in ("family-mixup", "classroom") else ("1.0.0",))
+                ("1.0.0", "1.1.0") if row["id"] in (
+                    "family-mixup", "classroom", "perfect-pair", "birthday-spotlight",
+                    "through-the-years", "the-big-12") else ("1.0.0",))
             and expected.get("engine") == ("tadazz-original-stage" if family else "tadazz-classic-stage")
             and expected.get("originalFamily") == (expected.get("themeId") if family else None)
             and expected.get("opacityFloor") == 0.01,

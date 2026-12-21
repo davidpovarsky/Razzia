@@ -59,12 +59,17 @@ function policyCheck(
       urlField &&
       value &&
       !policy.allowedPublicAssetUrls.has(value) &&
+      !policy.allowedPrivateAssetUrls?.has(value) &&
       context.storedUrls.get(JSON.stringify(context.path)) !== value
     ) {
       throw new ToolError("VALIDATION_FAILED")
     }
 
     if (urlField && value) {
+      if (policy.allowedPrivateAssetUrls?.has(value)) {
+        return
+      }
+
       const url = new URL(value)
 
       if (
@@ -228,6 +233,7 @@ function normalize(
     const theme = resolveShowTheme({
       selection: normalized.defaults?.showTheme,
       role: "manager",
+      registry: policy.themeRegistry,
     })
 
     if (theme.diagnostics.length > 20) {

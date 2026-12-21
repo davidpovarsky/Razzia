@@ -1,3 +1,7 @@
+import type {
+  TadazzV4Data,
+  TadazzV4Scene,
+} from "../../src/presentation/tadazz-v4/types"
 import { createRef } from "react"
 import { createRoot } from "react-dom/client"
 import { flushSync } from "react-dom"
@@ -11,6 +15,31 @@ import { TadazzV4StageAdapter } from "../../src/presentation/tadazz-show/TadazzV
 import type { TadazzStageHandle } from "../../src/presentation/tadazz-show/TadazzStage"
 import { FamilyShowTitleProvider } from "../../src/presentation/family-mixup/FamilyMixupScene"
 
+interface FinaleConfig {
+  theme?: string
+  count?: number
+  mode?: string
+  survey?: boolean
+  long?: boolean
+  images?: boolean
+  questionImage?: boolean
+  reduced?: boolean
+  paused?: boolean
+  name?: string | null
+  score?: number
+}
+
+function requireFixtureValue<Value>(
+  value: Value | null | undefined,
+  message: string,
+): Value {
+  if (value === null || value === undefined) {
+    throw new Error(message)
+  }
+
+  return value
+}
+
 const i18n = i18next.createInstance()
 await i18n.init({
   lng: "en",
@@ -18,22 +47,22 @@ await i18n.init({
   resources: { en: { translation: {} } },
   interpolation: { escapeValue: false },
 })
-const root = createRoot(document.getElementById("root")!)
-const photo =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240"><rect width="320" height="240" fill="#233e7d"/><circle cx="160" cy="120" r="80" fill="#ffc851"/></svg>',
-  )
+const root = createRoot(
+  requireFixtureValue(document.getElementById("root"), "Missing fixture root"),
+)
+const photo = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240"><rect width="320" height="240" fill="#233e7d"/><circle cx="160" cy="120" r="80" fill="#ffc851"/></svg>',
+)}`
 let generation = 0
 let stage = createRef<TadazzStageHandle>()
-let config: Record<string, any> = {}
+let config: FinaleConfig = {}
 const themeFor = (id: string) => {
   const definition = showThemeRegistry
     .listLatest()
     .find((theme) => theme.id === id)
 
   if (!definition) {
-    throw new Error("Unknown test theme: " + id)
+    throw new Error(`Unknown test theme: ${id}`)
   }
 
   return resolveShowTheme({
@@ -43,22 +72,29 @@ const themeFor = (id: string) => {
 }
 let theme = themeFor("family-mixup")
 const frame = () =>
-  new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => resolve())
+  })
 
 function render() {
   const count = config.count ?? 4
-  const percentages =
-    count === 3
-      ? [9, 0, 91]
-      : count === 5
-        ? [1, 0, 0, 0, 99]
-        : [0, 0, 0, 100].slice(0, count)
+  const percentages = (() => {
+    if (count === 3) {
+      return [9, 0, 91]
+    }
+
+    if (count === 5) {
+      return [1, 0, 0, 0, 99]
+    }
+
+    return [0, 0, 0, 100].slice(0, count)
+  })()
 
   if (count === 2) {
     percentages.splice(0, 2, 0, 100)
   }
 
-  const data = {
+  const data: TadazzV4Data = {
     question: "Which family moment should we celebrate?",
     title: config.mode === "interlude" ? "The Freunds Up Close" : undefined,
     teams: [
@@ -73,7 +109,7 @@ function render() {
       title:
         i === count - 1 && config.long
           ? "A long answer that must remain readable without overlapping the result badge"
-          : "Answer " + (i + 1),
+          : `Answer ${i + 1}`,
       ...(config.images ? { imageUrl: photo } : {}),
     })),
     counts: percentages,
@@ -99,13 +135,17 @@ function render() {
               <TadazzV4Stage
                 key={generation}
                 reducedMotion
-                initialScene={
-                  config.mode === "interlude"
-                    ? "interlude"
-                    : config.mode === "leaderboard"
-                      ? "leaderboard"
-                      : "survey-results"
-                }
+                initialScene={((): TadazzV4Scene => {
+                  if (config.mode === "interlude") {
+                    return "interlude"
+                  }
+
+                  if (config.mode === "leaderboard") {
+                    return "leaderboard"
+                  }
+
+                  return "survey-results"
+                })()}
                 initialData={data}
               />
             )}
@@ -116,22 +156,22 @@ function render() {
   )
 }
 
-async function load(next: Record<string, any>) {
+async function load(next: FinaleConfig) {
   config = { theme: "family-mixup", ...next }
-  generation++
+  generation += 1
   stage = createRef<TadazzStageHandle>()
-  theme = themeFor(config.theme)
+  theme = themeFor(requireFixtureValue(config.theme, "Missing fixture theme"))
 
   if (theme.definition.id !== config.theme) {
     throw new Error(
-      "Theme fell back: " + config.theme + " -> " + theme.definition.id,
+      `Theme fell back: ${config.theme} -> ${theme.definition.id}`,
     )
   }
 
   render()
 
   if (config.mode === "winner") {
-    await stage.current!.showFinale(
+    await requireFixtureValue(stage.current, "Missing finale stage").showFinale(
       config.name === null
         ? null
         : { name: config.name ?? "QA Champion", score: config.score ?? 4800 },
@@ -151,7 +191,13 @@ async function paused(value: boolean) {
   await frame()
 }
 async function finale() {
-  await stage.current!.showFullShowScene!("grand-finale", {})
+  const current = requireFixtureValue(stage.current, "Missing finale stage")
+
+  if (!current.showFullShowScene) {
+    throw new Error("Missing full-show scene API")
+  }
+
+  await current.showFullShowScene("grand-finale", {})
   await frame()
   await frame()
 }

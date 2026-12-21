@@ -1,25 +1,22 @@
+import { previewSampleSceneData } from "./preview-sample-scene-data"
+import type { ActiveSceneData } from "../../core/studio-timeline-schema"
 import { authoredQuestionSolutions } from "../../core/authored-question-values"
 import type { ApplicationPreviewFrame } from "../../core/show-library/application-preview-schema"
 import type { AuthoredPreviewChapter } from "../../core/show-library/full-show-preview-timeline"
 import type { ShowScene } from "../tadazz-show/presentation-scene"
 import type { StageQuestion } from "../tadazz-show/TadazzStage"
 
-const samplePlayer = {
-  en: "Sample player",
-  fr: "Joueur exemple",
-  de: "Beispielspieler",
-  es: "Jugador de ejemplo",
-  it: "Giocatore di esempio",
-  ja: "サンプルプレイヤー",
-  tr: "Örnek oyuncu",
-  vi: "Người chơi mẫu",
-  he: "שחקן לדוגמה",
-} as const
-
 /** Authored content goes through the same public scene projection as live play. */
 export function packagePreviewScene(
-  frame: ApplicationPreviewFrame,
-  chapter: AuthoredPreviewChapter,
+  frame: Pick<
+    ApplicationPreviewFrame,
+    "stagePhase" | "clock" | "role" | "locale"
+  > & { show: Pick<ApplicationPreviewFrame["show"], "cards"> },
+  chapter: Pick<AuthoredPreviewChapter, "cardIndex" | "phase">,
+  input: {
+    activeSceneData?: ActiveSceneData | null
+    questionPosition?: { number: number; total: number }
+  } = {},
 ): ShowScene {
   if (frame.stagePhase === "lobby") {
     return { kind: "lobby", key: "package-preview-lobby" }
@@ -41,36 +38,36 @@ export function packagePreviewScene(
       scene: { ...card, id: card.key },
       elapsedMs: frame.clock.elapsedMs,
       paused: frame.clock.paused,
-      ...(card.kind === "leaderboard"
-        ? {
-            activeSceneData: {
-              leaderboard: {
-                entries: [1, 2, 3].map((rank) => ({
-                  rank,
-                  displayName: `${samplePlayer[frame.locale]} ${rank}`,
-                  points: 3200 - rank * 400,
-                })),
-              },
-            },
-          }
-        : {}),
+      activeSceneData:
+        previewSampleSceneData(
+          card.kind,
+          input.activeSceneData,
+          frame.locale,
+        ) ?? undefined,
     }
   }
 
   const question: StageQuestion = {
     key: card.key,
     question: card.question,
-    number: frame.show.cards
-      .slice(0, chapter.cardIndex + 1)
-      .filter((item) => item.kind === "quiz" || item.kind === "survey").length,
-    totalQuestions: frame.show.cards.filter(
-      (item) => item.kind === "quiz" || item.kind === "survey",
-    ).length,
+    number:
+      input.questionPosition?.number ??
+      frame.show.cards
+        .slice(0, chapter.cardIndex + 1)
+        .filter((item) => item.kind === "quiz" || item.kind === "survey")
+        .length,
+    totalQuestions:
+      input.questionPosition?.total ??
+      frame.show.cards.filter(
+        (item) => item.kind === "quiz" || item.kind === "survey",
+      ).length,
     options:
       chapter.phase === "question"
         ? []
         : card.answers.map((answer) => ({
             label: answer.text,
+            ...(answer.alt ? { alt: answer.alt } : {}),
+            ...(answer.display !== "text" ? { display: answer.display } : {}),
             ...(answer.display !== "text" && answer.imageUrl
               ? {
                   image: answer.imageUrl,
@@ -100,8 +97,23 @@ export function packagePreviewScene(
     return {
       kind: "results",
       key: card.key,
+      ...(card.note ? { note: card.note } : {}),
       question,
       questionType: card.questionType,
+      questionMediaType: card.media?.type,
+      ...(card.questionType === "estimation" &&
+      card.options &&
+      "min" in card.options
+        ? {
+            estimation: {
+              min: card.options.min,
+              max: card.options.max,
+              target: authoredQuestionSolutions(card)?.[0] ?? card.options.min,
+              guessesCount: 0,
+              guesses: [],
+            },
+          }
+        : {}),
       reveal: {
         mode: card.kind,
         counts: card.answers.map(() => 0),
@@ -119,6 +131,11 @@ export function packagePreviewScene(
       key: card.key,
       question,
       questionType: card.questionType,
+      questionMediaType: card.media?.type,
+      media: card.media?.type
+        ? { type: card.media.type, url: card.media.url }
+        : undefined,
+      options: card.options,
       seconds: card.timeSeconds > 0 ? card.timeSeconds : null,
       remainingSeconds:
         frame.clock.deadlineMs === null
@@ -130,5 +147,15 @@ export function packagePreviewScene(
     }
   }
 
-  return { kind: "question", key: card.key, question }
+  return {
+    kind: "question",
+    key: card.key,
+    question,
+    questionType: card.questionType,
+    questionMediaType: card.media?.type,
+    media:
+      card.media?.type === "image"
+        ? { type: card.media.type, url: card.media.url }
+        : undefined,
+  }
 }

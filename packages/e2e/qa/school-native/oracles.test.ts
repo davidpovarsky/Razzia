@@ -1,12 +1,21 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
+import { quizzValidator } from "@razzia/common/validators/quizz"
+import { getPublicDemo } from "../../../../extensions/src/core/show-library/public-demo-catalogue"
+import { preflightShowImport } from "../../../../extensions/src/core/show-import-preflight"
+import { quizExtrasV2Schema } from "../../../../extensions/src/core/studio-timeline-schema"
 import {
+  assertAuthoredSchool,
   assertFinalLedger,
+  assertNativeQuestions,
+  assertSchoolLibraryListing,
   assertPersonalResult,
   countsFor,
   percentagesFor,
   SCHOOL_PLAYERS,
   SCHOOL_QUESTIONS,
+  SCHOOL_THEME,
+  SCHOOL_TIMELINE_KINDS,
   scoreBounds,
 } from "./oracles"
 
@@ -49,7 +58,7 @@ function ledgerFixture() {
     question: question.question,
     type: "single",
     time: 25,
-    cooldown: 3,
+    cooldown: 2,
     playMode: question.solution === null ? "survey" : "quiz",
     maxPoints: question.solution === null ? 0 : 1000,
     penalty: 0,
@@ -230,4 +239,229 @@ test("a fabricated final score or reordered ranking is rejected", () => {
   const second = ledgerFixture()
   second.ledger.players.reverse()
   assert.throws(() => assertFinalLedger(second.ledger, second.deltas))
+})
+
+test("actual classroom catalogue preserves all eight independently authored School cards", () => {
+  const demo = getPublicDemo("classroom")
+  assert(demo)
+  assert.equal(demo.metadata.id, "classroom")
+  assertAuthoredSchool(demo.show)
+})
+
+function convertedClassroom() {
+  const demo = getPublicDemo("classroom")
+  assert(demo)
+  assert.equal(demo.metadata.id, "classroom")
+  assert.equal(demo.metadata.questionCount, 8)
+  assertAuthoredSchool(demo.show)
+  const preflight = preflightShowImport(
+    JSON.stringify(demo.show),
+    "classroom.tada.json",
+  )
+  assert.equal(preflight.ok, true)
+  assert.deepEqual(preflight.issues, [])
+  assert(preflight.normalizedBundleDraft)
+  assert(preflight.summary)
+  assert.equal(preflight.summary.totalCards, 12)
+  assert.equal(preflight.summary.questionCount, 8)
+  assert.equal(preflight.summary.quizCount, 7)
+  assert.equal(preflight.summary.surveyCount, 1)
+  const bundle = preflight.normalizedBundleDraft
+  const quiz = quizzValidator.parse(bundle.quizz)
+  const extras = quizExtrasV2Schema.parse(bundle.extras)
+  assert.deepEqual(
+    extras.timeline.map((step) => step.kind),
+    SCHOOL_TIMELINE_KINDS,
+  )
+  assert.deepEqual(extras.defaults.showTheme, {
+    ...SCHOOL_THEME,
+    overrides: {},
+  })
+  assert.equal(extras.defaults.leaderboardPolicy, "cardOnly")
+  assert.equal(extras.questionIds.length, 8)
+  assert.equal(new Set(extras.questionIds).size, 8)
+  assert.deepEqual(
+    extras.timeline.flatMap((step) =>
+      step.kind === "question" ? [step.questionId] : [],
+    ),
+    extras.questionIds,
+  )
+
+  return { quiz, extras }
+}
+
+test("actual classroom conversion preserves all eight native questions and its serialized roundtrip", () => {
+  const { quiz, extras } = convertedClassroom()
+  assertNativeQuestions(quiz)
+  const serialized = JSON.stringify(quiz)
+  const restored = quizzValidator.parse(JSON.parse(serialized))
+  assertNativeQuestions(restored)
+  const survey = restored.questions.at(7)
+  assert(survey)
+  assert.equal(survey.solutions, undefined)
+  assert.equal(Object.hasOwn(survey, "solutions"), false)
+  const restoredExtras = quizExtrasV2Schema.parse(
+    JSON.parse(JSON.stringify(extras)),
+  )
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(restoredExtras)),
+    JSON.parse(JSON.stringify(extras)),
+  )
+})
+
+test("native School rejects explicit survey solutions and changed quiz solution indices", () => {
+  const { quiz } = convertedClassroom()
+  assertNativeQuestions(quiz)
+  for (const solutions of [[], [0], null, false, 0, "", {}]) {
+    const changed = {
+      ...quiz,
+      questions: quiz.questions.map((question, index) =>
+        index === 7 ? { ...question, solutions } : question,
+      ),
+    }
+    assert.throws(() => assertNativeQuestions(changed))
+  }
+  for (let index = 0; index < 7; index += 1) {
+    const original = quiz.questions.at(index)
+    assert(original)
+    const solution = original.solutions?.at(0)
+    assert(solution !== undefined)
+    for (const solutions of [undefined, [], [(solution + 1) % 4], null]) {
+      const changed = {
+        ...quiz,
+        questions: quiz.questions.map((question, questionIndex) =>
+          questionIndex === index ? { ...question, solutions } : question,
+        ),
+      }
+      assert.throws(() => assertNativeQuestions(changed))
+    }
+  }
+})
+
+function libraryWindow() {
+  return {
+    quizId: "school_contract_quiz",
+    importStartedAt: Date.parse("2026-12-07T12:00:00.000Z"),
+    listedAt: Date.parse("2026-12-07T12:00:02.000Z"),
+  }
+}
+
+function libraryRow(overrides: Record<string, unknown> = {}) {
+  return {
+    id: "school_contract_quiz",
+    subject: "School Files",
+    posterUrl: "/tadazz-show/school-files/poster.png",
+    questionCount: 8,
+    updatedAt: "2026-12-07T12:00:01.000Z",
+    ...overrides,
+  }
+}
+
+test("School library listing admits the complete independently expected metadata", () => {
+  const demo = getPublicDemo("classroom")
+  assert(demo)
+  assert.equal(demo.show.posterUrl, "/tadazz-show/school-files/poster.png")
+  assert.equal(demo.metadata.questionCount, 8)
+  const row = libraryRow()
+  const response = {
+    quizz: [
+      {
+        id: "existing_example",
+        subject: "Existing example",
+        questionCount: 1,
+        updatedAt: "2020-01-01T00:00:00.000Z",
+      },
+      row,
+    ],
+  }
+  assert.deepEqual(assertSchoolLibraryListing(response, libraryWindow()), row)
+})
+
+test("School library listing requires one exact subject and imported identity", () => {
+  const row = libraryRow()
+  for (const quizz of [
+    [],
+    [libraryRow({ id: "different_quiz" })],
+    [libraryRow({ subject: "Different title" })],
+    [row, libraryRow()],
+    [row, libraryRow({ id: "second_school" })],
+    [row, libraryRow({ subject: "Duplicate imported identity" })],
+  ]) {
+    assert.throws(() => assertSchoolLibraryListing({ quizz }, libraryWindow()))
+  }
+})
+
+test("School library listing rejects missing altered or additional metadata", () => {
+  for (const override of [
+    { questionCount: 7 },
+    { questionCount: 9 },
+    { questionCount: "8" },
+    { posterUrl: "/tadazz-show/school-files/wrong.png" },
+    { posterUrl: "" },
+    { posterUrl: null },
+    { unexpected: "metadata must not be silently discarded" },
+  ]) {
+    assert.throws(() =>
+      assertSchoolLibraryListing(
+        { quizz: [libraryRow(override)] },
+        libraryWindow(),
+      ),
+    )
+  }
+  for (const field of [
+    "id",
+    "subject",
+    "posterUrl",
+    "questionCount",
+    "updatedAt",
+  ]) {
+    const row: Record<string, unknown> = libraryRow()
+    const missing = Object.fromEntries(
+      Object.entries(row).filter(([key]) => key !== field),
+    )
+    assert.throws(() =>
+      assertSchoolLibraryListing({ quizz: [missing] }, libraryWindow()),
+    )
+  }
+})
+
+test("School library listing rejects stale future or noncanonical update times", () => {
+  for (const updatedAt of [
+    "2026-12-07T11:59:59.999Z",
+    "2026-12-07T12:00:02.001Z",
+    "2026-12-07T12:00:01Z",
+    "2026-12-07T14:00:01.000+02:00",
+    "not-a-date",
+    "",
+    0,
+    null,
+    undefined,
+  ]) {
+    assert.throws(() =>
+      assertSchoolLibraryListing(
+        { quizz: [libraryRow({ updatedAt })] },
+        libraryWindow(),
+      ),
+    )
+  }
+})
+
+test("School library listing rejects invalid import observation windows", () => {
+  const valid = libraryWindow()
+  for (const observation of [
+    { ...valid, quizId: "" },
+    { ...valid, quizId: "../other" },
+    { ...valid, importStartedAt: Number.NaN },
+    { ...valid, importStartedAt: Number.POSITIVE_INFINITY },
+    { ...valid, importStartedAt: 0 },
+    { ...valid, importStartedAt: valid.importStartedAt + 0.5 },
+    { ...valid, listedAt: Number.NaN },
+    { ...valid, listedAt: Number.POSITIVE_INFINITY },
+    { ...valid, listedAt: valid.importStartedAt - 1 },
+    { ...valid, listedAt: valid.listedAt + 0.5 },
+  ]) {
+    assert.throws(() =>
+      assertSchoolLibraryListing({ quizz: [libraryRow()] }, observation),
+    )
+  }
 })

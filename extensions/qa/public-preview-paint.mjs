@@ -19,6 +19,15 @@ const themes = Object.freeze({
   "around-the-world": "around-the-world",
 })
 
+// These exact cover revisions retain the classic native question/answers/timer.
+// Their definitions clone the registered 1.0 revisions without changing rendererId.
+const classicCoverRevisions = Object.freeze({
+  "perfect-pair": "1.1.0",
+  "birthday-spotlight": "1.1.0",
+  "through-the-years": "1.1.0",
+  "the-big-12": "1.1.0",
+})
+
 const normalize = (value) => value.replace(/\s+/gu, " ").trim()
 
 function requireCondition(value, message) {
@@ -36,7 +45,9 @@ export function authoredPaintExpectation(id, card, theme) {
     id === "family-mixup" || (id === "classroom" && theme.version === "1.1.0")
   requireCondition(
     theme.version === "1.0.0" ||
-      (["family-mixup", "classroom"].includes(id) && theme.version === "1.1.0"),
+      (["family-mixup", "classroom"].includes(id) && theme.version === "1.1.0") ||
+      (Object.hasOwn(classicCoverRevisions, id) &&
+        theme.version === classicCoverRevisions[id]),
     "Public theme revision has no reviewed native paint contract",
   )
   requireCondition(

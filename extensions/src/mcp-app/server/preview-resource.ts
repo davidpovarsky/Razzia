@@ -34,6 +34,7 @@ export interface PreviewUiResource {
   sha256: string
   csp: z.infer<typeof cspSchema>
   /** Deployment's actual artifact/runtime/media permission, checked per read. */
+  domain?: string
   canServe(): boolean
 }
 
@@ -50,6 +51,8 @@ export function preparePreviewUiResource(input: PreviewUiResource) {
   }
 
   const csp = cspSchema.parse(input.csp)
+  const domain =
+    input.domain === undefined ? undefined : origin.parse(input.domain)
 
   if (
     utf8Bytes(JSON.stringify(html)) + 2 * utf8Bytes(JSON.stringify(csp)) >
@@ -62,6 +65,7 @@ export function preparePreviewUiResource(input: PreviewUiResource) {
 
   return Object.freeze({
     csp,
+    ...(domain ? { domain } : {}),
     read() {
       try {
         const permitted: unknown = input.canServe()

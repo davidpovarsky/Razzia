@@ -19,7 +19,11 @@ export function MockEditorProvider({
     const theme = showThemeRegistry
       .listLatest()
       .find((item) => item.id === "retro-tv")!
-    initial.defaults.showTheme = { id: theme.id, version: theme.version }
+    initial.defaults.showTheme = {
+      id: theme.id,
+      version: theme.version,
+      overrides: {},
+    }
     initial.mediaCatalog = [
       {
         name: "calm.wav",

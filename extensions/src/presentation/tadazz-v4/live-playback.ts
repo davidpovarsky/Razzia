@@ -1,5 +1,18 @@
 import type { TadazzV4LivePlayback, TadazzV4Scene } from "./types"
 
+/** Read at the native commit, after any awaited outgoing choreography. */
+export function readLiveResultElapsedMs(
+  livePlayback: TadazzV4LivePlayback | undefined,
+): number | undefined {
+  const elapsedMs = livePlayback?.readResultElapsedMs
+    ? livePlayback.readResultElapsedMs()
+    : livePlayback?.resultElapsedMs
+
+  return typeof elapsedMs === "number" && Number.isFinite(elapsedMs)
+    ? Math.max(0, elapsedMs)
+    : undefined
+}
+
 /** Live authority takes precedence over the separate imperative preview clock. */
 export function pausedCountdownRemainingMsFor(
   livePlayback: TadazzV4LivePlayback | undefined,
@@ -51,13 +64,17 @@ export function resultElapsedMsToReconcile(
   previous: TadazzV4LivePlayback | undefined,
   next: TadazzV4LivePlayback | undefined,
 ): number | undefined {
-  if (!next || !Number.isFinite(next.resultElapsedMs)) return undefined
+  if (!next) {
+    return undefined
+  }
+
   const reconnected =
     next.transportKey !== undefined &&
     next.transportKey !== previous?.transportKey
-  return next.paused || next.paused !== previous?.paused || reconnected
-    ? Math.max(0, next.resultElapsedMs ?? 0)
-    : undefined
+  const authorityBoundary =
+    next.paused || next.paused !== previous?.paused || reconnected
+
+  return authorityBoundary ? readLiveResultElapsedMs(next) : undefined
 }
 
 /**

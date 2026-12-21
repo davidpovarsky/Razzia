@@ -31,7 +31,7 @@ function useStudioThemeAdmission(
   source: ReturnType<typeof nativeBundleToAuthoredShow> | null,
 ) {
   const themeRegistry = useInstalledThemeCatalog()
-  const accountId = getClientId() ?? ""
+  const accountId = getClientId()
   const selection = useMemo(
     () =>
       showThemeSelectionSchema.parse(
@@ -54,18 +54,19 @@ function useStudioThemeAdmission(
   const requiredReferences = useMemo(
     () =>
       references.filter(
-        ({ selection, composition }) =>
-          composition ||
-          (selection &&
-            themeRegistry.get(selection.id, selection.version)?.kind ===
-              "sandboxed-react"),
+        ({ selection: referenceSelection, composition }) =>
+          composition ??
+          (referenceSelection &&
+            themeRegistry.get(referenceSelection.id, referenceSelection.version)
+              ?.kind === "sandboxed-react"),
       ),
     [references, themeRegistry],
   )
   const required = requiredReferences.length > 0
   const unresolved = references.some(
-    ({ selection }) =>
-      selection && !themeRegistry.get(selection.id, selection.version),
+    ({ selection: referenceSelection }) =>
+      referenceSelection &&
+      !themeRegistry.get(referenceSelection.id, referenceSelection.version),
   )
   const query = useQuery({
     queryKey: [
@@ -90,7 +91,13 @@ function useStudioThemeAdmission(
           Awaited<ReturnType<typeof loadStudioPreviewAdmission>>["appearance"]
         >
       > = {}
-      for (const reference of requiredReferences) {
+      const loadReference = async (index: number): Promise<void> => {
+        const reference = requiredReferences.at(index)
+
+        if (!reference) {
+          return
+        }
+
         const selected = reference.selection ?? createDefaultShowTheme()
         const admission = await loadStudioPreviewAdmission({
           accountId,
@@ -100,12 +107,20 @@ function useStudioThemeAdmission(
           mediaUrls,
           signal: abort,
         })
-        if (admission.appearance && reference.composition)
+
+        if (admission.appearance && reference.composition) {
           appearances[compositionSelectionKey(reference.composition)] =
             admission.appearance
-        if (admission.packageContext && !("kind" in admission.packageContext))
+        }
+
+        if (admission.packageContext && !("kind" in admission.packageContext)) {
           contexts.push(admission.packageContext)
+        }
+
+        return loadReference(index + 1)
       }
+      await loadReference(0)
+
       return {
         appearance: pin ? appearances[compositionSelectionKey(pin)] : undefined,
         appearances,
@@ -118,40 +133,63 @@ function useStudioThemeAdmission(
     // Package runtime grants expire after five minutes; renew through the owner.
     refetchInterval: required ? 240_000 : false,
   })
+  const admittedAppearance = query.data?.appearance
   const appearance = useMemo(
     () =>
-      query.data?.appearance
+      admittedAppearance
         ? {
-            ...query.data.appearance,
-            document: { ...query.data.appearance.document, selection },
+            ...admittedAppearance,
+            document: { ...admittedAppearance.document, selection },
           }
         : undefined,
-    [query.data?.appearance, selection],
+    [admittedAppearance, selection],
   )
+  const admittedAppearances = query.data?.appearances
   const appearances = useMemo(() => {
-    if (!query.data?.appearances) return undefined
+    if (!admittedAppearances) {
+      return undefined
+    }
+
     return pin && appearance
       ? {
-          ...query.data.appearances,
+          ...admittedAppearances,
           [compositionSelectionKey(pin)]: appearance,
         }
-      : query.data.appearances
-  }, [query.data?.appearances, pin, appearance])
-  const admission =
-    unresolved || theme.diagnostics.length
-      ? { status: "unavailable" as const, reason: "preview-theme-unavailable" }
-      : required && (!accountId || query.isError)
-        ? {
-            status: "unavailable" as const,
-            reason: !accountId
-              ? "preview-account-unavailable"
-              : query.error instanceof Error
-                ? query.error.message
-                : "preview-admission-unavailable",
-          }
-        : required && !query.data
-          ? { status: "loading" as const }
-          : { status: "ready" as const }
+      : admittedAppearances
+  }, [admittedAppearances, pin, appearance])
+  const resolveAdmission = () => {
+    if (unresolved || theme.diagnostics.length) {
+      return {
+        status: "unavailable" as const,
+        reason: "preview-theme-unavailable",
+      }
+    }
+
+    if (required && !accountId) {
+      return {
+        status: "unavailable" as const,
+        reason: "preview-account-unavailable",
+      }
+    }
+
+    if (required && query.isError) {
+      return {
+        status: "unavailable" as const,
+        reason:
+          query.error instanceof Error
+            ? query.error.message
+            : "preview-admission-unavailable",
+      }
+    }
+
+    if (required && !query.data) {
+      return { status: "loading" as const }
+    }
+
+    return { status: "ready" as const }
+  }
+  const admission = resolveAdmission()
+
   return {
     themeRegistry,
     appearance: admission.status === "ready" ? appearance : undefined,
@@ -182,15 +220,14 @@ export function provisionalStudioSource<
           : {}),
       }))
     } else if (card.kind === "opening" || card.kind === "closing") {
-      card.title ||= hebrew
-        ? card.kind === "opening"
-          ? "ברוכים הבאים"
-          : "תודה שהשתתפתם"
-        : card.kind === "opening"
-          ? "Welcome"
-          : "Thanks for playing"
+      if (card.kind === "opening") {
+        card.title ||= hebrew ? "ברוכים הבאים" : "Welcome"
+      } else {
+        card.title ||= hebrew ? "תודה שהשתתפתם" : "Thanks for playing"
+      }
     }
   }
+
   return source
 }
 
@@ -204,7 +241,10 @@ export function useStudioPreviewSource() {
   const subject = useWatch({ control, name: "subject" })
   const locale = defaults.presentationLocale ?? i18n.language
   const source = useMemo(() => {
-    if (!extras) return null
+    if (!extras) {
+      return null
+    }
+
     try {
       return provisionalStudioSource(
         nativeBundleToAuthoredShow(
@@ -235,11 +275,21 @@ export function useStudioPreviewSource() {
   const keys = useMemo(() => {
     let question = 0,
       scene = 0
-    return timeline.map((item) =>
-      item.kind === "question"
-        ? `Q${String(++question).padStart(2, "0")}`
-        : `${item.kind.toUpperCase()}_${String(++scene).padStart(2, "0")}`,
-    )
+    const generatedKeys: string[] = []
+
+    for (const item of timeline) {
+      if (item.kind === "question") {
+        question += 1
+        generatedKeys.push(`Q${String(question).padStart(2, "0")}`)
+      } else {
+        scene += 1
+        generatedKeys.push(
+          `${item.kind.toUpperCase()}_${String(scene).padStart(2, "0")}`,
+        )
+      }
+    }
+
+    return generatedKeys
   }, [timeline])
   const admission = useStudioThemeAdmission(source)
   const active = source
@@ -253,6 +303,7 @@ export function useStudioPreviewSource() {
   const appearance = activePin
     ? admission.appearances?.[compositionSelectionKey(activePin)]
     : undefined
+
   return { source, keys, locale, timeline, ...admission, appearance }
 }
 
@@ -282,6 +333,7 @@ export function useStudioCatalogueSource() {
       answers: words.map((text) => ({ text, display: "text" })),
       timeSeconds: 20,
     }
+
     return tadaShowV1Schema.parse({
       format: "tada-show",
       version: 1,
@@ -361,6 +413,7 @@ export function useStudioCatalogueSource() {
     registry,
   ])
   const admission = useStudioThemeAdmission(source)
+
   return {
     source,
     keys: source.cards.map((card) => card.key),

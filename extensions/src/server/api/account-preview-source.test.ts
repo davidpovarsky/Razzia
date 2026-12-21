@@ -20,6 +20,7 @@ import { normalizeApplicationPreviewDraft } from "../../core/show-library/applic
 import {
   readAccountPreviewSource,
   readAccountPosterSource,
+  readAccountThemePreviewSource,
   readAccountPreviewAssets,
   PreviewSourceError,
 } from "./account-preview-source"
@@ -43,8 +44,9 @@ it("public sources bind only approved catalogue IDs and can be explicitly withdr
     "torah-quiz",
     "retro-tv",
     "quiz",
-  ])
+  ]) {
     expect(readPublicPreviewSource(id)).toBeNull()
+  }
   expect(readPublicPreviewSource("../quiz")).toBeNull()
   const source = readPublicPreviewSource("great-guessoff")
   expect(source?.source.kind).toBe("published-demo")
@@ -109,6 +111,47 @@ const digest = (file: string) =>
   createHash("sha256").update(readFileSync(file)).digest("hex")
 
 describe("account-owned preview source is a read-only projection", () => {
+  it("reauthorizes a temporary builder theme without changing the saved game or its revision", () => {
+    const owner = fixture(true)
+    const files = [
+      owner.getPath("quizz/source.json"),
+      owner.getPath("extensions/quizzes/owned-game.json"),
+    ]
+    const before = files.map(digest)
+    const saved = readAccountPreviewSource(owner, "owned-game")
+    const readPackageContext = vi.fn(() => undefined)
+    const temporary = readAccountThemePreviewSource(
+      { ...owner, readPackageContext },
+      "owned-game",
+      { id: "family-mixup", version: "1.1.0" },
+    )
+    expect(temporary.show.defaults?.showTheme).toEqual({
+      id: "family-mixup",
+      version: "1.1.0",
+      overrides: {},
+    })
+    expect(temporary.source).toEqual(saved.source)
+    expect(readPackageContext).toHaveBeenCalledWith(
+      temporary.show,
+      temporary.assets,
+    )
+    expect(files.map(digest)).toEqual(before)
+    expect(readAccountPreviewSource(owner, "owned-game")).toEqual(saved)
+    expect(() =>
+      readAccountThemePreviewSource(
+        {
+          ...owner,
+          readPackageContext: () => {
+            throw new PreviewSourceError(409)
+          },
+        },
+        "owned-game",
+        { id: "foreign-package", version: "1.0.0" },
+      ),
+    ).toThrow("Preview source unavailable")
+    expect(files.map(digest)).toEqual(before)
+  })
+
   it("renders an authored poster question even when other questions use retired external media", () => {
     const owner = fixture(false)
     const file = owner.getPath("quizz/source.json")

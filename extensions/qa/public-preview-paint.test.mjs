@@ -618,3 +618,165 @@ test("deliberate aggregate-opacity bypass is caught by the independent nested-op
   )
   assert.equal(f.ready(), false)
 })
+
+const celebrationQuestions = Object.freeze({
+  "perfect-pair": "Which of these adorable children is our chosson?",
+  "birthday-spotlight":
+    "Which of these children grew up to become our birthday star?",
+  "through-the-years": "In which year did our family's story begin?",
+  "the-big-12":
+    "Which of these adorable little girls is our Bas Mitzvah girl?",
+})
+
+function celebrationFixture(id, phase = "voting") {
+  const f = fixture({ phase })
+  const card = {
+    ...f.card,
+    key: "question-1",
+    kind: "quiz",
+    question: celebrationQuestions[id],
+  }
+  const expected = authoredPaintExpectation(id, card, {
+    id,
+    version: "1.1.0",
+  })
+  f.wrapper.attributes["data-preview-theme"] = id
+  f.native.attributes["data-question-key"] = card.key
+  f.heading.textContent = card.question
+  const initial = samplePublicPreviewPaint(f.root, expected)
+  const sample = () => samplePublicPreviewPaint(f.root, expected)
+  const ready = () => firstQuestionIsPresented(initial, sample(), expected)
+
+  return { ...f, card, expected, initial, sample, ready }
+}
+
+for (const id of Object.keys(celebrationQuestions)) {
+  test(`${id} 1.1 retains the exact classic authored reading and voting contract`, () => {
+    for (const phase of ["question", "voting"]) {
+      const f = celebrationFixture(id, phase)
+      const current = f.sample()
+      assert.equal(f.expected.engine, "tadazz-classic-stage")
+      assert.equal(f.expected.originalFamily, null)
+      assert.equal(f.expected.themeId, id)
+      assert.equal(f.expected.themeVersion, "1.1.0")
+      assert.equal(current.nativeFamily, null)
+      assert.equal(current.nativeVersion, null)
+      assert.equal(current.heading[0].text, celebrationQuestions[id])
+      assert.equal(f.ready(), true)
+      assert.equal(current.choices.length, phase === "voting" ? 4 : 0)
+      assert.equal(current.timerDigitsOwnedByFrame, phase === "voting")
+    }
+  })
+}
+
+test("celebration cover revision admission preserves legacy and rejects unreviewed versions", () => {
+  const f = fixture()
+
+  for (const id of Object.keys(celebrationQuestions)) {
+    const legacy = authoredPaintExpectation(id, f.card, {
+      id,
+      version: "1.0.0",
+    })
+    assert.equal(legacy.engine, "tadazz-classic-stage")
+    assert.equal(legacy.originalFamily, null)
+
+    for (const version of ["0.9.0", "1.1.1", "1.2.0", "2.0.0", "1.1.0 "]) {
+      assert.throws(
+        () => authoredPaintExpectation(id, f.card, { id, version }),
+        /Public theme revision has no reviewed native paint contract/u,
+      )
+    }
+  }
+
+  for (const [id, themeId] of [
+    ["great-guessoff", "tadazz-classic"],
+    ["story", "story-builder"],
+    ["number-quest", "number-quest"],
+    ["time-travellers", "time-travellers"],
+    ["around-the-world", "around-the-world"],
+  ]) {
+    assert.throws(
+      () =>
+        authoredPaintExpectation(id, f.card, {
+          id: themeId,
+          version: "1.1.0",
+        }),
+      /Public theme revision has no reviewed native paint contract/u,
+    )
+  }
+})
+
+test("all four celebration covers keep composed paint, identity, answer and timer guards", () => {
+  const faults = [
+    (f) => {
+      f.heading.textContent = "A different authored question"
+    },
+    (f) => {
+      f.panel.children = []
+    },
+    (f) => {
+      f.host.style.opacity = "0"
+    },
+    (f) => {
+      for (const element of [f.heading, f.panel, f.scene]) {
+        element.style.opacity = "0.1"
+      }
+    },
+    (f) => {
+      f.cards[3].style.opacity = "0"
+    },
+    (f) => {
+      f.scene.children = f.scene.children.filter((item) => item !== f.cards[3])
+    },
+    (f) => {
+      f.frame.children = []
+    },
+    (f) => {
+      f.frame.children = []
+      f.digits.parentElement = f.scene
+      f.scene.children.push(f.digits)
+    },
+    (f) => {
+      f.wrapper.attributes["data-preview-engine"] = "tadazz-original-stage"
+      f.native.attributes["data-original-family"] = f.expected.themeId
+      f.native.attributes["data-original-version"] = "1.1.0"
+    },
+  ]
+
+  for (const id of Object.keys(celebrationQuestions)) {
+    for (const fault of faults) {
+      const f = celebrationFixture(id)
+      assert.equal(f.ready(), true)
+      fault(f)
+      assert.equal(f.ready(), false)
+    }
+  }
+})
+
+test("a deliberate cover-version equality bypass is rejected by the unknown-version control", async () => {
+  const source = readFileSync(
+    new URL("./public-preview-paint.mjs", import.meta.url),
+    "utf8",
+  )
+  const original = "theme.version === classicCoverRevisions[id]"
+  assert.equal(source.split(original).length, 2)
+  const mutated = source.replace(original, "true")
+  const broken = await import(
+    `data:text/javascript;base64,${Buffer.from(mutated).toString("base64")}`
+  )
+  const f = fixture()
+
+  for (const id of Object.keys(celebrationQuestions)) {
+    const unknown = { id, version: "9.0.0" }
+    assert.throws(() =>
+      assert.throws(
+        () => broken.authoredPaintExpectation(id, f.card, unknown),
+        /Public theme revision has no reviewed native paint contract/u,
+      ),
+    )
+    assert.throws(
+      () => authoredPaintExpectation(id, f.card, unknown),
+      /Public theme revision has no reviewed native paint contract/u,
+    )
+  }
+})
