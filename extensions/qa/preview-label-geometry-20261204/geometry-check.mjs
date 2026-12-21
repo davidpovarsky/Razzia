@@ -196,15 +196,23 @@ function state(page) {
         return {
           ...viewState,
           badges: [...shadow.querySelectorAll(".answer-result-badge")]
-            .filter((element) => getComputedStyle(element).visibility !== "hidden")
-            .map((element) => ({ text: element.textContent, rect: box(element) })),
+            .filter(
+              (element) => getComputedStyle(element).visibility !== "hidden",
+            )
+            .map((element) => ({
+              text: element.textContent,
+              rect: box(element),
+            })),
           numbers: [
             ...shadow.querySelectorAll(
               ".og-choice-number,.fm-answer-index,.answer-index",
             ),
           ]
             .filter((element) => element.getBoundingClientRect().height > 0)
-            .map((element) => ({ text: element.textContent, rect: box(element) })),
+            .map((element) => ({
+              text: element.textContent,
+              rect: box(element),
+            })),
           fitOverflow: [
             ...shadow.querySelectorAll('[data-fit-overflow="true"]'),
           ].map((element) => element.textContent),

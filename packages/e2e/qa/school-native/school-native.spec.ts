@@ -23,6 +23,7 @@ import {
 import {
   observeReveal,
   schoolFrame,
+  schoolQuestionFrame,
   armSchoolObservation,
   type SchoolObservationRecord,
   type SchoolFrame,
@@ -639,31 +640,21 @@ test("School Files 1.1: eight original public questions with real votes, paused 
       const stepIndex = index < 4 ? index + 1 : index + 2
       const step = imported.extras.timeline.at(stepIndex)
       assert(step?.kind === "question" && step.questionId === questionId)
-      await expect
-        .poll(() => activeStep(hostWire))
-        .toMatchObject({
-          id: step.id,
-          kind: "question",
-          questionId,
-          stepIndex,
-          totalSteps: 12,
-        })
-      await expect(
-        manager.getByTestId("tadazz-question-panel").locator(".q-text"),
-      ).toHaveText(expected.question)
-      await expect
-        .poll(async () => {
-          const frame = await schoolFrame(manager)
-
-          return (
-            frame.nativeQuestionKey === `${expected.question}#${index + 1}` &&
-            frame.scene === "question" &&
-            frame.cards.length === 0 &&
-            frame.headingPaint.presented
-          )
-        })
-        .toBe(true)
-      const questionOnly = await schoolFrame(manager)
+      const [questionOnly] = await Promise.all([
+        schoolQuestionFrame(manager, `${expected.question}#${index + 1}`),
+        expect
+          .poll(() => activeStep(hostWire))
+          .toMatchObject({
+            id: step.id,
+            kind: "question",
+            questionId,
+            stepIndex,
+            totalSteps: 12,
+          }),
+        expect(
+          manager.getByTestId("tadazz-question-panel").locator(".q-text"),
+        ).toHaveText(expected.question),
+      ])
       assertQuestionPaint(questionOnly, index)
       expect(questionOnly.timer.frames).toBe(0)
       await waitForRecordedVoting(hostWire, questionId)

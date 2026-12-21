@@ -34,6 +34,7 @@ export function StudioQuestionImportControls() {
     t(`extensions:studio.questionImport.${key}`, options ?? {})
   const { extrasStatus, quizzId, questions } = useQuizzEditor()
   const { captureStudioSnapshot, editStudioContent } = useStudioEditor()
+  const libraryTrigger = useRef<HTMLButtonElement | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const inFlight = useRef(false)
   const owner = useRef(quizzId)
@@ -294,7 +295,10 @@ export function StudioQuestionImportControls() {
           type="button"
           className="studio-next-question-import-action"
           disabled={!ready || busy}
-          onClick={() => void browse()}
+          onClick={(event) => {
+            libraryTrigger.current = event.currentTarget
+            void browse()
+          }}
           data-testid="studio-question-library-button"
         >
           <BookOpen size={15} aria-hidden="true" />
@@ -341,6 +345,16 @@ export function StudioQuestionImportControls() {
           description={label("libraryDescription")}
           open={openLibrary}
           onOpenChange={setOpenLibrary}
+          onClose={() => {
+            // Wait for the modal to release focus before returning to the invoking button.
+            requestAnimationFrame(() => {
+              const trigger = libraryTrigger.current
+
+              if (trigger?.isConnected && !trigger.disabled) {
+                trigger.focus({ preventScroll: true })
+              }
+            })
+          }}
           closeLabel={t("common:close")}
           className="studio-question-library-dialog"
           data-testid="studio-question-library"
@@ -407,7 +421,7 @@ export function StudioQuestionImportControls() {
                     {label("clear")}
                   </Button>
                 </div>
-                <div className="border-accent max-h-[42dvh] overflow-y-auto rounded-md border">
+                <div className="studio-question-library-list border-accent max-h-[42dvh] overflow-y-auto rounded-md border">
                   {filtered.slice(0, visible).map((entry) => (
                     <div
                       key={entry.id}

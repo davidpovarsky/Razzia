@@ -1,3 +1,6 @@
+import { StoryTurn, prepareStoryImage } from "./StoryTurn"
+import storyArt from "../../core/show-themes/story-screens.json" with { type: "json" }
+import { StoryBook, storyScreen } from "./StoryBook"
 import { SchoolFilesPlaybackProvider } from "../school-files/SchoolFilesScene"
 import {
   type CSSProperties,
@@ -177,7 +180,40 @@ export const TadazzV4Stage = forwardRef<
     ].includes(scene) &&
     !data.photoLayout &&
     !customScreenActive
+  const story =
+    theme?.definition.id === "story-builder" &&
+    theme.definition.version === "1.2.0" &&
+    !customScreenActive &&
+    (!data.backgroundUrl ||
+      theme.definition.assets.some(
+        (asset) => asset.url === data.backgroundUrl,
+      )) &&
+    !data.backgroundFill &&
+    !data.eventArtworkUrl &&
+    !theme.requested.overrides.slots?.[visualSlot] &&
+    !theme.scopeOverrides.slots?.[visualSlot] &&
+    storyScreen(scene, data)
+  const isBook = Boolean(story)
+  useEffect(() => {
+    if (!isBook) {
+      return
+    }
+
+    let stopped = false
+    // Decode one image at a time to avoid competing with the active scene.
+    const preload = (index: number) =>
+      stopped ? undefined : prepareStoryImage(storyArt[index].url)
+    void [1, 2, 4, 5, 6, 0, 9, 3, 7, 8].reduce<Promise<void>>(
+      (queue, index) => queue.then(preload.bind(null, index)),
+      Promise.resolve(),
+    )
+
+    return () => {
+      stopped = true
+    }
+  }, [isBook])
   const nativePortraitSupported =
+    !story &&
     supportsNativeStagePortrait(theme, visualSlot, {
       data,
       assetBaseUrl:
@@ -272,10 +308,12 @@ export const TadazzV4Stage = forwardRef<
       })
     }
     fit()
+    // Story Builder uses a fixed canvas. Fit it in the same resize delivery
+    // so WebKit cannot paint the sidebar thumbnail scale in the full editor.
     const observer =
       typeof ResizeObserver === "undefined"
         ? null
-        : new ResizeObserver(scheduleFit)
+        : new ResizeObserver(story ? fit : scheduleFit)
     observer?.observe(viewport)
     window.addEventListener("resize", fit)
 
@@ -287,7 +325,7 @@ export const TadazzV4Stage = forwardRef<
       observer?.disconnect()
       window.removeEventListener("resize", fit)
     }
-  }, [fitRevision, originalFamily, nativePortraitSupported])
+  }, [fitRevision, originalFamily, nativePortraitSupported, story])
   const start = useCallback(
     (
       requestedScene: TadazzV4Scene,
@@ -682,11 +720,30 @@ export const TadazzV4Stage = forwardRef<
 
     const { questionKey } = view.data
 
-    return observeQuestionPresentation(element, () => {
-      if (sequence.current === view.revision) {
-        callbackRef.current.onQuestionPresented?.(questionKey)
+    let disposed = false
+    let disconnect: (() => void) | undefined = undefined
+    const observe = () => {
+      if (disposed) {
+        return
       }
-    })
+
+      disconnect = observeQuestionPresentation(element, () => {
+        if (sequence.current === view.revision) {
+          callbackRef.current.onQuestionPresented?.(questionKey)
+        }
+      })
+    }
+
+    if (story) {
+      void prepareStoryImage(storyArt[story - 1].url).then(observe)
+    } else {
+      observe()
+    }
+
+    return () => {
+      disposed = true
+      disconnect?.()
+    }
   }, [view?.revision, view?.scene])
   useEffect(
     () => () => {
@@ -728,21 +785,28 @@ export const TadazzV4Stage = forwardRef<
         : {}),
       showPercentages: data.showPercentages ?? showPercentagesRef.current,
     }
-    sceneContent = originalFamily ? (
-      <OriginalThemeScene
-        family={originalFamily}
-        scene={view.scene}
-        data={sceneData}
-        motionOwnsCountdownText
-      />
-    ) : (
-      <StageSceneV4
-        scene={view.scene}
-        data={sceneData}
-        assetBase={assetBase}
-        motionOwnsCountdownText
-      />
-    )
+
+    if (story) {
+      sceneContent = (
+        <StoryBook scene={scene} screen={story} data={sceneData} motionOwned />
+      )
+    } else {
+      sceneContent = originalFamily ? (
+        <OriginalThemeScene
+          family={originalFamily}
+          scene={view.scene}
+          data={sceneData}
+          motionOwnsCountdownText
+        />
+      ) : (
+        <StageSceneV4
+          scene={view.scene}
+          data={sceneData}
+          assetBase={assetBase}
+          motionOwnsCountdownText
+        />
+      )
+    }
   }
 
   if (originalFamily === "school-files") {
@@ -781,6 +845,7 @@ export const TadazzV4Stage = forwardRef<
           className={["tzv4-stage", isShow && "stage-show"]
             .filter(Boolean)
             .join(" ")}
+          data-book-stage={story ? "true" : undefined}
           data-theme-palette={paletteTheme?.definition.id}
           data-theme-inheritance={inheritance}
           data-theme-slot={visualSlot}
@@ -827,7 +892,7 @@ export const TadazzV4Stage = forwardRef<
           {inheritance !== "independent" && <div className="veil" />}
           {(paletteTheme?.definition.id === "number-quest" ||
             paletteTheme?.definition.id === "staff-party") &&
-            !data?.eventArtworkUrl && (
+            !data.eventArtworkUrl && (
               <CatalogueArt
                 theme={paletteTheme.definition.id}
                 slot={visualSlot}
@@ -854,7 +919,10 @@ export const TadazzV4Stage = forwardRef<
           <NativeStageCapabilityProvider value={registerNativeCapability}>
             <NativeStageLayoutProvider value={nativeLayout}>
               <div className="tzv4-scene-root" key={view?.contentRevision}>
-                {sceneContent}
+                {sceneContent ??
+                  (story && !view ? (
+                    <StoryBook scene="interlude" screen={6} data={data} />
+                  ) : null)}
               </div>
               {customScreen ? (
                 <div className="tzv4-custom-root">
@@ -874,6 +942,15 @@ export const TadazzV4Stage = forwardRef<
           >
             <EditableThemeDecorations slot={visualSlot} />
           </div>
+          {story && view ? (
+            <StoryTurn
+              screen={story}
+              scene={scene}
+              number={data.number}
+              reduced={reducedMotion}
+              paused={Boolean(livePlayback?.paused ?? data.scenePaused)}
+            />
+          ) : null}
           {overlay as ReactNode}
           <div className="tzv4-fx-root" aria-hidden="true" />
           <div className="tzv4-screen-flash" aria-hidden="true" />

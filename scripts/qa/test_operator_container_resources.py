@@ -1269,7 +1269,8 @@ class RunnerDiagnosticIsolationTests(unittest.TestCase):
             self.assertFalse(any(command[:2] == ["docker", "exec"] for command in commands))
             for command in commands:
                 if command[:2] == ["docker", "run"]:
-                    for name, value in (("--pids-limit", "512"), ("--memory", "4g"),
+                    tasks, memory = ("2048", "6g") if lane == "package-runtime" else ("512", "4g")
+                    for name, value in (("--pids-limit", tasks), ("--memory", memory),
                                         ("--cpus", "2"), ("--shm-size", "512m")):
                         self.assertEqual(command[command.index(name) + 1], value)
 

@@ -90,7 +90,11 @@ interface StudioEditorContextType extends StudioDraftState {
   duplicateTimelineCard: (index: number) => void
   reorderTimelineCards: (from: number, to: number) => void
   shuffleQuestions: () => { undo: () => void } | null
-  updateSceneConfig: (sceneId: string, updates: Partial<SceneConfig>) => void
+  updateSceneConfig: (
+    sceneId: string,
+    updates:
+      Partial<SceneConfig> | ((current: SceneConfig) => Partial<SceneConfig>),
+  ) => void
   updateDefaults: (updates: Partial<StudioDefaults>) => void
   bulkApplyQuestionMode: (mode: "quiz" | "survey") => void
   pendingConversion: {
@@ -1491,14 +1495,13 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
             nextSelectedId: newItem.id,
             nextCurrentIndex: qIndex + 1,
             nextPerQuestion,
-            nextDefaults: cloneApplicationCardScope(
-              defaults,
-              item.questionId,
-              newQId,
-              sequenceAppearanceReferences(defaults, currentTimeline).some(
-                (entry) => entry.composition,
-              ),
-            ),
+            nextDefaults: cloneApplicationCardScope(defaults, item.questionId, {
+              newId: newQId,
+              hasComposition: sequenceAppearanceReferences(
+                defaults,
+                currentTimeline,
+              ).some((entry) => entry.composition),
+            }),
           })
         }
       } else if ("sceneId" in item) {
@@ -1559,14 +1562,13 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
           nextScenes,
           nextSelectedId: newItem.id,
           nextCurrentIndex: currentIndex,
-          nextDefaults: cloneApplicationCardScope(
-            defaults,
-            item.sceneId,
-            newSceneId,
-            sequenceAppearanceReferences(defaults, currentTimeline).some(
-              (entry) => entry.composition,
-            ),
-          ),
+          nextDefaults: cloneApplicationCardScope(defaults, item.sceneId, {
+            newId: newSceneId,
+            hasComposition: sequenceAppearanceReferences(
+              defaults,
+              currentTimeline,
+            ).some((entry) => entry.composition),
+          }),
         })
       }
     },
@@ -1703,7 +1705,11 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
   // them during render, so updating the parent from a local state updater is
   // unsafe. The existing extras synchronization mirrors the committed values.
   const updateSceneConfig = useCallback(
-    (sceneId: string, updates: Partial<SceneConfig>) => {
+    (
+      sceneId: string,
+      updates:
+        Partial<SceneConfig> | ((current: SceneConfig) => Partial<SceneConfig>),
+    ) => {
       setExtras((previous) => {
         if (!previous || !isQuizExtrasV2(previous)) {
           return previous
@@ -1715,11 +1721,14 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
           return previous
         }
 
+        const patch =
+          typeof updates === "function" ? updates(existing) : updates
+
         return {
           ...previous,
           scenes: {
             ...previous.scenes,
-            [sceneId]: { ...existing, ...updates } as SceneConfig,
+            [sceneId]: { ...existing, ...patch } as SceneConfig,
           },
         }
       })

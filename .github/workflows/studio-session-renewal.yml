@@ -1,0 +1,719 @@
+name: Studio session renewal
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main, "integration/tadazz-next-*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  studio_session_renewal:
+    name: Original Studio renewal and strict docs projects
+    runs-on: ubuntu-24.04
+    # New orchestration ceiling; the original 150-second case limits stay intact.
+    timeout-minutes: 30
+    env:
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      STUDIO_RENEWAL_EVIDENCE: ${{ github.workspace }}/work/quality-lab/studio-session-renewal/${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Checkout candidate head
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      # Same actions and install command as .github/actions/setup, with both
+      # exact versions observed in the original ca61 renderer producer.
+      - name: Setup exact pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 11.29.1
+
+      - name: Setup exact Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "26.15.0"
+          cache: pnpm
+
+      - name: Install frozen original dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Create job-owned observer and admit source toolchain
+        id: admission
+        shell: bash
+        run: |
+          umask 077
+          mkdir -p "$(dirname "$STUDIO_RENEWAL_EVIDENCE")"
+          mkdir "$STUDIO_RENEWAL_EVIDENCE"
+          set -o noclobber
+          cat > "$STUDIO_RENEWAL_EVIDENCE/check.py" <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import signal
+          import socket
+          import stat
+          import subprocess
+          import sys
+          import time
+          from pathlib import Path
+
+          ROOT = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          OUT = Path(os.environ["STUDIO_RENEWAL_EVIDENCE"])
+          EDGE = Path("/opt/microsoft/msedge/msedge")
+          SPEC = "src/site/tests/browser/studio-session-renewal.spec.ts"
+          EXPECTED = [
+              "Studio hides expired account content after transient 503 renewal failure and recovers through Retry",
+              "Studio hides expired account content after transient network renewal failure and recovers through Retry",
+              "Studio redirects after real fixture revocation makes renewal return a non-manager",
+              "Studio still redirects on a confirmed profile 401 while the access token is unexpired",
+          ]
+          TYPE_PROJECTS = [
+              "docs/extensions/plans/creem-live-20261129/tsconfig.json",
+              "docs/extensions/plans/paddle-live-20261127/tsconfig.json",
+          ]
+          INPUTS = [
+              *TYPE_PROJECTS,
+              ".github/workflows/studio-session-renewal.yml",
+              "pnpm-lock.yaml",
+              "extensions/qa/build-application-preview.mjs",
+              "extensions/site.playwright.config.ts",
+              "extensions/site.vite.config.ts",
+              "extensions/qa/site-fixture-server.ts",
+              "extensions/qa/site-preview-server.mjs",
+              "extensions/src/core/show-library/application-preview-build.json",
+              "extensions/src/site/web/studio/Studio.tsx",
+              "extensions/" + SPEC,
+          ]
+          os.umask(0o077)
+          os.chdir(ROOT)
+
+          def require(value, code):
+              if not value:
+                  raise RuntimeError(code)
+
+          def save(name, value):
+              with (OUT / name).open("x", encoding="utf-8") as stream:
+                  json.dump(value, stream, indent=2, ensure_ascii=False)
+                  stream.write("\n")
+
+          def read(name):
+              return json.loads((OUT / name).read_text(encoding="utf-8"))
+
+          def output(argv):
+              return subprocess.check_output(argv, cwd=ROOT, text=True, timeout=30).strip()
+
+          def pin(path):
+              path = Path(path)
+              info = path.stat()
+              require(stat.S_ISREG(info.st_mode), "REGULAR_FILE_REQUIRED")
+              with path.open("rb") as stream:
+                  digest = hashlib.file_digest(stream, "sha256").hexdigest()
+              return {
+                  "bytes": info.st_size, "sha256": digest,
+                  "canonical": str(path.resolve()), "device": str(info.st_dev),
+                  "inode": str(info.st_ino), "mtimeNs": str(info.st_mtime_ns),
+              }
+
+          def inputs():
+              return {name: pin(ROOT / name) for name in INPUTS}
+
+          def proc_row(pid):
+              parts = (Path("/proc") / str(pid) / "stat").read_text().rsplit(") ", 1)[1].split()
+              return {"pid": pid, "state": parts[0], "ppid": int(parts[1]),
+                      "startTicks": parts[19]}
+
+          def fixture_class(directory, row):
+              try:
+                  cwd = Path(os.readlink(directory / "cwd"))
+                  executable = os.readlink(directory / "exe")
+              except PermissionError:
+                  # A same-UID runner process can be non-dumpable. Classify
+                  # only the two original predicates, without returning paths.
+                  probe = """
+          import os, sys
+          from pathlib import Path
+          pid, uid, ticks, root, edge = sys.argv[1:]
+          directory = Path("/proc") / str(int(pid))
+          def verify():
+              if directory.stat().st_uid != int(uid):
+                  raise RuntimeError("owner changed")
+              if (directory / "stat").read_text().rsplit(") ", 1)[1].split()[19] != ticks:
+                  raise RuntimeError("identity changed")
+          verify()
+          cwd = Path(os.readlink(directory / "cwd"))
+          exe = os.readlink(directory / "exe")
+          verify()
+          print("msedge" if exe.startswith(edge + "/") else
+                "checkout-process" if Path(root) in (cwd, *cwd.parents) else "outside")
+          """
+                  kind = subprocess.check_output(
+                      ["/usr/bin/sudo", "-n", "/usr/bin/python3", "-I", "-S", "-c", probe,
+                       str(row["pid"]), str(os.getuid()), row["startTicks"], str(ROOT), str(EDGE.parent)],
+                      text=True, timeout=4).strip()
+                  require(kind in ("msedge", "checkout-process", "outside"), "PROCESS_CLASS")
+                  return kind
+              if executable.startswith(str(EDGE.parent) + "/"):
+                  return "msedge"
+              return "checkout-process" if ROOT in (cwd, *cwd.parents) else "outside"
+
+          def closure():
+              ancestors = set()
+              pid = os.getpid()
+              while pid > 0 and pid not in ancestors:
+                  ancestors.add(pid)
+                  pid = proc_row(pid)["ppid"]
+              remaining = []
+              errors = []
+              for directory in Path("/proc").iterdir():
+                  if not directory.name.isdecimal() or int(directory.name) in ancestors:
+                      continue
+                  try:
+                      if directory.stat().st_uid != os.getuid():
+                          continue
+                      row = proc_row(int(directory.name))
+                      kind = fixture_class(directory, row)
+                      if kind != "outside":
+                          row["class"] = kind
+                          remaining.append(row)
+                  except FileNotFoundError:
+                      continue
+                  except OSError as error:
+                      errors.append({"pid": int(directory.name), "errno": error.errno})
+              ports = []
+              for port in (4310, 4311):
+                  with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+                      probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                      try:
+                          probe.bind(("127.0.0.1", port))
+                          free = True
+                      except OSError:
+                          free = False
+                  ports.append({"port": port, "bindAvailable": free})
+              return {
+                  "observedAtUnixNs": str(time.time_ns()), "remaining": remaining,
+                  "inspectionErrors": errors, "ports": ports,
+                  "closed": not remaining and not errors and all(row["bindAvailable"] for row in ports),
+              }
+
+          def report(name, executed):
+              value = read(name)
+              require(value.get("errors") == [], "REPORT_ERRORS")
+              projects = value["config"]["projects"]
+              require(len(projects) == 1 and projects[0]["name"] == "edge-chromium", "PROJECT_IDENTITY")
+              require(projects[0]["retries"] == 0 and projects[0]["repeatEach"] == 1, "ORIGINAL_REPEAT_POLICY")
+              require(projects[0]["timeout"] == 150000 and value["config"]["workers"] == 1, "ORIGINAL_TEST_BOUNDS")
+              specs = []
+              def collect(suite):
+                  specs.extend(suite.get("specs", []))
+                  for child in suite.get("suites", []):
+                      collect(child)
+              for suite in value["suites"]:
+                  collect(suite)
+              require(len(specs) == 4 and sorted(row["title"] for row in specs) == sorted(EXPECTED), "EXACT_FOUR_IDENTITIES")
+              for row in specs:
+                  require(row["file"] == "studio-session-renewal.spec.ts" and len(row["tests"]) == 1, "EXACT_SPEC")
+                  test = row["tests"][0]
+                  require(test["projectName"] == "edge-chromium" and test["expectedStatus"] == "passed", "ORIGINAL_EXPECTATION")
+                  if executed:
+                      require(row["ok"] is True and test["status"] == "expected", "CASE_OUTCOME")
+                      results = test["results"]
+                      require(len(results) == 1 and results[0]["retry"] == 0, "SINGLE_CASE_ATTEMPT")
+                      require(results[0]["status"] == "passed" and not results[0].get("errors"), "ACTUAL_CASE_PASS")
+              if executed:
+                  stats = value["stats"]
+                  require(stats["expected"] == 4 and all(stats[key] == 0 for key in ("unexpected", "flaky", "skipped")), "EXACT_PASS_COUNTS")
+              return [row["title"] for row in specs]
+
+          def observe_edge():
+              observed = []
+              expected = read("edge-admission.json")["file"]
+              for directory in Path("/proc").iterdir():
+                  if not directory.name.isdecimal():
+                      continue
+                  try:
+                      if directory.stat().st_uid != os.getuid():
+                          continue
+                      try:
+                          info = (directory / "exe").stat()
+                          matches = str(info.st_dev) == expected["device"] and str(info.st_ino) == expected["inode"]
+                      except PermissionError:
+                          # Keep the same inode/device test for non-dumpable runner processes.
+                          row = proc_row(int(directory.name))
+                          probe = """
+                      import os, sys
+                      from pathlib import Path
+                      pid, uid, ticks, device, inode = sys.argv[1:]
+                      directory = Path("/proc") / str(int(pid))
+                      def verify():
+                          if directory.stat().st_uid != int(uid):
+                              raise RuntimeError("owner changed")
+                          if (directory / "stat").read_text().rsplit(") ", 1)[1].split()[19] != ticks:
+                              raise RuntimeError("identity changed")
+                      verify()
+                      info = (directory / "exe").stat()
+                      verify()
+                      print(int(info.st_dev == int(device) and info.st_ino == int(inode)))
+                      """
+                          flag = subprocess.check_output(
+                              ["/usr/bin/sudo", "-n", "/usr/bin/python3", "-I", "-S", "-c",
+                               __import__("textwrap").dedent(probe), str(row["pid"]), str(os.getuid()),
+                               row["startTicks"], expected["device"], expected["inode"]], text=True, timeout=4).strip()
+                          require(flag in ("0", "1"), "EDGE_OBSERVATION")
+                          matches = flag == "1"
+                      if matches:
+                          observed.append(proc_row(int(directory.name)))
+                  except FileNotFoundError:
+                      continue
+              return observed
+
+          def command(name, argv, seconds, report_name=None, checked=True):
+              environment = os.environ.copy()
+              if report_name:
+                  environment["PLAYWRIGHT_JSON_OUTPUT_FILE"] = str(OUT / report_name)
+              environment["TADAZZ_TEST_NODE"] = read("admission.json")["node"]["execPath"]
+              if name == "browser":
+                  environment["DEBUG"] = "pw:browser"
+              started = time.monotonic()
+              timed_out = False
+              observed = {}
+              failure = None
+              with (OUT / (name + ".log")).open("xb") as log:
+                  process = subprocess.Popen(argv, cwd=ROOT, env=environment,
+                                             stdout=log, stderr=subprocess.STDOUT,
+                                             start_new_session=True)
+                  try:
+                      while process.poll() is None:
+                          if name == "browser":
+                              for row in observe_edge():
+                                  observed[(row["pid"], row["startTicks"])] = row
+                          if time.monotonic() - started >= seconds:
+                              timed_out = True
+                              break
+                          time.sleep(0.2)
+                  except BaseException as error:
+                      failure = error
+                  finally:
+                      if process.poll() is None:
+                          try:
+                              os.killpg(process.pid, signal.SIGTERM)
+                          except ProcessLookupError:
+                              pass
+                          try:
+                              process.wait(timeout=5)
+                          except subprocess.TimeoutExpired:
+                              try:
+                                  os.killpg(process.pid, signal.SIGKILL)
+                              except ProcessLookupError:
+                                  pass
+                              process.wait(timeout=5)
+              record = {"argv": argv, "pid": process.pid, "returncode": process.returncode,
+                        "timedOut": timed_out, "newOrchestrationTimeoutSeconds": seconds,
+                        "elapsedSeconds": time.monotonic() - started,
+                        "observedEdgeProcesses": list(observed.values()),
+                        "observationFailure": type(failure).__name__ if failure else None}
+              save(name + "-command.json", record)
+              if failure is not None:
+                  raise failure
+              if checked:
+                  require(not timed_out and process.returncode == 0, "ORIGINAL_COMMAND_FAILED")
+              return record
+
+          # Public diagnostics are a bounded projection only; original acceptance stays below.
+          PUBLIC_LIMITS = {
+              "typeLogBytes": 131072, "commandJsonBytes": 16384,
+              "browserJsonBytes": 1048576, "logLines": 2048, "lineBytes": 4096,
+              "typeRecordsPerProject": 16, "suiteNodes": 64, "specNodes": 64,
+              "testsPerCase": 2, "resultsPerTest": 2, "outputBytes": 16384,
+          }
+
+          def public_bytes(name, limit):
+              observed = {"state": "missing", "readBytes": 0, "prefixBytes": 0,
+                          "limitBytes": limit, "truncated": False}
+              try:
+                  descriptor = os.open(OUT / name, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK)
+                  with os.fdopen(descriptor, "rb") as stream:
+                      info = os.fstat(stream.fileno())
+                      if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_nlink != 1:
+                          observed["state"] = "untrusted-file"
+                          return None, observed
+                      data = stream.read(limit + 1)
+                  observed.update(readBytes=len(data), prefixBytes=min(len(data), limit),
+                                  truncated=len(data) > limit)
+                  observed["state"] = "truncated" if observed["truncated"] else "read"
+                  return data[:limit], observed
+              except FileNotFoundError:
+                  return None, observed
+              except OSError:
+                  observed["state"] = "unreadable"
+                  return None, observed
+
+          def public_json(name, limit):
+              data, observed = public_bytes(name, limit)
+              if data is None or observed["truncated"]:
+                  return None, observed
+              try:
+                  value = json.loads(data)
+                  if not isinstance(value, dict):
+                      raise ValueError("NON_OBJECT")
+                  return value, observed
+              except (ValueError, UnicodeError, RecursionError):
+                  observed["state"] = "invalid-json"
+                  return None, observed
+
+          def public_integer(value, low, high):
+              return value if type(value) is int and low <= value <= high else None
+
+          def public_command(name):
+              value, observed = public_json(name + "-command.json", PUBLIC_LIMITS["commandJsonBytes"])
+              value = value or {}
+              return {
+                  "input": observed,
+                  "exitCode": public_integer(value.get("returncode"), -255, 255),
+                  "timedOut": value.get("timedOut") if type(value.get("timedOut")) is bool else None,
+              }
+
+          def public_repo_file(value):
+              prefix = str(ROOT) + "/"
+              if value.startswith(prefix):
+                  value = value[len(prefix):]
+              if value.startswith("./"):
+                  value = value[2:]
+              if len(value) > 240 or not re.fullmatch(r"[A-Za-z0-9_./@+-]+", value):
+                  return None
+              parts = value.split("/")
+              if any(part in ("", ".", "..") for part in parts):
+                  return None
+              if parts[0] not in ("docs", "extensions", "packages", "scripts", ".github") and value not in (
+                  "tsconfig.json", "oxlint.config.ts", "vitest.config.ts",
+              ):
+                  return None
+              return value if value.endswith((".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs", ".json")) else None
+
+          def public_type(index, project):
+              data, observed = public_bytes("types-" + str(index) + ".log", PUBLIC_LIMITS["typeLogBytes"])
+              rows = []
+              matched = suppressed = oversized = 0
+              lines = []
+              partial = False
+              if data is not None:
+                  if observed["truncated"]:
+                      partial = not data.endswith(b"\n")
+                      data = data.rsplit(b"\n", 1)[0] if b"\n" in data else b""
+                  lines = data.splitlines()
+              for raw in lines[:PUBLIC_LIMITS["logLines"]]:
+                  if len(raw) > PUBLIC_LIMITS["lineBytes"]:
+                      oversized += 1
+                      continue
+                  line = re.sub(r"\x1b\[[0-9;]*m", "", raw.decode("utf-8", errors="replace")).strip()
+                  located = re.match(r"^(.+)\(([0-9]{1,9}),([0-9]{1,9})\): (?:error|warning) TS([0-9]{3,6}):", line)
+                  if located is None:
+                      located = re.match(r"^(.+?):([0-9]{1,9}):([0-9]{1,9}) - (?:error|warning) TS([0-9]{3,6}):", line)
+                  global_code = re.match(r"^(?:error|warning) TS([0-9]{3,6}):", line)
+                  if located is None and global_code is None:
+                      continue
+                  matched += 1
+                  location = public_repo_file(located[1]) if located else None
+                  if located and location is None:
+                      suppressed += 1
+                  if len(rows) < PUBLIC_LIMITS["typeRecordsPerProject"]:
+                      rows.append({
+                          "code": int(located[4] if located else global_code[1]),
+                          "file": location,
+                          "line": public_integer(int(located[2]), 1, 999999999) if location else None,
+                          "column": public_integer(int(located[3]), 1, 999999999) if location else None,
+                      })
+              return {
+                  "project": project, "command": public_command("types-" + str(index)),
+                  "logInput": observed, "scannedLines": min(len(lines), PUBLIC_LIMITS["logLines"]),
+                  "lineLimitReached": len(lines) > PUBLIC_LIMITS["logLines"],
+                  "partialLineDropped": partial, "oversizedLinesSkipped": oversized,
+                  "matchedWithinScan": matched, "locationsSuppressed": suppressed,
+                  "omittedByRecordLimit": matched - len(rows), "diagnostics": rows,
+              }
+
+          def public_browser():
+              value, observed = public_json("browser-results.json", PUBLIC_LIMITS["browserJsonBytes"])
+              cases = [{"title": title, "matchesWithinScan": 0, "observations": [], "omittedTests": 0}
+                       for title in EXPECTED]
+              result = {"reportInput": observed,
+                        "counts": {}, "cases": cases, "suitesScanned": 0, "specsScanned": 0,
+                        "omittedSuites": 0, "omittedSpecs": 0, "unmatchedSpecs": 0, "invalidRows": 0}
+              if value is None:
+                  return result
+              stats = value.get("stats")
+              if isinstance(stats, dict):
+                  result["counts"] = {name: public_integer(stats.get(name), 0, 1000000)
+                                      for name in ("expected", "unexpected", "flaky", "skipped")}
+              roots = value.get("suites")
+              if not isinstance(roots, list):
+                  result["invalidRows"] += 1
+                  return result
+              pending = roots[:PUBLIC_LIMITS["suiteNodes"]]
+              result["omittedSuites"] += max(0, len(roots) - len(pending))
+              while pending:
+                  suite = pending.pop()
+                  result["suitesScanned"] += 1
+                  if not isinstance(suite, dict):
+                      result["invalidRows"] += 1
+                      continue
+                  children = suite.get("suites", [])
+                  specs = suite.get("specs", [])
+                  if not isinstance(children, list) or not isinstance(specs, list):
+                      result["invalidRows"] += 1
+                      continue
+                  room = PUBLIC_LIMITS["suiteNodes"] - result["suitesScanned"] - len(pending)
+                  pending.extend(children[:room])
+                  result["omittedSuites"] += max(0, len(children) - room)
+                  room = PUBLIC_LIMITS["specNodes"] - result["specsScanned"]
+                  result["omittedSpecs"] += max(0, len(specs) - room)
+                  for spec in specs[:room]:
+                      result["specsScanned"] += 1
+                      if not isinstance(spec, dict):
+                          result["invalidRows"] += 1
+                          continue
+                      title = spec.get("title")
+                      if title not in EXPECTED or spec.get("file") != "studio-session-renewal.spec.ts":
+                          result["unmatchedSpecs"] += 1
+                          continue
+                      case = cases[EXPECTED.index(title)]
+                      case["matchesWithinScan"] += 1
+                      tests = spec.get("tests")
+                      if not isinstance(tests, list):
+                          result["invalidRows"] += 1
+                          continue
+                      room = PUBLIC_LIMITS["testsPerCase"] - len(case["observations"])
+                      case["omittedTests"] += max(0, len(tests) - room)
+                      for test in tests[:room]:
+                          if not isinstance(test, dict) or not isinstance(test.get("results"), list):
+                              result["invalidRows"] += 1
+                              continue
+                          status = test.get("status")
+                          results = test["results"]
+                          outcomes = []
+                          for row in results[:PUBLIC_LIMITS["resultsPerTest"]]:
+                              if not isinstance(row, dict):
+                                  result["invalidRows"] += 1
+                                  continue
+                              state = row.get("status")
+                              outcomes.append({
+                                  "status": state if state in ("passed", "failed", "timedOut", "skipped", "interrupted") else None,
+                                  "retry": public_integer(row.get("retry"), 0, 100),
+                              })
+                          case["observations"].append({
+                              "project": "edge-chromium" if test.get("projectName") == "edge-chromium" else None,
+                              "unexpectedProject": test.get("projectName") != "edge-chromium",
+                              "status": status if status in ("expected", "unexpected", "flaky", "skipped") else None,
+                              "results": outcomes,
+                              "omittedResults": max(0, len(results) - PUBLIC_LIMITS["resultsPerTest"]),
+                          })
+              return result
+
+          def public_line(value):
+              try:
+                  value["diagnostics"] = {
+                      "state": "bounded-projection", "limits": PUBLIC_LIMITS, "outputTruncated": False,
+                      "types": [public_type(index, project) for index, project in enumerate(TYPE_PROJECTS, 1)],
+                      "browser": public_browser(),
+                  }
+              except (OSError, ValueError, TypeError, KeyError, RecursionError, OverflowError):
+                  value["diagnostics"] = {"state": "projection-unavailable", "outputTruncated": False}
+              rendered = json.dumps(value, ensure_ascii=True, separators=(",", ":"))
+              if len(rendered.encode("ascii")) > PUBLIC_LIMITS["outputBytes"]:
+                  value["diagnostics"] = {"state": "output-limit", "outputTruncated": True,
+                                          "limitBytes": PUBLIC_LIMITS["outputBytes"]}
+                  rendered = json.dumps(value, ensure_ascii=True, separators=(",", ":"))
+              return rendered
+
+          phase = sys.argv[1]
+          if phase == "admit":
+              require(output(["git", "rev-parse", "HEAD"]) == os.environ["CANDIDATE_SHA"], "SOURCE_HEAD")
+              require(not output(["git", "status", "--porcelain", "--untracked-files=no"]), "TRACKED_SOURCE_CLEAN")
+              for name in INPUTS:
+                  output(["git", "ls-files", "--error-unmatch", name])
+              node = json.loads(output(["node", "-p", "JSON.stringify({version:process.version,execPath:process.execPath,platform:process.platform,arch:process.arch})"]))
+              require(node["version"] == "v26.15.0" and node["platform"] == "linux" and node["arch"] == "x64", "PRODUCER_NODE_IDENTITY")
+              require(os.environ.get("ImageOS") == "ubuntu24", "ORIGINAL_HOSTED_IMAGE_FAMILY")
+              require(output(["pnpm", "--version"]) == "11.29.1", "PRODUCER_PNPM_IDENTITY")
+              child_node = output(["pnpm", "--dir", "extensions", "exec", "node", "-p", "process.execPath"])
+              require(Path(child_node).resolve() == Path(node["execPath"]).resolve(), "PNPM_NODE_IDENTITY")
+              require(output(["pnpm", "--dir", "extensions", "exec", "playwright", "--version"]) == "Version 1.64.0", "LOCKED_PLAYWRIGHT_IDENTITY")
+              initial = closure()
+              save("initial-closure.json", initial)
+              require(initial["closed"], "FRESH_FIXTURE_NAMESPACE")
+              save("admission.json", {
+                  "candidate": os.environ["CANDIDATE_SHA"], "runId": os.environ["GITHUB_RUN_ID"],
+                  "attempt": os.environ["GITHUB_RUN_ATTEMPT"], "node": node,
+                  "nodeFile": pin(node["execPath"]), "pnpm": "11.29.1", "playwright": "1.64.0",
+                  "observer": pin(__file__),
+                  "ImageOS": os.environ.get("ImageOS"), "ImageVersion": os.environ.get("ImageVersion"),
+                  "inputs": inputs(),
+              })
+          elif phase == "types":
+              results = []
+              for index, project in enumerate(TYPE_PROJECTS):
+                  config = json.loads((ROOT / project).read_text())
+                  require(config["compilerOptions"]["skipLibCheck"] is False, "DECLARATION_CHECKING_REQUIRED")
+                  record = command("types-" + str(index + 1),
+                                   ["pnpm", "exec", "tsc", "--noEmit", "--incremental", "false", "-p", project],
+                                   180, checked=False)
+                  results.append({"project": project, **record})
+              save("types.json", {"projects": results})
+              require(all(row["returncode"] == 0 and not row["timedOut"] for row in results), "BOTH_STRICT_TYPE_PROJECTS")
+          elif phase == "edge":
+              require(EDGE.is_file(), "ORIGINAL_MSEDGE_ABSENT")
+              edge_version = output([str(EDGE), "--version"])
+              require(edge_version.startswith("Microsoft Edge "), "ORIGINAL_MSEDGE_IDENTITY")
+              package = output(["dpkg-query", "-W", "-f=${Version}|${Architecture}|${Status}", "microsoft-edge-stable"]).split("|")
+              require(len(package) == 3 and package[1:] == ["amd64", "install ok installed"], "ORIGINAL_EDGE_PACKAGE")
+              require(package[0].split("-")[0] == edge_version.removeprefix("Microsoft Edge ").split(" ")[0], "EDGE_PACKAGE_VERSION")
+              require(output(["dpkg-query", "-S", str(EDGE)]) == "microsoft-edge-stable: " + str(EDGE), "EDGE_PACKAGE_FILE")
+              initial = closure()
+              save("pre-browser-closure.json", initial)
+              require(initial["closed"], "FRESH_BROWSER_NAMESPACE")
+              save("edge-admission.json", {"registered": str(EDGE), "version": edge_version,
+                                          "package": package, "file": pin(EDGE)})
+          elif phase == "renderer":
+              directory = ROOT / "extensions/dist/application-preview"
+              artifact = json.loads((directory / "artifact.json").read_text())
+              verification = json.loads((directory / "verification.json").read_text())
+              require(artifact["toolchain"] == {
+                  "node": "v26.15.0",
+                  "lockfileSha256": pin(ROOT / "pnpm-lock.yaml")["sha256"],
+                  "buildScriptSha256": pin(ROOT / "extensions/qa/build-application-preview.mjs")["sha256"],
+              }, "RENDERER_TOOLCHAIN")
+              manifest = "extensions/src/core/show-library/application-preview-build.json"
+              require(pin(ROOT / manifest)["sha256"] == read("admission.json")["inputs"][manifest]["sha256"], "COMMITTED_MANIFEST_UNCHANGED")
+              require(verification["mode"] == "verify-manifest" and verification["verifiedManifest"] is True, "STRICT_MANIFEST_VERIFICATION")
+              require(verification["generatedSourceChanged"] is False and verification["liveAuthorityInputs"] == [], "RENDERER_SOURCE_GATES")
+              require(verification["manifestSha256"] == pin(ROOT / manifest)["sha256"], "MANIFEST_HASH")
+              require(verification["artifactSha256"] == pin(directory / "artifact.json")["sha256"], "ARTIFACT_HASH")
+              require(verification["registrySha256"] == pin(directory / "registry.json")["sha256"], "REGISTRY_HASH")
+              for name in ("artifact.json", "registry.json", "verification.json"):
+                  with (OUT / name).open("xb") as target:
+                      target.write((directory / name).read_bytes())
+              save("renderer-binding.json", {"verified": True, "toolchain": artifact["toolchain"],
+                                             "manifest": pin(ROOT / manifest)})
+          elif phase == "cases":
+              base = ["pnpm", "--dir", "extensions", "exec", "playwright", "test",
+                      "--config", "site.playwright.config.ts", SPEC, "--project=edge-chromium"]
+              command("discovery", base + ["--list"], 60, "discovery.json")
+              report("discovery.json", False)
+              command("browser", base + ["--output=" + str(OUT / "traces")], 900, "browser-results.json")
+          elif phase == "finish":
+              probes = [closure()]
+              time.sleep(0.2)
+              probes.append(closure())
+              closed = all(row["closed"] for row in probes)
+              save("closure.json", {"probes": probes, "closed": closed})
+              checks = {"inputsUnchanged": False, "typeProjectsPassed": None, "browserCasesPassed": None}
+              errors = []
+              try:
+                  admission = read("admission.json")
+                  after = inputs()
+                  save("input-bookend.json", after)
+                  require(all(after[name]["sha256"] == value["sha256"] for name, value in admission["inputs"].items()), "INPUT_BOOKENDS")
+                  require(pin(admission["node"]["execPath"]) == admission["nodeFile"], "NODE_BOOKEND")
+                  require(pin(__file__) == admission["observer"], "OBSERVER_BOOKEND")
+                  require(not output(["git", "status", "--porcelain", "--untracked-files=no"]), "TRACKED_SOURCE_UNCHANGED")
+                  checks["inputsUnchanged"] = True
+              except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
+                  errors.append("input:" + (str(error) if isinstance(error, RuntimeError) else type(error).__name__))
+              try:
+                  if (OUT / "types.json").is_file():
+                      checks["typeProjectsPassed"] = False
+                      projects = read("types.json")["projects"]
+                      require([row["project"] for row in projects] == TYPE_PROJECTS, "EXACT_TYPE_PROJECTS")
+                      require(all(row["returncode"] == 0 and not row["timedOut"] for row in projects), "BOTH_TYPES_PASSED")
+                      checks["typeProjectsPassed"] = True
+                  else:
+                      errors.append("TYPES_NOT_OBSERVED")
+              except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+                  errors.append("types:" + (str(error) if isinstance(error, RuntimeError) else type(error).__name__))
+              try:
+                  if (OUT / "browser-command.json").is_file():
+                      checks["browserCasesPassed"] = False
+                      require(pin(EDGE) == read("edge-admission.json")["file"], "EDGE_BOOKEND")
+                      require(read("discovery-command.json")["returncode"] == 0, "DISCOVERY_EXIT")
+                      browser = read("browser-command.json")
+                      require(browser["returncode"] == 0 and not browser["timedOut"] and browser["observationFailure"] is None, "BROWSER_NATURAL_EXIT")
+                      require(read("renderer-binding.json")["verified"] is True, "STRICT_RENDERER_REQUIRED")
+                      require(browser["observedEdgeProcesses"], "ACTUAL_MSEDGE_PROCESS")
+                      report("discovery.json", False)
+                      report("browser-results.json", True)
+                      checks["browserCasesPassed"] = True
+                  else:
+                      errors.append("BROWSER_NOT_OBSERVED")
+              except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+                  errors.append("browser:" + (str(error) if isinstance(error, RuntimeError) else type(error).__name__))
+              if not closed:
+                  errors.append("ACTUAL_FIXTURE_CLOSURE")
+              qualified = not errors and all(value is True for value in checks.values()) and closed
+              save("result.json", {
+                  "candidate": os.environ["CANDIDATE_SHA"], "requiredCases": EXPECTED,
+                  "qualified": qualified, "errors": errors, **checks,
+                  "closureObserved": closed,
+                  "scope": "Two strict docs projects and four original Studio renewal cases; no production or historical-cause acceptance.",
+              })
+              print(public_line({"schema": "studio-renewal-public-v2", "candidate": os.environ["CANDIDATE_SHA"],
+                                 "qualified": qualified, "requiredCases": 4, **checks,
+                                 "closureObserved": closed}))
+              raise SystemExit(0 if qualified else 1)
+
+          else:
+              raise RuntimeError("UNKNOWN_PHASE")
+          PY
+          python3 "$STUDIO_RENEWAL_EVIDENCE/check.py" admit
+
+      - name: Check both strict docs TypeScript projects
+        id: types
+        run: python3 "$STUDIO_RENEWAL_EVIDENCE/check.py" types
+
+      # Type failures remain job failures; the independent browser evidence
+      # can still be collected when its own original prerequisites pass.
+      - name: Verify original canonical background
+        id: assets
+        if: always() && !cancelled() && steps.admission.outcome == 'success'
+        run: |
+          python3 scripts/qa/quality_original_assets.py \
+            --output "$STUDIO_RENEWAL_EVIDENCE/original-assets.json" \
+            > "$STUDIO_RENEWAL_EVIDENCE/original-assets.log" 2>&1
+
+      - name: Strictly reproduce the committed renderer
+        id: renderer
+        if: always() && !cancelled() && steps.assets.outcome == 'success'
+        run: |
+          node extensions/qa/build-application-preview.mjs --verify-manifest \
+            > "$STUDIO_RENEWAL_EVIDENCE/renderer.log" 2>&1
+          python3 "$STUDIO_RENEWAL_EVIDENCE/check.py" renderer
+
+      - name: Admit the original preinstalled msedge channel
+        id: edge
+        if: always() && !cancelled() && steps.renderer.outcome == 'success'
+        run: python3 "$STUDIO_RENEWAL_EVIDENCE/check.py" edge
+
+      - name: Discover and run exactly the original four renewal cases
+        id: cases
+        if: always() && !cancelled() && steps.edge.outcome == 'success'
+        run: python3 "$STUDIO_RENEWAL_EVIDENCE/check.py" cases
+
+      - name: Require original results and observe physical closure
+        if: always() && steps.admission.outcome == 'success'
+        run: python3 "$STUDIO_RENEWAL_EVIDENCE/check.py" finish
+
+      - name: Seal all job-owned original evidence
+        if: always() && steps.checkout.outcome == 'success'
+        uses: ./.github/actions/seal-artifact
+        with:
+          name: studio-session-renewal-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ env.STUDIO_RENEWAL_EVIDENCE }}
+          if-no-files-found: error
+          retention-days: 14

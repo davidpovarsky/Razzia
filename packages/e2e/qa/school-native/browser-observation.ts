@@ -3,7 +3,7 @@ import type { Page, Locator } from "@playwright/test"
 // Serialized unchanged into the actual page. Read-only DOM/native-WAAPI
 // observation: no seek, finish, rate, clock, event, answer or result mutation.
 export function inspectSchoolSurface(
-  startButton?: Element,
+  target?: Element | { questionKey: string },
   request?: SchoolObservationRequest,
 ) {
   function paint(element: Element | null) {
@@ -221,9 +221,22 @@ export function inspectSchoolSurface(
 
   const frame = readFrame()
 
-  if (!startButton) {
+  if (!target) {
     return frame
   }
+
+  if ("questionKey" in target) {
+    // Keep the exact painted frame. A second trip to the browser can
+    // already see the next phase on slower WebKit displays.
+    return frame.nativeQuestionKey === target.questionKey &&
+      frame.scene === "question" &&
+      frame.cards.length === 0 &&
+      frame.headingPaint.presented
+      ? frame
+      : false
+  }
+
+  const startButton = target
 
   if (!request) {
     throw new Error("A finite School phase needs an explicit request")
@@ -294,7 +307,7 @@ export function inspectSchoolSurface(
       clearTimeout(deadline)
     }
 
-    startButton?.removeEventListener("click", onClick, true)
+    startButton.removeEventListener("click", onClick, true)
     record.disposedAt ??= Date.now()
   }
   function fail(message: string) {
@@ -481,10 +494,40 @@ export function inspectSchoolSurface(
   return frame
 }
 
-export type SchoolFrame = ReturnType<typeof inspectSchoolSurface>
+export type SchoolFrame = Exclude<
+  ReturnType<typeof inspectSchoolSurface>,
+  false
+>
 
-export const schoolFrame = (page: Page) =>
-  page.evaluate(inspectSchoolSurface, undefined)
+export async function schoolFrame(page: Page) {
+  const frame = await page.evaluate(inspectSchoolSurface, undefined)
+
+  if (!frame) {
+    throw new Error("School frame unavailable")
+  }
+
+  return frame
+}
+
+export async function schoolQuestionFrame(page: Page, questionKey: string) {
+  const handle = await page.waitForFunction(
+    inspectSchoolSurface,
+    { questionKey },
+    { polling: "raf", timeout: 20_000 },
+  )
+
+  try {
+    const frame = await handle.jsonValue()
+
+    if (!frame) {
+      throw new Error("No painted School question before voting")
+    }
+
+    return frame
+  } finally {
+    await handle.dispose()
+  }
+}
 
 // Observe real frames during the existing result interval. Fifty-millisecond
 // read-only polls neither seek nor control the page's native animations.

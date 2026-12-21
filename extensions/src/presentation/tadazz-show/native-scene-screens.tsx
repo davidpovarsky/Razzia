@@ -186,6 +186,7 @@ export function TadazzMessageScreen({
       </section>
     )
   }
+
   // Match the original School interlude in both native presentation routes.
   if (
     slot === "interlude" &&
@@ -431,7 +432,7 @@ export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
       theme?.definition.id === "number-quest") &&
     !scene.background &&
     !hasAuthoredCinematicContent(scene)
-  )
+  ) {
     return (
       <CatalogueOpening
         id={theme.definition.id}
@@ -439,6 +440,8 @@ export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
         subtitle={scene.subtitle ?? scene.description}
       />
     )
+  }
+
   if (cover) {
     return (
       <OpeningCover

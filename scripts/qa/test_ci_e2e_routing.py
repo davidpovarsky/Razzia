@@ -149,13 +149,26 @@ class ReviewedCaseIdentity(unittest.TestCase):
         routing.validate_reviewed_identities(self.ledger, self.identities)
         ordinary = routing.selected_lane(self.ledger, "ordinary")
         generic = routing.selected_lane(self.ledger, "generic-discovery")
-        self.assertEqual(len(ordinary["cases"]), 105)
-        self.assertEqual(len(generic["cases"]), 154)
+        self.assertEqual(len(ordinary["cases"]), 108)
+        self.assertEqual(len(generic["cases"]), 157)
         self.assertIn(addition, ordinary["cases"])
         self.assertNotIn(addition, ordinary["existingGuardedCases"])
         for lane in self.ledger["lanes"]:
             if lane["name"] != "ordinary":
                 self.assertNotIn(addition, routing.selected_lane(self.ledger, lane["name"])["cases"])
+
+    def test_live_room_specs_extend_ordinary_and_discovery_without_mutating_ledger(self):
+        before = copy.deepcopy(self.ledger)
+        ordinary = routing.selected_lane(self.ledger, "ordinary")
+        generic = routing.selected_lane(self.ledger, "generic-discovery")
+        self.assertEqual(len(routing.LIVE_ROOM_CASES), 3)
+        for file, title in routing.LIVE_ROOM_CASES:
+            case = {"file": file, "title": title}
+            self.assertEqual(ordinary["files"].count(file), 1)
+            self.assertEqual(ordinary["cases"].count(case), 1)
+            self.assertEqual(generic["cases"].count(case), 1)
+            self.assertNotIn(case, ordinary["existingGuardedCases"])
+        self.assertEqual(self.ledger, before)
 
     def test_missing_extra_duplicate_or_replaced_addition_is_rejected(self):
         addition = copy.deepcopy(self.ledger["additionalOrdinaryCases"][0])
@@ -183,7 +196,7 @@ class ReviewedCaseIdentity(unittest.TestCase):
             lines.append(f"Total: {len(rows)} tests in {len({row[1] for row in rows})} files")
             return "\n".join(lines)
 
-        self.assertEqual(routing.verify_list(lane, listing(expected))["sourceCases"], 154)
+        self.assertEqual(routing.verify_list(lane, listing(expected))["sourceCases"], 157)
         missing = [row for row in expected if row != addition]
         changed = [row if row != addition else (*row[:2], row[2] + " unreviewed") for row in expected]
         for actual in (missing, expected + [addition], changed):
