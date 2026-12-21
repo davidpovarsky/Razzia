@@ -197,6 +197,13 @@ function createCallAdapter({ backend, now = Date.now }) {
       ...call.cleanup,
     })
 
+    // A valid room at its paid participant cap is not an invalid PIN.
+    if (res.status === 403 && res.data?.reason === "participant_limit") {
+      call.cleanup = null
+      cleanupTargets.delete(call.callId)
+      return playUnavailable(call)
+    }
+
     if (
       (res.status === 404 && res.data?.error === "errors:game.notFound") ||
       (res.status === 403 &&

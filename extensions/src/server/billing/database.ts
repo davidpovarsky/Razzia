@@ -42,6 +42,12 @@ export class BillingDatabase {
         CREATE TABLE IF NOT EXISTS billing_participants (
           game_id TEXT NOT NULL REFERENCES billing_games(game_id), identity TEXT NOT NULL,
           PRIMARY KEY(game_id, identity));
+        CREATE TABLE IF NOT EXISTS billing_grant_identity_keys (
+          grant_id TEXT PRIMARY KEY REFERENCES billing_grants(id), secret TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS billing_grant_participants (
+          grant_id TEXT NOT NULL REFERENCES billing_grants(id),
+          mode TEXT NOT NULL CHECK(mode IN ('live','practice')),
+          identity TEXT NOT NULL, PRIMARY KEY(grant_id,mode,identity));
         CREATE TABLE IF NOT EXISTS billing_phone_usage (
           game_id TEXT NOT NULL REFERENCES billing_games(game_id), call_id TEXT NOT NULL,
           seconds INTEGER NOT NULL, PRIMARY KEY(game_id,call_id));
@@ -96,6 +102,23 @@ export class BillingDatabase {
         ) {
           this.sql.exec(
             "ALTER TABLE billing_grants ADD COLUMN legacy_event_expires_at INTEGER",
+          )
+        }
+
+        // Existing licences retain the terms under which they were sold.
+        if (!columns.some((column) => column.name === "unique_participants")) {
+          this.sql.exec(
+            "ALTER TABLE billing_grants ADD COLUMN unique_participants INTEGER NOT NULL DEFAULT 0",
+          )
+        }
+
+        const gameColumns = this.sql
+          .prepare("PRAGMA table_info(billing_games)")
+          .all() as unknown as Array<{ name: string }>
+
+        if (!gameColumns.some((column) => column.name === "room_mode")) {
+          this.sql.exec(
+            "ALTER TABLE billing_games ADD COLUMN room_mode TEXT NOT NULL DEFAULT 'live' CHECK(room_mode IN ('live','practice'))",
           )
         }
 

@@ -7,6 +7,11 @@ import {
 import { BillingError } from "./errors"
 import type { BillingDatabase } from "./database"
 import { eventLicenceExpiry } from "./event-licence"
+import {
+  countLicenceParticipants,
+  PRACTICE_PARTICIPANT_LIMIT,
+  usesUniqueParticipants,
+} from "./unique-participants"
 
 export const grantColumns = `id, tenant_id AS tenantId, plan_id AS planId,
   participants, games, phone_minutes AS phoneMinutes, starts_at AS startsAt,
@@ -62,8 +67,8 @@ export function insertGrant(
   db.sql
     .prepare(
       `INSERT OR IGNORE INTO billing_grants
-    (id,tenant_id,plan_id,participants,games,phone_minutes,starts_at,expires_at,subscription_id,transaction_id,target_game,paid_ends_at,source_quiz_id)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+    (id,tenant_id,plan_id,participants,games,phone_minutes,starts_at,expires_at,subscription_id,transaction_id,target_game,paid_ends_at,source_quiz_id,unique_participants)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
     )
     .run(
       args.id,
@@ -79,6 +84,7 @@ export function insertGrant(
       args.targetGame ?? null,
       expiresAt,
       isEventLicence(args.plan.id) ? (args.sourceQuizId ?? null) : null,
+      isEventLicence(args.plan.id) ? 1 : 0,
     )
 }
 
@@ -99,6 +105,31 @@ export function remainingGames(
   return Math.max(0, grant.games - row.n)
 }
 
+// A paid, active upgrade attached to any room of this licence raises the
+// licence-wide ceiling, never resets its identities. Refunded upgrades do not count.
+//
+export function licenceParticipantLimit(
+  db: BillingDatabase,
+  input: {
+    tenantId: string
+    grantId: string
+    base: number
+    now: number
+  },
+): number {
+  const upgrades = activeGrants(db, input.tenantId, input.now).filter(
+    (grant) =>
+      grant.targetGame &&
+      db.sql
+        .prepare(
+          "SELECT 1 FROM billing_games WHERE game_id=? AND tenant_id=? AND grant_id=?",
+        )
+        .get(grant.targetGame, input.tenantId, input.grantId),
+  )
+
+  return Math.max(input.base, ...upgrades.map((grant) => grant.participants))
+}
+
 /** This list is account-scoped and includes expired grants for the account UI. */
 export function eventLicences(
   db: BillingDatabase,
@@ -114,25 +145,58 @@ export function eventLicences(
   return rows
     .filter((g) => isEventLicence(g.planId))
     .map((g) => {
-      const expiresAt = eventLicenceExpiry(g.planId, g.startsAt, g.expiresAt)!
+      const expiresAt = eventLicenceExpiry(g.planId, g.startsAt, g.expiresAt)
+
+      if (expiresAt === null) {
+        throw new BillingError("invalidRequest", 400)
+      }
+
+      const unique = usesUniqueParticipants(db, g.id)
+
+      let status: EventLicence["status"] = "unassigned"
+
+      if (g.revoked) {
+        status = "revoked"
+      } else if (expiresAt <= now) {
+        status = "expired"
+      } else if (g.sourceQuizId) {
+        status = "active"
+      }
 
       return {
         id: g.id,
         sourceQuizId: g.sourceQuizId ?? null,
-        participants: g.participants,
+        participants: unique
+          ? licenceParticipantLimit(db, {
+              tenantId,
+              grantId: g.id,
+              base: g.participants,
+              now,
+            })
+          : g.participants,
+        ...(unique
+          ? {
+              uniqueParticipantsUsed: countLicenceParticipants(
+                db,
+                g.id,
+                "live",
+              ),
+              practiceParticipantsUsed: countLicenceParticipants(
+                db,
+                g.id,
+                "practice",
+              ),
+              practiceParticipantLimit: PRACTICE_PARTICIPANT_LIMIT,
+            }
+          : {}),
         expiresAt,
-        status: g.revoked
-          ? "revoked"
-          : expiresAt <= now
-            ? "expired"
-            : g.sourceQuizId
-              ? "active"
-              : "unassigned",
+        status,
       }
     })
 }
 
 /** Explicit one-time assignment. The caller must authenticate ownership of the quiz. */
+// oxlint-disable-next-line eslint/max-params -- Account, licence and quiz coordinates.
 export function assignEventLicence(
   db: BillingDatabase,
   tenantId: string,

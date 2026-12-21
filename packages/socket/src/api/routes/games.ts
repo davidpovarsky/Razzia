@@ -40,7 +40,7 @@ const routes = apiFactory
     requireManager,
     zValidator("json", createGameValidator, i18nHook),
     (c) => {
-      const { quizzId, requestId } = c.req.valid("json")
+      const { quizzId, requestId, mode } = c.req.valid("json")
       const quizz = getQuizz().find((q) => q.id === quizzId)
 
       if (!quizz) {
@@ -52,12 +52,13 @@ const routes = apiFactory
           managerId: c.get("claims").sub,
           quiz: quizz,
           requestId,
+          mode,
         })
         game.bindActivityContext(activityContextForClaims(c.get("claims"), c))
         activityForRequest("game.launched", c, {
           quizId: quizzId,
           roomId: game.gameId,
-          mode: "live",
+          mode: mode === "practice" ? "preview" : "live",
           outcome: "success",
           dedupKey: `launched:${game.gameId}`,
           metadata: { status: "lobby" },
@@ -68,11 +69,13 @@ const routes = apiFactory
           StatusCodes.CREATED,
         )
       } catch (error) {
-        if (error instanceof ThemeInstallationError)
+        if (error instanceof ThemeInstallationError) {
           return c.json(
             { error: "errors:extensions.themeUnavailable" },
             StatusCodes.CONFLICT,
           )
+        }
+
         if (error instanceof GameCreationRequestConflict) {
           return c.json({ error: error.message }, StatusCodes.CONFLICT)
         }

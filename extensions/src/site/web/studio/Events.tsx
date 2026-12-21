@@ -191,16 +191,27 @@ export function Prepare({
     retry: false,
     staleTime: 0,
   })
+  const activeLicence = quizLicence(billing.data?.eventLicences, selected)
+  const canPractice =
+    !billing.data?.legacyAccess &&
+    activeLicence?.status === "active" &&
+    activeLicence.practiceParticipantLimit !== undefined
   const [needsLicence, setNeedsLicence] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
   const pending = useRef<AbortController | null>(null)
-  const opened = useRef<{ quizId: string; gameId: string } | null>(null)
+  const opened = useRef<{
+    quizId: string
+    gameId: string
+    mode: "live" | "practice"
+  } | null>(null)
   const launchRequest = useRef<{
     quizId: string
     requestId: string
+    mode: "live" | "practice"
   } | null>(null)
   const [openedQuizId, setOpenedQuizId] = useState("")
+  const [openedMode, setOpenedMode] = useState<"live" | "practice">("live")
   const { updateManager } = useManagerStore()
   const requestedGame = games.find((game) => game.id === requestedId)
   const direct = Boolean(requestedGame && selected === requestedId)
@@ -231,99 +242,108 @@ export function Prepare({
     }
   }, [])
 
-  const start = useCallback(async () => {
-    if (pending.current || !selected) {
-      return
-    }
-
-    // A bfcache return or rapid second click reopens the acknowledged room.
-    // Creating another room is never an implicit side effect of restoration.
-    if (opened.current?.quizId === selected) {
-      window.location.replace(
-        `/party/manager/${encodeURIComponent(opened.current.gameId)}`,
-      )
-
-      return
-    }
-
-    const controller = new AbortController()
-    pending.current = controller
-    setBusy(true)
-    setError(false)
-    setNeedsLicence(false)
-    const deadline = window.setTimeout(() => controller.abort(), 20_000)
-
-    try {
-      // Retain the same request on retry when the server may have opened a room
-      // but its response was lost. Choosing another game starts a new request.
-      if (launchRequest.current?.quizId !== selected) {
-        launchRequest.current = {
-          quizId: selected,
-          requestId: crypto.randomUUID(),
-        }
-      }
-
-      const { gameId, inviteCode } = await siteRequest<{
-        gameId: string
-        inviteCode: string
-      }>("/api/games", {
-        method: "POST",
-        body: JSON.stringify({
-          quizzId: selected,
-          requestId: launchRequest.current.requestId,
-        }),
-        signal: controller.signal,
-      })
-
-      if (pending.current !== controller || controller.signal.aborted) {
+  const start = useCallback(
+    async (mode: "live" | "practice" = "live") => {
+      if (pending.current || !selected) {
         return
       }
 
-      if (!gameId || !inviteCode) {
-        throw new Error("Missing room response")
+      // A bfcache return or rapid second click reopens the acknowledged room.
+      // Creating another room is never an implicit side effect of restoration.
+      if (opened.current?.quizId === selected && opened.current.mode === mode) {
+        window.location.replace(
+          `/party/manager/${encodeURIComponent(opened.current.gameId)}`,
+        )
+
+        return
       }
 
-      clearHostCheckout(hostSessionStorage(), accountId, selected)
-      opened.current = { quizId: selected, gameId }
-      setOpenedQuizId(selected)
-      updateManager({
-        gameId,
-        inviteCode,
-        status: createStatus(STATUS.SHOW_ROOM, {
-          text: "game:waitingForPlayers",
-          inviteCode,
-        }),
-      })
-      // The intermediate launch page should never become a Back-button stop
-      // that silently creates another room for the same selection.
-      window.location.replace(`/party/manager/${encodeURIComponent(gameId)}`)
-    } catch (failure) {
-      if (pending.current === controller) {
+      const controller = new AbortController()
+      pending.current = controller
+      setBusy(true)
+      setError(false)
+      setNeedsLicence(false)
+      const deadline = window.setTimeout(() => controller.abort(), 20_000)
+
+      try {
+        // Retain the same request on retry when the server may have opened a room
+        // but its response was lost. Choosing another game starts a new request.
         if (
-          failure instanceof SiteApiError &&
-          failure.status === 400 &&
-          failure.code === "extensions:billing.errors.noGames"
+          launchRequest.current?.quizId !== selected ||
+          launchRequest.current.mode !== mode
         ) {
-          setNeedsLicence(true)
-        } else {
-          setError(true)
+          launchRequest.current = {
+            quizId: selected,
+            requestId: crypto.randomUUID(),
+            mode,
+          }
+        }
+
+        const { gameId, inviteCode } = await siteRequest<{
+          gameId: string
+          inviteCode: string
+        }>("/api/games", {
+          method: "POST",
+          body: JSON.stringify({
+            quizzId: selected,
+            requestId: launchRequest.current.requestId,
+            ...(mode === "practice" ? { mode } : {}),
+          }),
+          signal: controller.signal,
+        })
+
+        if (pending.current !== controller || controller.signal.aborted) {
+          return
+        }
+
+        if (!gameId || !inviteCode) {
+          throw new Error("Missing room response")
+        }
+
+        clearHostCheckout(hostSessionStorage(), accountId, selected)
+        opened.current = { quizId: selected, gameId, mode }
+        setOpenedQuizId(selected)
+        setOpenedMode(mode)
+        updateManager({
+          gameId,
+          inviteCode,
+          status: createStatus(STATUS.SHOW_ROOM, {
+            text: "game:waitingForPlayers",
+            inviteCode,
+          }),
+        })
+        // The intermediate launch page should never become a Back-button stop
+        // that silently creates another room for the same selection.
+        window.location.replace(`/party/manager/${encodeURIComponent(gameId)}`)
+      } catch (failure) {
+        if (pending.current === controller) {
+          if (
+            failure instanceof SiteApiError &&
+            failure.status === 400 &&
+            failure.code === "extensions:billing.errors.noGames"
+          ) {
+            setNeedsLicence(true)
+          } else {
+            setError(true)
+          }
+        }
+      } finally {
+        window.clearTimeout(deadline)
+
+        if (pending.current === controller) {
+          pending.current = null
+          setBusy(false)
         }
       }
-    } finally {
-      window.clearTimeout(deadline)
-
-      if (pending.current === controller) {
-        pending.current = null
-        setBusy(false)
-      }
-    }
-  }, [accountId, selected, updateManager])
+    },
+    [accountId, selected, updateManager],
+  )
 
   let openLabel = t("Open waiting room")
 
   if (busy) {
     openLabel = t("Please wait…")
-  } else if (selected && openedQuizId === selected) {
+  } else if (selected && openedQuizId === selected && openedMode === "live") {
     openLabel = t("Open host")
   }
 
@@ -432,6 +452,19 @@ export function Prepare({
               {openLabel}
             </SiteButton>
           }
+          {canPractice && (
+            <SiteButton
+              disabled={!selected || busy}
+              className="btn ghost"
+              onClick={() => void start("practice")}
+            >
+              {t(
+                openedQuizId === selected && openedMode === "practice"
+                  ? "Open practice room"
+                  : "Test game (up to 5 participants)",
+              )}
+            </SiteButton>
+          )}
           {direct && (
             <SiteLink
               className="btn ghost"

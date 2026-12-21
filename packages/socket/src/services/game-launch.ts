@@ -7,7 +7,7 @@ import { assertRoomAdmission } from "./release-admission"
 // Retry keys are scoped to a host principal and live only with their native room.
 const creationRequests = new WeakMap<
   Game,
-  { requestId: string; quizId: string }
+  { requestId: string; quizId: string; mode: "live" | "practice" }
 >()
 
 export class GameCreationRequestConflict extends Error {
@@ -21,6 +21,7 @@ export function launchNativeGame(input: {
   managerId: string
   quiz: QuizzWithId
   requestId?: string
+  mode?: "live" | "practice"
   delegation?: {
     contentOwnerId: string
     managedClientId: string
@@ -28,6 +29,7 @@ export function launchNativeGame(input: {
   }
 }): Game {
   const registry = Registry.getInstance()
+  const mode = input.mode ?? "live"
 
   if (input.requestId) {
     const existing = registry
@@ -41,6 +43,7 @@ export function launchNativeGame(input: {
     if (existing) {
       if (
         creationRequests.get(existing)?.quizId !== input.quiz.id ||
+        creationRequests.get(existing)?.mode !== mode ||
         existing.contentOwnerId !==
           (input.delegation?.contentOwnerId ?? input.managerId) ||
         existing.managedClientId !== input.delegation?.managedClientId
@@ -53,7 +56,13 @@ export function launchNativeGame(input: {
   }
 
   assertRoomAdmission()
-  const game = new Game(getIo(), input.managerId, input.quiz, input.delegation)
+  const game = new Game(
+    getIo(),
+    input.managerId,
+    input.quiz,
+    input.delegation,
+    mode,
+  )
   registry.addGame(game)
   registry.markGameAsEmpty(game)
   game.recordActivityCreated()
@@ -62,6 +71,7 @@ export function launchNativeGame(input: {
     creationRequests.set(game, {
       requestId: input.requestId,
       quizId: input.quiz.id,
+      mode,
     })
   }
 

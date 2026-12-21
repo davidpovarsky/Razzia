@@ -249,6 +249,7 @@ export const hostPresenceSnapshotSchema = z.strictObject({
   seq: z.number().int().nonnegative(),
   phoneInviteOnly: z.boolean(),
   allowUnregisteredPlayers: z.boolean().optional(),
+  billingMode: z.literal("practice").optional(),
   registeredTotal: z.number().int().nonnegative(),
   connectedNow: z.number().int().nonnegative(),
   disconnectedNow: z.number().int().nonnegative(),
