@@ -12,6 +12,7 @@ import { FullShowSceneView, isFullShowScene } from "../tadazz-v4/FullShowScenes"
 import { labelsFor } from "../tadazz-v4/components"
 import { CountdownValue } from "../tadazz-v4/countdown-value"
 import { AnswerResultBadge } from "../tadazz-v4/AnswerResultBadge"
+import { ResultCardFill } from "../tadazz-v4/ResultCardFill"
 import { presentationNote } from "../tadazz-v4/presentation-note"
 import {
   percentagesFor,
@@ -464,18 +465,8 @@ function Answers({
                     : ""}
                 </span>
               </span>
-              <span
-                className="result-track tz-result-track"
-                style={{ opacity: results ? 1 : 0 }}
-              >
-                <span
-                  className="result-track-fill tz-result-fill"
-                  style={{
-                    transform: `scaleX(${results ? Math.max(0.003, percentages[index] / 100) : 0})`,
-                  }}
-                />
-              </span>
             </span>
+            <ResultCardFill result={results} percentage={percentages[index]} />
             <AnswerResultBadge label={tag} visible={winner} />
           </PlatformButton>
         )

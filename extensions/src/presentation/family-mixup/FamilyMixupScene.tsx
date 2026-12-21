@@ -23,6 +23,7 @@ import { PlatformButton } from "../platform-controls"
 import { labelsFor } from "../tadazz-v4/components"
 import { CountdownValue } from "../tadazz-v4/countdown-value"
 import { AnswerResultBadge } from "../tadazz-v4/AnswerResultBadge"
+import { ResultCardFill } from "../tadazz-v4/ResultCardFill"
 import { presentationNote } from "../tadazz-v4/presentation-note"
 import { FullShowSceneView, isFullShowScene } from "../tadazz-v4/FullShowScenes"
 import {
@@ -291,18 +292,8 @@ function FamilyAnswers({
                     : ""}
                 </span>
               </span>
-              <span
-                className="result-track tz-result-track"
-                style={{ opacity: result ? 1 : 0 }}
-              >
-                <span
-                  className="result-track-fill tz-result-fill"
-                  style={{
-                    transform: `scaleX(${result ? Math.max(0.003, percentages[index] / 100) : 0})`,
-                  }}
-                />
-              </span>
             </span>
+            <ResultCardFill result={result} percentage={percentages[index]} />
             <AnswerResultBadge label={tag} visible={winner} />
           </PlatformButton>
         )
