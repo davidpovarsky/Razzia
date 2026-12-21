@@ -1,3 +1,0 @@
-Checking formatting...
-[warn] extensions/src/server/storage.test.ts
-[warn] Code style issues found in the above file. Run Prettier with --write to fix.
