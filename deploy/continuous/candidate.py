@@ -191,7 +191,8 @@ def checked_manifest(state, receipt, manifest, state_path):
     ):
         args.extend(["--mount", f"type=bind,source={host_path},target={container_path}{mode}"])
     for key, value in provisioned.items():
-        args.extend(["--env", f"{key}={value}"])
+        if env.get(key) != value:
+            args.extend(["--env", f"{key}={value}"])
     args.append(image)
     return {
         "slot": slot, "id": name, "host": host, "anchor": anchor, "anchorId": anchor_id,
