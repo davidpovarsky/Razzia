@@ -179,7 +179,12 @@ export function mount(
 
       return commit.promise
     },
-    mediaElement: () => shadow.querySelector<HTMLMediaElement>("video, audio"),
+    mediaElement: (foreground = false) =>
+      shadow.querySelector<HTMLMediaElement>(
+        foreground
+          ? 'video[data-testid="scene-video"], audio[data-testid="scene-audio"]'
+          : "video, audio",
+      ),
     dispose() {
       if (disposed) {
         return
