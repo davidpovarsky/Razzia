@@ -1,0 +1,118 @@
+# Razzia · codex/tadazz-mcp-existing-games-20261202 · 5863027196 · 3467 tracked paths (synced 2026-12-21)
+
+.agents/  (11)
+  .agents/skills/  (11)
+    .agents/skills/tadazz-theme-creator/  (11)
+.dockerignore
+.env.example
+.eslintignore
+.github/  (15)
+  .github/ISSUE_TEMPLATE/  (2)
+  .github/actions/  (1)
+    .github/actions/setup/  (1)
+  .github/previews/  (3)
+  .github/workflows/  (4)
+.gitignore
+.prettierignore
+.prettierrc.json
+.vscode/  (2)
+AGENTS.md
+CLAUDE.md
+Dockerfile
+EVIDENCE_ARCHIVE.md
+GEMINI.md
+LICENSE
+README.md
+TADAZZ_LICENSE.md
+TZILA_FIVE_OPTION_ACCEPTANCE.md
+assets/  (10)
+  assets/tadazz-release-media-20261106/  (10)
+compose.yml
+docker/  (2)
+docs/  (808)
+  docs/design-reference/  (50)
+    docs/design-reference/handoff-20261110/  (49)
+    docs/design-reference/upstream/  (1)
+  docs/extensions/  (750)
+    docs/extensions/orchestration/  (70)
+    docs/extensions/package-runtime-evidence/  (53)
+    docs/extensions/plans/  (417)
+    docs/extensions/qa-evidence/  (154)
+    docs/extensions/references/  (46)
+    docs/extensions/show-import/  (2)
+extensions/  (1617)
+  extensions/assets/  (3)
+  extensions/deployment/  (34)
+    extensions/deployment/package-runtime/  (4)
+  extensions/fixtures/  (100)
+    extensions/fixtures/audio/  (1)
+    extensions/fixtures/billing/  (2)
+    extensions/fixtures/packages/  (10)
+    extensions/fixtures/tzila-show/  (87)
+  extensions/plugins/  (4)
+    extensions/plugins/tadazz/  (4)
+  extensions/qa/  (312)
+    extensions/qa/approved-themes/  (4)
+    extensions/qa/consolidation/  (9)
+    extensions/qa/editor-hebrew/  (1)
+    extensions/qa/experience-refinement/  (4)
+    extensions/qa/family-mixup/  (3)
+    extensions/qa/inline-game-preview/  (5)
+    extensions/qa/managed-clients/  (5)
+    extensions/qa/mcp-widget/  (13)
+    extensions/qa/original-themes/  (8)
+    extensions/qa/phase2/  (17)
+    extensions/qa/phase3-full-show/  (16)
+    extensions/qa/phase3-mcp-service/  (5)
+    extensions/qa/phase3-native-consent/  (29)
+    extensions/qa/phase3-native-host-static/  (4)
+    extensions/qa/phase3-phone/  (7)
+    extensions/qa/phase3-recovery/  (15)
+    extensions/qa/public-gallery/  (12)
+    extensions/qa/readability/  (7)
+    extensions/qa/stored-games/  (11)
+    extensions/qa/studio-v5/  (20)
+    extensions/qa/theme-builder/  (37)
+  extensions/scripts/  (3)
+  extensions/site-assets/  (66)
+    extensions/site-assets/gallery/  (23)
+    extensions/site-assets/originals/  (16)
+  extensions/src/  (1064)
+    extensions/src/components/  (33)
+    extensions/src/core/  (187)
+    extensions/src/editor/  (25)
+    extensions/src/gameplay/  (7)
+    extensions/src/locales/  (17)
+    extensions/src/mcp-app/  (179)
+    extensions/src/media/  (7)
+    extensions/src/platform-ui/  (31)
+    extensions/src/presentation/  (213)
+    extensions/src/server/  (172)
+    extensions/src/site/  (150)
+    extensions/src/telephony/  (40)
+    extensions/src/testkit/  (2)
+oxlint.config.ts
+package.json
+packages/  (952)
+  packages/common/  (23)
+    packages/common/src/  (20)
+  packages/e2e/  (120)
+    packages/e2e/fixtures/  (4)
+    packages/e2e/scripts/  (2)
+    packages/e2e/tests/  (48)
+    packages/e2e/utils/  (13)
+  packages/socket/  (123)
+    packages/socket/src/  (119)
+  packages/web/  (686)
+    packages/web/public/  (329)
+    packages/web/src/  (348)
+    packages/web/vite/  (1)
+pnpm-lock.yaml
+pnpm-workspace.yaml
+scripts/  (28)
+  scripts/local/  (6)
+  scripts/orchestration/  (3)
+  scripts/qa/  (11)
+  scripts/tadazz/  (2)
+tsconfig.json
+vitest.config.ts
