@@ -1,0 +1,14 @@
+{
+  "format-check.log": {
+    "sha256": "ac9f5601e1a82e5bb6b21d3485390e2b542644c1f4341f45b52c1e43c9df6b24",
+    "output": "Checking formatting...\n\n[warn] extensions/src/presentation/celebrations/big12-scene.css\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n"
+  },
+  "format-fix.log": {
+    "sha256": "aaf84ba6a1928e7e49360bc481ff69dd3eb1148fd3e2e3b5c3518e2d1f68c817",
+    "output": "extensions/src/presentation/celebrations/big12-scene.css 213ms\n\n"
+  },
+  "unit-test-output.log": {
+    "sha256": "0c43cdeaee5a879857b933c07808cf80cf30c0adbff412fb2015ff5aa7a83aa3",
+    "output": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.0.3 \u001b[39m\u001b[90m/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/extensions\u001b[39m\n\n \u001b[32m\u2713\u001b[39m src/presentation/celebrations/big12-star-list.test.ts \u001b[2m(\u001b[22m\u001b[2m24 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 170\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m24 passed\u001b[39m\u001b[22m\u001b[90m (24)\u001b[39m\n\u001b[2m   Start at \u001b[22m 01:55:12\n\u001b[2m   Duration \u001b[22m 3.77s\u001b[2m (transform 62%, import 33%, tests 5%)\u001b[22m\n\n\u001b[2m  Transform \u001b[22m \u001b[33mtransforming modules took 2.11s\u001b[39m\u001b[2m \u00b7 62% of tracked time, re-done on every run\u001b[22m\n\u001b[2m            \u001b[22m \u001b[2mpersist transforms across runs with \u001b[22m\u001b[33mfsModuleCache: true\u001b[39m\n\u001b[2m            \u001b[22m \u001b[2mon CI this only helps when the cache directory is persisted between runs\u001b[22m\n\u001b[2m            \u001b[22m \u001b[2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns\u001b[22m\n\n\n"
+  }
+}

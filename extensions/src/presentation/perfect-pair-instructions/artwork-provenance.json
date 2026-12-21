@@ -1,0 +1,55 @@
+{
+  "source_reference": {
+    "filename": "05_How_to_play.png",
+    "sha256": "1d72681392f6c3daf4e92075c3b11802c4fc9d0d7966692a1d726f495800c049",
+    "zip_sha256": "8d68ff4f6db7a523838f97a6fff8118e2e9ff984ccf7b38161e3914534d92945"
+  },
+  "status": "derived assets pending native visual acceptance; original reference retained",
+  "assets": [
+    {
+      "asset": "microphone",
+      "source_sha256": "ff580d24fdeaeb89371536c4629ea556becbfea0e30c69b2a32e046a3c84e584",
+      "runtime_file": "microphone.webp",
+      "runtime_sha256": "fd4b088bca64993a03996c82df200492b4a45ad2bad5f1d4c7ea3a197766a2f6",
+      "runtime_bytes": 194082,
+      "size": [1342, 1172],
+      "alpha_preserved": true,
+      "method": "built-in imagegen reference extraction; WebP encoding only, no resize or geometry edits",
+      "generated_filename": "exec-6a4fb7da-6c37-4149-8269-385b4cbba9e2.png"
+    },
+    {
+      "asset": "trophy",
+      "source_sha256": "bd098d7ba88d3206d5314dbed6132b88a5044f0fe77d232dda66ebb998e49704",
+      "runtime_file": "trophy.webp",
+      "runtime_sha256": "ad6d5d170aec9f1e09b7b582d56d26206b35eae4e86e263ad87459128a136ce1",
+      "runtime_bytes": 256646,
+      "size": [1536, 1024],
+      "alpha_preserved": true,
+      "method": "built-in imagegen reference extraction; WebP encoding only, no resize or geometry edits",
+      "generated_filename": "exec-4ac27e52-17d2-4d7f-ba4c-b097500b53de.png"
+    },
+    {
+      "asset": "panel",
+      "source_sha256": "18402e5716184e931aa969da064ff72cd8b0d1ccb6fc178bccb69ad780e4793b",
+      "runtime_file": "panel.webp",
+      "runtime_sha256": "37b49020ce6aae9e4d706104170ef073b6168a94bbe19f19d007c0edb5f59766",
+      "runtime_bytes": 237314,
+      "size": [1149, 1369],
+      "alpha_preserved": true,
+      "method": "built-in imagegen reference extraction; WebP encoding only, no resize or geometry edits",
+      "generated_filename": "exec-07b40fab-51f4-4059-b8a7-690a3e220669.png"
+    },
+    {
+      "asset": "backdrop",
+      "source_sha256": "0f0cd1ed48da783d65126b091eca0446282637e04accff0063d20959c21c9c5b",
+      "runtime_file": "backdrop.webp",
+      "runtime_sha256": "9f7324c353a1e2bd0c32d25639762bca797224504230a31d0644f573d4b63eb0",
+      "runtime_bytes": 153766,
+      "size": [1672, 941],
+      "alpha_preserved": false,
+      "method": "built-in imagegen reference extraction; WebP encoding only, no resize or geometry edits",
+      "generated_filename": "exec-257777ef-c3ad-43c6-952d-cf0b9e1e1bca.png"
+    }
+  ],
+  "ownership_ack": "msg-14a729474f954d61a322c3ac4d0abc78"
+}

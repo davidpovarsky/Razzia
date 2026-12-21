@@ -1,0 +1,451 @@
+// Adapted from the retained PP/Big12/home-cover native fixtures (2026-12-10).
+// These are the real renderer/factory/director components with synthetic content.
+import "@fontsource-variable/rubik/wght.css"
+import "@qa/source/packages/web/src/index.css"
+import { createRef } from "react"
+import { createRoot } from "react-dom/client"
+import { flushSync } from "react-dom"
+import { I18nextProvider } from "react-i18next"
+import i18n from "@qa/source/packages/web/src/i18n"
+import { ShowThemeScope } from "@qa/source/extensions/src/presentation/show-themes/context"
+import {
+  resolveShowTheme,
+  resolveThemeBackdrop,
+} from "@qa/source/extensions/src/core/show-themes/resolve"
+import { resolveTadazzStageBackground } from "@qa/source/extensions/src/core/tadazz-appearance"
+import { themeSlotForSceneKind } from "@qa/source/extensions/src/presentation/show-themes/scene"
+import {
+  celebrationGame,
+  celebrationShow,
+} from "@qa/source/extensions/src/core/show-library/celebration-games"
+import {
+  celebrationGame as legacyGame,
+  celebrationShow as legacyShow,
+} from "@qa/legacy-factory"
+import { authoredShowToNativeBundleDraft } from "@qa/source/extensions/src/core/show-authoring-convert"
+import { TadazzV4StageAdapter } from "@qa/source/extensions/src/presentation/tadazz-show/TadazzV4StageAdapter"
+import {
+  planTransition,
+  runSteps,
+} from "@qa/source/extensions/src/presentation/tadazz-show/show-director"
+import { TadazzV4Stage } from "@qa/source/extensions/src/presentation/tadazz-v4/TadazzV4Stage"
+import { ReferenceCanvas } from "@qa/source/extensions/src/site/web/shared/ReferenceCanvas"
+import { CatalogueGameDemo } from "@qa/source/extensions/src/site/web/marketing/CatalogueGameDemo"
+import {
+  Cover,
+  catalogue,
+} from "@qa/source/extensions/src/site/web/marketing/Catalogue"
+import marketing from "@qa/source/extensions/site-assets/marketing.css?inline"
+import { corrections } from "@qa/source/extensions/src/site/themes/corrections"
+import { sitePlatformStyle } from "@qa/source/extensions/src/site/themes/platform"
+import catalogueCss from "@qa/source/extensions/src/site/web/marketing/catalogue.css?inline"
+import marketingLayout from "@qa/source/extensions/src/site/web/marketing/marketing-layout.css?inline"
+import "@qa/source/extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css"
+
+const el = document.getElementById("root")!
+const root = createRoot(el)
+const frame = () =>
+  new Promise<void>((resolve) =>
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+  )
+let adapter = createRef<any>(),
+  direct = createRef<any>(),
+  serial = 0,
+  generation = 0
+let current: any = {},
+  route: any = {},
+  errors: string[] = [],
+  cues: any[] = [],
+  complete: any[] = []
+function scope(theme: any, child: any) {
+  return (
+    <I18nextProvider i18n={i18n}>
+      <ShowThemeScope theme={theme}>{child}</ShowThemeScope>
+    </I18nextProvider>
+  )
+}
+function stop() {
+  generation++
+  adapter.current?.finishAnimations()
+  direct.current?.stop()
+}
+function backdropData(backdrop: any) {
+  return {
+    backgroundUrl: backdrop.url,
+    backgroundFit: backdrop.fit,
+    backgroundPosition: backdrop.position,
+    backgroundOverlayOpacity: backdrop.overlayOpacity,
+    backgroundTreatment: backdrop.treatment,
+    backgroundFill: backdrop.fill,
+  }
+}
+function translatedCard(card: any, locale: string, scene: string) {
+  if (
+    locale !== "he" ||
+    (scene === "instructions" && card.kind === "animation")
+  )
+    return card
+  if (scene === "closing")
+    return { ...card, title: "תודה שחגגתם איתנו — הרגעים הטובים עוד לפנינו!" }
+  return {
+    ...card,
+    title: "איך משחקים ביחד?",
+    description:
+      "קוראים את השאלה שעל המסך, בוחרים את מספר התשובה בטלפון וצוברים נקודות על תשובות נכונות. סקרי הדעות הם בשביל הכיף.",
+  }
+}
+Object.assign(window, {
+  recoveryQA: {
+    async load(config: any) {
+      stop()
+      current = config
+      serial++
+      errors = []
+      cues = []
+      complete = []
+      route = {}
+      await i18n.changeLanguage(config.locale ?? "en")
+      document.documentElement.lang = config.locale ?? "en"
+      document.documentElement.dir = i18n.dir()
+      el.style.position = "relative"
+      el.style.width = config.surface ? config.surface.width + "px" : "100vw"
+      el.style.height = config.surface
+        ? config.surface.height + "px"
+        : config.scene === "preview" || config.scene === "covers"
+          ? "auto"
+          : "100vh"
+      const family = config.family ?? "perfect-pair"
+      if (config.scene === "preview" || config.scene === "covers") {
+        route = {
+          kind: "native-public-preview",
+          family,
+          locale: i18n.language,
+          physicalDevice: false,
+        }
+        flushSync(() =>
+          root.render(
+            <I18nextProvider i18n={i18n}>
+              <ReferenceCanvas variant="marketing" styles={marketing}>
+                <style>{corrections}</style>
+                <style>{sitePlatformStyle}</style>
+                <style>{catalogueCss}</style>
+                <style>{marketingLayout}</style>
+                {config.scene === "preview" ? (
+                  <CatalogueGameDemo
+                    key={serial}
+                    catalogueId={family}
+                    onClose={() => {}}
+                  />
+                ) : (
+                  <div className="catalogue-grid">
+                    {catalogue
+                      .filter((g) =>
+                        ["royal-quiz", "mystery-noir"].includes(g.id),
+                      )
+                      .map((g) => (
+                        <div key={g.id}>
+                          <Cover game={g} />
+                        </div>
+                      ))}
+                  </div>
+                )}
+              </ReferenceCanvas>
+            </I18nextProvider>,
+          ),
+        )
+        await frame()
+        await frame()
+        return route
+      }
+      const theme = resolveShowTheme({
+        selection: {
+          id: family,
+          version: "1.1.0",
+          overrides: config.authoredGeometry
+            ? { elements: { title: { offsetX: 15 } } }
+            : {},
+        },
+        role: "spectator",
+      })
+      if (
+        ["leaderboard", "answers", "image-answers", "results"].includes(
+          config.scene,
+        )
+      ) {
+        const slot =
+          config.scene === "leaderboard"
+            ? "leaderboard"
+            : config.scene === "results"
+              ? "resultsReveal"
+              : "voting"
+        const backdrop = resolveThemeBackdrop(theme, slot)
+        const he = config.locale === "he"
+        const names = he
+          ? [
+              "משפחת ישראלי והחברים הטובים",
+              "השחקנים המנצחים הערב",
+              "הצוות של נעמה ואורי",
+              "קבוצת הכוכבים",
+              "דנה ויונתן",
+            ]
+          : [
+              "The extraordinary celebration team",
+              "Alexandra and the whole family",
+              "Evening champions together",
+              "Friendly neighbourhood stars",
+              "Daniel and Morgan",
+            ]
+        const data =
+          config.scene === "leaderboard"
+            ? {
+                ...backdropData(backdrop),
+                title: he ? "רשימת הכוכבים" : "The Star List",
+                teamMode: false,
+                revealFromRank: config.podium ? 3 : 5,
+                teams: config.empty
+                  ? []
+                  : names
+                      .slice(0, config.podium ? 3 : 5)
+                      .map((name, i) => ({
+                        id: "synthetic-" + i,
+                        name,
+                        score: [1234567, 987654, 234567, 123456, 98765][i],
+                      })),
+                labels: { points: he ? "נק׳" : "PTS" },
+                showQuestionNumber: false,
+              }
+            : {
+                ...backdropData(backdrop),
+                questionKey: "synthetic-long-answer-case",
+                question: he
+                  ? "איזו מהתשובות מתארת הכי טוב את הרגע המשמח שכולנו זוכרים?"
+                  : "Which answer best describes the favourite celebration moment that everyone remembers?",
+                number: 12,
+                round: 1,
+                totalQuestions: 30,
+                showQuestionNumber: true,
+                answerCount: 4,
+                answers: (he
+                  ? [
+                      "מסיבת ההפתעה עם כל המשפחה והחברים",
+                      "הטיול המשותף וההרפתקאות בדרך",
+                      "השיר שכולם שרו ביחד על הבמה",
+                      "הרגע שבו כולם התחילו לצחוק",
+                    ]
+                  : [
+                      "The surprise party with the whole family",
+                      "The journey and the adventures together",
+                      "The song everyone sang on the stage",
+                      "The moment everybody started laughing",
+                    ]
+                ).map((title) => ({ title, display: "text" })),
+                mode: "quiz",
+                solutions: [0],
+                seconds: 25,
+              }
+        let authoredImageQuestion: any = null
+        if (config.scene === "image-answers" || config.scene === "results") {
+          const authored = celebrationShow(celebrationGame(family)!)
+          authoredImageQuestion = authored.cards.find(
+            (c: any) =>
+              (c.kind === "quiz" || c.kind === "survey") &&
+              c.answers.some((a: any) => a.imageUrl && a.display === "both"),
+          )
+          if (!authoredImageQuestion)
+            throw new Error(
+              "No actual authored image+caption question available",
+            )
+          Object.assign(data, {
+            question: authoredImageQuestion.question,
+            questionKey: authoredImageQuestion.key,
+            answerCount: authoredImageQuestion.answers.length,
+            answers: authoredImageQuestion.answers.map((a: any) => ({
+              title: a.text,
+              display: a.display,
+              imageUrl: a.imageUrl,
+              alt: a.alt,
+            })),
+            mode: authoredImageQuestion.kind,
+            solutions: authoredImageQuestion.correctAnswers.map(
+              (n: number) => n - 1,
+            ),
+          })
+          if (config.scene === "results")
+            Object.assign(data, {
+              counts: [49, 30, 16, 5],
+              percentages: [49, 30, 16, 5],
+              winnerIndices: [0],
+              selectedIndex: 0,
+              showPercentages: true,
+            })
+        }
+        direct = createRef<any>()
+        adapter = createRef<any>()
+        route = {
+          kind: "actual-TadazzV4Stage",
+          scene: config.scene,
+          nativeScene:
+            config.scene === "leaderboard"
+              ? "leaderboard"
+              : config.scene === "results"
+                ? "survey-results"
+                : "picture-answers",
+          family,
+          slot,
+          data,
+          synthetic: true,
+          authoredImageQuestionKey: authoredImageQuestion?.key ?? null,
+        }
+        flushSync(() =>
+          root.render(
+            scope(
+              theme,
+              <TadazzV4Stage
+                key={serial}
+                ref={direct}
+                direction={i18n.dir()}
+                themeSlot={slot as any}
+                initialScene={route.nativeScene}
+                initialData={data as any}
+                reducedMotion={config.reduced ?? true}
+                onCue={(cue: any) => cues.push(cue)}
+                onComplete={(scene: any) => complete.push(scene)}
+              />,
+            ),
+          ),
+        )
+        await frame()
+        return route
+      }
+      const game = (config.scene === "legacy" ? legacyGame : celebrationGame)(
+        family,
+      )
+      if (!game) throw new Error("Actual native factory game absent: " + family)
+      const authored = (
+        config.scene === "legacy" ? legacyShow : celebrationShow
+      )(game)
+      const key =
+        config.scene === "closing"
+          ? "closing"
+          : config.scene === "grand-finale"
+            ? "celebration-finale"
+            : "how-to-play"
+      const index = authored.cards.findIndex((card: any) => card.key === key)
+      if (index < 0) throw new Error("Native authored card absent: " + key)
+      authored.cards[index] = translatedCard(
+        authored.cards[index],
+        config.locale,
+        config.scene,
+      )
+      const card = authored.cards[index]
+      const converted = authoredShowToNativeBundleDraft(
+        authored,
+        "cc4f1351-fdc3-4c77-b23f-4a12c349412a",
+      )
+      if (!converted.ok || !converted.bundleDraft)
+        throw new Error("Actual authoring conversion failed")
+      const bundle = converted.bundleDraft,
+        item = bundle.extras.timeline[index]
+      if (!item || item.kind === "question")
+        throw new Error("Expected native scene timeline item")
+      const scene = bundle.extras.scenes[item.sceneId]
+      const slot = themeSlotForSceneKind(scene.kind)
+      const authoredBackground = resolveTadazzStageBackground({
+        settings: authored.defaults?.tadazzBackground,
+        cardBackground: card.background,
+        reducedMotion: config.reduced ?? true,
+      })
+      const backdrop = resolveThemeBackdrop(theme, slot, authoredBackground)
+      adapter = createRef<any>()
+      direct = createRef<any>()
+      route = {
+        kind: "actual-factory-converter-director-adapter",
+        family,
+        authoredCardKey: card.key,
+        authoredCardKind: card.kind,
+        authoredTitle: card.title ?? null,
+        nativeKind: scene.kind,
+        nativePreset: scene.preset ?? null,
+        slot,
+        legacyFactory: config.scene === "legacy",
+        syntheticHebrewEdit:
+          config.locale === "he" && card.kind !== "animation",
+      }
+      flushSync(() =>
+        root.render(
+          scope(
+            theme,
+            <TadazzV4StageAdapter
+              key={serial}
+              ref={adapter}
+              direction={i18n.dir()}
+              themeSlot={slot}
+              backdropUrl={backdrop.url}
+              backdropFit={backdrop.fit}
+              backdropPosition={backdrop.position}
+              backdropOverlayOpacity={backdrop.overlayOpacity}
+              backdropTreatment={backdrop.treatment}
+              backdropFill={backdrop.fill}
+              reducedMotion={config.reduced ?? true}
+              onCue={(cue: any) => cues.push(cue)}
+            />,
+          ),
+        ),
+      )
+      await frame()
+      const nativeScene = {
+        kind: "scene",
+        key: scene.id,
+        scene,
+        elapsedMs: 0,
+        paused: false,
+      }
+      const handle = adapter.current,
+        ownGeneration = ++generation
+      const plan = planTransition(null, nativeScene as any, {
+        questionKey: handle.questionKey,
+        mode: handle.mode,
+      })
+      route.plan = plan.map((step: any) => ({
+        op: step.op,
+        scene: step.scene ?? null,
+      }))
+      void runSteps(handle, plan, () => ownGeneration === generation)
+        .then((value) => complete.push(value))
+        .catch((error) => errors.push(String(error)))
+      await frame()
+      await frame()
+      return route
+    },
+    finish() {
+      adapter.current?.finishAnimations()
+      direct.current?.skipToEnd()
+    },
+    pause() {
+      adapter.current?.pauseAnimations?.()
+      direct.current?.pause()
+    },
+    resume() {
+      adapter.current?.resumeAnimations?.()
+      direct.current?.resume()
+    },
+    replay() {
+      return direct.current?.replay()
+    },
+    sample() {
+      return {
+        route,
+        current,
+        errors: [...errors],
+        cues: [...cues],
+        complete: [...complete],
+        mode: adapter.current?.mode ?? null,
+      }
+    },
+    async unmount() {
+      stop()
+      flushSync(() => root.render(null))
+      await frame()
+    },
+  },
+})

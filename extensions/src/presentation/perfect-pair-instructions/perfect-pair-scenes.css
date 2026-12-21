@@ -1,0 +1,81 @@
+/* Saved transition cards keep their authored content and native choreography.
+   The original emerald artwork reserves the right-hand area for live text.
+   Load this sheet from the Stage so legacy cards do not need the new preset. */
+.tzv4-stage[data-theme-palette="perfect-pair"] .interlude-panel {
+  inset: 16% 9% 18% 38%;
+  gap: 24px;
+  padding: 0;
+}
+
+.tzv4-stage[data-theme-palette="perfect-pair"] .interlude-title {
+  max-width: 100%;
+  margin: 0;
+  color: var(--cream, #fff9ef);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 88px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: normal;
+  text-shadow: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.tzv4-stage[data-theme-palette="perfect-pair"] .interlude-sub {
+  max-width: 100%;
+  margin: 0;
+  color: var(--cream, #fff9ef);
+  font-family: var(--show-theme-font, "Rubik Variable", Rubik, sans-serif);
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-transform: none;
+  text-shadow: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.tzv4-stage[data-theme-palette="perfect-pair"] .interlude-mini {
+  max-width: 100%;
+  color: var(--gold, #d6b46d);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.tzv4-stage[data-theme-palette="perfect-pair"] .interlude-rule {
+  flex: none;
+  width: 240px;
+  max-width: 50%;
+  height: 3px;
+  margin: 6px 0;
+  border-radius: 0;
+  background: var(--gold, #d6b46d);
+  box-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette="perfect-pair"] .interlude-ray {
+  display: none;
+}
+
+/* Native closing copy uses the same approved serif and quiet palette.
+   Ordinary declarations leave Studio's explicit element styles in control. */
+.tzv4-stage[data-theme-palette="perfect-pair"]
+  :is(.tz-win-headline, .tz-win-name) {
+  color: var(--cream, #fff9ef);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette="perfect-pair"] .tz-win-score {
+  color: var(--gold, #d6b46d);
+  letter-spacing: normal;
+  text-shadow: none;
+  font-variant-numeric: tabular-nums;
+}

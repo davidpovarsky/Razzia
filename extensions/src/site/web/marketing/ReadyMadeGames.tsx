@@ -94,7 +94,11 @@ export function ReadyMadeGames({
   ].filter(Boolean).length
 
   return (
-    <section className="ready-made-gallery" aria-label={t("Ready-made games")}>
+    <section
+      className="ready-made-gallery"
+      aria-label={t("Ready-made games")}
+      dir={i18n.dir()}
+    >
       <div
         className="store-tools"
         onKeyDown={(event) => {
