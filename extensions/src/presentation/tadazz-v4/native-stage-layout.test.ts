@@ -369,3 +369,85 @@ describe("Big12 admits only implemented native portrait scenes", () => {
     expect(resolveNativeStageLayout(390, 844, true).portrait).toBe(true)
   })
 })
+
+describe("approved Royal closing portrait admission", () => {
+  function royal(overrides: ThemeOverrides = {}, version = "1.1.0") {
+    const theme = resolveShowTheme({
+      selection: { id: "royal-quiz", version, overrides },
+      role: "spectator",
+    })
+    const background = resolveThemeBackdrop(theme, "closing")
+    const data: TadazzV4Data = {
+      backgroundUrl: background.url,
+      backgroundFit: background.fit,
+      backgroundPosition: background.position,
+      backgroundOverlayOpacity: background.overlayOpacity,
+      backgroundFill: background.fill,
+      backgroundTreatment: background.treatment,
+    }
+    return { theme, data }
+  }
+
+  it("admits only the original approved closing slot", () => {
+    const { theme, data } = royal()
+    expect(supportsNativeStagePortrait(theme, "closing", data, origin)).toBe(
+      true,
+    )
+    for (const slot of SHOW_THEME_SLOTS) {
+      if (slot === "closing") continue
+      expect(supportsNativeStagePortrait(theme, slot, data, origin)).toBe(false)
+    }
+    const historical = royal({}, "1.0.0")
+    expect(
+      supportsNativeStagePortrait(
+        historical.theme,
+        "closing",
+        historical.data,
+        origin,
+      ),
+    ).toBe(false)
+  })
+
+  it("keeps custom art and authored geometry on their original canvas", () => {
+    for (const overrides of [
+      { elements: { title: { offsetX: 20 } } },
+      { elements: { background: { width: 80 } } },
+      { slots: { closing: { inheritance: "independent" } } },
+    ] as ThemeOverrides[]) {
+      const { theme, data } = royal(overrides)
+      expect(supportsNativeStagePortrait(theme, "closing", data, origin)).toBe(
+        false,
+      )
+    }
+    const { theme, data } = royal()
+    for (const patch of [
+      { backgroundUrl: "/customer-finale.webp" },
+      { backgroundFit: "contain" as const },
+      { backgroundPosition: "top" },
+      { backgroundTreatment: { brightness: 0.8 } },
+    ]) {
+      expect(
+        supportsNativeStagePortrait(
+          theme,
+          "closing",
+          { ...data, ...patch },
+          origin,
+        ),
+      ).toBe(false)
+    }
+  })
+
+  it("retains authored typography and the fixed landscape canvas", () => {
+    const { theme, data } = royal({
+      elements: { title: { fontSize: 52, color: "#fff0cf" } },
+    })
+    expect(supportsNativeStagePortrait(theme, "closing", data, origin)).toBe(
+      true,
+    )
+    expect(elementStyleCss("royal-native-contract", theme.elements)).toContain(
+      "font-size:52px!important",
+    )
+    expect(resolveNativeStageLayout(376, 211.5, true).portrait).toBe(false)
+    expect(resolveNativeStageLayout(844, 390, true).portrait).toBe(false)
+  })
+})

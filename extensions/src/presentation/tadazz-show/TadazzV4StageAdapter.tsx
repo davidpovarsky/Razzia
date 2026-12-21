@@ -1,3 +1,4 @@
+import { RoyalWinnerName } from "../original-themes/RoyalWinnerName"
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import { useOptionalShowTheme } from "../show-themes/context"
 import {
@@ -1101,12 +1102,7 @@ export const TadazzV4StageAdapter = forwardRef<
                     minFontSize={40}
                   />
                 ) : royalWinner && winner ? (
-                  <StageFitText
-                    as="span"
-                    className="royal-winning-name"
-                    text={winner.name}
-                    minFontSize={40}
-                  />
+                  <RoyalWinnerName name={winner.name} />
                 ) : (
                   (winner?.name ?? "")
                 )}

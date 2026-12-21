@@ -1,0 +1,92 @@
+[
+  {
+    "path": "/mnt/development/projects/tadazz-design-big12-phone-recovery-20261211-a98c060f/packages/web/src/index.css",
+    "sourceSha256": "a21b7feae47f29ee0c5820830b37d51281e5902bf1438f06e4d22a633490b68a",
+    "compiledSha256": "6f10c7b21e276aae4794d7312e81f5a784c91cc79c1e69dd75b4b037443d4540",
+    "compiledBytes": 161235,
+    "candidates": 33781,
+    "scannedFiles": 1698,
+    "dependencies": [
+      {
+        "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss@4.3.3/node_modules/tailwindcss/index.css",
+        "sha256": "175f88737ecb7e033059eac4a3b22a3b5f971d5a05d9fd50811610a0714633b2",
+        "bytes": 29786
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated/src/index.css",
+        "sha256": "15f6e5f3ac9e69902eb23003f17c0523c6619d5e7d6e0cdfecc92ea89b86661a",
+        "bytes": 355
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-design-big12-phone-recovery-20261211-a98c060f/extensions/src/presentation/legacy-effects.css",
+        "sha256": "302e5ba91b41ab64bc74ba70638cc9c954d529a38ff4af195f8aff11c30c7987",
+        "bytes": 6596
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated/src/utilities/composition.css",
+        "sha256": "b7d81b8bcea57468a83080a65e95c62b62bb9b19ffd9dcf972d6139b4a99c15e",
+        "bytes": 195
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated/src/utilities/delay.css",
+        "sha256": "48bfc974a15ebc24a8dc0678e574b1f1ee05d66048a3ac5d2649fdd4d4ce5ca1",
+        "bytes": 163
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated/src/utilities/direction.css",
+        "sha256": "4da7786bec7915f24c92b6866c131e0cd4571a9f616c786de8196a5b9035f0b6",
+        "bytes": 277
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated/src/utilities/duration.css",
+        "sha256": "3ca761385d09a0d482a1fb9673138135a8e8049a6ecea045f5c8a52d988b88f2",
+        "bytes": 178
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated/src/utilities/fill-mode.css",
+        "sha256": "880952497ea47cce5df55ff61591a0eaacc757bd3e8daa44ac0b4345eb12ee7a",
+        "bytes": 271
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated/src/utilities/iteration-count.css",
+        "sha256": "b28b6016a2959c46769e312ae0b3366ac3b385a2b80b71fe0d5a3edb0cbaea9b",
+        "bytes": 351
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated/src/utilities/play-state.css",
+        "sha256": "b1e692cf10d0bb123f3688ba19789f01cc7125f441f48543fa805a393e8c9ba5",
+        "bytes": 245
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated/src/utilities/predefined-animations.css",
+        "sha256": "6ae71f889a2ddf2e8a085d98d1e04a481b02ce9fbe0ad08f913aad2cf875ede5",
+        "bytes": 6056
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated/src/utilities/timing-function.css",
+        "sha256": "0d4060994dcce9bd3ba19a765e1decaa39fa9a6a09cbff0f6cfbc8cd233f2319",
+        "bytes": 484
+      }
+    ]
+  },
+  {
+    "path": "/mnt/development/projects/tadazz-design-big12-phone-recovery-20261211-a98c060f/extensions/src/site/themes/native.css",
+    "sourceSha256": "d3221778784c1b45842b94bfeceb3775c712e829699454d9f89a6a95d39ddd91",
+    "compiledSha256": "a254a11b841368268df6a206565ed2f51174a21697efbdf01540bb7e96cb90e0",
+    "compiledBytes": 137213,
+    "candidates": 33781,
+    "scannedFiles": 1698,
+    "dependencies": [
+      {
+        "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss@4.3.3/node_modules/tailwindcss/theme.css",
+        "sha256": "443d7af364200f8ec8352dc78e39485a118a1840d498c97967bf0ae402b39167",
+        "bytes": 19586
+      },
+      {
+        "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss@4.3.3/node_modules/tailwindcss/utilities.css",
+        "sha256": "0e5844ec75de2fb4a76097b26bb624bf8f9d9cf59f6d947855b743dd25f920fb",
+        "bytes": 21
+      }
+    ]
+  }
+]
