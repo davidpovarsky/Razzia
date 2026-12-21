@@ -17,7 +17,9 @@ import styles from "./activity-privacy.css?inline"
 
 const EDITOR_IDLE_MS = 15 * 60_000
 
-export function ActivityPrivacyPreference() {
+export function ActivityPrivacyPreference({
+  className = "side-account",
+}: { className?: string } = {}) {
   const controller = browserActivity()
   const state = useSyncExternalStore(controller.subscribe, controller.snapshot)
   const { t } = useActivityText()
@@ -25,7 +27,7 @@ export function ActivityPrivacyPreference() {
   return (
     <Button
       variant="ghost"
-      className="side-account"
+      className={className}
       onClick={() => window.dispatchEvent(new Event("tadazz:privacy-open"))}
       aria-label={`${t("privacy")}: ${t(state.consent === "granted" ? "consentGranted" : "consentDenied")}`}
     >
@@ -174,7 +176,12 @@ export function ActivityPrivacy() {
 
   if (liveStage || (!state.enabled && state.consent !== "granted")) return null
   const expanded = open || state.consent === null
-  if (!expanded && (pathname.startsWith("/studio") || page === "editor"))
+  const hasInlinePreference =
+    pathname === "/" || pathname === "/site" || pathname === "/site/"
+  if (
+    !expanded &&
+    (hasInlinePreference || pathname.startsWith("/studio") || page === "editor")
+  )
     return null
   const choose = (value: "granted" | "denied") => {
     void controller.choose(value)
@@ -243,7 +250,7 @@ export function ActivityPrivacy() {
       ) : (
         <Button
           className="activity-privacy-trigger"
-          variant="ghost"
+          variant="secondary"
           onClick={() => setOpen(true)}
           aria-label={`${t("privacy")}: ${t(state.consent === "granted" ? "consentGranted" : "consentDenied")}`}
         >
