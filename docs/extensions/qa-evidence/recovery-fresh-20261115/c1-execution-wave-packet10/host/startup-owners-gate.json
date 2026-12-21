@@ -1,8 +1,0 @@
-{
-  "passed": true,
-  "cases": 26,
-  "sourceNoWriteWitnesses": 3,
-  "boundedRetryCopies": 2,
-  "boundedChurnCopies": 3,
-  "privateCopiesRemoved": true
-}
