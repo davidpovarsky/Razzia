@@ -81,9 +81,12 @@ export function applicationCardThemeScope(
   }
 
   const merge = (
-    a: Pick<ThemeOverrides, "slots" | "audio" | "elements">,
-    b: Pick<ThemeOverrides, "slots" | "audio" | "elements">,
+    a: Pick<ThemeOverrides, "slots" | "audio" | "elements" | "answerEntrance">,
+    b: Pick<ThemeOverrides, "slots" | "audio" | "elements" | "answerEntrance">,
   ) => ({
+    ...((b.answerEntrance ?? a.answerEntrance)
+      ? { answerEntrance: b.answerEntrance ?? a.answerEntrance }
+      : {}),
     slots: { ...a.slots, ...b.slots },
     audio: { ...a.audio, ...b.audio },
     ...(a.elements || b.elements

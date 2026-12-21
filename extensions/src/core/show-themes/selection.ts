@@ -3,6 +3,7 @@ import { applicationCompositionPinSchema } from "../show-library/application-com
 import { backgroundFillSchema } from "../background-fill"
 import { backgroundTreatmentSchema } from "../background-treatment"
 import { z } from "zod"
+import { answerEntrancePresetSchema } from "../answer-entrances"
 import { STAGE_ANIMATION_PRESETS } from "../stage-animation-presets"
 
 export const SHOW_THEME_SLOTS = [
@@ -421,12 +422,14 @@ const elementStyles = z
   )
 
 const roleSelection = z.strictObject({
+  answerEntrance: answerEntrancePresetSchema.optional(),
   elements: elementStyles.optional(),
   slots: slotSelections.optional(),
   audio: audioSelections.optional(),
 })
 
 export const themeOverridesSchema = z.strictObject({
+  answerEntrance: answerEntrancePresetSchema.optional(),
   elements: elementStyles.optional(),
   slots: slotSelections.optional(),
   audio: audioSelections.optional(),
@@ -449,6 +452,10 @@ export function resetThemeSection(
 ): ThemeOverrides {
   const next = structuredClone(overrides)
   for (const group of [next, ...Object.values(next.roles ?? {})]) {
+    if (section === "motion" && slots.includes("answerCards")) {
+      delete group.answerEntrance
+    }
+
     if (section === "audio") {
       group.audio = Object.fromEntries(
         Object.entries(group.audio ?? {}).filter(

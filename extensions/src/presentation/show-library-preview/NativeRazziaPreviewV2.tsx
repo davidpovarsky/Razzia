@@ -1,6 +1,7 @@
 import type { NativePreviewPresentation } from "./stage-scene-adapter"
 import { calculateRevealState, RESULT_PERCENTAGE_MS } from "../reveal-timeline"
-import { useMemo, type Ref } from "react"
+import { useMemo, useRef, type Ref } from "react"
+import { useSharedAnswerEntrance } from "../use-shared-answer-entrance"
 import AnswerButton from "../../../../packages/web/src/features/game/components/AnswerButton"
 import PhotoCardGrid from "../../../../packages/web/src/features/game/components/PhotoCardGrid"
 import { StageFitContainer } from "../stage-fit"
@@ -45,6 +46,20 @@ export function NativeRazziaPreviewV2({
   const translated = previewNativeLabels(input.locale)
   const labels = translated.v4Labels
   const results = frame.phase === "results"
+  const entranceRoot = useRef<HTMLDivElement>(null)
+  useSharedAnswerEntrance(
+    entranceRoot,
+    theme.answerEntrance,
+    !results && frame.phase !== "question"
+      ? {
+          epoch: frame.question.id,
+          paused: frame.clock.paused,
+          reducedMotion:
+            input.reducedMotion || (!continuousPlayback && frame.clock.paused),
+          elapsedMs: continuousPlayback ? frame.clock.elapsedMs : 0,
+        }
+      : undefined,
+  )
   const answers = useMemo(
     () => frame.choices.map((choice) => choice.label),
     [frame.choices],
@@ -120,7 +135,11 @@ export function NativeRazziaPreviewV2({
   return (
     <StageFitContainer>
       <div
-        ref={rootRef}
+        ref={(node) => {
+          entranceRoot.current = node
+          if (typeof rootRef === "function") rootRef(node)
+          else if (rootRef) rootRef.current = node
+        }}
         className="native-razzia-preview-v2"
         style={{
           ...showThemeStyle(theme),

@@ -2,6 +2,9 @@ import { lazy, Suspense, useState } from "react"
 import { ChevronDown, Palette, SlidersHorizontal, Volume2 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import {
+  ANSWER_ENTRANCE_PRESETS,
+  ANSWER_ENTRANCE_LIBRARY,
+  answerEntrancePresetSchema,
   SHOW_THEME_AUDIO_EVENTS,
   SHOW_THEME_SLOTS,
   createDefaultShowTheme,
@@ -397,6 +400,51 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
           </Button>
         </div>
         {showPreview && <ShowThemePreview />}
+        {theme.definition.rendererId !== "tadazz-sandbox-stage" && (
+          <ConfigField>
+            <ConfigField.Label
+              label={i18n.dir() === "rtl" ? "כניסת תשובות" : "Answer entrance"}
+            />
+            <StudioSelect
+              dataTestId="studio-theme-answer-entrance"
+              ariaLabel={
+                i18n.dir() === "rtl" ? "כניסת תשובות" : "Answer entrance"
+              }
+              value={selected.overrides.answerEntrance ?? "__inherit"}
+              items={[
+                { value: "__inherit", label: t("extensions:themes.default") },
+                {
+                  value: "native",
+                  label:
+                    i18n.dir() === "rtl" ? "אנימציה מקורית" : "Original motion",
+                },
+                ...ANSWER_ENTRANCE_PRESETS.map((preset) => ({
+                  value: preset,
+                  label:
+                    i18n.dir() === "rtl"
+                      ? ANSWER_ENTRANCE_LIBRARY[preset].heName
+                      : ANSWER_ENTRANCE_LIBRARY[preset].name,
+                })),
+              ]}
+              onChange={(value) => {
+                const next = { ...selected.overrides }
+                if (value === "__inherit") {
+                  delete next.answerEntrance
+                } else {
+                  next.answerEntrance = answerEntrancePresetSchema.parse(value)
+                }
+                update(next)
+              }}
+            />
+            {theme.answerEntrance && theme.answerEntrance !== "native" && (
+              <ConfigField.Description>
+                {i18n.dir() === "rtl"
+                  ? ANSWER_ENTRANCE_LIBRARY[theme.answerEntrance].heDescription
+                  : ANSWER_ENTRANCE_LIBRARY[theme.answerEntrance].description}
+              </ConfigField.Description>
+            )}
+          </ConfigField>
+        )}
         {!isLegacyShowRollback(defaults) && (
           <>
             <details className="group border-accent rounded-lg border p-3">
