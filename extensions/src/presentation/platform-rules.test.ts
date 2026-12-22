@@ -184,6 +184,13 @@ describe.each(allThemes)("Tadazz logo in %s", (_, theme) => {
     expect(paint(scene)).not.toMatch(tadazzLogo)
   })
 
+  // The finale once drew the title twice, under a logo that is now gone.
+  it("shows the author's finale title exactly once", () => {
+    const html = paint("grand-finale")
+    expect(count(html, /Friday show/gu)).toBe(1)
+    expect(html).toContain(">Friday show<")
+  })
+
   // Some designs replace this screen with their own film, such as the halfway
   // film of Around the World 1.2.0.
   it("is not on a round title or midpoint screen", () => {
@@ -245,6 +252,27 @@ describe.each(allThemes)("Tadazz logo in %s", (_, theme) => {
   })
 })
 
+describe("Family Mix-Up shared show scenes", () => {
+  const family = themes.filter(({ id }) => id === "family-mixup")
+
+  it.each(FULL_SHOW_SCENES.map((scene) => [scene]))("styles %s", (scene) => {
+    expect(family.length).toBeGreaterThan(0)
+
+    for (const theme of family) {
+      const html = inTheme(
+        theme,
+        createElement(TadazzV4Stage, {
+          initialScene: scene,
+          reducedMotion: true,
+          initialData: { title: "Friday show" },
+        }),
+      )
+      // Every rule for these scenes is scoped to this root.
+      expect(html).toMatch(/class="full-show-root[ "]/u)
+    }
+  })
+})
+
 describe("Tadazz logo ownership", () => {
   it("stays on the Family Mix-Up cover but not on its later screens", () => {
     const family = themes.findLast(({ id }) => id === "family-mixup")
@@ -259,6 +287,9 @@ describe("Tadazz logo ownership", () => {
     expect(event("opening")).toMatch(tadazzLogo)
     expect(event("transition")).not.toMatch(tadazzLogo)
     expect(event("closing")).not.toMatch(tadazzLogo)
+    // The name beside the logo sat on the light bulbs once the logo had gone.
+    expect(event("opening")).toContain('class="fm-brand"')
+    expect(event("transition")).not.toContain('class="fm-brand"')
   })
 
   it.each([true, false])("opens every game (reduced motion %s)", (reducedMotion) => {
@@ -286,9 +317,9 @@ describe("Tadazz logo ownership", () => {
     expect(showsJoinScreenLogo(status, phase)).toBe(shown)
   })
 
-  // Published packages cannot change. A new package version leaves the logo to
-  // the platform's opening ident and closing curtain.
-  it("is not drawn by any new theme package version", () => {
+  // Published packages cannot change. A new package version may draw the logo on
+  // its own opening cover, which starts the game, and on no other screen.
+  it("is drawn by new theme package versions on the opening only", () => {
     const published = new Set([
       "number-quest-original/1.2.0",
       "office-plot-twist-original/1.0.0",
@@ -299,16 +330,35 @@ describe("Tadazz logo ownership", () => {
       "time-travellers-original/1.0.0",
     ])
     const packages = new URL("../../theme-packages/", import.meta.url)
+    const logo = /tadazz-(?:brand|logo)|7ff12046cb1aac7b|["'>]TADA(?:ZZ!?)?["'<]/iu
     const drawing = readdirSync(packages, { recursive: true, encoding: "utf8" })
       .map((file) => file.replaceAll("\\", "/"))
-      .filter((file) => /\/src\/.*\.tsx?$/u.test(file) && !file.includes("node_modules"))
-      .filter((file) =>
-        /tadazz-(?:brand|logo)|7ff12046cb1aac7b/iu.test(
-          readFileSync(new URL(file, packages), "utf8"),
-        ),
+      .filter(
+        (file) =>
+          /\/src\/.*\.tsx?$/u.test(file) && !file.includes("node_modules"),
       )
-      .map((file) => file.split("/").slice(0, 2).join("/"))
-    expect(new Set(drawing).difference(published)).toEqual(new Set())
+      .filter(
+        (file) => !published.has(file.split("/").slice(0, 2).join("/")),
+      )
+      .flatMap((file) => {
+        // One part per top-level component: <Brand> counts where it is used.
+        const parts = readFileSync(new URL(file, packages), "utf8")
+          .split(/^(?=(?:export default |export )?function )/mu)
+          .map((source) => ({
+            name: /^(?:export default |export )?function (\w+)/u.exec(source)?.[1],
+            source,
+          }))
+
+        return parts
+          .filter(
+            ({ name, source }) =>
+              name !== "Brand" && (logo.test(source) || /<Brand\b/u.test(source)),
+          )
+          .map(({ name }) => `${file}#${name}`)
+      })
+    expect(drawing).toEqual([
+      "staff-party-original/1.2.1/theme/src/entry.tsx#Opening",
+    ])
   })
 })
 
