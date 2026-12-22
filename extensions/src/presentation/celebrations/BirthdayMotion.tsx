@@ -3,15 +3,17 @@ import type { SceneDescriptor } from "../tadazz-show/presentation-scene"
 import { StageMotionLayer } from "./StageMotionLayer"
 import "./birthday-motion.css"
 
-const mediaRoot = "/tadazz-show/celebrations/birthday-spotlight/1.1.0/motion"
+const mediaRoot = "/tadazz-show/celebrations/birthday-spotlight"
 const files = {
-  opening: "01-opening-star",
-  "memory-album": "02-memory-album",
-  "through-the-years": "03-through-the-years",
-  "personal-memories": "04-personal-memories",
-  podium: "05-podium-reveal",
-  winner: "06-winner-goblet-loop",
-  tribute: "07-birthday-tribute-outro",
+  opening: "1.1.0/motion/01-opening-star",
+  "memory-album": "1.1.0/motion/02-memory-album",
+  "through-the-years": "1.1.0/motion/03-through-the-years",
+  "personal-memories": "1.1.0/motion/04-personal-memories",
+  // Published versions never change, so the fourth round has its own.
+  spotlight: "1.2.0/motion/04-in-the-spotlight",
+  podium: "1.1.0/motion/05-podium-reveal",
+  winner: "1.1.0/motion/06-winner-goblet-loop",
+  tribute: "1.1.0/motion/07-birthday-tribute-outro",
 } as const
 
 type BirthdayClip = keyof typeof files
@@ -83,7 +85,8 @@ export function BirthdayScene({
         ? "tribute"
         : round?.motion === "memory-album" ||
             round?.motion === "through-the-years" ||
-            round?.motion === "personal-memories"
+            round?.motion === "personal-memories" ||
+            round?.motion === "spotlight"
           ? round.motion
           : undefined
   const photo =

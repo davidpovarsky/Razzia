@@ -755,7 +755,8 @@
       "cardNameLabel": "Tên thẻ",
       "cardNameHint": "Được dùng trong dòng thời gian. Mẫu của chủ đề này xác định tiêu đề trên sân khấu.",
       "lottieInvalidFile": "Chọn một tệp JSON Lottie hợp lệ.",
-      "lottieUploaded": "Đã tải ảnh động lên."
+      "lottieUploaded": "Đã tải ảnh động lên.",
+      "birthdaySpotlight": "Dưới ánh đèn sân khấu"
     },
     "accessibility": {
       "dragInstructions": "Nhấn Phím cách để nhấc thẻ, các phím mũi tên để di chuyển, Phím cách hoặc Enter để thả và Escape để hủy.",
