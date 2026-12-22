@@ -371,8 +371,34 @@
   .full-show-root
   .pp-instructions[data-instructions-refreshed]
   .pp-instructions__header {
+  /* The title fills the header and centres itself. Centring it here instead
+     left it no fixed height, so its fitted size followed its own text. */
   grid-template-rows: minmax(0, 1fr);
-  align-items: center;
+}
+/* Clear panel between the gold arch and the card numbers: at its design size
+   the title crossed the arch. */
+.tzv4-stage:not([data-native-layout="portrait"])
+  .full-show-root
+  .pp-instructions[data-instructions-refreshed]
+  .pp-instructions__header {
+  inset-block-start: 13.5%;
+  height: 15%;
+}
+.tzv4-stage[data-native-layout="portrait"]
+  .full-show-root
+  .pp-instructions[data-instructions-refreshed]
+  .pp-instructions__header {
+  inset-block-start: 58px;
+  height: 260px;
+}
+/* Phones: a short title rests in the clear panel under the arch, and a long one
+   grows upwards. A slot of only that panel cut long titles off.
+   !important: the title sets its own alignment inline. */
+.tzv4-stage[data-native-layout="portrait"]
+  .full-show-root
+  .pp-instructions[data-instructions-refreshed]
+  .pp-instructions__title-fit {
+  align-items: flex-end !important;
 }
 
 .tzv4-stage .full-show-root .pp-instructions__steps[data-card-art="loading"] {
