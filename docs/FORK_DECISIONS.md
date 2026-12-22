@@ -150,3 +150,52 @@ recorded" when it is unknown.
   Longer questions wrap to two lines instead.
 - **If undone:** the clock covers the end of long one-line questions.
 - **Guard:** `celebration-title-clock.test.ts`.
+## 2026-12-23: Occasion games follow the approved question and standings designs
+
+- **Problem:** compared with the approved handovers, Perfect Pair and Birthday
+  Spotlight showed small answer cards and numbers, boxed percentages, and a
+  question with a photo stood outside the ivory or blue panel. The Big 12 card
+  artwork was stretched into zigzags. Standings text was too small for a hall.
+- **Decision:** `occasion-gameplay.css` gives Perfect Pair and Birthday one shared
+  landscape geometry with a skin each. The Big 12 card is sliced as a border
+  image, so its waves keep their shape. Text and photo questions use the same
+  answer card (`AnswerSlotV4`). The score has its own place in every phase, so
+  answers do not change size when results arrive. Phones keep
+  `native-portrait.css`.
+- **Entrance:** Perfect Pair and Birthday questions and clocks now start large and
+  shrink into place, as Big 12 and Through the Years already did.
+- **"Votes locked":** the notice takes the empty place of the clock. The larger
+  cards now reach the old position at the lower edge.
+- **Whole words:** the shared text fitter allows a break inside a word. In these
+  cards that cut "Manchester" in two, so the size goes down instead. The
+  `!important` is needed because the fitter sets the rule inline.
+- **If undone:** the screens differ from the approved artwork again, and the
+  notice covers the lower cards.
+- **Guard:** `occasion-gameplay.test.ts`.
+## 2026-12-23: Perfect Pair standings use the floral arch, without a trophy
+
+- **Problem:** the approved "Family Scoreboard" shows the floral arch and the round
+  on its own line. The live screen showed a trophy on a plain stage.
+- **Decision:** the catalogue title "The Family Scoreboard · Round 1" is split only
+  for display. Any other title stays whole, so an edited title is never changed.
+- **If undone:** the scoreboard no longer matches the approved design.
+- **Guard:** `occasion-gameplay.test.ts` checks the catalogue wording.
+## 2026-12-23: Big 12 podium boxes, one trophy and no text panels
+
+- **Problem:** the podium was three flat cards instead of gift boxes. The winner
+  screen drew the flat cup beside the filmed cup until the film started. Dark
+  and cream panels lay behind the film titles, which the brief excludes.
+- **Decision:** new gift-box drawings live in `the-big-12/1.5.0/assets`, because
+  published version folders are immutable. The flat cup is only the fallback
+  when the film poster cannot load.
+- **If undone:** two trophies appear on the winner screen.
+- **Guard:** `occasion-gameplay.test.ts`.
+## 2026-12-23: Demonstration drawings are shown whole
+
+- **Problem:** drawings with their own wording filled a tall frame, which cut the
+  ends of "Replace with your photo", the handwriting samples and the instruments.
+- **Decision:** only these named demonstration files use `object-fit: contain`.
+  A customer's own photo still fills its frame. Whether Through the Years should
+  show this wording at all is still the owner's choice.
+- **If undone:** the captions are cut off at both sides.
+- **Guard:** `occasion-gameplay.test.ts`.
