@@ -1,6 +1,7 @@
 import { isStaffClosingPrelude } from "../../core/staff-scene-motion"
 import { StaffPartyClosingSweep } from "../package-runtime/staff-party-motion"
 import { SceneHandoff, useWarmNextMedia } from "../scene-handoff"
+import { authoredCelebrationRound } from "../../core/celebration-round"
 import { authoredPerfectPairRound } from "../../core/perfect-pair-scene"
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import { isManualBirthdayTribute } from "../../core/birthday-scene"
@@ -711,7 +712,10 @@ function NativeApplicationPreviewStage({
           ? authoredPerfectPairRound(frame.show.cards.slice(0, chapter.cardIndex))
           : theme.definition.id === BIG12_DESIGN_ID
             ? authoredBig12Round(frame.show.cards.slice(0, chapter.cardIndex))
-            : undefined,
+            : authoredCelebrationRound(
+                theme.definition.id,
+                frame.show.cards.slice(0, chapter.cardIndex),
+              ),
         number:
           questionPosition?.number ??
           frame.show.cards

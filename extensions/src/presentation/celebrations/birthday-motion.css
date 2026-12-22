@@ -591,3 +591,9 @@
   letter-spacing: normal;
   direction: ltr;
 }
+
+/* Scenes and results inherited the host page's fallback face. */
+.tdz-birthday-scene,
+.tzv4-stage[data-theme-palette="birthday-spotlight"] {
+  font-family: var(--show-theme-font, "Rubik Variable", Rubik, sans-serif);
+}

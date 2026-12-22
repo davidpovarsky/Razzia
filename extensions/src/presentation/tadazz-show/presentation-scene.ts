@@ -475,7 +475,9 @@ export function computeShowScene(input: ShowInput): ShowScene {
   const authoredRound =
     big12 && typeof extras.big12Round === "number"
       ? extras.big12Round
-      : perfectPairRound
+      : typeof extras.celebrationRound === "number"
+        ? extras.celebrationRound
+        : perfectPairRound
   const originalQuestionImages =
     isTadazzV4Active(envelope) &&
     typeof selection.id === "string" &&

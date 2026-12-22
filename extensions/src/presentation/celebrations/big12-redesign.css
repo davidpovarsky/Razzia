@@ -882,3 +882,13 @@
   inset: calc(-8px / var(--scale)) auto auto calc(-4px / var(--scale));
   z-index: 6;
 }
+/* Photo cards end at 927px and text cards at 950px; the notice sits below both. */
+.tzv4-stage[data-theme-palette="the-big-12"]:not(
+    [data-native-layout="portrait"]
+  )
+  .vote-status.locked-status {
+  z-index: 8;
+  top: 970px;
+  width: 470px;
+  min-height: 76px;
+}

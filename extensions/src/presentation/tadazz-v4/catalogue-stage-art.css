@@ -359,3 +359,27 @@
   text-shadow: 0 6px 4px #041334;
   text-align: center;
 }
+
+/* The shared first-place and closing rules are dark, like this theme's ink. */
+.tzv4-stage[data-theme-palette="staff-party"][data-theme-palette]
+  .team-row:first-child {
+  background: #ffe08a;
+}
+/* The doubled class outranks the dark ink list above. */
+.tzv4-stage[data-theme-palette="staff-party"][data-theme-palette]
+  .tz-win-score.tz-win-score {
+  top: 888px;
+  color: #fff3e0;
+}
+.tzv4-stage[data-theme-palette="staff-party"] .tz-win-name:not(:empty) {
+  right: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 82%;
+  margin-inline: auto;
+  padding: 10px 56px;
+  border: 5px solid #18354a;
+  border-radius: 28px;
+  background: #fff9ed;
+}
