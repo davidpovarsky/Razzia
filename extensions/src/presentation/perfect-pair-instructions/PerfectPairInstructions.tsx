@@ -22,8 +22,8 @@ const cardArt = ["panel", "microphone", "trophy"].map(
   (name) => `${assetBase}/${name}.webp`,
 )
 
-/** The captions are ivory for the emerald panels, so a card must not appear
- * before its artwork. A missing or slow file never holds the scene back. */
+// The captions are ivory for the emerald panels, so a card must not appear
+// before its artwork. A missing or slow file never holds the scene back.
 function useCardArtReady() {
   const [ready, setReady] = useState(false)
 

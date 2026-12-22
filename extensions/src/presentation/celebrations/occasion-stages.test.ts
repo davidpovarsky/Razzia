@@ -38,6 +38,7 @@ function lastRule(sheet: string, ...parts: string[]) {
     parts.every((part) => selector.includes(part)),
   )
   expect(rule, parts.join(" ")).toBeDefined()
+
   return rule![2]
 }
 const px = (body: string, name: string) =>
@@ -45,6 +46,7 @@ const px = (body: string, name: string) =>
 
 function render(id: string, element: ReturnType<typeof createElement>) {
   const { showTheme } = celebrationShow(celebrationGame(id)!).defaults
+
   return renderToStaticMarkup(
     createElement(
       ShowThemeScope,
@@ -95,15 +97,15 @@ describe("occasion game stages", () => {
     "keeps the timer digits inside the $theme dial",
     ({ sheet, theme, dial }) => {
       const text = css(sheet)
-      const floater = [
+      const [, , floater] = [
         ...flat(text).matchAll(/([^{}]+)\{([^{}]*)\}/g),
       ].findLast(
         ([, selector, body]) =>
           selector.includes(theme) &&
           selector.trim().endsWith(".countdown-floater") &&
-          /not\(\[data-native-layout="portrait"\]\)/.test(selector) &&
+          selector.includes('not([data-native-layout="portrait"])') &&
           body.includes("width:"),
-      )![2]
+      )!
       const value = lastRule(
         text,
         theme,
@@ -117,7 +119,7 @@ describe("occasion game stages", () => {
       )
       expect(value).toBeDefined()
       const width = px(floater, "width")
-      const size = values.at(-1)![2]
+      const [, , size] = values.at(-1)!
       const relative = Number(/font-size: ([\d.]+)cqw/.exec(size)?.[1])
       const font = relative ? (relative / 100) * width : px(size, "font-size")
       // "00:25" in these faces is about 2.75em; keep 12% clear on each side.
@@ -198,17 +200,12 @@ describe("occasion game stages", () => {
   })
 
   it("raises each podium once and holds it under the names", () => {
-    for (const layer of [
-      PerfectPairMotion({ clip: "podium" }),
-      BirthdayMotionLayer({ clip: "podium" }),
-    ]) {
-      expect(layer.props).toMatchObject({ loop: false, holdPoster: true })
-    }
-    for (const layer of [
-      PerfectPairMotion({ clip: "winner" }),
-      BirthdayMotionLayer({ clip: "winner" }),
-    ]) {
-      expect(layer.props.loop).toBe(true)
+    for (const layer of [PerfectPairMotion, BirthdayMotionLayer]) {
+      expect(layer({ clip: "podium" }).props).toMatchObject({
+        loop: false,
+        holdPoster: true,
+      })
+      expect(layer({ clip: "winner" }).props).toMatchObject({ loop: true })
     }
   })
 
