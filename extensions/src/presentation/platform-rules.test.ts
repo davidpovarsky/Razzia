@@ -18,6 +18,7 @@ import { PLATFORM_CLOSING_DURATION_MS } from "../core/platform-opening"
 import { shouldLoopSceneVideo } from "./scene-video-playback"
 import { ShowThemeScope } from "./show-themes/context"
 import { ScoredWinnerStage } from "./tadazz-show/WinnerCelebration"
+import { TadazzSceneTitleScreen } from "./tadazz-show/native-scene-screens"
 import { TadazzV4StageAdapter } from "./tadazz-show/TadazzV4StageAdapter"
 import { FULL_SHOW_SCENES } from "./tadazz-v4/FullShowScenes"
 import { TadazzV4Stage } from "./tadazz-v4/TadazzV4Stage"
@@ -114,11 +115,11 @@ describe.each(allThemes)("winner and closing in %s", (_, theme) => {
     expect(html).toContain("Nava")
     expect(html).toContain("430 points")
     // A supplied winner film already holds its own turning trophy and confetti.
-    const film = /data-(?:big12-motion|perfect-pair|through-years)-winner=""/u.test(html)
+    const film = /data-(?:big12-motion|perfect-pair|through-years|world)-winner=""/u.test(html)
     expect(count(html, /data-winner-confetti=""/gu)).toBe(film ? 0 : 1)
     expect(html).toMatch(
       film || theme.id === "birthday-spotlight"
-        ? /winner[^"]*\.(?:jpg|mp4)/iu
+        ? /winner[^"]*\.(?:jpg|webp|mp4)/iu
         : /tdz-winner-trophy-model/u,
     )
   })
@@ -180,6 +181,19 @@ describe.each(allThemes)("Tadazz logo in %s", (_, theme) => {
 
   it.each(gameScenes)("is not on the %s screen", (scene) => {
     expect(paint(scene)).not.toMatch(tadazzLogo)
+  })
+
+  // Some designs replace this screen with their own film, such as the halfway
+  // film of Around the World 1.2.0.
+  it("is not on a round title or midpoint screen", () => {
+    const html = inTheme(
+      theme,
+      createElement(TadazzSceneTitleScreen, {
+        scene: { id: "midpoint", kind: "transition", title: "Halfway there" },
+      }),
+    )
+    expect(html).toContain("Halfway")
+    expect(html).not.toMatch(tadazzLogo)
   })
 
   it("is not on the winner screen, only on the closing curtain", () => {

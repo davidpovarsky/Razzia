@@ -6,6 +6,7 @@ import {
 import { authoredCelebrationRound } from "../../core/celebration-round"
 import { authoredPerfectPairRound } from "../../core/perfect-pair-scene"
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
+import { isAroundTheWorldTheme } from "../../core/show-themes/around-the-world"
 // oxlint-disable eslint/max-params -- Preserve the existing explicit identity, revision, role and abort arguments at this adapter boundary.
 import {
   buildLobbyDirectory,
@@ -880,11 +881,25 @@ export class ExtensionGameSession {
             activeScene?.kind === "animation" &&
             activeScene.preset === "grand-finale"
 
-          if (stepKind === "leaderboard" || familyWinner || celebrationWinner) {
+          // This design's authored closing is its winner screen, so it needs the
+          // final scores as soon as it opens.
+          const worldWinner =
+            stepKind === "closing" &&
+            afterLastQuestion &&
+            isAroundTheWorldTheme(activeTheme)
+
+          if (
+            stepKind === "leaderboard" ||
+            familyWinner ||
+            worldWinner ||
+            celebrationWinner
+          ) {
             const rawEntries = this.delegate?.getLeaderboard?.() ?? []
             const sorted = [...rawEntries].sort((a, b) => b.points - a.points)
             const visibleRanks =
-              activeTheme?.id === "family-mixup" || celebrationWinner
+              activeTheme?.id === "family-mixup" ||
+              worldWinner ||
+              celebrationWinner
                 ? sorted
                 : sorted.slice(0, 10)
             const entries: PublicRankEntry[] = visibleRanks.map((e, idx) => ({
@@ -894,6 +909,7 @@ export class ExtensionGameSession {
             }))
             const isFinal =
               familyWinner ||
+              worldWinner ||
               celebrationWinner ||
               (currentStep !== null &&
                 (!celebration || afterLastQuestion) &&

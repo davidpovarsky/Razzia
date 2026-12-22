@@ -1,4 +1,5 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
+import { isAroundTheWorldTheme } from "../../core/show-themes/around-the-world"
 import { PlatformButton } from "../platform-controls"
 import type { PublicFullShowData } from "../../core/studio-timeline-schema"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
@@ -332,7 +333,12 @@ export function PhoneInstructions({ data }: { data: FullShowInput }) {
   const text = useFullShowText()
   const theme = useOptionalShowTheme()
 
-  const game = theme?.definition.id
+  // Earlier Around the World versions keep their own instructions screen.
+  const game =
+    theme?.definition.id === "around-the-world" &&
+    !isAroundTheWorldTheme(theme.definition)
+      ? undefined
+      : theme?.definition.id
 
   if (isInstructionGame(game)) {
     return <GameInstructions game={game} data={data} />

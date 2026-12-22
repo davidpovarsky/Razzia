@@ -806,7 +806,7 @@ test("native first questions require the published version, key, copy, choices a
     [
       "around-the-world",
       "around-the-world",
-      "1.1.0",
+      "1.2.0",
       "continent",
       "On which continent is Kenya?",
     ],

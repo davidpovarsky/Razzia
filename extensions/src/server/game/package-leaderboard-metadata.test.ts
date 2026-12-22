@@ -206,4 +206,82 @@ describe("public authored leaderboard metadata", () => {
       coordinator.dispose()
     }
   })
+
+  it.each([
+    { version: "1.2.0", sent: true },
+    { version: "1.1.0", sent: false },
+  ])(
+    "sends the Around the World $version closing its winner: $sent",
+    ({ version, sent }) => {
+      const questionId = randomUUID()
+      const closingId = randomUUID()
+      const base = createDefaultQuizExtras(
+        randomUUID(),
+        [questionId],
+        computeCanonicalBaseDigest({ subject: "Expedition" }),
+      )
+      const extras = quizExtrasV2Schema.parse({
+        ...base,
+        schemaVersion: 2,
+        defaults: {
+          showTheme: { id: "around-the-world", version, overrides: {} },
+        },
+        timeline: [
+          { id: randomUUID(), kind: "question", questionId },
+          { id: randomUUID(), kind: "closing", sceneId: closingId },
+        ],
+        scenes: {
+          [closingId]: {
+            id: closingId,
+            kind: "closing",
+            title: "Top explorer",
+            durationMs: 6000,
+            advance: "manual",
+          },
+        },
+      })
+      const session = new ExtensionGameSession("expedition", extras)
+      session.setDelegate({
+        getLeaderboard: () => [
+          { displayName: "Grace", points: 60 },
+          { displayName: "Ada", points: 90 },
+        ],
+      })
+      const coordinator = new StudioShowCoordinator({
+        timeline: extras.timeline,
+        scenes: extras.scenes,
+        questionIds: [questionId],
+        defaults: extras.defaults,
+        callbacks: {
+          onStartQuestion: (index) => session.onQuestionStart(index),
+          onFinish: () => undefined,
+          onBroadcastState: () => undefined,
+        },
+      })
+      session.setShowCoordinator(coordinator)
+
+      try {
+        coordinator.start()
+        coordinator.onQuestionCompleted(0)
+        expect(coordinator.currentStep?.item.kind).toBe("closing")
+        expect(
+          session.getStateSnapshot("manager", []).extras.activeSceneData,
+        ).toEqual(
+          sent
+            ? {
+                leaderboard: {
+                  entries: [
+                    { rank: 1, displayName: "Ada", points: 90 },
+                    { rank: 2, displayName: "Grace", points: 60 },
+                  ],
+                  isFinal: true,
+                },
+              }
+            : undefined,
+        )
+      } finally {
+        coordinator.dispose()
+      }
+    },
+  )
 })

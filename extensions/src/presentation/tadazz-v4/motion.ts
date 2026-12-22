@@ -1512,7 +1512,9 @@ export class TadazzV4Motion {
     }
 
     const rows = all(root, ".team-row")
-    const bottomUp = Boolean(query(root, "[data-reveal-from-rank]"))
+    const bottomUp = Boolean(
+      query(root, "[data-reveal-from-rank], [data-world-leaderboard]"),
+    )
     const podium = Boolean(query(root, "[data-big12-podium]"))
     const anniversary = this.stage.hasAttribute("data-through-the-years")
     const timing = bottomUp
