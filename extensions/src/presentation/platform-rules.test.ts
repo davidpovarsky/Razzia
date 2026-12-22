@@ -109,11 +109,11 @@ describe.each(allThemes)("winner and closing in %s", (_, theme) => {
     expect(html).toContain("Nava")
     expect(html).toContain("430 points")
     // A supplied winner film already holds its own turning trophy and confetti.
-    const film = /data-(?:big12-motion|perfect-pair|through-years)-winner=""/u.test(html)
+    const film = /data-(?:big12-motion|perfect-pair|through-years|world)-winner=""/u.test(html)
     expect(count(html, /data-winner-confetti=""/gu)).toBe(film ? 0 : 1)
     expect(html).toMatch(
       film || theme.id === "birthday-spotlight"
-        ? /winner[^"]*\.(?:jpg|mp4)/iu
+        ? /winner[^"]*\.(?:jpg|webp|mp4)/iu
         : /tdz-winner-trophy-model/u,
     )
   })

@@ -62,6 +62,9 @@ import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import "../perfect-pair-instructions/perfect-pair-scenes.css"
 import celebrationStageCss from "./celebration-stage.css?inline"
 import throughYearsCss from "../celebrations/through-the-years.css?inline"
+import aroundTheWorldCss from "../celebrations/around-the-world.css?inline"
+import { isAroundTheWorldTheme } from "../../core/show-themes/around-the-world"
+import "../celebrations/around-the-world-fonts.css"
 import { isThroughTheYearsTheme } from "../../core/show-themes/through-the-years"
 import originalThemeCss from "../original-themes/original-themes.css?inline"
 import familyMixupCss from "../family-mixup/family-mixup.css?inline"
@@ -886,6 +889,9 @@ export const TadazzV4Stage = forwardRef<
           data-through-the-years={
             isThroughTheYearsTheme(paletteTheme?.definition) ? "" : undefined
           }
+          data-around-the-world={
+            isAroundTheWorldTheme(paletteTheme?.definition) ? "" : undefined
+          }
           data-perfect-pair-theme={
             isPerfectPairTheme(paletteTheme?.definition) ? "" : undefined
           }
@@ -924,6 +930,9 @@ export const TadazzV4Stage = forwardRef<
           )}
           {isThroughTheYearsTheme(paletteTheme?.definition) && (
             <style data-through-years-styles>{throughYearsCss}</style>
+          )}
+          {isAroundTheWorldTheme(paletteTheme?.definition) && (
+            <style data-around-the-world-styles>{aroundTheWorldCss}</style>
           )}
           {originalFamily ? (
             <style data-original-theme-styles>

@@ -1038,6 +1038,8 @@
     "questionOfTotal": "FRAGE {{n}} / {{total}}",
     "questionNumber": "FRAGE {{n}}",
     "roundPrefix": "RUNDE {{round}} · {{question}}",
+    "worldLobbyTitle": "Komm mit auf Expedition",
+    "worldExplorers": "{{connected}} Entdecker verbunden",
     "lobbyEyebrow": "MACH MIT BEI DER SHOW",
     "kickPlayer": "Spieler entfernen",
     "getReady": "MACHT EUCH BEREIT",

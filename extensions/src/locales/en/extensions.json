@@ -1074,6 +1074,8 @@
     "questionOfTotal": "QUESTION {{n}} / {{total}}",
     "questionNumber": "QUESTION {{n}}",
     "roundPrefix": "ROUND {{round}} · {{question}}",
+    "worldLobbyTitle": "Join the expedition",
+    "worldExplorers": "{{connected}} explorers connected",
     "lobbyEyebrow": "JOIN THE SHOW",
     "kickPlayer": "Remove player",
     "getReady": "GET READY",

@@ -24,3 +24,18 @@ recorded" when it is unknown.
   paused. Removing the negative `animation-delay` brings the blank title back.
 - **Guard:** `birthday-motion.test.ts`, "shows the title and subtitle in full
   when a scene opens paused".
+
+## 2026-12-22: Around the World is redesigned as version 1.2.0
+
+- **Request:** the supplied "Around the World" design handover.
+- **Decision:** the design is a new theme version. Published `1.0.0` and
+  `1.1.0` are immutable and unchanged. The eight questions are unchanged.
+- **Cover:** no text-free cover plate was supplied, so the cover holds the last
+  frame of the opening film and draws the title as live text.
+- **Typeface:** the design names Manrope, which is not bundled. Nunito Sans and
+  Heebo stand in until the owner decides.
+- **Question screens:** all question types share one ticket heading, although
+  the mockups decorate each heading differently.
+- **Winner:** the server sends final scores with this design's closing scene.
+  Without them the closing has no winner to show. Other themes are unchanged.
+  **Guard:** `package-leaderboard-metadata.test.ts`.

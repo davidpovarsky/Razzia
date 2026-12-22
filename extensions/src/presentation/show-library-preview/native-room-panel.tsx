@@ -1,3 +1,4 @@
+import { isAroundTheWorldTheme } from "../../core/show-themes/around-the-world"
 import "../perfect-pair-instructions/perfect-pair-lobby.css"
 import { isThroughTheYearsTheme } from "../../core/show-themes/through-the-years"
 import { BIG12_DESIGN_ID } from "../../core/big12-scene"
@@ -184,6 +185,7 @@ export function NativeClassicLobbyPanel({
       : undefined
   const theme = useOptionalShowTheme()
   const throughYears = isThroughTheYearsTheme(theme?.definition)
+  const world = isAroundTheWorldTheme(theme?.definition)
   useNativeStageCapability("through-years-lobby", throughYears)
   // The public room never falls back to private manager names: host and
   // projector receive the same server-approved rows.
@@ -391,12 +393,16 @@ export function NativeClassicLobbyPanel({
       data-perfect-pair-lobby={perfectPair ? "" : undefined}
       data-perfect-pair-custom-lobby={perfectPair && (theme?.slots.lobby.mediaUrl || theme?.slots.lobby.fill || theme?.slots.lobby.treatment) ? "" : undefined}
       data-years-lobby={throughYears ? "" : undefined}
+      data-world-lobby={world ? "" : undefined}
       data-has-phone={join.showPhone && Boolean(join.dialNumber)}
     >
       <div className="tz-x-eyebrow" dir="auto">
-        {fullShowData?.lobbyTitle || tx("lobbyEyebrow", "JOIN THE SHOW")}
+        {fullShowData?.lobbyTitle ||
+          (world
+            ? tx("worldLobbyTitle", "Join the expedition")
+            : tx("lobbyEyebrow", "JOIN THE SHOW"))}
       </div>
-      {perfectPair ? <div className="pp-lobby-light" aria-hidden="true" /> : (
+      {perfectPair ? <div className="pp-lobby-light" aria-hidden="true" /> : world ? null : (
         <>
           <div className="tz-x-title">
             TADA<span>ZZ!</span>

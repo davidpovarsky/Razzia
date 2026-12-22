@@ -1,3 +1,4 @@
+import type { AroundTheWorldTransitionRole } from "../../core/show-themes/around-the-world"
 import { BIG12_DESIGN_ID, type Big12TransitionRole } from "../../core/big12-scene"
 import type { ThroughTheYearsTransitionRole } from "../../core/show-themes/through-the-years"
 import { PERFECT_PAIR_THEME_VERSION } from "../../core/show-themes/perfect-pair-theme"
@@ -66,6 +67,7 @@ export interface ShowInput {
 export interface SceneDescriptor {
   big12Role?: Big12TransitionRole
   throughTheYears?: ThroughTheYearsTransitionRole
+  aroundTheWorld?: AroundTheWorldTransitionRole
   throughTheYearsPhoto?: string
   birthday?: BirthdayPerson | BirthdayTransition
   perfectPair?: PerfectPairTransition

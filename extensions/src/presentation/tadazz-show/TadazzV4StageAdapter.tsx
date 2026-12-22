@@ -1,3 +1,8 @@
+import {
+  aroundTheWorldClosingTitle,
+  isAroundTheWorldTheme,
+} from "../../core/show-themes/around-the-world"
+import { AroundTheWorldScene } from "../celebrations/AroundTheWorldMotion"
 import { PerfectPairScene } from "../perfect-pair-instructions/PerfectPairMotion"
 import { isThroughTheYearsTheme } from "../../core/show-themes/through-the-years"
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
@@ -972,6 +977,8 @@ export const TadazzV4StageAdapter = forwardRef<
   const perfectPairFinale = scoredFinale && perfectPair
   const throughYearsFinale =
     screenMode === "win" && isThroughTheYearsTheme(theme?.definition)
+  const worldTheme = isAroundTheWorldTheme(theme?.definition)
+  const worldFinale = screenMode === "win" && worldTheme
   const openingCover = resolveOpeningCover(theme, {
     backgroundUrl: backdropUrl,
     backgroundFill: backdropFill,
@@ -984,7 +991,16 @@ export const TadazzV4StageAdapter = forwardRef<
   })
   let introContent: ReactNode = null
 
-  if (
+  if (worldTheme && !authoredOpeningBackground) {
+    introContent = (
+      <AroundTheWorldScene
+        clip="opening"
+        scene={{ title: screenText.title, subtitle: screenText.subtitle }}
+        paused={screenMode !== "intro" || Boolean(livePlayback?.paused)}
+        reducedMotion={reducedMotion}
+      />
+    )
+  } else if (
     (theme?.definition.id === "time-travellers" ||
       theme?.definition.id === "around-the-world" ||
       theme?.definition.id === "staff-party" ||
@@ -1117,14 +1133,19 @@ export const TadazzV4StageAdapter = forwardRef<
             />
           )}
           {(((birthdayFinale || perfectPairFinale) && winner) ||
-            throughYearsFinale || big12Winner) && (
+            throughYearsFinale || worldFinale || big12Winner) && (
             <ScoredWinnerStage
               key={winnerSequence}
               themeId={theme?.definition.id}
               names={winner ? [winner.name] : []}
               score={winner ? stageLabels.points(winner.score) : undefined}
               title={
-                screenText.title ||
+                (worldFinale
+                  ? aroundTheWorldClosingTitle(
+                      screenText.title,
+                      Boolean(winner),
+                    )
+                  : screenText.title) ||
                 (winner ? stageLabels.champion : stageLabels.finaleNoWinner)
               }
               subtitle={screenText.subtitle}
@@ -1138,7 +1159,8 @@ export const TadazzV4StageAdapter = forwardRef<
             !birthdayFinale &&
             !perfectPairFinale &&
             !big12Winner &&
-            !throughYearsFinale && (
+            !throughYearsFinale &&
+            !worldFinale && (
               <>
                 {guessOffLook && <GuessOffWinnerDecoration />}
                 {scoredFinale && (

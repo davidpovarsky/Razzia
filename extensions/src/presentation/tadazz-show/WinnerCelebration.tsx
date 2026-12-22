@@ -1,3 +1,8 @@
+import { isAroundTheWorldTheme } from "../../core/show-themes/around-the-world"
+import {
+  AroundTheWorldGobletLight,
+  AroundTheWorldMotion,
+} from "../celebrations/AroundTheWorldMotion"
 import { useState, type CSSProperties, type ReactNode } from "react"
 import { GoldTrophy } from "./GoldTrophy"
 import { FINALE } from "./motion-spec"
@@ -131,6 +136,7 @@ export function ScoredWinnerStage({
   const definition = useOptionalShowTheme()?.definition
   const perfectPair = isPerfectPairTheme(definition)
   const throughYears = isThroughTheYearsTheme(definition)
+  const world = isAroundTheWorldTheme(definition)
   const [big12VideoPlaying, setBig12VideoPlaying] = useState(false)
   const [motionPosterUnavailable, setMotionPosterUnavailable] = useState(false)
 
@@ -142,6 +148,7 @@ export function ScoredWinnerStage({
       data-big12-motion-winner={big12 ? "" : undefined}
       data-perfect-pair-winner={perfectPair ? "" : undefined}
       data-through-years-winner={throughYears ? "" : undefined}
+      data-world-winner={world ? "" : undefined}
       data-supplied-winner-art={suppliedArt}
     >
       {big12 ? (
@@ -186,10 +193,24 @@ export function ScoredWinnerStage({
           elapsedMs={elapsedMs}
           onPosterUnavailable={() => setMotionPosterUnavailable(true)}
         />
+      ) : world ? (
+        <>
+          <AroundTheWorldMotion
+            clip="winner"
+            paused={paused}
+            reducedMotion={reducedMotion}
+            elapsedMs={elapsedMs}
+            onPosterUnavailable={() => setMotionPosterUnavailable(true)}
+          />
+          <AroundTheWorldGobletLight
+            paused={paused}
+            reducedMotion={reducedMotion}
+          />
+        </>
       ) : (
         backdrop
       )}
-      {!big12 && !perfectPair && (!throughYears || motionPosterUnavailable) && (
+      {!big12 && !perfectPair && (!(throughYears || world) || motionPosterUnavailable) && (
         <WinnerConfetti
           paused={paused}
           reducedMotion={reducedMotion}
@@ -199,7 +220,7 @@ export function ScoredWinnerStage({
       )}
       {!suppliedArt &&
         ((big12 && !big12VideoPlaying && !reducedMotion && !paused) ||
-          (!big12 && (!(birthday || perfectPair || throughYears) ||
+          (!big12 && (!(birthday || perfectPair || throughYears || world) ||
             motionPosterUnavailable))) && (
           <WinnerTrophy paused={paused} reducedMotion={reducedMotion} />
         )}
@@ -210,7 +231,13 @@ export function ScoredWinnerStage({
           </p>
         )}
         {names.length > 0 && (
-          <h1 data-testid="tadazz-winner-name" dir="auto">
+          <h1
+            data-testid="tadazz-winner-name"
+            data-long-name={
+              world && names.join(" & ").length > 16 ? "" : undefined
+            }
+            dir="auto"
+          >
             {names.join(" & ")}
           </h1>
         )}

@@ -1038,6 +1038,8 @@
     "questionOfTotal": "問題 {{n}} / {{total}}",
     "questionNumber": "問題 {{n}}",
     "roundPrefix": "ラウンド {{round}} · {{question}}",
+    "worldLobbyTitle": "探検に参加しよう",
+    "worldExplorers": "{{connected}}人の探検家が接続中",
     "lobbyEyebrow": "ショーに参加しよう",
     "kickPlayer": "プレイヤーを削除",
     "getReady": "準備して",

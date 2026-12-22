@@ -5,6 +5,7 @@ import { PERFECT_PAIR_THEME_VERSION } from "./perfect-pair-theme"
 import celebrationContent from "../show-library/celebration-game-content.json" with { type: "json" }
 import throughTheYearsAssets from "./through-the-years-assets.json" with { type: "json" }
 import { isThroughTheYearsTheme } from "./through-the-years"
+import { aroundTheWorldExpedition } from "./around-the-world"
 import {
   numberQuestCoverArt,
   numberQuestTemplateThemeVersion,
@@ -885,6 +886,9 @@ worldTheme.assets.push({
   preload: "slot",
 })
 worldTheme.posterAssetId = "around-the-world.poster"
+const worldExpeditionTheme = showThemeDefinitionSchema.parse(
+  aroundTheWorldExpedition(worldTheme),
+)
 const storyCoverTheme = structuredClone(storyBuilderTheme)
 storyCoverTheme.version = "1.1.0"
 const storyPoster = requireGalleryAsset(
@@ -939,6 +943,7 @@ export const bundledGalleryThemes = Object.freeze([
   numberQuestTemplateTheme,
   timeTheme,
   worldTheme,
+  worldExpeditionTheme,
   ...legacyCelebrations,
   ...celebrationCoverThemes,
   perfectPairTheme,

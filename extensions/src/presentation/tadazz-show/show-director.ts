@@ -1,3 +1,4 @@
+import { aroundTheWorldClip } from "../../core/show-themes/around-the-world"
 import { perfectPairClip } from "../../core/perfect-pair-scene"
 import { BIG12_DESIGN_ID } from "../../core/big12-scene"
 import { throughTheYearsClip } from "../../core/show-themes/through-the-years"
@@ -461,7 +462,10 @@ function planScene(
   ) {
     return [{ op: "custom" }]
   }
-  if (throughTheYearsClip(stage.theme, scene)) {
+  if (
+    throughTheYearsClip(stage.theme, scene) ||
+    aroundTheWorldClip(stage.theme, scene)
+  ) {
     return [{ op: "custom" }]
   }
   if (

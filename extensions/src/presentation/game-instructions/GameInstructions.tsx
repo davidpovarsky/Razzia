@@ -1,3 +1,4 @@
+import { AROUND_THE_WORLD_ART_ROOT } from "../../core/show-themes/around-the-world"
 import { big12Art } from "../../core/big12-scene"
 import {
   THROUGH_THE_YEARS_ART_ROOT,
@@ -24,6 +25,7 @@ const games = [
   "birthday-spotlight",
   "through-the-years",
   "number-quest",
+  "around-the-world",
 ] as const
 type Game = (typeof games)[number]
 
@@ -111,6 +113,7 @@ export function GameInstructions({
   const quest = game === "number-quest"
   const big = game === "the-big-12"
   const throughYears = isThroughTheYearsTheme(theme?.definition)
+  const world = game === "around-the-world"
   const webOnly = data.joinMode === "web-only"
   const webAnswer = t("perfectPairInstructions.webAnswer")
   const math = questSteps(lang)
@@ -132,6 +135,14 @@ export function GameInstructions({
         "Listen",
         webOnly ? webAnswer : "Press your answer number",
         "Earn points",
+      ]
+    }
+
+    if (world) {
+      return [
+        "Listen to the question",
+        webOnly ? webAnswer : "Press the answer number",
+        "Earn points for correct answers",
       ]
     }
 
@@ -180,6 +191,13 @@ export function GameInstructions({
                   height={724}
                   alt=""
                 />
+              ) : world && object !== "web" ? (
+                <img
+                  src={`${AROUND_THE_WORLD_ART_ROOT}/art/${object === "cup" ? "compass-medal" : object === "phone" ? "feature-phone" : object}.webp`}
+                  width={620}
+                  height={620}
+                  alt=""
+                />
               ) : throughYears && object !== "web" ? (
                 <img
                   src={`${THROUGH_THE_YEARS_ART_ROOT}/art/${object === "cup" ? "trophy" : object}.png`}
@@ -203,7 +221,7 @@ export function GameInstructions({
           </li>
         ))}
       </ol>
-      {!big && !throughYears && (
+      {!big && !throughYears && !world && (
         <div className="guide-note">
           <StageFitText
             className="guide-note-text"
