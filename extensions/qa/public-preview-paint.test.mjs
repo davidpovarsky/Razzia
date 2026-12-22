@@ -800,8 +800,8 @@ test("native first questions require the published version, key, copy, choices a
       "time-travellers",
       "time-travellers",
       "1.1.0",
-      "pyramids",
-      "Which ancient civilization built the pyramids at Giza?",
+      "movable-type",
+      "Who developed a movable-type printing press in 15th-century Europe?",
     ],
     [
       "around-the-world",

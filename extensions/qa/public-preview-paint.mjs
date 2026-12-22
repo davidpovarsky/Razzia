@@ -37,8 +37,8 @@ const nativeQuestions = new Map([
     "time-travellers",
     [
       "1.1.0",
-      "pyramids",
-      "Which ancient civilization built the pyramids at Giza?",
+      "movable-type",
+      "Who developed a movable-type printing press in 15th-century Europe?",
     ],
   ],
   ["around-the-world", ["1.2.0", "continent", "On which continent is Kenya?"]],
