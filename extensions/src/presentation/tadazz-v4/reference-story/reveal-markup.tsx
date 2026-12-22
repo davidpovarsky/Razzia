@@ -59,9 +59,9 @@ export function RevealMarkup({
           <div className="closed-book-face">
             <div className="cover-ornament corner-tl">{"✦"}</div>
             <div className="cover-ornament corner-tr">{"✦"}</div>
-            <div className="cover-label">{"TADAZZ"}</div>
-            <div className="cover-logo" aria-hidden="true">
-              <img src="/tadazz-show/story/7ff12046cb1aac7b.png" alt="" />
+            {/* A star, not the ZZ mark: game screens carry no Tadazz logo. */}
+            <div className="cover-star" aria-hidden="true">
+              {"✦"}
             </div>
             <div className="cover-title">{labels.story}</div>
             <div className="cover-ornament corner-bl">{"✦"}</div>
@@ -221,12 +221,7 @@ export function RevealMarkup({
         <div className="curtain-fringe"></div>
       </div>
       <div id="curtainCenter" className="curtain-center" aria-hidden="true">
-        <span className="curtain-seal">
-          <img src="/tadazz-show/story/7ff12046cb1aac7b.png" alt="" />
-        </span>
-      </div>
-      <div id="storyZRise" className="story-z-rise" aria-hidden="true">
-        <img src="/tadazz-show/story/7ff12046cb1aac7b.png" alt="" />
+        <span className="curtain-seal">{"✦"}</span>
       </div>
       <div
         id="stageWhiteout"

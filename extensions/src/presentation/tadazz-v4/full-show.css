@@ -44,14 +44,6 @@
   gap: 22px;
   min-height: 70px;
 }
-.tzv4-stage .full-head-logo {
-  font-size: 34px;
-  font-weight: 1000;
-  font-style: italic;
-  color: #fff3d9;
-  text-shadow: none;
-}
-.tzv4-stage .full-head-logo span,
 .tzv4-stage .full-grand-opening strong span,
 .tzv4-stage .full-company-brand span,
 .tzv4-stage .full-final-center span {
@@ -1359,8 +1351,15 @@
   text-shadow: none;
   animation: full-logo-enter 1800ms 2200ms both;
 }
-.tzv4-stage .full-finale-logo .full-brand-img {
-  height: 140px;
+.tzv4-stage .full-final-center h2 {
+  max-width: 1300px;
+  margin: 0;
+  font-size: 110px;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: #fff4d9;
 }
 .tzv4-stage .full-curtain {
   position: absolute;

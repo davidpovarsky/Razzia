@@ -2030,8 +2030,7 @@ export class TadazzV4Motion {
       )
     /* oxlint-enable max-params */
     fade(".full-head", 100, 900)
-    fade(".full-corner-logo", 70, 670, "translate3d(-32px,0,0) scale(.94)")
-    fade(".full-status-pill", 160, 660, "translate3d(24px,0,0) scale(.96)")
+    fade(".full-status-pill", 160, 660, "translate3d(0,-16px,0) scale(.96)")
 
     switch (scene) {
       case "question":

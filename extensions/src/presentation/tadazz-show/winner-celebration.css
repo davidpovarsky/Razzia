@@ -174,18 +174,18 @@
   color: #1c102a;
   text-shadow: none;
 }
+/* Without a winner the closing words stand alone, so they take the centre. */
+.tz-screen:not([data-scored-finale], [data-royal-winner]) .tz-win-headline {
+  top: 440px !important;
+}
 .tz-screen[data-scored-finale] .tdz-stage-winner-trophy {
   position: absolute;
-  /* The cup stands between the logo and the title, never behind the words. */
-  top: 19%;
+  /* The cup fills the space above the title, never behind the words. */
+  top: 8%;
   left: 50%;
-  width: 29%;
-  height: 35%;
+  width: 38%;
+  height: 46%;
   transform: translateX(-50%);
-}
-.tzv4-stage .tz-screen[data-scored-finale] .tz-win-logo {
-  top: 5.5%;
-  width: 21%;
 }
 .tz-screen[data-scored-finale][data-big12-winner] .tdz-stage-winner-trophy {
   top: 12%;

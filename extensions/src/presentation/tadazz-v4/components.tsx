@@ -71,11 +71,9 @@ function resultLabelFor(data: TadazzV4Data): string {
 export function StageIdentityV4({
   data,
   scene,
-  assetBase,
 }: {
   data: TadazzV4Data
   scene: TadazzV4Scene
-  assetBase: string
 }) {
   const theme = useOptionalShowTheme()
   const tx = labelsFor(data)
@@ -89,40 +87,26 @@ export function StageIdentityV4({
   const questionNumber = (value: number) => (world ? value : id2(value))
   const hideRound = world && identity?.number !== null
 
-  return (
-    <>
-      <div className="stage-identity">
-        <img
-          className="stage-brand-logo"
-          src={
-            themeAdapterAsset(theme, "brandLogo") ??
-            asset(assetBase, "tadazz-brand-logo.png")
-          }
-          alt="TADAZZ!"
-        />
-      </div>
-      {identity && (
-        <div className="stage-round-pill">
-          {identity.round !== null && !hideRound && (
-            <>
-              {world ? sentenceCase(tx.storyRound) : tx.storyRound}{" "}
-              {questionNumber(identity.round)}
-            </>
-          )}
-          {identity.number !== null && (
-            <>
-              {identity.round !== null && !hideRound && " · "}
-              {world ? sentenceCase(tx.questionLabel) : tx.questionLabel}{" "}
-              <bdi dir="ltr">
-                {questionNumber(identity.number)}
-                {identity.totalQuestions ? ` / ${identity.totalQuestions}` : ""}
-              </bdi>
-            </>
-          )}
-        </div>
+  return identity ? (
+    <div className="stage-round-pill">
+      {identity.round !== null && !hideRound && (
+        <>
+          {world ? sentenceCase(tx.storyRound) : tx.storyRound}{" "}
+          {questionNumber(identity.round)}
+        </>
       )}
-    </>
-  )
+      {identity.number !== null && (
+        <>
+          {identity.round !== null && !hideRound && " · "}
+          {world ? sentenceCase(tx.questionLabel) : tx.questionLabel}{" "}
+          <bdi dir="ltr">
+            {questionNumber(identity.number)}
+            {identity.totalQuestions ? ` / ${identity.totalQuestions}` : ""}
+          </bdi>
+        </>
+      )}
+    </div>
+  ) : null
 }
 
 export function QuestionFrameV4({
@@ -1167,7 +1151,6 @@ export function StageSceneV4({
               }
             : data
         }
-        assetBase={assetBase}
       />
       {showFrame && !usePhotoLayout && (
         <QuestionFrameV4

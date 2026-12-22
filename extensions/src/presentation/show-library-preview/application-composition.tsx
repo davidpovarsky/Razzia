@@ -39,6 +39,11 @@ function CompositionBrand({
   )
 }
 
+// A show's own brand image belongs on every phase it is laid out for. Without
+// one the slot falls back to the Tadazz logo, which stays ahead of the game.
+const hasBrand = (phase: string, props: { imageUrl?: string }) =>
+  Boolean(props.imageUrl) || phase === "opening" || phase === "lobby"
+
 export function admittedApplicationTemplate(
   frame: ApplicationPreviewFrame,
   phase: PreviewPhase,
@@ -138,11 +143,17 @@ export function NativeComposition({
   }
 
   const gap = { none: 0, small: 8, medium: 16, large: 32 }[root.layout.gap]
-  const nodes = (root.children.decoration ?? []).map((id) =>
-    requireLibraryValue(
-      requireLibraryValue(template).nodes.find((node) => node.nodeId === id),
-    ),
-  )
+  const nodes = (root.children.decoration ?? [])
+    .map((id) =>
+      requireLibraryValue(
+        requireLibraryValue(template).nodes.find((node) => node.nodeId === id),
+      ),
+    )
+    .filter(
+      (node) =>
+        node.component.id !== "native.brand" ||
+        hasBrand(requireLibraryValue(template).phase, node.props),
+    )
   const side = root.layout.preset === "grid" && nodes.length > 0
 
   // Decorations get a reserved lane. They cannot obscure answers, media or controls.

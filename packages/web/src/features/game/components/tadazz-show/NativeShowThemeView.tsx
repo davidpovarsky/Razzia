@@ -1,6 +1,5 @@
 import type { ReactNode } from "react"
 import { QUESTION_REGISTRY } from "@razzia/web/features/questions"
-import { TADAZZ_PRODUCT_LOGO_URL } from "@razzia/extensions/core"
 import type { ShowThemePreviewProps } from "./ClassicShowThemePreview"
 
 export function NativeShowThemeView({
@@ -24,11 +23,6 @@ export function NativeShowThemePreview({
         backgroundSize: "cover",
       }}
     >
-      <img
-        src={TADAZZ_PRODUCT_LOGO_URL}
-        alt="TADAZZ!"
-        className="h-10 w-auto self-center object-contain"
-      />
       <h3 className="text-center text-xl font-bold">{previewTitle}</h3>
       <AnswerComponent
         answers={["A", "B", "C", "D"]}

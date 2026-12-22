@@ -16,18 +16,16 @@ const render = (data: TadazzV4Data, scene: TadazzV4Scene = "leaderboard") =>
           ...data.labels,
         },
       }),
-      assetBase: "/native/",
     }),
   )
 
 describe("leaderboard question identity", () => {
-  it("keeps the brand but omits unavailable context on a direct seek or reconnect", () => {
+  it("omits unavailable context on a direct seek or reconnect", () => {
     const html = render({
       round: undefined,
       number: undefined,
       totalQuestions: null,
     })
-    expect(html).toContain('class="stage-brand-logo"')
     expect(html).not.toContain("stage-round-pill")
     expect(html).not.toContain("Round 01")
     expect(html).not.toContain("Question")

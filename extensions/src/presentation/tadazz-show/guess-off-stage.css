@@ -193,15 +193,6 @@
     .ggo-native[data-ggo-phase="winner"],
     [data-guess-off-stage]:has([data-testid="tadazz-finale-screen"].is-visible)
   )
-  .tz-win-logo {
-  width: 460px !important;
-  top: 90px !important;
-  filter: drop-shadow(0 0 30px #d452fff0) !important;
-}
-:is(
-    .ggo-native[data-ggo-phase="winner"],
-    [data-guess-off-stage]:has([data-testid="tadazz-finale-screen"].is-visible)
-  )
   .tz-win-headline {
   top: 685px !important;
   color: #f0d7ff !important;

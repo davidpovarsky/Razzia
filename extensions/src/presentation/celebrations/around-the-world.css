@@ -40,8 +40,7 @@
 .tzv4-stage[data-around-the-world] .veil,
 .tzv4-stage[data-around-the-world] .ambient,
 .tzv4-stage[data-around-the-world] .rail,
-.tzv4-stage[data-around-the-world] .spotlight-top::after,
-.tzv4-stage[data-around-the-world] .stage-identity {
+.tzv4-stage[data-around-the-world] .spotlight-top::after {
   display: none;
 }
 

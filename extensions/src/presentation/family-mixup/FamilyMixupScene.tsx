@@ -57,12 +57,13 @@ const FamilyShowTitle = createContext<string | undefined>(undefined)
 
 export const FamilyShowTitleProvider = FamilyShowTitle.Provider
 
-export function FamilyBrand() {
+/** Only the opening cover carries the Tadazz logo; game screens never do. */
+export function FamilyBrand({ cover = false }: { cover?: boolean }) {
   const title = useContext(FamilyShowTitle)
 
   return (
     <div className="fm-brand">
-      <img src={TADAZZ_PRODUCT_LOGO_URL} alt="TADAZZ!" />
+      {cover && <img src={TADAZZ_PRODUCT_LOGO_URL} alt="TADAZZ!" />}
       <span dir="auto">
         {title && title !== demoTitle ? title : "Family Mix-Up!"}
       </span>
@@ -98,10 +99,12 @@ export function FamilyFrame({
   children,
   slot = "question",
   className = "",
+  cover = false,
 }: {
   children: ReactNode
   slot?: ShowThemeSlotId
   className?: string
+  cover?: boolean
 }) {
   const theme = useOptionalShowTheme()
   const activeSlot = useThemeVisualSlot() ?? slot
@@ -115,7 +118,7 @@ export function FamilyFrame({
       data-original-layout="family-studio"
       data-family-inheritance={visual?.inheritance ?? "inherited"}
     >
-      {!independent && <FamilyBrand />}
+      {!independent && <FamilyBrand cover={cover} />}
       {children}
     </div>
   )
@@ -575,6 +578,7 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
   return (
     <FamilyFrame
       slot={themeSlotForSceneKind(scene.kind)}
+      cover={opening}
       className={`fm-event ${decorated ? "fm-feature-event fm-calm" : ""} ${art ? "fm-refined-interim" : ""} ${roundHeading ? "fm-round-interim" : ""} ${opening ? "fm-opening" : ""} ${closing ? "fm-closing" : ""}`}
     >
       <section
@@ -751,7 +755,7 @@ export function FamilyMixupScene({
     )
   }
 
-  // Reuse the actual Creating Worlds logo-and-curtain sequence, on its
+  // Reuse the actual Creating Worlds curtain sequence, on its
   // original stage background, rather than a second Family winner card.
   if (scene === "grand-finale") {
     return (

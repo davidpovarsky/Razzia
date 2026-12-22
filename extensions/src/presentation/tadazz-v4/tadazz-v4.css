@@ -217,37 +217,6 @@
   overflow: hidden;
   pointer-events: none;
 }
-.tzv4-stage .stage-identity {
-  position: absolute;
-  left: 98px;
-  top: 63px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  font-weight: 950;
-  color: #fff2d9;
-  font-size: 25px;
-  letter-spacing: 0.13em;
-  opacity: 0.84;
-}
-.tzv4-stage .stage-identity .tiny-z {
-  width: 34px;
-  height: 34px;
-  background: linear-gradient(135deg, #46dcff, #2459ff);
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 23%,
-    44% 78%,
-    100% 78%,
-    100% 100%,
-    0 100%,
-    0 75%,
-    57% 22%,
-    0 22%
-  );
-  filter: drop-shadow(0 0 10px #39afff);
-}
 .tzv4-stage .stage-breadcrumb {
   position: absolute;
   right: 101px;
@@ -1113,22 +1082,14 @@
     animation: none !important;
   }
 }
-.tzv4-stage .stage-identity {
-  left: 110px;
-  top: 43px;
-  opacity: 1;
-  letter-spacing: 0.07em;
-}
-.tzv4-stage .stage-identity .stage-brand-logo {
-  display: block;
-  width: 210px;
-  height: auto;
-  max-width: none;
-  object-fit: contain;
-}
+/* The round and question number stand alone, so they sit centred above it. */
 .tzv4-stage .stage-round-pill {
   position: absolute;
-  right: 94px;
+  left: 0;
+  right: 0;
+  width: max-content;
+  max-width: 1400px;
+  margin-inline: auto;
   top: 61px;
   z-index: 8;
   padding: 15px 27px;
