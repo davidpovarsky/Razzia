@@ -83,6 +83,8 @@ recorded" when it is unknown.
   shared answer fitter already does. Perfect Pair text slots now limit the text
   box itself, so long titles still shrink to fit, and leave room for the tall
   Heebo letters, so short titles reach their design size.
+- **"How to play":** the Perfect Pair title moved down into the clear panel. The
+  shrinking had partly hidden that it crossed the gold arch.
 - **If undone:** titles shrink again. Without the slot limits, long titles are
   cut off, because the shrinking used to hide that.
 - **Guard:** `stage-fit-text.test.ts`.
