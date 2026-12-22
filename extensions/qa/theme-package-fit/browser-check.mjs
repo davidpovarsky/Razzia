@@ -20,14 +20,12 @@ if (!out) {
   throw new Error("Set QA_OUT to an evidence directory outside the repository")
 }
 
-const targets = process.argv.length > 2
-  ? process.argv.slice(2)
-  : ["staff-party-original@1.2.1", "office-plot-twist-original@1.0.2"]
+const targets =
+  process.argv.length > 2
+    ? process.argv.slice(2)
+    : ["staff-party-original@1.3.0", "office-plot-twist-original@1.0.2"]
 const packages = path.join(root, "extensions/theme-packages")
-const runtime = path.join(
-  root,
-  "extensions/src/presentation/package-runtime",
-)
+const runtime = path.join(root, "extensions/src/presentation/package-runtime")
 await mkdir(out, { recursive: true })
 
 const long =
@@ -76,6 +74,122 @@ for (const [name, [title, locale]] of Object.entries(titles)) {
       scene: { roundNumber: 2 },
     }
   }
+}
+// Game screens from 1.3.0: long answers, results, photos, and any team size.
+const picture =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
+const answers = (labels, extra = () => ({})) =>
+  labels.map((label, index) => ({ id: `a${index}`, label, ...extra(index) }))
+const share = (index) => ({
+  percent: [42, 18, 31, 9, 0][index],
+  votes: 5 - index,
+})
+const longAnswers = [
+  "Somebody finally answering the staffroom telephone",
+  "The very last chocolate biscuit in the tin",
+  "A photocopier that never jams on Monday",
+  "Twenty uninterrupted minutes to mark books",
+  "An endless snack cupboard",
+]
+const hebrewAnswers = [
+  "רגע אחד של שקט",
+  "שקית התה האחרונה בארון",
+  "מדפסת שעובדת",
+  "תיבת דואר ריקה לגמרי",
+]
+const room = {
+  joinCode: "482113",
+  joinPhoneNumber: "+44 20 7946 0000",
+  questionNumber: 34,
+  questionCount: 34,
+}
+const voting = { phase: "voting", remainingMs: 24000, deadline: 25000, ...room }
+const results = { phase: "results", revealStage: "correct", ...room }
+const names = [
+  "Rivka Goldberg",
+  "שרה כהן",
+  "Alexandria Featherstonehaugh",
+  "Moshe",
+]
+const team = (count) => ({
+  phase: "leaderboard",
+  cardKind: "leaderboard",
+  cardTitle: "Final leaderboard",
+  leaders: Array.from({ length: count }, (_, index) => ({
+    label: names[index % 4],
+    score: 9900 - index * 90,
+    rank: index + 1,
+  })),
+})
+const lobby = {
+  phase: "lobby",
+  cardKind: "lobby",
+  title: "Staff Party — Out of Office!",
+  joinCode: "482113",
+  joinUrl: "https://example.com/game",
+  joinPhoneNumber: "+44 20 7946 0000",
+  lobbyInstructions: ["Call the number", "Enter the PIN", "Say your name"],
+}
+const staffGame = {
+  "vote-long": {
+    ...voting,
+    question: `${titles.long[0]}?`,
+    answers: answers(longAnswers.slice(0, 4)),
+  },
+  "vote-five": {
+    ...voting,
+    question: "Which one?",
+    answers: answers(longAnswers),
+  },
+  "vote-two": {
+    ...voting,
+    question: "Which one?",
+    answers: answers(longAnswers.slice(0, 2)),
+  },
+  "vote-hebrew": {
+    ...voting,
+    locale: "he",
+    question: `${titles.hebrew[0]}?`,
+    answers: answers(hebrewAnswers),
+  },
+  "vote-photos": {
+    ...voting,
+    question: "Which one?",
+    answers: answers(longAnswers.slice(0, 4), () => ({
+      display: "both",
+      image: picture,
+    })),
+  },
+  "vote-picture": {
+    ...voting,
+    question: "Where is it?",
+    questionImage: picture,
+    answers: answers(longAnswers.slice(0, 4)),
+  },
+  "vote-add-photo": {
+    ...voting,
+    question: "Where is it?",
+    mediaSlots: [{ key: "staff-photo:add", type: "image", fit: "contain" }],
+    answers: answers(["Location 1", "Location 2", "Location 3", "Location 4"]),
+  },
+  "results-five": {
+    ...results,
+    question: "Which one?",
+    answers: answers(longAnswers, share),
+  },
+  "results-picture-five": {
+    ...results,
+    question: "Where is it?",
+    questionImage: picture,
+    answers: answers(longAnswers, share),
+  },
+  lobby,
+  "lobby-hebrew": { ...lobby, locale: "he", title: titles.hebrewLong[0] },
+  ...Object.fromEntries(
+    [1, 2, 3, 10, 30, 100].map((n) => [`team-${n}`, team(n)]),
+  ),
+  "film-team-3": { ...team(3), ...film("leaderboard") },
+  "film-team-10": { ...team(10), ...film("leaderboard") },
 }
 const office = Object.fromEntries(
   ["en", "he"].map((locale) => [
@@ -191,7 +305,7 @@ await new Promise((resolve) => {
 function measure() {
   const words = [
     ...document.querySelectorAll(
-      ".sp-cover-title, .sp-opening-motion-title, .sp-round-motion-title, .sp-subtitle, .sp-cover-copy > p, .tadazz-outro strong, .tadazz-outro p, .tadazz-outro b, .atelier-music-credit span",
+      ".sp-cover-title, .sp-opening-motion-title, .sp-round-motion-title, .sp-subtitle, .sp-cover-copy > p, .tadazz-outro strong, .tadazz-outro p, .tadazz-outro b, .atelier-music-credit span, .sp-question-title, .sp-answer-content span, .sp-answer-percent, .sp-add-photo > strong, .sp-add-photo > span, .sp-lobby-title, .sp-room-join p, .sp-room-join output, .sp-podium-head h1, .sp-score, .sp-podium-scene .sp-leader-name",
     ),
   ].filter((node) => !node.closest(".sp-sr-only"))
   const stage = document.querySelector(".stage")?.getBoundingClientRect()
@@ -200,7 +314,9 @@ function measure() {
   for (const node of words) {
     const range = document.createRange()
     range.selectNodeContents(node)
-    const box = range.getBoundingClientRect()
+    // A long player name ends in an ellipsis, so its own box is what is seen.
+    const name = node.matches(".sp-leader-name")
+    const box = (name ? node : range).getBoundingClientRect()
     const text = node.textContent.slice(0, 30)
     if (
       box.top < 0 ||
@@ -209,6 +325,19 @@ function measure() {
       box.bottom > bottom
     ) {
       problems.push(`off screen: ${text}`)
+    }
+    // A word must stay inside its folder, cabinet or row.
+    const card = node.closest(".sp-answer, .sp-podium-scene li")
+    if (card) {
+      const edge = card.getBoundingClientRect()
+      if (
+        box.left < edge.left - 1 ||
+        box.right > edge.right + 1 ||
+        box.top < edge.top - 1 ||
+        box.bottom > edge.bottom + 1
+      ) {
+        problems.push(`outside its card: ${text}`)
+      }
     }
     // The curtain has a gold fringe, and a projector may trim the edge.
     if (
@@ -223,6 +352,8 @@ function measure() {
       parent = parent.parentElement
     ) {
       if (
+        // The podium follows its film, which a very wide screen crops.
+        !node.closest(".sp-podium-scene") &&
         /auto|scroll|hidden/u.test(getComputedStyle(parent).overflowY) &&
         parent.scrollHeight > parent.clientHeight + 2
       ) {
@@ -245,7 +376,10 @@ try {
   for (const target of targets) {
     const [id, version] = target.split("@")
     await bundle(id, version)
-    const scenes = id.startsWith("staff-") ? staff : office
+    const game = id.startsWith("staff-") && !/^1\.[0-2]\./u.test(version)
+    const scenes = id.startsWith("staff-")
+      ? { ...staff, ...(game ? staffGame : {}) }
+      : office
     for (const [width, height] of views) {
       const page = await browser.newPage({ viewport: { width, height } })
       page.on("pageerror", (error) => failures.push(`${target}: ${error}`))
@@ -254,6 +388,13 @@ try {
       )
       await page.waitForFunction(() => Boolean(window.draw))
       for (const [name, scene] of Object.entries(scenes)) {
+        // Phones may scroll a question or a long list. Shared screens may not.
+        const list = /^team-(?:30|100)$/u.test(name) && width < 1000
+        if (scenes !== office && name in staffGame) {
+          if (list || (width < 1000 && (width > height || height < 800))) {
+            continue
+          }
+        }
         if (name.startsWith("film-") && width / height < 1.34) {
           continue
         }
