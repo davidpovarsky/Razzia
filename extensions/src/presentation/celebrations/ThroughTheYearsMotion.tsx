@@ -60,7 +60,12 @@ export function ThroughTheYearsScene({
   const [photoFailed, setPhotoFailed] = useState(false)
   const photo = clip === "tribute" ? scene.throughTheYearsPhoto : undefined
   usePreparedArt(questionArt, clip === "opening" || clip === "round")
-  const photoDelayMs = Math.max(0, 4000 - (playback.elapsedMs ?? 0))
+  const untilPhotoMs = 4000 - (playback.elapsedMs ?? 0)
+  // Paused animations never advance, so a display opened during a pause needs
+  // the time already played: a negative delay shows a photo that had arrived.
+  const photoDelayMs = playback.paused
+    ? untilPhotoMs
+    : Math.max(0, untilPhotoMs)
 
   // Preserve the approved cover in a held opening preview. The supplied
   // introduction begins only when the stage clock starts.

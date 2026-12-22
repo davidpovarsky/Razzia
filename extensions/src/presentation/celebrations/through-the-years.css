@@ -299,7 +299,9 @@
   animation: none;
 }
 
+/* Hold the finished step: a guide opened during a pause was left empty. */
 .tzv4-stage[data-through-the-years][data-scene-paused="true"] .game-guide li {
+  animation-delay: -400ms;
   animation-play-state: paused;
 }
 
@@ -419,7 +421,10 @@
   animation-play-state: paused;
 }
 
-.through-years-photo[data-reduced="true"] {
+/* A held preview marks only the stage as reduced; without the second selector
+   the tribute photo stayed invisible there. */
+.through-years-photo[data-reduced="true"],
+.tzv4-stage[data-reduced-motion="true"] .through-years-photo {
   animation: none;
 }
 

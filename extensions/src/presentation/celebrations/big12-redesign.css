@@ -534,6 +534,13 @@
   :is(.big12-balloon, .big12-rosette, .big12-clock-art) {
   animation-play-state: paused !important;
 }
+/* Held results show the finished swap (235ms + 230ms): frozen at its start, the
+   correct answer kept its plain balloon and never got its rosette. */
+.tzv4-stage[data-theme-palette="the-big-12"][data-scene-paused="true"]
+  [data-v4-choice].is-correct
+  :is(.big12-balloon, .big12-rosette) {
+  animation-delay: -465ms;
+}
 /* The preview holds this scene paused. Freezing the entrance on its first,
    transparent frame left "How to play" without any steps. */
 .tzv4-stage[data-theme-palette="the-big-12"][data-scene-paused="true"]
