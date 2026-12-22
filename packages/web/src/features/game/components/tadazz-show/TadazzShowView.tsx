@@ -1,3 +1,4 @@
+import { staffAudienceScene } from "@razzia/extensions/core/staff-placeholders"
 import { sceneAdvancesOnMediaEnd } from "@razzia/extensions/core"
 import { atelierBookCue } from "./atelier-book-cue"
 import { hostFooterCount } from "./host-footer-count"
@@ -298,7 +299,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
       next.startedAt -= serverClockOffset
     }
 
-    return next
+    return staffAudienceScene(next, theme.definition.id)
   }, [
     role,
     isConnected,

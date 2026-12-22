@@ -61,3 +61,36 @@ export function staffAudienceSnapshot(
       : {}),
   }
 }
+
+interface AudienceScene {
+  kind: string
+  question?: { question: string; options: Array<{ label: string }> }
+  answers?: string[]
+  fullQuestion?: string
+}
+
+/** Existing copies on the built-in Staff theme render through the native stage. */
+export function staffAudienceScene<T extends { kind: string }>(
+  scene: T,
+  themeId: string,
+): T {
+  const { question, answers, fullQuestion } = scene as AudienceScene
+
+  if (themeId !== "staff-party" || !question) {
+    return scene
+  }
+
+  return {
+    ...scene,
+    question: {
+      ...question,
+      question: staffAudienceText(question.question),
+      options: question.options.map((option) => ({
+        ...option,
+        label: staffAudienceText(option.label),
+      })),
+    },
+    ...(answers ? { answers: answers.map(staffAudienceText) } : {}),
+    ...(fullQuestion ? { fullQuestion: staffAudienceText(fullQuestion) } : {}),
+  }
+}

@@ -6,6 +6,7 @@ import {
 } from "./show-library/public-demo-catalogue"
 import {
   hasStaffPlaceholder,
+  staffAudienceScene,
   staffAudienceSnapshot,
   staffAudienceText,
 } from "./staff-placeholders"
@@ -55,6 +56,24 @@ describe("Staff Party placeholders", () => {
     for (const value of ["[Mrs Levy]", "Room [B]", "Name 1", "[שם 1]"]) {
       expect(staffAudienceText(value)).toBe(value)
     }
+  })
+
+  it("cleans live scenes only for the built-in Staff theme", () => {
+    const scene = {
+      kind: "voting",
+      question: {
+        key: "staff-q17",
+        question: "Where was this taken?",
+        options: [{ label: "[Location 1]" }],
+      },
+      answers: ["[Location 1]"],
+    }
+    expect(staffAudienceScene(scene, "staff-party")).toEqual({
+      ...scene,
+      question: { ...scene.question, options: [{ label: "Location 1" }] },
+      answers: ["Location 1"],
+    })
+    expect(staffAudienceScene(scene, "number-quest")).toBe(scene)
   })
 
   it("cleans hosted text without touching votes, and never while editing", () => {
