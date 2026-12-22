@@ -37,7 +37,9 @@ export function BirthdayMotionLayer({
       posterUrl={`${path}.jpg`}
       birthdayClip={clip}
       className="tdz-birthday-motion"
-      loop={clip !== "opening" && clip !== "tribute"}
+      // The podium rises once and stays under the revealed names.
+      loop={clip !== "opening" && clip !== "tribute" && clip !== "podium"}
+      holdPoster={clip === "podium"}
       closingPrelude={clip === "tribute"}
     />
   )

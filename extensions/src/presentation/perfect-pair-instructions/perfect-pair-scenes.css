@@ -439,3 +439,10 @@
   letter-spacing: normal;
   direction: ltr;
 }
+
+.tzv4-stage[data-perfect-pair-theme]
+  [data-perfect-pair-scoreboard]
+  .team-score
+  small {
+  color: #183c34;
+}

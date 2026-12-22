@@ -466,3 +466,81 @@
     --birthday-rank-y: 74%;
   }
 }
+
+/* The shared stationery badge rules are more specific than the balloon above,
+   which left dark digits on dark chips. Restore the balloon in every phase. */
+.tzv4-stage[data-theme-palette="birthday-spotlight"]:not([data-original-family])
+  .choice-slot[data-answer-layout][data-result]
+  .answer-index {
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffdc83;
+  border-radius: 48% 48% 51% 51%;
+  background:
+    radial-gradient(
+      ellipse at 28% 27%,
+      #fff7d9 0,
+      #fff7d94a 18%,
+      transparent 40%
+    ),
+    linear-gradient(135deg, #ffcf59 12%, #f49a28 52%, #c56622 94%);
+  box-shadow:
+    inset -2px -3px 8px #88401252,
+    0 4px 8px #03133d5c;
+  color: #202145;
+  font-weight: 900;
+  text-shadow: none;
+  overflow: visible;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]:not(
+    [data-original-family]
+  ):not([data-native-layout="portrait"])
+  .choice-slot[data-answer-layout][data-result]
+  .answer-index {
+  box-sizing: border-box;
+  width: 92px;
+  min-width: 0;
+  height: 106px;
+  padding: 0;
+  font-size: 50px;
+  line-height: 1;
+}
+/* The shared standings board is 1296px wide; plinth positions are measured
+   from the whole stage. */
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium][data-reveal-from-rank]
+  .leader-board {
+  inset: 0;
+  display: block;
+  width: auto;
+  height: auto;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium][data-reveal-from-rank]
+  .team-row {
+  box-sizing: border-box;
+  height: auto;
+  background: linear-gradient(180deg, #fff1cf, #ffdb89);
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium][data-reveal-from-rank]
+  .team-row
+  :is(.team-rank, .team-name, .team-score, .team-score *) {
+  color: #13214a;
+  text-shadow: none;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium][data-reveal-from-rank]
+  .team-rank {
+  width: auto;
+  background: none;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  [data-birthday-podium]
+  .leader-head
+  h2 {
+  text-shadow: none;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"] .interlude-ray {
+  display: none;
+}

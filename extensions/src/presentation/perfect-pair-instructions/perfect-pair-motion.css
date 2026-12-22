@@ -310,3 +310,22 @@
   font-size: 58px;
   font-weight: 600;
 }
+
+.tdz-scored-winner[data-perfect-pair-winner]
+  .tdz-scored-winner-copy
+  :is(h1, p, strong) {
+  font-family: var(
+    --pp-font,
+    "Heebo Perfect Pair",
+    "Rubik Variable",
+    Rubik,
+    sans-serif
+  );
+}
+.tdz-scored-winner[data-perfect-pair-winner] .tdz-scored-winner-copy strong {
+  color: #fff6dc;
+  background: none;
+}
+.pp-podium__name {
+  font-weight: 600;
+}
