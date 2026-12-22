@@ -298,6 +298,15 @@
   white-space: normal;
 }
 
+/* Right-to-left details keep clear of the telephone beside the ticket. */
+.tzv4-stage[data-around-the-world]
+  [data-world-lobby]
+  .tdz-join-stack:dir(rtl) {
+  box-sizing: border-box;
+  width: 100%;
+  padding-right: 26px;
+}
+
 /* With a QR code the phone number keeps the full ticket width above it. */
 .tzv4-stage[data-around-the-world]
   [data-world-lobby]
@@ -319,7 +328,9 @@
 
 .tzv4-stage[data-around-the-world] [data-world-lobby] .tz-lobby-qr {
   position: absolute;
-  right: 14px;
+  right: auto;
+  left: auto;
+  inset-inline-end: 14px;
   bottom: 24px;
   width: 216px;
   height: 216px;
@@ -472,7 +483,7 @@
 .tzv4-stage[data-around-the-world]
   [data-world-roster]
   .tdz-live-lobby__player[data-world-long] {
-  padding-inline-end: 8px;
+  padding-right: 8px;
   font-size: 28px;
 }
 
@@ -1070,6 +1081,18 @@
   text-align: center;
   text-shadow: none;
   text-wrap: balance;
+}
+
+/* The base sheet sets right-to-left answers to one side; here they centre. */
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout]
+  .answer-title,
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout]
+  .answer-title
+  * {
+  justify-content: center !important;
+  text-align: center !important;
 }
 
 /* Reserved in every state, so words keep their size and place at the results. */

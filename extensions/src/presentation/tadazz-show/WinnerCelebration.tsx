@@ -200,6 +200,7 @@ export function ScoredWinnerStage({
             paused={paused}
             reducedMotion={reducedMotion}
             elapsedMs={elapsedMs}
+            onPosterUnavailable={() => setMotionPosterUnavailable(true)}
           />
           <AroundTheWorldGobletLight
             paused={paused}
@@ -209,7 +210,7 @@ export function ScoredWinnerStage({
       ) : (
         backdrop
       )}
-      {!big12 && !perfectPair && (!throughYears || motionPosterUnavailable) && (
+      {!big12 && !perfectPair && (!(throughYears || world) || motionPosterUnavailable) && (
         <WinnerConfetti
           paused={paused}
           reducedMotion={reducedMotion}
