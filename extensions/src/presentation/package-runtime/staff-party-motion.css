@@ -79,3 +79,62 @@
     max-height: 45%;
   }
 }
+/* The film ends on a blank gold name plate. The live score belongs on it; the
+   name keeps the paper above. Only while the picture is shown uncropped. */
+@container (min-aspect-ratio: 17/10) {
+  .tdz-scored-winner[data-supplied-winner-art="staff-party"]
+    .tdz-scored-winner-copy {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    padding: 0;
+    transform: none;
+    background: none;
+    display: block;
+  }
+  .tdz-scored-winner[data-supplied-winner-art="staff-party"]
+    .tdz-scored-winner-copy
+    > * {
+    position: absolute;
+    left: 70%;
+    width: 50%;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .tdz-scored-winner[data-supplied-winner-art="staff-party"]
+    .tdz-scored-winner-copy
+    > p {
+    top: 17%;
+  }
+  .tdz-scored-winner[data-supplied-winner-art="staff-party"]
+    .tdz-scored-winner-copy
+    > h1 {
+    top: 43%;
+    padding: 0.2em 0.3em;
+    background: radial-gradient(
+      ellipse,
+      #fff1d6ed 12%,
+      #fff1d6b0 58%,
+      #fff1d600 72%
+    );
+  }
+  .tdz-scored-winner[data-supplied-winner-art="staff-party"]
+    .tdz-scored-winner-copy
+    > h1
+    ~ p {
+    top: 66%;
+  }
+  .tdz-scored-winner[data-supplied-winner-art="staff-party"]
+    .tdz-scored-winner-copy
+    > strong {
+    left: 85.6%;
+    top: 82.4%;
+    width: 21%;
+    padding: 0;
+    background: none;
+    font-size: clamp(16px, 2.5cqw, 50px);
+  }
+}

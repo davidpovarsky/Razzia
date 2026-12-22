@@ -32,7 +32,10 @@ import { ScoredWinnerStage } from "../tadazz-show/WinnerCelebration"
 import { scoredWinnerFromSnapshot } from "../tadazz-show/scored-winner"
 import { StaffPartyMotionLayer, staffMotionFor } from "./staff-party-motion"
 import { usesStaffPartyMotion } from "../../core/staff-scene-motion"
-import { staffStageSnapshot } from "../../core/staff-placeholders"
+import {
+  offersStaffPhotoInvitation,
+  staffStageSnapshot,
+} from "../../core/staff-placeholders"
 
 type ThemeSandboxHostProps = Omit<
   Parameters<typeof ThemeSandboxFrame>[0],
@@ -104,8 +107,15 @@ export function ThemeSandboxHost(input: ThemeSandboxHostProps) {
   const definition = useOptionalShowTheme()?.definition
   const staffParty = definition?.id === "staff-party-original"
   const snapshot = useMemo(
-    () => (staffParty ? staffStageSnapshot(input.snapshot) : input.snapshot),
-    [staffParty, input.snapshot],
+    () =>
+      staffParty
+        ? staffStageSnapshot(input.snapshot, {
+            invitePhoto:
+              input.creatorPreview === true &&
+              offersStaffPhotoInvitation(definition?.version),
+          })
+        : input.snapshot,
+    [staffParty, definition?.version, input.creatorPreview, input.snapshot],
   )
   const props = { ...input, snapshot }
   const { overlay, onReady } = props
@@ -279,6 +289,8 @@ function ThemeSandboxFrame({
   /** Fires once after the frame's authenticated READY, not its load event. */
   onReady?: () => void
   fallback: ReactNode
+  /** The public preview and the editor, never a live game. */
+  creatorPreview?: boolean
   overlay?: ReactNode
   motionPlate?: ReactNode
   title: string
@@ -829,7 +841,13 @@ function ThemeSandboxFrame({
         data-testid="package-runtime-frame"
         data-runtime-metadata={metadataVersion}
         aria-busy={!ready}
-        style={{ visibility: ready ? "visible" : "hidden" }}
+        style={{
+          visibility: ready ? "visible" : "hidden",
+          // Inside a dark page the browser paints a light, transparent frame
+          // solid white, which hid the film behind it. The same scheme as the
+          // frame's own document keeps it transparent.
+          ...(motionPlate ? { colorScheme: "light" } : {}),
+        }}
         className="h-full w-full border-0"
       />
       {atelierScene !== undefined && (

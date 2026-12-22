@@ -649,6 +649,7 @@ export function PackageApplicationPreviewStage({
             officeCanvas={theme.definition.id === "office-plot-twist-atelier"}
             atelierScene={atelier ? transitionKey : undefined}
             allowPosterCapture
+            creatorPreview
             url={runtimeUrl}
             snapshot={snapshot}
             title={frame.show.title}

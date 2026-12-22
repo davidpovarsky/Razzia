@@ -4,6 +4,7 @@ import {
   type StaffMotionClip,
 } from "../../core/staff-scene-motion"
 import type { RuntimeSnapshot } from "../../core/packages/protocol"
+import { useOptionalShowTheme } from "../show-themes/context"
 import { StageMotionLayer } from "../celebrations/StageMotionLayer"
 import "./staff-party-motion.css"
 
@@ -68,6 +69,7 @@ export function StaffPartyMotionLayer({
   onPosterUnavailable?: () => void
 }) {
   const path = `${base}/${staffMotion[clip]}`
+  const version = useOptionalShowTheme()?.definition.version
 
   return (
     <StageMotionLayer
@@ -75,7 +77,7 @@ export function StaffPartyMotionLayer({
       posterUrl={`${path}.jpg`}
       clip={clip}
       className="tdz-staff-motion-image"
-      loop={staffMotionLoops(clip)}
+      loop={staffMotionLoops(clip, version)}
       closingPrelude={clip === "outro"}
       paused={snapshot.paused}
       reducedMotion={snapshot.reducedMotion}

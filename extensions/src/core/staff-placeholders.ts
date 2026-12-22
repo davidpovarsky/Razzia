@@ -16,14 +16,38 @@ export function hasStaffPlaceholder(value: string): boolean {
   return staffAudienceText(value) !== value
 }
 
-/** Text only: identities, votes, scores, media and correctness stay as supplied. */
+/** The four questions about a picture that only the school can supply. */
+const photoQuestions = new Set([
+  "Where in the school was this close-up photograph taken?",
+  "Whose childhood photograph is this?",
+  "Who wrote this handwritten message on the board?",
+  "Whose desk or collection of school supplies is pictured here?",
+])
+
+/** The theme draws "Add your photo" for this slot, from version 1.3.0. */
+export const STAFF_ADD_PHOTO_SLOT = "staff-photo:add"
+
+/** An older package would treat the slot as real media and leave a hole. */
+export function offersStaffPhotoInvitation(version?: string): boolean {
+  return version === "1.3.0"
+}
+
+function needsStaffPhoto(snapshot: RuntimeSnapshot): boolean {
+  return (
+    photoQuestions.has(snapshot.question.trim()) &&
+    !snapshot.questionImage &&
+    !snapshot.media
+  )
+}
+
+/**
+ * Text only: identities, votes, scores, media and correctness stay as supplied.
+ * The canvas shows the same words while editing. The editor's own fields read
+ * the saved game, so they still show the exact tokens to replace.
+ */
 export function staffAudienceSnapshot(
   snapshot: RuntimeSnapshot,
 ): RuntimeSnapshot {
-  if (snapshot.presentation?.editing) {
-    return snapshot
-  }
-
   const option = <T extends { label: string }>(item: T): T => ({
     ...item,
     label: staffAudienceText(item.label),
@@ -67,14 +91,30 @@ export function staffAudienceSnapshot(
  * It also paints every slot it is offered, so the platform's inventory of that
  * same artwork must not reach it as if it were media on the question.
  */
-export function staffStageSnapshot(snapshot: RuntimeSnapshot): RuntimeSnapshot {
+export function staffStageSnapshot(
+  snapshot: RuntimeSnapshot,
+  { invitePhoto = false }: { invitePhoto?: boolean } = {},
+): RuntimeSnapshot {
+  const invitation = invitePhoto && needsStaffPhoto(snapshot)
+
   return staffAudienceSnapshot({
     ...snapshot,
-    ...(snapshot.mediaSlots
+    ...(snapshot.mediaSlots || invitation
       ? {
-          mediaSlots: snapshot.mediaSlots.filter(
-            (slot) => !slot.key.startsWith("theme-media:"),
-          ),
+          mediaSlots: [
+            ...(snapshot.mediaSlots ?? []).filter(
+              (slot) => !slot.key.startsWith("theme-media:"),
+            ),
+            ...(invitation
+              ? [
+                  {
+                    key: STAFF_ADD_PHOTO_SLOT,
+                    type: "image" as const,
+                    fit: "contain" as const,
+                  },
+                ]
+              : []),
+          ],
         }
       : {}),
   })
