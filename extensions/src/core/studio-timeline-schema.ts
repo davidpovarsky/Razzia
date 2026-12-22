@@ -180,7 +180,7 @@ export const transitionSceneSchema = z.strictObject({
   perfectPair: perfectPairTransitionSchema.optional(),
   throughTheYears: throughTheYearsTransitionRoleSchema.optional(),
   aroundTheWorld: aroundTheWorldTransitionRoleSchema.optional(),
-    throughTheYearsPhoto: safeMediaUrlSchema.optional(),
+  throughTheYearsPhoto: safeMediaUrlSchema.optional(),
   round: z.number().int().min(1).max(10).optional(),
   durationMs: z.number().int().min(500).max(60000).default(5000),
   advance: z.enum(SCENE_ADVANCE_MODES).default("auto"),
@@ -704,6 +704,8 @@ export interface PublicFullShowData {
   showQr?: boolean
   playerDisplay?: "hidden" | "connected" | "registered"
   animateConnections?: boolean
+  /** The game's own name, shown when the host sets no join title. */
+  gameTitle?: string
   lobbyTitle?: string
   instructions?: string[]
   showConnectionStrip?: boolean

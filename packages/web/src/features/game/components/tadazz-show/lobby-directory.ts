@@ -19,6 +19,7 @@ export interface PublicLobbyDirectory {
   showQr?: boolean
   playerDisplay?: "hidden" | "connected" | "registered"
   animateConnections?: boolean
+  gameTitle?: string
   lobbyTitle?: string
   instructions?: string[]
   showConnectionStrip?: boolean
@@ -92,6 +93,9 @@ export function readPublicLobbyDirectory(
       : {}),
     ...(typeof source.animateConnections === "boolean"
       ? { animateConnections: source.animateConnections }
+      : {}),
+    ...(typeof source.gameTitle === "string" && source.gameTitle.length <= 240
+      ? { gameTitle: source.gameTitle }
       : {}),
     ...(typeof source.lobbyTitle === "string" && source.lobbyTitle.length <= 120
       ? { lobbyTitle: source.lobbyTitle }
