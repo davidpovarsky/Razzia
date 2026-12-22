@@ -422,6 +422,12 @@
   min-width: 0;
   max-width: 36%;
 }
+/* Reserve the percentage while voting so results never resize the answers. */
+.tzv4-stage[data-original-family]:not([data-original-version="1.1.0"])
+  .og-choice-result {
+  flex: 0 0 auto;
+  min-width: 104px;
+}
 .tzv4-stage[data-original-family] .og-choice .result-percentage {
   position: relative;
   inset: auto;

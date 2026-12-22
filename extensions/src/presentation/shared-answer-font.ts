@@ -9,6 +9,23 @@ type AnswerGroup = {
 }
 
 const groups = new WeakMap<HTMLElement, AnswerGroup>()
+// Some designs mount new, roomier cards for the results of a question.
+let votingFit: { answers: string; size: number } | undefined
+
+/** Results never enlarge the lettering the audience has just voted on. */
+export function settledAnswerFont(
+  answers: string,
+  size: number,
+  results: boolean,
+): number {
+  if (!results) {
+    votingFit = { answers, size }
+
+    return size
+  }
+
+  return votingFit?.answers === answers ? Math.min(size, votingFit.size) : size
+}
 
 /** Find the largest size that satisfies every slot at once. */
 export function largestSharedAnswerFont(
@@ -151,7 +168,11 @@ function makeAnswerGroup(
     slots = readSlots()
     let size = largestSharedAnswerFont(ceiling, fits)
 
-    if (size === ceiling && slots.every(({ flow }) => !flow)) {
+    if (
+      size === ceiling &&
+      root.dataset.stageAnswerGroup !== "theme-size" &&
+      slots.every(({ flow }) => !flow)
+    ) {
       const setWrap = (wrap: string) => {
         for (const { content } of slots) {
           content.style.overflowWrap = wrap
@@ -178,7 +199,18 @@ function makeAnswerGroup(
       setWrap("anywhere")
     }
 
-    setSize(size)
+    const scene =
+      root.closest<HTMLElement>("[data-v4-scene]")?.dataset.v4Scene
+    setSize(
+      settledAnswerFont(
+        JSON.stringify([
+          ceiling,
+          ...slots.map(({ content }) => content.textContent),
+        ]),
+        size,
+        scene === "survey-results" || scene === "chosen",
+      ),
+    )
     signature = nextSignature
   }
 

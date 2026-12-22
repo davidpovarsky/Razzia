@@ -315,7 +315,9 @@ export function StoryBook({
   return (
     <div
       className="sb-book"
-      data-stage-answer-group=""
+      // Beside a question photo, the voting cards and result rows differ in
+      // shape, so only the authored size is common to both.
+      data-stage-answer-group={d.questionImage ? "theme-size" : ""}
       data-photo-edition={photoEdition}
       data-phase={scene}
       data-dynamic={custom}
