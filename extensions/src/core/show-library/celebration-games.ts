@@ -198,12 +198,13 @@ export function celebrationShow(
     },
   )
 
-  if (!birthday && !perfectPair && !throughTheYears) {
+  // The signature curtain follows the tribute; a second branded card would repeat it.
+  if (!birthday && !perfectPair && !throughTheYears && !big12) {
     cards.push({
       ...pause,
       key: "closing",
       kind: "closing",
-      title: big12 ? "Tadazz" : "Thanks for celebrating with Tadazz!",
+      title: "Thanks for celebrating with Tadazz!",
     })
   }
 
