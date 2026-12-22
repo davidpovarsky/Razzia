@@ -128,3 +128,14 @@ recorded" when it is unknown.
 - **If undone:** titles shrink again. Without the slot limits, long titles are
   cut off, because the shrinking used to hide that.
 - **Guard:** `stage-fit-text.test.ts`.
+## 2026-12-22: The MCP widget stores its animation worker as text
+
+- **Problem:** the release build of the self-contained chat widget failed. It was
+  11 KB over the 4 MB limit after the new Around the World and Birthday styles.
+- **Decision:** `compact-inline-workers.mjs` rewrites the dotLottie worker from a
+  list of byte numbers to the same bytes as text. This frees about 320 KB. The
+  limit and the artwork stay as they were.
+- **If undone:** the widget build fails with "MCP static resource exceeds bound",
+  which blocks every release.
+- **Guard:** `compact-inline-workers.test.ts` and the size check in
+  `build-full-show.mjs`.

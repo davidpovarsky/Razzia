@@ -4,6 +4,7 @@ import { createHash } from "node:crypto"
 import { createRequire } from "node:module"
 import { pathToFileURL, fileURLToPath } from "node:url"
 import { resolve, relative, join } from "node:path"
+import { compactInlineWorkers } from "./compact-inline-workers.mjs"
 const require = createRequire(
   new URL("../../../../extensions/package.json", import.meta.url),
 )
@@ -65,9 +66,8 @@ const css = await readFile(
   new URL("./dist/full-show.css", import.meta.url),
   "utf8",
 )
-const raw = await readFile(
-  new URL("./dist/full-show.js", import.meta.url),
-  "utf8",
+const raw = compactInlineWorkers(
+  await readFile(new URL("./dist/full-show.js", import.meta.url), "utf8"),
 )
 const marker = /["'`]__TADAZZ_WIDGET_BUNDLED_CSS_20261115__["'`]/gu
 
