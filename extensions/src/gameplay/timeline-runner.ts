@@ -2,6 +2,7 @@
 import { isPerfectPairSceneEnabled } from "../core/perfect-pair-scene"
 import { isThroughTheYearsSceneEnabled } from "../core/show-themes/through-the-years"
 import { isBirthdaySceneEnabled } from "../core/birthday-scene"
+import { isUnconfiguredMediaScene } from "../core/optional-media-scene"
 import type { TimelineItem, SceneConfig } from "../core/studio-timeline-schema"
 import { sceneMediaCompletionSource } from "../core/media-completion"
 
@@ -157,7 +158,8 @@ export class TimelineRunner {
     }
 
     const scene = this.scenes[item.sceneId]
-    return isBirthdaySceneEnabled(scene) &&
+    return !isUnconfiguredMediaScene(scene) &&
+      isBirthdaySceneEnabled(scene) &&
       isPerfectPairSceneEnabled(scene) &&
       isThroughTheYearsSceneEnabled(scene)
   }
