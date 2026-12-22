@@ -83,3 +83,17 @@ recorded" when it is unknown.
 - **Winner:** the server sends final scores with this design's closing scene.
   Without them the closing has no winner to show. Other themes are unchanged.
   **Guard:** `package-leaderboard-metadata.test.ts`.
+## 2026-12-22: Paused celebration screens keep their content
+
+- **Problem:** a paused entrance stays on its first, invisible step. A display
+  opened or refreshed during a pause lost the Perfect Pair titles, the Big 12
+  correct-answer rosette and the Through the Years guide. The Through the Years
+  tribute photo was also missing in a held preview.
+  Perfect Pair drops its entrance once it is told that 4 seconds have played,
+  so its titles were lost only in a pause before that, or with no time known.
+- **Decision:** titles, rosette and guide hold their finished step. The photo
+  holds the moment of the pause, because it belongs to a point in its film.
+- **Kept on purpose:** the Perfect Pair podium names stay frozen while paused.
+  The podium is not told how far it has played, so showing them could reveal
+  the winners early. They appear on resume.
+- **Guard:** `held-entrances.test.ts`.

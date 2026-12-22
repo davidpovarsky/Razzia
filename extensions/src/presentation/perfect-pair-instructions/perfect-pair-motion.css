@@ -159,6 +159,13 @@
 [data-scene-paused="true"] .pp-motion :is(.pp-motion__copy, .pp-podium__entry) {
   animation-play-state: paused;
 }
+/* A display opened during a pause would hold the first, invisible step and lose
+   its title: hold the finished 550ms rise. The podium names stay frozen on
+   purpose, so a pause can never give the winners away. */
+.pp-motion[data-paused] .pp-motion__copy,
+[data-scene-paused="true"] .pp-motion .pp-motion__copy {
+  animation-delay: -550ms;
+}
 
 .pp-motion[data-static] :is(.pp-motion__copy, .pp-podium__entry),
 [data-reduced-motion="true"]
