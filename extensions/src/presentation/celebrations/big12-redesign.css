@@ -120,9 +120,9 @@
     [data-native-layout="portrait"]
   )
   .countdown-floater {
-  inset: 88px 79px auto auto;
-  width: 250px;
-  height: 250px;
+  inset: 62px 38px auto auto;
+  width: 290px;
+  height: 290px;
 }
 .tzv4-stage[data-theme-palette="the-big-12"] .big12-clock-art {
   position: absolute;
@@ -132,8 +132,10 @@
   inset: 0;
   pointer-events: none;
 }
+/* The blank dial spans 62% of the clock artwork and is centred 57% down.
+   Keep the ring at its rim, outside the digits. */
 .tzv4-stage[data-theme-palette="the-big-12"] .countdown-ring {
-  inset: 35% 23% 20%;
+  inset: 23% 16% 9%;
 }
 .tzv4-stage[data-theme-palette="the-big-12"] .countdown-ring circle {
   stroke-width: 3;
@@ -160,7 +162,9 @@
   font-weight: 650;
   width: 100%;
   transform: translateY(-50%);
-  font-size: 54px;
+  font-size: 50px;
+  letter-spacing: normal;
+  direction: ltr;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
