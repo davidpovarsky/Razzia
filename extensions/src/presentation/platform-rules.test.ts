@@ -141,8 +141,9 @@ describe.each(allThemes)("winner and closing in %s", (_, theme) => {
 })
 
 // The Tadazz logo opens a game and signs its closing curtain, nothing else.
+// The last file name is a story stage picture with the logo painted into it.
 const tadazzLogo =
-  /tadazz-brand-logo|b789ffb48c74e55d|7ff12046cb1aac7b|alt="TADAZZ!?"|>TADA(?:ZZ!?)?</iu
+  /tadazz-brand-logo|b789ffb48c74e55d|7ff12046cb1aac7b|fef87578b7d57eae|alt="TADAZZ!?"|>TADA(?:ZZ!?)?</iu
 const coverScenes: TadazzV4Scene[] = ["company-opening", "grand-opening"]
 const gameScenes: TadazzV4Scene[] = [
   "question",
