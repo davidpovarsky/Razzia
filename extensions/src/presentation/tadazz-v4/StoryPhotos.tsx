@@ -5,6 +5,7 @@ import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
 import { storyElapsedSeconds } from "./reference-story/story-clock"
 import type { FullShowInput } from "./FullShowScenes"
 import { labelsFor } from "./components"
+import { ResultCardFill } from "./ResultCardFill"
 import { percentagesFor, topIndicesFor, type TadazzV4Scene } from "./types"
 import { PlatformButton } from "../platform-controls"
 import "./story-photos.css"
@@ -107,6 +108,7 @@ export function StoryPhotos({
         ? best.map((i) => answers[i])
         : answers
   const percent = percentagesFor(d, answers.length)
+  const scored = result && d.mode === "quiz" && Boolean(d.solutions?.length)
   const round = d.storyWinnerRound ?? d.round ?? Math.ceil((d.number || 1) / 5)
   const title = limit
     ? d.title || (limit === 30 ? labels.storyBuild : labels.storyTime)
@@ -171,7 +173,12 @@ export function StoryPhotos({
           return (
             <PlatformButton
               key={i}
-              className="sb-photo"
+              className={[
+                "sb-photo",
+                scored && (d.solutions?.includes(i) ? "is-correct" : "is-incorrect"),
+              ]
+                .filter(Boolean)
+                .join(" ")}
               size="sm"
               classNameContent="contents"
               type="button"
@@ -201,6 +208,7 @@ export function StoryPhotos({
                 tie ? d.onResolveTie?.(i) : d.onSelectOption?.(i)
               }
             >
+              {result && <ResultCardFill result percentage={percent[i]} />}
               {a?.imageUrl && a.display !== "text" && (
                 <img
                   alt={a.alt || a.title}
@@ -241,10 +249,14 @@ export function StoryPhotos({
                 <div
                   className="sb-result"
                   aria-hidden={!result}
-                  style={{ visibility: result ? "visible" : "hidden" }}
+                  style={{
+                    visibility:
+                      result && d.showPercentages !== false
+                        ? "visible"
+                        : "hidden",
+                  }}
                 >
-                  {result && <span style={{ width: percent[i] + "%" }} />}
-                  {Math.round(percent[i])}%
+                  <span>{Math.round(percent[i])}%</span>
                 </div>
               )}
             </PlatformButton>

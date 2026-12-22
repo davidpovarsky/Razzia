@@ -41,6 +41,7 @@
 }
 .sb-book .sb-photos .sb-photo {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -113,13 +114,15 @@
   font-size: 41px;
   color: #ffdb8e;
 }
-.sb-result span {
-  display: block;
-  height: 12px;
-  background: #ffca55;
-  border-radius: 6px;
-  margin-bottom: 6px;
-  transform-origin: left;
+.sb-photo .sb-result span {
+  display: inline-block;
+  padding: 4px 18px;
+  border-radius: 999px;
+  color: #fff8ec;
+  background: #21122f;
+}
+.sb-book .sb-photos .sb-photo [data-full-card-result-fill] {
+  border-radius: 31px !important;
 }
 .sb-book .sb-photos[data-winner="true"] .sb-photo {
   max-width: 470px;
@@ -158,7 +161,7 @@
   .sb-photos[data-enter="true"] .sb-photo {
     animation: sb-arrive 0.55s backwards;
   }
-  .sb-result span {
+  .sb-photo .result-track-fill {
     animation: sb-fill 0.85s ease-out;
   }
   @keyframes sb-arrive {
