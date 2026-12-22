@@ -242,6 +242,17 @@ async function room(
   }
 }
 /* oxlint-enable max-params */
+/** The Tadazz logo leaves the stage once the game starts. */
+async function noGameLogo(page: Page) {
+  await expect(
+    page
+      .getByTestId("tadazz-show")
+      .locator(
+        `img[src="${TADAZZ_PRODUCT_LOGO_URL}"]:not(.tz-intro-logo):visible`,
+      ),
+  ).toHaveCount(0)
+}
+
 async function noOverflow(page: Page, cinematic = false) {
   await expect(page.locator('[data-control-source="standalone"]')).toHaveCount(
     0,
@@ -264,16 +275,16 @@ async function noOverflow(page: Page, cinematic = false) {
   if (cinematic) {
     await expect(page.locator(".tzv4-stage")).toHaveCount(1)
     await expect(page.getByTestId("native-game-surface")).toHaveCount(0)
-    await expect(page.locator(".stage-brand-logo")).toHaveAttribute(
-      "src",
-      TADAZZ_PRODUCT_LOGO_URL,
-    )
   } else {
     await expect(page.locator(".tzv4-stage")).toHaveCount(0)
-    await expect(page.getByTestId("product-logo").first()).toHaveAttribute(
-      "src",
-      TADAZZ_PRODUCT_LOGO_URL,
-    )
+  }
+
+  const scene = await page
+    .getByTestId("tadazz-show")
+    .getAttribute("data-show-scene")
+
+  if (scene !== "lobby") {
+    await noGameLogo(page)
   }
 }
 for (const family of families) {
@@ -403,11 +414,9 @@ for (const family of families) {
         await expect(display.getByTestId("native-game-surface")).toBeVisible()
       } else {
         await expect(display.locator(".tzv4-stage")).toHaveCount(1)
-        await expect(display.locator(".stage-brand-logo")).toHaveAttribute(
-          "src",
-          TADAZZ_PRODUCT_LOGO_URL,
-        )
       }
+
+      await noGameLogo(display)
 
       await page.bringToFront()
       await endRecordedVote(page, game.hostWire, {
