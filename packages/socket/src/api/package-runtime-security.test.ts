@@ -742,3 +742,226 @@ describe("package content-label representation", () => {
     expect(store.details(author, draft.uploadId)).toEqual(draft)
   })
 })
+
+describe("private customer design isolation", () => {
+  const privateId = "yhs-atelier"
+  const pin = { id: privateId, version: "1.0.0" }
+
+  function installPrivateDesign() {
+    const fixture = createPackageFixture("theme")
+    const theme = Buffer.from(
+      fixture.files
+        .get("theme/theme.json")!
+        .toString()
+        .replaceAll(selectedId, privateId),
+    )
+    const files = new Map(fixture.files).set("theme/theme.json", theme)
+    const receipt = prepare(
+      packPackage(
+        {
+          ...fixture.manifest,
+          contents: fixture.manifest.contents.map((content) => ({
+            ...content,
+            id: privateId,
+          })),
+          files: fixture.manifest.files.map((file) =>
+            file.path === "theme/theme.json"
+              ? { ...file, bytes: theme.length, sha256: packageSha(theme) }
+              : file,
+          ),
+        },
+        files,
+      ),
+      {
+        [privateId]: {
+          js: "globalThis.privateDesign=true",
+          css: "",
+          assets: {},
+        },
+      },
+    )
+    packageStore().install(author, receipt.uploadId, receipt.revision, [
+      privateId,
+    ])
+    const image = fixture.manifest.files.find(
+      (file) => file.path === "shared/backdrop.png",
+    )!
+
+    return {
+      receipt,
+      mediaName: `pkg_${receipt.sourceDigest.slice(0, 24)}_${image.sha256}.png`,
+    }
+  }
+
+  function savePinnedGame(account: string) {
+    return withAccount(account, () => {
+      mkdirSync(getPath("quizz"), { recursive: true })
+      const { id } = saveQuizz(createQuizz([createQuestion()]))
+      const quiz = getQuizzById(id)
+      const extras = createDefaultQuizExtrasV2(
+        id,
+        quiz.questions.map(() => randomUUID()),
+        computeCanonicalBaseDigest(quiz),
+      )
+      extras.defaults.showTheme = {
+        ...pin,
+        legacyPolicy: "theme-defaults",
+        overrides: {},
+      }
+      writeSidecar(getPath, id, extras)
+
+      return quiz
+    })
+  }
+
+  it("never lists, previews, serves or launches it for an ordinary customer", async () => {
+    vi.stubEnv("TADAZZ_INLINE_GAME_PREVIEW_ENABLED", "true")
+    const { receipt, mediaName } = installPrivateDesign()
+    const { sourceDigest, uploadId } = receipt
+    const secrets = [privateId, sourceDigest, uploadId, mediaName]
+    const quiz = await savePinnedGame(stranger)
+    const body = async (path: string, options = {}) => {
+      const response = await request(path, {
+        bearer: strangerToken,
+        ...options,
+      })
+
+      return { status: response.status, text: await response.text() }
+    }
+
+    for (const path of [
+      "/api/themes/catalog",
+      "/api/packages",
+      "/api/extensions/catalogue",
+      "/api/extensions/catalogue/questions",
+      "/api/extensions/media/catalog",
+      "/api/media",
+      "/api/quizz",
+    ]) {
+      const { status, text } = await body(path)
+      expect([path, status]).toEqual([path, 200])
+      for (const secret of secrets) {
+        expect(text).not.toContain(secret)
+      }
+    }
+
+    for (const path of [
+      `/api/packages/runtime/${sourceDigest}/${privateId}`,
+      `/api/packages/uploads/${uploadId}`,
+      `/api/packages/uploads/${uploadId}/preview/${privateId}`,
+      `/api/extensions/preview/public/${privateId}`,
+      `/api/extensions/preview/public-media/${privateId}/${sourceDigest}/${mediaName}`,
+    ]) {
+      const { status, text } = await body(path)
+      expect([path, status]).toEqual([path, 404])
+      expect(text).not.toContain(mediaName)
+    }
+
+    expect(
+      (await body(`/api/packages/uploads/${uploadId}/export`, { body: {} }))
+        .status,
+    ).toBe(404)
+    expect(
+      (
+        await body(`/api/extensions/catalogue/${privateId}/install`, {
+          body: {},
+        })
+      ).status,
+    ).toBe(404)
+    // Naming the private design directly grants neither its definition nor art.
+    for (const [path, options] of [
+      [`/api/extensions/preview/quizzes/${quiz.id}`, {}],
+      [`/api/extensions/preview/quizzes/${quiz.id}/theme`, { body: pin }],
+      [
+        "/api/extensions/preview/assets",
+        { body: { urls: [`/media/${mediaName}`] } },
+      ],
+    ] as const) {
+      const { status, text } = await body(path, options)
+      expect([path, status >= 400 && status < 500]).toEqual([path, true])
+      expect(text).toBe('{"error":"Preview unavailable"}')
+    }
+    const workspace = await app.request("http://localhost/api/packages", {
+      headers: {
+        Host: "localhost",
+        Authorization: `Bearer ${strangerToken}`,
+        "X-Tadazz-Workspace": owner,
+      },
+    })
+    expect(workspace.status).toBe(404)
+
+    for (const cookie of [undefined, `tdz_media_auth=${strangerToken}`]) {
+      const media = await request(`/api/media/raw/${mediaName}`, { cookie })
+      expect(media.status).toBe(cookie ? 404 : 401)
+    }
+
+    // A forged saved pin cannot resolve another account's private design.
+    const game = await withAccount(stranger, () =>
+      launchNativeGame({ managerId: stranger, quiz }),
+    )
+    const session: unknown = Reflect.get(game, "extensionSession")
+
+    if (!(session instanceof ExtensionGameSession)) {
+      throw new Error("Expected the real room extension session")
+    }
+
+    expect(
+      session.getStateSnapshot("manager", []).extras.themeDefinitionJson,
+    ).toBeUndefined()
+    expect(game.canViewMedia(mediaName)).toBe(false)
+    expect(
+      (
+        await body(
+          `/api/packages/runtime/${sourceDigest}/${privateId}?roomId=${game.gameId}`,
+        )
+      ).status,
+    ).toBe(404)
+  })
+
+  it("keeps the owner's saved game working without offering the design as a new choice", async () => {
+    const { receipt, mediaName } = installPrivateDesign()
+    const response = await request("/api/themes/catalog", {
+      bearer: ownerToken,
+    })
+    const catalog = (await response.json()) as {
+      definitions: Array<{ id: string; version: string }>
+      available: Array<{ id: string }>
+    }
+    expect(catalog.definitions).toContainEqual(expect.objectContaining(pin))
+    expect(catalog.available.some(({ id }) => id === privateId)).toBe(false)
+
+    const quiz = await savePinnedGame(owner)
+    const game = await withAccount(owner, () =>
+      launchNativeGame({ managerId: owner, quiz }),
+    )
+    const session: unknown = Reflect.get(game, "extensionSession")
+
+    if (!(session instanceof ExtensionGameSession)) {
+      throw new Error("Expected the real room extension session")
+    }
+
+    expect(
+      JSON.parse(
+        String(
+          session.getStateSnapshot("manager", []).extras.themeDefinitionJson,
+        ),
+      ),
+    ).toMatchObject(pin)
+    expect(game.canViewMedia(mediaName)).toBe(true)
+    expect(
+      (
+        await request(
+          `/api/packages/runtime/${receipt.sourceDigest}/${privateId}`,
+          { bearer: ownerToken },
+        )
+      ).status,
+    ).toBe(200)
+    expect(
+      (
+        await request(`/api/media/raw/${mediaName}`, {
+          cookie: `tdz_media_auth=${ownerToken}`,
+        })
+      ).status,
+    ).toBe(200)
+  })
+})
