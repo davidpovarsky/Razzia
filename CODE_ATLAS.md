@@ -1,14 +1,14 @@
 # Tadazz · מערכת משחקים
 
 <!-- code-atlas-live-sync-20261221 -->
-## קטלוג חי לענף הנוכחי (`codex/tadazz-followup-mail-fixes-20261220-a29412`)
+## קטלוג חי לענף הנוכחי (`integration/tadazz-goldy-mail-20261222`)
 
-- **מאגר:** `davidpovarsky/Razzia` · **ענף:** `codex/tadazz-followup-mail-fixes-20261220-a29412` · **בסיס מסונכרן:** `ccbca99ef62d` · **תאריך סנכרון:** `2026-12-21`
-- **סה״כ נתיבים במעקב (אחרי ניקיון):** `6,642` · **תיקיות קוד:** `331`
+- **מאגר:** `davidpovarsky/Razzia` · **ענף:** `integration/tadazz-goldy-mail-20261222` · **בסיס מסונכרן:** `15b7384c46e7` · **תאריך סנכרון:** `2026-12-22`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `6,767` · **תיקיות קוד:** `336`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
-### עץ ברמה העליונה (codex/tadazz-followup-mail-fixes-20261220-a29412)
+### עץ ברמה העליונה (integration/tadazz-goldy-mail-20261222)
 
 ```text
   .agents/  (11)
@@ -30,15 +30,16 @@
   README.md
   TADAZZ_LICENSE.md
   TZILA_FIVE_OPTION_ACCEPTANCE.md
+  UPSTREAM_FORK.md
   assets/  (10)
   compose.yml
-  deploy/  (18)
+  deploy/  (19)
   docker/  (3)
-  docs/  (982)
-  extensions/  (3719)
+  docs/  (983)
+  extensions/  (3805)
   oxlint.config.ts
   package.json
-  packages/  (1658)
+  packages/  (1694)
   pnpm-lock.yaml
   pnpm-workspace.yaml
   scripts/  (139)
@@ -47,17 +48,17 @@
   vitest.config.ts
 ```
 
-### התפלגות נתיבים (codex/tadazz-followup-mail-fixes-20261220-a29412)
+### התפלגות נתיבים (integration/tadazz-goldy-mail-20261222)
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|
-| משאבים ונכסים | 2613 | `.agents/skills/tadazz-theme-creator/assets/theme-template/example.json` · `.dockerignore` |
-| מימוש | 1412 | `.agents/skills/tadazz-theme-creator/scripts/validate_theme.py` · `deploy/continuous/acceptance.test.mjs` |
+| משאבים ונכסים | 2699 | `.agents/skills/tadazz-theme-creator/assets/theme-template/example.json` · `.dockerignore` |
+| מימוש | 1438 | `.agents/skills/tadazz-theme-creator/scripts/validate_theme.py` · `deploy/continuous/acceptance.test.mjs` |
 | מסכים וממשק | 1040 | `docs/activity-intelligence/evidence/cloud-v5-journey-synthetic-owned-preview.png` · `docs/activity-intelligence/evidence/journey-verified-synthetic-owned-preview.png` |
-| בדיקות | 683 | `.agents/skills/tadazz-theme-creator/tests/test_validate_theme.py` · `docs/extensions/plans/editor-hebrew-20261118/native-he-scenes.fixture.test.ts` |
-| שירותים וליבה | 445 | `.agents/skills/tadazz-theme-creator/assets/theme-template/client-brief.example.json` · `docs/activity-intelligence/evidence/cloud-v5-timeline-synthetic-retained-client-timeline.png` |
-| תיעוד | 321 | `.agents/skills/tadazz-theme-creator/SKILL.md` · `.agents/skills/tadazz-theme-creator/references/installation.md` |
-| מודלים וחוזים | 87 | `.agents/skills/tadazz-theme-creator/assets/theme-template/theme-manifest.schema.json` · `docs/extensions/plans/editor-hebrew-20261118/media-picker-audio/types.log.raw.gz` |
+| בדיקות | 692 | `.agents/skills/tadazz-theme-creator/tests/test_validate_theme.py` · `docs/extensions/plans/editor-hebrew-20261118/native-he-scenes.fixture.test.ts` |
+| שירותים וליבה | 446 | `.agents/skills/tadazz-theme-creator/assets/theme-template/client-brief.example.json` · `docs/activity-intelligence/evidence/cloud-v5-timeline-synthetic-retained-client-timeline.png` |
+| תיעוד | 323 | `.agents/skills/tadazz-theme-creator/SKILL.md` · `.agents/skills/tadazz-theme-creator/references/installation.md` |
+| מודלים וחוזים | 88 | `.agents/skills/tadazz-theme-creator/assets/theme-template/theme-manifest.schema.json` · `docs/extensions/plans/editor-hebrew-20261118/media-picker-audio/types.log.raw.gz` |
 | בנייה וכלים | 41 | `.agents/skills/tadazz-theme-creator/agents/openai.yaml` · `.github/CONTRIBUTING.md` |
 <!-- /code-atlas-live-sync-20261221 -->
 

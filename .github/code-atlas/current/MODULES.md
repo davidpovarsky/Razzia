@@ -1,21 +1,21 @@
-# Razzia · מפת תיקיות מימוש חיה (codex/tadazz-followup-mail-fixes-20261220-a29412)
+# Razzia · מפת תיקיות מימוש חיה (integration/tadazz-goldy-mail-20261222)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/tadazz-followup-mail-fixes-20261220-a29412` · גרסה `ccbca99ef6` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `integration/tadazz-goldy-mail-20261222` · גרסה `15b7384c46` · סונכרן `2026-12-22`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
+| `extensions/src/core` | 105 | בדיקות · מודלים וחוזים · מימוש | `extensions/src/core/answer-entrances.test.ts` |
 | `extensions/qa` | 101 | בדיקות · מודלים וחוזים · מימוש | `extensions/qa/_sdk_cache.py` |
-| `extensions/src/core` | 98 | בדיקות · מודלים וחוזים · מימוש | `extensions/src/core/answer-entrances.test.ts` |
 | `extensions/src/core/show-library` | 98 | בדיקות · מודלים וחוזים · מימוש | `extensions/src/core/show-library/application-composition-pin-schema.ts` |
 | `packages/socket/src/services` | 93 | בדיקות · מודלים וחוזים · מסכים וממשק | `packages/socket/src/services/account-auth.test.ts` |
 | `packages/web/src/features/quizz/components/studio` | 85 | בדיקות · מסכים וממשק | `packages/web/src/features/quizz/components/studio/EditorCanvasFrame.tsx` |
 | `scripts/qa` | 79 | מימוש · מסכים וממשק · שירותים וליבה | `scripts/qa/activity_store_lab.ts` |
-| `extensions/src/presentation` | 66 | בדיקות · מימוש · מסכים וממשק | `extensions/src/presentation/answer-entrance-motion.test.ts` |
+| `extensions/src/presentation` | 68 | בדיקות · מימוש · מסכים וממשק | `extensions/src/presentation/answer-entrance-motion.test.ts` |
 | `packages/e2e` | 56 | מימוש · מסכים וממשק · שירותים וליבה | `packages/e2e/capture_native_scenes.mjs` |
 | `packages/e2e/tests` | 56 | בדיקות | `packages/e2e/tests/answers-only-and-explanations.acceptance.ts` |
 | `extensions/src/presentation/show-library-preview` | 50 | בדיקות · מסכים וממשק | `extensions/src/presentation/show-library-preview/NativePreviewStage.tsx` |
 | `extensions/src/server/storage` | 46 | בדיקות · מודלים וחוזים · מימוש | `extensions/src/server/storage/create-recovery.test.ts` |
-| `extensions/src/core/show-themes` | 44 | בדיקות · מודלים וחוזים · מימוש | `extensions/src/core/show-themes/approved-theme-versions.ts` |
+| `extensions/src/core/show-themes` | 45 | בדיקות · מודלים וחוזים · מימוש | `extensions/src/core/show-themes/approved-theme-versions.ts` |
 | `extensions/src/server/billing` | 43 | בדיקות · מודלים וחוזים · מימוש | `extensions/src/server/billing/activity-ledger.test.ts` |
 | `packages/web/src/features/game/components/tadazz-show` | 43 | בדיקות · מסכים וממשק | `packages/web/src/features/game/components/tadazz-show/AtelierAdvance.tsx` |
 | `extensions/src/site/web/marketing` | 39 | בדיקות · מימוש · מסכים וממשק | `extensions/src/site/web/marketing/Catalogue.tsx` |
@@ -49,6 +49,7 @@
 | `packages/e2e/utils` | 19 | מודלים וחוזים · מימוש · שירותים וליבה | `packages/e2e/utils/constants.ts` |
 | `extensions/src/mcp-app/tests/first-party` | 18 | בדיקות | `extensions/src/mcp-app/tests/first-party/abort.nodecheck.ts` |
 | `extensions/src/mcp-app/first-party` | 17 | מודלים וחוזים · מימוש · שירותים וליבה | `extensions/src/mcp-app/first-party/bindings.ts` |
+| `extensions/src/presentation/celebrations` | 16 | בדיקות · מימוש | `extensions/src/presentation/celebrations/AroundTheWorldMotion.tsx` |
 | `extensions/src/server/api` | 16 | בדיקות · מסכים וממשק · שירותים וליבה | `extensions/src/server/api/account-preview-builtins.ts` |
 | `packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary` | 16 | מסכים וממשק | `packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaCard.tsx` |
 | `extensions/src/mcp-app/native-host` | 15 | בדיקות · מימוש · מסכים וממשק | `extensions/src/mcp-app/native-host/builtin-asset-policy.ts` |
@@ -63,14 +64,15 @@
 | `extensions/src/site/web/shared` | 13 | מימוש · שירותים וליבה | `extensions/src/site/web/shared/Dialog.tsx` |
 | `extensions/src/telephony` | 13 | בדיקות · מודלים וחוזים · מימוש | `extensions/src/telephony/KeypadSimulator.tsx` |
 | `packages/web/src/features/manager/billing` | 13 | בדיקות · שירותים וליבה | `packages/web/src/features/manager/billing/LicenceUpgradeControl.tsx` |
+| `deploy/continuous` | 12 | מימוש | `deploy/continuous/acceptance.test.mjs` |
 | `extensions/qa/catalog-admission-20261204` | 12 | מימוש | `extensions/qa/catalog-admission-20261204/browser-check.mjs` |
 | `extensions/qa/public-gallery` | 12 | מודלים וחוזים · מימוש · מסכים וממשק | `extensions/qa/public-gallery/account-verify.mjs` |
 | `extensions/src/editor` | 12 | בדיקות · מימוש · שירותים וליבה | `extensions/src/editor/client.ts` |
 | `extensions/src/mcp-app/client` | 12 | בדיקות · מסכים וממשק · שירותים וליבה | `extensions/src/mcp-app/client/full-show-audio.ts` |
 | `extensions/src/mcp-app/contracts` | 12 | מודלים וחוזים · מסכים וממשק | `extensions/src/mcp-app/contracts/canonical.ts` |
 | `extensions/src/server/show-themes` | 12 | בדיקות · מימוש · מסכים וממשק | `extensions/src/server/show-themes/application-composition-admission.ts` |
+| `extensions/src/site/web/activity` | 12 | בדיקות · מימוש · שירותים וליבה | `extensions/src/site/web/activity/ActivityIntelligence.tsx` |
 | `packages/common/src/validators` | 12 | בדיקות · מימוש · שירותים וליבה | `packages/common/src/validators/activity.test.ts` |
-| `deploy/continuous` | 11 | מימוש | `deploy/continuous/acceptance.test.mjs` |
 | `extensions/qa/catalog-inventory-20261204` | 11 | מימוש · מסכים וממשק | `extensions/qa/catalog-inventory-20261204/build-inventory.mjs` |
 | `extensions/qa/mcp-widget` | 11 | מודלים וחוזים · מימוש · שירותים וליבה | `extensions/qa/mcp-widget/bridge.nodecheck.ts` |
 | `extensions/qa/preview-label-geometry-20261204` | 11 | מסכים וממשק | `extensions/qa/preview-label-geometry-20261204/badge-above-number-probe.mjs` |
@@ -78,9 +80,7 @@
 | `extensions/src/core/packages` | 10 | בדיקות · מימוש | `extensions/src/core/packages/capture-protocol.test.ts` |
 | `extensions/src/editor/components` | 10 | מסכים וממשק | `extensions/src/editor/components/AudioCuesSection.tsx` |
 | `extensions/src/platform-ui/catalog` | 10 | מסכים וממשק | `extensions/src/platform-ui/catalog/catalog.tsx` |
-| `extensions/src/presentation/celebrations` | 10 | בדיקות · מימוש | `extensions/src/presentation/celebrations/Big12ChoiceMark.tsx` |
 | `extensions/src/presentation/original-themes` | 10 | בדיקות · מודלים וחוזים · מימוש | `extensions/src/presentation/original-themes/ApprovedThemeScene.tsx` |
-| `extensions/src/site/web/activity` | 10 | בדיקות · מימוש · שירותים וליבה | `extensions/src/site/web/activity/ActivityIntelligence.tsx` |
 | `packages/web/src/features/manager/components/configurations` | 10 | מסכים וממשק | `packages/web/src/features/manager/components/configurations/ConfigManageQuizz.tsx` |
 | `packages/web/src/features/quizz/components/QuestionEditor` | 10 | מסכים וממשק | `packages/web/src/features/quizz/components/QuestionEditor/AnswerVisualControls.tsx` |
 | `packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig` | 10 | מסכים וממשק | `packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/BaseConfig.tsx` |
@@ -99,6 +99,7 @@
 | `extensions/src/server/billing/paddle` | 8 | בדיקות · מימוש · שירותים וליבה | `extensions/src/server/billing/paddle/client.ts` |
 | `extensions/theme-packages/office-plot-twist-original/1.0.0/theme/src` | 8 | מימוש | `extensions/theme-packages/office-plot-twist-original/1.0.0/theme/src/AtelierStory.tsx` |
 | `extensions/theme-packages/office-plot-twist-original/1.0.1/theme/src` | 8 | מימוש | `extensions/theme-packages/office-plot-twist-original/1.0.1/theme/src/AtelierStory.tsx` |
+| `extensions/theme-packages/office-plot-twist-original/1.0.2/theme/src` | 8 | מימוש | `extensions/theme-packages/office-plot-twist-original/1.0.2/theme/src/AtelierStory.tsx` |
 | `packages/socket/src/services/scoring` | 8 | בדיקות · שירותים וליבה | `packages/socket/src/services/scoring/estimation.ts` |
 | `packages/socket/src/utils` | 8 | בדיקות · מימוש | `packages/socket/src/utils/file.ts` |
 | `packages/web/src` | 8 | בדיקות · מימוש | `packages/web/src/branding.ts` |
@@ -166,6 +167,7 @@
 | `extensions/theme-packages/staff-party-original/1.0.0/theme/src` | 4 | מודלים וחוזים · מימוש | `extensions/theme-packages/staff-party-original/1.0.0/theme/src/entry.tsx` |
 | `extensions/theme-packages/staff-party-original/1.1.0/theme/src` | 4 | מודלים וחוזים · מימוש | `extensions/theme-packages/staff-party-original/1.1.0/theme/src/entry.tsx` |
 | `extensions/theme-packages/staff-party-original/1.2.0/theme/src` | 4 | מודלים וחוזים · מימוש | `extensions/theme-packages/staff-party-original/1.2.0/theme/src/entry.tsx` |
+| `extensions/theme-packages/staff-party-original/1.2.1/theme/src` | 4 | מודלים וחוזים · מימוש | `extensions/theme-packages/staff-party-original/1.2.1/theme/src/entry.tsx` |
 | `packages/web/src/features/manager` | 4 | בדיקות · שירותים וליבה | `packages/web/src/features/manager/account-route-guard.test.ts` |
 | `packages/web/src/features/quizz/components` | 4 | מסכים וממשק | `packages/web/src/features/quizz/components/ConflictDialog.tsx` |
 | `docs/extensions/plans/editor-hebrew-20261118/media-picker-audio` | 3 | מימוש | `docs/extensions/plans/editor-hebrew-20261118/media-picker-audio/browser-configs.mjs` |
@@ -227,6 +229,7 @@
 | `extensions/qa/answer-entrances-20261208` | 2 | מימוש | `extensions/qa/answer-entrances-20261208/browser-check.mjs` |
 | `extensions/qa/background-fill-20261204` | 2 | מימוש | `extensions/qa/background-fill-20261204/browser-check.mjs` |
 | `extensions/qa/background-treatment-20261204` | 2 | מימוש | `extensions/qa/background-treatment-20261204/browser-check.mjs` |
+| `extensions/qa/birthday-spotlight-film` | 2 | מימוש | `extensions/qa/birthday-spotlight-film/build.mjs` |
 | `extensions/qa/editor-help-import` | 2 | מימוש | `extensions/qa/editor-help-import/browser.mjs` |
 | `extensions/qa/external-parity-sdk-20261208` | 2 | מימוש | `extensions/qa/external-parity-sdk-20261208/browser-check.mjs` |
 | `extensions/qa/family-result-clearance-20261204` | 2 | מימוש | `extensions/qa/family-result-clearance-20261204/family-gap-check.mjs` |
@@ -237,6 +240,7 @@
 | `extensions/qa/multi-theme-rounds` | 2 | מימוש | `extensions/qa/multi-theme-rounds/browser-check.mjs` |
 | `extensions/qa/native-verdict-layout-20261204` | 2 | מימוש | `extensions/qa/native-verdict-layout-20261204/browser-check.mjs` |
 | `extensions/qa/package-fill-20261204` | 2 | מימוש | `extensions/qa/package-fill-20261204/browser-check.mjs` |
+| `extensions/qa/platform-rules` | 2 | מימוש | `extensions/qa/platform-rules/browser-check.mjs` |
 | `extensions/qa/poster-capture` | 2 | מימוש | `extensions/qa/poster-capture/browser-check.mjs` |
 | `extensions/qa/presentation-reveal-20261204` | 2 | מימוש | `extensions/qa/presentation-reveal-20261204/browser-check.mjs` |
 | `extensions/qa/preview-estimation-parity-20261203` | 2 | מסכים וממשק | `extensions/qa/preview-estimation-parity-20261203/browser-check.mjs` |
@@ -303,6 +307,7 @@
 | `extensions/qa/fixture-type-context/frozen-6aea/source/packages/common/src/types/game` | 1 | מודלים וחוזים | `extensions/qa/fixture-type-context/frozen-6aea/source/packages/common/src/types/game/index.ts` |
 | `extensions/qa/fixture-type-context/frozen-6aea/source/packages/common/src/validators` | 1 | מימוש | `extensions/qa/fixture-type-context/frozen-6aea/source/packages/common/src/validators/quizz.ts` |
 | `extensions/qa/inheritance-i18n-20261204` | 1 | מימוש | `extensions/qa/inheritance-i18n-20261204/browser-check.mjs` |
+| `extensions/qa/theme-package-fit` | 1 | מימוש | `extensions/qa/theme-package-fit/browser-check.mjs` |
 | `extensions/qa/wave7-integrated-20261204/preview-geometry` | 1 | מסכים וממשק | `extensions/qa/wave7-integrated-20261204/preview-geometry/native-wave7-critical.mjs` |
 | `extensions/site-assets/gallery` | 1 | מימוש | `extensions/site-assets/gallery/generate-art.mjs` |
 | `extensions/src/mcp-app/tests` | 1 | בדיקות | `extensions/src/mcp-app/tests/method-snapshot.ts` |

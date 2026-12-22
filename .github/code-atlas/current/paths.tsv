@@ -46,14 +46,15 @@ path	size	category
 .vscode/settings.json	547	משאבים ונכסים
 AGENTS.md	6618	תיעוד
 CLAUDE.md	3297	תיעוד
-CODE_ATLAS.md	13922	תיעוד
+CODE_ATLAS.md	17018	תיעוד
 Dockerfile	1770	משאבים ונכסים
-EVIDENCE_ARCHIVE.md	1624	תיעוד
+EVIDENCE_ARCHIVE.md	1885	תיעוד
 GEMINI.md	6241	תיעוד
 LICENSE	1062	משאבים ונכסים
 README.md	5106	תיעוד
 TADAZZ_LICENSE.md	3806	תיעוד
 TZILA_FIVE_OPTION_ACCEPTANCE.md	20309	תיעוד
+UPSTREAM_FORK.md	1533	תיעוד
 assets/tadazz-release-media-20261106/manifest.json	5801	משאבים ונכסים
 assets/tadazz-release-media-20261106/tadazz-boss-battle-20261106.mp3	3046160	משאבים ונכסים
 assets/tadazz-release-media-20261106/tadazz-determination-20261106.mp3	5231002	משאבים ונכסים
@@ -73,7 +74,7 @@ deploy/continuous/Caddyfile.example	293	משאבים ונכסים
 deploy/continuous/OPERATIONS.md	10701	תיעוד
 deploy/continuous/acceptance.test.mjs	23401	מימוש
 deploy/continuous/bootstrap.nft.example	456	משאבים ונכסים
-deploy/continuous/candidate.py	14909	מימוש
+deploy/continuous/candidate.py	15857	מימוש
 deploy/continuous/edge-admission.py	10175	מימוש
 deploy/continuous/gateway.mjs	16543	מימוש
 deploy/continuous/immutable-assets.mjs	3681	מימוש
@@ -81,11 +82,13 @@ deploy/continuous/release.py	13467	מימוש
 deploy/continuous/staging-browser.sh	10384	מימוש
 deploy/continuous/test_edge_admission.py	3611	מימוש
 deploy/continuous/test_readiness.py	1193	מימוש
+deploy/continuous/test_uk_phone.py	636	מימוש
 deploy/continuous/verify-edge-adoption.py	29618	מימוש
 deploy/continuous/verify-nginx-buffers.py	5774	מימוש
 docker/nginx-buffer-permissions.sh	815	מימוש
 docker/nginx.conf	757	משאבים ונכסים
 docker/supervisord.conf	550	משאבים ונכסים
+docs/FORK_DECISIONS.md	7746	תיעוד
 docs/README.md	885	תיעוד
 docs/activity-intelligence/archive-receipt-corrective.json	1370	משאבים ונכסים
 docs/activity-intelligence/evidence/account-wal-lock-reproduction.json	1768	משאבים ונכסים
@@ -1367,6 +1370,9 @@ extensions/qa/birthday-rows-rtl-recovery-20261211/product-hashes.json	260	משא
 extensions/qa/birthday-rows-rtl-recovery-20261211/review-and-manifest.json	19435	מסכים וממשק
 extensions/qa/birthday-rows-rtl-recovery-20261211/run-public.py	6045	מימוש
 extensions/qa/birthday-rows-rtl-recovery-20261211/tailwind-inputs.json	5388	משאבים ונכסים
+extensions/qa/birthday-spotlight-film/build.mjs	5172	מימוש
+extensions/qa/birthday-spotlight-film/in-the-spotlight.png	2140936	משאבים ונכסים
+extensions/qa/birthday-spotlight-film/scene.mjs	41637	מימוש
 extensions/qa/build-application-preview.mjs	12087	מסכים וממשק
 extensions/qa/catalog-admission-20261204/.gitignore	133	משאבים ונכסים
 extensions/qa/catalog-admission-20261204/README.md	2932	תיעוד
@@ -1842,7 +1848,7 @@ extensions/qa/native-leaderboard-height-20261211/number-quest-en-desktop-leaderb
 extensions/qa/native-leaderboard-height-20261211/number-quest-he-phone-leaderboard.png	110262	משאבים ונכסים
 extensions/qa/native-leaderboard-height-20261211/time-travellers-en-desktop-leaderboard.png	419202	משאבים ונכסים
 extensions/qa/native-leaderboard-height-20261211/time-travellers-he-phone-leaderboard.png	137863	משאבים ונכסים
-extensions/qa/native-preview-inline-css.mjs	2047	מסכים וממשק
+extensions/qa/native-preview-inline-css.mjs	2118	מסכים וממשק
 extensions/qa/native-preview-inline-css.test.mjs	3461	מסכים וממשק
 extensions/qa/native-recovery-20261211/ENGINEERING_HANDOFF.json	8219	שירותים וליבה
 extensions/qa/native-recovery-20261211/README.md	3585	תיעוד
@@ -2234,6 +2240,8 @@ extensions/qa/phase3-recovery/save-normalization.fixture.mjs	255	מימוש
 extensions/qa/phase3-recovery/save-normalization.node.mjs	5440	מימוש
 extensions/qa/phase3-recovery/tsconfig.json	539	משאבים ונכסים
 extensions/qa/phase3-recovery/workspace-typescript.mjs	1947	מודלים וחוזים
+extensions/qa/platform-rules/browser-check.mjs	7327	מימוש
+extensions/qa/platform-rules/fixture.tsx	5934	מימוש
 extensions/qa/player-vote-scope-20261204/README.md	5027	תיעוד
 extensions/qa/player-vote-scope-20261204/after-razzia-original.json	14411	משאבים ונכסים
 extensions/qa/player-vote-scope-20261204/after-tadazz-classic.json	14409	משאבים ונכסים
@@ -2950,6 +2958,7 @@ extensions/qa/theme-builder/toolchain.mjs	1951	מימוש
 extensions/qa/theme-builder/verify-native-save-format.mjs	2943	מימוש
 extensions/qa/theme-builder/verify-native-v1-reuse.mjs	3055	מימוש
 extensions/qa/theme-builder/verify-native-v2-type-bridge.mjs	3380	שירותים וליבה
+extensions/qa/theme-package-fit/browser-check.mjs	9824	מימוש
 extensions/qa/theme-remote.ts	9692	מימוש
 extensions/qa/theme-selection-recovery-20261204/README.md	2019	תיעוד
 extensions/qa/theme-selection-recovery-20261204/browser-check.mjs	6088	מימוש
@@ -3148,11 +3157,13 @@ extensions/src/core/billing/contracts.ts	4842	מודלים וחוזים
 extensions/src/core/billing/event-licence.ts	357	מימוש
 extensions/src/core/billing/index.ts	61	מימוש
 extensions/src/core/billing/locales.test.ts	1340	בדיקות
-extensions/src/core/birthday-scene.ts	1983	מימוש
+extensions/src/core/birthday-scene.ts	1998	מימוש
 extensions/src/core/bundle.ts	1022	מימוש
 extensions/src/core/card-appearance.test.ts	25165	בדיקות
 extensions/src/core/card-appearance.ts	22168	מימוש
 extensions/src/core/card-media-references.ts	25471	מימוש
+extensions/src/core/celebration-placeholders.ts	1884	מימוש
+extensions/src/core/celebration-round.ts	787	מימוש
 extensions/src/core/cinematic-overlays.test.ts	5990	בדיקות
 extensions/src/core/cinematic-overlays.ts	10293	מימוש
 extensions/src/core/commands.ts	9731	מימוש
@@ -3166,7 +3177,7 @@ extensions/src/core/game-poster.ts	1611	מימוש
 extensions/src/core/imports.test.ts	2050	בדיקות
 extensions/src/core/index.ts	1944	מימוש
 extensions/src/core/interlude-song.test.ts	5740	בדיקות
-extensions/src/core/lobby-pin-policy.test.ts	5513	בדיקות
+extensions/src/core/lobby-pin-policy.test.ts	6369	בדיקות
 extensions/src/core/lottie.test.ts	10394	בדיקות
 extensions/src/core/lottie.ts	43171	מימוש
 extensions/src/core/media-audio-preview.test.ts	7785	בדיקות
@@ -3177,6 +3188,8 @@ extensions/src/core/media-library-catalog.ts	3158	מימוש
 extensions/src/core/media-library-metadata.test.ts	6603	בדיקות
 extensions/src/core/media-selection.ts	1021	מימוש
 extensions/src/core/media.ts	12873	מימוש
+extensions/src/core/optional-media-scene.test.ts	1389	בדיקות
+extensions/src/core/optional-media-scene.ts	719	מימוש
 extensions/src/core/owned-media-reference.ts	729	מימוש
 extensions/src/core/packages/capture-protocol.test.ts	4298	בדיקות
 extensions/src/core/packages/capture-protocol.ts	3444	מימוש
@@ -3196,7 +3209,7 @@ extensions/src/core/platform-audio-base.ts	1766	מימוש
 extensions/src/core/platform-audio-defaults.test.ts	8324	בדיקות
 extensions/src/core/platform-audio-defaults.ts	4870	מימוש
 extensions/src/core/platform-opening.ts	5622	מימוש
-extensions/src/core/product-branding.ts	258	מימוש
+extensions/src/core/product-branding.ts	838	מימוש
 extensions/src/core/question-play-mode.ts	467	מימוש
 extensions/src/core/questions.ts	5124	מימוש
 extensions/src/core/quiz-extras.ts	9374	מימוש
@@ -3205,9 +3218,10 @@ extensions/src/core/reveal.ts	1572	מימוש
 extensions/src/core/revisions.ts	2383	מימוש
 extensions/src/core/roster-import.ts	36492	מימוש
 extensions/src/core/roster.test.ts	7801	בדיקות
-extensions/src/core/show-authoring-convert.ts	44277	מימוש
+extensions/src/core/scene-enabled.ts	734	מימוש
+extensions/src/core/show-authoring-convert.ts	44505	מימוש
 extensions/src/core/show-authoring-estimation.test.ts	7236	בדיקות
-extensions/src/core/show-authoring-schema.ts	30120	מודלים וחוזים
+extensions/src/core/show-authoring-schema.ts	30271	מודלים וחוזים
 extensions/src/core/show-authoring.test.ts	46322	בדיקות
 extensions/src/core/show-import-preflight.test.ts	7694	בדיקות
 extensions/src/core/show-import-preflight.ts	17979	מימוש
@@ -3231,7 +3245,7 @@ extensions/src/core/show-library/assets.ts	2956	מימוש
 extensions/src/core/show-library/binding-policy.ts	1949	מימוש
 extensions/src/core/show-library/catalog-preview-admission.test.ts	10087	בדיקות
 extensions/src/core/show-library/celebration-game-content.json	19314	משאבים ונכסים
-extensions/src/core/show-library/celebration-games.ts	6849	מימוש
+extensions/src/core/show-library/celebration-games.ts	6942	מימוש
 extensions/src/core/show-library/celebration-media.ts	2187	מימוש
 extensions/src/core/show-library/compiled-index-authority.ts	4412	מימוש
 extensions/src/core/show-library/compiled-index-schema.ts	23409	מודלים וחוזים
@@ -3251,10 +3265,10 @@ extensions/src/core/show-library/composition-validation.test.ts	8863	בדיקו�
 extensions/src/core/show-library/composition-validation.ts	4465	מימוש
 extensions/src/core/show-library/consumer-contract.test.ts	8301	בדיקות
 extensions/src/core/show-library/digest.ts	3903	מימוש
-extensions/src/core/show-library/family-mixup.test.ts	16238	בדיקות
+extensions/src/core/show-library/family-mixup.test.ts	16309	בדיקות
 extensions/src/core/show-library/family-mixup.ts	23399	מימוש
 extensions/src/core/show-library/full-show-preview-timeline.test.ts	2944	בדיקות
-extensions/src/core/show-library/full-show-preview-timeline.ts	3106	מסכים וממשק
+extensions/src/core/show-library/full-show-preview-timeline.ts	2866	מסכים וממשק
 extensions/src/core/show-library/identity-rule.ts	882	מודלים וחוזים
 extensions/src/core/show-library/identity-rule2-vectors.json	11193	מודלים וחוזים
 extensions/src/core/show-library/identity.test.ts	10442	בדיקות
@@ -3293,8 +3307,8 @@ extensions/src/core/show-library/projection-schema.ts	7202	מודלים וחוז
 extensions/src/core/show-library/projection.test.ts	9926	בדיקות
 extensions/src/core/show-library/projection.ts	7565	מימוש
 extensions/src/core/show-library/public-demo-authoring.ts	1488	מימוש
-extensions/src/core/show-library/public-demo-catalogue.test.ts	20217	בדיקות
-extensions/src/core/show-library/public-demo-catalogue.ts	33737	מימוש
+extensions/src/core/show-library/public-demo-catalogue.test.ts	20670	בדיקות
+extensions/src/core/show-library/public-demo-catalogue.ts	36111	מימוש
 extensions/src/core/show-library/public-designs.test.ts	646	בדיקות
 extensions/src/core/show-library/public-designs.ts	824	מימוש
 extensions/src/core/show-library/public-package-publication.test.ts	2024	בדיקות
@@ -3318,10 +3332,12 @@ extensions/src/core/show-library/story.json	17919	משאבים ונכסים
 extensions/src/core/show-library/tsconfig.focused.json	108	משאבים ונכסים
 extensions/src/core/show-themes/approved-theme-assets.json	4187	משאבים ונכסים
 extensions/src/core/show-themes/approved-theme-versions.ts	1318	מימוש
-extensions/src/core/show-themes/approved-themes.test.ts	8171	בדיקות
+extensions/src/core/show-themes/approved-themes.test.ts	8281	בדיקות
 extensions/src/core/show-themes/approved-themes.ts	2577	מימוש
+extensions/src/core/show-themes/around-the-world-assets.json	13648	משאבים ונכסים
+extensions/src/core/show-themes/around-the-world.ts	3922	מימוש
 extensions/src/core/show-themes/audio.ts	11223	מימוש
-extensions/src/core/show-themes/bundled-gallery-themes.ts	32695	מימוש
+extensions/src/core/show-themes/bundled-gallery-themes.ts	32885	מימוש
 extensions/src/core/show-themes/celebration-cover-art.json	6098	משאבים ונכסים
 extensions/src/core/show-themes/celebration-cover-art.test.ts	3900	בדיקות
 extensions/src/core/show-themes/celebration-cover-art.ts	458	מימוש
@@ -3389,15 +3405,17 @@ extensions/src/core/sound-pack-roundtrip.test.ts	14515	בדיקות
 extensions/src/core/sound-packs.test.ts	16631	בדיקות
 extensions/src/core/sound-packs.ts	7450	מימוש
 extensions/src/core/soundtrack-media-references.test.ts	1160	בדיקות
-extensions/src/core/staff-scene-motion.test.ts	1811	בדיקות
-extensions/src/core/staff-scene-motion.ts	1163	מימוש
+extensions/src/core/staff-placeholders.test.ts	4102	בדיקות
+extensions/src/core/staff-placeholders.ts	3424	מימוש
+extensions/src/core/staff-scene-motion.test.ts	2094	בדיקות
+extensions/src/core/staff-scene-motion.ts	1317	מימוש
 extensions/src/core/stage-animation-presets.ts	224	מימוש
 extensions/src/core/stage-look.test.ts	3091	בדיקות
 extensions/src/core/stage-look.ts	1202	מימוש
 extensions/src/core/state.ts	1348	מימוש
 extensions/src/core/studio-migrate.ts	5635	מימוש
 extensions/src/core/studio-timeline-schema.test.ts	5003	בדיקות
-extensions/src/core/studio-timeline-schema.ts	31331	מודלים וחוזים
+extensions/src/core/studio-timeline-schema.ts	32001	מודלים וחוזים
 extensions/src/core/studio-timeline.test.ts	8255	בדיקות
 extensions/src/core/support-chat.test.ts	3406	בדיקות
 extensions/src/core/support-chat.ts	3796	מימוש
@@ -3441,27 +3459,27 @@ extensions/src/gameplay/leaderboard.ts	2796	מימוש
 extensions/src/gameplay/round-navigation.ts	1937	מימוש
 extensions/src/gameplay/teams.ts	3390	מימוש
 extensions/src/gameplay/timeline-runner.test.ts	3094	בדיקות
-extensions/src/gameplay/timeline-runner.ts	8197	מימוש
+extensions/src/gameplay/timeline-runner.ts	7911	מימוש
 extensions/src/index.ts	29	מימוש
 extensions/src/locales/billing.json	46493	משאבים ונכסים
-extensions/src/locales/de/extensions.json	72638	משאבים ונכסים
-extensions/src/locales/en/extensions.json	68918	משאבים ונכסים
-extensions/src/locales/es/extensions.json	73393	משאבים ונכסים
-extensions/src/locales/fr/extensions.json	74773	משאבים ונכסים
-extensions/src/locales/he/extensions.json	87170	משאבים ונכסים
+extensions/src/locales/de/extensions.json	72792	משאבים ונכסים
+extensions/src/locales/en/extensions.json	69070	משאבים ונכסים
+extensions/src/locales/es/extensions.json	73551	משאבים ונכסים
+extensions/src/locales/fr/extensions.json	74937	משאבים ונכסים
+extensions/src/locales/he/extensions.json	87345	משאבים ונכסים
 extensions/src/locales/hebrew.test.ts	1460	בדיקות
 extensions/src/locales/host-additions.json	5105	משאבים ונכסים
 extensions/src/locales/host-additions.test.ts	1547	בדיקות
 extensions/src/locales/host-additions.ts	983	מימוש
 extensions/src/locales/index.ts	3130	מימוש
-extensions/src/locales/it/extensions.json	72074	משאבים ונכסים
-extensions/src/locales/ja/extensions.json	81189	משאבים ונכסים
+extensions/src/locales/it/extensions.json	72234	משאבים ונכסים
+extensions/src/locales/ja/extensions.json	81358	משאבים ונכסים
 extensions/src/locales/locales.test.ts	4199	בדיקות
 extensions/src/locales/packages.json	15794	משאבים ונכסים
 extensions/src/locales/perfect-pair-instructions.json	3052	משאבים ונכסים
 extensions/src/locales/site-resources.ts	1156	מימוש
-extensions/src/locales/tr/extensions.json	71719	משאבים ונכסים
-extensions/src/locales/vi/extensions.json	80611	משאבים ונכסים
+extensions/src/locales/tr/extensions.json	71862	משאבים ונכסים
+extensions/src/locales/vi/extensions.json	80803	משאבים ונכסים
 extensions/src/mcp-app/STUDIO_V5.md	17433	תיעוד
 extensions/src/mcp-app/client/full-show-audio.ts	761	שירותים וליבה
 extensions/src/mcp-app/client/full-show-frame.ts	2421	שירותים וליבה
@@ -3546,8 +3564,8 @@ extensions/src/mcp-app/server/full-show-assets.ts	13373	מימוש
 extensions/src/mcp-app/server/full-show-audio.ts	6000	מימוש
 extensions/src/mcp-app/server/full-show-frame.ts	13898	מימוש
 extensions/src/mcp-app/server/full-show-runtime.test.ts	14996	בדיקות
-extensions/src/mcp-app/server/full-show-runtime.ts	13960	שירותים וליבה
-extensions/src/mcp-app/server/full-show-selection.ts	8415	מימוש
+extensions/src/mcp-app/server/full-show-runtime.ts	13989	שירותים וליבה
+extensions/src/mcp-app/server/full-show-selection.ts	8489	מימוש
 extensions/src/mcp-app/server/http.ts	21299	מימוש
 extensions/src/mcp-app/server/package-authoring.ts	707	מימוש
 extensions/src/mcp-app/server/package-preview-delivery.test.ts	5884	בדיקות
@@ -3658,7 +3676,7 @@ extensions/src/mcp-app/widget/stage.tsx	2089	מימוש
 extensions/src/mcp-app/widget/tsconfig.json	388	משאבים ונכסים
 extensions/src/mcp-app/widget/virtual.d.ts	240	מימוש
 extensions/src/mcp-app/widget/vite.config.ts	5742	מימוש
-extensions/src/mcp-app/widget/widget.css	8518	משאבים ונכסים
+extensions/src/mcp-app/widget/widget.css	9816	משאבים ונכסים
 extensions/src/media/answer-button-presentation.test.ts	1441	בדיקות
 extensions/src/media/answer-button-presentation.tsx	5979	מימוש
 extensions/src/media/answer-button.tsx	182	מימוש
@@ -3709,23 +3727,31 @@ extensions/src/presentation/background-music-fade.test.ts	2153	בדיקות
 extensions/src/presentation/background-music-fade.ts	1298	מימוש
 extensions/src/presentation/background/BackgroundTreatmentLayers.tsx	8080	מימוש
 extensions/src/presentation/background/background-treatment.css	286	משאבים ונכסים
+extensions/src/presentation/celebrations/AroundTheWorldMotion.tsx	4368	מימוש
 extensions/src/presentation/celebrations/Big12ChoiceMark.tsx	675	מימוש
-extensions/src/presentation/celebrations/Big12Motion.tsx	2956	מימוש
+extensions/src/presentation/celebrations/Big12Motion.tsx	3236	מימוש
 extensions/src/presentation/celebrations/Big12StarListArt.tsx	1547	מימוש
-extensions/src/presentation/celebrations/BirthdayMotion.tsx	4937	מימוש
+extensions/src/presentation/celebrations/BirthdayMotion.tsx	5305	מימוש
 extensions/src/presentation/celebrations/StageMotionLayer.tsx	7121	מימוש
-extensions/src/presentation/celebrations/ThroughTheYearsMotion.tsx	3494	מימוש
-extensions/src/presentation/celebrations/big12-cinematic.css	3656	משאבים ונכסים
-extensions/src/presentation/celebrations/big12-redesign.css	21928	משאבים ונכסים
-extensions/src/presentation/celebrations/big12-scene.css	7427	משאבים ונכסים
-extensions/src/presentation/celebrations/big12-star-list.css	12325	משאבים ונכסים
+extensions/src/presentation/celebrations/ThroughTheYearsMotion.tsx	4039	מימוש
+extensions/src/presentation/celebrations/around-the-world-fonts.css	1467	משאבים ונכסים
+extensions/src/presentation/celebrations/around-the-world.css	46289	משאבים ונכסים
+extensions/src/presentation/celebrations/around-the-world.test.ts	8880	בדיקות
+extensions/src/presentation/celebrations/big12-cinematic.css	5181	משאבים ונכסים
+extensions/src/presentation/celebrations/big12-redesign.css	24637	משאבים ונכסים
+extensions/src/presentation/celebrations/big12-scene.css	6982	משאבים ונכסים
+extensions/src/presentation/celebrations/big12-star-list.css	11917	משאבים ונכסים
 extensions/src/presentation/celebrations/big12-star-list.test.ts	14808	בדיקות
 extensions/src/presentation/celebrations/big12-star-list.ts	4529	מימוש
-extensions/src/presentation/celebrations/birthday-motion.css	11610	משאבים ונכסים
-extensions/src/presentation/celebrations/birthday-motion.test.ts	2452	בדיקות
+extensions/src/presentation/celebrations/birthday-motion.css	16516	משאבים ונכסים
+extensions/src/presentation/celebrations/birthday-motion.test.ts	5641	בדיקות
+extensions/src/presentation/celebrations/final-screens.test.ts	6507	בדיקות
+extensions/src/presentation/celebrations/held-entrances.test.ts	2706	בדיקות
+extensions/src/presentation/celebrations/occasion-stages.test.ts	11663	בדיקות
+extensions/src/presentation/celebrations/prepared-art.ts	762	מימוש
 extensions/src/presentation/celebrations/stage-motion-layer.css	430	משאבים ונכסים
-extensions/src/presentation/celebrations/through-the-years.css	25667	משאבים ונכסים
-extensions/src/presentation/celebrations/through-the-years.test.ts	9099	בדיקות
+extensions/src/presentation/celebrations/through-the-years.css	37478	משאבים ונכסים
+extensions/src/presentation/celebrations/through-the-years.test.ts	9102	בדיקות
 extensions/src/presentation/cinematic-clock.ts	6607	מימוש
 extensions/src/presentation/cinematic-editor-position.test.ts	2393	בדיקות
 extensions/src/presentation/cinematic-geometry.ts	1676	מימוש
@@ -3735,11 +3761,11 @@ extensions/src/presentation/editor-workspace.css	7229	משאבים ונכסים
 extensions/src/presentation/editor-workspace.tsx	12831	מימוש
 extensions/src/presentation/extension-stage-content.tsx	6018	מימוש
 extensions/src/presentation/family-mixup/FamilyMixupLobby.tsx	4759	מימוש
-extensions/src/presentation/family-mixup/FamilyMixupScene.tsx	28770	מימוש
+extensions/src/presentation/family-mixup/FamilyMixupScene.tsx	29226	מימוש
 extensions/src/presentation/family-mixup/FamilyRoundStars.tsx	2562	מימוש
-extensions/src/presentation/family-mixup/calm-interims.test.ts	4476	בדיקות
+extensions/src/presentation/family-mixup/calm-interims.test.ts	4481	בדיקות
 extensions/src/presentation/family-mixup/family-interim-assets.json	2705	משאבים ונכסים
-extensions/src/presentation/family-mixup/family-mixup.css	72694	משאבים ונכסים
+extensions/src/presentation/family-mixup/family-mixup.css	73187	משאבים ונכסים
 extensions/src/presentation/family-mixup/family-round-interims.test.ts	1856	בדיקות
 extensions/src/presentation/family-mixup/family-winner-celebration.css	3608	משאבים ונכסים
 extensions/src/presentation/family-mixup/leaderboard-reveal.test.ts	2895	בדיקות
@@ -3748,7 +3774,7 @@ extensions/src/presentation/family-mixup/winner-presentation.test.ts	5352	בדי
 extensions/src/presentation/game-audio-effects.test.ts	14183	בדיקות
 extensions/src/presentation/game-audio-effects.ts	5022	מימוש
 extensions/src/presentation/game-instructions/AnswerDevice.tsx	1254	מימוש
-extensions/src/presentation/game-instructions/GameInstructions.tsx	5911	מימוש
+extensions/src/presentation/game-instructions/GameInstructions.tsx	6576	מימוש
 extensions/src/presentation/game-instructions/game-instructions.css	8559	משאבים ונכסים
 extensions/src/presentation/game-instructions/game-instructions.test.ts	5458	בדיקות
 extensions/src/presentation/game-instructions/quest-steps.ts	4040	מימוש
@@ -3764,20 +3790,20 @@ extensions/src/presentation/lottie-player.tsx	18228	מימוש
 extensions/src/presentation/media-completion-command.ts	4232	מימוש
 extensions/src/presentation/native-button-primitives.json	1530	משאבים ונכסים
 extensions/src/presentation/original-themes/ApprovedThemeScene.tsx	10501	מימוש
-extensions/src/presentation/original-themes/OriginalThemeScene.tsx	31882	מימוש
+extensions/src/presentation/original-themes/OriginalThemeScene.tsx	31408	מימוש
 extensions/src/presentation/original-themes/RoyalWinnerName.tsx	693	מימוש
 extensions/src/presentation/original-themes/approved-theme-contract.ts	997	מודלים וחוזים
 extensions/src/presentation/original-themes/approved-theme-motion.ts	5436	מימוש
-extensions/src/presentation/original-themes/approved-theme.css	64313	משאבים ונכסים
+extensions/src/presentation/original-themes/approved-theme.css	63774	משאבים ונכסים
 extensions/src/presentation/original-themes/approved-theme.test.ts	13578	בדיקות
 extensions/src/presentation/original-themes/correct-reveal-motion.test.ts	1352	בדיקות
 extensions/src/presentation/original-themes/correct-reveal-motion.ts	3917	מימוש
-extensions/src/presentation/original-themes/original-themes.css	58284	משאבים ונכסים
+extensions/src/presentation/original-themes/original-themes.css	58350	משאבים ונכסים
 extensions/src/presentation/original-themes/studio-elements.test.ts	3338	בדיקות
 extensions/src/presentation/original-themes/theme-motion.ts	4652	מימוש
 extensions/src/presentation/package-runtime/AtelierBrush.tsx	697	שירותים וליבה
 extensions/src/presentation/package-runtime/OfficeCanvas.tsx	3170	שירותים וליבה
-extensions/src/presentation/package-runtime/ThemeSandboxHost.tsx	29567	שירותים וליבה
+extensions/src/presentation/package-runtime/ThemeSandboxHost.tsx	29881	שירותים וליבה
 extensions/src/presentation/package-runtime/background-fill-image.test.ts	13236	בדיקות
 extensions/src/presentation/package-runtime/background-fill-image.ts	7091	שירותים וליבה
 extensions/src/presentation/package-runtime/capability-parity.test.ts	19058	בדיקות
@@ -3811,22 +3837,23 @@ extensions/src/presentation/package-runtime/staff-party-motion.css	1959	שירו
 extensions/src/presentation/package-runtime/staff-party-motion.tsx	2601	שירותים וליבה
 extensions/src/presentation/package-runtime/use-package-background-fill.ts	1767	שירותים וליבה
 extensions/src/presentation/package-runtime/use-package-reveal.ts	5227	שירותים וליבה
-extensions/src/presentation/perfect-pair-instructions/PerfectPairInstructions.tsx	6823	מימוש
-extensions/src/presentation/perfect-pair-instructions/PerfectPairMotion.tsx	5105	מימוש
+extensions/src/presentation/perfect-pair-instructions/PerfectPairInstructions.tsx	7726	מימוש
+extensions/src/presentation/perfect-pair-instructions/PerfectPairMotion.tsx	5265	מימוש
 extensions/src/presentation/perfect-pair-instructions/README.md	2351	תיעוד
 extensions/src/presentation/perfect-pair-instructions/artwork-provenance.json	2540	משאבים ונכסים
 extensions/src/presentation/perfect-pair-instructions/instruction-backdrop.test.ts	12952	בדיקות
 extensions/src/presentation/perfect-pair-instructions/instruction-backdrop.ts	3662	מימוש
-extensions/src/presentation/perfect-pair-instructions/perfect-pair-instructions.css	9361	משאבים ונכסים
-extensions/src/presentation/perfect-pair-instructions/perfect-pair-lobby.css	6643	משאבים ונכסים
-extensions/src/presentation/perfect-pair-instructions/perfect-pair-motion.css	6073	משאבים ונכסים
-extensions/src/presentation/perfect-pair-instructions/perfect-pair-scenes.css	10607	משאבים ונכסים
-extensions/src/presentation/platform-closing.test.ts	2873	בדיקות
+extensions/src/presentation/perfect-pair-instructions/perfect-pair-instructions.css	10617	משאבים ונכסים
+extensions/src/presentation/perfect-pair-instructions/perfect-pair-lobby.css	7382	משאבים ונכסים
+extensions/src/presentation/perfect-pair-instructions/perfect-pair-motion.css	7572	משאבים ונכסים
+extensions/src/presentation/perfect-pair-instructions/perfect-pair-scenes.css	11468	משאבים ונכסים
+extensions/src/presentation/platform-closing.test.ts	2874	בדיקות
 extensions/src/presentation/platform-closing.tsx	5741	מימוש
 extensions/src/presentation/platform-controls.test.ts	5468	בדיקות
 extensions/src/presentation/platform-controls.tsx	1496	מימוש
 extensions/src/presentation/platform-opening-ident.css	1510	משאבים ונכסים
 extensions/src/presentation/platform-opening-ident.tsx	2427	מימוש
+extensions/src/presentation/platform-rules.test.ts	16951	בדיקות
 extensions/src/presentation/poll-ranking.test.ts	5633	בדיקות
 extensions/src/presentation/poll-ranking.ts	3579	מימוש
 extensions/src/presentation/presentation.test.ts	30770	בדיקות
@@ -3836,12 +3863,12 @@ extensions/src/presentation/question-underline.tsx	2014	מימוש
 extensions/src/presentation/reveal-timeline.test.ts	6146	בדיקות
 extensions/src/presentation/reveal-timeline.ts	4059	מימוש
 extensions/src/presentation/room-join/contract.test.ts	8960	בדיקות
-extensions/src/presentation/room-join/contract.ts	6795	מודלים וחוזים
+extensions/src/presentation/room-join/contract.ts	6844	מודלים וחוזים
 extensions/src/presentation/room-join/index.ts	146	מימוש
 extensions/src/presentation/room-join/join-stack.css	4197	משאבים ונכסים
 extensions/src/presentation/room-join/live-players.css	11930	משאבים ונכסים
 extensions/src/presentation/room-join/live-players.test.ts	2415	בדיקות
-extensions/src/presentation/room-join/live-players.tsx	8462	מימוש
+extensions/src/presentation/room-join/live-players.tsx	9146	מימוש
 extensions/src/presentation/room-join/native-compact.css	2082	משאבים ונכסים
 extensions/src/presentation/room-join/use-room-join.ts	3607	מימוש
 extensions/src/presentation/room-join/view.tsx	5546	מסכים וממשק
@@ -3855,15 +3882,15 @@ extensions/src/presentation/school-files/SchoolFilesScene.test.ts	16464	בדיק
 extensions/src/presentation/school-files/SchoolFilesScene.tsx	13354	מימוש
 extensions/src/presentation/school-files/messages.ts	16367	מימוש
 extensions/src/presentation/school-files/school-files.css	66818	משאבים ונכסים
-extensions/src/presentation/shared-answer-font.test.ts	1275	בדיקות
-extensions/src/presentation/shared-answer-font.ts	4055	מימוש
+extensions/src/presentation/shared-answer-font.test.ts	1967	בדיקות
+extensions/src/presentation/shared-answer-font.ts	6620	מימוש
 extensions/src/presentation/show-library-preview/NativePreviewStage.tsx	11069	מסכים וממשק
 extensions/src/presentation/show-library-preview/NativeRazziaPreviewV2.tsx	10419	מסכים וממשק
 extensions/src/presentation/show-library-preview/PreviewStageHost.tsx	515	מסכים וממשק
-extensions/src/presentation/show-library-preview/application-composition.tsx	8208	מסכים וממשק
+extensions/src/presentation/show-library-preview/application-composition.tsx	8665	מסכים וממשק
 extensions/src/presentation/show-library-preview/application-frame-commit.test.ts	4894	בדיקות
 extensions/src/presentation/show-library-preview/application-frame-commit.ts	2027	מסכים וממשק
-extensions/src/presentation/show-library-preview/application-preview-stage.tsx	42976	מסכים וממשק
+extensions/src/presentation/show-library-preview/application-preview-stage.tsx	43179	מסכים וממשק
 extensions/src/presentation/show-library-preview/application-runtime-entry.tsx	7149	מסכים וממשק
 extensions/src/presentation/show-library-preview/capture-application-poster.ts	4961	מסכים וממשק
 extensions/src/presentation/show-library-preview/demo-clock.ts	1877	מסכים וממשק
@@ -3880,14 +3907,14 @@ extensions/src/presentation/show-library-preview/native-presentation-bridge.ts	5
 extensions/src/presentation/show-library-preview/native-question.tsx	149	מסכים וממשק
 extensions/src/presentation/show-library-preview/native-razzia-preview-v2.css	1626	מסכים וממשק
 extensions/src/presentation/show-library-preview/native-razzia-utilities-v2.css	431	מסכים וממשק
-extensions/src/presentation/show-library-preview/native-room-panel.tsx	18599	מסכים וממשק
+extensions/src/presentation/show-library-preview/native-room-panel.tsx	18890	מסכים וממשק
 extensions/src/presentation/show-library-preview/native-stage-host.ts	1810	מסכים וממשק
 extensions/src/presentation/show-library-preview/native-theme-admission-v2.test.ts	3088	בדיקות
 extensions/src/presentation/show-library-preview/native-theme-admission-v2.ts	1894	מסכים וממשק
 extensions/src/presentation/show-library-preview/office-portraits.json	10203	מסכים וממשק
 extensions/src/presentation/show-library-preview/package-application-stage.tsx	27541	מסכים וממשק
 extensions/src/presentation/show-library-preview/package-preview-scene.test.ts	5129	בדיקות
-extensions/src/presentation/show-library-preview/package-preview-scene.ts	5295	מסכים וממשק
+extensions/src/presentation/show-library-preview/package-preview-scene.ts	5344	מסכים וממשק
 extensions/src/presentation/show-library-preview/preview-candidate.test.ts	12784	בדיקות
 extensions/src/presentation/show-library-preview/preview-clock.test.ts	7254	בדיקות
 extensions/src/presentation/show-library-preview/preview-clock.ts	1417	מסכים וממשק
@@ -3900,7 +3927,7 @@ extensions/src/presentation/show-library-preview/preview-transition-owner.ts	437
 extensions/src/presentation/show-library-preview/projected-frame.ts	1030	מסכים וממשק
 extensions/src/presentation/show-library-preview/question-media-owner.test.ts	3042	בדיקות
 extensions/src/presentation/show-library-preview/question-media-owner.ts	667	מסכים וממשק
-extensions/src/presentation/show-library-preview/razzia-application-stage.tsx	16905	מסכים וממשק
+extensions/src/presentation/show-library-preview/razzia-application-stage.tsx	16961	מסכים וממשק
 extensions/src/presentation/show-library-preview/renderer-csp-admission.ts	613	מסכים וממשק
 extensions/src/presentation/show-library-preview/renderer-entry-v2.tsx	5692	מסכים וממשק
 extensions/src/presentation/show-library-preview/renderer-entry.tsx	3774	מסכים וממשק
@@ -3923,7 +3950,8 @@ extensions/src/presentation/show-themes/timer-events.test.ts	5089	בדיקות
 extensions/src/presentation/show-themes/timer-events.ts	2518	מימוש
 extensions/src/presentation/show-themes/viewport.test.ts	3555	בדיקות
 extensions/src/presentation/show-themes/viewport.tsx	5596	מסכים וממשק
-extensions/src/presentation/stage-fit-text.tsx	3886	מימוש
+extensions/src/presentation/stage-fit-text.test.ts	2135	בדיקות
+extensions/src/presentation/stage-fit-text.tsx	4691	מימוש
 extensions/src/presentation/stage-fit.test.ts	2273	בדיקות
 extensions/src/presentation/stage-fit.tsx	5570	מימוש
 extensions/src/presentation/tadazz-answer-cards.css	8576	משאבים ונכסים
@@ -3941,13 +3969,13 @@ extensions/src/presentation/tadazz-sfx-policy.test.ts	2364	בדיקות
 extensions/src/presentation/tadazz-sfx-policy.ts	1645	מימוש
 extensions/src/presentation/tadazz-show/GoldTrophy.tsx	9085	מימוש
 extensions/src/presentation/tadazz-show/TadazzOpening.tsx	11994	מימוש
-extensions/src/presentation/tadazz-show/TadazzStage.tsx	51648	מימוש
-extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx	40310	מימוש
-extensions/src/presentation/tadazz-show/WinnerCelebration.tsx	7112	מימוש
+extensions/src/presentation/tadazz-show/TadazzStage.tsx	51142	מימוש
+extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx	40760	מימוש
+extensions/src/presentation/tadazz-show/WinnerCelebration.tsx	7978	מימוש
 extensions/src/presentation/tadazz-show/authored-scene-identity.test.ts	6068	בדיקות
 extensions/src/presentation/tadazz-show/authored-scene-text.test.ts	14067	בדיקות
 extensions/src/presentation/tadazz-show/full-card-result.test.ts	657	בדיקות
-extensions/src/presentation/tadazz-show/guess-off-stage.css	9204	משאבים ונכסים
+extensions/src/presentation/tadazz-show/guess-off-stage.css	8911	משאבים ונכסים
 extensions/src/presentation/tadazz-show/illustrated-interim.test.ts	7736	בדיקות
 extensions/src/presentation/tadazz-show/index.ts	409	מימוש
 extensions/src/presentation/tadazz-show/labels.ts	1887	מימוש
@@ -3955,20 +3983,20 @@ extensions/src/presentation/tadazz-show/lottie-plate.ts	4378	מימוש
 extensions/src/presentation/tadazz-show/media-copy-contrast.ts	580	מימוש
 extensions/src/presentation/tadazz-show/motion-assets.provenance.json	2119	משאבים ונכסים
 extensions/src/presentation/tadazz-show/motion-engine.ts	7237	שירותים וליבה
-extensions/src/presentation/tadazz-show/motion-spec.test.ts	6622	בדיקות
-extensions/src/presentation/tadazz-show/motion-spec.ts	9652	מימוש
+extensions/src/presentation/tadazz-show/motion-spec.test.ts	6548	בדיקות
+extensions/src/presentation/tadazz-show/motion-spec.ts	9377	מימוש
 extensions/src/presentation/tadazz-show/native-question-media.tsx	3343	מימוש
-extensions/src/presentation/tadazz-show/native-scene-screens.tsx	20938	מסכים וממשק
+extensions/src/presentation/tadazz-show/native-scene-screens.tsx	21396	מסכים וממשק
 extensions/src/presentation/tadazz-show/navigation-clock.test.ts	1832	בדיקות
 extensions/src/presentation/tadazz-show/opening-and-engine.test.ts	4229	בדיקות
 extensions/src/presentation/tadazz-show/opening-private-cache.test.ts	787	בדיקות
 extensions/src/presentation/tadazz-show/opening-watermark.test.ts	1171	בדיקות
 extensions/src/presentation/tadazz-show/presentation-scene.test.ts	45627	בדיקות
-extensions/src/presentation/tadazz-show/presentation-scene.ts	28600	מימוש
+extensions/src/presentation/tadazz-show/presentation-scene.ts	28828	מימוש
 extensions/src/presentation/tadazz-show/question-identity.test.ts	1995	בדיקות
 extensions/src/presentation/tadazz-show/question-sequencing.test.ts	2822	בדיקות
-extensions/src/presentation/tadazz-show/question-transition.css	1686	משאבים ונכסים
-extensions/src/presentation/tadazz-show/question-transition.tsx	1583	מימוש
+extensions/src/presentation/tadazz-show/question-transition.css	2006	משאבים ונכסים
+extensions/src/presentation/tadazz-show/question-transition.tsx	1897	מימוש
 extensions/src/presentation/tadazz-show/recap-page-limit.test.ts	1339	בדיקות
 extensions/src/presentation/tadazz-show/recap-page-limit.ts	495	מימוש
 extensions/src/presentation/tadazz-show/recap-playback.test.ts	7407	בדיקות
@@ -3976,40 +4004,40 @@ extensions/src/presentation/tadazz-show/recap-playback.ts	3229	מימוש
 extensions/src/presentation/tadazz-show/scene-preset-editor.test.ts	1377	בדיקות
 extensions/src/presentation/tadazz-show/scored-winner.test.ts	1978	בדיקות
 extensions/src/presentation/tadazz-show/scored-winner.ts	1060	מימוש
-extensions/src/presentation/tadazz-show/show-director.ts	32368	מימוש
+extensions/src/presentation/tadazz-show/show-director.ts	32499	מימוש
 extensions/src/presentation/tadazz-show/stage-scene-caption.tsx	2090	מימוש
 extensions/src/presentation/tadazz-show/tadazz-motion-kit.css	14120	משאבים ונכסים
-extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css	26736	משאבים ונכסים
+extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css	26737	משאבים ונכסים
 extensions/src/presentation/tadazz-show/voting-presentation.ts	282	מימוש
-extensions/src/presentation/tadazz-show/winner-celebration.css	5264	משאבים ונכסים
+extensions/src/presentation/tadazz-show/winner-celebration.css	5432	משאבים ונכסים
 extensions/src/presentation/tadazz-v4/AnswerResultBadge.tsx	831	מימוש
 extensions/src/presentation/tadazz-v4/CatalogueStageArt.tsx	4083	מימוש
-extensions/src/presentation/tadazz-v4/FullShowScenes.tsx	26161	מימוש
+extensions/src/presentation/tadazz-v4/FullShowScenes.tsx	26383	מימוש
 extensions/src/presentation/tadazz-v4/ResultCardFill.tsx	795	מימוש
-extensions/src/presentation/tadazz-v4/StoryBook.test.ts	5506	בדיקות
-extensions/src/presentation/tadazz-v4/StoryBook.tsx	20005	מימוש
+extensions/src/presentation/tadazz-v4/StoryBook.test.ts	6684	בדיקות
+extensions/src/presentation/tadazz-v4/StoryBook.tsx	21997	מימוש
 extensions/src/presentation/tadazz-v4/StoryOpening.tsx	2341	מימוש
-extensions/src/presentation/tadazz-v4/StoryPhotos.tsx	8208	מימוש
+extensions/src/presentation/tadazz-v4/StoryPhotos.tsx	8672	מימוש
 extensions/src/presentation/tadazz-v4/StoryTurn.tsx	3652	מימוש
-extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx	31449	מימוש
+extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx	31901	מימוש
 extensions/src/presentation/tadazz-v4/backdrop.test.ts	1553	בדיקות
 extensions/src/presentation/tadazz-v4/catalogue-artwork.d.ts	471	מימוש
 extensions/src/presentation/tadazz-v4/catalogue-artwork.js	354	מימוש
-extensions/src/presentation/tadazz-v4/catalogue-stage-art.css	7802	משאבים ונכסים
-extensions/src/presentation/tadazz-v4/celebration-stage.css	23526	משאבים ונכסים
-extensions/src/presentation/tadazz-v4/components.tsx	41012	מסכים וממשק
+extensions/src/presentation/tadazz-v4/catalogue-stage-art.css	8392	משאבים ונכסים
+extensions/src/presentation/tadazz-v4/celebration-stage.css	24118	משאבים ונכסים
+extensions/src/presentation/tadazz-v4/components.tsx	41661	מסכים וממשק
 extensions/src/presentation/tadazz-v4/countdown-value.tsx	559	מימוש
-extensions/src/presentation/tadazz-v4/default-event-artwork.test.ts	1875	בדיקות
+extensions/src/presentation/tadazz-v4/default-event-artwork.test.ts	1995	בדיקות
 extensions/src/presentation/tadazz-v4/full-card-result.css	4308	משאבים ונכסים
 extensions/src/presentation/tadazz-v4/full-show-locales.test.ts	4113	בדיקות
-extensions/src/presentation/tadazz-v4/full-show.css	31660	משאבים ונכסים
-extensions/src/presentation/tadazz-v4/full-show.test.ts	24536	בדיקות
+extensions/src/presentation/tadazz-v4/full-show.css	31465	משאבים ונכסים
+extensions/src/presentation/tadazz-v4/full-show.test.ts	24595	בדיקות
 extensions/src/presentation/tadazz-v4/index.ts	873	מימוש
 extensions/src/presentation/tadazz-v4/live-playback.test.ts	9866	בדיקות
 extensions/src/presentation/tadazz-v4/live-playback.ts	3208	מימוש
 extensions/src/presentation/tadazz-v4/motion-spec-v4.json	1512	משאבים ונכסים
-extensions/src/presentation/tadazz-v4/motion.ts	64728	מימוש
-extensions/src/presentation/tadazz-v4/native-portrait.css	12645	משאבים ונכסים
+extensions/src/presentation/tadazz-v4/motion.ts	64692	מימוש
+extensions/src/presentation/tadazz-v4/native-portrait.css	12673	משאבים ונכסים
 extensions/src/presentation/tadazz-v4/native-stage-layout.test.ts	19812	בדיקות
 extensions/src/presentation/tadazz-v4/native-stage-layout.tsx	6373	מימוש
 extensions/src/presentation/tadazz-v4/paused-result-label-animation.test-support.ts	1399	מימוש
@@ -4021,11 +4049,11 @@ extensions/src/presentation/tadazz-v4/reference-story/README.md	2653	תיעוד
 extensions/src/presentation/tadazz-v4/reference-story/ReferenceStoryScene.tsx	4593	מימוש
 extensions/src/presentation/tadazz-v4/reference-story/SeatingPlan.tsx	5737	מימוש
 extensions/src/presentation/tadazz-v4/reference-story/assets.ts	266	מימוש
-extensions/src/presentation/tadazz-v4/reference-story/mixer-markup.tsx	2647	מימוש
+extensions/src/presentation/tadazz-v4/reference-story/mixer-markup.tsx	2753	מימוש
 extensions/src/presentation/tadazz-v4/reference-story/mixer-renderer.ts	17472	מימוש
-extensions/src/presentation/tadazz-v4/reference-story/reference-stages.css	72545	משאבים ונכסים
-extensions/src/presentation/tadazz-v4/reference-story/reveal-markup.tsx	9459	מימוש
-extensions/src/presentation/tadazz-v4/reference-story/reveal-renderer.ts	7062	מימוש
+extensions/src/presentation/tadazz-v4/reference-story/reference-stages.css	68713	משאבים ונכסים
+extensions/src/presentation/tadazz-v4/reference-story/reveal-markup.tsx	9307	מימוש
+extensions/src/presentation/tadazz-v4/reference-story/reveal-renderer.ts	6822	מימוש
 extensions/src/presentation/tadazz-v4/reference-story/seating-layout.ts	2278	מימוש
 extensions/src/presentation/tadazz-v4/reference-story/seating-presence.test.ts	1157	בדיקות
 extensions/src/presentation/tadazz-v4/reference-story/story-clock.test.ts	831	בדיקות
@@ -4035,13 +4063,13 @@ extensions/src/presentation/tadazz-v4/result-clock-anchor-fixture.ts	2612	מימ
 extensions/src/presentation/tadazz-v4/result-clock-anchor.test.ts	12096	בדיקות
 extensions/src/presentation/tadazz-v4/results-labels.test.ts	1754	בדיקות
 extensions/src/presentation/tadazz-v4/scenes.test.ts	679	בדיקות
-extensions/src/presentation/tadazz-v4/source-layout.css	17342	משאבים ונכסים
+extensions/src/presentation/tadazz-v4/source-layout.css	17061	משאבים ונכסים
 extensions/src/presentation/tadazz-v4/source-parity-export.test.ts	13569	בדיקות
-extensions/src/presentation/tadazz-v4/stage-question-identity.test.ts	2503	בדיקות
+extensions/src/presentation/tadazz-v4/stage-question-identity.test.ts	2399	בדיקות
 extensions/src/presentation/tadazz-v4/stage-question-identity.ts	1000	מודלים וחוזים
 extensions/src/presentation/tadazz-v4/story-book.css	10376	משאבים ונכסים
-extensions/src/presentation/tadazz-v4/story-photos.css	5357	משאבים ונכסים
-extensions/src/presentation/tadazz-v4/tadazz-v4.css	65975	משאבים ונכסים
+extensions/src/presentation/tadazz-v4/story-photos.css	5483	משאבים ונכסים
+extensions/src/presentation/tadazz-v4/tadazz-v4.css	64981	משאבים ונכסים
 extensions/src/presentation/tadazz-v4/text-answer-layout.test.ts	5639	בדיקות
 extensions/src/presentation/tadazz-v4/types.test.ts	4548	בדיקות
 extensions/src/presentation/tadazz-v4/types.ts	11203	מודלים וחוזים
@@ -4054,7 +4082,7 @@ extensions/src/presentation/timer-end-cue.ts	1405	מימוש
 extensions/src/presentation/use-shared-answer-entrance.ts	3315	מימוש
 extensions/src/server/api/account-preview-builtins.ts	2533	מסכים וממשק
 extensions/src/server/api/account-preview-installed-media.test.ts	9345	בדיקות
-extensions/src/server/api/account-preview-source.test.ts	15886	בדיקות
+extensions/src/server/api/account-preview-source.test.ts	16143	בדיקות
 extensions/src/server/api/account-preview-source.ts	12375	מסכים וממשק
 extensions/src/server/api/activity-events.test.ts	8067	בדיקות
 extensions/src/server/api/application-preview-runtime.test.ts	8491	בדיקות
@@ -4062,7 +4090,7 @@ extensions/src/server/api/application-preview-runtime.ts	4034	מסכים וממ�
 extensions/src/server/api/lottie-files-security.test.ts	2459	בדיקות
 extensions/src/server/api/public-catalogue-install.test.ts	15273	בדיקות
 extensions/src/server/api/public-catalogue-install.ts	6663	שירותים וליבה
-extensions/src/server/api/public-preview-source.ts	2301	מסכים וממשק
+extensions/src/server/api/public-preview-source.ts	2660	מסכים וממשק
 extensions/src/server/api/public-question-library.test.ts	1751	בדיקות
 extensions/src/server/api/public-question-library.ts	2906	שירותים וליבה
 extensions/src/server/api/routes.test.ts	6517	בדיקות
@@ -4137,7 +4165,7 @@ extensions/src/server/game/extraction-contracts.test.ts	10153	בדיקות
 extensions/src/server/game/host-revision.test.ts	838	בדיקות
 extensions/src/server/game/interim-results.ts	1834	מימוש
 extensions/src/server/game/media-completion-authority.test.ts	9357	בדיקות
-extensions/src/server/game/package-leaderboard-metadata.test.ts	6970	בדיקות
+extensions/src/server/game/package-leaderboard-metadata.test.ts	9329	בדיקות
 extensions/src/server/game/participation.test.ts	1049	בדיקות
 extensions/src/server/game/pausable-countdown.ts	5725	מימוש
 extensions/src/server/game/phone-controller.ts	21210	מימוש
@@ -4162,7 +4190,7 @@ extensions/src/server/game/runtime-policy.ts	1113	שירותים וליבה
 extensions/src/server/game/score-ledger.ts	3139	מימוש
 extensions/src/server/game/session-bridge.participation.test.ts	5668	בדיקות
 extensions/src/server/game/session-bridge.ts	8862	שירותים וליבה
-extensions/src/server/game/session.ts	46127	מימוש
+extensions/src/server/game/session.ts	47202	מימוש
 extensions/src/server/game/story-tie.test.ts	2301	בדיקות
 extensions/src/server/game/studio-show-coordinator.test.ts	33866	בדיקות
 extensions/src/server/game/studio-show-coordinator.ts	19877	מימוש
@@ -4192,7 +4220,7 @@ extensions/src/server/packages/public-publisher.ts	5334	מימוש
 extensions/src/server/packages/references.ts	2615	מימוש
 extensions/src/server/packages/runtime-access.ts	8204	שירותים וליבה
 extensions/src/server/packages/runtime-style-nonce.test.ts	3185	בדיקות
-extensions/src/server/packages/sandbox-answer-typography.ts	6004	מימוש
+extensions/src/server/packages/sandbox-answer-typography.ts	6886	מימוש
 extensions/src/server/packages/storage-budget.ts	1045	מימוש
 extensions/src/server/packages/store.ts	33708	שירותים וליבה
 extensions/src/server/packages/transfers.test.ts	11661	בדיקות
@@ -4356,7 +4384,7 @@ extensions/src/site/tests/browser/integrated-release.spec.ts	2173	בדיקות
 extensions/src/site/tests/browser/marketing-locales.spec.ts	4747	בדיקות
 extensions/src/site/tests/browser/native-document-language.spec.ts	676	בדיקות
 extensions/src/site/tests/browser/oauth-login.spec.ts	9075	בדיקות
-extensions/src/site/tests/browser/opening-cover.spec.ts	14240	בדיקות
+extensions/src/site/tests/browser/opening-cover.spec.ts	15464	בדיקות
 extensions/src/site/tests/browser/pricing-validity.spec.ts	8080	בדיקות
 extensions/src/site/tests/browser/public-navigation.spec.ts	2357	בדיקות
 extensions/src/site/tests/browser/public-responsive.spec.ts	4176	בדיקות
@@ -4413,7 +4441,7 @@ extensions/src/site/web/account/social-login.test.ts	1160	בדיקות
 extensions/src/site/web/account/social-login.ts	1213	מימוש
 extensions/src/site/web/account/social-provider-fonts.css	1420	שירותים וליבה
 extensions/src/site/web/activity/ActivityIntelligence.tsx	57108	מימוש
-extensions/src/site/web/activity/ActivityPrivacy.tsx	11006	מימוש
+extensions/src/site/web/activity/ActivityPrivacy.tsx	11449	מימוש
 extensions/src/site/web/activity/SupportOperations.tsx	22159	מימוש
 extensions/src/site/web/activity/activity-api.test.ts	9042	בדיקות
 extensions/src/site/web/activity/activity-api.ts	6717	שירותים וליבה
@@ -4424,6 +4452,8 @@ extensions/src/site/web/activity/browser-error-metadata.ts	3283	מימוש
 extensions/src/site/web/activity/browser-telemetry.test.ts	16677	בדיקות
 extensions/src/site/web/activity/browser-telemetry.ts	13511	מימוש
 extensions/src/site/web/activity/i18n.ts	23465	מימוש
+extensions/src/site/web/activity/notice-visibility.test.ts	916	בדיקות
+extensions/src/site/web/activity/notice-visibility.ts	562	מימוש
 extensions/src/site/web/clients/ManagedClientPortal.tsx	15967	שירותים וליבה
 extensions/src/site/web/clients/managed-clients.css	4011	שירותים וליבה
 extensions/src/site/web/marketing/Catalogue.tsx	6228	מימוש
@@ -4432,7 +4462,7 @@ extensions/src/site/web/marketing/CatalogueMobileQuestion.tsx	4277	מימוש
 extensions/src/site/web/marketing/ConnectedServices.tsx	8267	שירותים וליבה
 extensions/src/site/web/marketing/ContactForm.tsx	5338	מימוש
 extensions/src/site/web/marketing/GameExperienceLinks.tsx	1116	מימוש
-extensions/src/site/web/marketing/GreatGuessOffDemo.css	11875	משאבים ונכסים
+extensions/src/site/web/marketing/GreatGuessOffDemo.css	11861	משאבים ונכסים
 extensions/src/site/web/marketing/GreatGuessOffDemo.tsx	20935	מימוש
 extensions/src/site/web/marketing/HomepageGoldTrophy.tsx	96	מימוש
 extensions/src/site/web/marketing/HomepageRecentGames.tsx	10146	מימוש
@@ -4460,12 +4490,12 @@ extensions/src/site/web/marketing/game-experience.css	347	משאבים ונכס�
 extensions/src/site/web/marketing/game-experience.ts	1041	מימוש
 extensions/src/site/web/marketing/game-occasions.ts	2176	מימוש
 extensions/src/site/web/marketing/game-preview-covers.ts	1981	מסכים וממשק
-extensions/src/site/web/marketing/great-guessoff-winner.css	2647	משאבים ונכסים
-extensions/src/site/web/marketing/great-guessoff.css	10357	משאבים ונכסים
+extensions/src/site/web/marketing/great-guessoff-winner.css	2450	משאבים ונכסים
+extensions/src/site/web/marketing/great-guessoff.css	10329	משאבים ונכסים
 extensions/src/site/web/marketing/homepage-recent-games.css	7310	משאבים ונכסים
 extensions/src/site/web/marketing/homepage-recent-games.test.ts	4045	בדיקות
 extensions/src/site/web/marketing/homepage-recent-games.ts	1111	מימוש
-extensions/src/site/web/marketing/homepage-show-preview.css	10280	מסכים וממשק
+extensions/src/site/web/marketing/homepage-show-preview.css	10266	מסכים וממשק
 extensions/src/site/web/marketing/legal-policies.css	1480	משאבים ונכסים
 extensions/src/site/web/marketing/legal-policies.public.ts	25644	מימוש
 extensions/src/site/web/marketing/legal-policies.ts	4842	מימוש
@@ -4721,6 +4751,51 @@ extensions/theme-packages/office-plot-twist-original/1.0.1/theme/src/reveal-rend
 extensions/theme-packages/office-plot-twist-original/1.0.1/theme/src/story-labels.ts	151	מימוש
 extensions/theme-packages/office-plot-twist-original/1.0.1/theme/src/style.css	50314	משאבים ונכסים
 extensions/theme-packages/office-plot-twist-original/1.0.1/theme/theme.json	31500	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/manifest.json	12518	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/atelier-thinking-d72873518d98.mp3	721650	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/canvas-texture.webp	268	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/chime.wav	28844	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/closed.webp	65560	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-9db4acdc6c4e411c.mp3	91052	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-cutie-patootie.mp3	784914	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-determined-pursuit-20261105.mp3	2161415	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-epic-main-menu.mp3	839514	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-first.mp3	164093	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-second.mp3	77750	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-snearRoll.mp3	390765	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-tadazz-confirm-20261108.mp3	8193	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-tadazz-reveal-bright-20261108.mp3	28255	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-tadazz-silky-transition-20261108.mp3	18476	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-tadazz-timer-end-368edc1d9522.mp3	25974	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-tadazz-timer-final-20261108.mp3	9447	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-tadazz-timer-tick-20261108.mp3	5058	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-tadazz-timer-urgent-20261108.mp3	5685	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/cw-three.mp3	61238	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/gallery-wall.webp	301214	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/how-restored.webp	44028	שירותים וליבה
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/how.webp	192486	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/join.webp	190656	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/last-frame.webp	99828	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/lock.wav	16364	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/palette-trophy.webp	79042	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/portrait-frame.webp	15798	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/round.webp	133998	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/slt-rose.webp	30292	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/sweep.wav	19724	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/tadazz-brand.webp	34322	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/tick.wav	4364	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/shared/watch.webp	69964	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/theme/src/AtelierStory.tsx	5150	מימוש
+extensions/theme-packages/office-plot-twist-original/1.0.2/theme/src/Watch.tsx	1912	מימוש
+extensions/theme-packages/office-plot-twist-original/1.0.2/theme/src/entry.tsx	25429	מימוש
+extensions/theme-packages/office-plot-twist-original/1.0.2/theme/src/mixer-markup.tsx	2180	מימוש
+extensions/theme-packages/office-plot-twist-original/1.0.2/theme/src/mixer-renderer.ts	16091	מימוש
+extensions/theme-packages/office-plot-twist-original/1.0.2/theme/src/reference-stages.css	76793	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/theme/src/reveal-markup.tsx	8478	מימוש
+extensions/theme-packages/office-plot-twist-original/1.0.2/theme/src/reveal-renderer.ts	7802	מימוש
+extensions/theme-packages/office-plot-twist-original/1.0.2/theme/src/story-labels.ts	151	מימוש
+extensions/theme-packages/office-plot-twist-original/1.0.2/theme/src/style.css	50230	משאבים ונכסים
+extensions/theme-packages/office-plot-twist-original/1.0.2/theme/theme.json	31500	משאבים ונכסים
 extensions/theme-packages/staff-party-original/1.0.0/manifest.json	4305	משאבים ונכסים
 extensions/theme-packages/staff-party-original/1.0.0/shared/art/backdrop.webp	23074	משאבים ונכסים
 extensions/theme-packages/staff-party-original/1.0.0/shared/art/poster.webp	400318	משאבים ונכסים
@@ -4760,6 +4835,20 @@ extensions/theme-packages/staff-party-original/1.2.0/theme/src/original-artwork.
 extensions/theme-packages/staff-party-original/1.2.0/theme/src/scene-model.ts	3529	מודלים וחוזים
 extensions/theme-packages/staff-party-original/1.2.0/theme/src/style.css	31974	משאבים ונכסים
 extensions/theme-packages/staff-party-original/1.2.0/theme/theme.json	35867	משאבים ונכסים
+extensions/theme-packages/staff-party-original/1.2.1/manifest.json	5788	משאבים ונכסים
+extensions/theme-packages/staff-party-original/1.2.1/shared/art/backdrop.webp	90882	משאבים ונכסים
+extensions/theme-packages/staff-party-original/1.2.1/shared/art/desk-timer.webp	33252	משאבים ונכסים
+extensions/theme-packages/staff-party-original/1.2.1/shared/art/folder-blue.webp	31586	משאבים ונכסים
+extensions/theme-packages/staff-party-original/1.2.1/shared/art/folder-red.webp	24014	משאבים ונכסים
+extensions/theme-packages/staff-party-original/1.2.1/shared/art/poster.webp	400318	משאבים ונכסים
+extensions/theme-packages/staff-party-original/1.2.1/shared/art/tadazz-logo.webp	151654	משאבים ונכסים
+extensions/theme-packages/staff-party-original/1.2.1/theme/src/entry.tsx	27534	מימוש
+extensions/theme-packages/staff-party-original/1.2.1/theme/src/messages.ts	10495	מימוש
+extensions/theme-packages/staff-party-original/1.2.1/theme/src/original-artwork.provenance.json	2203	משאבים ונכסים
+extensions/theme-packages/staff-party-original/1.2.1/theme/src/original-artwork.tsx	16359	מימוש
+extensions/theme-packages/staff-party-original/1.2.1/theme/src/scene-model.ts	3529	מודלים וחוזים
+extensions/theme-packages/staff-party-original/1.2.1/theme/src/style.css	32394	משאבים ונכסים
+extensions/theme-packages/staff-party-original/1.2.1/theme/theme.json	35867	משאבים ונכסים
 extensions/theme-packages/staff-party-original/README.md	1871	תיעוד
 extensions/theme-packages/staff-party-original/source/approved-cover.png	2541525	משאבים ונכסים
 extensions/theme-packages/staff-party-original/tests/scene-model.test.mts	7245	בדיקות
@@ -4948,7 +5037,7 @@ packages/e2e/tests/theme-installation-preview.spec.ts	8279	בדיקות
 packages/e2e/tests/theme-lab.spec.ts	9746	בדיקות
 packages/e2e/tests/tzila-exact-player-screen.spec.ts	18575	בדיקות
 packages/e2e/tests/tzila-public-stage-and-toolbar.spec.ts	26915	בדיקות
-packages/e2e/tests/ui-fidelity.spec.ts	31378	בדיקות
+packages/e2e/tests/ui-fidelity.spec.ts	31469	בדיקות
 packages/e2e/tests/wave1-card-editor-regression.spec.ts	44800	בדיקות
 packages/e2e/tests/wave1-completion.spec.ts	15528	בדיקות
 packages/e2e/tests/wave1-final-qa.spec.ts	28168	בדיקות
@@ -5010,7 +5099,7 @@ packages/socket/src/api/managed-client-resources.test.ts	11754	בדיקות
 packages/socket/src/api/managed-clients.test.ts	58363	בדיקות
 packages/socket/src/api/middleware.ts	2860	שירותים וליבה
 packages/socket/src/api/owner-password-admission.test.ts	5921	בדיקות
-packages/socket/src/api/package-runtime-security.test.ts	24648	בדיקות
+packages/socket/src/api/package-runtime-security.test.ts	31709	בדיקות
 packages/socket/src/api/pilot-auth-security.test.ts	2121	בדיקות
 packages/socket/src/api/pilot-phone.test.ts	37022	בדיקות
 packages/socket/src/api/routes/account-browser-session.test.ts	7730	בדיקות
@@ -5245,6 +5334,39 @@ packages/web/public/tadazz-show/catalogue-previews/through-the-years.webp	37404	
 packages/web/public/tadazz-show/catalogue-previews/time-travellers.webp	29560	מסכים וממשק
 packages/web/public/tadazz-show/catalogue-previews/torah-quiz.webp	26954	מסכים וממשק
 packages/web/public/tadazz-show/catalogue-previews/work-quiz.webp	67292	מסכים וממשק
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/caption-plate.webp	28258	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/compass-correct-seal.webp	26244	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/compass-medal.webp	60546	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/compass-stopwatch.webp	68394	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/feature-phone.webp	36644	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/gameplay.webp	49330	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/instructions.webp	72802	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/join.webp	180196	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/leaderboard.webp	148784	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/map-pin.webp	16962	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/microphone.webp	71650	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/postcard.webp	34580	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/row-first.webp	17614	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/row-standard.webp	24316	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-card-face.webp	760	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-card.webp	74788	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-heading-face.webp	674	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-heading.webp	69804	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-mid-face.webp	630	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-mid.webp	52140	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-row-face.webp	484	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-row.webp	29270	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-tall-face.webp	818	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-tall.webp	80704	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/motion/midpoint-end.webp	212198	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/motion/midpoint.mp4	3817869	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/motion/midpoint.webp	224156	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/motion/opening-end.webp	221876	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/motion/opening.mp4	3731989	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/motion/opening.webp	227316	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/motion/winner-end.webp	229642	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/motion/winner.mp4	2887626	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/around-the-world/1.2.0/motion/winner.webp	242884	משאבים ונכסים
 packages/web/public/tadazz-show/celebrations/birthday-spotlight/1.1.0/motion/01-opening-star.jpg	382765	משאבים ונכסים
 packages/web/public/tadazz-show/celebrations/birthday-spotlight/1.1.0/motion/01-opening-star.mp4	3135997	משאבים ונכסים
 packages/web/public/tadazz-show/celebrations/birthday-spotlight/1.1.0/motion/02-memory-album.jpg	307296	משאבים ונכסים
@@ -5261,6 +5383,8 @@ packages/web/public/tadazz-show/celebrations/birthday-spotlight/1.1.0/motion/07-
 packages/web/public/tadazz-show/celebrations/birthday-spotlight/1.1.0/motion/07-birthday-tribute-outro.mp4	1175316	משאבים ונכסים
 packages/web/public/tadazz-show/celebrations/birthday-spotlight/1.1.0/opening.webp	201356	משאבים ונכסים
 packages/web/public/tadazz-show/celebrations/birthday-spotlight/1.1.0/poster.webp	107834	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/birthday-spotlight/1.2.0/motion/04-in-the-spotlight.jpg	455105	משאבים ונכסים
+packages/web/public/tadazz-show/celebrations/birthday-spotlight/1.2.0/motion/04-in-the-spotlight.mp4	3841997	משאבים ונכסים
 packages/web/public/tadazz-show/celebrations/perfect-pair/1.1.0/opening.webp	327428	משאבים ונכסים
 packages/web/public/tadazz-show/celebrations/perfect-pair/1.1.0/poster.webp	120914	משאבים ונכסים
 packages/web/public/tadazz-show/celebrations/perfect-pair/1.2.0/gameplay-emerald.webp	117200	משאבים ונכסים
@@ -5974,6 +6098,7 @@ packages/web/public/tadazz-show/templates/staff-party/1.0.0/cover-aa2c6b6b.webp	
 packages/web/public/tadazz-show/templates/staff-party/1.0.0/staff-party-template.tadazz	788225	משאבים ונכסים
 packages/web/public/tadazz-show/templates/staff-party/1.1.0/staff-party-template.tadazz	891290	משאבים ונכסים
 packages/web/public/tadazz-show/templates/staff-party/1.2.0/staff-party-template.tadazz	898502	משאבים ונכסים
+packages/web/public/tadazz-show/templates/staff-party/1.2.1/staff-party-template.tadazz	899128	משאבים ונכסים
 packages/web/public/tadazz-show/v4/cards/dog.svg	1962	משאבים ונכסים
 packages/web/public/tadazz-show/v4/cards/lamplighter.svg	2039	משאבים ונכסים
 packages/web/public/tadazz-show/v4/cards/pirate.svg	1923	משאבים ונכסים
@@ -6042,7 +6167,7 @@ packages/web/src/features/game/components/GameSettingsModal/LobbyPresentationSet
 packages/web/src/features/game/components/GameSettingsModal/SettingRow.tsx	599	מסכים וממשק
 packages/web/src/features/game/components/GameSettingsModal/index.tsx	9474	מסכים וממשק
 packages/web/src/features/game/components/GameSettingsModal/lobby-pin-settings.test.ts	2010	בדיקות
-packages/web/src/features/game/components/GameWrapper.tsx	27754	מסכים וממשק
+packages/web/src/features/game/components/GameWrapper.tsx	27924	מסכים וממשק
 packages/web/src/features/game/components/HistoryDialog.tsx	7300	מסכים וממשק
 packages/web/src/features/game/components/HostGuestJoinToggle.tsx	4333	מסכים וממשק
 packages/web/src/features/game/components/HostLiveRoomControls.tsx	4639	מסכים וממשק
@@ -6101,16 +6226,16 @@ packages/web/src/features/game/components/tadazz-show/AtelierAdvance.tsx	818	מ�
 packages/web/src/features/game/components/tadazz-show/ClassicShowThemePreview.tsx	3207	מסכים וממשק
 packages/web/src/features/game/components/tadazz-show/LiveParticipation.tsx	1782	מסכים וממשק
 packages/web/src/features/game/components/tadazz-show/NativeAudioCuePlayer.tsx	8072	מסכים וממשק
-packages/web/src/features/game/components/tadazz-show/NativeGameLayout.tsx	3582	מסכים וממשק
+packages/web/src/features/game/components/tadazz-show/NativeGameLayout.tsx	3744	מסכים וממשק
 packages/web/src/features/game/components/tadazz-show/NativePublicContent.tsx	1133	מסכים וממשק
-packages/web/src/features/game/components/tadazz-show/NativeShowThemeView.tsx	1139	מסכים וממשק
+packages/web/src/features/game/components/tadazz-show/NativeShowThemeView.tsx	934	מסכים וממשק
 packages/web/src/features/game/components/tadazz-show/PackageStage.tsx	31384	מסכים וממשק
 packages/web/src/features/game/components/tadazz-show/RoomJoinLine.tsx	3634	מסכים וממשק
 packages/web/src/features/game/components/tadazz-show/SandboxShowThemePreview.tsx	2668	מסכים וממשק
 packages/web/src/features/game/components/tadazz-show/TadazzAnswerPad.tsx	5174	מסכים וממשק
 packages/web/src/features/game/components/tadazz-show/TadazzEstimationResultScreen.tsx	1667	מסכים וממשק
-packages/web/src/features/game/components/tadazz-show/TadazzScreens.tsx	6662	מסכים וממשק
-packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx	77473	מסכים וממשק
+packages/web/src/features/game/components/tadazz-show/TadazzScreens.tsx	6646	מסכים וממשק
+packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx	77937	מסכים וממשק
 packages/web/src/features/game/components/tadazz-show/answer-stage-elements.tsx	3506	מסכים וממשק
 packages/web/src/features/game/components/tadazz-show/atelier-book-cue.test.ts	2186	בדיקות
 packages/web/src/features/game/components/tadazz-show/atelier-book-cue.ts	1087	מסכים וממשק
@@ -6258,7 +6383,7 @@ packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/i
 packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorMedia.tsx	6902	מסכים וממשק
 packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorNote.tsx	1345	מסכים וממשק
 packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorTitle.tsx	1767	מסכים וממשק
-packages/web/src/features/quizz/components/QuestionEditor/QuestionLivePreview.tsx	25745	מסכים וממשק
+packages/web/src/features/quizz/components/QuestionEditor/QuestionLivePreview.tsx	25782	מסכים וממשק
 packages/web/src/features/quizz/components/QuestionEditor/extension-adornments.tsx	2727	מסכים וממשק
 packages/web/src/features/quizz/components/QuestionEditor/index.tsx	4912	מסכים וממשק
 packages/web/src/features/quizz/components/QuestionEditor/use-answer-visual-editor.ts	6537	מסכים וממשק
@@ -6272,7 +6397,7 @@ packages/web/src/features/quizz/components/studio/QuestionCardActions.tsx	1955	�
 packages/web/src/features/quizz/components/studio/QuestionLibraryExport.tsx	5736	מסכים וממשק
 packages/web/src/features/quizz/components/studio/background-fill-controls.tsx	4757	מסכים וממשק
 packages/web/src/features/quizz/components/studio/background-treatment-controls.tsx	3185	מסכים וממשק
-packages/web/src/features/quizz/components/studio/birthday-scene-fields.tsx	6907	מסכים וממשק
+packages/web/src/features/quizz/components/studio/birthday-scene-fields.tsx	7100	מסכים וממשק
 packages/web/src/features/quizz/components/studio/editor-editing-mode.tsx	5055	מסכים וממשק
 packages/web/src/features/quizz/components/studio/editor-workspace-native.css	12851	מסכים וממשק
 packages/web/src/features/quizz/components/studio/header-controls.tsx	6247	מסכים וממשק
@@ -6312,7 +6437,7 @@ packages/web/src/features/quizz/components/studio/studio-help.tsx	34419	מסכי
 packages/web/src/features/quizz/components/studio/studio-history-controls.tsx	3053	מסכים וממשק
 packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts	17660	בדיקות
 packages/web/src/features/quizz/components/studio/studio-join-preview.tsx	4639	מסכים וממשק
-packages/web/src/features/quizz/components/studio/studio-launch-page.tsx	8479	מסכים וממשק
+packages/web/src/features/quizz/components/studio/studio-launch-page.tsx	8908	מסכים וממשק
 packages/web/src/features/quizz/components/studio/studio-leaderboard-settings.test.ts	3842	בדיקות
 packages/web/src/features/quizz/components/studio/studio-leaderboard-settings.ts	840	מסכים וממשק
 packages/web/src/features/quizz/components/studio/studio-next-catalogue.tsx	10983	מסכים וממשק
