@@ -320,8 +320,9 @@
   font-size: 0.8em;
 }
 .tdz-lobby-board__player[data-long="longest"] span {
-  font-size: 0.7em;
-  -webkit-line-clamp: 3;
+  font-size: 0.66em;
+  line-height: 1.06;
+  -webkit-line-clamp: 4;
 }
 .tdz-lobby-board__empty {
   align-self: center;
