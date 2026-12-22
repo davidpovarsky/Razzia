@@ -130,19 +130,19 @@
   flex: 0 1 380px;
   min-height: 0;
   color: #e9bd66;
-  font-size: 168px;
-  font-weight: 650;
+  font-size: 182px;
+  font-weight: 750;
 }
 
 .world-scene[data-world-clip="midpoint"] .world-title {
-  font-size: 118px;
+  font-size: 128px;
 }
 
 .world-subtitle {
   flex: 0 0 100px;
   color: #fff1d7;
   font-size: 44px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .world-scene-copy .world-fit {
@@ -192,8 +192,8 @@
   background: none;
   box-shadow: none;
   color: var(--world-ivory);
-  font-size: 100px;
-  font-weight: 650;
+  font-size: 116px;
+  font-weight: 750;
   line-height: 1.12;
   text-align: center;
   text-transform: none;
@@ -217,8 +217,8 @@
 
 .tzv4-stage[data-around-the-world] [data-world-lobby] .tz-lobby-join {
   position: absolute;
-  inset: 420px auto auto 128px;
-  width: 570px;
+  inset: 420px auto auto 150px;
+  width: 552px;
   max-width: none;
   height: 440px;
   min-height: 0;
@@ -231,7 +231,7 @@
   box-shadow: none;
   color: var(--world-navy);
   transform: none;
-  --join-phone-size: 82px;
+  --join-phone-size: 78px;
   --join-pin-size: 128px;
   --join-label-size: 42px;
   --join-website-size: 32px;
@@ -257,14 +257,28 @@
 }
 
 .tzv4-stage[data-around-the-world] [data-world-lobby] .tdz-join-label {
-  font-weight: 600;
+  font-weight: 700;
   text-transform: none;
 }
 
 .tzv4-stage[data-around-the-world]
   [data-world-lobby]
+  .tdz-join-phone-group
+  > .tdz-join-label {
+  text-transform: lowercase;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-lobby]
+  .tdz-join-phone-group
+  > .tdz-join-label::first-letter {
+  text-transform: uppercase;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-lobby]
   :is(.tdz-join-phone, .tdz-join-pin) {
-  font-weight: 650;
+  font-weight: 750;
   letter-spacing: -0.02em;
   text-shadow: none;
 }
@@ -280,7 +294,7 @@
   [data-phone-unavailable]
   .tdz-join-phone {
   font-size: 40px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: normal;
 }
 
@@ -331,7 +345,7 @@
   inset: 978px 1000px auto 300px;
   color: var(--world-ivory);
   font-size: 30px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .tzv4-stage[data-around-the-world] [data-world-lobby] .tz-unified-lobby-details {
@@ -376,7 +390,7 @@
   justify-content: center;
   gap: 2px 28px;
   font-size: 28px;
-  font-weight: 500;
+  font-weight: 600;
   text-align: center;
 }
 
@@ -385,8 +399,8 @@
   .tdz-live-lobby__summary
   > strong {
   flex: 1 0 100%;
-  font-size: 48px;
-  font-weight: 600;
+  font-size: 54px;
+  font-weight: 700;
   line-height: 1.2;
 }
 
@@ -424,8 +438,8 @@
     0 28%
   );
   color: var(--world-navy);
-  font-size: 42px;
-  font-weight: 600;
+  font-size: 48px;
+  font-weight: 700;
 }
 
 .tzv4-stage[data-around-the-world] [data-world-roster] .tdz-live-lobby__dot,
@@ -458,7 +472,8 @@
 .tzv4-stage[data-around-the-world]
   [data-world-roster]
   .tdz-live-lobby__player[data-world-long] {
-  font-size: 31px;
+  padding-inline-end: 8px;
+  font-size: 28px;
 }
 
 .tzv4-stage[data-around-the-world]
@@ -471,7 +486,7 @@
 .tzv4-stage[data-around-the-world]
   [data-world-roster][data-world-density="medium"]
   .tdz-live-lobby__player {
-  font-size: 32px;
+  font-size: 36px;
 }
 
 .tzv4-stage[data-around-the-world]
@@ -484,7 +499,7 @@
 .tzv4-stage[data-around-the-world]
   [data-world-roster][data-world-density="full"]
   .tdz-live-lobby__player {
-  font-size: 25px;
+  font-size: 27px;
 }
 
 .tzv4-stage[data-around-the-world]
@@ -504,7 +519,7 @@
   margin: auto;
   color: var(--world-ivory);
   font-size: 40px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .tzv4-stage[data-around-the-world] [data-world-lobby] .tz-lobby-count {
@@ -513,7 +528,7 @@
   width: auto;
   color: var(--world-ivory);
   font-size: 44px;
-  font-weight: 600;
+  font-weight: 700;
   text-align: center;
   transform: none;
 }
@@ -554,15 +569,15 @@
   background: none;
   box-shadow: none;
   position: absolute;
-  inset: 48px 340px auto;
+  inset: 30px 340px auto;
   width: auto;
-  height: 150px;
+  height: 180px;
   margin: 0;
   display: grid;
   place-content: center;
   color: var(--world-ivory);
-  font-size: 116px;
-  font-weight: 650;
+  font-size: 148px;
+  font-weight: 750;
   line-height: 1.12;
   text-align: center;
   text-shadow: none;
@@ -639,7 +654,7 @@
   width: 100%;
   height: 196px;
   margin: 0;
-  padding: 18px 30px;
+  padding: 12px 18px;
   box-sizing: border-box;
   border: 0;
   border-radius: 22px;
@@ -658,8 +673,8 @@
   display: grid;
   place-content: center;
   color: var(--world-navy);
-  font-size: 50px;
-  font-weight: 600;
+  font-size: 62px;
+  font-weight: 700;
   line-height: 1.24;
   text-align: center;
   text-shadow: none;
@@ -704,7 +719,7 @@
   background: none;
   box-shadow: none;
   color: var(--world-ivory);
-  font: 600 42px / 1.2 var(--show-theme-font);
+  font: 700 48px / 1.2 var(--show-theme-font);
   text-shadow: none;
   text-transform: none;
   white-space: nowrap;
@@ -758,8 +773,8 @@
   place-content: center;
   color: var(--world-navy);
   background: none;
-  font-size: 68px !important;
-  font-weight: 650;
+  font-size: 80px !important;
+  font-weight: 750;
   line-height: 1.14;
   text-align: center;
   text-shadow: none;
@@ -774,7 +789,7 @@
   box-shadow: none;
   color: #164e73;
   font-size: 30px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.1;
   text-align: center;
   text-shadow: none;
@@ -785,7 +800,7 @@
   flex: 0 0 auto;
   color: #164e73;
   font-size: 28px;
-  font-weight: 500;
+  font-weight: 600;
   text-shadow: none;
 }
 
@@ -859,8 +874,8 @@
   margin: 0;
   padding: 0;
   color: var(--world-navy);
-  font-size: 53px;
-  font-weight: 650;
+  font-size: 55px;
+  font-weight: 750;
   line-height: 1;
   letter-spacing: -0.02em;
   text-align: center;
@@ -1033,7 +1048,7 @@
   width: auto;
   height: auto;
   margin: 0;
-  padding: 24px 46px 24px 148px;
+  padding: 24px 52px 24px 136px;
 }
 
 .tzv4-stage[data-theme-palette][data-around-the-world]
@@ -1050,7 +1065,7 @@
   box-shadow: none;
   color: var(--world-navy);
   font-size: 64px;
-  font-weight: 650;
+  font-weight: 750;
   line-height: 1.14;
   text-align: center;
   text-shadow: none;
@@ -1101,7 +1116,7 @@
   box-shadow: none;
   color: var(--world-ivory) !important;
   font-size: 58px;
-  font-weight: 650;
+  font-weight: 750;
   line-height: 60px;
   text-align: center;
   text-shadow: none;
@@ -1144,7 +1159,7 @@
   box-shadow: none;
   color: var(--world-navy);
   font-size: 50px;
-  font-weight: 650;
+  font-weight: 750;
   line-height: 1;
 }
 
@@ -1346,9 +1361,9 @@
   flex: 0 0 128px;
   height: 128px;
   box-sizing: border-box;
-  padding: 10px 14px;
+  padding: 6px 10px;
   color: var(--world-navy);
-  font-size: 50px;
+  font-size: 66px;
 }
 
 /* The votes tint the photo and its caption together, across the whole card. */
@@ -1363,10 +1378,17 @@
   .choice-slot[data-answer-layout="image"]
   [data-full-card-result-fill] {
   z-index: 1 !important;
-  opacity: 0.48;
   mix-blend-mode: normal;
   mask: none;
   clip-path: inset(6px round 24px);
+}
+
+/* Translucent, so the photo and its caption stay readable under the vote. */
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"]
+  [data-full-card-result-fill]
+  > .result-track-fill {
+  opacity: 0.52;
 }
 
 .tzv4-stage[data-theme-palette][data-around-the-world]
@@ -1480,7 +1502,7 @@
   .photo-question
   .choice-slot[data-answer-layout="text"]
   .answer-title {
-  font-size: 48px;
+  font-size: 56px;
 }
 
 .tzv4-stage[data-theme-palette][data-around-the-world]
@@ -1548,8 +1570,8 @@
   padding: 0;
   color: var(--world-ivory);
   background: none;
-  font-size: 96px;
-  font-weight: 650;
+  font-size: 120px;
+  font-weight: 750;
   line-height: 1.1;
   text-align: center;
   text-shadow: none;
@@ -1626,8 +1648,8 @@
   background: none;
   box-shadow: none;
   color: var(--world-navy);
-  font-size: 56px;
-  font-weight: 650;
+  font-size: 64px;
+  font-weight: 750;
   line-height: 1;
   text-shadow: none;
 }
@@ -1644,8 +1666,8 @@
   display: grid;
   align-content: center;
   color: inherit;
-  font-size: 62px;
-  font-weight: 650;
+  font-size: 74px;
+  font-weight: 750;
   line-height: 1.12;
   text-align: start;
   text-shadow: none;
@@ -1667,8 +1689,8 @@
   background: none;
   box-shadow: none;
   color: inherit;
-  font-size: 58px;
-  font-weight: 650;
+  font-size: 72px;
+  font-weight: 750;
   line-height: 1;
   text-align: end;
   text-shadow: none;
@@ -1734,27 +1756,27 @@
 .tdz-scored-winner[data-world-winner] .tdz-scored-winner-copy p {
   color: #e9bd66;
   font-size: 68px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.15;
 }
 
 .tdz-scored-winner[data-world-winner] .tdz-scored-winner-copy h1 {
   max-height: 340px;
   overflow: hidden;
-  font-size: 132px;
-  font-weight: 650;
+  font-size: 150px;
+  font-weight: 750;
   line-height: 1.12;
 }
 
 .tdz-scored-winner[data-world-winner]
   .tdz-scored-winner-copy
   h1[data-long-name] {
-  font-size: 84px;
+  font-size: 92px;
 }
 
 .tdz-scored-winner[data-world-winner] .tdz-scored-winner-copy strong {
   font-size: 66px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
@@ -1764,7 +1786,7 @@
   p[data-studio-element="subtitle"] {
   color: #fff1d7;
   font-size: 40px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Light turning across the goblet that is already in the film. */
