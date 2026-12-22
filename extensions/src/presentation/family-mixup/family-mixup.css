@@ -46,6 +46,15 @@
   height: 78px;
   z-index: 4;
 }
+.tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-brand img {
+  width: 147px;
+  height: 74px;
+  object-fit: contain;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-brand img + span {
+  border-left: 2px solid #d9ccb9;
+  padding-left: 22px;
+}
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-brand span {
   font-size: 27px;
   font-weight: 650;

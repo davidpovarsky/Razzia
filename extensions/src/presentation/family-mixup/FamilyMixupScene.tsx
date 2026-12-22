@@ -1,4 +1,5 @@
 import { familyMixupTheme } from "../../core/show-themes/family-mixup-theme"
+import { TADAZZ_PRODUCT_LOGO_URL } from "../../core/product-branding"
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import {
   useOptionalShowTheme,
@@ -56,11 +57,13 @@ const FamilyShowTitle = createContext<string | undefined>(undefined)
 
 export const FamilyShowTitleProvider = FamilyShowTitle.Provider
 
-export function FamilyBrand() {
+/** Only the opening cover carries the Tadazz logo; game screens never do. */
+export function FamilyBrand({ cover = false }: { cover?: boolean }) {
   const title = useContext(FamilyShowTitle)
 
   return (
     <div className="fm-brand">
+      {cover && <img src={TADAZZ_PRODUCT_LOGO_URL} alt="TADAZZ!" />}
       <span dir="auto">
         {title && title !== demoTitle ? title : "Family Mix-Up!"}
       </span>
@@ -96,10 +99,12 @@ export function FamilyFrame({
   children,
   slot = "question",
   className = "",
+  cover = false,
 }: {
   children: ReactNode
   slot?: ShowThemeSlotId
   className?: string
+  cover?: boolean
 }) {
   const theme = useOptionalShowTheme()
   const activeSlot = useThemeVisualSlot() ?? slot
@@ -113,7 +118,7 @@ export function FamilyFrame({
       data-original-layout="family-studio"
       data-family-inheritance={visual?.inheritance ?? "inherited"}
     >
-      {!independent && <FamilyBrand />}
+      {!independent && <FamilyBrand cover={cover} />}
       {children}
     </div>
   )
@@ -573,6 +578,7 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
   return (
     <FamilyFrame
       slot={themeSlotForSceneKind(scene.kind)}
+      cover={opening}
       className={`fm-event ${decorated ? "fm-feature-event fm-calm" : ""} ${art ? "fm-refined-interim" : ""} ${roundHeading ? "fm-round-interim" : ""} ${opening ? "fm-opening" : ""} ${closing ? "fm-closing" : ""}`}
     >
       <section

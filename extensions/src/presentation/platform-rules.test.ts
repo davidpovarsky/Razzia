@@ -18,6 +18,7 @@ import { PLATFORM_CLOSING_DURATION_MS } from "../core/platform-opening"
 import { shouldLoopSceneVideo } from "./scene-video-playback"
 import { ShowThemeScope } from "./show-themes/context"
 import { ScoredWinnerStage } from "./tadazz-show/WinnerCelebration"
+import { FamilyMixupEvent } from "./family-mixup/FamilyMixupScene"
 import { TadazzSceneTitleScreen } from "./tadazz-show/native-scene-screens"
 import { TadazzV4StageAdapter } from "./tadazz-show/TadazzV4StageAdapter"
 import { FULL_SHOW_SCENES } from "./tadazz-v4/FullShowScenes"
@@ -245,6 +246,21 @@ describe.each(allThemes)("Tadazz logo in %s", (_, theme) => {
 })
 
 describe("Tadazz logo ownership", () => {
+  it("stays on the Family Mix-Up cover but not on its later screens", () => {
+    const family = themes.findLast(({ id }) => id === "family-mixup")
+    if (!family) {
+      throw new Error("Family Mix-Up is not registered")
+    }
+    const event = (kind: "opening" | "transition" | "closing") =>
+      inTheme(
+        family,
+        createElement(FamilyMixupEvent, { scene: { id: kind, kind, title: "Our show" } }),
+      )
+    expect(event("opening")).toMatch(tadazzLogo)
+    expect(event("transition")).not.toMatch(tadazzLogo)
+    expect(event("closing")).not.toMatch(tadazzLogo)
+  })
+
   it.each([true, false])("opens every game (reduced motion %s)", (reducedMotion) => {
     const ident = createElement(PlatformOpeningIdent, {
       elapsedMs: 1000,

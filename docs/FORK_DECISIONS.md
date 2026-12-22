@@ -31,8 +31,8 @@ recorded" when it is unknown.
   all game screens, and the same in every game.
 - **Problem:** six separate headers and the winner screen drew the logo, and
   some designs hid it again with their own rules, so games disagreed.
-- **Decision:** no stage scene draws it. It stays in the shared opening, on the
-  join screen (`showsJoinScreenLogo` in `core/product-branding.ts`) and on the
+- **Decision:** no game screen draws it. It stays in the shared opening, on the
+  Family Mix-Up cover, on the join screen (`showsJoinScreenLogo` in `core/product-branding.ts`) and on the
   shared closing curtain. The ZZ mark on the story book, its curtain and its
   reveal counted as the logo and became a star. A show's own brand image is not
   the Tadazz logo and is unchanged; only its Tadazz fallback left game screens.
