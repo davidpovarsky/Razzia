@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { resolveShowTheme } from "../../core/show-themes/resolve"
+import { previewCaller } from "../show-library-preview/preview-room"
 import { lobbyBoardDensity, lobbyBoardTitle } from "./live-players"
 import {
   hasPaintedShowName,
@@ -70,5 +71,14 @@ describe("themed join screen", () => {
       /--join-pin-size: calc\(var\(--join-phone-size\) \* ([\d.]+)\)/u.exec(css)
     expect(Number(ratio?.[1])).toBeLessThan(1)
     expect(css).toContain("prefers-reduced-motion: reduce")
+  })
+
+  it("previews a realistic audience with unique callers", () => {
+    const names = Array.from({ length: 100 }, (_, index) =>
+      previewCaller(index, false),
+    )
+    expect(new Set(names).size).toBe(100)
+    expect(names.some((name) => name.startsWith("••••"))).toBe(true)
+    expect(names.some((name) => name.length > 30)).toBe(true)
   })
 })
