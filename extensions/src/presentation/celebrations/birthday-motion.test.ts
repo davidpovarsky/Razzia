@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
@@ -146,6 +146,27 @@ describe("Birthday motion uses native, editable content", () => {
 
     expect(EXTENSION_LOCALES.he.studio.scene.birthdaySpotlight).toMatch(
       /[\u0590-\u05ff]/u,
+    )
+  })
+
+  it("shows the title and subtitle in full when a scene opens paused", () => {
+    const css = readFileSync(
+      new URL("./birthday-motion.css", import.meta.url),
+      "utf8",
+    )
+    const [, length, delay] =
+      /animation: tdz-birthday-copy-reveal (\d+)ms [^;]*?(\d+)ms backwards;/u.exec(
+        css,
+      )!
+    const held =
+      /\[data-birthday-paused="true"\] \.tdz-birthday-copy \{([^}]*)\}/u.exec(
+        css,
+      )![1]
+    const skipped = /animation-delay: -(\d+)ms;/u.exec(held)
+
+    // Anything less leaves the held text part-way through its fade.
+    expect(Number(skipped?.[1])).toBeGreaterThanOrEqual(
+      Number(length) + Number(delay),
     )
   })
 })
