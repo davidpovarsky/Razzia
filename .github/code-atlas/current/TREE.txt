@@ -1,4 +1,4 @@
-# Razzia · upstream-sync/Razzia-20261222 · d651b3330c · 6642 tracked paths (synced 2026-12-22)
+# Razzia · upstream-sync/Razzia-20261222 · 325129e49d · 6642 tracked paths (synced 2026-12-22)
 
 .agents/  (11)
   .agents/skills/  (11)

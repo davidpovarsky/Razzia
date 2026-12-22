@@ -3,7 +3,7 @@
 <!-- code-atlas-live-sync-20261221 -->
 ## קטלוג חי לענף הנוכחי (`upstream-sync/Razzia-20261222`)
 
-- **מאגר:** `davidpovarsky/Razzia` · **ענף:** `upstream-sync/Razzia-20261222` · **בסיס מסונכרן:** `d651b3330c9a` · **תאריך סנכרון:** `2026-12-22`
+- **מאגר:** `davidpovarsky/Razzia` · **ענף:** `upstream-sync/Razzia-20261222` · **בסיס מסונכרן:** `325129e49dfd` · **תאריך סנכרון:** `2026-12-22`
 - **סה״כ נתיבים במעקב (אחרי ניקיון):** `6,642` · **תיקיות קוד:** `331`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)

@@ -1,6 +1,6 @@
 # Razzia · מפת תיקיות מימוש חיה (upstream-sync/Razzia-20261222)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `upstream-sync/Razzia-20261222` · גרסה `d651b3330c` · סונכרן `2026-12-22`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `upstream-sync/Razzia-20261222` · גרסה `325129e49d` · סונכרן `2026-12-22`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
