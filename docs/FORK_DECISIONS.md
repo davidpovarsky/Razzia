@@ -162,3 +162,14 @@ recorded" when it is unknown.
   show and needs a new review before it can ever be mounted.
 - **Guard:** `public-demo-catalogue.test.ts`, "starts Time Travellers without
   the removed ancient civilisation question".
+## 2026-12-23: The editor holds a finished transition, it does not pause it
+
+- **Problem:** Office round slides last one second, but their brushstroke and
+  subtitle need about two and a half. The editor paused the slide at its end,
+  so after Play the edited subtitle never appeared on the canvas. The full
+  preview and the live game showed it.
+- **Decision:** a transition that ran to its end counts as held, as in a live
+  game, so its entrance can finish. A pause before the end keeps its frame.
+- **If undone:** the subtitle is missing on the canvas after Play.
+- **Guard:** `studio-scene-preview-model.test.ts`, "holds a finished transition
+  instead of freezing its entrance".

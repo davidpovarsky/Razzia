@@ -1,7 +1,10 @@
 import type { Question } from "@razzia/common/types/game"
 import { sceneConfigSchema } from "@razzia/extensions/core"
 import { describe, expect, it } from "vitest"
-import { buildStudioScenePreviewContext } from "./studio-scene-preview-model"
+import {
+  buildStudioScenePreviewContext,
+  holdsFinishedTransition,
+} from "./studio-scene-preview-model"
 
 const quizId = "00000000-0000-4000-8000-000000000001"
 const pollId = "00000000-0000-4000-8000-000000000002"
@@ -128,4 +131,11 @@ describe("Shared native scene preview data", () => {
       buildStudioScenePreviewContext(recap).scenePreviewData.answerRecap?.items,
     ).toEqual([])
   })
+})
+
+it("holds a finished transition instead of freezing its entrance", () => {
+  expect(holdsFinishedTransition("transition", 1000, 1000)).toBe(true)
+  // A pause before the end still keeps the exact frame.
+  expect(holdsFinishedTransition("transition", 400, 1000)).toBe(false)
+  expect(holdsFinishedTransition("opening", 1000, 1000)).toBe(false)
 })
