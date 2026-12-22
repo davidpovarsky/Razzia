@@ -319,6 +319,8 @@
   .tzv4-scene-root
   :is(.q-frame .q-text, .choice-slot .answer-title) {
   font-family: var(--celebration-face);
+  /* The shared spacing was set for Georgia and closes the gaps between words. */
+  letter-spacing: -0.01em;
 }
 .tzv4-stage[data-theme-palette="birthday-spotlight"]
   [data-v4-choice]
