@@ -59,6 +59,7 @@ export function RevealMarkup({
           <div className="closed-book-face">
             <div className="cover-ornament corner-tl">{"✦"}</div>
             <div className="cover-ornament corner-tr">{"✦"}</div>
+            {/* A star, not the ZZ mark: game screens carry no Tadazz logo. */}
             <div className="cover-star" aria-hidden="true">
               {"✦"}
             </div>

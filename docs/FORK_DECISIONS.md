@@ -24,3 +24,22 @@ recorded" when it is unknown.
   paused. Removing the negative `animation-delay` brings the blank title back.
 - **Guard:** `birthday-motion.test.ts`, "shows the title and subtitle in full
   when a scene opens paused".
+
+## 2026-12-22: The Tadazz logo opens and closes a game, nothing in between
+
+- **Request:** the owner wants the Tadazz logo only at the beginning, not on
+  all game screens, and the same in every game.
+- **Problem:** six separate headers and the winner screen drew the logo, and
+  some designs hid it again with their own rules, so games disagreed.
+- **Decision:** no stage scene draws it. It stays in the shared opening, on the
+  join screen (`showsJoinScreenLogo` in `core/product-branding.ts`) and on the
+  shared closing curtain. The ZZ mark on the story book, its curtain and its
+  reveal counted as the logo and became a star. A show's own brand image is not
+  the Tadazz logo and is unchanged; only its Tadazz fallback left game screens.
+- **Layout:** round labels are centred, the winner cup is larger and the closing
+  words sit in the middle, because they fill the space the logo left. Restoring
+  the old positions leaves a lopsided header or an empty top half.
+- **Published packages:** Staff Party, Number Quest, Time Travellers and Office
+  Plot Twist packages draw a logo themselves and are immutable, so they still do.
+- **Guard:** `platform-rules.test.ts`, "Tadazz logo in ..." and "Tadazz logo
+  ownership". It covers every registered design and any new package version.
