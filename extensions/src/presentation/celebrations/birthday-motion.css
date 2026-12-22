@@ -544,3 +544,14 @@
 .tzv4-stage[data-theme-palette="birthday-spotlight"] .interlude-ray {
   display: none;
 }
+
+/* The dial is 150px across inside its ring; keep 12% clear beside the digits. */
+.tzv4-stage[data-theme-palette="birthday-spotlight"]:not(
+    [data-original-family]
+  ):not([data-native-layout="portrait"])
+  .countdown-floater
+  .countdown-value {
+  font-size: 40px;
+  letter-spacing: normal;
+  direction: ltr;
+}

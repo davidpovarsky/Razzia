@@ -55,6 +55,19 @@ function render(id: string, element: ReturnType<typeof createElement>) {
 }
 
 describe("occasion game stages", () => {
+  it("prepares question art from scenes that come before the questions", () => {
+    for (const [file, art] of [
+      ["./ThroughTheYearsMotion.tsx", '"gameplay"'],
+      ["./Big12Motion.tsx", "big12Art.gameplayBackground"],
+    ]) {
+      const source = css(file)
+      expect(source).toContain(art)
+      expect(source).toContain(
+        'usePreparedArt(questionArt, clip === "opening" || clip === "round")',
+      )
+    }
+  })
+
   it("opts all four games out of the lime voting glow", () => {
     const sheet = flat(css("../tadazz-v4/celebration-stage.css"))
     const rule =
