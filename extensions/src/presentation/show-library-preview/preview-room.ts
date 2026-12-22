@@ -21,6 +21,7 @@ export function previewRoom(frame: ApplicationPreviewFrame) {
       : []
   const directory = {
     ...projectLobbyJoin(lobby),
+    gameTitle: frame.show.title,
     lobbyTitle: lobby.lobbyTitle,
     instructions: lobby.instructions,
     playerDisplay: lobby.playerDisplay,

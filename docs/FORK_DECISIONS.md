@@ -83,6 +83,7 @@ recorded" when it is unknown.
 - **Winner:** the server sends final scores with this design's closing scene.
   Without them the closing has no winner to show. Other themes are unchanged.
   **Guard:** `package-leaderboard-metadata.test.ts`.
+
 ## 2026-12-22: Paused celebration screens keep their content
 
 - **Problem:** a paused entrance stays on its first, invisible step. A display
@@ -113,6 +114,7 @@ recorded" when it is unknown.
   `1.2.0` and `1.0.1` are published and unchanged.
 - **Guard:** `platform-rules.test.ts` and
   `qa/theme-package-fit/browser-check.mjs`, which fails on the old versions.
+
 ## 2026-12-22: Fitted stage text keeps one size
 
 - **Problem:** Perfect Pair titles shrank while on screen, from 64px to 36px in
@@ -128,6 +130,7 @@ recorded" when it is unknown.
 - **If undone:** titles shrink again. Without the slot limits, long titles are
   cut off, because the shrinking used to hide that.
 - **Guard:** `stage-fit-text.test.ts`.
+
 ## 2026-12-22: The MCP widget stores its animation worker as text
 
 - **Problem:** the release build of the self-contained chat widget failed. It was
@@ -139,6 +142,7 @@ recorded" when it is unknown.
   which blocks every release.
 - **Guard:** `compact-inline-workers.test.ts` and the size check in
   `build-full-show.mjs`.
+
 ## 2026-12-22: Celebration questions end before the clock
 
 - **Problem:** in Perfect Pair the clock covered the last letters of one-line
@@ -150,3 +154,38 @@ recorded" when it is unknown.
   Longer questions wrap to two lines instead.
 - **If undone:** the clock covers the end of long one-line questions.
 - **Guard:** `celebration-title-clock.test.ts`.
+
+## 2026-12-23: One themed join screen for every game
+
+- **Request:** Goldy asked that every game, after the Tadazz opening, has its own
+  themed join screen: phone number largest, PIN second, join steps, a paged
+  roster and a short glow for arrivals, with gentle movement behind it.
+- **Problem:** most games showed the same purple "JOIN THE SHOW / TADAZZ!"
+  screen, the PIN was larger than the phone number, Family Mix-Up showed a raw
+  text key, and Through the Years was almost black.
+- **Decision:** `ThemedLobby` is one layout. `themed-lobby-skin.ts` gives it each
+  theme's own picture and colours; the theme's own tokens are the default. It
+  replaces the separate Family, Perfect Pair, Through the Years and Big 12
+  lobbies. A background the host chose always stays visible. Pictures with a
+  show name painted at the top are cropped, because the game has its own name.
+- **Kept as they were:** Around the World, seating plans, the representatives
+  list and package lobbies, which are approved or published designs.
+- **Title:** the host's join title, or the game's own name. The Tadazz logo is on
+  this screen under the decision "The Tadazz logo opens and closes a game".
+- **Pages:** 30 callers to a page for 8 seconds in every theme. Perfect Pair (32,
+  5 seconds) and Through the Years (20) now follow the same rule.
+- **Phones held upright:** the join screen always has an upright layout.
+- **If undone:** games lose their own join screen and the PIN outranks the number.
+- **Guard:** `themed-lobby.test.ts` and `live-players.test.ts`.
+
+## 2026-12-23: A room without a register names its callers
+
+- **Problem:** every game starts with the setting "registered players". A room
+  with no register counted its callers but never listed one, so the join screen
+  stayed empty with "0 / 0" while people were connected.
+- **Decision:** while a room has no register, live or saved, and no seating plan,
+  that setting lists the connected callers. A caller without a name appears as
+  the last four digits. With a register, unregistered guests stay private as
+  before, and "Hide names" still hides everything.
+- **If undone:** the join screen of a normal phone game stays empty.
+- **Guard:** `public-directory.lobby-projection.test.ts`.

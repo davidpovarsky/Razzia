@@ -177,7 +177,7 @@ export type NativeStageCapability =
   | "perfect-pair-instructions"
   | "big12-interlude"
   | "big12-star-list"
-  | "through-years-lobby"
+  | "themed-lobby"
   | "royal-winner"
 
 export type RegisterNativeStageCapability = (
