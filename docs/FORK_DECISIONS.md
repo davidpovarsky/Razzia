@@ -139,3 +139,14 @@ recorded" when it is unknown.
   which blocks every release.
 - **Guard:** `compact-inline-workers.test.ts` and the size check in
   `build-full-show.mjs`.
+## 2026-12-22: Celebration questions end before the clock
+
+- **Problem:** in Perfect Pair the clock covered the last letters of one-line
+  questions, for example "...belong to?". The clock had been enlarged to fit its
+  artwork (4b155232), but the question kept its old width. Birthday and Through
+  the Years use the same frame and had almost no room left.
+- **Decision:** `--title-edge` in `celebration-stage.css` keeps the same clear
+  distance on both sides, so titles also stand centred under the round plaque.
+  Longer questions wrap to two lines instead.
+- **If undone:** the clock covers the end of long one-line questions.
+- **Guard:** `celebration-title-clock.test.ts`.

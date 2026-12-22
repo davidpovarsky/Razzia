@@ -321,6 +321,42 @@
     0 8px 16px #89663766;
 }
 
+/* The clock stands beside the question, so a one-line title must end before it:
+   without this room the clock covers the last letters. --title-edge is the clear
+   distance from each side of the 1920px stage; Perfect Pair's clock is larger.
+   The subtracted numbers are where the shared question frames already begin.
+   Physical sides on purpose: the clock stays on the right for Hebrew too. */
+.tzv4-stage:is(
+  [data-theme-palette="perfect-pair"],
+  [data-theme-palette="birthday-spotlight"],
+  [data-theme-palette="through-the-years"]
+) {
+  --title-edge: 285px;
+}
+.tzv4-stage[data-theme-palette="perfect-pair"][data-perfect-pair-theme] {
+  --title-edge: 305px;
+}
+.tzv4-stage[data-theme-palette]:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  ):not([data-original-family]):not([data-native-layout="portrait"])
+  .q-frame
+  .q-text {
+  padding-left: calc(var(--title-edge) - 168px);
+  padding-right: calc(var(--title-edge) - 239px);
+}
+.tzv4-stage[data-theme-palette]:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  ):not([data-original-family]):not([data-native-layout="portrait"])
+  .photo-question-panel
+  .q-text {
+  padding-left: calc(var(--title-edge) - 187px);
+  padding-right: calc(var(--title-edge) - 187px);
+}
+
 .tzv4-stage[data-theme-palette]:is(
     [data-theme-palette="perfect-pair"],
     [data-theme-palette="birthday-spotlight"],
