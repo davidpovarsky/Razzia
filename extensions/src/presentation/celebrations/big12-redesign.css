@@ -522,8 +522,16 @@
   inset: auto;
 }
 .tzv4-stage[data-theme-palette="the-big-12"][data-scene-paused="true"]
-  :is(.big12-balloon, .big12-rosette, .big12-clock-art, .guide-steps li) {
+  :is(.big12-balloon, .big12-rosette, .big12-clock-art) {
   animation-play-state: paused !important;
+}
+/* The preview holds this scene paused. Freezing the entrance on its first,
+   transparent frame left "How to play" without any steps. */
+.tzv4-stage[data-theme-palette="the-big-12"][data-scene-paused="true"]
+  .game-guide[data-game="the-big-12"]
+  .guide-steps
+  li {
+  animation: none !important;
 }
 .tzv4-stage[data-theme-palette="the-big-12"][data-reduced-motion="true"]
   :is(.big12-balloon, .big12-rosette, .big12-clock-art, .guide-steps li) {
@@ -836,4 +844,32 @@
   .choice-slot.is-text-answer[data-answer-layout]
   .answer-card {
   padding-inline: 124px 72px;
+}
+/* Phone text rows are flex boxes filled by the answer, so the shared static
+   badge was pushed off the screen. Keep the balloon inside its row. */
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]:not(
+    [data-original-family]
+  )
+  .choice-slot.is-text-answer[data-answer-layout="text"]
+  .answer-index {
+  position: absolute;
+  inset: 50% auto auto calc(9px / var(--scale));
+  translate: 0 -50%;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]:not(
+    [data-original-family]
+  )
+  .stage-round-pill {
+  color: var(--big12-plum);
+  background: var(--big12-paper);
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"]
+  .answer-index {
+  position: absolute;
+  grid-area: auto;
+  inset: calc(-8px / var(--scale)) auto auto calc(-4px / var(--scale));
+  z-index: 6;
 }

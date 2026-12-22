@@ -555,3 +555,39 @@
   letter-spacing: normal;
   direction: ltr;
 }
+
+/* Phone text rows are flex boxes filled by the answer, so the shared static
+   badge was pushed off the screen. Keep the balloon inside its row. */
+.tzv4-stage[data-theme-palette="birthday-spotlight"][data-native-layout="portrait"]:not(
+    [data-original-family]
+  )
+  .choice-slot.is-text-answer[data-answer-layout="text"]
+  .answer-index {
+  position: absolute;
+  inset: 50% auto auto calc(10px / var(--scale));
+  translate: 0 -50%;
+  box-sizing: border-box;
+  width: calc(32px / var(--scale));
+  height: calc(37px / var(--scale));
+  padding: 0;
+  font-size: calc(18px / var(--scale));
+  line-height: 1;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"][data-native-layout="portrait"]:not(
+    [data-original-family]
+  )
+  .countdown-label {
+  display: none;
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"][data-native-layout="portrait"]:not(
+    [data-original-family]
+  )
+  .countdown-floater
+  .countdown-value {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(14px / var(--scale));
+  letter-spacing: normal;
+  direction: ltr;
+}

@@ -1359,3 +1359,14 @@
 .tzv4-stage[data-theme-palette="through-the-years"] .tdz-stage-motion-layer {
   background: #3a1018;
 }
+
+/* The shared phone layout places badges in grid cell 2 / 2. An absolute tag
+   measures from that cell, which put each number beside another card. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette][data-through-the-years]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout]
+  .answer-index {
+  grid-area: auto;
+  max-width: none;
+}

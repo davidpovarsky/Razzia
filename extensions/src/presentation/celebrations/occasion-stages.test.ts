@@ -157,6 +157,47 @@ describe("occasion game stages", () => {
     expect(width).toBeLessThan(24)
   })
 
+  it.each([
+    ["the-big-12", "./big12-redesign.css"],
+    ["birthday-spotlight", "./birthday-motion.css"],
+  ])("keeps phone answer numbers inside their rows in %s", (id, sheet) => {
+    const rule = lastRule(
+      css(sheet),
+      id,
+      '[data-native-layout="portrait"]',
+      '.choice-slot.is-text-answer[data-answer-layout="text"] .answer-index',
+    )
+    expect(rule).toContain("position: absolute")
+    expect(rule).toContain("inset: 50% auto auto calc(")
+  })
+
+  it("anchors phone Big 12 balloons to their own photo", () => {
+    const rule = lastRule(
+      css("./big12-redesign.css"),
+      '[data-native-layout="portrait"]',
+      '.choice-slot[data-answer-layout="image"] .answer-index',
+    )
+    expect(rule).toContain("grid-area: auto")
+  })
+
+  it("anchors phone album tags to their own card", () => {
+    const rule = lastRule(
+      css("./through-the-years.css"),
+      '[data-native-layout="portrait"]',
+      ".answer-index",
+    )
+    expect(rule).toContain("grid-area: auto")
+  })
+
+  it("shows the Big 12 instruction steps while the scene is held", () => {
+    const rule = lastRule(
+      css("./big12-redesign.css"),
+      '[data-scene-paused="true"]',
+      ".guide-steps li",
+    )
+    expect(rule).toContain("animation: none")
+  })
+
   it("prints Big 12 answers in plum on their pale stationery", () => {
     const sheet = flat(css("./big12-redesign.css"))
     expect(sheet).toContain("--answer-caption-ink: var(--big12-plum)")
