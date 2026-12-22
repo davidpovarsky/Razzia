@@ -1,3 +1,4 @@
+import { staffAudienceText } from "../staff-placeholders"
 import officeSource from "../../../game-templates/office-plot-twist/show.json" with { type: "json" }
 import story from "./story.json" with { type: "json" }
 import staffSource from "../../../game-templates/staff-party/staff-party.tada.json" with { type: "json" }
@@ -1092,6 +1093,13 @@ export function getPublicDemo(id: string): PublicDemo | undefined {
     for (const card of show.cards) {
       if ("note" in card) {
         delete card.note
+      }
+
+      if (card.kind === "quiz" || card.kind === "survey") {
+        card.question = staffAudienceText(card.question)
+        for (const answer of card.answers) {
+          answer.text = staffAudienceText(answer.text)
+        }
       }
     }
 

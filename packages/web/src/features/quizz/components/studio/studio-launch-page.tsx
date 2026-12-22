@@ -1,6 +1,7 @@
 import Button from "@razzia/web/components/Button"
 import Card from "@razzia/web/components/Card"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
+import { isUnconfiguredMediaScene } from "@razzia/extensions/core/optional-media-scene"
 import { useNavigate } from "@tanstack/react-router"
 import {
   AlertTriangle,
@@ -36,8 +37,12 @@ export const StudioLaunchPage = () => {
 
     // Indexed legacy snapshots may reference a missing scene.
     // oxlint-disable-next-line typescript/no-unnecessary-condition -- Guard untrusted persisted timeline references.
-    return !s || !("mediaUrl" in s) || !s.mediaUrl?.trim()
+    return !s || s.kind !== "media"
   })
+  // An untouched optional slide is skipped by the live show, not a broken file.
+  const emptyMedia = mediaItems.some((m) =>
+    isUnconfiguredMediaScene(scenes[m.sceneId]),
+  )
 
   const hasQuestions = questionItems.length > 0
   const participantCount = extras?.roster
@@ -124,6 +129,12 @@ export const StudioLaunchPage = () => {
             <AlertTriangle className="size-5 shrink-0" />
             <span>{t("Missing image or video", { ns: "tadazzSite" })}</span>
           </div>
+        )}
+
+        {emptyMedia && (
+          <p role="status" className="text-muted-foreground text-sm">
+            {t("extensions:studio.launch.missingMediaWarning")}
+          </p>
         )}
 
         {/* Summary Grid */}

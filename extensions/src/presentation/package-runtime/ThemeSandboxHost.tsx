@@ -4,6 +4,7 @@ import {
   useEffect,
   useCallback,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -31,6 +32,7 @@ import { ScoredWinnerStage } from "../tadazz-show/WinnerCelebration"
 import { scoredWinnerFromSnapshot } from "../tadazz-show/scored-winner"
 import { StaffPartyMotionLayer, staffMotionFor } from "./staff-party-motion"
 import { usesStaffPartyMotion } from "../../core/staff-scene-motion"
+import { staffAudienceSnapshot } from "../../core/staff-placeholders"
 
 type ThemeSandboxHostProps = Omit<
   Parameters<typeof ThemeSandboxFrame>[0],
@@ -98,9 +100,15 @@ function PackageWinnerStage({
 
 /** Scored finales are platform-owned so existing sandbox themes inherit one
  * winner reveal even if their published runtime ships older winner artwork. */
-export function ThemeSandboxHost(props: ThemeSandboxHostProps) {
-  const { snapshot, overlay, onReady } = props
+export function ThemeSandboxHost(input: ThemeSandboxHostProps) {
   const definition = useOptionalShowTheme()?.definition
+  const staffParty = definition?.id === "staff-party-original"
+  const snapshot = useMemo(
+    () => (staffParty ? staffAudienceSnapshot(input.snapshot) : input.snapshot),
+    [staffParty, input.snapshot],
+  )
+  const props = { ...input, snapshot }
+  const { overlay, onReady } = props
   const staffMotion = usesStaffPartyMotion(definition)
   const staffClosing =
     staffMotion &&
