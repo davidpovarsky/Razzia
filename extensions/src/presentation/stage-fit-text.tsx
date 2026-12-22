@@ -1,6 +1,67 @@
 import { useLayoutEffect, useRef, type CSSProperties } from "react"
 import { registerSharedAnswerFont } from "./shared-answer-font"
 
+function readSlot(box: HTMLElement) {
+  const css = getComputedStyle(box)
+
+  return {
+    max: parseFloat(css.fontSize),
+    width:
+      box.clientWidth -
+      parseFloat(css.paddingLeft) -
+      parseFloat(css.paddingRight),
+    height:
+      box.clientHeight -
+      parseFloat(css.paddingTop) -
+      parseFloat(css.paddingBottom),
+  }
+}
+
+/** Empty while the slot has no usable size. */
+function slotSignature(box: HTMLElement) {
+  const { max, width, height } = readSlot(box)
+
+  return width > 0 && height > 0 && max > 0
+    ? `${Math.round(width * 10)}x${Math.round(height * 10)}@${max}`
+    : ""
+}
+
+/** Set the largest size that fits the slot; returns whether it still overflows. */
+export function fitStageText(
+  box: HTMLElement,
+  child: HTMLElement,
+  minFontSize: number,
+): boolean {
+  const { max } = readSlot(box)
+  // Measure at the theme size, never at the size an earlier fit chose. A frame
+  // that follows its text would otherwise give a smaller slot on every pass,
+  // and the text would keep shrinking on screen.
+  child.style.fontSize = `${max}px`
+  const { width, height } = readSlot(box)
+  const fits = () =>
+    child.scrollHeight <= height + 1 && child.scrollWidth <= width + 1
+
+  if (fits()) {
+    return false
+  }
+
+  let low = Math.min(minFontSize, max),
+    high = max
+  for (let i = 0; i < 9; i += 1) {
+    const mid = (low + high) / 2
+    child.style.fontSize = `${mid}px`
+
+    if (fits()) {
+      low = mid
+    } else {
+      high = mid
+    }
+  }
+  child.style.fontSize = `${low}px`
+
+  return !fits()
+}
+
 /** Fit the text inside its reserved stage slot, independent of viewport scaling. */
 export function StageFitText({
   as: Tag = "div",
@@ -50,49 +111,17 @@ export function StageFitText({
         return
       }
 
-      const css = getComputedStyle(box)
-      const max = parseFloat(css.fontSize)
-      const w =
-        box.clientWidth -
-        parseFloat(css.paddingLeft) -
-        parseFloat(css.paddingRight)
-      const h =
-        box.clientHeight -
-        parseFloat(css.paddingTop) -
-        parseFloat(css.paddingBottom)
+      const before = slotSignature(box)
 
-      if (!(w > 0 && h > 0 && max > 0)) {
+      if (!before || (!force && before === lastSignature)) {
         return
       }
 
-      const signature = `${Math.round(w * 10)}x${Math.round(h * 10)}@${max}`
-
-      if (!force && signature === lastSignature) {
-        return
-      }
-
-      lastSignature = signature
-      const fits = () =>
-        child.scrollHeight <= h + 1 && child.scrollWidth <= w + 1
-      child.style.fontSize = `${max}px`
-
-      if (!fits()) {
-        let low = Math.min(minFontSize, max),
-          high = max
-        for (let i = 0; i < 9; i += 1) {
-          const mid = (low + high) / 2
-          child.style.fontSize = `${mid}px`
-
-          if (fits()) {
-            low = mid
-          } else {
-            high = mid
-          }
-        }
-        child.style.fontSize = `${low}px`
-      }
-
-      box.dataset.fitOverflow = String(!fits())
+      const overflows = fitStageText(box, child, minFontSize)
+      // Remember the settled slot, which a frame that follows its text only
+      // reaches after the fit.
+      lastSignature = slotSignature(box)
+      box.dataset.fitOverflow = String(overflows)
     }
     const scheduleFit = () => {
       if (stopped || rafId) {

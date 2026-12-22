@@ -371,8 +371,9 @@
   .full-show-root
   .pp-instructions[data-instructions-refreshed]
   .pp-instructions__header {
+  /* The title fills the header and centres itself. Centring it here instead
+     left it no fixed height, so its fitted size followed its own text. */
   grid-template-rows: minmax(0, 1fr);
-  align-items: center;
 }
 
 .tzv4-stage .full-show-root .pp-instructions__steps[data-card-art="loading"] {

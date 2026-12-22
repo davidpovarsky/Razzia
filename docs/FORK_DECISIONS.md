@@ -72,3 +72,17 @@ recorded" when it is unknown.
   The podium is not told how far it has played, so showing them could reveal
   the winners early. They appear on resume.
 - **Guard:** `held-entrances.test.ts`.
+
+## 2026-12-22: Fitted stage text keeps one size
+
+- **Problem:** Perfect Pair titles shrank while on screen, from 64px to 36px in
+  about four seconds, on the live site too. `StageFitText` measured its frame at
+  the size an earlier fit had chosen. A frame that follows its text was then
+  smaller on every pass, so the text shrank again.
+- **Decision:** the shared fitter measures at the theme size first, as the
+  shared answer fitter already does. Perfect Pair text slots now limit the text
+  box itself, so long titles still shrink to fit, and leave room for the tall
+  Heebo letters, so short titles reach their design size.
+- **If undone:** titles shrink again. Without the slot limits, long titles are
+  cut off, because the shrinking used to hide that.
+- **Guard:** `stage-fit-text.test.ts`.

@@ -28,12 +28,35 @@
   animation: pp-motion-rise 550ms both;
 }
 
+/* A column with a height limit is the slot its text is fitted to: the text box
+   follows short text and stops at the limit, so long titles still shrink. */
+.pp-motion__title,
+.pp-motion__subtitle,
+.pp-motion__names,
+.pp-podium__heading,
+.pp-podium__name {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pp-motion__fit {
+  flex: 0 1 auto;
+  min-block-size: 0;
+}
+
+/* Heebo's letters are taller than these tight lines. Without this room even a
+   one-line title counts as overflowing and never reaches its design size.
+   !important: the shared text fitter sets its padding inline. */
+.pp-motion__copy .stage-fit-text {
+  padding-block: 0.18em !important;
+}
+
 .pp-motion__title,
 .pp-motion__subtitle {
-  display: grid;
   width: 100%;
   min-width: 0;
-  align-items: center;
   overflow: hidden;
   font: 650 88px/1.12
     var(--pp-font, "Heebo Perfect Pair", "Rubik Variable", Rubik, sans-serif);
@@ -61,9 +84,11 @@
 }
 
 .pp-motion[data-perfect-pair-scene="opening"] .pp-motion__title {
+  max-block-size: 190px;
   font-size: 68px;
 }
 .pp-motion[data-perfect-pair-scene="opening"] .pp-motion__subtitle {
+  max-block-size: 130px;
   font-size: 34px;
 }
 
@@ -309,8 +334,6 @@
 }
 
 .pp-motion__names {
-  display: grid;
-  align-items: center;
   width: 100%;
   max-block-size: 115px;
   margin: 0;
