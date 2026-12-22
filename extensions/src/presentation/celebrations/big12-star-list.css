@@ -460,3 +460,49 @@
   margin-inline-start: 12px;
   font-size: calc(12px / var(--scale));
 }
+
+/* The wide heading stood in dark ink across the painted frame. It now has the
+   approved paper plaque, clear of the first row. */
+.tzv4-stage[data-theme-palette="the-big-12"]:not(
+    [data-native-layout="portrait"]
+  )
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art]):not(
+    :has([data-big12-star-list-ribbon])
+  ) {
+  .leader-head {
+    top: 58px;
+    left: 50%;
+    right: auto;
+    width: max-content;
+    max-width: 1500px;
+    translate: -50% 0;
+    padding: 24px 84px 28px;
+    border: 5px solid #d9a3bd;
+    border-radius: 74px;
+    background: linear-gradient(180deg, #fffaf1, #f8eadb);
+    box-shadow:
+      inset 0 0 0 5px #fffdf8,
+      0 8px 0 #a8527c,
+      0 18px 26px #2d123f59;
+  }
+  .leader-board {
+    top: 268px;
+    gap: 18px;
+  }
+  .team-rank {
+    width: 108px;
+    height: 104px;
+    margin: -8px 0;
+    padding-top: 6px;
+    font-size: 48px;
+    font-weight: 850;
+  }
+  .team-row {
+    grid-template-columns: 108px minmax(0, 1fr) max-content;
+  }
+  .team-score small {
+    display: inline;
+    margin-inline-start: 10px;
+    font-size: 32px;
+  }
+}

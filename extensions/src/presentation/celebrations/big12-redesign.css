@@ -896,3 +896,363 @@
   width: 470px;
   min-height: 76px;
 }
+
+/* Landscape question screens, closer to the approved "Text only", "Photo only",
+   "Main photo" and "Results" designs. */
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family]):not(
+    [data-native-layout="portrait"]
+  ) {
+  .q-frame,
+  .photo-question-panel {
+    top: 112px;
+    height: 194px;
+    padding: 8px 40px;
+  }
+  .q-frame .q-text,
+  .photo-question-panel .q-text {
+    font-size: 76px;
+    line-height: 1.08;
+  }
+  .stage-round-pill {
+    top: 44px;
+    right: auto;
+    left: 96px;
+    width: 1483px;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  /* Cards of every shape keep the waves of the stationery undistorted: the
+     corners and edges are sliced, where stretching squeezed them into zigzags. */
+  .answers:not(.recap-answers) .answer-card,
+  .photo-options .photo-option {
+    border: 0;
+    border-radius: 40px;
+    background: #f6ead9;
+  }
+  .answers:not(.recap-answers) .answer-card::before,
+  .photo-options .photo-option::before {
+    content: "" !important;
+    display: block;
+    position: absolute;
+    inset: -8px;
+    z-index: -2;
+    width: auto;
+    height: auto;
+    opacity: 1;
+    background: none;
+    border: 54px solid transparent;
+    border-image: var(--big12-card-art) 200 fill / 54px round;
+    pointer-events: none;
+  }
+  .photo-options .photo-option::before {
+    border-width: 42px;
+    border-image-width: 42px;
+  }
+  /* The slot itself is not a card: its own fill and glow drew a second box. */
+  .answers:not(.recap-answers) > .choice-slot.tz-card {
+    background: none;
+    box-shadow: none;
+    outline: 0;
+  }
+
+  .answers.text-answers:not(.recap-answers) {
+    inset: 372px 130px 142px !important;
+    gap: 44px 52px;
+  }
+  .answers.text-answers[data-count="2"]:not(.recap-answers) {
+    inset: 440px 130px 290px !important;
+  }
+  .answers.text-answers[data-count="5"]:not(.recap-answers) {
+    inset: 356px 130px 116px !important;
+    gap: 30px 52px;
+  }
+  .choice-slot.is-text-answer[data-answer-layout] .answer-card {
+    padding: 26px 176px 26px 124px;
+  }
+  .choice-slot.is-text-answer[data-answer-layout] .answer-title {
+    font-size: 80px;
+  }
+  /* A long word makes the shared size smaller; it is never cut in two. */
+  .choice-slot[data-answer-layout] :is(.answer-title, .answer-title *),
+  .photo-option :is(.photo-option-label, .photo-option-label *) {
+    overflow-wrap: normal !important;
+    word-break: normal;
+  }
+  /* Plum answers must stay readable on the fill, and the wavy edge around it. */
+  [data-v4-choice].is-correct {
+    --result-card-accent: #4fb873;
+  }
+  [data-v4-choice].is-incorrect {
+    --result-card-accent: #e07f90;
+  }
+  [data-v4-choice] [data-full-card-result-fill] {
+    inset: 9px !important;
+    border-radius: 32px !important;
+  }
+  .choice-slot.is-text-answer[data-result="false"] .answer-figure {
+    translate: 26px 0;
+  }
+  .answers:not(.recap-answers)[data-answer-layout="image"] {
+    inset: 392px 110px auto !important;
+    gap: 40px;
+  }
+  .choice-slot[data-answer-layout="image"][data-result] .answer-card {
+    height: 548px;
+    padding: 30px 30px 84px;
+    background: #f6ead9;
+  }
+  &[data-theme-palette][data-theme-palette]
+    .choice-slot[data-answer-layout="image"][data-result]
+    .answer-title {
+    font-size: 50px;
+    background: none;
+    height: 128px;
+    max-height: none;
+  }
+  &[data-theme-palette][data-theme-palette]
+    .choice-slot[data-answer-layout="image"][data-result]
+    .answer-figure:has(.answer-title) {
+    grid-template-rows: minmax(0, 1fr) 128px !important;
+  }
+  /* The clock leaves its corner when voting closes. The notice takes that place,
+     clear of the answer cards that now reach almost to the lower edge. */
+  .vote-status.locked-status {
+    --vote-status-anchor-x: 0%;
+    z-index: 8;
+    top: 176px;
+    right: auto;
+    bottom: auto;
+    left: 1600px;
+    box-sizing: border-box;
+    width: 288px;
+    min-width: 0;
+    min-height: 72px;
+    gap: 12px;
+    padding: 10px 14px;
+    transform: none;
+  }
+  .vote-status.locked-status strong {
+    font-size: 26px;
+    letter-spacing: 0.03em;
+  }
+
+  .choice-slot[data-answer-layout][data-result]
+    .answer-index:has(.big12-choice-mark) {
+    inset: -48px auto auto -30px;
+    width: 146px;
+    height: 182px;
+    transform: none;
+  }
+  .choice-slot .big12-choice-mark :is(.big12-balloon, .big12-rosette) > span {
+    font-size: 66px;
+    font-weight: 750;
+  }
+  .choice-slot .big12-choice-mark .big12-rosette > span {
+    font-size: 56px;
+  }
+
+  [data-v4-choice] :is(.result-percentage, .photo-choice-result) {
+    inset: auto 34px 22px auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 58px;
+    font-weight: 750;
+  }
+  .choice-slot.is-text-answer .result-percentage {
+    inset: 50% 34px auto auto;
+    translate: 0 -50%;
+  }
+  .photo-options[data-answer-layout="text"] .photo-choice-result {
+    inset: 50% 38px auto auto;
+    translate: 0 -50%;
+  }
+  .photo-options[data-answer-layout="text"] .photo-option {
+    padding: 14px 176px 14px 132px !important;
+  }
+  .photo-options[data-answer-layout="text"] .photo-option-label {
+    font-size: 72px;
+  }
+  .photo-options:not([data-count="5"], [data-count="6"])
+    .photo-option
+    .photo-choice-label {
+    left: -14px;
+    width: 112px;
+    height: 142px;
+  }
+  .photo-options:not([data-count="5"], [data-count="6"])
+    .photo-option
+    .big12-choice-mark
+    :is(.big12-balloon, .big12-rosette)
+    > span {
+    font-size: 50px;
+    font-weight: 750;
+  }
+  /* A losing answer stays readable; the fill alone carries the verdict. */
+  .photo-option.is-incorrect {
+    opacity: 1;
+  }
+  /* Handwriting and instruments lose their meaning when the ends are cut off. */
+  .choice-slot[data-answer-layout="image"]
+    .answer-image:is(
+      [src*="the-big-12-example-handwriting-"],
+      [src*="the-big-12-example-instrument-"]
+    ) {
+    object-fit: contain !important;
+  }
+  .photo-question-img {
+    object-fit: contain;
+  }
+}
+
+/* The shared beams, bulbs and veil belong to the Classic show stage. */
+.tzv4-stage[data-theme-palette="the-big-12"][data-v4-scene="leaderboard"]
+  :is(.rail, .ambient, .veil) {
+  display: none;
+}
+
+/* Final podium: the approved three gift boxes with a paper name card on each,
+   on the dark plum stage. They were flat striped tiles with tiny names. */
+.tzv4-stage[data-theme-palette="the-big-12"]:not(
+    [data-native-layout="portrait"]
+  ):has([data-big12-podium]) {
+  .stage-bg {
+    background:
+      radial-gradient(
+        ellipse 62% 15% at 50% 95%,
+        #f8d9ae 0 60%,
+        transparent 62%
+      ),
+      radial-gradient(
+        ellipse 66% 18% at 50% 97%,
+        #b9864f 0 60%,
+        transparent 62%
+      ),
+      linear-gradient(transparent 82%, #2a0d33 82%, #4b1c4f),
+      radial-gradient(ellipse at 50% 46%, #a8407c99, transparent 58%),
+      repeating-linear-gradient(
+        90deg,
+        #2c0c33 0,
+        #5d2157 38px,
+        #3a1141 74px,
+        #2c0c33 96px
+      ) !important;
+  }
+  [data-big12-podium] .leader-board {
+    inset: 262px 190px 62px;
+    gap: 34px;
+  }
+  [data-big12-podium] .team-row[data-place] {
+    --box: url("/tadazz-show/celebrations/the-big-12/1.5.0/assets/gift-box-gold.svg");
+    --box-height: 310px;
+    box-sizing: border-box;
+    position: relative;
+    height: calc(var(--box-height) + 186px);
+    grid-template-rows: 100px 74px minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--box) center bottom / 100% var(--box-height) no-repeat;
+  }
+  [data-big12-podium] .team-row[data-place="1"] {
+    --box: url("/tadazz-show/celebrations/the-big-12/1.5.0/assets/gift-box-rose.svg");
+    --box-height: 470px;
+  }
+  [data-big12-podium] .team-row[data-place="2"] {
+    --box: url("/tadazz-show/celebrations/the-big-12/1.5.0/assets/gift-box-lilac.svg");
+    --box-height: 380px;
+  }
+  [data-big12-podium] .team-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 12px auto;
+    height: 188px;
+    z-index: -1;
+    border: 5px solid #d9a94f;
+    border-radius: 60px;
+    background: linear-gradient(180deg, #fffaf1, #f8e6d2);
+    box-shadow:
+      inset 0 0 0 5px #fffdf8,
+      0 10px 18px #1b082880;
+  }
+  [data-big12-podium] .team-name {
+    order: 1;
+    box-sizing: border-box;
+    height: 100px;
+    padding: 12px 40px 0;
+    font-size: 54px;
+    font-weight: 650;
+  }
+  [data-big12-podium] .team-score {
+    order: 2;
+    padding: 0;
+    background: none;
+    font-size: 54px;
+    font-weight: 650;
+  }
+  [data-big12-podium] .team-score :is(.tz-rolling-score, small) {
+    text-shadow: none;
+  }
+  [data-big12-podium] .team-score small {
+    margin-inline-start: 10px;
+    font-size: 32px;
+  }
+  [data-big12-podium] .team-rank {
+    order: 3;
+    align-self: center;
+    display: grid;
+    place-items: center;
+    width: 168px;
+    height: 160px;
+    margin-top: 112px;
+    padding-top: 10px;
+    font-size: 76px;
+    font-weight: 650;
+  }
+  [data-big12-podium] .team-row[data-place="3"] .team-rank {
+    width: 138px;
+    height: 132px;
+    margin-top: 124px;
+    font-size: 62px;
+  }
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not(
+    [data-native-layout="portrait"]
+  )
+  [data-big12-podium]
+  .leader-head {
+  top: 48px;
+  left: 50%;
+  right: auto;
+  width: max-content;
+  max-width: 1500px;
+  translate: -50% 0;
+  padding: 14px 84px 20px;
+  border: 5px solid #d9a94f;
+  border-radius: 74px;
+  background: linear-gradient(180deg, #fffaf1, #f8eadb);
+  box-shadow:
+    inset 0 0 0 5px #fffdf8,
+    0 14px 24px #1b082880;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not(
+    [data-native-layout="portrait"]
+  )
+  [data-big12-podium][data-reveal-from-rank]
+  .leader-head
+  h2 {
+  margin: 0;
+  color: #632445;
+  font-size: 78px;
+  line-height: 1.15;
+  text-shadow: none;
+}
