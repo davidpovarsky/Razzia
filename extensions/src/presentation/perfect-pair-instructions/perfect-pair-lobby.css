@@ -264,3 +264,29 @@
   ) {
   animation: none !important;
 }
+
+/* Callers read the number first, then the PIN; the heading stays below both. */
+.tzv4-stage:not([data-native-layout="portrait"])
+  [data-perfect-pair-lobby]
+  .tz-x-eyebrow {
+  font-size: 58px;
+  text-shadow: none;
+}
+.tzv4-stage:not([data-native-layout="portrait"])
+  [data-perfect-pair-lobby].tz-unified-lobby
+  .tz-lobby-join {
+  --join-phone-size: 94px;
+  --join-pin-size: 80px;
+}
+.tzv4-stage:not([data-native-layout="portrait"])
+  [data-perfect-pair-lobby].tz-unified-lobby[data-has-public-board="true"]
+  .tz-lobby-join {
+  left: 5%;
+  width: 41%;
+}
+.tzv4-stage:not([data-native-layout="portrait"])
+  [data-perfect-pair-lobby].tz-unified-lobby[data-has-public-board="true"]
+  .tz-unified-lobby-details {
+  left: 48%;
+  right: 5%;
+}

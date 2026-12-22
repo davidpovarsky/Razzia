@@ -12,7 +12,7 @@
     Rubik,
     sans-serif
   );
-  text-shadow: 0 2px 12px #071b12;
+  text-shadow: none;
 }
 
 .pp-motion__copy {
@@ -56,7 +56,6 @@
 .pp-motion[data-perfect-pair-scene="opening"] .pp-motion__copy {
   inset: 18% 32% 51%;
   color: #15382c;
-  text-shadow: 0 1px 10px #fff2cf;
   gap: 12px;
   animation-delay: 2.5s;
 }
@@ -140,7 +139,6 @@
   color: #103c2e;
   font-size: 62px;
   font-weight: 650;
-  text-shadow: 0 1px 4px #fff2cb;
 }
 
 .pp-podium__score {
@@ -194,6 +192,7 @@
   inline-size: auto;
   max-inline-size: none;
   color: #fff6dc;
+  text-shadow: none;
   overflow-wrap: anywhere;
 }
 

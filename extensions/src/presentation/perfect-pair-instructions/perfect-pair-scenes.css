@@ -340,7 +340,7 @@
   color: #fff2ce;
   font-size: 82px;
   font-weight: 650;
-  text-shadow: 0 4px 14px #071f19;
+  text-shadow: none;
 }
 .tzv4-stage[data-perfect-pair-theme]
   [data-perfect-pair-scoreboard]
@@ -409,4 +409,33 @@
   font-family: var(--pp-font);
   font-weight: 600;
   letter-spacing: normal;
+}
+
+/* The supplied clock is square artwork whose usable dial is 70% of its width,
+   centred 54% down. Size the ring and digits from that dial, not the bounds. */
+.tzv4-stage[data-perfect-pair-theme]:not([data-original-family]):not(
+    [data-native-layout="portrait"]
+  )
+  .countdown-floater {
+  top: 40px;
+  right: 58px;
+  width: 250px;
+  height: 250px;
+}
+.tzv4-stage[data-perfect-pair-theme]:not([data-original-family]):not(
+    [data-native-layout="portrait"]
+  )
+  .countdown-ring {
+  inset: 17% 13% 9%;
+}
+.tzv4-stage[data-perfect-pair-theme]:not([data-original-family]):not(
+    [data-native-layout="portrait"]
+  )
+  .countdown-floater
+  .countdown-value {
+  top: 54%;
+  inset-inline: 22%;
+  font-size: 45px;
+  letter-spacing: normal;
+  direction: ltr;
 }
