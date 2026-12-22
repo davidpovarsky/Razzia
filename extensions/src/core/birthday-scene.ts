@@ -7,6 +7,7 @@ export const BIRTHDAY_ROUND_MOTIONS = [
   "memory-album",
   "through-the-years",
   "personal-memories",
+  "spotlight",
 ] as const
 
 const personFields = {

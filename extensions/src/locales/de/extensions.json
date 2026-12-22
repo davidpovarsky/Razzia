@@ -755,7 +755,8 @@
       "cardNameLabel": "Kartenname",
       "cardNameHint": "Wird im Ablauf verwendet. Die Vorlage dieses Themas legt den Titel auf der Bühne fest.",
       "lottieInvalidFile": "Bitte eine gültige Lottie-JSON-Datei auswählen.",
-      "lottieUploaded": "Animation hochgeladen."
+      "lottieUploaded": "Animation hochgeladen.",
+      "birthdaySpotlight": "Im Rampenlicht"
     },
     "accessibility": {
       "dragInstructions": "Drücke die Leertaste, um eine Karte aufzunehmen, die Pfeiltasten zum Verschieben, die Leertaste oder Eingabetaste zum Ablegen und Escape zum Abbrechen.",

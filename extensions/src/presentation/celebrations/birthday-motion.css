@@ -26,6 +26,12 @@
   --birthday-copy-left: 44%;
   --birthday-copy-width: 61%;
 }
+/* This stage keeps its star on the right and its clear wall on the left. */
+.tdz-birthday-scene[data-birthday-scene="spotlight"] {
+  --birthday-copy-top: 43%;
+  --birthday-copy-left: 36%;
+  --birthday-copy-width: 44%;
+}
 .tdz-birthday-scene[data-birthday-scene="tribute"] {
   --birthday-copy-top: 48%;
   --birthday-copy-width: 52%;
@@ -596,4 +602,11 @@
 .tdz-birthday-scene,
 .tzv4-stage[data-theme-palette="birthday-spotlight"] {
   font-family: var(--show-theme-font, "Rubik Variable", Rubik, sans-serif);
+}
+@container (max-aspect-ratio: 1/1) {
+  .tdz-birthday-scene[data-birthday-scene="spotlight"]
+    .tdz-birthday-motion
+    :is(img, video) {
+    object-position: 88% 50%;
+  }
 }

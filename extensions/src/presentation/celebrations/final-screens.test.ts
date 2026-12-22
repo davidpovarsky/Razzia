@@ -140,7 +140,9 @@ it("counts only marked rounds of the two games", () => {
     kind: "transition",
     birthday: { kind: "round", motion },
   }))
-  expect(authoredCelebrationRound("birthday-spotlight", rounds)).toBe(5)
+  expect(authoredCelebrationRound("birthday-spotlight", rounds)).toBe(
+    BIRTHDAY_ROUND_MOTIONS.length,
+  )
   expect(authoredCelebrationRound("the-big-12", rounds)).toBeUndefined()
   expect(
     authoredCelebrationRound("birthday-spotlight", [{ kind: "transition" }]),
