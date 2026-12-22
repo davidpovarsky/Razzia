@@ -55,6 +55,12 @@ function asset(base: string, name: string) {
 }
 const id2 = (n: number) => String(Math.max(0, n)).padStart(2, "0")
 
+/** Perfect Pair and Birthday Spotlight share occasion-gameplay.css. */
+const isFramedOccasion = (
+  definition: Parameters<typeof isPerfectPairTheme>[0],
+) =>
+  isPerfectPairTheme(definition) || definition?.id === "birthday-spotlight"
+
 export function labelsFor(data: TadazzV4Data): TadazzV4Labels {
   return {
     ...TADAZZ_V4_LABELS,
@@ -372,6 +378,7 @@ export function FivePictureAnswersV4({
   const { portrait } = useNativeStageLayout()
   const throughYears = isThroughTheYearsTheme(useOptionalShowTheme()?.definition)
   const world = isAroundTheWorldTheme(useOptionalShowTheme()?.definition)
+  const framedOccasion = isFramedOccasion(useOptionalShowTheme()?.definition)
   const rawAnswers = (recap ? data.winners : data.answers) ?? []
   const page = Math.max(0, data.page ?? 0)
   const pageSize = recap ? (data.recapPageSize ?? 5) : 5
@@ -429,6 +436,7 @@ export function FivePictureAnswersV4({
         .join(" ")}
       style={
         (throughYears && answers.length === 4 && !recap) ||
+          (framedOccasion && !recap) ||
           (world && !recap) ||
           portrait || !hasImages || (recap && answers.length === 5)
           ? undefined
@@ -662,6 +670,9 @@ export function QuestionImageV4({
   const big12 = definition?.id === BIG12_DESIGN_ID
   const throughYears = isThroughTheYearsTheme(definition)
   const world = isAroundTheWorldTheme(definition)
+  const { portrait } = useNativeStageLayout()
+  // The same card as in every other question of the game, photo or no photo.
+  const framedOccasion = !portrait && isFramedOccasion(definition)
   const options: TadazzV4Answer[] = data.answers?.length
     ? data.answers
     : (data.questionOptions ?? []).map((o) => ({
@@ -738,7 +749,7 @@ export function QuestionImageV4({
           const title =
             answer.title || answer.alt || `${tx.choiceLabel} ${i + 1}`
           const winner = winners.includes(i)
-          if (throughYears || world) {
+          if (throughYears || world || framedOccasion) {
             return (
               <AnswerSlotV4
                 key={i}
@@ -876,6 +887,12 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
     topThree.every((team) => team.score > 0) &&
     new Set(topThree.map((team) => team.score)).size === topThree.length &&
     allTeams[3]?.score !== topThree[2].score
+  // The catalogue title is "The Family Scoreboard · Round 1"; the approved
+  // design sets the round on its own line. Any other title stays whole.
+  const scoreboardTitle =
+    perfectPair && !layout.portrait && data.revealFromRank === 5
+      ? /^(.+) · (Round \d+)$/u.exec(data.title ?? "")
+      : null
   const page = Math.max(0, data.page ?? 0)
   const pageSize = throughYears || world ? 5 : 4
   const visibleTeams = birthdayPodium || big12Podium
@@ -905,14 +922,6 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       data-world-leaderboard={world ? "" : undefined}
     >
       <Big12StarListArt data={data} />
-      {perfectPair && data.revealFromRank === 5 && allTeams.length > 0 && (
-        <img
-          className="pp-scoreboard-trophy"
-          src="/tadazz-show/celebrations/perfect-pair/1.2.0/instructions/trophy.webp"
-          alt=""
-          draggable={false}
-        />
-      )}
       {throughYears && !layout.portrait && (
         <img
           className="through-years-leader-hero"
@@ -926,9 +935,13 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       )}
       <header className="leader-head">
         <h2 data-studio-element="title">
-          {data.title ||
+          {scoreboardTitle?.[1] ||
+            data.title ||
             (data.teamMode === false ? tx.leaderboard : tx.teamLeaderboard)}
         </h2>
+        {scoreboardTitle && (
+          <p className="pp-scoreboard-round">After {scoreboardTitle[2]}</p>
+        )}
       </header>
       <div className="leader-board">
         {visibleTeams.map((team, i) => {

@@ -1,0 +1,607 @@
+/* The question, result and scoreboard screens of the two framed occasion games.
+   Perfect Pair follows the approved "Text answer", "Photo answer", "Main photo",
+   "Whole card result" and "Family scoreboard" designs; Birthday Spotlight shares
+   the geometry with its own blue and gold skin. Phones keep native-portrait.css,
+   which is why every rule here excludes the portrait layout. */
+.tzv4-stage:is(
+    [data-perfect-pair-theme],
+    [data-theme-palette="birthday-spotlight"]
+  )[data-theme-palette]:not([data-original-family]):not(
+    [data-native-layout="portrait"]
+  ) {
+  /* The wide cards leave room for a larger line than the shared 62px. */
+  .q-frame,
+  .photo-question-panel {
+    top: 146px;
+    left: 160px;
+    right: 231px;
+    width: auto;
+    min-height: 0;
+    height: 176px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .photo-question-panel::before,
+  .photo-question-panel::after {
+    display: none;
+  }
+  .q-frame .q-text,
+  .photo-question-panel .q-text {
+    font-size: 74px;
+    color: var(--celebration-question-ink, #143529);
+    padding-left: calc(var(--title-edge) - 168px);
+    padding-right: calc(var(--title-edge) - 239px);
+  }
+
+  /* A question with its own photo stands on the same panel as every other one. */
+  .tzv4-scene-root:has(.photo-question-panel)::before {
+    content: "";
+    position: absolute;
+    inset: 42px 42px 58px;
+    border: 4px solid #b27836;
+    border-radius: var(--celebration-mat-radius, 145px 19px 145px 19px);
+    background: var(
+      --celebration-mat,
+      radial-gradient(ellipse at 35% 28%, #fff7e9, transparent 65%),
+      linear-gradient(138deg, #f7ecd7 14%, #f4e7d0 76%, #e7d3af)
+    );
+    box-shadow:
+      inset 0 0 0 3px #ffecb4,
+      inset 0 0 0 7px #bd9a58,
+      0 0 0 3px #f6d687,
+      0 16px 38px #091c15a6;
+    pointer-events: none;
+  }
+  &:has(.photo-question-panel) .stage-round-pill {
+    top: 75px;
+    left: 50%;
+    right: auto;
+    z-index: 5;
+    min-width: 420px;
+    padding: 12px 32px;
+    transform: translateX(-50%);
+    border: 3px solid #c7a46b;
+    border-radius: 21px 6px 21px 6px;
+    background: var(
+      --celebration-plaque,
+      linear-gradient(180deg, #254f3e, #143329)
+    );
+    color: var(--celebration-plaque-ink, #fff4dd);
+    font-size: 31px;
+    letter-spacing: 0.08em;
+    text-align: center;
+    box-shadow: 0 8px 15px #553b2d45;
+  }
+
+  .answers:not(.recap-answers).text-answers {
+    left: 150px;
+    right: 150px;
+    top: 364px;
+    bottom: 116px;
+    gap: 44px 56px;
+  }
+  .answers:not(.recap-answers).text-answers[data-count="2"],
+  .answers:not(.recap-answers).text-answers[data-count="1"] {
+    top: 440px;
+    bottom: 270px;
+  }
+  .answers:not(.recap-answers).text-answers[data-count="5"] {
+    top: 354px;
+    bottom: 100px;
+    gap: 32px 56px;
+  }
+  .answers:not(.recap-answers).text-answers:is(
+      [data-count="3"],
+      [data-count="5"]
+    )
+    > .choice-slot:last-child {
+    width: calc((100% - 56px) / 2);
+  }
+  .photo-question .photo-options {
+    left: 860px;
+    right: 130px;
+    top: 372px;
+    bottom: 126px;
+    width: auto;
+    display: grid;
+    align-items: stretch;
+    gap: 34px;
+  }
+  .photo-question .photo-options[data-answer-layout="text"][data-count="2"] {
+    top: 396px;
+    bottom: 150px;
+    gap: 52px;
+  }
+  .photo-question .photo-options .choice-slot {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  .photo-question .photo-question-img {
+    box-sizing: border-box;
+    left: 130px;
+    top: 372px;
+    width: 670px;
+    height: 582px;
+    object-fit: contain;
+  }
+
+  .choice-slot.is-text-answer[data-answer-layout] .answer-card {
+    /* The score keeps its place at the end of the card in every phase, so the
+       answers never change size when the results arrive. */
+    padding: 22px 188px 22px 92px;
+  }
+  .choice-slot.is-text-answer[data-answer-layout] .answer-title {
+    font-size: 84px;
+  }
+  /* A long word makes the shared size smaller; it is never cut in two. */
+  .choice-slot[data-answer-layout] :is(.answer-title, .answer-title *) {
+    overflow-wrap: normal !important;
+    word-break: normal;
+  }
+  /* Until there is a score, centre the answer in the whole card. */
+  .choice-slot.is-text-answer[data-result="false"] .answer-figure {
+    translate: 48px 0;
+  }
+  .choice-slot.is-text-answer[data-answer-layout] .result-percentage {
+    inset: 50% 26px auto auto;
+    translate: 0 -50%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 64px;
+    line-height: 1;
+    color: #fff8e6;
+  }
+  &:dir(rtl) .choice-slot.is-text-answer[data-answer-layout] {
+    .answer-card {
+      padding: 22px 92px 22px 188px;
+    }
+    .answer-title,
+    .answer-text-fit {
+      text-align: center;
+      justify-content: center;
+    }
+    .result-percentage {
+      inset: 50% auto auto 26px;
+    }
+  }
+  &:dir(rtl) .choice-slot.is-text-answer[data-result="false"] .answer-figure {
+    translate: -48px 0;
+  }
+
+  .answers:not(.recap-answers)[data-answer-layout="image"] {
+    left: 130px;
+    right: 130px;
+    top: 372px;
+    bottom: 126px;
+    gap: 40px;
+    align-items: stretch;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .answers[data-answer-layout="image"][data-count="1"] {
+    grid-template-columns: minmax(0, 900px);
+    justify-content: center;
+  }
+  .answers[data-answer-layout="image"][data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 640px));
+    justify-content: center;
+  }
+  .answers[data-answer-layout="image"][data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 500px));
+    justify-content: center;
+  }
+  .answers[data-answer-layout="image"][data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .choice-slot[data-answer-layout="image"] {
+    height: 100%;
+    min-height: 0;
+    border-radius: 14px;
+  }
+  .choice-slot[data-answer-layout="image"] .answer-card {
+    height: 100%;
+    min-height: 0;
+    padding: 16px 16px var(--answer-results-space, 0px);
+    box-sizing: border-box;
+  }
+  .choice-slot[data-answer-layout="image"]:not([data-result-visible="true"])
+    .answer-card:not(:has(.answer-title)) {
+    padding-bottom: 16px;
+  }
+  .choice-slot[data-answer-layout="image"] .tz-photo-frame {
+    flex: 1 1 0;
+    min-height: 0;
+    aspect-ratio: auto;
+    border: 0;
+    outline: 0;
+    border-radius: 6px;
+    box-shadow: none;
+  }
+  .choice-slot[data-answer-layout="image"] .tz-photo-frame::after {
+    display: none;
+  }
+  .choice-slot[data-answer-layout="image"] .answer-image {
+    aspect-ratio: auto;
+  }
+  .choice-slot[data-answer-layout="image"] .answer-title {
+    flex: 0 0 96px;
+    font-size: 46px;
+  }
+  .choice-slot[data-answer-layout="image"] .result-percentage {
+    inset: auto 0 14px;
+    translate: none;
+    margin-inline: auto;
+    width: max-content;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 62px;
+    line-height: 1.1;
+  }
+
+  /* The number stands on the top corner of its card in both layouts. */
+  .choice-slot[data-answer-layout][data-result] .answer-index {
+    position: absolute;
+    inset: -26px auto auto -22px;
+    transform: none;
+    margin: 0;
+    z-index: 9;
+  }
+  &:dir(rtl) .choice-slot[data-answer-layout][data-result] .answer-index {
+    inset: -26px -22px auto auto;
+  }
+
+  /* The shared result glow drew a second box around the whole slot. */
+  .choice-slot[data-answer-layout].tz-card {
+    outline: 0;
+    box-shadow: none;
+    background: none;
+  }
+  [data-v4-choice] .answer-result-badge {
+    inset-block-start: -24px;
+    inset-inline-end: 26px;
+    height: 48px;
+    padding: 4px 18px;
+    font-family: var(--occasion-face);
+    font-size: 30px;
+    font-weight: 700;
+    box-shadow: 0 4px 9px #0006;
+  }
+
+  .interlude-panel {
+    inset: 14% 12%;
+    align-items: center;
+    text-align: center;
+  }
+  .interlude-title {
+    font-family: var(--occasion-face);
+    font-size: 132px;
+    letter-spacing: normal;
+    text-shadow: none;
+  }
+  .interlude-rule {
+    background: linear-gradient(90deg, transparent, #e9c57c, transparent);
+    box-shadow: none;
+  }
+  .interlude-ray,
+  .rail {
+    display: none;
+  }
+  /* The clock leaves its corner when voting closes. The notice takes that place,
+     clear of the answer cards that now reach almost to the lower edge. */
+  .vote-status.locked-status {
+    --vote-status-anchor-x: 0%;
+    z-index: 8;
+    top: 80px;
+    right: 96px;
+    bottom: auto;
+    left: auto;
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 0;
+    min-height: 62px;
+    padding: 8px 26px;
+    transform: none;
+  }
+}
+
+/* Perfect Pair: ivory stationery, emerald velvet and sculpted gold. */
+.tzv4-stage[data-perfect-pair-theme][data-theme-palette]:not(
+    [data-original-family]
+  ):not([data-native-layout="portrait"]) {
+  --occasion-face: var(--pp-font);
+  --result-badge-bg: #f0d28d;
+  --result-badge-color: #0f3a2b;
+  --result-badge-border: #9c743d;
+
+  /* The Classic beams and bulbs laid a violet film over the emerald rooms. */
+  .ambient,
+  .veil {
+    display: none;
+  }
+  .choice-slot[data-answer-layout] .answer-card {
+    overflow: visible;
+    border: 0;
+    border-radius: 18px;
+    outline: 0;
+    box-shadow: 0 12px 20px #2d210f66;
+  }
+  .choice-slot[data-answer-layout="text"] .answer-card {
+    background:
+      radial-gradient(ellipse at 24% 18%, #1c654c8c, transparent 48%),
+      radial-gradient(ellipse at 82% 88%, #17573f80, transparent 52%),
+      linear-gradient(140deg, #0c3f2e, #062a1e 58%, #0b3a2a);
+  }
+  .choice-slot[data-answer-layout="image"] .answer-card {
+    background: linear-gradient(150deg, #0d4431, #072c20);
+  }
+  /* One frame drawing for every size of card. */
+  .choice-slot[data-answer-layout] .answer-card::before {
+    content: "";
+    display: block;
+    position: absolute;
+    z-index: 4;
+    inset: -7px;
+    height: auto;
+    opacity: 1;
+    background: none;
+    border: 62px solid transparent;
+    border-image: url("/tadazz-show/celebrations/perfect-pair/1.3.0/art/answer-frame.svg")
+      100 / 62px stretch;
+    pointer-events: none;
+  }
+  .choice-slot[data-answer-layout="image"] .answer-card::before {
+    border-width: 46px;
+    border-image-width: 46px;
+  }
+  .choice-slot[data-answer-layout] .answer-card::after {
+    display: none;
+  }
+  .choice-slot[data-answer-layout] :is(.answer-title, .answer-title *) {
+    color: #fff8e6;
+    background: none;
+    font-weight: 600;
+  }
+  .choice-slot[data-answer-layout][data-result] .answer-index {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 128px;
+    min-width: 0;
+    height: 106px;
+    padding: 0 0 4px;
+    border: 0;
+    border-radius: 0;
+    background: url("/tadazz-show/celebrations/perfect-pair/1.3.0/art/number-plaque.svg")
+      center / contain no-repeat;
+    box-shadow: none;
+    color: #0f3a2b;
+    font-size: 60px;
+    font-weight: 750;
+    line-height: 1;
+  }
+  [data-v4-choice].is-correct {
+    --result-card-fill: linear-gradient(180deg, #2fae4d, #12832f);
+  }
+  [data-v4-choice].is-incorrect {
+    --result-card-fill: linear-gradient(180deg, #b3262f, #7f1420);
+  }
+  [data-v4-choice]:not(.is-correct, .is-incorrect) {
+    --result-card-fill: linear-gradient(180deg, #b98f45, #8b6526);
+  }
+  .answers[data-answer-layout] [data-full-card-result-fill],
+  .photo-options [data-full-card-result-fill] {
+    z-index: -1 !important;
+    opacity: 1 !important;
+    mix-blend-mode: normal;
+  }
+  .choice-slot[data-answer-layout] .result-percentage {
+    color: #fff8e6;
+    background: none;
+    font-family: var(--pp-font);
+    font-weight: 700;
+  }
+  .choice-slot.is-correct .answer-card {
+    box-shadow:
+      0 0 0 6px #ffe6a3,
+      0 14px 24px #2d210f80;
+  }
+  .photo-question .photo-question-img {
+    padding: 34px;
+    border: 34px solid transparent;
+    border-radius: 10px;
+    background:
+      linear-gradient(#fbf3df, #fbf3df) padding-box,
+      linear-gradient(
+          135deg,
+          #fff0bf,
+          #c08a3c 28%,
+          #f3d694 52%,
+          #9c6d2b 76%,
+          #e9c57c
+        )
+        border-box;
+    outline: 3px solid #7a5420;
+    outline-offset: -36px;
+    box-shadow: 0 14px 24px #2d210f73;
+  }
+  /* "Votes locked" is a small emerald ribbon where the clock stood. */
+  .vote-status {
+    top: 962px;
+    min-height: 64px;
+    width: max-content;
+    padding: 6px 44px;
+    border: 3px solid #d9b069;
+    background: linear-gradient(180deg, #14503a, #0a3325);
+    box-shadow: 0 6px 12px #2d210f59;
+  }
+  .vote-status :is(strong, span) {
+    color: #fff4dd;
+    font-family: var(--pp-font);
+  }
+  .vote-status .vote-dot {
+    background: #f0d28d;
+    box-shadow: none;
+  }
+
+  &:has([data-perfect-pair-scoreboard]) .stage-bg {
+    /* Closer than in the blessing, so the arch frames the whole board. */
+    background: url("/tadazz-show/celebrations/perfect-pair/1.2.0/motion/05-Mazal-Tov.jpg")
+      50% 22% / 152% auto no-repeat !important;
+  }
+  [data-perfect-pair-scoreboard] {
+    .leader-head {
+      top: 168px;
+    }
+    .leader-head h2 {
+      margin: 0;
+      font-size: 84px;
+      line-height: 1.1;
+      color: #f6dca2;
+    }
+    .pp-scoreboard-round {
+      margin: 2px 0 0;
+      color: #fbeccb;
+      font: 500 40px/1.2 var(--pp-font);
+      letter-spacing: 0.06em;
+    }
+    .leader-board {
+      inset: 352px 400px auto;
+      gap: 24px;
+    }
+    .team-row {
+      grid-template-columns: 78px minmax(0, 1fr) max-content;
+      gap: 34px;
+      height: 112px;
+      padding: 0 44px 0 26px;
+      border: 4px solid #c99a4c;
+      border-radius: 60px;
+      background: linear-gradient(180deg, #fffaec, #f0dfba);
+      box-shadow:
+        inset 0 0 0 3px #fff2cf,
+        0 5px 0 #8b6526,
+        0 12px 18px #02170f99;
+    }
+    .team-row[data-place="1"] {
+      background: linear-gradient(180deg, #fff6d8, #f3d48c);
+      box-shadow:
+        inset 0 0 0 3px #fff2cf,
+        0 0 0 4px #ffe6a3,
+        0 5px 0 4px #8b6526,
+        0 12px 18px #02170f99;
+    }
+    .team-rank {
+      display: grid;
+      place-items: center;
+      box-sizing: border-box;
+      width: 76px;
+      height: 76px;
+      border: 4px solid #d9ab5c;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 28%, #1c654c, #07301f 72%);
+      color: #ffedc0;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .team-name {
+      font-size: 50px;
+      font-weight: 650;
+    }
+    .team-score {
+      font-size: 50px;
+      font-weight: 700;
+      letter-spacing: normal;
+    }
+    .team-score :is(.tz-rolling-score, small) {
+      text-shadow: none;
+    }
+    .team-score small {
+      margin-left: 12px;
+      font-size: 34px;
+      letter-spacing: normal;
+      text-transform: lowercase;
+    }
+  }
+}
+
+/* Birthday Spotlight: royal blue, gold edges and a balloon for each number. */
+.tzv4-stage[data-theme-palette="birthday-spotlight"]:not(
+    [data-original-family]
+  ):not([data-native-layout="portrait"]) {
+  --occasion-face: var(--celebration-face);
+  --result-badge-bg: #ffdc83;
+  --result-badge-color: #13214a;
+  --result-badge-border: #b8741f;
+
+  .choice-slot[data-answer-layout] .answer-card {
+    overflow: visible;
+    border: 5px solid #e5b45c;
+    border-radius: 34px;
+    outline: 0;
+    box-shadow:
+      inset 0 0 0 3px #ffe9b059,
+      0 12px 20px #050c2b99;
+  }
+  .choice-slot[data-answer-layout="image"] .answer-card {
+    background: linear-gradient(150deg, #24459d, #13265e);
+  }
+  .choice-slot[data-answer-layout="image"] .tz-photo-frame {
+    border-radius: 20px;
+    background: #fdf6e7;
+  }
+  .choice-slot[data-answer-layout] :is(.answer-title, .answer-title *) {
+    color: #fff6e2;
+    background: none;
+  }
+  .choice-slot[data-answer-layout][data-result] .answer-index {
+    inset: -36px auto auto -34px;
+    width: 104px;
+    height: 122px;
+    font-size: 60px;
+  }
+  &:dir(rtl) .choice-slot[data-answer-layout][data-result] .answer-index {
+    inset: -36px -34px auto auto;
+  }
+  &[data-theme-palette][data-theme-palette] .interlude-panel {
+    /* Beside the star trophy, on one line. */
+    inset: 14% 3% 14% 21%;
+    width: auto;
+    transform: none;
+  }
+  &[data-theme-palette][data-theme-palette] .interlude-title {
+    max-width: 100%;
+    font-size: 116px;
+  }
+  [data-v4-choice].is-correct {
+    --result-card-fill: linear-gradient(180deg, #2ba84d, #147a33);
+  }
+  [data-v4-choice].is-incorrect {
+    --result-card-fill: linear-gradient(180deg, #bb2b3a, #871826);
+  }
+  [data-v4-choice][data-answer-layout="image"] [data-full-card-result-fill] {
+    z-index: -1 !important;
+  }
+  .choice-slot[data-answer-layout] .result-percentage {
+    color: #fff6e2;
+    background: none;
+    font-family: var(--celebration-face);
+    font-weight: 800;
+  }
+  .photo-question .photo-question-img {
+    padding: 14px;
+    border: 8px solid #e5b45c;
+    border-radius: 34px;
+    background: #fdf6e7;
+    box-shadow: 0 12px 20px #050c2b99;
+  }
+}
