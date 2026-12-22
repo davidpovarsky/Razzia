@@ -329,3 +329,8 @@
 .pp-podium__name {
   font-weight: 600;
 }
+
+/* Shown for a moment while a scene poster loads; the shared layer is navy. */
+.tzv4-stage[data-theme-palette="perfect-pair"] .tdz-stage-motion-layer {
+  background: #103c2e;
+}

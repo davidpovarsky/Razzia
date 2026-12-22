@@ -191,7 +191,7 @@
   position: absolute;
   left: var(--birthday-rank-x);
   top: var(--birthday-rank-y);
-  width: 24%;
+  width: 23%;
   min-width: 0;
   min-height: 0;
   margin: 0;

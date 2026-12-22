@@ -1354,3 +1354,8 @@
   font-size: clamp(40px, 6cqw, 114px);
   line-height: 1.04;
 }
+
+/* Shown for a moment while a scene poster loads; the shared layer is navy. */
+.tzv4-stage[data-theme-palette="through-the-years"] .tdz-stage-motion-layer {
+  background: #3a1018;
+}

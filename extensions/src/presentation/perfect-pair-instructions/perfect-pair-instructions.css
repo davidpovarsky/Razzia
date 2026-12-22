@@ -375,9 +375,7 @@
   align-items: center;
 }
 
-.tzv4-stage
-  .full-show-root
-  .pp-instructions__steps[data-card-art="loading"] {
+.tzv4-stage .full-show-root .pp-instructions__steps[data-card-art="loading"] {
   visibility: hidden;
 }
 

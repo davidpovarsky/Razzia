@@ -824,3 +824,16 @@
   color: var(--big12-plum);
   font-size: 54px;
 }
+
+/* Shown for a moment while a scene poster loads; the shared layer is navy. */
+.tzv4-stage[data-theme-palette="the-big-12"] .tdz-stage-motion-layer {
+  background: #ead9ea;
+}
+/* Long one-line answers ran onto the scalloped right edge. */
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family]):not(
+    [data-native-layout="portrait"]
+  )
+  .choice-slot.is-text-answer[data-answer-layout]
+  .answer-card {
+  padding-inline: 124px 72px;
+}

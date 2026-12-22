@@ -136,6 +136,25 @@ describe("occasion game stages", () => {
     expect(css("./big12-cinematic.css").match(/@font-face/g)).toHaveLength(3)
   })
 
+  it.each([
+    ["perfect-pair", "../perfect-pair-instructions/perfect-pair-motion.css"],
+    ["through-the-years", "./through-the-years.css"],
+    ["the-big-12", "./big12-redesign.css"],
+  ])("does not flash the shared navy behind %s scenes", (id, sheet) => {
+    const rule = lastRule(css(sheet), id, ".tdz-stage-motion-layer")
+    expect(rule).toMatch(/background: #/)
+    expect(rule).not.toContain("#101c46")
+  })
+
+  it("leaves a gap between neighbouring Birthday plaques", () => {
+    const sheet = flat(css("./birthday-motion.css"))
+    const width = Number(
+      /top: var\(--birthday-rank-y\); width: (\d+)%/.exec(sheet)?.[1],
+    )
+    // Gold sits at 50%, bronze at 74%.
+    expect(width).toBeLessThan(24)
+  })
+
   it("prints Big 12 answers in plum on their pale stationery", () => {
     const sheet = flat(css("./big12-redesign.css"))
     expect(sheet).toContain("--answer-caption-ink: var(--big12-plum)")
