@@ -84,10 +84,10 @@ describe.each(allThemes)("answer cards in %s", (_, theme) => {
     }
   })
 
-  it.each([
+  it.each<[string, Partial<TadazzV4Data>]>([
     ["scored", { mode: "quiz", solutions: [0] }],
     ["opinion", { mode: "survey" }],
-  ] as const)("fills the card body, not a separate bar, for %s results", (_kind, extra) => {
+  ])("fills the card body, not a separate bar, for %s results", (_kind, extra) => {
     const html = paint("survey-results", extra)
     expect(
       count(html, /data-full-card-result-fill|class="[^"]*\bsb-fill\b/gu),

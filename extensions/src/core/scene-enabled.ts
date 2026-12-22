@@ -1,10 +1,12 @@
 import { isBirthdaySceneEnabled } from "./birthday-scene"
 import { isPerfectPairSceneEnabled } from "./perfect-pair-scene"
-import type { TadaShowV1 } from "./show-authoring-schema"
+import type { tadaShowV1Schema } from "./show-authoring-schema"
 import { isThroughTheYearsSceneEnabled } from "./show-themes/through-the-years"
 import type { SceneConfig } from "./studio-timeline-schema"
 
-type Scene = SceneConfig | TadaShowV1["cards"][number]
+type Scene =
+  | SceneConfig
+  | ReturnType<typeof tadaShowV1Schema.parse>["cards"][number]
 
 /** An added film or picture stage that was never given anything to show. */
 function isEmptyMediaScene(scene?: Scene): boolean {

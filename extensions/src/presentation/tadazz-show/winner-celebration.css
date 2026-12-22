@@ -176,10 +176,11 @@
 }
 .tz-screen[data-scored-finale] .tdz-stage-winner-trophy {
   position: absolute;
-  top: 20%;
+  /* The cup stands between the logo and the title, never behind the words. */
+  top: 19%;
   left: 50%;
   width: 29%;
-  height: 43%;
+  height: 35%;
   transform: translateX(-50%);
 }
 .tzv4-stage .tz-screen[data-scored-finale] .tz-win-logo {
