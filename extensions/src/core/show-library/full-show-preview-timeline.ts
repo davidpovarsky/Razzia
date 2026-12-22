@@ -1,6 +1,4 @@
-import { isPerfectPairSceneEnabled } from "../perfect-pair-scene"
-import { isThroughTheYearsSceneEnabled } from "../show-themes/through-the-years"
-import { isBirthdaySceneEnabled } from "../birthday-scene"
+import { isSceneEnabled } from "../scene-enabled"
 import { QUESTION_LEAD_IN_MS } from "@razzia/common/constants"
 import { tadaShowV1Schema } from "../show-authoring-schema"
 import {
@@ -33,7 +31,7 @@ export function compileFullShowPreviewTimeline(input: unknown) {
   const show = tadaShowV1Schema.parse(input)
   const chapters: AuthoredPreviewChapter[] = []
   show.cards.forEach((card, cardIndex) => {
-    if (!isBirthdaySceneEnabled(card) || !isPerfectPairSceneEnabled(card) || !isThroughTheYearsSceneEnabled(card)) {
+    if (!isSceneEnabled(card)) {
       return
     }
 

@@ -1,7 +1,5 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
-import { isPerfectPairSceneEnabled } from "../core/perfect-pair-scene"
-import { isThroughTheYearsSceneEnabled } from "../core/show-themes/through-the-years"
-import { isBirthdaySceneEnabled } from "../core/birthday-scene"
+import { isSceneEnabled } from "../core/scene-enabled"
 import type { TimelineItem, SceneConfig } from "../core/studio-timeline-schema"
 import { sceneMediaCompletionSource } from "../core/media-completion"
 
@@ -156,10 +154,7 @@ export class TimelineRunner {
       return true
     }
 
-    const scene = this.scenes[item.sceneId]
-    return isBirthdaySceneEnabled(scene) &&
-      isPerfectPairSceneEnabled(scene) &&
-      isThroughTheYearsSceneEnabled(scene)
+    return isSceneEnabled(this.scenes[item.sceneId])
   }
 
   private findEnabledIndex(
