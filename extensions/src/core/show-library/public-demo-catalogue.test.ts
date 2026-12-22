@@ -171,6 +171,12 @@ describe("published gallery games", () => {
             throughTheYears: "tribute",
           })
           expect(show.cards.some((card) => card.kind === "closing")).toBe(false)
+        } else if (metadata.id === "the-big-12") {
+          expect(show.cards.at(-1)).toMatchObject({
+            key: "tribute",
+            kind: "transition",
+          })
+          expect(show.cards.some((card) => card.kind === "closing")).toBe(false)
         } else {
           expect(show.cards.at(-1)?.kind).toBe("closing")
         }
@@ -258,9 +264,12 @@ describe("published gallery games", () => {
         "final-podium",
         "celebration-finale",
         "tribute",
-        ...(["birthday-spotlight", "perfect-pair", "through-the-years"].includes(
-          game.id,
-        )
+        ...([
+          "birthday-spotlight",
+          "perfect-pair",
+          "the-big-12",
+          "through-the-years",
+        ].includes(game.id)
           ? []
           : ["closing"]),
       ]

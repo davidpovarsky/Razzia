@@ -1,5 +1,5 @@
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
-import type { CSSProperties } from "react"
+import { useEffect, useState, type CSSProperties } from "react"
 import { AnswerDevice } from "../game-instructions/AnswerDevice"
 import { useTranslation } from "react-i18next"
 import type { TadazzV4Data } from "../tadazz-v4/types"
@@ -18,6 +18,40 @@ import "./perfect-pair-instructions.css"
 
 const assetBase = "/tadazz-show/celebrations/perfect-pair/1.2.0/instructions"
 const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"]
+const cardArt = ["panel", "microphone", "trophy"].map(
+  (name) => `${assetBase}/${name}.webp`,
+)
+
+// The captions are ivory for the emerald panels, so a card must not appear
+// before its artwork. A missing or slow file never holds the scene back.
+function useCardArtReady() {
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    const show = () => {
+      if (active) {
+        setReady(true)
+      }
+    }
+    const limit = setTimeout(show, 1500)
+    void Promise.allSettled(
+      cardArt.map(async (src) => {
+        const image = new Image()
+        image.src = src
+        await image.decode()
+      }),
+    ).then(show)
+
+    return () => {
+      active = false
+      clearTimeout(limit)
+    }
+  }, [])
+
+  return ready
+}
+
 const fitStyle: CSSProperties = {
   width: "100%",
   height: "100%",
@@ -67,6 +101,7 @@ export function PerfectPairInstructions({
   const visualSlot = useThemeVisualSlot()
   const refreshed = isPerfectPairTheme(theme?.definition)
   const layout = useNativeStageLayout()
+  const cardArtReady = useCardArtReady()
   const assetBaseUrl =
     typeof document === "undefined" ? undefined : document.baseURI
   const { useOriginalBackdrop, headingInk } = resolveInstructionBackdrop({
@@ -174,7 +209,10 @@ export function PerfectPairInstructions({
           />
         </h2>
       </header>
-      <ol className="pp-instructions__steps">
+      <ol
+        className="pp-instructions__steps"
+        data-card-art={cardArtReady ? "ready" : "loading"}
+      >
         {steps.map((step, index) => (
           <li
             key={step.id}

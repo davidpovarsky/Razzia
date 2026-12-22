@@ -4,7 +4,17 @@ import type { OpeningCover as OpeningCoverDefinition } from "../../core/show-the
 import { OpeningCover } from "../show-themes/OpeningCover"
 import { StageFitText } from "../stage-fit-text"
 import { StageMotionLayer } from "./StageMotionLayer"
+import { usePreparedArt } from "./prepared-art"
 import "./big12-cinematic.css"
+
+const questionArt = [
+  big12Art.gameplayBackground,
+  big12Art.answerCard,
+  big12Art.clock,
+  ...big12Art.balloons,
+  big12Art.rosette,
+  big12Art.rankStar,
+]
 
 type Clip = keyof typeof big12VideoScenes
 type Playback = Pick<
@@ -42,6 +52,7 @@ export function Big12Cinematic({
   subtitle?: string
   cover?: OpeningCoverDefinition
 }) {
+  usePreparedArt(questionArt, clip === "opening" || clip === "round")
   const background = round ? big12Art.rounds[round - 1] : undefined
   const delay =
     playback.reducedMotion || playback.paused

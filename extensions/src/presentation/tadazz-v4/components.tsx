@@ -235,6 +235,8 @@ export function AnswerSlotV4({
     useOptionalShowTheme()?.definition,
   )
   const perfectPair = isPerfectPairTheme(useOptionalShowTheme()?.definition)
+  const birthday =
+    useOptionalShowTheme()?.definition.id === "birthday-spotlight"
   const big12 = useOptionalShowTheme()?.definition.id === BIG12_DESIGN_ID && !recap
   const displayTitle =
     answer.title ||
@@ -357,7 +359,7 @@ export function AnswerSlotV4({
         className="answer-index"
         data-studio-element={recap ? "results" : `answer-badge:${index}`}
       >
-        {big12 ? <Big12ChoiceMark digit={index + 1} /> : perfectPair || throughYears ? index + 1 : id2(index + 1)}
+        {big12 ? <Big12ChoiceMark digit={index + 1} /> : perfectPair || throughYears || birthday ? index + 1 : id2(index + 1)}
       </div>
     </PlatformButton>
   )
@@ -946,7 +948,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
               data-place={rank}
             >
               <div className="team-rank tz-rank" data-big12-rank={big12 ? place : undefined}>
-                {big12 || throughYears ? place : id2(place)}
+                {big12 || birthday || perfectPair || throughYears ? place : id2(place)}
               </div>
               <div
                 className="team-icon"

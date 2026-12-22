@@ -374,3 +374,15 @@
   grid-template-rows: minmax(0, 1fr);
   align-items: center;
 }
+
+.tzv4-stage .full-show-root .pp-instructions__steps[data-card-art="loading"] {
+  visibility: hidden;
+}
+
+.tzv4-stage
+  .full-show-root
+  .pp-instructions[data-instructions-refreshed]
+  .pp-instructions__number {
+  font-family: inherit;
+  font-weight: 650;
+}

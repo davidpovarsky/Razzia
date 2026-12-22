@@ -1010,3 +1010,363 @@
   .choice-slot[data-answer-layout="image"][data-result-visible="true"] .answer-figure {
   padding-block-end: 15%;
 }
+
+/* ── Album page geometry ─────────────────────────────────────────────
+   The parchment page in gameplay.png spans x 182–1814 of the 1920 stage and
+   the paper-card artwork is transparent for its outer 6.5% / 11%. Enlarging
+   the artwork by those margins lets the paper itself fill each slot, so the
+   words, result fill and percentage all share one real surface. */
+.tzv4-stage[data-through-the-years] {
+  --years-paper-size: 115.6% 127.4%;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:has(
+    :is(.q-frame, .photo-question-panel)
+  )
+  .veil {
+  display: none;
+}
+.tzv4-stage[data-theme-palette="through-the-years"][data-through-the-years]:has(
+    :is(.q-frame, .photo-question-panel)
+  )
+  .stage-round-pill {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--years-ink);
+  font: 600 30px / 1.2 var(--show-theme-font);
+  letter-spacing: normal;
+}
+.tzv4-stage[data-theme-palette="through-the-years"][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  ):has(:is(.q-frame, .photo-question-panel))
+  .stage-round-pill {
+  top: 75px;
+  left: 860px;
+  right: auto;
+  min-width: 0;
+  transform: translateX(-50%);
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  :is(.q-frame, .photo-question-panel) {
+  left: 200px;
+  right: 400px;
+}
+/* stopwatch.png is square; its open dial is 56% wide and centred 59.5% down. */
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-original-family]
+  ):not([data-native-layout="portrait"])
+  .countdown-floater {
+  top: 14px;
+  right: 104px;
+  width: 320px;
+  height: 320px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-original-family]
+  ):not([data-native-layout="portrait"])
+  .countdown-floater
+  .countdown-ring {
+  inset: 34% 24% 15%;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-original-family]
+  ):not([data-native-layout="portrait"])
+  .countdown-floater
+  .countdown-value {
+  top: 59.5%;
+  font-size: 13.4cqw;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .answers:not(.recap-answers) {
+  left: 215px;
+  right: 140px;
+  width: auto;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .answers[data-count="4"]:not(.recap-answers) {
+  inset: 344px 140px 104px 215px;
+  gap: 24px 28px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question[data-years-no-main-photo]
+  .photo-options {
+  inset: 344px 140px 104px 215px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout="text"]
+  .answer-card,
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout="image"]
+  .answer-card {
+  background-size: var(--years-paper-size) !important;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  [data-full-card-result-fill] {
+  mask-size: var(--years-paper-size);
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout="text"]
+  .answer-figure {
+  padding: 5% 13% 9%;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout]
+  .result-percentage {
+  inset: auto 6% 5% auto;
+}
+/* The verdict is the solid paper fill and its mark, not a box around the slot. */
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout]:is(
+    .is-correct,
+    .is-incorrect,
+    .is-favourite
+  ),
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout]:is(
+    .is-correct,
+    .is-incorrect,
+    .is-favourite
+  )
+  .answer-card {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+/* Four captioned photos sit side by side on the page, as in the supplied
+   mixed-photo reference, instead of as thin strips in a 2×2 grid. */
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .answers[data-count="4"][data-answer-layout="image"]:not(.recap-answers) {
+  inset: 352px 140px 118px 215px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 26px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .answers[data-count="4"][data-answer-layout="image"]
+  .choice-slot[data-answer-layout="image"]
+  .answer-figure {
+  padding: 26px 24px 74px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .answers[data-count="4"][data-answer-layout="image"]
+  .choice-slot[data-answer-layout="image"]
+  .answer-figure:has(.answer-title) {
+  grid-template-rows: minmax(0, 1fr) 104px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout="image"]
+  :is(.tz-photo-frame, .answer-image) {
+  background-color: #dcbd8d;
+}
+
+/* Rows are paper strips on the velvet, with no plate behind them. */
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  [data-years-leaderboard]
+  .leader-board {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  [data-years-leaderboard]
+  .team-row,
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  [data-years-leaderboard]
+  .team-row[data-place="1"] {
+  border: 0;
+  border-radius: 0;
+  background: transparent
+    url("/tadazz-show/celebrations/through-the-years/1.2.0/art/paper-card.png")
+    center / var(--years-paper-size) no-repeat;
+}
+.tzv4-stage[data-through-the-years] [data-years-leaderboard] .team-icon {
+  display: none;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  [data-years-leaderboard]
+  .team-row[data-place="1"]
+  :is(.team-name, .team-score) {
+  font-weight: 750;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .answers[data-count="4"][data-answer-layout="image"]
+  .choice-slot[data-answer-layout="image"]
+  .answer-image {
+  object-fit: cover;
+}
+
+/* One photo with written choices uses the same page as every other question. */
+.tzv4-stage[data-theme-palette][data-through-the-years]:has(
+    .photo-question-panel
+  )
+  .stage-identity {
+  display: none;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .photo-question
+  .photo-question-panel {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .photo-question
+  .photo-question-panel::before,
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .photo-question
+  .photo-question-panel::after {
+  display: none;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .photo-question
+  .photo-question-head {
+  color: var(--years-ink);
+  font-family: var(--show-theme-font);
+  font-weight: 600;
+  letter-spacing: normal;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question
+  .photo-question-panel {
+  top: 122px;
+  height: 200px;
+  padding: 14px 24px;
+  box-sizing: border-box;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .photo-question
+  .photo-question-img {
+  box-sizing: border-box;
+  padding: 14px;
+  border: 3px solid #a17234;
+  border-radius: 6px;
+  outline: 0;
+  background: #f3e0bc;
+  box-shadow: 0 8px 16px #44341245;
+  object-fit: contain;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question
+  .photo-question-img {
+  top: 352px;
+  left: 215px;
+  width: 650px;
+  height: 596px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question:not([data-years-no-main-photo])
+  .photo-options[data-answer-layout="text"] {
+  inset: 352px 140px 132px 895px;
+  width: auto;
+  height: auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 16px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question:not([data-years-no-main-photo])
+  .photo-options[data-answer-layout="text"]
+  .choice-slot
+  .answer-figure {
+  padding: 12px 150px 12px 124px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question:not([data-years-no-main-photo])
+  .photo-options[data-answer-layout="text"]
+  .choice-slot[data-answer-layout]
+  .answer-index {
+  width: 82px;
+  height: 116px;
+  padding-bottom: 12px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question:not([data-years-no-main-photo])
+  .photo-options[data-answer-layout="text"]
+  .choice-slot[data-answer-layout]
+  .result-percentage {
+  inset: 50% 28px auto auto;
+  translate: 0 -50%;
+}
+
+/* "How to play" is light lettering on the velvet, in the game's own face. */
+.tzv4-stage[data-through-the-years] .game-guide[data-game="through-the-years"] {
+  font-family: var(--show-theme-font);
+}
+.tzv4-stage[data-through-the-years]
+  .game-guide[data-game="through-the-years"]
+  .guide-title {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff2de;
+  font-family: var(--show-theme-font);
+  font-weight: 600;
+}
+.tzv4-stage[data-through-the-years]
+  .game-guide[data-game="through-the-years"]
+  .guide-plaque {
+  border: 3px solid #a17234;
+  border-radius: 12px;
+  background: #f3dfb9;
+  box-shadow: none;
+  font-family: var(--show-theme-font);
+}
+.tzv4-stage[data-through-the-years]
+  .game-guide[data-game="through-the-years"]
+  .guide-label {
+  font-weight: 600;
+}
+.tdz-scored-winner[data-through-years-winner] .tdz-scored-winner-copy {
+  inset: 18% 4% 20% 50%;
+}
+.tdz-scored-winner[data-through-years-winner] .tdz-scored-winner-copy h1 {
+  font-size: clamp(40px, 6cqw, 114px);
+  line-height: 1.04;
+}
+
+/* Shown for a moment while a scene poster loads; the shared layer is navy. */
+.tzv4-stage[data-theme-palette="through-the-years"] .tdz-stage-motion-layer {
+  background: #3a1018;
+}
+
+/* The shared phone layout places badges in grid cell 2 / 2. An absolute tag
+   measures from that cell, which put each number beside another card. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette][data-through-the-years]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout]
+  .answer-index {
+  grid-area: auto;
+  max-width: none;
+}

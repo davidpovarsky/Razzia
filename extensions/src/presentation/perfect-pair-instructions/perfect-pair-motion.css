@@ -12,7 +12,7 @@
     Rubik,
     sans-serif
   );
-  text-shadow: 0 2px 12px #071b12;
+  text-shadow: none;
 }
 
 .pp-motion__copy {
@@ -56,7 +56,6 @@
 .pp-motion[data-perfect-pair-scene="opening"] .pp-motion__copy {
   inset: 18% 32% 51%;
   color: #15382c;
-  text-shadow: 0 1px 10px #fff2cf;
   gap: 12px;
   animation-delay: 2.5s;
 }
@@ -140,7 +139,6 @@
   color: #103c2e;
   font-size: 62px;
   font-weight: 650;
-  text-shadow: 0 1px 4px #fff2cb;
 }
 
 .pp-podium__score {
@@ -194,6 +192,7 @@
   inline-size: auto;
   max-inline-size: none;
   color: #fff6dc;
+  text-shadow: none;
   overflow-wrap: anywhere;
 }
 
@@ -310,4 +309,28 @@
   margin: 0;
   font-size: 58px;
   font-weight: 600;
+}
+
+.tdz-scored-winner[data-perfect-pair-winner]
+  .tdz-scored-winner-copy
+  :is(h1, p, strong) {
+  font-family: var(
+    --pp-font,
+    "Heebo Perfect Pair",
+    "Rubik Variable",
+    Rubik,
+    sans-serif
+  );
+}
+.tdz-scored-winner[data-perfect-pair-winner] .tdz-scored-winner-copy strong {
+  color: #fff6dc;
+  background: none;
+}
+.pp-podium__name {
+  font-weight: 600;
+}
+
+/* Shown for a moment while a scene poster loads; the shared layer is navy. */
+.tzv4-stage[data-theme-palette="perfect-pair"] .tdz-stage-motion-layer {
+  background: #103c2e;
 }

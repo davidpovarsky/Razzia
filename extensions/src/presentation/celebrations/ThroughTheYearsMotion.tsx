@@ -8,6 +8,16 @@ import type { SceneDescriptor } from "../tadazz-show/presentation-scene"
 import { OpeningCover } from "../show-themes/OpeningCover"
 import { StageFitText } from "../stage-fit-text"
 import { StageMotionLayer } from "./StageMotionLayer"
+import { usePreparedArt } from "./prepared-art"
+
+const questionArt = [
+  "gameplay",
+  "paper-card",
+  "number-tag",
+  "stopwatch",
+  "leaderboard-20261220",
+  "rank-plaque",
+].map((name) => `${THROUGH_THE_YEARS_ART_ROOT}/art/${name}.png`)
 
 type Clip = "opening" | "round" | "winner" | "tribute"
 
@@ -49,6 +59,7 @@ export function ThroughTheYearsScene({
   const { title, subtitle } = throughTheYearsSceneCopy(scene)
   const [photoFailed, setPhotoFailed] = useState(false)
   const photo = clip === "tribute" ? scene.throughTheYearsPhoto : undefined
+  usePreparedArt(questionArt, clip === "opening" || clip === "round")
   const photoDelayMs = Math.max(0, 4000 - (playback.elapsedMs ?? 0))
 
   // Preserve the approved cover in a held opening preview. The supplied

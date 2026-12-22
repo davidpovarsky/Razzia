@@ -43,7 +43,9 @@ export function PerfectPairMotion({
       loop={clip === "winner" || repeat}
       loopTransitionPosterUrl={repeat ? `${url}.jpg` : undefined}
       closingPrelude={clip === "tribute"}
-      holdPoster={clip === "tribute"}
+      // Both posters show the settled scene. Replaying the podium clip would
+      // sink the steps beneath the names already standing on them.
+      holdPoster={clip === "tribute" || clip === "podium"}
       onPosterUnavailable={onPosterUnavailable}
       onSweep={onSweep}
       {...timing}
@@ -168,7 +170,7 @@ export function PerfectPairPodium({
         timing.reducedMotion || (timing.elapsedMs ?? 0) >= 4000 ? "" : undefined
       }
     >
-      <PerfectPairMotion clip="podium" repeat {...timing} />
+      <PerfectPairMotion clip="podium" {...timing} />
       <div className="pp-podium__heading" data-studio-element="title">
         <StageFitText
           className="pp-motion__fit"

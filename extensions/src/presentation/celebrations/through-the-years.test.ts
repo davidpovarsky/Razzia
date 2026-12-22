@@ -90,7 +90,7 @@ describe("Through the Years native celebration", () => {
       "results",
       "tribute",
     ])
-    expect(native.extras.timeline.at(-1)?.kind).toBe("closing")
+    expect(native.extras.timeline.at(-1)?.kind).toBe("transition")
     expect(native.extras.questionIds).toHaveLength(20)
     expect(
       planTransition(
