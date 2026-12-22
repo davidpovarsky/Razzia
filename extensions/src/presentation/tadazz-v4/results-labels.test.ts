@@ -24,7 +24,6 @@ function renderResult(mode: "quiz" | "survey", eyebrow?: string) {
     createElement(StageSceneV4, {
       scene: "survey-results",
       data,
-      assetBase: "/tadazz-show/v4/",
     }),
   )
 }

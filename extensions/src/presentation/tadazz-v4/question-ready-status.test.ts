@@ -21,7 +21,6 @@ describe("Question-only stage status is accessible but not a visible focus label
           createElement(StageSceneV4, {
             scene: "question",
             data,
-            assetBase: "/tadazz-show/v4/",
           }),
         ),
       )
