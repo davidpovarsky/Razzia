@@ -65,6 +65,11 @@ function resultLabelFor(data: TadazzV4Data): string {
   return data.mode === "quiz" ? labels.correctAnswer : labels.audienceResults
 }
 
+/** The expedition design sets its captions in sentence case. */
+function sentenceCase(label: string) {
+  return label.charAt(0) + label.slice(1).toLocaleLowerCase()
+}
+
 export function StageIdentityV4({
   data,
   scene,
@@ -82,6 +87,9 @@ export function StageIdentityV4({
   }
 
   const identity = stageQuestionIdentity(data, scene)
+  const world = isAroundTheWorldTheme(theme?.definition)
+  const questionNumber = (value: number) => (world ? value : id2(value))
+  const hideRound = world && identity?.number !== null
 
   return (
     <>
@@ -97,17 +105,18 @@ export function StageIdentityV4({
       </div>
       {identity && (
         <div className="stage-round-pill">
-          {identity.round !== null && (
+          {identity.round !== null && !hideRound && (
             <>
-              {tx.storyRound} {id2(identity.round)}
+              {world ? sentenceCase(tx.storyRound) : tx.storyRound}{" "}
+              {questionNumber(identity.round)}
             </>
           )}
           {identity.number !== null && (
             <>
-              {identity.round !== null && " · "}
-              {tx.questionLabel}{" "}
+              {identity.round !== null && !hideRound && " · "}
+              {world ? sentenceCase(tx.questionLabel) : tx.questionLabel}{" "}
               <bdi dir="ltr">
-                {id2(identity.number)}
+                {questionNumber(identity.number)}
                 {identity.totalQuestions ? ` / ${identity.totalQuestions}` : ""}
               </bdi>
             </>

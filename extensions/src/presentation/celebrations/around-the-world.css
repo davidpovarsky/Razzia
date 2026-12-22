@@ -3,10 +3,8 @@
    pixels. The design keeps the letterboxed stage on narrow screens. */
 .tzv4-stage[data-around-the-world] {
   --show-theme-font: "Manrope Variable", "Manrope", "Nunito Sans Expedition",
-    "Heebo Expedition", "Noto Sans Hebrew", sans-serif;
-  --world-art: "/tadazz-show/celebrations/around-the-world/1.2.0/art";
+    "Heebo Expedition", "Noto Sans Hebrew", sans-serif !important;
   --world-navy: #102d46;
-  --world-teal: #1c8a8a;
   --world-gold: #d5ad67;
   --world-ivory: #fff1d7;
   font-family: var(--show-theme-font);
@@ -41,6 +39,7 @@
 
 .tzv4-stage[data-around-the-world] .veil,
 .tzv4-stage[data-around-the-world] .ambient,
+.tzv4-stage[data-around-the-world] .rail,
 .tzv4-stage[data-around-the-world] .spotlight-top::after,
 .tzv4-stage[data-around-the-world] .stage-identity {
   display: none;
@@ -149,11 +148,8 @@
   color: #fff1d7;
 }
 
-.world-scene-copy[data-paused="true"] {
-  animation-play-state: paused;
-}
-
-.world-scene-copy[data-reduced="true"] {
+/* A paused stage always shows its words, even when it opens paused. */
+.world-scene-copy:is([data-paused="true"], [data-reduced="true"]) {
   animation: none;
 }
 
@@ -762,6 +758,7 @@
   )
   .countdown-floater {
   top: 18px;
+  left: auto;
   right: 54px;
   width: 248px;
   height: 300px;
@@ -787,17 +784,27 @@
   height: 196px;
 }
 
-.tzv4-stage[data-around-the-world] .countdown-ring .timer-track {
+.tzv4-stage[data-theme-palette][data-around-the-world]:not(
+    [data-original-family]
+  )
+  .countdown-ring
+  .timer-track {
   stroke: transparent;
 }
 
-.tzv4-stage[data-around-the-world] .countdown-ring .timer-progress {
+.tzv4-stage[data-theme-palette][data-around-the-world]:not(
+    [data-original-family]
+  )
+  .countdown-ring
+  .timer-progress {
   stroke: #e9bd66;
   stroke-width: 5;
   filter: none;
 }
 
-.tzv4-stage[data-around-the-world]:has(.countdown-value.timer-low)
+.tzv4-stage[data-theme-palette][data-around-the-world]:not(
+    [data-original-family]
+  ):has(.countdown-value.timer-low)
   .countdown-ring
   .timer-progress {
   stroke: #e0573f;
@@ -815,7 +822,7 @@
   margin: 0;
   padding: 0;
   color: var(--world-navy);
-  font-size: 62px;
+  font-size: 53px;
   font-weight: 650;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -1006,7 +1013,7 @@
   box-shadow: none;
   color: var(--world-navy);
   font-size: 64px;
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.14;
   text-align: center;
   text-shadow: none;
@@ -1162,7 +1169,13 @@
 
 .tzv4-stage[data-around-the-world][data-scene-paused="true"]
   :is(.choice-slot, .world-seal, .guide-object, .guide-plaque) {
-  animation-play-state: paused;
+  animation: none !important;
+}
+
+.tzv4-stage[data-around-the-world][data-scene-paused="true"]
+  .choice-slot.is-correct {
+  z-index: 2;
+  scale: 1.03;
 }
 
 /* The brass seal is stamped beside the pin of the right answer. */
@@ -1423,7 +1436,7 @@
   .photo-question
   .choice-slot[data-answer-layout="text"]
   .answer-figure {
-  padding: 16px 142px 16px 92px;
+  padding: 16px 164px 16px 84px;
 }
 
 .tzv4-stage[data-theme-palette][data-around-the-world]
