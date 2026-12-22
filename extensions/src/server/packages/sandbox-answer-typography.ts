@@ -1,7 +1,10 @@
-import { largestSharedAnswerFont } from "../../presentation/shared-answer-font"
+import {
+  grownSharedAnswerFont,
+  largestSharedAnswerFont,
+} from "../../presentation/shared-answer-font"
 
 /** Host code in the opaque renderer. It only adjusts labels already in the DOM. */
-export const sandboxAnswerTypography = `(function (largestSharedFont) {
+export const sandboxAnswerTypography = `(function (largestSharedFont, grownSharedFont) {
   "use strict";
   const root = document.getElementById("root");
   const selector = "[data-tadazz-answer-content] > span";
@@ -96,12 +99,31 @@ export const sandboxAnswerTypography = `(function (largestSharedFont) {
       const apply = (size) => {
         for (const { label } of slots) label.style.setProperty("font-size", size + "px", "important");
       };
-      apply(largestSharedFont(ceiling, (size) => {
+      let shared = largestSharedFont(ceiling, (size) => {
         apply(size);
         return slots.every(({ label, width, height }) =>
           label.scrollWidth <= width + 1 && label.scrollHeight <= height + 1
         );
-      }));
+      });
+      if (shared === ceiling) {
+        const wrap = (value) => {
+          for (const { label } of slots) label.style.setProperty("overflow-wrap", value, "important");
+        };
+        apply(ceiling);
+        const settled = slots.map(({ label }) => fitSlot(label));
+        wrap("normal");
+        shared = grownSharedFont(ceiling, (size) => {
+          apply(size);
+          return settled.every(({ label, width, height }) => {
+            const next = fitSlot(label);
+            return Math.abs(next.width - width) < 1 && Math.abs(next.height - height) < 1 &&
+              label.scrollWidth <= label.clientWidth + 1 && label.scrollWidth <= width + 1 &&
+              label.scrollHeight <= height * 0.94;
+          });
+        });
+        wrap("anywhere");
+      }
+      apply(shared);
     }
 
     for (const meter of root.querySelectorAll("[data-tadazz-answer] [data-tadazz-result]")) {
@@ -133,4 +155,4 @@ export const sandboxAnswerTypography = `(function (largestSharedFont) {
   document.fonts.ready.then(schedule);
   document.fonts.addEventListener("loadingdone", schedule);
   schedule();
-})(${largestSharedAnswerFont.toString()});`
+})(${largestSharedAnswerFont.toString()}, ${grownSharedAnswerFont.toString()});`
