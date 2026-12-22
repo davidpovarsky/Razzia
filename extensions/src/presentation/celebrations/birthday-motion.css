@@ -318,7 +318,7 @@
 .tzv4-stage[data-theme-palette="birthday-spotlight"]
   .tzv4-scene-root
   :is(.q-frame .q-text, .choice-slot .answer-title) {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--celebration-face);
 }
 .tzv4-stage[data-theme-palette="birthday-spotlight"]
   [data-v4-choice]
@@ -606,10 +606,14 @@
   direction: ltr;
 }
 
-/* Scenes and results inherited the host page's fallback face. */
+/* The design asks for one licensed face on questions and answers. Rubik ships
+   with the site, Hebrew included; Georgia and the theme's Inter do not, so each
+   device picked its own substitute. */
 .tdz-birthday-scene,
 .tzv4-stage[data-theme-palette="birthday-spotlight"] {
-  font-family: var(--show-theme-font, "Rubik Variable", Rubik, sans-serif);
+  --celebration-face: "Rubik Variable", Rubik, sans-serif;
+  --show-theme-font: var(--celebration-face);
+  font-family: var(--celebration-face);
 }
 @container (max-aspect-ratio: 1/1) {
   .tdz-birthday-scene[data-birthday-scene="spotlight"]

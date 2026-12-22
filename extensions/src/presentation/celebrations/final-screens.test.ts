@@ -176,7 +176,7 @@ describe("final screens", () => {
 
   it("sets the theme face on Birthday scenes without films", () => {
     expect(css("./birthday-motion.css")).toMatch(
-      /\.tdz-birthday-scene, [^{]*\{ font-family: var\(--show-theme-font/u,
+      /\.tdz-birthday-scene, [^{]*\{ --celebration-face: "Rubik Variable", [^}]*font-family: var\(--celebration-face\)/u,
     )
   })
 })
