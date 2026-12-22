@@ -44,6 +44,15 @@ export function lobbyBoardTitle(themeId?: string): readonly [string, string] {
   return BOARD_TITLES[themeId ?? ""] ?? ["lobbyBoardAudience", "Audience board"]
 }
 
+/** Longer names get smaller type and a third line, so the surname stays. */
+function longName(label: string): "long" | "longest" | undefined {
+  if (label.length <= 14) {
+    return undefined
+  }
+
+  return label.length > 24 ? "longest" : "long"
+}
+
 /** Large plates while the audience is small; 30 to a page once it grows. */
 export function lobbyBoardDensity(total: number): "few" | "some" | "full" {
   if (total <= 10) {
@@ -237,17 +246,16 @@ export function LiveLobbyPlayers({
             {rows.map((player) => (
               <li
                 key={player.id}
+                dir="auto"
                 className="tdz-lobby-board__player"
                 data-connected={player.connected}
-                data-long={player.label.length > 14 || undefined}
+                data-long={longName(player.label)}
                 data-just-connected={
                   animate && player.connected && highlights.has(player.id)
                 }
               >
                 <i aria-hidden="true" />
-                <span dir="auto" title={player.label}>
-                  {player.label}
-                </span>
+                <span title={player.label}>{player.label}</span>
               </li>
             ))}
           </ul>
