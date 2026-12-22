@@ -1037,6 +1037,8 @@
     "questionOfTotal": "PREGUNTA {{n}} / {{total}}",
     "questionNumber": "PREGUNTA {{n}}",
     "roundPrefix": "RONDA {{round}} · {{question}}",
+    "worldLobbyTitle": "Únete a la expedición",
+    "worldExplorers": "{{connected}} exploradores conectados",
     "lobbyEyebrow": "ÚNETE AL SHOW",
     "kickPlayer": "Quitar jugador",
     "getReady": "PREPARAOS",

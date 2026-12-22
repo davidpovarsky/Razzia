@@ -1,0 +1,1844 @@
+/* Around the World 1.2.0. Every surface comes from the supplied artwork; all
+   words, numbers and percentages stay native. Geometry is in 1920×1080 stage
+   pixels. The design keeps the letterboxed stage on narrow screens. */
+.tzv4-stage[data-around-the-world] {
+  --show-theme-font: "Manrope Variable", "Manrope", "Nunito Sans Expedition",
+    "Heebo Expedition", "Noto Sans Hebrew", sans-serif;
+  --world-art: "/tadazz-show/celebrations/around-the-world/1.2.0/art";
+  --world-navy: #102d46;
+  --world-teal: #1c8a8a;
+  --world-gold: #d5ad67;
+  --world-ivory: #fff1d7;
+  font-family: var(--show-theme-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.tzv4-stage[data-around-the-world]
+  :is(
+    .q-text,
+    .eyebrow,
+    .answer-title,
+    .answer-index,
+    .countdown-floater,
+    .countdown-value,
+    .stage-round-pill,
+    .guide-title,
+    .guide-label,
+    .leader-head h2,
+    .team-name,
+    .team-rank,
+    .team-score,
+    .tz-x-eyebrow,
+    .tdz-join-stack,
+    .tdz-join-stack div,
+    .tdz-live-lobby,
+    .tdz-scored-winner-copy,
+    .tdz-scored-winner-copy :is(h1, p, strong)
+  ) {
+  font-family: var(--show-theme-font) !important;
+  letter-spacing: normal;
+}
+
+.tzv4-stage[data-around-the-world] .veil,
+.tzv4-stage[data-around-the-world] .ambient,
+.tzv4-stage[data-around-the-world] .spotlight-top::after,
+.tzv4-stage[data-around-the-world] .stage-identity {
+  display: none;
+}
+
+.tzv4-stage[data-around-the-world]:is(
+    [data-theme-slot="lobby"],
+    [data-theme-slot="question"],
+    [data-theme-slot="answerCards"],
+    [data-theme-slot="voting"],
+    [data-theme-slot="voteLock"],
+    [data-theme-slot="resultsReveal"],
+    [data-theme-slot="leaderboard"],
+    [data-theme-slot="rankUpdate"],
+    [data-theme-slot="interlude"]
+  )
+  .stage-bg {
+  filter: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Opening and midpoint ─────────────────────────────────────────────── */
+.world-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #102d46;
+}
+
+.world-motion.tdz-stage-motion-layer {
+  background: #102d46;
+}
+
+.world-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.world-scene-copy {
+  position: absolute;
+  z-index: 1;
+  left: 1040px;
+  top: 180px;
+  width: 760px;
+  height: 550px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  color: #fff1d7;
+  text-align: center;
+  text-shadow: none;
+  animation: world-copy-in 620ms 180ms both cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.world-scene[data-world-clip="midpoint"] .world-scene-copy {
+  left: 1130px;
+  top: 270px;
+  width: 710px;
+  height: 480px;
+}
+
+.world-title {
+  flex: 0 1 380px;
+  min-height: 0;
+  color: #e9bd66;
+  font-size: 168px;
+  font-weight: 650;
+}
+
+.world-scene[data-world-clip="midpoint"] .world-title {
+  font-size: 118px;
+}
+
+.world-subtitle {
+  flex: 0 0 100px;
+  color: #fff1d7;
+  font-size: 44px;
+  font-weight: 500;
+}
+
+.world-scene-copy .world-fit {
+  display: grid;
+  place-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1.12;
+  letter-spacing: normal;
+  text-align: center;
+  text-shadow: none;
+  white-space: pre-line;
+}
+
+.world-title .world-fit > * {
+  display: block;
+}
+
+.world-title .world-fit > *::first-line {
+  color: #fff1d7;
+}
+
+.world-scene-copy[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.world-scene-copy[data-reduced="true"] {
+  animation: none;
+}
+
+@keyframes world-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+/* ── Joining ──────────────────────────────────────────────────────────── */
+.tzv4-stage[data-around-the-world] [data-world-lobby] .tz-x-eyebrow {
+  position: absolute;
+  inset: 36px 380px auto;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--world-ivory);
+  font-size: 100px;
+  font-weight: 650;
+  line-height: 1.12;
+  text-align: center;
+  text-transform: none;
+  text-shadow: 0 3px 14px #0b2236b3;
+  transform: none;
+  overflow-wrap: anywhere;
+}
+
+.tzv4-stage[data-around-the-world] [data-world-lobby]::before {
+  content: "";
+  position: absolute;
+  inset: 0 300px auto;
+  height: 205px;
+  background: radial-gradient(
+    closest-side,
+    #102d46e6,
+    #102d46b8 60%,
+    transparent
+  );
+}
+
+.tzv4-stage[data-around-the-world] [data-world-lobby] .tz-lobby-join {
+  position: absolute;
+  inset: 420px auto auto 128px;
+  width: 570px;
+  max-width: none;
+  height: 440px;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--world-navy);
+  transform: none;
+  --join-phone-size: 82px;
+  --join-pin-size: 128px;
+  --join-label-size: 42px;
+  --join-website-size: 32px;
+  --join-stack-gap: 26px;
+  --join-label-gap: 2px;
+  --join-label-color: #102d46;
+  --join-phone-color: #102d46;
+  --join-pin-color: #102d46;
+  --join-website-color: #164e73;
+}
+
+.tzv4-stage[data-around-the-world] [data-world-lobby] .tz-lobby-join::before,
+.tzv4-stage[data-around-the-world] [data-world-lobby] .tz-lobby-join::after {
+  display: none;
+}
+
+.tzv4-stage[data-around-the-world] [data-world-lobby] .tdz-join-stack,
+.tzv4-stage[data-around-the-world]
+  [data-world-lobby]
+  :is(.tdz-join-phone-group, .tdz-join-pin-group) {
+  align-items: flex-start;
+  text-align: start;
+}
+
+.tzv4-stage[data-around-the-world] [data-world-lobby] .tdz-join-label {
+  font-weight: 600;
+  text-transform: none;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-lobby]
+  :is(.tdz-join-phone, .tdz-join-pin) {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-lobby]
+  .tdz-join-phone:has([data-room-dual-phone]) {
+  font-size: 66px;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-lobby]
+  [data-phone-unavailable]
+  .tdz-join-phone {
+  font-size: 40px;
+  font-weight: 600;
+  white-space: normal;
+}
+
+/* With a QR code the phone number keeps the full ticket width above it. */
+.tzv4-stage[data-around-the-world]
+  [data-world-lobby]
+  .tz-lobby-join[data-has-qr="true"] {
+  --join-phone-size: 68px;
+  --join-pin-size: 84px;
+  --join-label-size: 34px;
+  --join-website-size: 28px;
+  --join-stack-gap: 14px;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-lobby]
+  .tz-lobby-join[data-has-qr="true"]
+  .tdz-join-stack {
+  height: 100%;
+  justify-content: flex-start;
+}
+
+.tzv4-stage[data-around-the-world] [data-world-lobby] .tz-lobby-qr {
+  position: absolute;
+  right: 14px;
+  bottom: 24px;
+  width: 216px;
+  height: 216px;
+  margin: 0;
+  padding: 8px;
+  border: 3px solid var(--world-gold);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-lobby]
+  .tz-lobby-join[data-has-qr="true"]
+  :is(.tdz-join-pin-group, .tdz-join-website) {
+  max-width: 330px;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-lobby]
+  [data-testid="room-join-metadata"] {
+  position: absolute;
+  inset: 978px 1000px auto 300px;
+  color: var(--world-ivory);
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.tzv4-stage[data-around-the-world] [data-world-lobby] .tz-unified-lobby-details {
+  position: absolute;
+  inset: 282px 88px 148px 1002px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  margin: 0;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-lobby]
+  .tz-unified-lobby-instructions {
+  flex: 0 1 auto;
+  padding: 0 20px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--world-ivory);
+  font-size: 26px;
+}
+
+.tzv4-stage[data-around-the-world] [data-world-roster] {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  gap: 18px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--world-ivory);
+}
+
+.tzv4-stage[data-around-the-world] [data-world-roster] .tdz-live-lobby__summary {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 28px;
+  font-size: 28px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-roster]
+  .tdz-live-lobby__summary
+  > strong {
+  flex: 1 0 100%;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tzv4-stage[data-around-the-world] [data-world-roster] .tdz-live-lobby__grid {
+  flex: 1 1 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 104px);
+  gap: 20px 24px;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* A leather-edged luggage tag with its brass grommet. */
+.tzv4-stage[data-around-the-world] [data-world-roster] .tdz-live-lobby__player {
+  min-height: 0;
+  padding: 0 16px 0 60px;
+  border: 0;
+  border-radius: 14px;
+  background:
+    radial-gradient(
+      circle at 32px 50%,
+      #3b2a12 0 6px,
+      #e2b665 7px 13px,
+      #8d6428 14px 15px,
+      transparent 16px
+    ),
+    linear-gradient(170deg, #fff4de, #f0dab4);
+  box-shadow: 0 5px 9px #04222999;
+  clip-path: polygon(
+    26px 0,
+    100% 0,
+    100% 100%,
+    26px 100%,
+    0 72%,
+    0 28%
+  );
+  color: var(--world-navy);
+  font-size: 42px;
+  font-weight: 600;
+}
+
+.tzv4-stage[data-around-the-world] [data-world-roster] .tdz-live-lobby__dot,
+.tzv4-stage[data-around-the-world]
+  [data-world-roster]
+  .tdz-live-lobby__player
+  > span:nth-child(3) {
+  display: none;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-roster]
+  .tdz-live-lobby__player:not([data-connected="true"]) {
+  opacity: 0.62;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-roster]
+  .tdz-live-lobby__player
+  > span:nth-child(2) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.08;
+  text-align: center;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-roster][data-world-density="medium"]
+  .tdz-live-lobby__grid {
+  grid-auto-rows: minmax(0, 72px);
+  gap: 11px 20px;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-roster][data-world-density="medium"]
+  .tdz-live-lobby__player {
+  font-size: 32px;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-roster][data-world-density="full"]
+  .tdz-live-lobby__grid {
+  grid-auto-rows: minmax(0, 46px);
+  gap: 6px 18px;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-roster][data-world-density="full"]
+  .tdz-live-lobby__player {
+  font-size: 25px;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-roster][data-world-density="full"]
+  .tdz-live-lobby__player
+  > span:nth-child(2) {
+  -webkit-line-clamp: 1;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-roster]
+  .tdz-live-lobby__recent {
+  display: none;
+}
+
+.tzv4-stage[data-around-the-world] [data-world-roster] .tdz-live-lobby__empty {
+  margin: auto;
+  color: var(--world-ivory);
+  font-size: 40px;
+  font-weight: 500;
+}
+
+.tzv4-stage[data-around-the-world] [data-world-lobby] .tz-lobby-count {
+  position: absolute;
+  inset: 288px 100px auto 1010px;
+  width: auto;
+  color: var(--world-ivory);
+  font-size: 44px;
+  font-weight: 600;
+  text-align: center;
+  transform: none;
+}
+
+.tzv4-stage[data-around-the-world] [data-world-lobby] .tz-lobby-players {
+  position: absolute;
+  inset: 380px 100px 160px 1010px;
+  width: auto;
+  align-content: flex-start;
+  overflow: hidden;
+}
+
+.tzv4-stage[data-around-the-world][data-theme-slot="lobby"] .stage-round-pill {
+  display: none;
+}
+
+/* ── How to play ──────────────────────────────────────────────────────── */
+.tzv4-stage[data-around-the-world]
+  .game-guide[data-game="around-the-world"] {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  color: var(--world-ivory);
+  background: none;
+}
+
+.tzv4-stage[data-around-the-world]
+  .game-guide[data-game="around-the-world"]
+  .guide-title {
+  position: absolute;
+  inset: 48px 340px auto;
+  width: auto;
+  height: 150px;
+  margin: 0;
+  display: grid;
+  place-content: center;
+  color: var(--world-ivory);
+  font-size: 116px;
+  font-weight: 650;
+  line-height: 1.12;
+  text-align: center;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-around-the-world]
+  .game-guide[data-game="around-the-world"]
+  .guide-steps {
+  position: absolute;
+  inset: 214px 128px 100px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 38px;
+  list-style: none;
+}
+
+.tzv4-stage[data-around-the-world]
+  .game-guide[data-game="around-the-world"]
+  li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.tzv4-stage[data-around-the-world]
+  .game-guide[data-game="around-the-world"]
+  li::before,
+.tzv4-stage[data-around-the-world]
+  .game-guide[data-game="around-the-world"]
+  li::after {
+  display: none;
+}
+
+.tzv4-stage[data-around-the-world]
+  .game-guide[data-game="around-the-world"]
+  .guide-object {
+  flex: 1 1 0;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  transform: none;
+  animation: world-guide-in 620ms both cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.tzv4-stage[data-around-the-world]
+  .game-guide[data-game="around-the-world"]
+  .guide-object
+  > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tzv4-stage[data-around-the-world]
+  .game-guide[data-game="around-the-world"]
+  .guide-plaque {
+  position: relative;
+  flex: 0 0 196px;
+  width: 100%;
+  height: 196px;
+  margin: 0;
+  padding: 18px 30px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(170deg, #fff3db, #f6dfb9);
+  box-shadow: 0 12px 26px #04172699;
+  transform: none;
+  animation: world-guide-in 620ms both cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.tzv4-stage[data-around-the-world]
+  .game-guide[data-game="around-the-world"]
+  .guide-label {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: grid;
+  place-content: center;
+  color: var(--world-navy);
+  font-size: 50px;
+  font-weight: 600;
+  line-height: 1.24;
+  text-align: center;
+  text-shadow: none;
+  text-wrap: balance;
+}
+
+.tzv4-stage[data-around-the-world]
+  .game-guide[data-game="around-the-world"]
+  li:nth-child(2)
+  > * {
+  animation-delay: 220ms;
+}
+
+.tzv4-stage[data-around-the-world]
+  .game-guide[data-game="around-the-world"]
+  li:nth-child(3)
+  > * {
+  animation-delay: 440ms;
+}
+
+@keyframes world-guide-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* ── Questions ────────────────────────────────────────────────────────── */
+.tzv4-stage[data-theme-palette][data-around-the-world] .stage-round-pill {
+  top: 40px;
+  left: 890px;
+  right: auto;
+  width: auto;
+  min-width: 0;
+  max-width: 1200px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--world-ivory);
+  font: 600 42px / 1.2 var(--show-theme-font);
+  text-shadow: none;
+  text-transform: none;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  :is(.q-frame, .photo-question .photo-question-panel) {
+  position: absolute;
+  inset: 100px auto auto 176px;
+  box-sizing: border-box;
+  width: 1428px;
+  height: 190px;
+  min-height: 0;
+  margin: 0;
+  padding: 22px 56px 22px 118px;
+  border: 0;
+  border-radius: 0;
+  background: transparent
+    url("/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-heading.webp")
+    center / 100% 100% no-repeat;
+  box-shadow: none;
+  color: var(--world-navy);
+}
+
+.tzv4-stage[data-around-the-world]
+  :is(.q-frame, .photo-question-panel)::before,
+.tzv4-stage[data-around-the-world]
+  :is(.q-frame, .photo-question-panel)::after,
+.tzv4-stage[data-around-the-world] .q-frame .eyebrow::before,
+.tzv4-stage[data-around-the-world] .q-frame .eyebrow::after {
+  display: none;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world] .q-frame {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  :is(.q-frame .q-text, .photo-question-panel .q-text) {
+  flex: 1 1 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-content: center;
+  color: var(--world-navy);
+  background: none;
+  font-size: 68px !important;
+  font-weight: 650;
+  line-height: 1.14;
+  text-align: center;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world] .q-frame .eyebrow {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #164e73;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: none;
+  text-transform: none;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world] .q-frame .q-note {
+  flex: 0 0 auto;
+  color: #164e73;
+  font-size: 28px;
+  font-weight: 500;
+  text-shadow: none;
+}
+
+/* compass-stopwatch.webp: the open dial is centred 63.5% down. */
+.tzv4-stage[data-theme-palette][data-around-the-world]:not(
+    [data-original-family]
+  )
+  .countdown-floater {
+  top: 18px;
+  right: 54px;
+  width: 248px;
+  height: 300px;
+  border: 0;
+  border-radius: 0;
+  background: transparent
+    url("/tadazz-show/celebrations/around-the-world/1.2.0/art/compass-stopwatch.webp")
+    center / contain no-repeat;
+  box-shadow: none;
+  container-type: inline-size;
+}
+
+.tzv4-stage[data-around-the-world] .countdown-floater::before,
+.tzv4-stage[data-around-the-world] .countdown-floater::after,
+.tzv4-stage[data-around-the-world] .countdown-label {
+  display: none;
+}
+
+.tzv4-stage[data-around-the-world] .countdown-floater .countdown-ring {
+  position: absolute;
+  inset: 95px 26px 13px;
+  width: 196px;
+  height: 196px;
+}
+
+.tzv4-stage[data-around-the-world] .countdown-ring .timer-track {
+  stroke: transparent;
+}
+
+.tzv4-stage[data-around-the-world] .countdown-ring .timer-progress {
+  stroke: #e9bd66;
+  stroke-width: 5;
+  filter: none;
+}
+
+.tzv4-stage[data-around-the-world]:has(.countdown-value.timer-low)
+  .countdown-ring
+  .timer-progress {
+  stroke: #e0573f;
+  stroke-width: 7;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]:not(
+    [data-original-family]
+  )
+  .countdown-floater
+  .countdown-value {
+  top: 64.3%;
+  inset-inline: 0;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  color: var(--world-navy);
+  font-size: 62px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-shadow: none;
+  white-space: nowrap;
+  direction: ltr;
+  transform: translateY(-50%);
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]:not(
+    [data-original-family]
+  )
+  .countdown-floater
+  .countdown-value.timer-low {
+  color: #a93420;
+}
+
+/* ── Answers ──────────────────────────────────────────────────────────── */
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .answers:not(.recap-answers) {
+  inset: 350px 96px 92px !important;
+  width: auto;
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: none;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 30px 34px;
+  align-content: stretch;
+  transform: none;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .answers[data-count="1"]:not(.recap-answers) {
+  inset: 420px 400px 220px !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .answers[data-count="2"][data-answer-layout="text"]:not(.recap-answers) {
+  inset: 430px 96px 230px !important;
+}
+
+/* An odd last ticket sits centred under the pairs. */
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .answers:is([data-count="3"], [data-count="5"])[data-answer-layout="text"]:not(
+    .recap-answers
+  )
+  > .choice-slot:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 17px);
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .answers[data-answer-layout="image"]:not(.recap-answers) {
+  inset: 348px 72px 88px !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 26px;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .answers[data-answer-layout="image"]:is(
+    [data-count="2"],
+    [data-count="3"]
+  ):not(.recap-answers) {
+  inset: 348px 210px 88px !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .answers[data-answer-layout="image"][data-count="2"]:not(.recap-answers) {
+  inset-inline: 430px !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .answers[data-answer-layout="image"][data-count="5"]:not(.recap-answers) {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 18px;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout] {
+  --result-card-fill: #e6bf74;
+  --result-label-surface: transparent;
+  --result-label-ink: #102d46;
+  --world-ticket: url("/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-card.webp");
+  --world-face: url("/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-card-face.webp");
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: none;
+  overflow: visible;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout]::before,
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout]::after,
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout]
+  .answer-card::before,
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout]
+  .answer-card::after {
+  display: none;
+}
+
+/* Rows shorter than the 2×2 grid use a ticket drawn for that height. */
+.tzv4-stage[data-around-the-world]
+  .answers:is([data-count="5"], [data-count="6"])
+  > .choice-slot[data-answer-layout] {
+  --world-ticket: url("/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-mid.webp");
+  --world-face: url("/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-mid-face.webp");
+}
+
+.tzv4-stage[data-around-the-world]
+  .answers[data-count="1"]
+  > .choice-slot[data-answer-layout] {
+  --world-ticket: url("/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-tall.webp");
+  --world-face: url("/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-tall-face.webp");
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout]
+  .answer-card {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent var(--world-ticket) center / 100% 100% no-repeat !important;
+  box-shadow: none;
+  color: var(--world-navy);
+  filter: drop-shadow(0 9px 12px #04172680);
+  overflow: visible;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout]
+  [data-full-card-result-fill] {
+  mix-blend-mode: multiply;
+  mask: var(--world-face) center / 100% 100% no-repeat;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="text"]
+  .answer-figure {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 24px 46px 24px 148px;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout]
+  .answer-title {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--world-navy);
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1.14;
+  text-align: center;
+  text-shadow: none;
+  text-wrap: balance;
+}
+
+/* Reserved in every state, so words keep their size and place at the results. */
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .answers[data-answer-layout="text"]
+  .choice-slot[data-answer-layout="text"]
+  .answer-figure {
+  padding-bottom: 74px;
+  padding-top: 50px;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .answers:is([data-count="5"], [data-count="6"])[data-answer-layout="text"]
+  .choice-slot[data-answer-layout="text"]
+  .answer-figure {
+  padding: 26px 150px 26px 142px;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout]
+  .answer-index {
+  position: absolute;
+  inset: -20px auto auto 12px;
+  z-index: 5;
+  box-sizing: border-box;
+  display: block;
+  width: 118px;
+  height: 149px;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 29px 0 0;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(
+      circle at 50% 39.4%,
+      #1c7a7b 0,
+      #0d5257 41px,
+      transparent 41.6px
+    ),
+    url("/tadazz-show/celebrations/around-the-world/1.2.0/art/map-pin.webp")
+      center / contain no-repeat !important;
+  box-shadow: none;
+  color: var(--world-ivory) !important;
+  font-size: 58px;
+  font-weight: 650;
+  line-height: 60px;
+  text-align: center;
+  text-shadow: none;
+  direction: ltr;
+  opacity: 1;
+  filter: drop-shadow(0 6px 6px #04172673);
+  transform: none;
+}
+
+.tzv4-stage[data-around-the-world][data-reduced-motion="false"][data-scene-paused="false"][data-theme-slot="voting"]
+  .answer-index {
+  animation: world-pin-float 1.5s ease-in-out infinite alternate;
+}
+
+.tzv4-stage[data-around-the-world] .choice-slot:nth-child(even) .answer-index {
+  animation-delay: -0.8s;
+}
+
+@keyframes world-pin-float {
+  from {
+    transform: translateY(0) rotate(-1deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(1deg);
+  }
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout]
+  .result-percentage {
+  position: absolute;
+  inset: auto 40px 26px auto;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--world-navy);
+  font-size: 50px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .answers:is([data-count="5"], [data-count="6"])[data-answer-layout="text"]
+  .result-percentage {
+  bottom: 50%;
+  transform: translateY(50%);
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world] .choice-slot.is-correct {
+  --result-card-fill: #7edb82;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot.is-incorrect {
+  --result-card-fill: #f0937c;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout].is-correct
+  .answer-card {
+  filter: drop-shadow(0 0 10px #ffd98a) drop-shadow(0 10px 14px #04172680);
+}
+
+.tzv4-stage[data-around-the-world][data-reduced-motion="false"]
+  .choice-slot.is-correct {
+  z-index: 2;
+  animation: world-correct-card 460ms 700ms both ease-out;
+}
+
+.tzv4-stage[data-around-the-world][data-reduced-motion="true"]
+  .choice-slot.is-correct {
+  z-index: 2;
+  scale: 1.03;
+}
+
+@keyframes world-correct-card {
+  to {
+    scale: 1.03;
+  }
+}
+
+.tzv4-stage[data-around-the-world][data-reduced-motion="false"]
+  .choice-slot.is-incorrect {
+  animation: world-incorrect-card 420ms 1100ms both ease-out;
+}
+
+.tzv4-stage[data-around-the-world][data-reduced-motion="true"]
+  .choice-slot.is-incorrect {
+  filter: brightness(0.86);
+}
+
+@keyframes world-incorrect-card {
+  to {
+    filter: brightness(0.86);
+  }
+}
+
+.tzv4-stage[data-around-the-world][data-scene-paused="true"]
+  :is(.choice-slot, .world-seal, .guide-object, .guide-plaque) {
+  animation-play-state: paused;
+}
+
+/* The brass seal is stamped beside the pin of the right answer. */
+.world-seal {
+  position: absolute;
+  z-index: 6;
+  inset: -44px -26px auto auto;
+  width: 132px;
+  height: 133px;
+  background: url("/tadazz-show/celebrations/around-the-world/1.2.0/art/compass-correct-seal.webp")
+    center / contain no-repeat;
+  filter: drop-shadow(0 7px 8px #04172699);
+  pointer-events: none;
+}
+
+.world-seal svg {
+  position: absolute;
+  inset: 27%;
+  width: 46%;
+  height: 46%;
+  fill: none;
+  stroke: #1d7a3c;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tzv4-stage[data-reduced-motion="false"] .world-seal {
+  animation: world-seal-stamp 420ms 860ms both cubic-bezier(0.3, 0.7, 0.3, 1.25);
+}
+
+@keyframes world-seal-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.7) rotate(-14deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.95) rotate(0deg);
+  }
+}
+
+/* ── Photo answers: postcards ─────────────────────────────────────────── */
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"] {
+  --world-postcard: 27px;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"]
+  .answer-card {
+  background: none !important;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"]
+  .answer-figure {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* The frame sits over the edge of the photo. */
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"]
+  .answer-figure::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: var(--world-postcard) solid transparent;
+  border-image: url("/tadazz-show/celebrations/around-the-world/1.2.0/art/postcard.webp")
+    62 / var(--world-postcard) stretch;
+  pointer-events: none;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"]
+  .tz-photo-frame {
+  position: relative;
+  flex: 1 1 0;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  outline: 0;
+  border-radius: 14px;
+  background: var(--world-navy);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"]
+  .tz-photo-frame::before,
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"]
+  .tz-photo-frame::after {
+  display: none;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"]
+  .answer-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"]
+  .answer-title {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 128px;
+  height: 128px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  color: var(--world-navy);
+  font-size: 50px;
+}
+
+/* The votes tint the photo and its caption together, across the whole card. */
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"]
+  .answer-card {
+  border-radius: 30px;
+  background: linear-gradient(170deg, #fff4de, #f3ddb6) !important;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"]
+  [data-full-card-result-fill] {
+  z-index: 1 !important;
+  opacity: 0.72;
+  mix-blend-mode: normal;
+  mask: none;
+  clip-path: inset(6px round 24px);
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"]
+  .answer-index {
+  inset: -30px auto auto -8px;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"]
+  .result-percentage {
+  z-index: 4;
+  inset: auto 34px 34px auto;
+  padding: 7px 16px 9px;
+  border-radius: 14px;
+  background: #fff1d7;
+  font-size: 46px;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .choice-slot[data-answer-layout="image"]:has(.answer-title)
+  .result-percentage {
+  bottom: 160px;
+}
+
+.tzv4-stage[data-around-the-world]
+  .choice-slot[data-answer-layout="image"]
+  .world-seal {
+  inset: -46px -14px auto auto;
+}
+
+/* ── One photo with written choices ───────────────────────────────────── */
+.tzv4-stage[data-theme-palette][data-around-the-world] .photo-question {
+  position: absolute;
+  inset: 0;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .photo-question
+  .photo-question-img {
+  position: absolute;
+  inset: 350px auto auto 96px;
+  box-sizing: border-box;
+  width: 930px;
+  height: 636px;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 42px solid transparent;
+  border-image: url("/tadazz-show/celebrations/around-the-world/1.2.0/art/postcard.webp")
+    100 / 42px stretch;
+  border-radius: 34px;
+  outline: 0;
+  background: var(--world-navy);
+  background-clip: padding-box;
+  box-shadow: 0 16px 30px #04172680;
+  object-fit: contain;
+  transform: none;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .photo-question
+  .photo-options {
+  position: absolute;
+  inset: 350px 84px 94px 1130px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none !important;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .photo-question
+  .photo-options[data-answer-layout="image"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 26px;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .photo-question
+  .choice-slot[data-answer-layout] {
+  --world-ticket: url("/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-mid.webp");
+  --world-face: url("/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-mid-face.webp");
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .photo-question
+  .photo-options:is([data-count="5"], [data-count="6"])
+  .choice-slot[data-answer-layout] {
+  --world-ticket: url("/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-row.webp");
+  --world-face: url("/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-row-face.webp");
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .photo-question
+  .choice-slot[data-answer-layout="text"]
+  .answer-figure {
+  padding: 16px 142px 16px 92px;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .photo-question
+  .choice-slot[data-answer-layout="text"]
+  .answer-title {
+  font-size: 48px;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .photo-question
+  .choice-slot[data-answer-layout="text"]
+  .result-percentage {
+  inset: 50% 30px auto auto;
+  transform: translateY(-50%);
+  font-size: 42px;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  .photo-question
+  .choice-slot[data-answer-layout="text"]
+  .answer-index {
+  inset: 50% auto auto -50px;
+  width: 104px;
+  height: 131px;
+  margin-top: -66px;
+  padding-top: 24px;
+  background:
+    radial-gradient(
+      circle at 50% 39.4%,
+      #1c7a7b 0,
+      #0d5257 36px,
+      transparent 36.6px
+    ),
+    url("/tadazz-show/celebrations/around-the-world/1.2.0/art/map-pin.webp")
+      center / contain no-repeat !important;
+  font-size: 51px;
+  line-height: 54px;
+}
+
+.tzv4-stage[data-around-the-world]
+  .photo-question
+  .choice-slot[data-answer-layout="text"]
+  .world-seal {
+  inset: -34px -36px auto auto;
+  width: 96px;
+  height: 97px;
+}
+
+/* ── Top explorers ────────────────────────────────────────────────────── */
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  [data-world-leaderboard]
+  .leader-head {
+  position: absolute;
+  inset: 12px 130px auto 690px;
+  width: auto;
+  height: 128px;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-content: center;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  [data-world-leaderboard]
+  .leader-head
+  h2 {
+  margin: 0;
+  padding: 0;
+  color: var(--world-ivory);
+  background: none;
+  font-size: 96px;
+  font-weight: 650;
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: none;
+  text-transform: none;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  [data-world-leaderboard]
+  .leader-board {
+  position: absolute;
+  inset: 150px 151px auto 732px;
+  width: auto;
+  height: 806px;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-rows: 152px;
+  align-content: start;
+  gap: 9px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  [data-world-leaderboard]
+  .team-row {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 152px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent
+    url("/tadazz-show/celebrations/around-the-world/1.2.0/art/row-standard.webp")
+    center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 8px 10px #04121f8c);
+  color: var(--world-ivory);
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  [data-world-leaderboard]
+  .team-row[data-place="1"] {
+  background-image: url("/tadazz-show/celebrations/around-the-world/1.2.0/art/row-first.webp");
+  color: var(--world-navy);
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-leaderboard]
+  .team-row::before,
+.tzv4-stage[data-around-the-world] [data-world-leaderboard] .team-row::after,
+.tzv4-stage[data-around-the-world] [data-world-leaderboard] .team-icon,
+.tzv4-stage[data-around-the-world] [data-world-leaderboard] .team-score small {
+  display: none;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  [data-world-leaderboard]
+  .team-rank {
+  position: absolute;
+  inset: 0 auto 0 63px;
+  width: 92px;
+  height: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-content: center;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--world-navy);
+  font-size: 56px;
+  font-weight: 650;
+  line-height: 1;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  [data-world-leaderboard]
+  .team-name {
+  position: absolute;
+  inset: 24px auto 24px 246px;
+  width: 460px;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  align-content: center;
+  color: inherit;
+  font-size: 62px;
+  font-weight: 650;
+  line-height: 1.12;
+  text-align: start;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  [data-world-leaderboard]
+  .team-score {
+  position: absolute;
+  inset: 0 54px 0 auto;
+  width: 240px;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-content: center end;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font-size: 58px;
+  font-weight: 650;
+  line-height: 1;
+  text-align: end;
+  text-shadow: none;
+  direction: ltr;
+}
+
+.tzv4-stage[data-theme-palette][data-around-the-world]
+  [data-world-leaderboard]
+  .team-score
+  .tz-rolling-score {
+  color: inherit !important;
+  background: none;
+  filter: none;
+  text-shadow: none !important;
+}
+
+/* ── Winner ───────────────────────────────────────────────────────────── */
+.tdz-scored-winner[data-world-winner] {
+  background: #06232b;
+}
+
+.tdz-scored-winner[data-world-winner] .tdz-scored-winner-copy {
+  position: absolute;
+  z-index: 3;
+  inset: 170px 90px auto 1020px;
+  width: auto;
+  height: 620px;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff1d7;
+  text-align: center;
+  text-shadow: none;
+  transform: none;
+  overflow: visible;
+}
+
+.tdz-scored-winner[data-world-winner]
+  .tdz-scored-winner-copy
+  :is(h1, p, strong) {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff1d7;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  text-shadow: none;
+  text-transform: none;
+}
+
+.tdz-scored-winner[data-world-winner] .tdz-scored-winner-copy p {
+  color: #e9bd66;
+  font-size: 68px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.tdz-scored-winner[data-world-winner] .tdz-scored-winner-copy h1 {
+  max-height: 340px;
+  overflow: hidden;
+  font-size: 132px;
+  font-weight: 650;
+  line-height: 1.12;
+}
+
+.tdz-scored-winner[data-world-winner]
+  .tdz-scored-winner-copy
+  h1[data-long-name] {
+  font-size: 84px;
+}
+
+.tdz-scored-winner[data-world-winner] .tdz-scored-winner-copy strong {
+  font-size: 66px;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tdz-scored-winner[data-world-winner]
+  .tdz-scored-winner-copy
+  p[data-studio-element="subtitle"] {
+  color: #fff1d7;
+  font-size: 40px;
+  font-weight: 500;
+}
+
+/* Light turning across the goblet that is already in the film. */
+.world-goblet-light {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.world-goblet-bowl {
+  position: absolute;
+  left: 352px;
+  top: 212px;
+  width: 326px;
+  height: 382px;
+  overflow: hidden;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    97% 38%,
+    88% 66%,
+    70% 90%,
+    57% 100%,
+    43% 100%,
+    30% 90%,
+    12% 66%,
+    3% 38%
+  );
+  mix-blend-mode: screen;
+}
+
+.world-goblet-bowl i {
+  position: absolute;
+  inset: 0 auto 0 -46%;
+  width: 46%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffcf6c73 32%,
+    #fff3cfd9 50%,
+    #ffcf6c73 68%,
+    transparent
+  );
+  animation: world-goblet-turn 2.9s linear infinite;
+}
+
+@keyframes world-goblet-turn {
+  from {
+    transform: translateX(0) scaleX(0.35);
+  }
+  35% {
+    transform: translateX(150%) scaleX(1);
+  }
+  70%,
+  to {
+    transform: translateX(330%) scaleX(0.35);
+  }
+}
+
+.world-goblet-light b {
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  margin: -37px;
+  background: radial-gradient(closest-side, #fffbe9, #ffe3a0 30%, transparent);
+  clip-path: polygon(
+    50% 0,
+    55% 45%,
+    100% 50%,
+    55% 55%,
+    50% 100%,
+    45% 55%,
+    0 50%,
+    45% 45%
+  );
+  animation: world-goblet-spark 2.9s ease-in-out infinite both;
+}
+
+.world-goblet-light b:nth-of-type(1) {
+  left: 392px;
+  top: 226px;
+}
+
+.world-goblet-light b:nth-of-type(2) {
+  left: 655px;
+  top: 250px;
+  animation-delay: 0.95s;
+}
+
+.world-goblet-light b:nth-of-type(3) {
+  left: 272px;
+  top: 300px;
+  animation-delay: 1.7s;
+}
+
+.world-goblet-light b:nth-of-type(4) {
+  left: 566px;
+  top: 712px;
+  animation-delay: 2.2s;
+}
+
+@keyframes world-goblet-spark {
+  0%,
+  40%,
+  to {
+    opacity: 0;
+    transform: scale(0.2) rotate(-20deg);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1) rotate(12deg);
+  }
+}
+
+.world-goblet-light[data-paused="true"] * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-scene-copy,
+  .world-goblet-light *,
+  .tzv4-stage[data-around-the-world]
+    :is(.guide-object, .guide-plaque, .answer-index, .world-seal) {
+    animation: none !important;
+  }
+}

@@ -1073,6 +1073,8 @@
     "questionOfTotal": "שאלה {{n}} מתוך {{total}}",
     "questionNumber": "שאלה {{n}}",
     "roundPrefix": "סבב {{round}} · {{question}}",
+    "worldLobbyTitle": "מצטרפים למסע",
+    "worldExplorers": "{{connected}} מטיילים מחוברים",
     "lobbyEyebrow": "מצטרפים למופע",
     "kickPlayer": "הסרת שחקן",
     "getReady": "התכוננו",

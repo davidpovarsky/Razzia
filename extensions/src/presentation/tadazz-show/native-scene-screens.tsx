@@ -1,3 +1,5 @@
+import { aroundTheWorldClip } from "../../core/show-themes/around-the-world"
+import { AroundTheWorldScene } from "../celebrations/AroundTheWorldMotion"
 import { BIG12_DESIGN_ID, big12SceneRound } from "../../core/big12-scene"
 import { Big12Cinematic } from "../celebrations/Big12Motion"
 import { PerfectPairScene } from "../perfect-pair-instructions/PerfectPairMotion"
@@ -449,6 +451,20 @@ export function TadazzSceneTitleScreen({
     return (
       <BirthdayScene
         key={scene.id}
+        scene={scene}
+        elapsedMs={elapsedMs}
+        paused={paused}
+        reducedMotion={reducedMotion}
+      />
+    )
+  }
+
+  const worldClip = aroundTheWorldClip(theme?.definition, scene)
+  if (worldClip) {
+    return (
+      <AroundTheWorldScene
+        key={scene.id}
+        clip={worldClip}
         scene={scene}
         elapsedMs={elapsedMs}
         paused={paused}

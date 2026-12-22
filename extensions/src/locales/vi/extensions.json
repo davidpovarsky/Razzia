@@ -1037,6 +1037,8 @@
     "questionOfTotal": "CÂU HỎI {{n}} / {{total}}",
     "questionNumber": "CÂU HỎI {{n}}",
     "roundPrefix": "VÒNG {{round}} · {{question}}",
+    "worldLobbyTitle": "Tham gia chuyến thám hiểm",
+    "worldExplorers": "{{connected}} nhà thám hiểm đã kết nối",
     "lobbyEyebrow": "THAM GIA CHƯƠNG TRÌNH",
     "kickPlayer": "Xóa người chơi",
     "getReady": "HÃY SẴN SÀNG",

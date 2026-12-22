@@ -1037,6 +1037,8 @@
     "questionOfTotal": "QUESTION {{n}} / {{total}}",
     "questionNumber": "QUESTION {{n}}",
     "roundPrefix": "MANCHE {{round}} · {{question}}",
+    "worldLobbyTitle": "Rejoignez l'expédition",
+    "worldExplorers": "{{connected}} explorateurs connectés",
     "lobbyEyebrow": "REJOIGNEZ LE SPECTACLE",
     "kickPlayer": "Retirer le joueur",
     "getReady": "PRÉPAREZ-VOUS",

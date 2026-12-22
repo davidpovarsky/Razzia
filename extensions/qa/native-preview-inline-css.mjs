@@ -15,6 +15,7 @@ export function nativeThemeInlineCss(root) {
       "extensions/src/presentation/celebrations/big12-redesign.css",
       "extensions/src/presentation/celebrations/big12-star-list.css",
       "extensions/src/presentation/celebrations/through-the-years.css",
+      "extensions/src/presentation/celebrations/around-the-world.css",
       "extensions/src/presentation/school-files/school-files.css",
     ].map((name) => path.join(root, name)),
   )

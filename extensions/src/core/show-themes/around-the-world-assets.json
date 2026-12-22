@@ -1,0 +1,299 @@
+[
+  {
+    "id": "around-the-world.expedition.midpoint-end-poster",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/motion/midpoint-end.webp",
+    "kind": "image",
+    "sha256": "253535f18ee0a49dda0bb2a15da51a945ec977dc63fcf1c0ad3a360c5de9e130",
+    "bytes": 212198,
+    "source": "01/posters/02-Mid-Journey-hold.jpg",
+    "sourceSha256": "4466f3ebe2f3ff8fee8e3191da4a07839af23e12e06c0f5788dfb3740f5a40fd"
+  },
+  {
+    "id": "around-the-world.expedition.midpoint",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/motion/midpoint.mp4",
+    "kind": "video",
+    "sha256": "bc7c4885afa175fa55aa3b2b2f7f657746c2e2b7d5fd4b21f3c69ad046f73d63",
+    "bytes": 3817869,
+    "source": "01/videos/02-Mid-Journey.mp4",
+    "sourceSha256": "bc7c4885afa175fa55aa3b2b2f7f657746c2e2b7d5fd4b21f3c69ad046f73d63"
+  },
+  {
+    "id": "around-the-world.expedition.midpoint-poster",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/motion/midpoint.webp",
+    "kind": "image",
+    "sha256": "55a1c3e8ec9f87c98edfeb7e5320eb3fba81d03fbd1376419bb3198609696bae",
+    "bytes": 224156,
+    "source": "01/posters/02-Mid-Journey-first.jpg",
+    "sourceSha256": "20e4f94a34a0804a7b7e427d14d9bb552aa078a65c3097b23a34c8fdd7d8f7db"
+  },
+  {
+    "id": "around-the-world.expedition.opening-end-poster",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/motion/opening-end.webp",
+    "kind": "image",
+    "sha256": "208932e613ee9240b4f4ea56589782267340aa830d9ecc060b1d5f290f841ecc",
+    "bytes": 221876,
+    "source": "01/posters/01-Opening-hold.jpg",
+    "sourceSha256": "b9f43c6136a937769bcea7e62bc92e72c8377deff026fc218150fddab439906e"
+  },
+  {
+    "id": "around-the-world.expedition.opening",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/motion/opening.mp4",
+    "kind": "video",
+    "sha256": "394cbacf5d2298b6dc4ff75ba1f9ce780ca806f03c99563e45663be6a8292872",
+    "bytes": 3731989,
+    "source": "01/videos/01-Opening.mp4",
+    "sourceSha256": "394cbacf5d2298b6dc4ff75ba1f9ce780ca806f03c99563e45663be6a8292872"
+  },
+  {
+    "id": "around-the-world.expedition.opening-poster",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/motion/opening.webp",
+    "kind": "image",
+    "sha256": "22ed1400f848f63ce9da8b4a806108e31cb73541eede078c4dc098674d728234",
+    "bytes": 227316,
+    "source": "01/posters/01-Opening-first.jpg",
+    "sourceSha256": "22d01d848d6872a88323f7a2af3990d664eaec5378622504da67f1ec4abef8ea"
+  },
+  {
+    "id": "around-the-world.expedition.winner-end-poster",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/motion/winner-end.webp",
+    "kind": "image",
+    "sha256": "e6930d419726cf3dcdd2a89a36db0a5c95a88046a97fef4a2eea509574332ed9",
+    "bytes": 229642,
+    "source": "01/posters/03-Winner-hold.jpg",
+    "sourceSha256": "cd19049369d97b023745efe05d672819763ec706b5e1935b1b591b4f581dd05e"
+  },
+  {
+    "id": "around-the-world.expedition.winner",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/motion/winner.mp4",
+    "kind": "video",
+    "sha256": "ec7362cdd19546ab3d401c3956299d40173bc5028d8d6add67b749fab93c5e57",
+    "bytes": 2887626,
+    "source": "01/videos/03-Winner.mp4",
+    "sourceSha256": "ec7362cdd19546ab3d401c3956299d40173bc5028d8d6add67b749fab93c5e57"
+  },
+  {
+    "id": "around-the-world.expedition.winner-poster",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/motion/winner.webp",
+    "kind": "image",
+    "sha256": "0e512064920d42298865421ddff832aa3637cd2fd92ea2aaa852b5cfd989c9ee",
+    "bytes": 242884,
+    "source": "01/posters/03-Winner-first.jpg",
+    "sourceSha256": "8a5856bc73eccdb5e80275784d1e53cf9751395a2ca545fdc16e78d8ac27811c"
+  },
+  {
+    "id": "around-the-world.expedition.caption-plate",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/caption-plate.webp",
+    "kind": "image",
+    "sha256": "d1b590b1b6c9735e0af3711afef6e5e46e081834fd4055198edf71ea2d718e51",
+    "bytes": 28258,
+    "source": "04/production-assets/photo-postcard-frame.png",
+    "sourceSha256": "9d2126d7a7237b8a648c7e1c93606a01023bed3cd7aaa69b39848728ad87110a"
+  },
+  {
+    "id": "around-the-world.expedition.compass-correct-seal",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/compass-correct-seal.webp",
+    "kind": "image",
+    "sha256": "46a58a4c4921ea4ae333e28b98bacda2e246cf8ff73761ad8ae51d8314c60d83",
+    "bytes": 26244,
+    "source": "04/production-assets/compass-correct-seal.png",
+    "sourceSha256": "f1cf0c3388a08db4e6a020c99a1c79386c68607b6eb1bd1fcf1a2511fea0999c"
+  },
+  {
+    "id": "around-the-world.expedition.compass-medal",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/compass-medal.webp",
+    "kind": "image",
+    "sha256": "ce7d25a8764233969d219b0b29c7ba93f07296d9dfbfbc6bb60ee54242dd6225",
+    "bytes": 60546,
+    "source": "04/production-assets/compass-medal.png",
+    "sourceSha256": "9913d85079c9c1c96926c34137dba2f6065f684c5dbb0fb927e3c741650f4aa4"
+  },
+  {
+    "id": "around-the-world.expedition.compass-stopwatch",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/compass-stopwatch.webp",
+    "kind": "image",
+    "sha256": "b3012b1f1350d76377e6043691aabb7309de1e6454b4cbbe4f8f75f4f3d4d9cf",
+    "bytes": 68394,
+    "source": "04/production-assets/compass-stopwatch.png",
+    "sourceSha256": "689aff8c6003912caa14a8cb4d11383815612c02d9d1ca8a0cedf8d5f8a1054a"
+  },
+  {
+    "id": "around-the-world.expedition.feature-phone",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/feature-phone.webp",
+    "kind": "image",
+    "sha256": "8aa503e7c2bf406f66b55a00a1a199d68fb13e6d168f2f0230c96d1fb53c6bea",
+    "bytes": 36644,
+    "source": "04/production-assets/feature-phone.png",
+    "sourceSha256": "3c4a617d65fa0861cdaf5c955404b8792c6f3baefd14b9f57bfc0c677c61b0c9"
+  },
+  {
+    "id": "around-the-world.expedition.gameplay",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/gameplay.webp",
+    "kind": "image",
+    "sha256": "c1e6b19f3bc14f667af7f934160559270aa2ca3bd4843d2ef5b4da66aa938b07",
+    "bytes": 49330,
+    "source": "04/assets/14-Gameplay-Background.png",
+    "sourceSha256": "38f0da1d8aa508e3ce769334e3eece502cb8102ab974ad31e5c87f55930b881b"
+  },
+  {
+    "id": "around-the-world.expedition.instructions",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/instructions.webp",
+    "kind": "image",
+    "sha256": "2e1a5067d3cfb2ac12d5e8005f9711cf1c98b7b16914cdb3c477d841516445cb",
+    "bytes": 72802,
+    "source": "05/production-plates/Instructions-Empty-Stage.png",
+    "sourceSha256": "2571e5c5d317517f88a2b9b729f5cb44d5bd081596f87f55f285bf3b03a1527f"
+  },
+  {
+    "id": "around-the-world.expedition.join",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/join.webp",
+    "kind": "image",
+    "sha256": "9a987f751f419730aeb17f464b9db7e86b9e27b28dd8164c4399efe75107ee64",
+    "bytes": 180196,
+    "source": "05/production-plates/Join-Text-Free.png",
+    "sourceSha256": "737d0f8cef6e48bc945543c73fa6ec39c18b9aece06adcf912038e89e5013da0"
+  },
+  {
+    "id": "around-the-world.expedition.leaderboard",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/leaderboard.webp",
+    "kind": "image",
+    "sha256": "92d9b558994481065b1ecbea569a8bccaad1f00be8f7d434614136e59e914222",
+    "bytes": 148784,
+    "source": "05/production-plates/Leaderboard-Empty-Stage.png",
+    "sourceSha256": "ef6be3228bfeee5d662791b5d56fff8e508103421f2f7bac1050248c647fa20a"
+  },
+  {
+    "id": "around-the-world.expedition.map-pin",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/map-pin.webp",
+    "kind": "image",
+    "sha256": "76343eacd2a44dfe1845b984e36215bc58d8b6b14528a48509490e099f64e3d9",
+    "bytes": 16962,
+    "source": "04/production-assets/map-pin.png",
+    "sourceSha256": "9f307f60e034b7f1ed1917985f0490221122de491a6d54791fb1be0e865b5930"
+  },
+  {
+    "id": "around-the-world.expedition.microphone",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/microphone.webp",
+    "kind": "image",
+    "sha256": "44e39b8a1d1decf84ed52549c3ec80ccc6bd5d5a9a7b611c473da50b76b65b14",
+    "bytes": 71650,
+    "source": "04/production-assets/microphone.png",
+    "sourceSha256": "e3f07d33249c1c5dec639eaa0c66d05cb47cfa682395a9228a39b93fd8f39ea9"
+  },
+  {
+    "id": "around-the-world.expedition.postcard",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/postcard.webp",
+    "kind": "image",
+    "sha256": "53aec7a8e7b7be33ec1d6e11f63a7c60cffbfad3ebcd10db21bbc680d4f209d5",
+    "bytes": 34580,
+    "source": "04/production-assets/photo-postcard-frame.png",
+    "sourceSha256": "9d2126d7a7237b8a648c7e1c93606a01023bed3cd7aaa69b39848728ad87110a"
+  },
+  {
+    "id": "around-the-world.expedition.row-first",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/row-first.webp",
+    "kind": "image",
+    "sha256": "06018b326d7b039fccf0ec9491636442101fecc10403c61a38040462a7996176",
+    "bytes": 17614,
+    "source": "04/production-assets/leaderboard-first-row.png",
+    "sourceSha256": "fc54ade63e04fc93f8b9e8fe50dad1d327d478742469d99d40a4831cf0b1e465"
+  },
+  {
+    "id": "around-the-world.expedition.row-standard",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/row-standard.webp",
+    "kind": "image",
+    "sha256": "f21dffc0c3d1079eadda8b2dccfdd04c7943e44f0224101da3d3a133fa7347e6",
+    "bytes": 24316,
+    "source": "04/production-assets/leaderboard-standard-row.png",
+    "sourceSha256": "4b1e28f407f0bf9cf338cb13f6dab9d481318449af2c717bf6eb3fe48c8b396c"
+  },
+  {
+    "id": "around-the-world.expedition.ticket-card-face",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-card-face.webp",
+    "kind": "image",
+    "sha256": "530d2b72e5bb973b127508a2de77d338d1ddacec9ece40f78ec57bdc93b64d44",
+    "bytes": 760,
+    "source": "04/production-assets/ivory-ticket.png",
+    "sourceSha256": "a69b48f6acaf6dacb9ad880118a785a04952e4fc5099d635737dfe5416a64808"
+  },
+  {
+    "id": "around-the-world.expedition.ticket-card",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-card.webp",
+    "kind": "image",
+    "sha256": "85e7ce36b0f37393f7c19b67ff8c595e620b1185339276a7bc25fe3c6871d07c",
+    "bytes": 74788,
+    "source": "04/production-assets/ivory-ticket.png",
+    "sourceSha256": "a69b48f6acaf6dacb9ad880118a785a04952e4fc5099d635737dfe5416a64808"
+  },
+  {
+    "id": "around-the-world.expedition.ticket-heading-face",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-heading-face.webp",
+    "kind": "image",
+    "sha256": "6f63804d66f4867d283751e30cf00a591eb4c914c9b95fd48f8ec424bb03db71",
+    "bytes": 674,
+    "source": "04/production-assets/ivory-ticket.png",
+    "sourceSha256": "a69b48f6acaf6dacb9ad880118a785a04952e4fc5099d635737dfe5416a64808"
+  },
+  {
+    "id": "around-the-world.expedition.ticket-heading",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-heading.webp",
+    "kind": "image",
+    "sha256": "3d98d2af9b47008f7dd6c8f95e0e55fd3d8f12e8d2f5f86d15a814b88e153f1a",
+    "bytes": 69804,
+    "source": "04/production-assets/ivory-ticket.png",
+    "sourceSha256": "a69b48f6acaf6dacb9ad880118a785a04952e4fc5099d635737dfe5416a64808"
+  },
+  {
+    "id": "around-the-world.expedition.ticket-mid-face",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-mid-face.webp",
+    "kind": "image",
+    "sha256": "39ce7b4a205584c8e3613f7f4b1a96f71bc3efe1f33d9840c48f9cdefa32a368",
+    "bytes": 630,
+    "source": "04/production-assets/ivory-ticket.png",
+    "sourceSha256": "a69b48f6acaf6dacb9ad880118a785a04952e4fc5099d635737dfe5416a64808"
+  },
+  {
+    "id": "around-the-world.expedition.ticket-mid",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-mid.webp",
+    "kind": "image",
+    "sha256": "ac550bcb06a9a0f8fedd18dc46436fea106c054514a5a2a2185546695eba612e",
+    "bytes": 52140,
+    "source": "04/production-assets/ivory-ticket.png",
+    "sourceSha256": "a69b48f6acaf6dacb9ad880118a785a04952e4fc5099d635737dfe5416a64808"
+  },
+  {
+    "id": "around-the-world.expedition.ticket-row-face",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-row-face.webp",
+    "kind": "image",
+    "sha256": "d215638fd557cd06269d1a9ef26194ac3c646c9ff21f8ad1be7dca172ffa1997",
+    "bytes": 484,
+    "source": "04/production-assets/ivory-ticket.png",
+    "sourceSha256": "a69b48f6acaf6dacb9ad880118a785a04952e4fc5099d635737dfe5416a64808"
+  },
+  {
+    "id": "around-the-world.expedition.ticket-row",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-row.webp",
+    "kind": "image",
+    "sha256": "06f6d319b47a9114dd9810e5822541fcc8b6bddd86f9da6818b34f61358c95fc",
+    "bytes": 29270,
+    "source": "04/production-assets/ivory-ticket.png",
+    "sourceSha256": "a69b48f6acaf6dacb9ad880118a785a04952e4fc5099d635737dfe5416a64808"
+  },
+  {
+    "id": "around-the-world.expedition.ticket-tall-face",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-tall-face.webp",
+    "kind": "image",
+    "sha256": "6e1e6d1136e1ff2a8f9e90c6c9c5f4013b47a5c660358f5727f9f60deb892d0c",
+    "bytes": 818,
+    "source": "04/production-assets/ivory-ticket.png",
+    "sourceSha256": "a69b48f6acaf6dacb9ad880118a785a04952e4fc5099d635737dfe5416a64808"
+  },
+  {
+    "id": "around-the-world.expedition.ticket-tall",
+    "url": "/tadazz-show/celebrations/around-the-world/1.2.0/art/ticket-tall.webp",
+    "kind": "image",
+    "sha256": "bc1ec96ed00fe2f38bdfc9894beb4745945015d4a1d607367d105ec1ee450562",
+    "bytes": 80704,
+    "source": "04/production-assets/ivory-ticket.png",
+    "sourceSha256": "a69b48f6acaf6dacb9ad880118a785a04952e4fc5099d635737dfe5416a64808"
+  }
+]

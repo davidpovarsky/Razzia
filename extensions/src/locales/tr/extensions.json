@@ -1037,6 +1037,8 @@
     "questionOfTotal": "SORU {{n}} / {{total}}",
     "questionNumber": "SORU {{n}}",
     "roundPrefix": "TUR {{round}} · {{question}}",
+    "worldLobbyTitle": "Keşfe katıl",
+    "worldExplorers": "{{connected}} kâşif bağlı",
     "lobbyEyebrow": "GÖSTERİYE KATIL",
     "kickPlayer": "Oyuncuyu çıkar",
     "getReady": "HAZIR OLUN",

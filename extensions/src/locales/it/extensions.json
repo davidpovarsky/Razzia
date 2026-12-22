@@ -1037,6 +1037,8 @@
     "questionOfTotal": "DOMANDA {{n}} / {{total}}",
     "questionNumber": "DOMANDA {{n}}",
     "roundPrefix": "ROUND {{round}} · {{question}}",
+    "worldLobbyTitle": "Unisciti alla spedizione",
+    "worldExplorers": "{{connected}} esploratori connessi",
     "lobbyEyebrow": "UNISCITI ALLO SHOW",
     "kickPlayer": "Rimuovi giocatore",
     "getReady": "PREPARATEVI",

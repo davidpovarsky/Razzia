@@ -1,3 +1,7 @@
+import {
+  AROUND_THE_WORLD_THEME_VERSION,
+  AROUND_THE_WORLD_WINNER_TITLE,
+} from "../show-themes/around-the-world"
 import { staffAudienceText } from "../staff-placeholders"
 import officeSource from "../../../game-templates/office-plot-twist/show.json" with { type: "json" }
 import story from "./story.json" with { type: "json" }
@@ -895,6 +899,53 @@ function storyBuilderCards(
   return cards
 }
 
+/** Keys, questions and pacing match the published game; only the staging is new. */
+function makeAroundTheWorldCards(
+  title: string,
+  questions: Round[],
+): TadaShowV1["cards"] {
+  return [
+    {
+      key: "welcome",
+      kind: "opening",
+      title,
+      durationMs: 4000,
+      advance: "auto",
+    },
+    {
+      key: "how-to-play",
+      kind: "animation",
+      preset: "phone-instructions",
+      durationMs: 5000,
+      advance: "manual",
+    },
+    ...questions.slice(0, 4),
+    {
+      key: "halfway",
+      kind: "transition",
+      title: "The journey continues",
+      aroundTheWorld: "midpoint",
+      durationMs: 2500,
+      advance: "auto",
+    },
+    ...questions.slice(4),
+    {
+      key: "final-scores",
+      kind: "leaderboard",
+      title: "Top explorers",
+      durationMs: 6000,
+      advance: "manual",
+    },
+    {
+      key: "thank-you",
+      kind: "closing",
+      title: AROUND_THE_WORLD_WINNER_TITLE,
+      durationMs: 5000,
+      advance: "manual",
+    },
+  ]
+}
+
 function catalogueThemeVersion(id: string) {
   if (id === numberQuestCoverArt.id) {
     return numberQuestTemplateThemeVersion
@@ -904,7 +955,11 @@ function catalogueThemeVersion(id: string) {
     return "1.3.0"
   }
 
-  if (id === "around-the-world" || id === "time-travellers") {
+  if (id === "around-the-world") {
+    return AROUND_THE_WORLD_THEME_VERSION
+  }
+
+  if (id === "time-travellers") {
     return "1.1.0"
   }
 
@@ -959,6 +1014,10 @@ function makeShow(metadata: PublicDemoMetadata): PublicDemo["show"] {
       metadata.themeId !== "school-files"
     ) {
       return makeOriginalThemeCards(metadata, questions)
+    }
+
+    if (metadata.id === "around-the-world") {
+      return makeAroundTheWorldCards(metadata.title, questions)
     }
 
     return [

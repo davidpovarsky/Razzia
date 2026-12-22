@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { useOptionalShowTheme } from "../show-themes/context"
 import { BIG12_DESIGN_ID } from "../../core/big12-scene"
 import { isThroughTheYearsTheme } from "../../core/show-themes/through-the-years"
+import { isAroundTheWorldTheme } from "../../core/show-themes/around-the-world"
 import "./live-players.css"
 
 export interface LobbyPlayerRow {
@@ -71,6 +72,7 @@ export function LiveLobbyPlayers({
   const colors = inferredTheme?.definition.tokens
   const perfectPair = inferredTheme?.definition.id === "perfect-pair"
   const anniversary = isThroughTheYearsTheme(inferredTheme?.definition)
+  const world = isAroundTheWorldTheme(inferredTheme?.definition)
   const previous = useRef<readonly LobbyPlayerRow[] | null>(null)
   const timeouts = useRef(new Map<string, number>())
   const [highlights, setHighlights] = useState<ReadonlySet<string>>(
@@ -184,6 +186,10 @@ export function LiveLobbyPlayers({
       data-compact={compact || undefined}
       data-perfect-pair-guest-board={perfectPair ? "" : undefined}
       data-years-roster={anniversary ? "" : undefined}
+      data-world-roster={world ? "" : undefined}
+      data-world-density={
+        world ? (rows.length > 18 ? "full" : rows.length > 12 ? "medium" : "large") : undefined
+      }
       data-big12-lobby={inferredTheme?.definition.id === BIG12_DESIGN_ID ? "" : undefined}
       className={`tdz-live-lobby td-z-${theme}`}
       style={
@@ -202,8 +208,14 @@ export function LiveLobbyPlayers({
       aria-label={tx("lobbyRegister", "Players")}
     >
       <div className="tdz-live-lobby__summary">
-        <strong>{tx("lobbyRegister", "PLAYERS")}</strong>
-        {perfectPair ? (
+        {world ? (
+          <strong data-testid="tadazz-lobby-total-connected">
+            {tx("worldExplorers", "{{connected}} explorers connected", {
+              connected: connectedCount ?? visibleConnected,
+            })}
+          </strong>
+        ) : <strong>{tx("lobbyRegister", "PLAYERS")}</strong>}
+        {world ? null : perfectPair ? (
           <span data-testid="tadazz-lobby-total-connected">
             {tx("lobbyTotalConnected", "{{connected}} connected overall", {
               connected: connectedCount ?? visibleConnected,
@@ -221,7 +233,7 @@ export function LiveLobbyPlayers({
             },
           )}
         </span>}
-        {!perfectPair && connectedCount !== undefined &&
+        {!perfectPair && !world && connectedCount !== undefined &&
           connectedCount !== visibleConnected && (
             <span data-testid="tadazz-lobby-total-connected">
               {tx("lobbyTotalConnected", "{{connected}} connected overall", {

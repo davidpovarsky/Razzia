@@ -1,3 +1,5 @@
+import { isAroundTheWorldTheme } from "../../core/show-themes/around-the-world"
+import { AroundTheWorldSeal } from "../celebrations/AroundTheWorldMotion"
 import { hasPerfectPairPodium, PerfectPairPodium } from "../perfect-pair-instructions/PerfectPairMotion"
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import {
@@ -234,6 +236,7 @@ export function AnswerSlotV4({
   const throughYears = isThroughTheYearsTheme(
     useOptionalShowTheme()?.definition,
   )
+  const world = isAroundTheWorldTheme(useOptionalShowTheme()?.definition)
   const perfectPair = isPerfectPairTheme(useOptionalShowTheme()?.definition)
   const birthday =
     useOptionalShowTheme()?.definition.id === "birthday-spotlight"
@@ -294,7 +297,7 @@ export function AnswerSlotV4({
       data-testid={`tadazz-card-${index}`}
       data-multi={multiSelect ? "true" : undefined}
       data-answer-layout={hasImage ? "image" : "text"}
-      data-result-aria-label={(big12 || throughYears) && result && (showPercentages || correct)
+      data-result-aria-label={(big12 || throughYears || world) && result && (showPercentages || correct)
         ? [index + 1, displayTitle, showPercentages ? pctText : undefined, correct ? tx.correctAnswer : undefined].filter(Boolean).join(", ")
         : undefined}
       data-result={result ? "true" : "false"}
@@ -354,12 +357,13 @@ export function AnswerSlotV4({
         </div>
         <ResultCardFill result={Boolean(result)} percentage={percentage} />
       </article>
-      {!big12 && !throughYears && <AnswerResultBadge label={tagText} visible={Boolean(favourite || correct)} /> }
+      {!big12 && !throughYears && !world && <AnswerResultBadge label={tagText} visible={Boolean(favourite || correct)} /> }
+      {world && correct && <AroundTheWorldSeal />}
       <div
         className="answer-index"
         data-studio-element={recap ? "results" : `answer-badge:${index}`}
       >
-        {big12 ? <Big12ChoiceMark digit={index + 1} /> : perfectPair || throughYears || birthday ? index + 1 : id2(index + 1)}
+        {big12 ? <Big12ChoiceMark digit={index + 1} /> : perfectPair || throughYears || world || birthday ? index + 1 : id2(index + 1)}
       </div>
     </PlatformButton>
   )
@@ -376,6 +380,7 @@ export function FivePictureAnswersV4({
 }) {
   const { portrait } = useNativeStageLayout()
   const throughYears = isThroughTheYearsTheme(useOptionalShowTheme()?.definition)
+  const world = isAroundTheWorldTheme(useOptionalShowTheme()?.definition)
   const rawAnswers = (recap ? data.winners : data.answers) ?? []
   const page = Math.max(0, data.page ?? 0)
   const pageSize = recap ? (data.recapPageSize ?? 5) : 5
@@ -433,6 +438,7 @@ export function FivePictureAnswersV4({
         .join(" ")}
       style={
         (throughYears && answers.length === 4 && !recap) ||
+          (world && !recap) ||
           portrait || !hasImages || (recap && answers.length === 5)
           ? undefined
           : dynamicStyle
@@ -664,6 +670,7 @@ export function QuestionImageV4({
   const definition = useOptionalShowTheme()?.definition
   const big12 = definition?.id === BIG12_DESIGN_ID
   const throughYears = isThroughTheYearsTheme(definition)
+  const world = isAroundTheWorldTheme(definition)
   const options: TadazzV4Answer[] = data.answers?.length
     ? data.answers
     : (data.questionOptions ?? []).map((o) => ({
@@ -719,7 +726,7 @@ export function QuestionImageV4({
           alt={data.photoAlt ?? ""}
         />
       ) : (
-        !big12 && !throughYears && <div className="photo-question-img answer-image-empty" />
+        !big12 && !throughYears && !world && <div className="photo-question-img answer-image-empty" />
       )}
       <div
         className="photo-options"
@@ -731,7 +738,7 @@ export function QuestionImageV4({
         data-answer-layout={hasImages ? "image" : "text"}
         role={canSelect ? "group" : undefined}
         style={
-          throughYears && options.length === 4
+          world || (throughYears && options.length === 4)
             ? undefined
             : { gridTemplateRows: `repeat(${rows}, minmax(0,1fr))` }
         }
@@ -740,7 +747,7 @@ export function QuestionImageV4({
           const title =
             answer.title || answer.alt || `${tx.choiceLabel} ${i + 1}`
           const winner = winners.includes(i)
-          if (throughYears) {
+          if (throughYears || world) {
             return (
               <AnswerSlotV4
                 key={i}
@@ -854,6 +861,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
   const big12 = themeId === "the-big-12"
   const birthday = themeId === "birthday-spotlight"
   const throughYears = isThroughTheYearsTheme(definition)
+  const world = isAroundTheWorldTheme(definition)
   const allTeams = data.teams ?? []
   if (perfectPair && !layout.portrait && data.revealFromRank === 3 && hasPerfectPairPodium(allTeams)) {
     return (
@@ -878,7 +886,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
     new Set(topThree.map((team) => team.score)).size === topThree.length &&
     allTeams[3]?.score !== topThree[2].score
   const page = Math.max(0, data.page ?? 0)
-  const pageSize = throughYears ? 5 : 4
+  const pageSize = throughYears || world ? 5 : 4
   const visibleTeams = birthdayPodium || big12Podium
     ? allTeams.slice(0, 3)
     : (big12 || perfectPair) && data.revealFromRank
@@ -903,6 +911,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       data-big12-podium={big12Podium ? "" : undefined}
       data-perfect-pair-scoreboard={perfectPair && data.revealFromRank === 5 ? "" : undefined}
       data-years-leaderboard={throughYears ? "" : undefined}
+      data-world-leaderboard={world ? "" : undefined}
     >
       <Big12StarListArt data={data} />
       {perfectPair && data.revealFromRank === 5 && allTeams.length > 0 && (
@@ -934,7 +943,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
         {visibleTeams.map((team, i) => {
           const rank = rankOffset + i + 1
           const place =
-            big12 || birthday || perfectPair || throughYears
+            big12 || birthday || perfectPair || throughYears || world
               ? allTeams.findIndex(
                   (candidate) => candidate.score === team.score,
                 ) + 1
@@ -948,7 +957,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
               data-place={rank}
             >
               <div className="team-rank tz-rank" data-big12-rank={big12 ? place : undefined}>
-                {big12 || birthday || perfectPair || throughYears ? place : id2(place)}
+                {big12 || birthday || perfectPair || throughYears || world ? place : id2(place)}
               </div>
               <div
                 className="team-icon"
@@ -963,7 +972,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
               >
                 {team.icon || team.name[0] || ""}
               </div>
-              {big12 || birthday || perfectPair || throughYears ? (
+              {big12 || birthday || perfectPair || throughYears || world ? (
                 <StageFitText
                   as="div"
                   className="team-name tz-team-name"
@@ -975,7 +984,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
                 <div className="team-name tz-team-name">{team.name}</div>
               )}
               <div className="team-score tz-team-score">
-                {data.revealFromRank || throughYears ? (
+                {data.revealFromRank || throughYears || world ? (
                   <span className="tz-rolling-score" data-score={team.score}>
                     {team.score.toLocaleString()}
                   </span>
