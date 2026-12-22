@@ -27,6 +27,19 @@
 .tdz-lobby__art {
   background: var(--lb-art) center / cover no-repeat;
 }
+/* Flowers and lamps run behind the title in some pictures. The picture fades
+   there, because stage lettering never carries a glow of its own. */
+.tdz-lobby[data-lobby-art] .tdz-lobby__art::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 250px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--lb-base) 66%, transparent) 45%,
+    transparent
+  );
+}
 /* Crop the painted name: it belongs to the theme, not to this game. */
 .tdz-lobby[data-painted-name] .tdz-lobby__art {
   background-size: 134%;
@@ -67,11 +80,6 @@
   font-weight: 800;
   line-height: 1.08;
   text-align: start;
-  /* Flowers, lamps and curtains run behind the title in some pictures. */
-  text-shadow:
-    0 0 10px var(--lb-base),
-    0 0 22px var(--lb-base),
-    0 0 40px var(--lb-base);
 }
 .tdz-lobby[data-lobby-theme="perfect-pair"] .tdz-lobby__header {
   padding-inline: 62px;
