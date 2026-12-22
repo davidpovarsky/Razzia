@@ -6,6 +6,7 @@ import { createHash } from "node:crypto"
 import { getPublicDemo } from "../../core/show-library/public-demo-catalogue"
 import { normalizeApplicationPreviewDraft } from "../../core/show-library/application-preview-input"
 import { canonicalJson } from "../../core/show-library/digest"
+import { showThemeRegistry } from "../../core/show-themes/registry"
 
 // The enabled gallery ships only reviewed, source-controlled examples. An
 // explicit public opt-out still withdraws them without touching account data.
@@ -59,6 +60,14 @@ export function readPublicPreviewSource(catalogueId: string) {
       assets: draft.assets,
       packageContext: draft.packageContext,
     }
+  }
+
+  // A package-only theme cannot be drawn without its publication. Say so at once:
+  // the bare show would leave the preview waiting until it times out.
+  const theme = example.show.defaults?.showTheme
+
+  if (theme && !showThemeRegistry.get(theme.id, theme.version)) {
+    return null
   }
 
   const source = {

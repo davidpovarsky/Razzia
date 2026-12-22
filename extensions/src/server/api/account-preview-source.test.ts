@@ -58,6 +58,13 @@ it("public sources bind only approved catalogue IDs and can be explicitly withdr
   for (const example of publicDemoCatalogue) {
     const demo = readPublicPreviewSource(example.id)
 
+    // Office is drawn only by its reviewed package. Without that publication
+    // the preview must say "unavailable" instead of loading until it times out.
+    if (example.id === "office-plot-twist") {
+      expect(demo).toBeNull()
+      continue
+    }
+
     expect(demo?.source).toMatchObject({
       kind: "published-demo",
       catalogueId: example.id,
