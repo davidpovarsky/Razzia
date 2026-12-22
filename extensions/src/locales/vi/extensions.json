@@ -1,5 +1,14 @@
 {
   "lobbyJoin": {
+    "lobbyTitle": "Tiêu đề màn hình tham gia",
+    "instructions": "Hướng dẫn tham gia",
+    "showConnectionStrip": "Hiện thanh kết nối",
+    "showRecentPlayers": "Hiện người chơi mới trên thanh",
+    "preview": "Xem trước màn hình tham gia",
+    "previewStage": "Giai đoạn",
+    "simulatedPlayers": "Số người chơi mô phỏng",
+    "simulateJoin": "Mô phỏng tham gia",
+    "simulateLeave": "Mô phỏng rời đi",
     "playerDisplay": "Tên người chơi trên màn hình",
     "hidePlayers": "Ẩn tên",
     "connectedPlayers": "Chỉ người chơi đang kết nối",
@@ -1053,6 +1062,7 @@
     "lobbyBoardTeam": "Đội đã kết nối",
     "lobbyWaiting": "Đang chờ người chơi",
     "lobbyPlayerRange": "{{start}}–{{end}} / {{total}}",
+    "lobbyTotalConnected": "Tổng cộng {{connected}} đã kết nối",
     "lobbyJoinHeading": "Tham gia trò chơi",
     "lobbyStepCall": "Gọi số này",
     "lobbyStepPin": "Nhập mã PIN",

@@ -1,5 +1,14 @@
 {
   "lobbyJoin": {
+    "lobbyTitle": "Título de la pantalla de acceso",
+    "instructions": "Instrucciones para unirse",
+    "showConnectionStrip": "Mostrar la barra de conexión",
+    "showRecentPlayers": "Mostrar los últimos jugadores en la barra",
+    "preview": "Vista previa del acceso",
+    "previewStage": "Etapa",
+    "simulatedPlayers": "Jugadores simulados",
+    "simulateJoin": "Simular una entrada",
+    "simulateLeave": "Simular una salida",
     "playerDisplay": "Nombres de jugadores en pantalla",
     "hidePlayers": "Ocultar nombres",
     "connectedPlayers": "Solo jugadores conectados",
@@ -1053,6 +1062,7 @@
     "lobbyBoardTeam": "Equipo conectado",
     "lobbyWaiting": "Esperando a los jugadores",
     "lobbyPlayerRange": "{{start}}–{{end}} de {{total}}",
+    "lobbyTotalConnected": "{{connected}} conectados en total",
     "lobbyJoinHeading": "Únete al juego",
     "lobbyStepCall": "Llama a este número",
     "lobbyStepPin": "Introduce el PIN",

@@ -1,5 +1,14 @@
 {
   "lobbyJoin": {
+    "lobbyTitle": "Katılım ekranı başlığı",
+    "instructions": "Katılım talimatları",
+    "showConnectionStrip": "Bağlantı şeridini göster",
+    "showRecentPlayers": "Son katılanları şeritte göster",
+    "preview": "Katılım önizlemesi",
+    "previewStage": "Aşama",
+    "simulatedPlayers": "Simüle edilen oyuncular",
+    "simulateJoin": "Katılım simüle et",
+    "simulateLeave": "Ayrılma simüle et",
     "playerDisplay": "Ekrandaki oyuncu adları",
     "hidePlayers": "Adları gizle",
     "connectedPlayers": "Yalnızca bağlı oyuncular",
@@ -1053,6 +1062,7 @@
     "lobbyBoardTeam": "Bağlı ekip",
     "lobbyWaiting": "Oyuncular bekleniyor",
     "lobbyPlayerRange": "{{start}}–{{end}} / {{total}}",
+    "lobbyTotalConnected": "Toplam {{connected}} bağlı",
     "lobbyJoinHeading": "Oyuna katıl",
     "lobbyStepCall": "Bu numarayı arayın",
     "lobbyStepPin": "PIN kodunu girin",

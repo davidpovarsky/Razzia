@@ -1,5 +1,14 @@
 {
   "lobbyJoin": {
+    "lobbyTitle": "参加画面のタイトル",
+    "instructions": "参加方法の説明",
+    "showConnectionStrip": "接続バーを表示",
+    "showRecentPlayers": "最近参加したプレイヤーをバーに表示",
+    "preview": "参加画面をプレビュー",
+    "previewStage": "ステージ",
+    "simulatedPlayers": "模擬プレイヤー数",
+    "simulateJoin": "参加をシミュレート",
+    "simulateLeave": "退出をシミュレート",
     "playerDisplay": "画面に表示するプレイヤー名",
     "hidePlayers": "名前を非表示",
     "connectedPlayers": "接続中のプレイヤーのみ",
@@ -1053,6 +1062,7 @@
     "lobbyBoardTeam": "参加中のチーム",
     "lobbyWaiting": "プレイヤーを待っています",
     "lobbyPlayerRange": "{{start}}–{{end}} / {{total}}",
+    "lobbyTotalConnected": "合計 {{connected}}人が接続中",
     "lobbyJoinHeading": "ゲームに参加",
     "lobbyStepCall": "この番号に電話する",
     "lobbyStepPin": "PINを入力",
