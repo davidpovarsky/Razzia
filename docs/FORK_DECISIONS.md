@@ -4,6 +4,26 @@ Deliberate decisions, owner requests and deviations. Read this before changing
 or reverting existing behavior. Never invent a reason: write "reason not
 recorded" when it is unknown.
 
+## 2026-12-22: Birthday Spotlight uses Rubik throughout
+
+- **Request:** the design brief asks for the licensed answer-card typeface on
+  questions and answers alike.
+- **Problem:** both named Georgia and the other screens named Inter. The site
+  ships neither, so every device showed its own substitute.
+- **Decision:** Rubik, which ships with the site and covers Hebrew. Perfect Pair
+  and Through the Years share the Georgia rules and are unchanged.
+- **Guard:** `final-screens.test.ts`, "sets the theme face on Birthday scenes".
+
+## 2026-12-22: Family Mix-Up shows its name on the cover only
+
+- **Problem:** the small name was the logo's companion. Once the logo had left
+  the game screens, the name sat alone on the painted light bulbs.
+- **Decision:** the logo and name stay together on the opening cover. Shared show
+  scenes, such as phone instructions and story progress, use the dark shared
+  stage, because their light text cannot be read on the cream studio.
+- **Guard:** `platform-rules.test.ts`, "Family Mix-Up shared show scenes" and
+  "Tadazz logo ownership".
+
 ## 2026-12-22: Birthday Spotlight round four has its own film
 
 - **Request:** the owner asked for the missing "In the Spotlight" animation, to
@@ -39,8 +59,11 @@ recorded" when it is unknown.
 - **Layout:** round labels are centred, the winner cup is larger and the closing
   words sit in the middle, because they fill the space the logo left. Restoring
   the old positions leaves a lopsided header or an empty top half.
-- **Published packages:** Staff Party, Number Quest, Time Travellers and Office
-  Plot Twist packages draw a logo themselves and are immutable, so they still do.
+- **Published packages:** published package versions draw a logo themselves and
+  are immutable, so games saved on them still do. Staff Party `1.2.1` and Office
+  Plot Twist `1.0.2` do not; Staff Party keeps the logo on its opening cover.
+  Number Quest and Time Travellers got no new package version, because new games
+  use their built-in designs, which already follow the rule.
 - **Guard:** `platform-rules.test.ts`, "Tadazz logo in ..." and "Tadazz logo
   ownership". It covers every registered design and any new package version.
 
