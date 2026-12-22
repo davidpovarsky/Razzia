@@ -1406,3 +1406,89 @@
   font-size: 25px;
   letter-spacing: 0.03em;
 }
+
+/* Read from the back of a hall: larger questions, scores and standings. */
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  ) {
+  .q-frame .q-text,
+  .photo-question .photo-question-panel .q-text {
+    font-size: 78px;
+  }
+  .stage-round-pill {
+    font-size: 32px;
+  }
+  .choice-slot[data-answer-layout] .result-percentage {
+    font-size: 58px;
+    line-height: 1;
+  }
+  /* The score has its own strip from the first voting frame. The shared rule
+     added a second one with the results, which made the photos jump smaller. */
+  .answers:not(.recap-answers) .choice-slot[data-answer-layout="image"] {
+    --answer-results-space: 0px;
+  }
+  .answers:is([data-count="4"], [data-count="5"])[data-answer-layout="image"]
+    .choice-slot[data-answer-layout="image"][data-result] {
+    .answer-card {
+      padding: 0;
+    }
+    .answer-figure {
+      padding: 26px 24px 96px;
+    }
+  }
+  [data-years-leaderboard] {
+    .team-name {
+      font-size: 54px;
+    }
+    .team-score {
+      font-size: 56px;
+    }
+    .team-score small {
+      margin-left: 10px;
+      font-size: 34px;
+      letter-spacing: normal;
+    }
+    .team-rank {
+      font-size: 50px;
+    }
+  }
+  /* Room for the score beside the answer, so neither covers the other. */
+  .photo-question:not([data-years-no-main-photo])
+    .photo-options[data-answer-layout="text"]
+    .choice-slot
+    .answer-figure {
+    padding: 12px 218px 12px 124px;
+  }
+  .photo-question:not([data-years-no-main-photo])
+    .photo-options[data-answer-layout="text"]
+    .choice-slot[data-answer-layout]
+    .result-percentage {
+    font-size: 48px;
+  }
+  /* The shared podium height is taller than this grid's rows, so the paper
+     strips ran into each other. */
+  [data-years-leaderboard][data-reveal-from-rank="3"] .leader-board {
+    grid-auto-rows: 165px;
+    gap: 26px;
+  }
+  .through-years-title {
+    text-wrap: balance;
+  }
+  .through-years-title .stage-fit-text {
+    text-wrap: balance;
+  }
+  /* The empty score strip pushed the answers above the middle of the paper. */
+  .answers:not(.recap-answers)
+    .choice-slot[data-answer-layout="text"][data-result="false"]
+    .answer-figure {
+    translate: 0 22px;
+  }
+  .photo-question .choice-slot[data-result="false"] .answer-figure {
+    translate: none !important;
+  }
+  /* These drawings carry their own wording, which the tall frame cut off. */
+  .choice-slot
+    .answer-image[src*="through-the-years-example-archive-"] {
+    object-fit: contain !important;
+  }
+}
