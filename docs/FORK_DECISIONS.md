@@ -150,3 +150,17 @@ recorded" when it is unknown.
   Longer questions wrap to two lines instead.
 - **If undone:** the clock covers the end of long one-line questions.
 - **Guard:** `celebration-title-clock.test.ts`.
+## 2026-12-23: A ResizeObserver notice does not stop a theme package
+
+- **Problem:** the 3D Staff Party package stopped at its first scene change in
+  the public preview: "Preview playback could not continue". Chrome announces a
+  postponed ResizeObserver measurement as a window `error` event. The package
+  SDK reported every such event as `RENDER_FAILED`, so the host dropped a theme
+  that was still drawing correctly.
+- **Decision:** the SDK ignores this one notice, only when the event carries no
+  error object. Real exceptions and rejected promises still stop the package.
+- **Scope:** the SDK is compiled into each package, so packages built earlier
+  keep the old behaviour until they are built again.
+- **If undone:** Staff Party falls back to a failure message or the flat theme
+  when a scene changes.
+- **Guard:** `package-runtime/runtime-error.test.ts`.

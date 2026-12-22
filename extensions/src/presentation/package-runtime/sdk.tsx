@@ -14,6 +14,7 @@ import {
   type ThemeElementAction,
 } from "./sdk-context"
 import { ThemeRuntimeBoundary } from "./sdk-components"
+import { isResizeObserverNotice } from "./runtime-error"
 import "../legacy-effects.css"
 import "@fontsource-variable/rubik/index.css"
 
@@ -250,6 +251,13 @@ export function mount(
       send({ type: "RUNTIME_ERROR", code: "RENDER_FAILED" }),
   })
   const onError = () => send({ type: "RUNTIME_ERROR", code: "RENDER_FAILED" })
+  const onWindowError = (event: ErrorEvent) => {
+    if (isResizeObserverNotice(event)) {
+      return
+    }
+
+    onError()
+  }
   const dispose = () => {
     if (disposed) {
       return
@@ -264,7 +272,7 @@ export function mount(
 
     mediaLayouts.clear()
     window.removeEventListener("message", onMessage)
-    window.removeEventListener("error", onError)
+    window.removeEventListener("error", onWindowError)
     window.removeEventListener("unhandledrejection", onError)
     window.removeEventListener("pagehide", dispose)
     root.unmount()
@@ -317,7 +325,7 @@ export function mount(
   }
   root.render(<Root />)
   window.addEventListener("message", onMessage)
-  window.addEventListener("error", onError)
+  window.addEventListener("error", onWindowError)
   window.addEventListener("unhandledrejection", onError)
   const health = setInterval(() => send({ type: "RENDER_HEALTH" }), 1000)
   window.addEventListener("pagehide", dispose, { once: true })
