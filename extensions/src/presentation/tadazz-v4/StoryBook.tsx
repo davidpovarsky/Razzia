@@ -104,6 +104,23 @@ function box(
     height: `${h}%`,
   }
 }
+/** Reserves the space an answer has on the question's other screen. */
+function hiddenAnswer(
+  value: string,
+  [x, y, w, h]: Parameters<typeof box>,
+  fontSize: number,
+) {
+  return (
+    <div style={box(x, y, w, h)}>
+      <StageFitText
+        className="sb-copy"
+        style={{ fontSize }}
+        text={value}
+        sharedAnswer
+      />
+    </div>
+  )
+}
 function text(
   ...[value, x, y, w, h, fontSize, light = false, element = "title"]: [
     value: string | undefined,
@@ -268,6 +285,36 @@ export function StoryBook({
     count !== 4 ||
     Boolean(d.questionImage) ||
     (photo && answers.some((a) => !a.imageUrl || a.display === "text"))
+  // Beside a question photo, the voting cards and the result rows differ in
+  // shape. Each screen measures both, so the lettering never changes size.
+  const pictured = answers.some((a) => a.imageUrl && a.display !== "text")
+  const votingCard = (i: number, pictures: boolean) => {
+    const step = (pictures ? 61 : 37) / Math.max(1, Math.ceil(count / 2))
+
+    return box(
+      (d.questionImage ? 32 : 7) + (i % 2) * (d.questionImage ? 31 : 43),
+      (pictures ? 34 : 60) + Math.floor(i / 2) * step,
+      d.questionImage ? 30 : 42,
+      step - 1,
+    )
+  }
+  const votingCopy = (
+    a: TadazzV4Answer,
+    pictures: boolean,
+  ): Parameters<typeof box> =>
+    pictures && a.imageUrl && a.display !== "text"
+      ? [15, 79, 70, 21]
+      : [pictures ? 16 : 20, 6, pictures ? 79 : 76, 88]
+  const resultCopy = (a: TadazzV4Answer): Parameters<typeof box> => [
+    a.imageUrl ? 19 : 8,
+    0,
+    a.imageUrl ? 59 : 70,
+    100,
+  ]
+  const resultRows = {
+    ...box(17, 38, 66, 53),
+    gridTemplateRows: `repeat(${Math.max(1, answers.length)},1fr)`,
+  }
   const teams = d.teams ?? [],
     offset = d.revealFromRank ? 0 : (d.page ?? 0) * 4
   const rows = d.revealFromRank ? teams : teams.slice(offset, offset + 4)
@@ -315,8 +362,6 @@ export function StoryBook({
   return (
     <div
       className="sb-book"
-      // Beside a question photo, the voting cards and result rows differ in
-      // shape, so only the authored size is common to both.
       data-stage-answer-group={d.questionImage ? "theme-size" : ""}
       data-photo-edition={photoEdition}
       data-phase={scene}
@@ -377,20 +422,11 @@ export function StoryBook({
           )}
           {answers.map((a, i) => {
             const col = i % 2,
-              row = Math.floor(i / 2),
-              step = (photo ? 61 : 37) / Math.max(1, Math.ceil(count / 2))
+              row = Math.floor(i / 2)
             const standard = photo
               ? box(15.5 + 37.5 * col, 32 + 31 * row, 32.2, 28)
               : box(5.2 + 45.6 * col, 60 + 18 * row, 44, 15)
-            const pos = custom
-              ? box(
-                  (d.questionImage ? 32 : 7) +
-                    col * (d.questionImage ? 31 : 43),
-                  (photo ? 34 : 60) + row * step,
-                  d.questionImage ? 30 : 42,
-                  step - 1,
-                )
-              : standard
+            const pos = custom ? votingCard(i, photo) : standard
             const selected =
               d.selectedIndices?.includes(i) || d.selectedIndex === i
             const has = Boolean(a.imageUrl) && a.display !== "text"
@@ -421,18 +457,13 @@ export function StoryBook({
               >
                 {picture(a, box(14, 3, 84, 74))}
                 {a.display !== "image" &&
-                  (photo && has
-                    ? text(a.title, 15, 79, 70, 21, answerFontSize, false, `answer:${i}`)
-                    : text(
-                        a.title,
-                        photo ? 16 : 20,
-                        6,
-                        photo ? 79 : 76,
-                        88,
-                        answerFontSize,
-                        !photo || custom,
-                        `answer:${i}`,
-                      ))}
+                  text(
+                    a.title,
+                    ...votingCopy(a, photo),
+                    answerFontSize,
+                    !(photo && has) && (!photo || custom),
+                    `answer:${i}`,
+                  )}
                 <span
                   className="sb-number"
                   data-studio-element={`answer-badge:${i}`}
@@ -444,6 +475,21 @@ export function StoryBook({
               </PlatformButton>
             )
           })}
+          {d.questionImage && (
+            <div aria-hidden="true" style={{ visibility: "hidden" }}>
+              <div
+                className="sb-tracks"
+                data-four={answers.length === 4}
+                style={resultRows}
+              >
+                {answers.map((a, i) => (
+                  <div key={i} className="sb-track">
+                    {hiddenAnswer(a.title, resultCopy(a), answerFontSize)}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
           {scene === "countdown" && (
             <CountdownFloaterV4
               data={d}
@@ -472,10 +518,7 @@ export function StoryBook({
           <div
             className="sb-tracks"
             data-four={answers.length === 4}
-            style={{
-              ...box(17, 38, 66, 53),
-              gridTemplateRows: `repeat(${Math.max(1, answers.length)},1fr)`,
-            }}
+            style={resultRows}
             data-studio-element="results"
           >
             {answers.map((a, i) => (
@@ -501,10 +544,7 @@ export function StoryBook({
                 {picture(a, box(8, 5, 10, 90))}
                 {text(
                   a.title,
-                  a.imageUrl ? 19 : 8,
-                  0,
-                  a.imageUrl ? 59 : 70,
-                  100,
+                  ...resultCopy(a),
                   answerFontSize,
                   false,
                   `answer:${i}`,
@@ -523,6 +563,27 @@ export function StoryBook({
               </div>
             ))}
           </div>
+          {d.questionImage && (
+            <div aria-hidden="true" style={{ visibility: "hidden" }}>
+              {answers.map((a, i) =>
+                a.display === "image" ? null : (
+                  <div
+                    key={i}
+                    className={`sb-answer sb-panel${
+                      a.imageUrl && a.display !== "text" ? "" : " sb-text"
+                    }`}
+                    style={{ ...votingCard(i, pictured), boxSizing: "border-box" }}
+                  >
+                    {hiddenAnswer(
+                      a.title,
+                      votingCopy(a, pictured),
+                      answerFontSize,
+                    )}
+                  </div>
+                ),
+              )}
+            </div>
+          )}
           {d.mode !== "quiz" && !pct.some(Boolean) && (
             <div className="sb-empty" style={box(39, 18, 22, 19)}>
               {text(t.noVotes, 4, 4, 92, 92, 44, true, "results")}

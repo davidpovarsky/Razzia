@@ -70,6 +70,68 @@ describe("occasion game stages", () => {
     }
   })
 
+  it("keeps Big 12 photo answers between the balloon and the percentage", () => {
+    const sheet = css("./big12-redesign.css")
+    const row = lastRule(
+      sheet,
+      "the-big-12",
+      ":not([data-original-family])",
+      '.photo-options[data-answer-layout="text"] .photo-option',
+    )
+    const [, , right, , left] =
+      /padding: (\d+)px (\d+)px (\d+)px (\d+)px !important/
+        .exec(row)!
+        .map(Number)
+    const balloon = lastRule(
+      sheet,
+      "the-big-12",
+      ".photo-option .photo-choice-label",
+    )
+    expect(left).toBeGreaterThanOrEqual(11 + px(balloon, "width"))
+    // "100%" with its padding and border, from the 19px edge offset.
+    expect(right).toBeGreaterThanOrEqual(145)
+  })
+
+  it("gives five Through the Years photos the same tall cards as four", () => {
+    const sheet = css("./through-the-years.css")
+    const photos = '[data-answer-layout="image"]'
+    expect(
+      lastRule(
+        sheet,
+        `.answers[data-count="5"]${photos}`,
+        ":not(.recap-answers)",
+      ),
+    ).toContain("grid-template-columns: repeat(5, minmax(0, 1fr))")
+    expect(
+      lastRule(sheet, `.answers[data-count="5"]${photos}`, "> .choice-slot"),
+    ).toContain("height: 100%")
+    for (const part of [
+      ":not(.recap-answers)",
+      ".answer-figure",
+      ".answer-image",
+    ]) {
+      lastRule(
+        sheet,
+        `.answers:is([data-count="4"], [data-count="5"])${photos}`,
+        part,
+      )
+    }
+  })
+
+  it("draws every Through the Years card on the paper its result fills", () => {
+    const sheet = flat(css("./through-the-years.css"))
+    const cards = [...sheet.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(
+      ([, selector, body]) =>
+        selector.includes(':not([data-native-layout="portrait"])') &&
+        selector.trim().endsWith(".answer-card") &&
+        body.includes("paper-card.png"),
+    )
+    expect(cards.length).toBeGreaterThan(0)
+    for (const [, , body] of cards) {
+      expect(body).toContain("center / var(--years-paper-size)")
+    }
+  })
+
   it("opts all four games out of the lime voting glow", () => {
     const sheet = flat(css("../tadazz-v4/celebration-stage.css"))
     const rule =

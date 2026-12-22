@@ -116,6 +116,34 @@ describe("Creating Worlds native scene contract", () => {
     expect(html).toContain("/media/img-5.png")
     expect(html).toContain('data-studio-element="answer:5"')
   })
+  it("measures voting cards and result rows together beside a question photo", () => {
+    const answers = ["Rome", "A much longer answer", "Yes", "No"].map(
+      (title) => ({ title }),
+    )
+    const frames = (html: string) =>
+      [
+        ...html.matchAll(
+          /style="(position:absolute;left:[^"]*)"><div class="sb-copy"[^>]*><span class="stage-fit-text" data-stage-answer-copy=""/gu,
+        ),
+      ]
+        .map(([, style]) => style)
+        .sort()
+    const photo = { answers, questionImage: "/media/place.png" }
+    const voting = render("countdown", photo)
+    const results = render("survey-results", { ...photo, counts: [4, 3, 2, 1] })
+    expect(frames(voting)).toHaveLength(8)
+    expect(frames(results)).toEqual(frames(voting))
+    // The reserved copies are neither shown, announced nor selectable.
+    for (const html of [voting, results]) {
+      expect(
+        html.match(/aria-hidden="true" style="visibility:hidden"/gu),
+      ).toHaveLength(1)
+      expect(html.match(/data-studio-element="answer:\d"/gu)!.length).toBe(
+        html === voting ? 8 : 4,
+      )
+    }
+    expect(frames(render("countdown", { answers }))).toHaveLength(4)
+  })
   it("shows only server votes and no winners for an empty survey", () => {
     const answers = [{ title: "Sea" }, { title: "Sky" }]
     const empty = render("survey-results", { answers, counts: [0, 0] })

@@ -862,7 +862,11 @@
 .tzv4-stage[data-theme-palette][data-through-the-years]:not(
     [data-native-layout="portrait"]
   )
-  :is(.answers[data-count="4"], .photo-options[data-count="4"])
+  :is(
+    .answers[data-count="4"],
+    .answers[data-count="5"][data-answer-layout="image"],
+    .photo-options[data-count="4"]
+  )
   > .choice-slot[data-answer-layout] {
   height: 100%;
   min-height: 0;
@@ -878,7 +882,7 @@
   max-height: 100%;
   background: transparent
     url("/tadazz-show/celebrations/through-the-years/1.2.0/art/paper-card.png")
-    center / 100% 100% no-repeat !important;
+    center / var(--years-paper-size) no-repeat !important;
 }
 
 .tzv4-stage[data-theme-palette][data-through-the-years]:not(
@@ -1142,12 +1146,12 @@
   box-shadow: none;
 }
 
-/* Four captioned photos sit side by side on the page, as in the supplied
+/* Four or five captioned photos sit side by side on the page, as in the supplied
    mixed-photo reference, instead of as thin strips in a 2×2 grid. */
 .tzv4-stage[data-theme-palette][data-through-the-years]:not(
     [data-native-layout="portrait"]
   )
-  .answers[data-count="4"][data-answer-layout="image"]:not(.recap-answers) {
+  .answers:is([data-count="4"], [data-count="5"])[data-answer-layout="image"]:not(.recap-answers) {
   inset: 352px 140px 118px 215px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr);
@@ -1156,7 +1160,14 @@
 .tzv4-stage[data-theme-palette][data-through-the-years]:not(
     [data-native-layout="portrait"]
   )
-  .answers[data-count="4"][data-answer-layout="image"]
+  .answers[data-count="5"][data-answer-layout="image"]:not(.recap-answers) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .answers:is([data-count="4"], [data-count="5"])[data-answer-layout="image"]
   .choice-slot[data-answer-layout="image"]
   .answer-figure {
   padding: 26px 24px 74px;
@@ -1164,7 +1175,7 @@
 .tzv4-stage[data-theme-palette][data-through-the-years]:not(
     [data-native-layout="portrait"]
   )
-  .answers[data-count="4"][data-answer-layout="image"]
+  .answers:is([data-count="4"], [data-count="5"])[data-answer-layout="image"]
   .choice-slot[data-answer-layout="image"]
   .answer-figure:has(.answer-title) {
   grid-template-rows: minmax(0, 1fr) 104px;
@@ -1207,7 +1218,7 @@
 .tzv4-stage[data-theme-palette][data-through-the-years]:not(
     [data-native-layout="portrait"]
   )
-  .answers[data-count="4"][data-answer-layout="image"]
+  .answers:is([data-count="4"], [data-count="5"])[data-answer-layout="image"]
   .choice-slot[data-answer-layout="image"]
   .answer-image {
   object-fit: cover;

@@ -399,6 +399,15 @@
   overflow: visible;
   padding: 17px 116px 17px 106px !important;
 }
+/* The shared row padding is also !important, and let long answers run under
+   the balloon on the left and the percentage on the right. */
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family]):not(
+    [data-native-layout="portrait"]
+  )
+  .photo-options[data-answer-layout="text"]
+  .photo-option {
+  padding: 12px 150px 12px 112px !important;
+}
 .tzv4-stage[data-theme-palette="the-big-12"]
   .photo-options[data-answer-layout="text"] {
   grid-template-columns: minmax(0, 1fr);
