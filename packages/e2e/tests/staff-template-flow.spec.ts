@@ -205,7 +205,7 @@ test("Staff template: real review, cancellation, native build, private install a
         true,
       )
       expect(receipt.manifest.contents.at(0)?.themeRef).toBe(
-        "staff-party-original@1.2.1",
+        "staff-party-original@1.3.0",
       )
       await expect(load).toBeEnabled()
       await expect(load).toHaveText(copy.again)
@@ -368,7 +368,7 @@ test("Staff template: real review, cancellation, native build, private install a
     await seekChapter(slider, votingIndex)
     const runtime = preview.frameLocator("iframe")
     await expect(
-      runtime.locator('[data-staff-party-version="1.2.1"]'),
+      runtime.locator('[data-staff-party-version="1.3.0"]'),
     ).toBeVisible()
     await expect(
       runtime.locator('[data-staff-party-scene="question"]'),

@@ -1,13 +1,13 @@
 {
   "format": "tadazz-staff-template-pack",
   "sourceBase": "03b0c39a6bd911ba5201cf5c66de32d0ec7e23cc",
-  "themeCommit": "03d0f45ddeb43c14d9844207c1abafff0ae21e17",
+  "themeCommit": "8e8fa29060aa8b4107170b2c0c6db126978bc003",
   "originalWorkbookSha256": "e35451b2c2081ac8d590c2e77496f0c7eb3269aeaf36124205c3e081e8ee37f1",
   "gameSha256": "7861bf34d836a42149ae0b778f4a627a1f99795e569637c1d13852e920050133",
   "artifact": {
-    "path": "packages/web/public/tadazz-show/templates/staff-party/1.2.1/staff-party-template.tadazz",
-    "bytes": 899128,
-    "sha256": "d02e6168a1b7f7bacaced8c5bf70aa1b9208d2dc21624c69376d265539633daf"
+    "path": "packages/web/public/tadazz-show/templates/staff-party/1.3.0/staff-party-template.tadazz",
+    "bytes": 975069,
+    "sha256": "e57cad8027e9a307a5c383b8ff86dd5fd1a39b0e2d58b335dd15535d921c2480"
   },
   "coverSha256": "aa2c6b6bb8ee9c653b2a3515892552fabd21603b76bd7df442a110dd62d7d409",
   "themeInputs": [
@@ -32,6 +32,21 @@
       "sha256": "91a26169bf1ec40e1630626d7338a1ed1275396481b57b223968d3978e08cd63"
     },
     {
+      "path": "shared/art/podium-blue.webp",
+      "bytes": 15068,
+      "sha256": "714b97ed9443c9cc4618cb001b702433fcaafeb338b8d1dd742b4f439980e930"
+    },
+    {
+      "path": "shared/art/podium-red.webp",
+      "bytes": 13774,
+      "sha256": "ba58e3022c802bba72f5193b59d5ac62987ae73580b5387211d55bc657e7cf91"
+    },
+    {
+      "path": "shared/art/podium-yellow.webp",
+      "bytes": 14262,
+      "sha256": "5e8290762c0f70fd061407375e3f8af3c280d4c2b29da34f8e3b4995bf055f00"
+    },
+    {
       "path": "shared/art/poster.webp",
       "bytes": 400318,
       "sha256": "aa2c6b6bb8ee9c653b2a3515892552fabd21603b76bd7df442a110dd62d7d409"
@@ -43,18 +58,18 @@
     },
     {
       "path": "theme/src/entry.tsx",
-      "bytes": 27534,
-      "sha256": "deef0dbc19ea2c0e6787b3fe87db0a956fbe62a78ec89d6ebfee858af8b54366"
+      "bytes": 34667,
+      "sha256": "016db669e54384ee79294c813940048370dd346f57e4203b7f780ce8626c4ba7"
     },
     {
       "path": "theme/src/messages.ts",
-      "bytes": 10495,
-      "sha256": "08dc9db64bca56c85a68e05c5577b43e57bb4e3d2c537b291ba565e35689430c"
+      "bytes": 11338,
+      "sha256": "b2e8d5b723ac3917de69e72b93390b5f3b5781cad4607849e0ca0b5ef7c1d36c"
     },
     {
       "path": "theme/src/original-artwork.provenance.json",
-      "bytes": 2203,
-      "sha256": "97b6104b221665aba25b92c9dc27d6e3f91cf0549949323df6ab618bcfefa6c1"
+      "bytes": 3131,
+      "sha256": "0941fbb6e53b919da9f27fd0ade59ed048256f5973e66e68b62437b1dd2faa39"
     },
     {
       "path": "theme/src/original-artwork.tsx",
@@ -63,18 +78,18 @@
     },
     {
       "path": "theme/src/scene-model.ts",
-      "bytes": 3529,
-      "sha256": "9271d9474c1148416a77df0f8a740be3a5e0042863ad9265babf03577964b66b"
+      "bytes": 5140,
+      "sha256": "88dcec02bb6017b11815467a0a57c76854acb917592141187eb8228a487b2e42"
     },
     {
       "path": "theme/src/style.css",
-      "bytes": 32394,
-      "sha256": "f6756d7d50a04cb52aeedded44d49cdb97de38794d3a65657478b063a885d7f8"
+      "bytes": 51158,
+      "sha256": "b0d8986091017b108c59869e186d3fad2d45f513263cd554de1dd6b55b7822e9"
     },
     {
       "path": "theme/theme.json",
-      "bytes": 35867,
-      "sha256": "df1c0ef647e74d32dfe7f8d1ca133fce911c1d6009a0850356848cdb4633ce11"
+      "bytes": 37679,
+      "sha256": "06d79a9d1b7337f53c23963f145c02bb297aba03a8223d2f6937fd3fac37085b"
     }
   ],
   "questionContentPreserved": true,
