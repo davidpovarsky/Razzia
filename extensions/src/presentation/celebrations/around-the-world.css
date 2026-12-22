@@ -45,6 +45,26 @@
   display: none;
 }
 
+/* Live rooms put a dark blurred veil behind native screens. The supplied art
+   is the background here, so it must stay clear. */
+.tzv4-stage[data-around-the-world] .tz-custom-screen::before {
+  content: none !important;
+}
+
+/* The approved screens carry no status pill. Keep it for screen readers. */
+.tzv4-stage[data-around-the-world] .vote-status {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  box-shadow: none;
+}
+
 .tzv4-stage[data-around-the-world]:is(
     [data-theme-slot="lobby"],
     [data-theme-slot="question"],
@@ -430,8 +450,15 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  white-space: normal;
   line-height: 1.08;
   text-align: center;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-roster]
+  .tdz-live-lobby__player[data-world-long] {
+  font-size: 31px;
 }
 
 .tzv4-stage[data-around-the-world]
@@ -499,7 +526,12 @@
   overflow: hidden;
 }
 
-.tzv4-stage[data-around-the-world][data-theme-slot="lobby"] .stage-round-pill {
+.tzv4-stage[data-around-the-world]:is(
+    [data-theme-slot="lobby"],
+    [data-theme-slot="leaderboard"],
+    [data-theme-slot="rankUpdate"]
+  )
+  .stage-round-pill {
   display: none;
 }
 
@@ -516,6 +548,11 @@
 .tzv4-stage[data-around-the-world]
   .game-guide[data-game="around-the-world"]
   .guide-title {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
   position: absolute;
   inset: 48px 340px auto;
   width: auto;
@@ -1326,7 +1363,7 @@
   .choice-slot[data-answer-layout="image"]
   [data-full-card-result-fill] {
   z-index: 1 !important;
-  opacity: 0.72;
+  opacity: 0.48;
   mix-blend-mode: normal;
   mask: none;
   clip-path: inset(6px round 24px);

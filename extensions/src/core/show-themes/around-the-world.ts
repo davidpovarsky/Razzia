@@ -9,6 +9,21 @@ export const AROUND_THE_WORLD_ART_ROOT =
 /** Built-in closing title; it only makes sense beside a winning name. */
 export const AROUND_THE_WORLD_WINNER_TITLE = "Top explorer"
 
+/** Drops the built-in winner heading when nobody scored. */
+export function aroundTheWorldClosingTitle(
+  title: string | undefined,
+  hasWinner: boolean,
+): string | undefined {
+  return !hasWinner && title === AROUND_THE_WORLD_WINNER_TITLE
+    ? undefined
+    : title
+}
+
+/** The expedition design sets its captions in sentence case. */
+export function sentenceCase(label: string): string {
+  return label.charAt(0) + label.slice(1).toLocaleLowerCase()
+}
+
 /** Marks the built-in halfway chapter, so clearing its title skips it. */
 export const aroundTheWorldTransitionRoleSchema = z.literal("midpoint")
 export type AroundTheWorldTransitionRole = z.infer<

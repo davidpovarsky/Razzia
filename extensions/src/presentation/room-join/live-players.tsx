@@ -271,6 +271,7 @@ export function LiveLobbyPlayers({
             key={player.id}
             className="tdz-live-lobby__player"
             data-connected={player.connected}
+            data-world-long={(world && player.label.length > 9) || undefined}
             data-just-connected={
               animate && player.connected && highlights.has(player.id)
             }

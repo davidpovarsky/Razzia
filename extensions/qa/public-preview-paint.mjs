@@ -41,7 +41,7 @@ const nativeQuestions = new Map([
       "Which ancient civilization built the pyramids at Giza?",
     ],
   ],
-  ["around-the-world", ["1.1.0", "continent", "On which continent is Kenya?"]],
+  ["around-the-world", ["1.2.0", "continent", "On which continent is Kenya?"]],
 ])
 
 const normalize = (value) => value.replace(/\s+/gu, " ").trim()

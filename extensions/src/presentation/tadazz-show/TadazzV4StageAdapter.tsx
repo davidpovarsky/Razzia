@@ -1,5 +1,5 @@
 import {
-  AROUND_THE_WORLD_WINNER_TITLE,
+  aroundTheWorldClosingTitle,
   isAroundTheWorldTheme,
 } from "../../core/show-themes/around-the-world"
 import { AroundTheWorldScene } from "../celebrations/AroundTheWorldMotion"
@@ -1140,9 +1140,11 @@ export const TadazzV4StageAdapter = forwardRef<
               names={winner ? [winner.name] : []}
               score={winner ? stageLabels.points(winner.score) : undefined}
               title={
-                (worldFinale && !winner &&
-                screenText.title === AROUND_THE_WORLD_WINNER_TITLE
-                  ? undefined
+                (worldFinale
+                  ? aroundTheWorldClosingTitle(
+                      screenText.title,
+                      Boolean(winner),
+                    )
                   : screenText.title) ||
                 (winner ? stageLabels.champion : stageLabels.finaleNoWinner)
               }

@@ -1,4 +1,7 @@
-import { isAroundTheWorldTheme } from "../../core/show-themes/around-the-world"
+import {
+  isAroundTheWorldTheme,
+  sentenceCase,
+} from "../../core/show-themes/around-the-world"
 import { AroundTheWorldSeal } from "../celebrations/AroundTheWorldMotion"
 import { hasPerfectPairPodium, PerfectPairPodium } from "../perfect-pair-instructions/PerfectPairMotion"
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
@@ -63,11 +66,6 @@ function resultLabelFor(data: TadazzV4Data): string {
   const labels = labelsFor(data)
 
   return data.mode === "quiz" ? labels.correctAnswer : labels.audienceResults
-}
-
-/** The expedition design sets its captions in sentence case. */
-function sentenceCase(label: string) {
-  return label.charAt(0) + label.slice(1).toLocaleLowerCase()
 }
 
 export function StageIdentityV4({

@@ -1,6 +1,11 @@
 import type { CSSProperties } from "react"
 import type { CardBackgroundOverride } from "../../core/card-appearance"
+import {
+  isAroundTheWorldTheme,
+  sentenceCase,
+} from "../../core/show-themes/around-the-world"
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
+import { useOptionalShowTheme } from "../show-themes/context"
 import "./question-transition.css"
 
 export function TadazzQuestionTransition({
@@ -12,6 +17,7 @@ export function TadazzQuestionTransition({
   paused?: boolean
   backdrop?: Partial<CardBackgroundOverride>
 }) {
+  const world = isAroundTheWorldTheme(useOptionalShowTheme()?.definition)
   const hasLayers = Boolean(backdrop?.fill ?? backdrop?.treatment)
   const image = backdrop?.url
     ? `url(${JSON.stringify(backdrop.url)})`
@@ -31,6 +37,7 @@ export function TadazzQuestionTransition({
       className="tdz-question-transition"
       data-testid="tadazz-screen-prepared"
       data-paused={paused || undefined}
+      data-world-transition={world || undefined}
       style={style}
     >
       {hasLayers && (
@@ -48,7 +55,7 @@ export function TadazzQuestionTransition({
         className="tdz-question-transition-title"
         style={hasLayers ? { position: "relative" } : undefined}
       >
-        {label}
+        {world ? sentenceCase(label) : label}
       </div>
     </div>
   )

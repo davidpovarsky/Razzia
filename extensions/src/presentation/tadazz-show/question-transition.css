@@ -47,6 +47,17 @@
   animation: none;
 }
 
+/* Around the World 1.2.0 sets its chapter words straight on the artwork. */
+.tdz-question-transition[data-world-transition] .tdz-question-transition-title {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--show-theme-foreground, #fff1d7);
+  font-weight: 650;
+  text-transform: none;
+}
+
 @keyframes tdz-question-transition-in {
   from {
     opacity: 0.55;
