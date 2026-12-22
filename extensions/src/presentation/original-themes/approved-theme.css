@@ -968,9 +968,7 @@
 .tzv4-stage[data-original-version="1.1.0"] .ap-neon-console .og-question-text {
   font-size: min(var(--og-question-size), 64px);
   font-weight: 750;
-  text-shadow:
-    0 0 15px #0086e544,
-    0 2px #000;
+  text-shadow: 0 2px #000;
 }
 .tzv4-stage[data-original-version="1.1.0"] .ap-console-corner {
   position: absolute;

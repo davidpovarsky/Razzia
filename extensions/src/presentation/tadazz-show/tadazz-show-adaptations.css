@@ -66,9 +66,7 @@
   font-weight: 950;
   letter-spacing: -0.04em;
   color: #efff42;
-  text-shadow:
-    0 0 28px #eaff5755,
-    0 6px 18px #13072e9c;
+  text-shadow: 0 6px 18px #13072e9c;
   font-variant-numeric: tabular-nums;
 }
 
@@ -101,7 +99,7 @@
   font-size: 84px;
   letter-spacing: -0.035em;
   color: #fff0de;
-  text-shadow: 0 0 25px #a947ff78;
+  text-shadow: none;
   font-weight: 950;
   line-height: 1.05;
   text-wrap: balance;
@@ -141,9 +139,7 @@
   font-weight: 1000;
   line-height: 1;
   color: #efff42;
-  text-shadow:
-    0 0 40px #eaff5766,
-    0 8px 24px #13072e9c;
+  text-shadow: 0 8px 24px #13072e9c;
   font-variant-numeric: tabular-nums;
 }
 .tz-x-headline {
@@ -152,7 +148,7 @@
   color: #fff8ec;
   letter-spacing: -0.035em;
   line-height: 1.08;
-  text-shadow: 0 0 28px #a947ff66;
+  text-shadow: none;
   text-wrap: balance;
 }
 .tz-x-sub {
@@ -341,7 +337,7 @@
   font-weight: 1000;
   letter-spacing: 0.02em;
   color: #efff42;
-  text-shadow: 0 0 28px #eaff5755;
+  text-shadow: none;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -744,7 +740,7 @@ button.tz-x-pill:hover {
   font-weight: 1000;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  text-shadow: 0 0 24px #f4ff4b66;
+  text-shadow: none;
 }
 .tz-lobby-show-qr {
   display: grid;

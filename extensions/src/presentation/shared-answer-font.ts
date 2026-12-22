@@ -9,6 +9,23 @@ type AnswerGroup = {
 }
 
 const groups = new WeakMap<HTMLElement, AnswerGroup>()
+// Some designs mount new, roomier cards for the results of a question.
+let votingFit: { answers: string; size: number } | undefined
+
+/** Results never enlarge the lettering the audience has just voted on. */
+export function settledAnswerFont(
+  answers: string,
+  size: number,
+  results: boolean,
+): number {
+  if (!results) {
+    votingFit = { answers, size }
+
+    return size
+  }
+
+  return votingFit?.answers === answers ? Math.min(size, votingFit.size) : size
+}
 
 /** Find the largest size that satisfies every slot at once. */
 export function largestSharedAnswerFont(
@@ -33,6 +50,34 @@ export function largestSharedAnswerFont(
   }
 
   return Math.floor(low * 8) / 8
+}
+
+/**
+ * Short captions may outgrow the theme size to use their card, up to twice it,
+ * so an answer never outweighs its question. `fits` must hold at `ceiling`.
+ */
+export function grownSharedAnswerFont(
+  ceiling: number,
+  fits: (size: number) => boolean,
+): number {
+  let low = ceiling
+  let high = ceiling * 2
+
+  if (fits(high)) {
+    return high
+  }
+
+  while (high - low > 0.125) {
+    const candidate = (low + high) / 2
+
+    if (fits(candidate)) {
+      low = candidate
+    } else {
+      high = candidate
+    }
+  }
+
+  return low === ceiling ? ceiling : Math.floor(low * 8) / 8
 }
 
 function readSlot(slot: AnswerSlot) {
@@ -66,11 +111,14 @@ function makeAnswerGroup(
       return
     }
 
-    const measured = getSlots().map(readSlot)
-    const slots = measured.filter(
-      ({ font, width, height, flow }) =>
-        font >= 1 && width > 0 && (flow || height > 0),
-    )
+    const readSlots = () =>
+      getSlots()
+        .map(readSlot)
+        .filter(
+          ({ font, width, height, flow }) =>
+            font >= 1 && width > 0 && (flow || height > 0),
+        )
+    let slots = readSlots()
     if (!slots.length) {
       signature = ""
 
@@ -114,7 +162,55 @@ function makeAnswerGroup(
     }
 
     const ceiling = Math.min(...slots.map(({ font }) => font))
-    setSize(largestSharedAnswerFont(ceiling, fits))
+    // A frame that follows its text must be measured at the theme size, not at
+    // the size chosen by an earlier fit.
+    setSize(ceiling)
+    slots = readSlots()
+    let size = largestSharedAnswerFont(ceiling, fits)
+
+    if (
+      size === ceiling &&
+      root.dataset.stageAnswerGroup !== "theme-size" &&
+      slots.every(({ flow }) => !flow)
+    ) {
+      const setWrap = (wrap: string) => {
+        for (const { content } of slots) {
+          content.style.overflowWrap = wrap
+        }
+      }
+      // Growing must neither split a word, touch the card edge nor push the
+      // card itself larger.
+      setWrap("normal")
+      size = grownSharedAnswerFont(ceiling, (candidate) => {
+        setSize(candidate)
+
+        return slots.every((slot) => {
+          const { width, height } = readSlot(slot)
+
+          return (
+            Math.abs(width - slot.width) < 1 &&
+            Math.abs(height - slot.height) < 1 &&
+            slot.content.scrollWidth <= slot.content.clientWidth + 1 &&
+            slot.content.scrollWidth <= slot.width + 1 &&
+            slot.content.scrollHeight <= slot.height * 0.94
+          )
+        })
+      })
+      setWrap("anywhere")
+    }
+
+    const scene =
+      root.closest<HTMLElement>("[data-v4-scene]")?.dataset.v4Scene
+    setSize(
+      settledAnswerFont(
+        JSON.stringify([
+          ceiling,
+          ...slots.map(({ content }) => content.textContent),
+        ]),
+        size,
+        scene === "survey-results" || scene === "chosen",
+      ),
+    )
     signature = nextSignature
   }
 

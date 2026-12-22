@@ -264,9 +264,7 @@
   font-size: 55px !important;
   color: #f2ff80 !important;
   border-color: #e9ff66bb !important;
-  text-shadow:
-    0 0 15px #d4ff7399,
-    0 3px 7px #06000d !important;
+  text-shadow: 0 3px 7px #06000d !important;
 }
 
 /* The final curtain is the only ending. Remove its two decorative Z glyphs,

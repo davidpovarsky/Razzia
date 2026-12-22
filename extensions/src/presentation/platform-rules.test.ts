@@ -1,0 +1,213 @@
+import { readdirSync, readFileSync } from "node:fs"
+import i18next from "i18next"
+import { createElement, type ReactElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+import { I18nextProvider } from "react-i18next"
+import { describe, expect, it } from "vitest"
+import {
+  getPublicDemo,
+  publicDemoCatalogue,
+  staffEditableShow,
+} from "../core/show-library/public-demo-catalogue"
+import { compileFullShowPreviewTimeline } from "../core/show-library/full-show-preview-timeline"
+import { showThemeRegistry } from "../core/show-themes/registry"
+import { resolveShowTheme } from "../core/show-themes/resolve"
+import { PlatformClosingBoundary } from "./platform-closing"
+import { PLATFORM_CLOSING_DURATION_MS } from "../core/platform-opening"
+import { shouldLoopSceneVideo } from "./scene-video-playback"
+import { ShowThemeScope } from "./show-themes/context"
+import { ScoredWinnerStage } from "./tadazz-show/WinnerCelebration"
+import { TadazzV4Stage } from "./tadazz-v4/TadazzV4Stage"
+import type { TadazzV4Data, TadazzV4Scene } from "./tadazz-v4/types"
+
+// Every registered design and public game is listed from its registry, so a new
+// one is held to these rules without being named here.
+const themes = showThemeRegistry.list()
+const allThemes = themes.map((theme) => [`${theme.id}@${theme.version}`, theme] as const)
+const games = [
+  ...publicDemoCatalogue.map(({ id }) => [id, getPublicDemo(id)?.show] as const),
+  ["staff-party", staffEditableShow()] as const,
+]
+
+const i18n = i18next.createInstance()
+await i18n.init({ lng: "en", resources: { en: { translation: {} } } })
+
+function inTheme(theme: (typeof themes)[number], child: ReactElement) {
+  return renderToStaticMarkup(
+    createElement(
+      I18nextProvider,
+      { i18n },
+      createElement(
+        ShowThemeScope,
+        {
+          theme: resolveShowTheme({
+            selection: { id: theme.id, version: theme.version, overrides: {} },
+            role: "spectator",
+          }),
+        },
+        child,
+      ),
+    ),
+  )
+}
+
+const count = (html: string, pattern: RegExp) => html.match(pattern)?.length ?? 0
+
+describe.each(allThemes)("answer cards in %s", (_, theme) => {
+  const paint = (scene: TadazzV4Scene, extra: Partial<TadazzV4Data> = {}) =>
+    inTheme(
+      theme,
+      createElement(TadazzV4Stage, {
+        initialScene: scene,
+        reducedMotion: true,
+        initialData: {
+          question: "Which answer?",
+          questionKey: "rules",
+          number: 1,
+          answerCount: 4,
+          answers: ["Yes", "No", "Maybe", "Never"].map((title) => ({ title })),
+          counts: [55, 25, 15, 5],
+          percentages: [55, 25, 15, 5],
+          cardsAlreadyOnStage: true,
+          questionAlreadyOnStage: true,
+          resultElapsedMs: 9000,
+          ...extra,
+        },
+      }),
+    )
+
+  it("sizes all answers as one group while voting and in the results", () => {
+    for (const scene of ["countdown", "survey-results"] as const) {
+      const html = paint(scene)
+      expect(count(html, /data-stage-answer-group=""/gu)).toBe(1)
+      expect(count(html, /data-stage-answer-copy=""/gu)).toBe(4)
+    }
+  })
+
+  it.each<[string, Partial<TadazzV4Data>]>([
+    ["scored", { mode: "quiz", solutions: [0] }],
+    ["opinion", { mode: "survey" }],
+  ])("fills the card body, not a separate bar, for %s results", (_kind, extra) => {
+    const html = paint("survey-results", extra)
+    expect(
+      count(html, /data-full-card-result-fill|class="[^"]*\bsb-fill\b/gu),
+    ).toBe(4)
+    expect(html).not.toMatch(/class="[^"]*\b(?:result-bar|tdz-answer-card__track)\b/u)
+  })
+})
+
+describe.each(allThemes)("winner and closing in %s", (_, theme) => {
+  it("celebrates the real winner with one trophy or supplied film and confetti", () => {
+    const html = inTheme(
+      theme,
+      createElement(ScoredWinnerStage, {
+        names: ["Nava"],
+        score: "430 points",
+        themeId: theme.id,
+      }),
+    )
+    expect(html).toContain("Nava")
+    expect(html).toContain("430 points")
+    // A supplied winner film already holds its own turning trophy and confetti.
+    const film = /data-(?:big12-motion|perfect-pair|through-years)-winner=""/u.test(html)
+    expect(count(html, /data-winner-confetti=""/gu)).toBe(film ? 0 : 1)
+    expect(html).toMatch(
+      film || theme.id === "birthday-spotlight"
+        ? /winner[^"]*\.(?:jpg|mp4)/iu
+        : /tdz-winner-trophy-model/u,
+    )
+  })
+
+  it("ends on one held curtain with the contact details", () => {
+    const html = inTheme(
+      theme,
+      createElement(
+        PlatformClosingBoundary,
+        { elapsedMs: PLATFORM_CLOSING_DURATION_MS * 10 },
+        createElement("section", null, "Themed finale"),
+      ),
+    )
+    expect(count(html, /data-testid="platform-game-closing"/gu)).toBe(1)
+    expect(count(html, /data-testid="platform-closing-contact"/gu)).toBe(1)
+    expect(html).toContain("Email us for your next gameshow: hello@tadazz.com")
+  })
+})
+
+describe.each(games)("authored scenes of %s", (_, show) => {
+  if (!show) {
+    throw new Error("Public game has no show")
+  }
+
+  it("loops its films except openings, closings and films that lead on", () => {
+    for (const card of show.cards) {
+      const leadsOn = "advance" in card && card.advance === "onMediaEnd"
+      expect(shouldLoopSceneVideo(card.kind, leadsOn)).toBe(
+        !["opening", "closing"].includes(card.kind) && !leadsOn,
+      )
+    }
+  })
+
+  it("skips a film stage that was never configured", () => {
+    const empty = {
+      key: "EMPTY_FILM",
+      kind: "media",
+      mediaUrl: "",
+      mediaType: "video",
+      durationMs: 5000,
+      advance: "onMediaEnd",
+    }
+    const chapters = compileFullShowPreviewTimeline({
+      ...show,
+      cards: [...show.cards, empty],
+    })
+    expect(chapters.some(({ authoredKey }) => authoredKey === "EMPTY_FILM")).toBe(false)
+  })
+})
+
+describe("stage lettering", () => {
+  const luminance = (color: string) => {
+    const short = /^#([\da-f]{3})[\da-f]?$/iu.exec(color)?.[1]
+    const hex = short
+      ? [...short].map((digit) => digit + digit).join("")
+      : /^#([\da-f]{6})/iu.exec(color)?.[1]
+    if (!hex) {
+      return 1
+    }
+
+    const [red, green, blue] = [0, 2, 4].map(
+      (index) => Number.parseInt(hex.slice(index, index + 2), 16) / 255,
+    )
+
+    return red * 0.2126 + green * 0.7152 + blue * 0.0722
+  }
+  const layers = (value: string) => {
+    let depth = 0
+
+    return [...value]
+      .map((char) => {
+        depth += Number(char === "(") - Number(char === ")")
+
+        return char === "," && depth === 0 ? "\n" : char.replace("\n", " ")
+      })
+      .join("")
+      .split("\n")
+  }
+  const root = new URL("./", import.meta.url)
+  const sheets = readdirSync(root, { recursive: true, encoding: "utf8" })
+    // Generated 1:1 from the archived motion reference, for the rollback kit only.
+    .filter((file) => file.endsWith(".css") && !file.endsWith("tadazz-motion-kit.css"))
+    .map((file) => file.replaceAll("\\", "/"))
+
+  it.each(sheets)("%s has no coloured glow behind text", (file) => {
+    const css = readFileSync(new URL(file, root), "utf8")
+    const glows = [...css.matchAll(/text-shadow:([^;}]+)/gu)]
+      .flatMap(([, value]) => layers(value))
+      .map((layer) => layer.trim())
+      .filter((layer) => {
+        const color = /^0 0 (?!0(?:px)?\s)\S+\s+(.+)$/su.exec(layer)?.[1]
+
+        return color !== undefined && luminance(color) > 0.12
+      })
+    expect(glows).toEqual([])
+  })
+})

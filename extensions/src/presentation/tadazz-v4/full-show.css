@@ -49,7 +49,7 @@
   font-weight: 1000;
   font-style: italic;
   color: #fff3d9;
-  text-shadow: 0 0 15px #c360ff;
+  text-shadow: none;
 }
 .tzv4-stage .full-head-logo span,
 .tzv4-stage .full-grand-opening strong span,
@@ -100,9 +100,7 @@
   font-size: 180px;
   font-weight: 1000;
   font-style: italic;
-  text-shadow:
-    0 20px 70px #060012,
-    0 0 45px #a137ff;
+  text-shadow: 0 20px 70px #060012;
   animation: full-company-brand 980ms 1960ms cubic-bezier(0.22, 0.75, 0.22, 1)
     both;
 }
@@ -293,9 +291,7 @@
   margin: 30px 0 0;
   letter-spacing: 0.09em;
   color: #fff4d9;
-  text-shadow:
-    0 9px 30px #0d001c,
-    0 0 34px rgba(188, 67, 246, 0.6);
+  text-shadow: 0 9px 30px #0d001c;
   animation: full-fade-up 1000ms 3300ms both;
 }
 .tzv4-stage .full-grand-opening p,
@@ -716,9 +712,7 @@
   line-height: 1.22;
   letter-spacing: -0.08em;
   font-weight: 1000;
-  text-shadow:
-    0 0 45px #b13ffe,
-    0 12px 40px #070016;
+  text-shadow: 0 12px 40px #070016;
   animation: none;
 }
 .tzv4-stage .full-round-launch small {
@@ -930,9 +924,7 @@
   font-weight: 1000;
   letter-spacing: -0.045em;
   color: #fff9eb;
-  text-shadow:
-    0 7px 30px #03000f,
-    0 0 27px rgba(239, 209, 136, 0.48);
+  text-shadow: 0 7px 30px #03000f;
   isolation: isolate;
   animation: full-fade-up 1210ms 1830ms both;
 }
@@ -1364,7 +1356,7 @@
   font-weight: 1000;
   font-style: italic;
   z-index: 12;
-  text-shadow: 0 0 80px #f85af0;
+  text-shadow: none;
   animation: full-logo-enter 1800ms 2200ms both;
 }
 .tzv4-stage .full-finale-logo .full-brand-img {

@@ -264,7 +264,7 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #e5ff5a;
-  text-shadow: 0 0 19px #baff65a0;
+  text-shadow: none;
 }
 .tzv4-stage .scene-kicker {
   font-size: 18px;
@@ -450,7 +450,7 @@
   letter-spacing: 0.22em;
   font-weight: 900;
   color: #f7def9;
-  text-shadow: 0 0 15px #ad36e4;
+  text-shadow: none;
 }
 .tzv4-stage .vote-status {
   position: absolute;
@@ -587,13 +587,11 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.08em;
   color: #fff7e9;
-  text-shadow:
-    0 9px 26px #000b,
-    0 0 50px #ffdd7a90;
+  text-shadow: 0 9px 26px #000b;
 }
 .tzv4-stage .timer-low {
   color: #edff64;
-  text-shadow: 0 0 70px #edff73c7;
+  text-shadow: none;
 }
 .tzv4-stage .timer-tip {
   position: absolute;
@@ -758,7 +756,7 @@
   color: #fff4d9;
   font-size: 78px;
   font-weight: 950;
-  text-shadow: 0 0 21px #b646e8cc;
+  text-shadow: none;
 }
 .tzv4-stage .spotlight-top {
   position: absolute;
@@ -859,7 +857,7 @@
   font-weight: 850;
   letter-spacing: 0.34em;
   color: #eaff63;
-  text-shadow: 0 0 30px #e1ff6380;
+  text-shadow: none;
 }
 .tzv4-stage .interlude-title {
   max-width: calc(100% - 192px);
@@ -871,9 +869,7 @@
   letter-spacing: -0.085em;
   line-height: 1;
   color: #fff2cf;
-  text-shadow:
-    0 16px 40px #080016c2,
-    0 0 65px #ffbd6265;
+  text-shadow: 0 16px 40px #080016c2;
 }
 .tzv4-stage .interlude-rule {
   width: 470px;
@@ -1319,9 +1315,7 @@
   letter-spacing: -0.045em;
   font-variant-numeric: tabular-nums;
   color: #fff2d5;
-  text-shadow:
-    0 5px 22px #070010,
-    0 0 25px #ef73f59e;
+  text-shadow: 0 5px 22px #070010;
   width: 112px;
   height: 76px;
   border-radius: 20px;
@@ -1516,7 +1510,7 @@
 }
 .tzv4-stage .countdown-value.timer-low {
   color: #efff5e;
-  text-shadow: 0 0 22px #edff58ab;
+  text-shadow: none;
 }
 .tzv4-stage .round-recap {
   position: absolute;
@@ -1581,8 +1575,7 @@
   -webkit-text-stroke: 1px #1b0636;
   text-shadow:
     0 3px 1px #140027,
-    0 7px 22px #010008,
-    0 0 24px #ffe6b865;
+    0 7px 22px #010008;
 }
 .tzv4-stage .story-title {
   margin: 0;
@@ -1743,9 +1736,7 @@
   font-weight: 950;
   letter-spacing: -0.04em;
   color: #efff42;
-  text-shadow:
-    0 0 28px #eaff5755,
-    0 6px 18px #13072e9c;
+  text-shadow: 0 6px 18px #13072e9c;
   font-variant-numeric: tabular-nums;
 }
 .tzv4-stage .choice-slot.is-selectable,
@@ -1919,9 +1910,7 @@
 .tzv4-stage[data-theme-palette] .interlude-mini,
 .tzv4-stage[data-theme-palette] .countdown-value.timer-low {
   color: var(--lime);
-  text-shadow:
-    0 0 24px color-mix(in srgb, var(--lime) 28%, transparent),
-    0 5px 18px color-mix(in srgb, var(--night) 65%, transparent);
+  text-shadow: 0 5px 18px color-mix(in srgb, var(--night) 65%, transparent);
 }
 .tzv4-stage[data-theme-palette] .q-note,
 .tzv4-stage[data-theme-palette] .scene-kicker,
@@ -2497,9 +2486,7 @@
 .tzv4-stage:not([data-original-family])[data-theme-palette]
   .countdown-value.timer-low {
   color: var(--lime);
-  text-shadow:
-    0 0 24px color-mix(in srgb, var(--lime) 28%, transparent),
-    0 5px 18px color-mix(in srgb, var(--night) 65%, transparent);
+  text-shadow: 0 5px 18px color-mix(in srgb, var(--night) 65%, transparent);
 }
 .tzv4-stage:not([data-original-family])[data-theme-palette] .answer-index {
   color: var(--image-answer-badge-ink, var(--lime));

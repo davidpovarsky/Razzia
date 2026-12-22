@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest"
-import { largestSharedAnswerFont } from "./shared-answer-font"
+import {
+  grownSharedAnswerFont,
+  largestSharedAnswerFont,
+  settledAnswerFont,
+} from "./shared-answer-font"
 import {
   readableTextColor,
   textContrast,
@@ -20,6 +24,21 @@ describe("shared answer typography", () => {
     const actual = largestSharedAnswerFont(48, fits)
     expect(fits(actual)).toBe(true)
     expect(fits(actual + 0.25)).toBe(false)
+  })
+})
+
+describe("answers that fit the theme size", () => {
+  it("grows to the largest size that still fits, up to twice the theme", () => {
+    expect(grownSharedAnswerFont(40, () => true)).toBe(80)
+    expect(grownSharedAnswerFont(40, (size) => size <= 61)).toBeCloseTo(61, 0)
+    expect(grownSharedAnswerFont(40, (size) => size <= 40)).toBe(40)
+  })
+
+  it("keeps the voting size when the results offer more room", () => {
+    expect(settledAnswerFont("a", 36, false)).toBe(36)
+    expect(settledAnswerFont("a", 42, true)).toBe(36)
+    expect(settledAnswerFont("a", 30, true)).toBe(30)
+    expect(settledAnswerFont("b", 42, true)).toBe(42)
   })
 })
 

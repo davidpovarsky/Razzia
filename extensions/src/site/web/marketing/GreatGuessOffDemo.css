@@ -414,7 +414,7 @@
 .tz-guessoff-winner h2 {
   font-size: clamp(54px, 10vw, 100px);
   color: var(--lime);
-  text-shadow: 0 0 50px #e5ff3780;
+  text-shadow: none;
   animation: tz-guessoff-pop 0.6s both;
 }
 .tz-guessoff-winning-score {

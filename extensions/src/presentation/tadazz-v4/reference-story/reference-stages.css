@@ -444,9 +444,7 @@
   color: #f6ff34;
   -webkit-text-stroke: 5px #ffb830;
   filter: drop-shadow(0 0 22px #d52dff) drop-shadow(0 9px 5px #280247);
-  text-shadow:
-    0 0 35px #eaff36,
-    0 13px 0 #590d84;
+  text-shadow: 0 13px 0 #590d84;
   opacity: 0;
   pointer-events: none;
 }
@@ -548,16 +546,13 @@
     sans-serif;
   text-shadow:
     0 4px 0 #401452,
-    0 8px 15px #03000c,
-    0 0 18px #e5adf2;
+    0 8px 15px #03000c;
   transform-origin: center center;
   will-change: transform;
 }
 .tadazz-reference-mixer .hero-punct {
   color: #ebff35;
-  text-shadow:
-    0 0 23px #eaff31,
-    0 4px 0 #3a0d5a;
+  text-shadow: 0 4px 0 #3a0d5a;
 }
 .tadazz-reference-mixer .timer-line {
   width: 92%;
@@ -596,10 +591,7 @@
   font-weight: 1000;
   letter-spacing: 0;
   line-height: 1.05;
-  text-shadow:
-    0 0 7px #e9ff1b,
-    0 0 28px #adff13c7,
-    0 7px 5px #160328;
+  text-shadow: 0 7px 5px #160328;
   min-width: 220px;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -666,8 +658,6 @@
   opacity: 0;
   transform: scale(0.4);
   text-shadow:
-    0 0 8px #f5ff7a,
-    0 0 42px #9f12fd,
     0 9px 0 #4e0b64,
     -3px -3px 0 #fff3b1;
 }
@@ -1381,9 +1371,7 @@
   color: #ffeaac;
   letter-spacing: 8px;
   font-weight: 1000;
-  text-shadow:
-    0 0 12px #bc44ff,
-    0 1px 5px #270538;
+  text-shadow: 0 1px 5px #270538;
 }
 .tadazz-reference-reveal .headline-big {
   font-family:
@@ -1398,14 +1386,11 @@
   color: #fff9eb;
   text-shadow:
     0 4px 0 #481068,
-    0 9px 9px #0a0219,
-    0 0 18px #d93cde77;
+    0 9px 9px #0a0219;
 }
 .tadazz-reference-reveal .lime-exclamation {
   color: #ebff35;
-  text-shadow:
-    0 0 26px #ebff20,
-    0 4px 0 #531267;
+  text-shadow: 0 4px 0 #531267;
 }
 .tadazz-reference-reveal .headline-rule {
   width: 470px;
@@ -1517,7 +1502,7 @@
   font-weight: 1000;
   letter-spacing: 6px;
   font-size: 22px;
-  text-shadow: 0 0 7px #ffe85c;
+  text-shadow: none;
 }
 .tadazz-reference-reveal .cover-z {
   font-size: 135px;
@@ -1531,8 +1516,7 @@
   color: #efff2f;
   text-shadow:
     5px 6px 0 #b22bd8,
-    -3px -3px 0 #ffd766,
-    0 0 35px #deff2f;
+    -3px -3px 0 #ffd766;
   transform: rotate(-9deg);
 }
 .tadazz-reference-reveal .cover-z span {
@@ -1648,8 +1632,7 @@
   color: #fff7eb;
   text-shadow:
     0 6px 0 #591378,
-    0 14px 19px #060010,
-    0 0 30px #e946ff;
+    0 14px 19px #060010;
 }
 .tadazz-reference-reveal .intro-wait {
   display: block;
@@ -1658,7 +1641,7 @@
   color: #f1ff42;
   font-size: 23px;
   font-weight: 1000;
-  text-shadow: 0 0 14px #ebff2c;
+  text-shadow: none;
 }
 .tadazz-reference-reveal .central-burst-title {
   position: absolute;
@@ -1680,8 +1663,7 @@
   pointer-events: none;
   text-shadow:
     0 5px 0 #42105e,
-    0 13px 15px #0a001c,
-    0 0 40px #ffcb4b;
+    0 13px 15px #0a001c;
   filter: drop-shadow(0 0 14px #e743fb);
 }
 .tadazz-reference-reveal .central-burst-title .burst-mini {
@@ -1692,7 +1674,7 @@
 }
 .tadazz-reference-reveal .central-burst-title span {
   color: #eaff35;
-  text-shadow: 0 0 22px #eaff28;
+  text-shadow: none;
 }
 .tadazz-reference-reveal .curtain {
   position: absolute;
@@ -1813,9 +1795,7 @@
   font-size: 115px;
   color: #efff2f;
   transform: rotate(-12deg);
-  text-shadow:
-    0 4px 0 #6e1799,
-    0 0 18px #ecff35;
+  text-shadow: 0 4px 0 #6e1799;
 }
 .tadazz-reference-reveal .curtain-seal span {
   font-size: 38px;
@@ -1887,7 +1867,7 @@
   letter-spacing: 6px;
   color: #f6deb9;
   margin-top: 9px;
-  text-shadow: 0 0 9px #f7a53f91;
+  text-shadow: none;
 }
 .tadazz-reference-reveal .timer-digits {
   font-family:
@@ -1899,10 +1879,7 @@
   font-size: 87px;
   font-weight: 1000;
   color: #eaff35;
-  text-shadow:
-    0 0 10px #eaff2c,
-    0 0 22px #bff3158b,
-    0 6px 3px #1b0632;
+  text-shadow: 0 6px 3px #1b0632;
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   min-width: 248px;
@@ -1954,16 +1931,11 @@
 }
 .tadazz-reference-reveal .timer-digits.last-seconds {
   color: #ffcf61;
-  text-shadow:
-    0 0 14px #ffa634,
-    0 0 27px #ef8a38ad,
-    0 6px 3px #1b0632;
+  text-shadow: 0 6px 3px #1b0632;
 }
 .tadazz-reference-reveal .timer-digits.finished {
   color: #fff6cf;
-  text-shadow:
-    0 0 14px #d42aff,
-    0 6px 3px #1b0632;
+  text-shadow: 0 6px 3px #1b0632;
 }
 .tadazz-reference-reveal .control-dock {
   display: flex;
@@ -2335,7 +2307,7 @@
   font-size: 18px;
   letter-spacing: 4.2px;
   color: #fff1c2;
-  text-shadow: 0 0 8px #e1a95d66;
+  text-shadow: none;
 }
 .tadazz-reference-reveal .cover-title {
   font-size: 23px;
@@ -2437,9 +2409,7 @@
 }
 .tadazz-reference-reveal .timer-digits {
   font-variant-numeric: tabular-nums;
-  text-shadow:
-    0 0 12px #d1f84e8f,
-    0 5px 5px #1b0632;
+  text-shadow: 0 5px 5px #1b0632;
 }
 .tadazz-reference-reveal .timer-progress {
   box-shadow: 0 0 7px #efff3185;
@@ -2631,7 +2601,7 @@
   overflow: hidden;
   text-overflow: clip;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 22px #dfff2f35;
+  text-shadow: none;
 }
 .tadazz-reference-seating .phone-rule {
   margin-top: 23px;
@@ -3017,7 +2987,7 @@
 }
 .tadazz-reference-seating .table-unit.connected .table-label {
   color: #f3ffd4;
-  text-shadow: 0 0 11px #dfff326b;
+  text-shadow: none;
 }
 @keyframes lightup {
   0% {
@@ -3180,11 +3150,11 @@
 }
 .tadazz-reference-seating .table-unit.connected .table-label {
   color: #f2ffd5;
-  text-shadow: 0 0 10px #ddff3966;
+  text-shadow: none;
 }
 .tadazz-reference-seating .dial-number {
   color: var(--lime);
-  text-shadow: 0 0 21px #e5ff2542;
+  text-shadow: none;
 }
 .tadazz-reference-seating .phone-rule {
   background: linear-gradient(90deg, #20beff, #e32ce2 67%, transparent);
