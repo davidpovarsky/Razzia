@@ -436,7 +436,8 @@ describe("Family closing and photo-result presentation", () => {
         }),
       ),
     )
-    expect(html.split(title)).toHaveLength(2)
+    // The game's name opens the show; the closing screen only says thank you.
+    expect(html).not.toContain(title)
     expect(html).not.toContain('class="fm-event-title fm-winner-heading"')
     expect(html).toContain(thanksLabel)
     expect(html).not.toContain("Thanks for playing!")
