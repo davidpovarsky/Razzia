@@ -58,12 +58,13 @@ const FamilyShowTitle = createContext<string | undefined>(undefined)
 export const FamilyShowTitleProvider = FamilyShowTitle.Provider
 
 /** Only the opening cover carries the Tadazz logo; game screens never do. */
-export function FamilyBrand({ cover = false }: { cover?: boolean }) {
+/** The approved logo-and-name lockup. It opens the game and is on no other screen. */
+export function FamilyBrand() {
   const title = useContext(FamilyShowTitle)
 
   return (
     <div className="fm-brand">
-      {cover && <img src={TADAZZ_PRODUCT_LOGO_URL} alt="TADAZZ!" />}
+      <img src={TADAZZ_PRODUCT_LOGO_URL} alt="TADAZZ!" />
       <span dir="auto">
         {title && title !== demoTitle ? title : "Family Mix-Up!"}
       </span>
@@ -118,7 +119,7 @@ export function FamilyFrame({
       data-original-layout="family-studio"
       data-family-inheritance={visual?.inheritance ?? "inherited"}
     >
-      {!independent && <FamilyBrand cover={cover} />}
+      {cover && !independent && <FamilyBrand />}
       {children}
     </div>
   )
@@ -774,7 +775,11 @@ export function FamilyMixupScene({
         slot={themeSlotForStageScene(scene)}
         className="fm-native-event"
       >
-        <FullShowSceneView scene={scene} data={data} />
+        {/* The shared scene styles apply only inside this root; without it the
+            instructions and story progress are unstyled text. */}
+        <div className="full-show-root" data-full-show-scene={scene}>
+          <FullShowSceneView scene={scene} data={data} />
+        </div>
       </FamilyFrame>
     )
   }

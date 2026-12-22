@@ -784,12 +784,6 @@
 }
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world.fm-dark
-  .fm-brand
-  span {
-  color: #fff1d2;
-}
-.tzv4-stage[data-original-family="family-mixup"]
-  .fm-world.fm-dark
   .fm-event-title {
   color: #ffdb81;
 }
@@ -2105,6 +2099,22 @@
 
 /* Product finale: the same background and curtains as Creating Worlds. */
 .tzv4-stage .fm-branded-finale {
+  background: #140430 url("/tadazz-show/v4/show-stage.webp") center / cover
+    no-repeat;
+}
+/* The shared full-show scenes use light text drawn for this dark stage. The
+   Family palette turns those colours navy, so the original ones come back. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-native-event
+  > .full-show-root {
+  --cream: #fff5db;
+  --ink: #130423;
+  --lime: #e5ff37;
+  --gold: #ffbe53;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-native-event:not([data-family-inheritance="independent"])
+  > .full-show-root {
   background: #140430 url("/tadazz-show/v4/show-stage.webp") center / cover
     no-repeat;
 }

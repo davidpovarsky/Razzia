@@ -105,7 +105,7 @@ const manifest = packageManifestSchema.parse({
       id: "staff-party",
       path: "games/staff-party.tada.json",
       posterPath: "shared/art/poster.webp",
-      themeRef: "staff-party-original@1.2.0",
+      themeRef: "staff-party-original@1.2.1",
       demo: false,
     },
     ...themeManifest.contents,
@@ -136,11 +136,11 @@ assert.equal(inspected.report.manifest.id, manifest.id)
 assert.equal(
   inspected.report.manifest.contents.find((item) => item.kind === "game")
     ?.themeRef,
-  "staff-party-original@1.2.0",
+  "staff-party-original@1.2.1",
 )
 const output = path.join(
   root,
-  "packages/web/public/tadazz-show/templates/staff-party/1.2.0/staff-party-template.tadazz",
+  "packages/web/public/tadazz-show/templates/staff-party/1.2.1/staff-party-template.tadazz",
 )
 const coverPath = path.join(
   path.dirname(output),

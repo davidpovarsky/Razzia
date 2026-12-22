@@ -1,4 +1,5 @@
 // JSX geometry ported from the supplied HTML. Live cards and copy are React props.
+import { STORY_ASSETS } from "./assets"
 import type { ReactNode } from "react"
 import type { StoryLabels } from "./story-labels"
 
@@ -15,7 +16,8 @@ export function MixerMarkup({
     <section className="theater" id="theater" aria-label={labels.begin}>
       <img
         className="stage-art"
-        src="/tadazz-show/story/fef87578b7d57eae.webp"
+        // The clean stage: the earlier picture had a logo and a photo painted in.
+        src={STORY_ASSETS.background}
         alt=""
         draggable={false}
       />
