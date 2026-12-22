@@ -755,7 +755,8 @@
       "cardNameLabel": "Nombre de la tarjeta",
       "cardNameHint": "Se usa en la línea de tiempo. La plantilla de este tema define el título del escenario.",
       "lottieInvalidFile": "Selecciona un archivo JSON de Lottie válido.",
-      "lottieUploaded": "Animación subida."
+      "lottieUploaded": "Animación subida.",
+      "birthdaySpotlight": "Bajo los focos"
     },
     "accessibility": {
       "dragInstructions": "Pulsa Espacio para tomar una tarjeta, las flechas para moverla, Espacio o Intro para soltarla y Escape para cancelar.",

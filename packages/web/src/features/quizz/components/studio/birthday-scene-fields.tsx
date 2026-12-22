@@ -160,6 +160,12 @@ export function BirthdaySceneFields({ scene }: { scene: SceneConfig }) {
                 "Personal Memories",
               )}
             </option>
+            <option value="spotlight">
+              {t(
+                "extensions:studio.scene.birthdaySpotlight",
+                "In the Spotlight",
+              )}
+            </option>
           </select>
         </label>
       )}

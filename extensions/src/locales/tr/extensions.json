@@ -755,7 +755,8 @@
       "cardNameLabel": "Kart adı",
       "cardNameHint": "Zaman çizelgesinde kullanılır. Bu temanın hazır ayarı sahnedeki başlığı belirler.",
       "lottieInvalidFile": "Geçerli bir Lottie JSON dosyası seçin.",
-      "lottieUploaded": "Animasyon yüklendi."
+      "lottieUploaded": "Animasyon yüklendi.",
+      "birthdaySpotlight": "Spot Işığında"
     },
     "accessibility": {
       "dragInstructions": "Kartı almak için Boşluk, taşımak için ok tuşları, bırakmak için Boşluk veya Enter, iptal etmek için Escape tuşuna basın.",

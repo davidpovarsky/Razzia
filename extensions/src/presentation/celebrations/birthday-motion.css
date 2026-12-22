@@ -26,6 +26,12 @@
   --birthday-copy-left: 44%;
   --birthday-copy-width: 61%;
 }
+/* This stage keeps its star on the right and its clear wall on the left. */
+.tdz-birthday-scene[data-birthday-scene="spotlight"] {
+  --birthday-copy-top: 43%;
+  --birthday-copy-left: 35%;
+  --birthday-copy-width: 50%;
+}
 .tdz-birthday-scene[data-birthday-scene="tribute"] {
   --birthday-copy-top: 48%;
   --birthday-copy-width: 52%;
@@ -53,6 +59,10 @@
   overflow-wrap: anywhere;
   animation: tdz-birthday-copy-reveal 720ms cubic-bezier(0.22, 0.7, 0.24, 1)
     760ms backwards;
+}
+/* The wall is clear from top to floor: a long title must not hide its subtitle. */
+.tdz-birthday-scene[data-birthday-scene="spotlight"] .tdz-birthday-copy {
+  max-height: 80%;
 }
 .tdz-birthday-copy :is(h1, h2, p) {
   margin: 0.12em 0;
@@ -106,7 +116,11 @@
 .tdz-birthday-scene[data-birthday-reduced="true"] .tdz-birthday-copy {
   animation: none;
 }
+/* A scene can open already paused (a chapter chosen in the preview). Pausing
+   alone holds the first, invisible step, so the title and subtitle would be
+   missing: hold the finished step instead (760ms delay + 720ms reveal). */
 .tdz-birthday-scene[data-birthday-paused="true"] .tdz-birthday-copy {
+  animation-delay: -1480ms;
   animation-play-state: paused;
 }
 @keyframes tdz-birthday-copy-reveal {
@@ -596,4 +610,11 @@
 .tdz-birthday-scene,
 .tzv4-stage[data-theme-palette="birthday-spotlight"] {
   font-family: var(--show-theme-font, "Rubik Variable", Rubik, sans-serif);
+}
+@container (max-aspect-ratio: 1/1) {
+  .tdz-birthday-scene[data-birthday-scene="spotlight"]
+    .tdz-birthday-motion
+    :is(img, video) {
+    object-position: 88% 50%;
+  }
 }
