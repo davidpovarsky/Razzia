@@ -75,8 +75,8 @@
     {
       "path": "theme/src/entry.tsx",
       "kind": "source",
-      "bytes": 27117,
-      "sha256": "0f5fdfd43878a99870012f1630ae418e111889b6bee49e828885a25471c2b606",
+      "bytes": 27534,
+      "sha256": "deef0dbc19ea2c0e6787b3fe87db0a956fbe62a78ec89d6ebfee858af8b54366",
       "rights": "owner-authorized",
       "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
       "exportable": true
@@ -120,8 +120,8 @@
     {
       "path": "theme/src/style.css",
       "kind": "style",
-      "bytes": 31678,
-      "sha256": "03d4e6b265a089214bdd817b43cabbfd324d685b3bcd7172959f4eb92c64806e",
+      "bytes": 32394,
+      "sha256": "f6756d7d50a04cb52aeedded44d49cdb97de38794d3a65657478b063a885d7f8",
       "rights": "owner-authorized",
       "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
       "exportable": true

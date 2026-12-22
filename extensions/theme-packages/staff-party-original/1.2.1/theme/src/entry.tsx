@@ -49,11 +49,20 @@ function staffMotion(snapshot: Snapshot) {
     ?.key.slice("staff-motion:".length)
 }
 
+/** Long titles use smaller type, so that all of the title stays on the screen. */
+function titleFit(title: string): CSSProperties {
+  const fit = Math.max(0.42, Math.min(1, Math.sqrt(36 / Math.max(1, title.length))))
+
+  return { "--sp-title-fit": fit.toFixed(3) } as CSSProperties
+}
+
 function MotionTitle({
+  title,
   snapshot,
   delayMs,
   children,
 }: {
+  title: string
   snapshot: Snapshot
   delayMs: number
   children: ReactNode
@@ -63,7 +72,10 @@ function MotionTitle({
   return (
     <div
       className="sp-motion-title"
-      style={{ "--sp-motion-delay": `${Math.max(0, delayMs - initialElapsedMs)}ms` } as CSSProperties}
+      style={{
+        ...titleFit(title),
+        "--sp-motion-delay": `${Math.max(0, delayMs - initialElapsedMs)}ms`,
+      } as CSSProperties}
     >
       {children}
     </div>
@@ -142,7 +154,7 @@ function Opening({ sdk }: SceneProps) {
   if (staffMotion(s) === "opening") {
     return (
       <section className="sp-scene sp-motion-scene" data-staff-party-scene="opening">
-        <MotionTitle snapshot={s} delayMs={2100}>
+        <MotionTitle title={title} snapshot={s} delayMs={2100}>
           <QuestionTitle className="sp-opening-motion-title">{title}</QuestionTitle>
           <SceneSubtitle snapshot={s} />
         </MotionTitle>
@@ -172,7 +184,7 @@ function Opening({ sdk }: SceneProps) {
             alt={copy.themeName}
           />
         </ThemeElement>
-        <div className="sp-cover-copy">
+        <div className="sp-cover-copy" style={titleFit(title)}>
           <QuestionTitle
             className={brandedTitle ? "sp-sr-only" : "sp-cover-title"}
           >
@@ -278,7 +290,7 @@ function Round({ sdk }: SceneProps) {
   if (staffMotion(s) === "round") {
     return (
       <section className="sp-scene sp-motion-scene" data-staff-party-scene="round">
-        <MotionTitle snapshot={s} delayMs={2400}>
+        <MotionTitle title={s.cardTitle ?? ""} snapshot={s} delayMs={2400}>
           {round === undefined ? null : (
             <span className="sp-motion-round-tag">{copy.round} {formatNumber(s.locale, round)}</span>
           )}

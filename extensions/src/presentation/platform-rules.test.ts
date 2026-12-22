@@ -361,6 +361,34 @@ describe("Tadazz logo ownership", () => {
       "staff-party-original/1.2.1/theme/src/entry.tsx#Opening",
     ])
   })
+
+  // The opening picture once pushed the title below the bottom edge of a 16:9
+  // screen, and long titles were cut. The browser check that measures this is
+  // qa/theme-package-fit/browser-check.mjs.
+  it("keeps the Staff Party title and the Office music credit inside the screen", () => {
+    const read = (file: string) =>
+      readFileSync(new URL(`../../theme-packages/${file}`, import.meta.url), "utf8")
+    const staff = read("staff-party-original/1.2.1/theme/src/style.css")
+    const entry = read("staff-party-original/1.2.1/theme/src/entry.tsx")
+    const picture = /\.sp-cover-artwork \{[^}]*\}/u.exec(staff)?.[0]
+    expect(picture).toContain("flex: 1 1 0;")
+    expect(staff).not.toMatch(/\.sp-cover-artwork img \{[^}]*max-height/u)
+    const sizes = [
+      ...staff.matchAll(
+        /\.(?:sp-cover-title|sp-round-motion-title\)) \{[^}]*?font-size: ([^;]+);/gu,
+      ),
+    ].map(([, size]) => size)
+    expect(sizes).toHaveLength(3)
+    for (const size of sizes) {
+      expect(size).toContain("var(--sp-title-fit, 1)")
+    }
+    expect(entry.match(/<MotionTitle title=/gu)).toHaveLength(2)
+    expect(entry).toContain('className="sp-cover-copy" style={titleFit(title)}')
+
+    const office = read("office-plot-twist-original/1.0.2/theme/src/style.css")
+    const credit = /\.atelier-music-credit\{[^}]*?bottom:([\d.]+)cqw/u.exec(office)
+    expect(Number(credit?.[1])).toBeGreaterThanOrEqual(3)
+  })
 })
 
 describe.each(games)("authored scenes of %s", (_, show) => {

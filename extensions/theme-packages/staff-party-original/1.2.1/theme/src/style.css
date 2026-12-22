@@ -128,27 +128,49 @@ input {
   justify-content: center;
   padding: 90px var(--sp-inset) 32px;
 }
+/* The picture takes only the height that the title leaves free. With a height of
+   its own it pushed the title below the bottom edge of a 16:9 screen. */
 .sp-cover {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   width: min(100%, 1440px);
   margin-inline: auto;
 }
 .sp-cover-artwork {
+  position: relative;
+  flex: 1 1 0;
   width: 100%;
+  min-height: 72px;
+  max-height: calc(min(100cqw - 2 * var(--sp-inset), 1440px) * 941 / 1672);
 }
 .sp-cover-artwork img {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-height: calc(100dvh - 160px);
+  height: 100%;
   object-fit: contain;
 }
 .sp-cover-copy {
   margin-top: 18px;
   text-align: center;
 }
+/* Paper behind the words: on a wide screen they cross the red stamp of the room picture. */
+.sp-cover-copy:has(> :not(.sp-sr-only)) {
+  align-self: center;
+  max-width: 100%;
+  padding: 6px clamp(12px, 1.6vw, 24px);
+  border-radius: 10px;
+  background: #fff5e3e8;
+}
+.sp-cover-copy > p {
+  margin-block: 0.3em;
+}
 .sp-cover-title {
   color: var(--sp-ink);
   margin: 0 0 0.25em;
-  font-size: clamp(28px, 4.6vw, 64px);
+  font-size: calc(clamp(28px, 4.6vw, 64px) * var(--sp-title-fit, 1));
   line-height: 1.1;
   font-weight: 900;
   overflow-wrap: anywhere;
@@ -1079,14 +1101,11 @@ button.sp-answer:disabled {
   .sp-opening {
     padding-inline: 12px;
   }
-  .sp-cover-artwork img {
-    max-height: none;
-  }
   .sp-cover-copy {
     margin: 24px 12px 0;
   }
   .sp-cover-title {
-    font-size: clamp(29px, 8vw, 52px);
+    font-size: calc(clamp(29px, min(8vw, 12dvh), 52px) * var(--sp-title-fit, 1));
   }
   .sp-lobby-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1198,8 +1217,8 @@ button.sp-answer:disabled {
   .sp-opening {
     padding-top: 72px;
   }
-  .sp-cover-artwork img {
-    max-height: calc(100dvh - 142px);
+  .sp-cover-copy {
+    margin-top: 10px;
   }
   .sp-question-body {
     padding-top: 12px;
@@ -1262,7 +1281,7 @@ body:has(.sp-stage[data-sp-motion]),
 }
 .sp-motion-title :is(.sp-opening-motion-title, .sp-round-motion-title) {
   color: var(--sp-ink);
-  font-size: clamp(30px, min(5.7cqw, 12dvh), 109px);
+  font-size: calc(clamp(30px, min(5.7cqw, 12dvh), 109px) * var(--sp-title-fit, 1));
   font-weight: 900;
   line-height: 1.04;
 }
