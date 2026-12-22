@@ -19,9 +19,11 @@ const ids = [
   "through-the-years",
   "the-big-12",
 ]
-const mail = process.env.TQL_COVER_MAIL ?? fileURLToPath(
-  new URL("../../../../.site-test-config/test-mail.json", import.meta.url),
-)
+const mail =
+  process.env.TQL_COVER_MAIL ??
+  fileURLToPath(
+    new URL("../../../../.site-test-config/test-mail.json", import.meta.url),
+  )
 const measures: unknown[] = []
 const publicPreviewSchema = z.object({ show: tadaShowV1Schema })
 const testMailSchema = z.record(z.string(), z.object({ code: z.string() }))
@@ -122,7 +124,10 @@ async function verifyOpeningArtwork(surface: Locator, id: string) {
     await expect
       .poll(() =>
         poster.evaluate(
-          (image) => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0,
+          (image) =>
+            image instanceof HTMLImageElement &&
+            image.complete &&
+            image.naturalWidth > 0,
         ),
       )
       .toBe(true)
@@ -135,9 +140,9 @@ async function opening(page: Page, id: string) {
   const preview = page.getByRole("dialog").filter({
     has: page.getByTestId("game-preview-slide-picker"),
   })
-  const stage = preview.locator(
-    '[data-native-application-preview][data-preview-ready="true"]',
-  ).first()
+  const stage = preview
+    .locator('[data-native-application-preview][data-preview-ready="true"]')
+    .first()
   await expect(stage).toBeVisible({ timeout: 30000 })
   const playback = preview.getByTestId("game-preview-play-pause")
   const pauseLabel = /^(?:Pause|השהיה)$/u
@@ -391,4 +396,38 @@ test("real editor preserves authored background on imported opening", async ({
   await expect(viewport).toContainText("Authored background stays")
   await expect(viewport.getByTestId("theme-opening-cover")).toHaveCount(0)
   await captureAuthoredFill(page, "editor-authored-background-reopened")
+})
+
+test("measurement notice waits until a game preview closes", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.route("**/api/activity/collect", (route) =>
+    route.fulfill({
+      status: 200,
+      json: { enabled: true, consentRequired: true, allowedCampaigns: [] },
+    }),
+  )
+  await page.goto("/?view=store&lng=en")
+  const card = page.locator(".activity-privacy-card")
+  await expect(card).toBeVisible()
+  await page
+    .locator('[data-catalogue-card="great-guessoff"]')
+    .getByRole("button", { name: "Preview" })
+    .click()
+
+  const picker = page.getByTestId("game-preview-slide-picker")
+  await expect(picker).toBeEnabled({ timeout: 60_000 })
+  await expect(card).toHaveCount(0)
+  await picker.selectOption({ index: 3 })
+  await expect(picker).toBeEnabled()
+  const chosen = Number(await picker.inputValue())
+  // A real pointer click: anything covering the control makes this fail.
+  await page.getByTestId("game-preview-next").click()
+  await expect
+    .poll(async () => Number(await picker.inputValue()))
+    .toBeGreaterThan(chosen)
+
+  await page.keyboard.press("Escape")
+  await expect(card).toBeVisible()
 })

@@ -111,37 +111,3 @@ for (const language of ["he", "en"]) {
     })
   }
 }
-
-test("measurement notice waits until a game preview closes", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.route("**/api/activity/collect", (route) =>
-    route.fulfill({
-      status: 200,
-      json: { enabled: true, consentRequired: true, allowedCampaigns: [] },
-    }),
-  )
-  await page.goto("/?view=store&lng=en")
-  const card = page.locator(".activity-privacy-card")
-  await expect(card).toBeVisible()
-  await page
-    .locator('[data-catalogue-card="great-guessoff"]')
-    .getByRole("button", { name: "Preview" })
-    .click()
-
-  const picker = page.getByTestId("game-preview-slide-picker")
-  await expect(picker).toBeEnabled({ timeout: 60_000 })
-  await expect(card).toHaveCount(0)
-  await picker.selectOption({ index: 3 })
-  await expect(picker).toBeEnabled()
-  const chosen = Number(await picker.inputValue())
-  // A real pointer click: anything covering the control makes this fail.
-  await page.getByTestId("game-preview-next").click()
-  await expect
-    .poll(async () => Number(await picker.inputValue()))
-    .toBeGreaterThan(chosen)
-
-  await page.keyboard.press("Escape")
-  await expect(card).toBeVisible()
-})
