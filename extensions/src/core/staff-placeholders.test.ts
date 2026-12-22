@@ -9,6 +9,7 @@ import {
   staffAudienceScene,
   staffAudienceSnapshot,
   staffAudienceText,
+  staffStageSnapshot,
 } from "./staff-placeholders"
 
 const questions = (show: ReturnType<typeof staffEditableShow>) =>
@@ -74,6 +75,29 @@ describe("Staff Party placeholders", () => {
       answers: ["Location 1"],
     })
     expect(staffAudienceScene(scene, "number-quest")).toBe(scene)
+  })
+
+  it("does not offer the theme its own artwork as question media", () => {
+    const own = ["poster", "brand", "backdrop", "folder-red", "desk-timer"]
+    const authored = { key: "staff-q01:question-decoration", type: "lottie" }
+    const snapshot = {
+      question: "Q",
+      answers: [],
+      media: { key: "staff-q17:media", type: "video" },
+      mediaSlots: [
+        authored,
+        ...own.map((id) => ({
+          key: `theme-media:staff-party-original.${id}`,
+          type: "image",
+        })),
+      ],
+    } as unknown as RuntimeSnapshot
+    const editing = { ...snapshot, presentation: { editing: true } }
+
+    for (const value of [snapshot, editing as RuntimeSnapshot]) {
+      expect(staffStageSnapshot(value).mediaSlots).toEqual([authored])
+      expect(staffStageSnapshot(value).media).toEqual(snapshot.media)
+    }
   })
 
   it("cleans hosted text without touching votes, and never while editing", () => {

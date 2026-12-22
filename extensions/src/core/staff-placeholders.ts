@@ -62,6 +62,24 @@ export function staffAudienceSnapshot(
   }
 }
 
+/**
+ * The Staff theme draws its own folders, clock and room from embedded files.
+ * It also paints every slot it is offered, so the platform's inventory of that
+ * same artwork must not reach it as if it were media on the question.
+ */
+export function staffStageSnapshot(snapshot: RuntimeSnapshot): RuntimeSnapshot {
+  return staffAudienceSnapshot({
+    ...snapshot,
+    ...(snapshot.mediaSlots
+      ? {
+          mediaSlots: snapshot.mediaSlots.filter(
+            (slot) => !slot.key.startsWith("theme-media:"),
+          ),
+        }
+      : {}),
+  })
+}
+
 interface AudienceScene {
   kind: string
   question?: { question: string; options: Array<{ label: string }> }

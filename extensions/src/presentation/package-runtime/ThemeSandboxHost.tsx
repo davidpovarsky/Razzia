@@ -32,7 +32,7 @@ import { ScoredWinnerStage } from "../tadazz-show/WinnerCelebration"
 import { scoredWinnerFromSnapshot } from "../tadazz-show/scored-winner"
 import { StaffPartyMotionLayer, staffMotionFor } from "./staff-party-motion"
 import { usesStaffPartyMotion } from "../../core/staff-scene-motion"
-import { staffAudienceSnapshot } from "../../core/staff-placeholders"
+import { staffStageSnapshot } from "../../core/staff-placeholders"
 
 type ThemeSandboxHostProps = Omit<
   Parameters<typeof ThemeSandboxFrame>[0],
@@ -104,7 +104,7 @@ export function ThemeSandboxHost(input: ThemeSandboxHostProps) {
   const definition = useOptionalShowTheme()?.definition
   const staffParty = definition?.id === "staff-party-original"
   const snapshot = useMemo(
-    () => (staffParty ? staffAudienceSnapshot(input.snapshot) : input.snapshot),
+    () => (staffParty ? staffStageSnapshot(input.snapshot) : input.snapshot),
     [staffParty, input.snapshot],
   )
   const props = { ...input, snapshot }
