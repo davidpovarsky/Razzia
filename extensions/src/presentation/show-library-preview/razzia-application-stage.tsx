@@ -492,6 +492,7 @@ export function RazziaApplicationStage({
           >
             <NativeGameSurface
               theme={theme}
+              beforeGame={frame.stagePhase === "lobby"}
               answerEntrancePlayback={
                 isQuizOrSurveyCard(card) &&
                 ["answers", "voting"].includes(chapter.phase)

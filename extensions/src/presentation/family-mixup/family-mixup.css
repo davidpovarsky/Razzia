@@ -46,14 +46,7 @@
   height: 78px;
   z-index: 4;
 }
-.tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-brand img {
-  width: 147px;
-  height: 74px;
-  object-fit: contain;
-}
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-brand span {
-  border-left: 2px solid #d9ccb9;
-  padding-left: 22px;
   font-size: 27px;
   font-weight: 650;
   letter-spacing: -1px;
@@ -784,7 +777,6 @@
   .fm-world.fm-dark
   .fm-brand
   span {
-  border-color: #eee1bf50;
   color: #fff1d2;
 }
 .tzv4-stage[data-original-family="family-mixup"]
@@ -2102,7 +2094,7 @@
     0 14px 28px #25194633;
 }
 
-/* Product finale: the same background, logo and curtains as Creating Worlds. */
+/* Product finale: the same background and curtains as Creating Worlds. */
 .tzv4-stage .fm-branded-finale {
   background: #140430 url("/tadazz-show/v4/show-stage.webp") center / cover
     no-repeat;

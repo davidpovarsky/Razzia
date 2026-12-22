@@ -234,7 +234,8 @@ describe("FullShowScenes: React Component Rendering & Visual Parity", () => {
     expect(finaleHtml).toContain("full-grand-finale")
     expect(finaleHtml).toContain("full-curtain left")
     expect(finaleHtml).toContain("full-curtain right")
-    expect(finaleHtml).toContain("full-finale-logo")
+    expect(finaleHtml).toContain("full-final-center")
+    expect(finaleHtml).not.toContain("tadazz-brand-logo")
   })
   it("FullShowSceneView dispatches correctly to all 12 scenes", () => {
     const scenes: Array<Parameters<typeof FullShowSceneView>[0]["scene"]> = [

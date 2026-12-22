@@ -28,6 +28,7 @@ import {
   readPlatformOpening,
   usesAtelierLaunch,
   isOriginalThemeId,
+  showsJoinScreenLogo,
 } from "@razzia/extensions/core"
 import { PlatformGameOpening } from "./PlatformGameOpening"
 import { PlatformGameClosing } from "./PlatformGameClosing"
@@ -580,6 +581,10 @@ const GameWrapperView = ({
               >
                 <NativeGameSurface
                   theme={theme}
+                  beforeGame={showsJoinScreenLogo(
+                    statusName,
+                    extensionState?.phase,
+                  )}
                   answerEntrancePlayback={
                     effectiveRole !== "player" &&
                     statusName === STATUS.SELECT_ANSWER

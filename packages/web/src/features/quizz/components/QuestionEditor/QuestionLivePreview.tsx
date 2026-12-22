@@ -460,6 +460,7 @@ export function QuestionLivePreview({
               >
                 <NativeGameSurface
                   theme={theme}
+                  beforeGame={false}
                   answerEntrancePlayback={
                     phase === "answers"
                       ? {

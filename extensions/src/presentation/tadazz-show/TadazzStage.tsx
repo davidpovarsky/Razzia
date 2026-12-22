@@ -351,7 +351,6 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
     const scoreRefs = useRef(new Map<string, HTMLDivElement>())
     const introLogoRef = useRef<HTMLImageElement>(null)
     const shockRef = useRef<HTMLDivElement>(null)
-    const winLogoRef = useRef<HTMLImageElement>(null)
     const winHeadlineRef = useRef<HTMLDivElement>(null)
     const winNameRef = useRef<HTMLDivElement>(null)
     const winScoreRef = useRef<HTMLDivElement>(null)
@@ -1108,10 +1107,6 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
             confettiKey: m.confettiKey + 1,
           }))
           const tasks: Array<Promise<void>> = [
-            engine.animate(winLogoRef.current, FINALE.logo, {
-              duration: FINALE.logoDuration,
-              easing: "cubic-bezier(.17,1.13,.3,1)",
-            }),
             engine.animate(winHeadlineRef.current, FINALE.headline, {
               duration: FINALE.headlineDuration,
               delay: FINALE.headlineDelay,
@@ -1259,9 +1254,6 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
             <div className="floorline" />
           </div>
           <div className="tz-topline">
-            <div className="tz-micro-brand">
-              TADA<span>ZZ!</span>
-            </div>
             {q && <div className="tz-round">{labels.roundLabel(q)}</div>}
           </div>
           {q && (
@@ -1515,12 +1507,6 @@ export const TadazzStage = forwardRef<TadazzStageHandle, TadazzStageProps>(
                     },
                   )}
               </div>
-              <img
-                ref={winLogoRef}
-                className="tz-win-logo"
-                src={TADAZZ_LOGO_URL}
-                alt="TADAZZ!"
-              />
               <StageSceneCaption
                 text={model.screenText}
                 variant="finale"

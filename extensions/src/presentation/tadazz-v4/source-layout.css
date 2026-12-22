@@ -18,20 +18,14 @@
   animation: full-join-pulse 790ms ease-out;
 }
 /* TADAZZ! full-show extensions — 1920 x 1080 exact projector coordinates */
-.tzv4-stage .full-show-root .full-corner-logo {
-  position: absolute;
-  z-index: 12;
-  left: 110px;
-  top: 43px;
-  width: 210px;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 14px #130225aa);
-}
 .tzv4-stage .full-show-root .full-status-pill {
   position: absolute;
   z-index: 13;
-  right: 94px;
+  left: 0;
+  right: 0;
+  width: max-content;
+  max-width: 1400px;
+  margin-inline: auto;
   top: 61px;
   padding: 14px 25px;
   font-size: 21px;

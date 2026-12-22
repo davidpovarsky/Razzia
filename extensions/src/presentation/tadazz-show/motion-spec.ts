@@ -224,12 +224,6 @@ export const INTRO = {
 
 export const FINALE = {
   // ShowFinale()
-  logo: [
-    { opacity: 0, transform: "translateX(-50%) scale(.73) rotate(-3deg)" },
-    { opacity: 1, transform: "translateX(-50%) scale(1.07) rotate(1deg)" },
-    { opacity: 1, transform: "translateX(-50%) scale(1) rotate(0deg)" },
-  ] as Keyframes,
-  logoDuration: 1090,
   headline: [
     { opacity: 0, transform: "translateY(30px)" },
     { opacity: 1, transform: "translateY(0)" },

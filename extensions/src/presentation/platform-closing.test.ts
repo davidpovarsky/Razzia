@@ -27,7 +27,7 @@ describe("shared product curtain ownership", () => {
     expect(html).toContain('data-closing-stage="closed"')
     expect(html).not.toContain("full-curtain left")
     expect(html).not.toContain("full-curtain right")
-    expect(html).toContain("full-finale-logo")
+    expect(html).toContain("full-final-center")
   })
 
   it("also closes a plain native game and leaves ordinary scenes untouched", () => {

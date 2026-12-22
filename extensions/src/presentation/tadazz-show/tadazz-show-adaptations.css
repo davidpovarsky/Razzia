@@ -12,6 +12,11 @@
   text-shadow: none;
 }
 
+/* The round label stands alone; the logo belongs to the opening. */
+.tz-topline {
+  justify-content: center;
+}
+
 /* Host container: plays the role of the reference #viewport. */
 .tz-viewport {
   position: absolute;

@@ -13,12 +13,17 @@ import { compileFullShowPreviewTimeline } from "../core/show-library/full-show-p
 import { showThemeRegistry } from "../core/show-themes/registry"
 import { resolveShowTheme } from "../core/show-themes/resolve"
 import { PlatformClosingBoundary } from "./platform-closing"
+import { PlatformOpeningIdent } from "./platform-opening-ident"
 import { PLATFORM_CLOSING_DURATION_MS } from "../core/platform-opening"
 import { shouldLoopSceneVideo } from "./scene-video-playback"
 import { ShowThemeScope } from "./show-themes/context"
 import { ScoredWinnerStage } from "./tadazz-show/WinnerCelebration"
+import { TadazzV4StageAdapter } from "./tadazz-show/TadazzV4StageAdapter"
+import { FULL_SHOW_SCENES } from "./tadazz-v4/FullShowScenes"
 import { TadazzV4Stage } from "./tadazz-v4/TadazzV4Stage"
 import type { TadazzV4Data, TadazzV4Scene } from "./tadazz-v4/types"
+import { showsJoinScreenLogo } from "../core/product-branding"
+import { NativeGameSurface } from "../../../packages/web/src/features/game/components/tadazz-show/NativeGameLayout"
 
 // Every registered design and public game is listed from its registry, so a new
 // one is held to these rules without being named here.
@@ -130,6 +135,150 @@ describe.each(allThemes)("winner and closing in %s", (_, theme) => {
     expect(count(html, /data-testid="platform-game-closing"/gu)).toBe(1)
     expect(count(html, /data-testid="platform-closing-contact"/gu)).toBe(1)
     expect(html).toContain("Email us for your next gameshow: hello@tadazz.com")
+  })
+})
+
+// The Tadazz logo opens a game and signs its closing curtain, nothing else.
+const tadazzLogo =
+  /tadazz-brand-logo|b789ffb48c74e55d|7ff12046cb1aac7b|alt="TADAZZ!?"|>TADA(?:ZZ!?)?</iu
+const coverScenes: TadazzV4Scene[] = ["company-opening", "grand-opening"]
+const gameScenes: TadazzV4Scene[] = [
+  "question",
+  "question-image",
+  "picture-answers",
+  "voting-open",
+  "countdown",
+  "vote-locked",
+  "chosen",
+  "survey-results",
+  "top-pick",
+  "leaderboard",
+  "round-recap",
+  "interlude",
+  "z-wipe",
+  ...FULL_SHOW_SCENES.filter((scene) => !coverScenes.includes(scene)),
+]
+
+describe.each(allThemes)("Tadazz logo in %s", (_, theme) => {
+  const paint = (scene: TadazzV4Scene) =>
+    inTheme(
+      theme,
+      createElement(TadazzV4Stage, {
+        initialScene: scene,
+        reducedMotion: true,
+        initialData: {
+          title: "Friday show",
+          question: "Which answer?",
+          questionKey: "logo",
+          number: 1,
+          round: 1,
+          answers: ["Yes", "No"].map((title) => ({ title })),
+          teams: [{ name: "Nava", score: 430 }],
+        },
+      }),
+    )
+
+  it.each(gameScenes)("is not on the %s screen", (scene) => {
+    expect(paint(scene)).not.toMatch(tadazzLogo)
+  })
+
+  it("is not on the winner screen, only on the closing curtain", () => {
+    const stage = inTheme(
+      theme,
+      createElement(TadazzV4StageAdapter, { reducedMotion: true }),
+    )
+    // The stage keeps its intro and finale mounted; only the intro has the logo.
+    expect(stage).toContain('data-testid="tadazz-finale-screen"')
+    expect(
+      stage.replace(
+        /<link rel="preload"[^>]*>|<img[^>]*class="tz-intro-logo"[^>]*>/gu,
+        "",
+      ),
+    ).not.toMatch(tadazzLogo)
+    const winner = createElement(ScoredWinnerStage, {
+      names: ["Nava"],
+      score: "430 points",
+      themeId: theme.id,
+    })
+    expect(inTheme(theme, winner)).not.toMatch(tadazzLogo)
+    expect(
+      inTheme(
+        theme,
+        createElement(
+          PlatformClosingBoundary,
+          { elapsedMs: PLATFORM_CLOSING_DURATION_MS },
+          winner,
+        ),
+      ),
+    ).toMatch(tadazzLogo)
+  })
+
+  it("leaves the native game surface when the game starts", () => {
+    const surface = (beforeGame: boolean) =>
+      inTheme(
+        theme,
+        createElement(NativeGameSurface, {
+          beforeGame,
+          theme: resolveShowTheme({
+            selection: { id: theme.id, version: theme.version, overrides: {} },
+            role: "spectator",
+          }),
+        }),
+      )
+    expect(surface(true)).toMatch(tadazzLogo)
+    expect(surface(false)).not.toMatch(tadazzLogo)
+  })
+})
+
+describe("Tadazz logo ownership", () => {
+  it.each([true, false])("opens every game (reduced motion %s)", (reducedMotion) => {
+    const ident = createElement(PlatformOpeningIdent, {
+      elapsedMs: 1000,
+      paused: true,
+      reducedMotion,
+    })
+    expect(renderToStaticMarkup(ident)).toMatch(tadazzLogo)
+  })
+
+  it.each<[string | undefined, string | undefined, boolean]>([
+    [undefined, undefined, true],
+    ["SHOW_ROOM", undefined, true],
+    ["SHOW_ROOM", "lobby", true],
+    ["WAIT", "lobby", true],
+    ["WAIT", undefined, false],
+    ["WAIT", "answers", false],
+    [undefined, "question", false],
+    ["SHOW_START", "prepared", false],
+    ["SELECT_ANSWER", "answers", false],
+    ["SHOW_LEADERBOARD", "leaderboard", false],
+    ["FINISHED", "finished", false],
+  ])("status %s in phase %s: %s", (status, phase, shown) => {
+    expect(showsJoinScreenLogo(status, phase)).toBe(shown)
+  })
+
+  // Published packages cannot change. A new package version leaves the logo to
+  // the platform's opening ident and closing curtain.
+  it("is not drawn by any new theme package version", () => {
+    const published = new Set([
+      "number-quest-original/1.2.0",
+      "office-plot-twist-original/1.0.0",
+      "office-plot-twist-original/1.0.1",
+      "staff-party-original/1.0.0",
+      "staff-party-original/1.1.0",
+      "staff-party-original/1.2.0",
+      "time-travellers-original/1.0.0",
+    ])
+    const packages = new URL("../../theme-packages/", import.meta.url)
+    const drawing = readdirSync(packages, { recursive: true, encoding: "utf8" })
+      .map((file) => file.replaceAll("\\", "/"))
+      .filter((file) => /\/src\/.*\.tsx?$/u.test(file) && !file.includes("node_modules"))
+      .filter((file) =>
+        /tadazz-(?:brand|logo)|7ff12046cb1aac7b/iu.test(
+          readFileSync(new URL(file, packages), "utf8"),
+        ),
+      )
+      .map((file) => file.split("/").slice(0, 2).join("/"))
+    expect(new Set(drawing).difference(published)).toEqual(new Set())
   })
 })
 

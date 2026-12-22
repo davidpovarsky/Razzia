@@ -437,15 +437,6 @@
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
   ):has(.q-frame)
-  .stage-identity {
-  display: none;
-}
-
-.tzv4-stage[data-theme-palette]:is(
-    [data-theme-palette="perfect-pair"],
-    [data-theme-palette="birthday-spotlight"],
-    [data-theme-palette="through-the-years"]
-  ):has(.q-frame)
   .stage-round-pill {
   top: 75px;
   left: 50%;
@@ -782,11 +773,6 @@
     0 13px #a96547,
     0 24px 44px #482a5455;
   font-size: 145px;
-}
-
-.tzv4-stage [data-big12-winner] .tz-win-logo {
-  top: 84px;
-  width: 250px;
 }
 
 .tzv4-stage [data-big12-winner] :is(.tz-win-headline, .tz-win-score) {

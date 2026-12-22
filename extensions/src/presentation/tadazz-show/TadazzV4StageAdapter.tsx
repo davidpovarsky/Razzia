@@ -215,7 +215,6 @@ export const TadazzV4StageAdapter = forwardRef<
   const staticFinale = reducedMotion || winnerSkipped
   const introLogoRef = useRef<HTMLImageElement>(null)
   const shockRef = useRef<HTMLDivElement>(null)
-  const winLogoRef = useRef<HTMLImageElement>(null)
   const winHeadlineRef = useRef<HTMLDivElement>(null)
   const winNameRef = useRef<HTMLDivElement>(null)
   const winScoreRef = useRef<HTMLDivElement>(null)
@@ -740,10 +739,6 @@ export const TadazzV4StageAdapter = forwardRef<
           requestAnimationFrame(() => r())
         })
         const tasks: Array<Promise<void>> = [
-          auxEngine.animate(winLogoRef.current, FINALE.logo, {
-            duration: FINALE.logoDuration,
-            easing: "cubic-bezier(.17,1.13,.3,1)",
-          }),
           auxEngine.animate(winHeadlineRef.current, FINALE.headline, {
             duration: FINALE.headlineDuration,
             delay: FINALE.headlineDelay,
@@ -1158,12 +1153,6 @@ export const TadazzV4StageAdapter = forwardRef<
                     />
                   </>
                 )}
-                <img
-                  ref={winLogoRef}
-                  className="tz-win-logo"
-                  src={TADAZZ_LOGO_URL}
-                  alt="TADAZZ!"
-                />
                 <StageSceneCaption
                   text={screenText}
                   variant="finale"

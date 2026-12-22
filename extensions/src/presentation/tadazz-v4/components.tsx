@@ -66,13 +66,10 @@ function resultLabelFor(data: TadazzV4Data): string {
 export function StageIdentityV4({
   data,
   scene,
-  assetBase,
 }: {
   data: TadazzV4Data
   scene: TadazzV4Scene
-  assetBase: string
 }) {
-  const theme = useOptionalShowTheme()
   const tx = labelsFor(data)
 
   if (scene === "z-wipe" || scene === "interlude") {
@@ -81,39 +78,25 @@ export function StageIdentityV4({
 
   const identity = stageQuestionIdentity(data, scene)
 
-  return (
-    <>
-      <div className="stage-identity">
-        <img
-          className="stage-brand-logo"
-          src={
-            themeAdapterAsset(theme, "brandLogo") ??
-            asset(assetBase, "tadazz-brand-logo.png")
-          }
-          alt="TADAZZ!"
-        />
-      </div>
-      {identity && (
-        <div className="stage-round-pill">
-          {identity.round !== null && (
-            <>
-              {tx.storyRound} {id2(identity.round)}
-            </>
-          )}
-          {identity.number !== null && (
-            <>
-              {identity.round !== null && " · "}
-              {tx.questionLabel}{" "}
-              <bdi dir="ltr">
-                {id2(identity.number)}
-                {identity.totalQuestions ? ` / ${identity.totalQuestions}` : ""}
-              </bdi>
-            </>
-          )}
-        </div>
+  return identity ? (
+    <div className="stage-round-pill">
+      {identity.round !== null && (
+        <>
+          {tx.storyRound} {id2(identity.round)}
+        </>
       )}
-    </>
-  )
+      {identity.number !== null && (
+        <>
+          {identity.round !== null && " · "}
+          {tx.questionLabel}{" "}
+          <bdi dir="ltr">
+            {id2(identity.number)}
+            {identity.totalQuestions ? ` / ${identity.totalQuestions}` : ""}
+          </bdi>
+        </>
+      )}
+    </div>
+  ) : null
 }
 
 export function QuestionFrameV4({
@@ -1151,7 +1134,6 @@ export function StageSceneV4({
               }
             : data
         }
-        assetBase={assetBase}
       />
       {showFrame && !usePhotoLayout && (
         <QuestionFrameV4

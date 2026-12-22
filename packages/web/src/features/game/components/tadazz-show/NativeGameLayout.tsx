@@ -100,9 +100,12 @@ export function NativeGameFrame({
 export function NativeGameSurface({
   children,
   theme,
+  beforeGame,
   answerEntrancePlayback,
 }: PropsWithChildren<{
   theme: ResolvedShowTheme
+  /** The Tadazz logo belongs to the join screen; see showsJoinScreenLogo. */
+  beforeGame: boolean
   answerEntrancePlayback?: NativeAnswerEntrancePlayback
 }>) {
   const root = useRef<HTMLDivElement>(null)
@@ -114,14 +117,16 @@ export function NativeGameSurface({
       className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden"
       data-testid="native-game-surface"
     >
-      <div className="relative z-10 flex shrink-0 justify-center px-3 py-2">
-        <img
-          src={TADAZZ_PRODUCT_LOGO_URL}
-          alt="TADAZZ!"
-          data-testid="product-logo"
-          className="h-8 w-auto max-w-40 object-contain sm:h-10"
-        />
-      </div>
+      {beforeGame && (
+        <div className="relative z-10 flex shrink-0 justify-center px-3 py-2">
+          <img
+            src={TADAZZ_PRODUCT_LOGO_URL}
+            alt="TADAZZ!"
+            data-testid="product-logo"
+            className="h-8 w-auto max-w-40 object-contain sm:h-10"
+          />
+        </div>
+      )}
       {children}
     </div>
   )

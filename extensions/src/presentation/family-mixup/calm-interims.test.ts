@@ -90,7 +90,7 @@ describe("calm Family interim artwork", () => {
       }),
     )
     expect(html).toContain("fm-branded-finale")
-    expect(html).toContain("full-finale-logo")
+    expect(html).not.toContain("tadazz-brand-logo")
     expect(html).toContain("full-curtain left")
     expect(html).toContain("full-curtain right")
     expect(html).not.toContain('class="fm-brand"')

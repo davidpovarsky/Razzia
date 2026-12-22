@@ -237,20 +237,13 @@ function Identity({ data }: { data: TadazzV4Data }) {
         theme.definition,
         theme.definition.nameKey,
         i18n.language,
-        () => "TADAZZ!",
+        () => "",
       )
-    : "TADAZZ!"
+    : ""
 
   return (
     <>
       <div className="og-brand">
-        <img
-          src={
-            themeAdapterAsset(theme, "brandLogo") ??
-            "/tadazz-show/v4/tadazz-brand-logo.png"
-          }
-          alt="TADAZZ!"
-        />
         <span>{title}</span>
       </div>
       {data.showQuestionNumber !== false && data.number ? (
@@ -978,15 +971,6 @@ export function OriginalThemeScene({
           data-studio-element="animation"
         >
           <FullShowSceneView scene={scene} data={data} />
-          {scene === "grand-finale" && data.title ? (
-            <h2
-              className="ap-finale-caption"
-              data-studio-element="title"
-              dir="auto"
-            >
-              {data.title}
-            </h2>
-          ) : null}
         </div>
       )
     }

@@ -1225,12 +1225,6 @@
 }
 
 /* One photo with written choices uses the same page as every other question. */
-.tzv4-stage[data-theme-palette][data-through-the-years]:has(
-    .photo-question-panel
-  )
-  .stage-identity {
-  display: none;
-}
 .tzv4-stage[data-theme-palette][data-through-the-years]
   .photo-question
   .photo-question-panel {

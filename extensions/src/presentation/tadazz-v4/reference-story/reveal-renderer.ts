@@ -15,7 +15,6 @@ export function createRevealRenderer(root: HTMLElement) {
     headline = $("headline"),
     burstTitle = $("centralBurstTitle")
   const whiteout = $("stageWhiteout"),
-    storyZ = $("storyZRise"),
     footer = $("storyFooter")
   const digits = $("timerDigits"),
     progress = $("timerProgress"),
@@ -73,8 +72,6 @@ export function createRevealRenderer(root: HTMLElement) {
   }
   function renderEmblemAndTitle(t) {
     const up = phase(2.31, 3.19, t)
-    storyZ.style.opacity = String(peak(2.27, 2.54, 3.04, 3.56, t))
-    storyZ.style.transform = `translate3d(-50%,-50%,0) translateY(${mix(112, -48, up).toFixed(2)}px) scale(${mix(0.64, 1.08, up).toFixed(4)})`
     // No second title, flash or decorative logo: only the final permanent headline.
     burstTitle.style.opacity = "0"
     whiteout.style.opacity = "0"

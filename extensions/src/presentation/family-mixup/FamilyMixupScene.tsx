@@ -1,5 +1,4 @@
 import { familyMixupTheme } from "../../core/show-themes/family-mixup-theme"
-import { TADAZZ_PRODUCT_LOGO_URL } from "../../core/product-branding"
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import {
   useOptionalShowTheme,
@@ -62,7 +61,6 @@ export function FamilyBrand() {
 
   return (
     <div className="fm-brand">
-      <img src={TADAZZ_PRODUCT_LOGO_URL} alt="TADAZZ!" />
       <span dir="auto">
         {title && title !== demoTitle ? title : "Family Mix-Up!"}
       </span>
@@ -751,7 +749,7 @@ export function FamilyMixupScene({
     )
   }
 
-  // Reuse the actual Creating Worlds logo-and-curtain sequence, on its
+  // Reuse the actual Creating Worlds curtain sequence, on its
   // original stage background, rather than a second Family winner card.
   if (scene === "grand-finale") {
     return (

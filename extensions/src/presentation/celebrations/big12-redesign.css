@@ -710,6 +710,7 @@
     [data-native-layout="portrait"]
   )
   .stage-round-pill {
+  left: auto;
   right: 347px;
   padding: 8px 19px;
   border: 2px solid #e7bbd1;
@@ -813,10 +814,6 @@
   .answer-card
   .answer-title {
   color: var(--big12-plum);
-}
-.tzv4-stage[data-theme-palette="the-big-12"]:has([data-v4="question-frame"])
-  .stage-identity {
-  display: none;
 }
 /* The rosette and solid fill carry the verdict; no lime halo. */
 .tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])

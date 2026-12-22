@@ -138,11 +138,6 @@
   gap: 28px;
   min-width: 0;
 }
-.tzv4-stage[data-original-family] .og-brand img {
-  width: 120px;
-  height: 56px;
-  object-fit: contain;
-}
 .tzv4-stage[data-original-family] .og-brand > span {
   font-family: var(--og-display);
   font-size: 31px;
@@ -2138,8 +2133,7 @@
 .tzv4-stage[data-original-family]
   :is(
     .tz-custom-screen .tz-x-logo,
-    .tz-custom-screen .tz-lobby-show-brand img,
-    .tz-win-logo
+    .tz-custom-screen .tz-lobby-show-brand img
   ) {
   filter: drop-shadow(0 8px 24px #0005);
 }

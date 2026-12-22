@@ -129,7 +129,6 @@ function Head({
 }) {
   return (
     <>
-      <img className="full-corner-logo" src={BRAND_LOGO_SRC} alt="TADAZZ!" />
       <div className="full-status-pill">{chip}</div>
       {title && (
         <div className="full-head">
@@ -703,7 +702,7 @@ export function Finale({ data }: { data: FullShowInput }) {
       </div>
       <div className="full-final-sparks" />
       <div className="full-final-center">
-        <BrandLogo className="full-finale-logo" />
+        {data.title && <h2 data-studio-element="title">{data.title}</h2>}
       </div>
       {!platformOwnsCurtain && (
         <>

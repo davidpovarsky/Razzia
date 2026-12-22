@@ -247,9 +247,6 @@
   font-size: 100px;
   color: #e7ff54;
 }
-.tzv4-stage[data-theme-palette="number-quest"] .tz-win-logo {
-  display: none;
-}
 .quest-prize {
   position: absolute;
   top: 8%;

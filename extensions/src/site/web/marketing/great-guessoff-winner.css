@@ -18,11 +18,6 @@
   ) !important;
   backdrop-filter: none !important;
 }
-.ggo-native[data-ggo-phase="winner"] .tz-win-logo {
-  width: 460px !important;
-  top: 90px !important;
-  filter: drop-shadow(0 0 30px #d452fff0) !important;
-}
 .ggo-native[data-ggo-phase="winner"] .tz-win-headline {
   top: 685px !important;
   color: #f0d7ff !important;

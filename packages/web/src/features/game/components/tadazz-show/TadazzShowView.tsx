@@ -1,6 +1,9 @@
 import { celebrationAudienceContent } from "@razzia/extensions/core/celebration-placeholders"
 import { staffAudienceScene } from "@razzia/extensions/core/staff-placeholders"
-import { sceneAdvancesOnMediaEnd } from "@razzia/extensions/core"
+import {
+  sceneAdvancesOnMediaEnd,
+  showsJoinScreenLogo,
+} from "@razzia/extensions/core"
 import { atelierBookCue } from "./atelier-book-cue"
 import { hostFooterCount } from "./host-footer-count"
 import {
@@ -1050,11 +1053,15 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   }, [scene.key])
 
   // ── Custom screen content per scene ─────────────────────────────────────
+  const joinScreenLogo = showsJoinScreenLogo(
+    props.statusName,
+    extensionState?.phase,
+  )
   const isSurveyGame = gameMode === QUIZZ_MODES.SURVEY
   const customScreen = (() => {
     switch (scene.kind) {
       case "connecting":
-        return <TadazzConnectingScreen />
+        return <TadazzConnectingScreen logo={joinScreenLogo} />
 
       case "lobby":
         return (
@@ -1083,6 +1090,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
         return (
           <TadazzWaitScreen
             text={scene.text}
+            logo={joinScreenLogo}
             playerName={role === "player" ? player?.username : undefined}
           />
         )

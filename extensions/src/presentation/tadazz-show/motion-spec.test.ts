@@ -99,7 +99,6 @@ describe("TADAZZ motion spec — 1:1 parity with the canonical reference", () =>
       "{duration:980,delay:450,easing:'cubic-bezier(.2,.7,.2,1)'}",
       spec.INTRO.shockDelay === 450,
     ],
-    ["{duration:1090,easing:SPRING}", spec.FINALE.logoDuration === 1090],
     ["{duration:520,delay:420}", spec.FINALE.headlineDelay === 420],
     ["{duration:940,delay:550,easing:SPRING}", spec.FINALE.nameDelay === 550],
     ["{duration:500,delay:940}", spec.FINALE.scoreDelay === 940],

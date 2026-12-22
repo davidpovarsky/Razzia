@@ -2103,20 +2103,10 @@
   :is(.full-round-title, .full-title, .full-story-paragraph) {
   font-family: var(--ap-display);
 }
-.tzv4-stage[data-original-version="1.1.0"] .ap-full-show .full-finale-logo {
-  max-width: 660px;
-}
-.tzv4-stage[data-original-version="1.1.0"] .ap-finale-caption {
-  position: absolute;
-  bottom: 155px;
-  left: 270px;
-  right: 270px;
-  z-index: 6;
-  margin: 0;
-  text-align: center;
+
+.tzv4-stage[data-original-version="1.1.0"] .ap-full-show .full-final-center h2 {
+  font-family: var(--ap-display);
   color: var(--ap-highlight);
-  font: 700 67px/1.1 var(--ap-display);
-  text-shadow: 0 4px 12px #000;
 }
 
 /* Platform-owned lobby, media, personal result and winner controls are kept;
@@ -2355,15 +2345,6 @@
   background-size: auto var(--royal-native-art-height) !important;
   background-repeat: no-repeat;
   background-color: #030d23;
-}
-.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
-  [data-royal-winner]
-  .tz-win-logo {
-  top: calc(
-    var(--royal-native-art-top) + var(--royal-native-art-height) * 0.245
-  );
-  width: 420px;
-  filter: none;
 }
 .tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
   [data-royal-winner]

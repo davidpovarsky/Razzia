@@ -47,12 +47,14 @@ export function TadazzStandbyScreen() {
   )
 }
 
-export function TadazzConnectingScreen() {
+export function TadazzConnectingScreen({ logo }: { logo: boolean }) {
   const { t } = useTranslation()
 
   return (
     <div className="tz-x-center" data-testid="tadazz-screen-connecting">
-      <img className="tz-x-logo" src={TADAZZ_LOGO_URL} alt="TADAZZ!" />
+      {logo && (
+        <img className="tz-x-logo" src={TADAZZ_LOGO_URL} alt="TADAZZ!" />
+      )}
       <div className="tz-x-sub">{t("common:connecting")}</div>
     </div>
   )
@@ -106,20 +108,24 @@ export function TadazzLobbyScreen({
 
 export function TadazzWaitScreen({
   text,
+  logo,
 }: {
   text: string
+  logo: boolean
   playerName?: string
 }) {
   const { t } = useTranslation()
 
   return (
     <div className="tz-x-center" data-testid="tadazz-screen-wait">
-      <img
-        className="tz-x-logo"
-        src={TADAZZ_LOGO_URL}
-        alt="TADAZZ!"
-        style={{ width: 520 }}
-      />
+      {logo && (
+        <img
+          className="tz-x-logo"
+          src={TADAZZ_LOGO_URL}
+          alt="TADAZZ!"
+          style={{ width: 520 }}
+        />
+      )}
       <div className="tz-x-sub">{text ? t(text) : ""}</div>
     </div>
   )
@@ -216,12 +222,6 @@ export function TadazzPlayerFinishedScreen({
 
   return (
     <div className="tz-x-center" data-testid="tadazz-screen-player-finished">
-      <img
-        className="tz-x-logo"
-        src={TADAZZ_LOGO_URL}
-        alt="TADAZZ!"
-        style={{ width: 520 }}
-      />
       {subject && <div className="tz-x-sub">{subject}</div>}
       <div className="tz-x-headline">
         {typeof rank === "number"
