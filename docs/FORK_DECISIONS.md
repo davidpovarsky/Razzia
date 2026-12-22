@@ -97,3 +97,19 @@ recorded" when it is unknown.
   The podium is not told how far it has played, so showing them could reveal
   the winners early. They appear on resume.
 - **Guard:** `held-entrances.test.ts`.
+
+## 2026-12-22: Staff Party 1.2.1 and Office 1.0.2 keep all words on the screen
+
+- **Problem:** the Staff Party cover picture had its own height, so on wide
+  screens the title fell below the bottom edge. This layout appears on 4:3 and
+  portrait screens, when the opening has its own media, or when the opening
+  film's picture cannot load. With the film, long opening and round titles were
+  cut inside their box. Both came from `1.2.0`. The Office music credit touched
+  the curtain's gold fringe.
+- **Decision:** the picture takes only the height that the title leaves free.
+  Titles over 36 characters use smaller type. A paper strip keeps the title
+  readable over the room picture. The music credit sits higher.
+- **Versions:** `1.2.1` and `1.0.2` were not yet published, so they were amended.
+  `1.2.0` and `1.0.1` are published and unchanged.
+- **Guard:** `platform-rules.test.ts` and
+  `qa/theme-package-fit/browser-check.mjs`, which fails on the old versions.

@@ -24,9 +24,9 @@
     }
   },
   "theme": {
-    "commit": "171c25faf5ecba5c846913ceb290cd6a40f943e8",
+    "commit": "03d0f45ddeb43c14d9844207c1abafff0ae21e17",
     "path": "extensions/theme-packages/staff-party-original/1.2.1",
-    "manifestSha256": "6c08979868788c289b7338feed3602c447fb8abb3dee70553933c445ea98a996",
+    "manifestSha256": "95268f31582b0af83eae254a4b4e1ae03eee84e9b16bc1c0b1e8c3bbfb47b0b8",
     "files": [
       {
         "path": "shared/art/backdrop.webp",
@@ -60,8 +60,8 @@
       },
       {
         "path": "theme/src/entry.tsx",
-        "bytes": 27117,
-        "sha256": "0f5fdfd43878a99870012f1630ae418e111889b6bee49e828885a25471c2b606"
+        "bytes": 27534,
+        "sha256": "deef0dbc19ea2c0e6787b3fe87db0a956fbe62a78ec89d6ebfee858af8b54366"
       },
       {
         "path": "theme/src/messages.ts",
@@ -85,8 +85,8 @@
       },
       {
         "path": "theme/src/style.css",
-        "bytes": 31678,
-        "sha256": "03d4e6b265a089214bdd817b43cabbfd324d685b3bcd7172959f4eb92c64806e"
+        "bytes": 32394,
+        "sha256": "f6756d7d50a04cb52aeedded44d49cdb97de38794d3a65657478b063a885d7f8"
       },
       {
         "path": "theme/theme.json",
