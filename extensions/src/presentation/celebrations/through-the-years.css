@@ -1026,7 +1026,7 @@
   display: none;
 }
 .tzv4-stage[data-theme-palette="through-the-years"][data-through-the-years]:has(
-    .q-frame
+    :is(.q-frame, .photo-question-panel)
   )
   .stage-round-pill {
   border: 0;
@@ -1038,9 +1038,13 @@
 }
 .tzv4-stage[data-theme-palette="through-the-years"][data-through-the-years]:not(
     [data-native-layout="portrait"]
-  ):has(.q-frame)
+  ):has(:is(.q-frame, .photo-question-panel))
   .stage-round-pill {
+  top: 75px;
   left: 860px;
+  right: auto;
+  min-width: 0;
+  transform: translateX(-50%);
 }
 .tzv4-stage[data-theme-palette][data-through-the-years]:not(
     [data-native-layout="portrait"]
@@ -1207,4 +1211,146 @@
   .choice-slot[data-answer-layout="image"]
   .answer-image {
   object-fit: cover;
+}
+
+/* One photo with written choices uses the same page as every other question. */
+.tzv4-stage[data-theme-palette][data-through-the-years]:has(
+    .photo-question-panel
+  )
+  .stage-identity {
+  display: none;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .photo-question
+  .photo-question-panel {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .photo-question
+  .photo-question-panel::before,
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .photo-question
+  .photo-question-panel::after {
+  display: none;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .photo-question
+  .photo-question-head {
+  color: var(--years-ink);
+  font-family: var(--show-theme-font);
+  font-weight: 600;
+  letter-spacing: normal;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question
+  .photo-question-panel {
+  top: 122px;
+  height: 200px;
+  padding: 14px 24px;
+  box-sizing: border-box;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .photo-question
+  .photo-question-img {
+  box-sizing: border-box;
+  padding: 14px;
+  border: 3px solid #a17234;
+  border-radius: 6px;
+  outline: 0;
+  background: #f3e0bc;
+  box-shadow: 0 8px 16px #44341245;
+  object-fit: contain;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question
+  .photo-question-img {
+  top: 352px;
+  left: 215px;
+  width: 650px;
+  height: 596px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question:not([data-years-no-main-photo])
+  .photo-options[data-answer-layout="text"] {
+  inset: 352px 140px 132px 895px;
+  width: auto;
+  height: auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 16px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question:not([data-years-no-main-photo])
+  .photo-options[data-answer-layout="text"]
+  .choice-slot
+  .answer-figure {
+  padding: 12px 150px 12px 124px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question:not([data-years-no-main-photo])
+  .photo-options[data-answer-layout="text"]
+  .choice-slot[data-answer-layout]
+  .answer-index {
+  width: 82px;
+  height: 116px;
+  padding-bottom: 12px;
+}
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question:not([data-years-no-main-photo])
+  .photo-options[data-answer-layout="text"]
+  .choice-slot[data-answer-layout]
+  .result-percentage {
+  inset: 50% 28px auto auto;
+  translate: 0 -50%;
+}
+
+/* "How to play" is light lettering on the velvet, in the game's own face. */
+.tzv4-stage[data-through-the-years] .game-guide[data-game="through-the-years"] {
+  font-family: var(--show-theme-font);
+}
+.tzv4-stage[data-through-the-years]
+  .game-guide[data-game="through-the-years"]
+  .guide-title {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff2de;
+  font-family: var(--show-theme-font);
+  font-weight: 600;
+}
+.tzv4-stage[data-through-the-years]
+  .game-guide[data-game="through-the-years"]
+  .guide-plaque {
+  border: 3px solid #a17234;
+  border-radius: 12px;
+  background: #f3dfb9;
+  box-shadow: none;
+  font-family: var(--show-theme-font);
+}
+.tzv4-stage[data-through-the-years]
+  .game-guide[data-game="through-the-years"]
+  .guide-label {
+  font-weight: 600;
+}
+.tdz-scored-winner[data-through-years-winner] .tdz-scored-winner-copy {
+  inset: 18% 4% 20% 50%;
+}
+.tdz-scored-winner[data-through-years-winner] .tdz-scored-winner-copy h1 {
+  font-size: clamp(40px, 6cqw, 114px);
+  line-height: 1.04;
 }
