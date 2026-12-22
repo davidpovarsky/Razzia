@@ -920,3 +920,14 @@
   .choice-slot.tz-card.is-vote-open {
   animation: none;
 }
+
+/* The Classic neon rails crossed the page as a rainbow line before the answer
+   cards arrived. These themes supply their own frame. */
+.tzv4-stage:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .rail {
+  display: none;
+}
