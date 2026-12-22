@@ -1090,12 +1090,10 @@ export function ZWipeV4() {
 export function StageSceneV4({
   scene,
   data,
-  assetBase,
   motionOwnsCountdownText = false,
 }: {
   scene: TadazzV4Scene
   data: TadazzV4Data
-  assetBase: string
   motionOwnsCountdownText?: boolean
 }) {
   if (isFullShowScene(scene)) {

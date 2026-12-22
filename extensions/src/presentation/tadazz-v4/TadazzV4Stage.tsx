@@ -841,7 +841,6 @@ export const TadazzV4Stage = forwardRef<
         <StageSceneV4
           scene={view.scene}
           data={sceneData}
-          assetBase={assetBase}
           motionOwnsCountdownText
         />
       )
