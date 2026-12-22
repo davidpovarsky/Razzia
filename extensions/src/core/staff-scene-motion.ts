@@ -5,12 +5,16 @@ export function staffMotionLoops(clip: StaffMotionClip): boolean {
   return clip === "round" || clip === "leaderboard" || clip === "winner"
 }
 
+/** Every package version drawn for the approved films; saved games keep theirs. */
+const staffMotionVersions = ["1.2.0", "1.2.1"]
+
 export function usesStaffPartyMotion(definition?: {
   id: string
   version: string
 }): boolean {
   return (
-    definition?.id === "staff-party-original" && definition.version === "1.2.0"
+    definition?.id === "staff-party-original" &&
+    staffMotionVersions.includes(definition.version)
   )
 }
 

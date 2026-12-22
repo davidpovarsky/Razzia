@@ -4,6 +4,7 @@ import {
   projectBig12Timeline,
 } from "../../core/big12-scene"
 import { authoredCelebrationRound } from "../../core/celebration-round"
+import { usesStaffPartyMotion } from "../../core/staff-scene-motion"
 import { authoredPerfectPairRound } from "../../core/perfect-pair-scene"
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import { isAroundTheWorldTheme } from "../../core/show-themes/around-the-world"
@@ -872,9 +873,7 @@ export class ExtensionGameSession {
           const afterLastQuestion = !remaining.some(
             (item) => item.kind === "question",
           )
-          const staffMotion =
-            activeTheme?.id === "staff-party-original" &&
-            activeTheme.version === "1.2.0"
+          const staffMotion = usesStaffPartyMotion(activeTheme)
           const celebrationWinner =
             (Boolean(celebration) || staffMotion) &&
             afterLastQuestion &&

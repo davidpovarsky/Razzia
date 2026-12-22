@@ -3,9 +3,10 @@ import {
   hasStaffClosingCopy,
   isStaffClosingPrelude,
   staffMotionLoops,
+  usesStaffPartyMotion,
 } from "./staff-scene-motion"
 
-const definition = { id: "staff-party-original", version: "1.2.0" }
+const definition = { id: "staff-party-original", version: "1.2.1" }
 
 describe("Staff Party themed closing", () => {
   it("does not replay the stamp when the shipped closing already shows it", () => {
@@ -47,6 +48,13 @@ describe("Staff Party themed closing", () => {
 })
 
 describe("Staff Party native scene playback", () => {
+  it("keeps the films for saved 1.2.0 games and for their successor", () => {
+    expect(
+      ["1.0.0", "1.1.0", "1.2.0", "1.2.1"].filter((version) =>
+        usesStaffPartyMotion({ ...definition, version }),
+      ),
+    ).toEqual(["1.2.0", "1.2.1"])
+  })
   it("loops the active round, scoreboard and champion but plays bookends once", () => {
     expect(staffMotionLoops("round")).toBe(true)
     expect(staffMotionLoops("leaderboard")).toBe(true)
