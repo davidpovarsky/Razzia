@@ -1,14 +1,14 @@
 # Tadazz · מערכת משחקים
 
 <!-- code-atlas-live-sync-20261221 -->
-## קטלוג חי לענף הנוכחי (`codex/tadazz-followup-mail-fixes-20261220-a29412`)
+## קטלוג חי לענף הנוכחי (`upstream-sync/Razzia-20261222`)
 
-- **מאגר:** `davidpovarsky/Razzia` · **ענף:** `codex/tadazz-followup-mail-fixes-20261220-a29412` · **בסיס מסונכרן:** `ccbca99ef62d` · **תאריך סנכרון:** `2026-12-21`
+- **מאגר:** `davidpovarsky/Razzia` · **ענף:** `upstream-sync/Razzia-20261222` · **בסיס מסונכרן:** `d651b3330c9a` · **תאריך סנכרון:** `2026-12-22`
 - **סה״כ נתיבים במעקב (אחרי ניקיון):** `6,642` · **תיקיות קוד:** `331`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
-### עץ ברמה העליונה (codex/tadazz-followup-mail-fixes-20261220-a29412)
+### עץ ברמה העליונה (upstream-sync/Razzia-20261222)
 
 ```text
   .agents/  (11)
@@ -47,7 +47,7 @@
   vitest.config.ts
 ```
 
-### התפלגות נתיבים (codex/tadazz-followup-mail-fixes-20261220-a29412)
+### התפלגות נתיבים (upstream-sync/Razzia-20261222)
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|

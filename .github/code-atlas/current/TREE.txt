@@ -1,4 +1,4 @@
-# Razzia · codex/tadazz-followup-mail-fixes-20261220-a29412 · ccbca99ef6 · 6642 tracked paths (synced 2026-12-21)
+# Razzia · upstream-sync/Razzia-20261222 · d651b3330c · 6642 tracked paths (synced 2026-12-22)
 
 .agents/  (11)
   .agents/skills/  (11)

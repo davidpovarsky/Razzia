@@ -20,7 +20,7 @@ path	size	category
 .github/actions/seal-artifact/action.yml	1954	בנייה וכלים
 .github/actions/seal-artifact/recipient.pem	1939	בנייה וכלים
 .github/actions/seal-artifact/recipient.sha256	65	בנייה וכלים
-.github/actions/setup/action.yml	693	בנייה וכלים
+.github/actions/setup/action.yml	698	בנייה וכלים
 .github/banner.png	24874	בנייה וכלים
 .github/dependabot.yml	1094	בנייה וכלים
 .github/icon.svg	988	בנייה וכלים
@@ -28,16 +28,16 @@ path	size	category
 .github/previews/1.png	64862	בנייה וכלים
 .github/previews/2.png	2122812	בנייה וכלים
 .github/previews/3.png	1745817	בנייה וכלים
-.github/workflows/ci.yml	37756	בנייה וכלים
+.github/workflows/ci.yml	37776	בנייה וכלים
 .github/workflows/docker-release.yml	5049	בנייה וכלים
 .github/workflows/evidence-hygiene-guard.yml	3799	בנייה וכלים
 .github/workflows/ready-made-return.yml	3582	בנייה וכלים
 .github/workflows/studio-question-export.yml	3003	בנייה וכלים
 .github/workflows/studio-session-renewal.yml	39874	בנייה וכלים
 .github/workflows/tadazz-platform-ui.yml	1146	בנייה וכלים
-.github/workflows/tql-native-auth.yml	1463	בנייה וכלים
-.github/workflows/tql-public-previews.yml	1497	בנייה וכלים
-.github/workflows/tql-studio-autosave.yml	2541	בנייה וכלים
+.github/workflows/tql-native-auth.yml	1468	בנייה וכלים
+.github/workflows/tql-public-previews.yml	1502	בנייה וכלים
+.github/workflows/tql-studio-autosave.yml	2546	בנייה וכלים
 .github/workflows/tql-support-service.yml	4007	בנייה וכלים
 .gitignore	1286	משאבים ונכסים
 .prettierignore	10199	משאבים ונכסים
@@ -46,9 +46,9 @@ path	size	category
 .vscode/settings.json	547	משאבים ונכסים
 AGENTS.md	6618	תיעוד
 CLAUDE.md	3297	תיעוד
-CODE_ATLAS.md	13922	תיעוד
-Dockerfile	1770	משאבים ונכסים
-EVIDENCE_ARCHIVE.md	1624	תיעוד
+CODE_ATLAS.md	17018	תיעוד
+Dockerfile	1851	משאבים ונכסים
+EVIDENCE_ARCHIVE.md	1885	תיעוד
 GEMINI.md	6241	תיעוד
 LICENSE	1062	משאבים ונכסים
 README.md	5106	תיעוד
