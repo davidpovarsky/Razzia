@@ -1927,7 +1927,7 @@
   background: linear-gradient(0deg, transparent, var(--og-accent));
 }
 .tzv4-stage[data-original-family] .og-full-show .full-final-center {
-  text-shadow: 0 0 50px var(--og-border);
+  text-shadow: none;
 }
 /* The reference story choreography still owns its cards, canvas and timing.
    Its baked-in Classic stage and masking mattes must not cover family artwork. */

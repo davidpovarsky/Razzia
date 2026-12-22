@@ -59,7 +59,7 @@
   font-weight: 900;
   color: #eaff67;
   text-transform: uppercase;
-  text-shadow: 0 0 22px #baff5691;
+  text-shadow: none;
   margin-bottom: 8px;
 }
 .tzv4-stage .full-show-root .full-head h2 {
@@ -69,9 +69,7 @@
   font-weight: 1000;
   letter-spacing: -0.045em;
   color: #fff4d9;
-  text-shadow:
-    0 9px 28px #0b001cc2,
-    0 0 22px #b646ff51;
+  text-shadow: 0 9px 28px #0b001cc2;
 }
 .tzv4-stage .full-show-root .full-head p {
   margin: 14px 0 0;
@@ -109,7 +107,7 @@
   letter-spacing: 0.1em;
   color: #eaff72;
   font-size: 23px;
-  text-shadow: 0 0 14px #d3ff3872;
+  text-shadow: none;
 }
 .tzv4-stage .full-show-root .full-rep-row {
   display: flex;
@@ -223,7 +221,7 @@
   font-weight: 1000;
   color: #eaff67;
   letter-spacing: 0.08em;
-  text-shadow: 0 0 18px #d8ff6c99;
+  text-shadow: none;
 }
 .tzv4-stage .full-show-root .full-phone-keys {
   display: grid;
@@ -284,7 +282,7 @@
   font-weight: 1000;
   letter-spacing: -0.06em;
   color: #eaff58;
-  text-shadow: 0 0 29px #dbff6a62;
+  text-shadow: none;
 }
 .tzv4-stage .full-show-root .full-step-info {
   min-width: 0;
@@ -360,7 +358,7 @@
 }
 .tzv4-stage .full-show-root .full-table-led.connected .full-led-number {
   color: #eaff5d;
-  text-shadow: 0 0 15px #b5ff6b8e;
+  text-shadow: none;
 }
 .tzv4-stage .full-show-root .full-table-led.connected .full-led-label {
   color: #c6f4fa;
@@ -499,7 +497,7 @@
   font-size: 183px;
   font-weight: 1000;
   color: #8f6aae;
-  text-shadow: 0 0 47px #7d32af91;
+  text-shadow: none;
   line-height: 1;
 }
 .tzv4-stage .full-show-root .full-progress-name {
@@ -630,9 +628,7 @@
   font-weight: 1000;
   color: #edff77;
   letter-spacing: 0.025em;
-  text-shadow:
-    0 0 18px #caff647a,
-    0 4px 12px #0009;
+  text-shadow: 0 4px 12px #0009;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }

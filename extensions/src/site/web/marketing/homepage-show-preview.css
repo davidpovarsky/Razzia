@@ -185,7 +185,7 @@
 }
 .homepage-show-heading {
   color: #e5ff37;
-  text-shadow: 0 0 20px #bcff3155;
+  text-shadow: none;
 }
 .homepage-show-ranking {
   display: grid;

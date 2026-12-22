@@ -23,7 +23,7 @@
 @keyframes ambient-glow {0%,100%{opacity:.40;transform:scale(.95)}50%{opacity:.82;transform:scale(1.08)}}
 @keyframes floor-glow {0%,100%{opacity:.3;transform:translateX(-40px)}50%{opacity:.75;transform:translateX(40px)}}
 .tz-topline { position:absolute; top:52px; left:144px; right:144px; display:flex; justify-content:space-between; align-items:center; z-index:3; color:#d6cbef; text-transform:uppercase; font-size:18px; letter-spacing:.22em; font-weight:800; }
-.tz-micro-brand { color:#fff4e2; text-shadow:0 0 14px #c360ffad; font-style:italic; letter-spacing:-.02em; font-size:24px; }
+.tz-micro-brand { color:#fff4e2; text-shadow: none; font-style:italic; letter-spacing:-.02em; font-size:24px; }
 .tz-micro-brand span { color:#edfa3b; }
 .tz-round { background:rgba(41,13,89,.57); border:1px solid #aa75ff6d; border-radius:100px; padding:13px 26px; box-shadow:0 0 22px #c768ff12; }
 .tz-question-panel { position:absolute; left:260px; right:260px; top:137px; min-height:158px; z-index:3; display:flex; align-items:center; justify-content:center; padding:26px 54px; border:2px solid rgba(225,151,255,.72); border-radius:44px; background:linear-gradient(150deg,rgba(63,13,119,.92),rgba(37,6,82,.93) 72%); box-shadow:0 16px 44px #0e062b66, inset 0 2px 0 #ffffff29, 0 0 0 4px #6e2ba824, 0 0 28px #c25cff22; }
@@ -59,7 +59,7 @@
 @keyframes dot-pulse {0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
 .tz-vote-bar { height:12px;width:400px;max-width:100%;background:#31175c;border-radius:99px; border:1px solid #b98beb66; overflow:hidden; display:none;}
 .tz-vote-bar>span {display:block;width:100%;height:100%;background:linear-gradient(90deg,#67bafe,#db5aff,#edff56);transform-origin:left;}
-.tz-timer {font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.025em;color:#fff9ef;text-shadow:0 0 19px #bd68ff88;display:none;}
+.tz-timer {font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.025em;color:#fff9ef;text-shadow: none;display:none;}
 .tz-stage.tz-voting .tz-vote-bar,.tz-stage.tz-voting .tz-timer {display:block;}
 .tz-stage.tz-locked .tz-vote-bar {display:block;}
 .tz-footer-note {position:absolute;bottom:59px;left:0;right:0;text-align:center;font-weight:750;letter-spacing:.2em;text-transform:uppercase;font-size:16px;color:#cabde0a5;z-index:1;}
@@ -69,7 +69,7 @@
 .tz-screen::before { position:absolute;inset:0;content:"";background:radial-gradient(circle at 50% 50%,#2b0b67d1,#0a0224f4 65%,#070120f9);backdrop-filter:blur(5px); }
 .tz-screen-inner {position:relative;width:100%;height:100%;z-index:1;}
 .tz-screen-eyebrow {position:absolute;top:120px;left:0;right:0;text-align:center;font-size:26px;letter-spacing:.38em;font-weight:900;color:#d1b1ff;}
-.tz-leader-title {position:absolute;top:160px;left:0;right:0;text-align:center;font-size:84px;letter-spacing:-.035em;color:#fff0de;text-shadow:0 0 25px #a947ff78; font-weight:950;}
+.tz-leader-title {position:absolute;top:160px;left:0;right:0;text-align:center;font-size:84px;letter-spacing:-.035em;color:#fff0de;text-shadow: none; font-weight:950;}
 .tz-leader-title span{color:#f0ff50;}
 .tz-leader-underline {position:absolute;top:268px;left:36%;right:36%;height:4px;border-radius:50px;background:linear-gradient(90deg,transparent,#f4ff40,#ff8fdf,transparent);box-shadow:0 0 24px #efb7ff;}
 .tz-leader-rows {position:absolute;left:270px;right:270px;top:337px;height:590px;display:flex;flex-direction:column;gap:12px;}
@@ -82,7 +82,7 @@
 .tz-leader-row.champion .tz-team-score {color:#eaff57;}
 .tz-win-logo {position:absolute;left:50%;top:220px;width:770px;transform:translateX(-50%);filter:drop-shadow(0 0 50px #cb6fff38);}
 .tz-win-headline {position:absolute;top:680px;left:0;right:0;text-align:center;font-size:34px;letter-spacing:.24em;font-weight:900;color:#d7b7ff;}
-.tz-win-name {position:absolute;top:740px;left:0;right:0;text-align:center;font-size:86px;font-weight:1000;color:#efff42;text-shadow:0 0 28px #eaff5755;}
+.tz-win-name {position:absolute;top:740px;left:0;right:0;text-align:center;font-size:86px;font-weight:1000;color:#efff42;text-shadow: none;}
 .tz-win-score {position:absolute;top:859px;left:0;right:0;text-align:center;font-size:35px;font-weight:800;color:#fff3e0;}
 .tz-intro-logo {position:absolute;width:1100px;left:410px;top:360px;filter:drop-shadow(0 0 50px #c53bff77);transform-origin:55% 56%; }
 .tz-intro-caption {position:absolute;bottom:163px;left:0;right:0;text-align:center;letter-spacing:.32em;font-size:27px;font-weight:900;color:#fff0cc;}
@@ -93,7 +93,7 @@
 .tz-wipe-piece.blue {left:-10%; background:linear-gradient(125deg,#0460e0,#39caff 43%,#6b48f7 68%,#1a0b64);clip-path:polygon(0 0,100% 0,72% 27%,100% 50%,72% 78%,100% 100%,0 100%);transform:translateX(-130%);}
 .tz-wipe-piece.citron {right:-10%;background:linear-gradient(230deg,#edff26,#f6fc47 39%,#f8b84f 68%,#6f1db7);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,28% 76%,0 49%,28% 23%);transform:translateX(130%);}
 .tz-wipe-flash {position:absolute;inset:0;background:#fff5cd;opacity:0;}
-.tz-wipe-word {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-4deg) scale(.8);font-size:140px;font-weight:1000;letter-spacing:-.06em;opacity:0;color:#fff9db;text-shadow:0 7px #160947,0 0 45px #e4baff;}
+.tz-wipe-word {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-4deg) scale(.8);font-size:140px;font-weight:1000;letter-spacing:-.06em;opacity:0;color:#fff9db;text-shadow: 0 7px #160947;}
 .tz-collision-bloom {position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff3c5,rgba(230,110,255,.45) 13%,transparent 50%);opacity:0;}
 .tz-confetti {position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
 .tz-confetti-bit {position:absolute;top:-90px;width:14px;height:24px;background:#f5e75e;border-radius:2px;opacity:0;}
