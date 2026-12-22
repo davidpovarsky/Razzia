@@ -25,6 +25,12 @@ import {
   ModalLayerPortal,
   type ModalLayerPortalHandle,
 } from "../../components/ModalLayerPortal"
+import {
+  nativeModalLayerServerSnapshot,
+  nativeModalLayerSnapshot,
+  subscribeNativeModalLayer,
+} from "../../components/native-modal-layer"
+import { activityNoticeYieldsToPreview } from "./notice-visibility"
 
 const EDITOR_IDLE_MS = 15 * 60_000
 
@@ -74,6 +80,11 @@ export function ActivityPrivacy() {
     select: (routerState) => routerState.location.searchStr,
   })
   const [open, setOpen] = useState(false)
+  const modalLayer = useSyncExternalStore(
+    subscribeNativeModalLayer,
+    nativeModalLayerSnapshot,
+    nativeModalLayerServerSnapshot,
+  )
   const privacyPortal = useRef<ModalLayerPortalHandle>(null)
   const lastPage = useRef<string | null>(null)
   const page = activityPageKey(pathname, search)
@@ -258,6 +269,10 @@ export function ActivityPrivacy() {
   }, [page, state.consent, state.enabled])
 
   if (liveStage || (!state.enabled && state.consent !== "granted")) {
+    return null
+  }
+
+  if (activityNoticeYieldsToPreview(modalLayer?.dialog, open)) {
     return null
   }
 
