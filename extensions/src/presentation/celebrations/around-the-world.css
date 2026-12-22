@@ -501,6 +501,12 @@
 }
 
 .tzv4-stage[data-around-the-world]
+  [data-world-roster][data-world-density="medium"]
+  .tdz-live-lobby__player[data-world-long] {
+  font-size: 23px;
+}
+
+.tzv4-stage[data-around-the-world]
   [data-world-roster][data-world-density="full"]
   .tdz-live-lobby__grid {
   grid-auto-rows: minmax(0, 46px);
@@ -511,6 +517,12 @@
   [data-world-roster][data-world-density="full"]
   .tdz-live-lobby__player {
   font-size: 27px;
+}
+
+.tzv4-stage[data-around-the-world]
+  [data-world-roster][data-world-density="full"]
+  .tdz-live-lobby__player[data-world-long] {
+  font-size: 19px;
 }
 
 .tzv4-stage[data-around-the-world]
