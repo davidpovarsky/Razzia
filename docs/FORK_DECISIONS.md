@@ -150,3 +150,15 @@ recorded" when it is unknown.
   Longer questions wrap to two lines instead.
 - **If undone:** the clock covers the end of long one-line questions.
 - **Guard:** `celebration-title-clock.test.ts`.
+## 2026-12-23: Time Travellers starts without the pyramids question
+
+- **Request:** the customer asked to remove "Which ancient civilization built
+  the pyramids at Giza?" completely, without a replacement.
+- **Decision:** the game has seven questions and opens with the printing press.
+  The count on the site is taken from the questions, so it follows by itself.
+- **If undone:** the rejected question returns as the first one.
+- **Not changed:** games that customers already saved keep their own questions.
+  The unmounted package publication `time-travellers` 1.0.0 is bound to the
+  show and needs a new review before it can ever be mounted.
+- **Guard:** `public-demo-catalogue.test.ts`, "starts Time Travellers without
+  the removed ancient civilisation question".
