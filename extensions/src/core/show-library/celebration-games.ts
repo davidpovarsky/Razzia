@@ -20,6 +20,7 @@ const birthdayRoundMotions = [
   "memory-album",
   "through-the-years",
   "personal-memories",
+  "spotlight",
 ] as const satisfies readonly Extract<
   BirthdayTransition,
   { kind: "round" }

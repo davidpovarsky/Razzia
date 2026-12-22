@@ -1381,3 +1381,29 @@
   grid-area: auto;
   max-width: none;
 }
+
+/* The stopwatch leaves its corner when voting closes. The notice takes that
+   place, clear of the question and of every answer card. */
+.tzv4-stage[data-theme-palette="through-the-years"][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .vote-status.locked-status {
+  --vote-status-anchor-x: 0%;
+  z-index: 8;
+  top: 150px;
+  left: 1530px;
+  box-sizing: border-box;
+  width: 262px;
+  min-height: 76px;
+  gap: 12px;
+  padding: 10px 14px;
+  transform: none;
+}
+.tzv4-stage[data-theme-palette="through-the-years"][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .vote-status.locked-status
+  strong {
+  font-size: 25px;
+  letter-spacing: 0.03em;
+}

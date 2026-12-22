@@ -2,6 +2,8 @@ import {
   AROUND_THE_WORLD_THEME_VERSION,
   AROUND_THE_WORLD_WINNER_TITLE,
 } from "../show-themes/around-the-world"
+import { celebrationAudienceContent } from "../celebration-placeholders"
+import { throughTheYearsSceneCopy } from "../show-themes/through-the-years"
 import { staffAudienceText } from "../staff-placeholders"
 import officeSource from "../../../game-templates/office-plot-twist/show.json" with { type: "json" }
 import story from "./story.json" with { type: "json" }
@@ -1167,5 +1169,27 @@ export function getPublicDemo(id: string): PublicDemo | undefined {
 
   const metadata = publicDemoCatalogue.find((item) => item.id === id)
 
-  return metadata ? { metadata, show: makeShow(metadata) } : undefined
+  if (!metadata) {
+    return undefined
+  }
+
+  const show = celebrationAudienceContent(makeShow(metadata), metadata.id)
+
+  if (metadata.id === "through-the-years") {
+    for (const card of show.cards) {
+      if (card.kind === "opening" || card.kind === "transition") {
+        const copy = throughTheYearsSceneCopy(card)
+        card.title = copy.title ?? card.title
+
+        // Absent copy must stay absent: published previews are strict JSON.
+        if (card.kind === "opening" && card.subtitle) {
+          card.subtitle = copy.subtitle
+        } else if (card.kind === "transition" && card.description) {
+          card.description = copy.subtitle
+        }
+      }
+    }
+  }
+
+  return { metadata, show }
 }

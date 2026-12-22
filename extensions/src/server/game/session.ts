@@ -3,6 +3,7 @@ import {
   big12TributeTitle,
   projectBig12Timeline,
 } from "../../core/big12-scene"
+import { authoredCelebrationRound } from "../../core/celebration-round"
 import { authoredPerfectPairRound } from "../../core/perfect-pair-scene"
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import { isAroundTheWorldTheme } from "../../core/show-themes/around-the-world"
@@ -572,6 +573,25 @@ export class ExtensionGameSession {
         extrasPayload.perfectPairRound = round
       }
     }
+
+    const celebrationRound =
+      studio && activeIndex >= 0
+        ? authoredCelebrationRound(
+            activeTheme?.id,
+            studio.timeline
+              .slice(0, activeIndex)
+              .map((item) =>
+                item.kind === "question"
+                  ? undefined
+                  : studio.scenes[item.sceneId],
+              ),
+          )
+        : undefined
+
+    if (celebrationRound !== undefined) {
+      extrasPayload.celebrationRound = celebrationRound
+    }
+
     const big12Presentation =
       studio && activeIndex >= 0 && activeTheme?.id === BIG12_DESIGN_ID
         ? (this.big12Timeline ??= projectBig12Timeline(

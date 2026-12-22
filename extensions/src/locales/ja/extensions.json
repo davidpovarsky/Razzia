@@ -755,7 +755,8 @@
       "cardNameLabel": "カード名",
       "cardNameHint": "タイムラインで使用します。ステージ上のタイトルは、このテーマのプリセットによって決まります。",
       "lottieInvalidFile": "有効なLottie JSONファイルを選択してください。",
-      "lottieUploaded": "アニメーションをアップロードしました。"
+      "lottieUploaded": "アニメーションをアップロードしました。",
+      "birthdaySpotlight": "スポットライト"
     },
     "accessibility": {
       "dragInstructions": "スペースキーでカードを持ち上げ、矢印キーで移動します。スペースキーまたは Enter キーで配置し、Escape キーでキャンセルします。",

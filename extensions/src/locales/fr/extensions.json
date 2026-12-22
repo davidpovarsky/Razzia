@@ -755,7 +755,8 @@
       "cardNameLabel": "Nom de la carte",
       "cardNameHint": "Utilisé dans la chronologie. Le modèle de ce thème définit le titre affiché sur scène.",
       "lottieInvalidFile": "Sélectionnez un fichier JSON Lottie valide.",
-      "lottieUploaded": "Animation importée."
+      "lottieUploaded": "Animation importée.",
+      "birthdaySpotlight": "Sous les projecteurs"
     },
     "accessibility": {
       "dragInstructions": "Appuyez sur Espace pour saisir une carte, sur les flèches pour la déplacer, sur Espace ou Entrée pour la déposer et sur Échap pour annuler.",

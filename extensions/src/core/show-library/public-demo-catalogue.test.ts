@@ -1,3 +1,4 @@
+import { celebrationAudienceText } from "../celebration-placeholders"
 import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -217,7 +218,9 @@ describe("published gallery games", () => {
         (card) => card.kind === "quiz" || card.kind === "survey",
       )
       expect(questionCards.map(({ question }) => question)).toEqual(
-        game.questions,
+        game.questions.map((question) =>
+          celebrationAudienceText(question, game.id),
+        ),
       )
       const registry = createShowThemeRegistry()
       const permitted = new Set(

@@ -755,7 +755,8 @@
       "cardNameLabel": "Nome della scheda",
       "cardNameHint": "Usato nella sequenza. Il modello di questo tema definisce il titolo sul palco.",
       "lottieInvalidFile": "Seleziona un file JSON Lottie valido.",
-      "lottieUploaded": "Animazione caricata."
+      "lottieUploaded": "Animazione caricata.",
+      "birthdaySpotlight": "Sotto i riflettori"
     },
     "accessibility": {
       "dragInstructions": "Premi Spazio per prendere una scheda, i tasti freccia per spostarla, Spazio o Invio per rilasciarla ed Esc per annullare.",
