@@ -24,9 +24,9 @@
     }
   },
   "theme": {
-    "commit": "8e8fa29060aa8b4107170b2c0c6db126978bc003",
+    "commit": "08d3284103b562a444b46660bcc5b65475b78c70",
     "path": "extensions/theme-packages/staff-party-original/1.3.0",
-    "manifestSha256": "0e05d4d93c4d860ff591cf50512015f6d24c1d0f6318a230ec1505de1e6fc541",
+    "manifestSha256": "1ae0f32103e147554adc7a97bc934d5912fc9ca17de46b78f80b561f50c5c9f0",
     "files": [
       {
         "path": "shared/art/backdrop.webp",
@@ -95,13 +95,13 @@
       },
       {
         "path": "theme/src/scene-model.ts",
-        "bytes": 5140,
-        "sha256": "88dcec02bb6017b11815467a0a57c76854acb917592141187eb8228a487b2e42"
+        "bytes": 5210,
+        "sha256": "34a0840e4c287692ab1e8e25493a9ae2ed241dbc6b3af91786fa8c77f7c81e6e"
       },
       {
         "path": "theme/src/style.css",
-        "bytes": 51158,
-        "sha256": "b0d8986091017b108c59869e186d3fad2d45f513263cd554de1dd6b55b7822e9"
+        "bytes": 51157,
+        "sha256": "68fa8368f820f3e0ac3b9a519817c1859398b74a46cf1b1b82fed66ab524bead"
       },
       {
         "path": "theme/theme.json",
