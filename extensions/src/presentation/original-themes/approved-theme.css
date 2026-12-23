@@ -2259,6 +2259,23 @@
   :is(.tz-win-name, .tz-win-score, .tz-win-headline) {
   text-shadow: none;
 }
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"]:not(
+    [data-native-layout="portrait"]
+  )
+  [data-royal-winner][data-scored-finale]
+  .tdz-stage-winner-trophy {
+  /* Between the logo and the title; the shared place covers this logo. */
+  top: 250px;
+  height: 340px;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"]:not(
+    [data-native-layout="portrait"]
+  )
+  [data-royal-winner]
+  .tz-win-headline {
+  /* The shared 680px lies inside the name box below. */
+  top: 608px;
+}
 .tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"]
   [data-royal-winner]
   .tz-win-name {

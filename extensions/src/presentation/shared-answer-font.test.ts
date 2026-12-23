@@ -3,11 +3,9 @@ import {
   grownSharedAnswerFont,
   largestSharedAnswerFont,
   settledAnswerFont,
+  wholeWordFont,
 } from "./shared-answer-font"
-import {
-  readableTextColor,
-  textContrast,
-} from "./show-themes/text-contrast"
+import { readableTextColor, textContrast } from "./show-themes/text-contrast"
 
 describe("shared answer typography", () => {
   it("keeps the theme ceiling when it fits all labels", () => {
@@ -27,6 +25,42 @@ describe("shared answer typography", () => {
   })
 })
 
+describe("words stay whole", () => {
+  // A box of 100px and a word 5.2px wide per pixel of type. While breaking is
+  // allowed the word never overflows, which is what hid the fault.
+  const measure = (perPixel: number) => {
+    let wrap = ""
+
+    return {
+      fits: (size: number) => wrap === "anywhere" || size * perPixel <= 100,
+      setWrap: (value: string) => {
+        wrap = value
+      },
+      wrap: () => wrap,
+    }
+  }
+
+  it("shrinks the shared size instead of cutting the longest word", () => {
+    const box = measure(5.2)
+    const size = wholeWordFont(
+      48,
+      box.fits,
+      box.setWrap,
+      largestSharedAnswerFont,
+    )
+    expect(box.wrap()).toBe("normal")
+    expect(size).toBeCloseTo(19.2, 0)
+  })
+
+  it("breaks only what no readable size can hold", () => {
+    const box = measure(60)
+    expect(
+      wholeWordFont(48, box.fits, box.setWrap, largestSharedAnswerFont),
+    ).toBe(48)
+    expect(box.wrap()).toBe("anywhere")
+  })
+})
+
 describe("answers that fit the theme size", () => {
   it("grows to the largest size that still fits, up to twice the theme", () => {
     expect(grownSharedAnswerFont(40, () => true)).toBe(80)
@@ -38,6 +72,9 @@ describe("answers that fit the theme size", () => {
     expect(settledAnswerFont("a", 36, false)).toBe(36)
     expect(settledAnswerFont("a", 42, true)).toBe(36)
     expect(settledAnswerFont("a", 30, true)).toBe(30)
+    // A box a pixel lower holds the voted size; it must not visibly shrink.
+    expect(settledAnswerFont("a", 35, true, (size) => size <= 36)).toBe(36)
+    expect(settledAnswerFont("a", 30, true, (size) => size <= 33)).toBe(30)
     expect(settledAnswerFont("b", 42, true)).toBe(42)
   })
 })

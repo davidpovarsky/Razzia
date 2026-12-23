@@ -950,3 +950,19 @@
   .rail {
   display: none;
 }
+
+/* These sample drawings carry their own words, so they are shown whole. Real
+   photos keep filling the frame. !important: on the live display the sheets
+   load in another order than in the preview, and the filling rule won there. */
+.tzv4-stage[data-theme-palette]:not([data-original-family])
+  :is(.answer-image, .photo-question-img):is(
+    [src*="/gallery/birthday-spotlight-example-family-"],
+    [src*="/gallery/perfect-pair-example-family-"],
+    [src*="/gallery/the-big-12-example-costume-"],
+    [src*="/gallery/through-the-years-example-archive-"],
+    [src*="/gallery/through-the-years-example-gathering-"],
+    [src*="/gallery/through-the-years-example-object-"]
+  ) {
+  object-fit: contain !important;
+  background: #fbf6ec;
+}
