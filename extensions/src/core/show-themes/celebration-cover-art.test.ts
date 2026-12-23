@@ -16,6 +16,15 @@ import {
 } from "./celebration-cover-art"
 import { showThemeRegistry } from "./registry"
 
+const anniversaryScenes: Record<string, string | undefined> = {
+  lobby: "lobby-delta",
+  question: "gameplay",
+  answerCards: "gameplay",
+  voting: "gameplay",
+  voteLock: "gameplay",
+  resultsReveal: "gameplay",
+}
+
 describe("original celebration cover identity", () => {
   it("retains the owner-approved full-resolution Big 12 cover from the current catalogue", () => {
     const artwork = celebrationCover("the-big-12")!
@@ -48,9 +57,21 @@ describe("original celebration cover identity", () => {
       expect(cover.url).toBe(artwork.url)
       expect(legacy.posterAssetId).not.toBe(definition.posterAssetId)
       for (const [slot, spec] of Object.entries(definition.slots)) {
-        if (slot !== "opening") {
-          expect(spec).toEqual(legacy.slots[slot as keyof typeof legacy.slots])
+        if (slot === "opening") {
+          continue
         }
+        const expected = structuredClone(
+          legacy.slots[slot as keyof typeof legacy.slots],
+        )
+        // 19c3ff3e gave Through the Years its own supplied scene pictures.
+        const scene =
+          game.id === "through-the-years" ? anniversaryScenes[slot] : undefined
+        if (scene) {
+          expected.variants.find(
+            ({ id }) => id === expected.defaultVariantId,
+          )!.backgroundAssetId = `through-the-years.anniversary.${scene}`
+        }
+        expect(spec).toEqual(expected)
       }
       for (const variant of definition.slots.opening.variants) {
         expect(variant.openingCover).toEqual(artwork.opening.layout)
