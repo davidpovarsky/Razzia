@@ -312,7 +312,7 @@ export function StageMotionLayer({
           ready,
           coldElapsedMs,
         }) && (
-          // Drawn with the scene: a later decode left a second of empty wall.
+          // Drawn together with the scene, not after a later decode.
           <img src={startUrl} alt="" decoding="sync" data-film-start="" />
         )}
       {enabled && (
