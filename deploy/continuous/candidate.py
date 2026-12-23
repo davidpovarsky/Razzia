@@ -22,6 +22,7 @@ IMAGE = re.compile(r"(?:sha256:|[a-z0-9._:/-]+@sha256:)[0-9a-f]{64}\Z")
 ID = re.compile(r"[0-9a-f]{64}\Z")
 CONTAINER = re.compile(r"(?:tadazz|tadazz-generation-[a-z][a-z0-9-]{0,63})\Z")
 VARIABLE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
+PACKAGE = re.compile(r"[a-z][a-z0-9-]{0,63}\Z")
 LIVE_BIND = "/app/config"
 RUNTIME_BIND = "/run/tadazz-continuous/slot"
 RESERVATIONS_BIND = "/run/tadazz-continuous/rooms"
@@ -68,6 +69,15 @@ def production_phone_lines(raw):
     require(isinstance(lines, dict) and lines.get("il") == "+972772263533",
             "unexpected Israeli phone configuration")
     return json.dumps({**lines, "uk": "+443331124923"}, separators=(",", ":"))
+
+
+def public_packages(names, current=""):
+    """A release may add reviewed public designs, but never silently drop one that is live."""
+    require(isinstance(names, list) and names and len(set(names)) == len(names)
+            and all(isinstance(name, str) and PACKAGE.fullmatch(name) for name in names),
+            "invalid public package list")
+    require(set(filter(None, current.split(","))) <= set(names), "a live public package would be removed")
+    return ",".join(names)
 
 
 def run(args, timeout=20):
@@ -175,6 +185,8 @@ def checked_manifest(state, receipt, manifest, state_path):
             "per-generation release settings belong to the provisioning manifest")
     if host == "tadazz-quiz-server":
         provisioned["TADA_SHARED_PHONE_LINES"] = production_phone_lines(env.get("TADA_SHARED_PHONE_LINES", "{}"))
+    if "publicPackages" in manifest:
+        provisioned["TADAZZ_PUBLIC_PACKAGE_IDS"] = public_packages(manifest["publicPackages"])
     spec = {
         "slot": name, "revision": slot["revision"], "image": image, "port": slot["port"],
         "config": str(config), "runtime": str(runtime), "reservations": str(reservations),
@@ -218,6 +230,9 @@ def execute(plan, wait_seconds):
     if "TADA_SHARED_PHONE_LINES" in plan["provisioned"]:
         require(production_phone_lines(anchor_env.get("TADA_SHARED_PHONE_LINES", "{}"))
                 == plan["provisioned"]["TADA_SHARED_PHONE_LINES"], "non-UK phone configuration changed")
+    if "TADAZZ_PUBLIC_PACKAGE_IDS" in plan["provisioned"]:
+        public_packages(plan["provisioned"]["TADAZZ_PUBLIC_PACKAGE_IDS"].split(","),
+                        anchor_env.get("TADAZZ_PUBLIC_PACKAGE_IDS", ""))
     ignore = {"PATH", *plan["provisioned"]}
     require(all(plan["env"].get(name) == value for name, value in anchor_env.items() if name not in ignore),
             "candidate runtime environment differs from active site settings")
