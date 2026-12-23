@@ -2219,3 +2219,8 @@ body:has(.sp-stage[data-sp-motion]),
     grid-column: auto;
   }
 }
+
+/* Last, so that it wins over the entrance of the title and the podium. */
+.sp-stage[data-sp-still] .sp-frame * {
+  animation: none !important;
+}

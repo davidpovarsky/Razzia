@@ -72,6 +72,18 @@ function staffMotion(snapshot: Snapshot) {
     : clip
 }
 
+/**
+ * A preview opened at a chapter waits at its start, with the film already on
+ * its last picture. Words that wait for the clock would leave empty paper.
+ */
+function stillPreview(s: Snapshot) {
+  return (
+    s.roomId === "read-only-package-preview" &&
+    s.paused &&
+    (s.phaseElapsedMs ?? 0) < 100
+  )
+}
+
 /** Long titles use smaller type, so that all of the title stays on the screen. */
 function titleFit(title: string): CSSProperties {
   const fit = Math.max(
@@ -1094,6 +1106,7 @@ export default function StaffParty(sdk: ThemeSDK) {
       data-sp-scene={scene}
       data-sp-motion={motion}
       data-sp-role={s.role}
+      data-sp-still={stillPreview(s) || undefined}
     >
       <div
         className="sp-frame"
