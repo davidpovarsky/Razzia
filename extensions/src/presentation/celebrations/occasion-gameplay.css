@@ -276,6 +276,13 @@
     font-weight: 700;
     box-shadow: 0 4px 9px #0006;
   }
+  /* Five narrow photo cards: smaller, so the number does not cover its tick. */
+  .answers[data-answer-layout="image"][data-count="5"] .answer-result-badge {
+    inset-inline-end: -8px;
+    height: 40px;
+    padding: 2px 12px;
+    font-size: 23px;
+  }
 
   .interlude-panel {
     inset: 14% 12%;

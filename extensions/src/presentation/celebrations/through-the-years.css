@@ -1491,4 +1491,17 @@
     .answer-image[src*="through-the-years-example-archive-"] {
     object-fit: contain !important;
   }
+  /* Three rows leave no height for a score strip: with one, the shared answer
+     size dropped to its minimum. The score stands beside the answer instead. */
+  .answers[data-count="5"][data-answer-layout="text"]:not(.recap-answers)
+    .choice-slot[data-answer-layout="text"] {
+    .answer-figure {
+      padding: 16px 230px 16px 130px;
+      translate: none;
+    }
+    .result-percentage {
+      inset: 50% 34px auto auto;
+      translate: 0 -50%;
+    }
+  }
 }

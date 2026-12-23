@@ -1002,6 +1002,13 @@
     inset: 392px 110px auto !important;
     gap: 40px;
   }
+  /* Two or three cards stay card-shaped; full width cropped the faces. */
+  .answers[data-count="2"]:not(.recap-answers)[data-answer-layout="image"] {
+    inset: 392px 470px auto !important;
+  }
+  .answers[data-count="3"]:not(.recap-answers)[data-answer-layout="image"] {
+    inset: 392px 270px auto !important;
+  }
   .choice-slot[data-answer-layout="image"][data-result] .answer-card {
     height: 548px;
     padding: 30px 30px 84px;
