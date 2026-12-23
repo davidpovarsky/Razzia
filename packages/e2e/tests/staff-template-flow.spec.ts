@@ -205,7 +205,7 @@ test("Staff template: real review, cancellation, native build, private install a
         true,
       )
       expect(receipt.manifest.contents.at(0)?.themeRef).toBe(
-        "staff-party-original@1.2.1",
+        "staff-party-original@1.3.0",
       )
       await expect(load).toBeEnabled()
       await expect(load).toHaveText(copy.again)

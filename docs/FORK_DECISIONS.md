@@ -154,6 +154,7 @@ recorded" when it is unknown.
   Longer questions wrap to two lines instead.
 - **If undone:** the clock covers the end of long one-line questions.
 - **Guard:** `celebration-title-clock.test.ts`.
+
 ## 2026-12-23: Time Travellers starts without the pyramids question
 
 - **Request:** the customer asked to remove "Which ancient civilization built
@@ -166,6 +167,7 @@ recorded" when it is unknown.
   show and needs a new review before it can ever be mounted.
 - **Guard:** `public-demo-catalogue.test.ts`, "starts Time Travellers without
   the removed ancient civilisation question".
+
 ## 2026-12-23: The editor holds a finished transition, it does not pause it
 
 - **Problem:** Office round slides last one second, but their brushstroke and
@@ -177,6 +179,7 @@ recorded" when it is unknown.
 - **If undone:** the subtitle is missing on the canvas after Play.
 - **Guard:** `studio-scene-preview-model.test.ts`, "holds a finished transition
   instead of freezing its entrance".
+
 ## 2026-12-23: Occasion games follow the approved question and standings designs
 
 - **Decision:** `occasion-gameplay.css` gives Perfect Pair and Birthday Spotlight one
@@ -225,6 +228,7 @@ recorded" when it is unknown.
   before, and "Hide names" still hides everything.
 - **If undone:** the join screen of a normal phone game stays empty.
 - **Guard:** `public-directory.lobby-projection.test.ts`.
+
 ## 2026-12-23: Standings art is taken from the supplied originals
 
 - **Decision:** Perfect Pair standings use the first frame of the supplied podium
@@ -308,3 +312,41 @@ recorded" when it is unknown.
 - **Rejected:** covering the marks with panels, crops or blur, which the design
   owner forbids and which left visible blank boxes in `how` and `round`.
 - **Guard:** `withheld-media.test.ts`, and publication refuses these files.
+## 2026-12-23: One theme document for the whole room
+
+- **Problem:** the display of a package game loaded a new sandbox document at
+  every question, and a hidden document is an empty stage. Staff Party was blank
+  for about half a second a question, 2.4 seconds on a slow computer and up to 12
+  on a busy server, while the clock ran. Office kept its document, but a renewed
+  ticket changed its address and reloaded it once the ticket was four minutes old.
+- **Decision:** a room, role and theme release has one document. It stays through
+  all questions, and the last picture stays until the next one is complete. A
+  picture that is not ready within 1.5 seconds no longer holds the screen.
+- **Security:** nothing is weaker. The ticket only admits the load; the document
+  never uses it again, because its policy forbids connections and its assets are
+  embedded. The sandbox, opaque origin, policy, message channel and the check of
+  room, question, epoch and role on every message are unchanged. A new document
+  still needs a fresh ticket, and another room, role, theme or release always
+  gets a new document.
+- **Rejected:** a second hidden frame that loads ahead (twice the memory on a
+  slow computer) and a longer ticket (it would weaken the admission).
+- **If undone:** the stage is empty at the start of every question.
+- **Guard:** `question-family.test.ts` and `qa/package-stage-continuity.mjs`.
+
+## 2026-12-23: Office cards enter before the vote is shown
+
+- **Problem:** both published Office versions show their cards at once when a
+  vote begins. With late photos the title was still moving, and stood with half
+  the clock on text-only cards for one to two seconds.
+- **Decision:** the host keeps the display on the package's own card entrance
+  until the title has settled (1.3 seconds, 3.2 when a photo is missing). The
+  real clock and the votes run on. Published packages stay unchanged.
+- **Guard:** `question-family.test.ts`, "answer card entrance".
+
+## 2026-12-23: Staff Party writes its own staffroom register
+
+- **Decision:** from 1.3.0 the package draws the join screen of "One themed join
+  screen for every game" in its folder and paper design, and the platform adds no
+  board below it. Published versions keep the platform's board.
+- **Guard:** `staff-scene-motion.test.ts`, `scene-model.test.mts` and the register
+  screens of `qa/theme-package-fit`.

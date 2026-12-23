@@ -1,6 +1,8 @@
 import {
   hasStaffClosingCopy,
+  staffMotionFollowsClock,
   staffMotionLoops,
+  staffPodiumLandedMs,
   type StaffMotionClip,
 } from "../../core/staff-scene-motion"
 import type { RuntimeSnapshot } from "../../core/packages/protocol"
@@ -62,10 +64,12 @@ export function staffMotionFor(
 export function StaffPartyMotionLayer({
   clip,
   snapshot,
+  onLanded,
   onPosterUnavailable,
 }: {
   clip: StaffMotionClip
   snapshot: Pick<RuntimeSnapshot, "paused" | "reducedMotion" | "phaseElapsedMs">
+  onLanded?: () => void
   onPosterUnavailable?: () => void
 }) {
   const path = `${base}/${staffMotion[clip]}`
@@ -78,10 +82,17 @@ export function StaffPartyMotionLayer({
       clip={clip}
       className="tdz-staff-motion-image"
       loop={staffMotionLoops(clip, version)}
+      followClock={staffMotionFollowsClock(clip, version)}
       closingPrelude={clip === "outro"}
       paused={snapshot.paused}
       reducedMotion={snapshot.reducedMotion}
       elapsedMs={snapshot.phaseElapsedMs}
+      settledAtMs={
+        clip === "leaderboard" && staffMotionFollowsClock(clip, version)
+          ? staffPodiumLandedMs
+          : undefined
+      }
+      onSettled={onLanded}
       onPosterUnavailable={onPosterUnavailable}
     />
   )

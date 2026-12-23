@@ -57,6 +57,7 @@ import { resolveTadazzAudioPolicy } from "../tadazz-audio-policy"
 import { previewNativeLabels } from "./i18n"
 import { packagePreviewScene } from "./package-preview-scene"
 import { previewRoom } from "./preview-room"
+import { drawsOwnRegister } from "../../core/staff-scene-motion"
 import { LiveLobbyPlayers } from "../room-join/live-players"
 import { packageRevealStage } from "../package-runtime/reveal-clock"
 import { PackagePreviewAudioEffects } from "../package-runtime/use-package-reveal"
@@ -629,6 +630,7 @@ export function PackageApplicationPreviewStage({
     frame.role !== "player" &&
     phase === "lobby" &&
     !atelier &&
+    !drawsOwnRegister(theme.definition) &&
     preview.directory.playerDisplay &&
     preview.directory.playerDisplay !== "hidden"
 

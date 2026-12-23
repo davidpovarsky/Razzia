@@ -1,4 +1,7 @@
-import { reconnectPlayerBeforeResult } from "@razzia/web/features/game/utils/player-presentation"
+import {
+  playerAfterResult,
+  reconnectPlayerBeforeResult,
+} from "@razzia/web/features/game/utils/player-presentation"
 import { EVENTS } from "@razzia/common/constants"
 import { STATUS } from "@razzia/common/types/game/status"
 import PlayerGameView from "@razzia/web/features/game/components/PlayerGameView"
@@ -98,7 +101,10 @@ const PlayerGamePage = () => {
 
   useEvent(EVENTS.GAME.STATUS, ({ name, data }) => {
     if (name in GAME_STATE_COMPONENTS) {
-      updatePlayer({ status: createStatus(name, data) })
+      updatePlayer(({ status: previous, player }) => ({
+        status: createStatus(name, data),
+        player: playerAfterResult(previous, name, player),
+      }))
     }
   })
 

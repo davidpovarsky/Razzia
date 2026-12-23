@@ -109,6 +109,8 @@ export {
 export {
   createPackageQuestionAdmission,
   packageQuestionContentSupported,
+  packageCardsEntrance,
+  packageTicketUsable,
   packageUsesSandboxForPhase,
   selectPackageFrame,
 } from "./package-runtime/question-family"

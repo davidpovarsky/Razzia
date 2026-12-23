@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { lateFilmPosition } from "../../core/staff-scene-motion"
 import { usePlatformClosingState } from "../platform-closing"
 import "./stage-motion-layer.css"
 
@@ -21,8 +22,11 @@ export function StageMotionLayer({
   paused = false,
   reducedMotion = false,
   play = true,
+  followClock = false,
   elapsedMs,
   onSweep,
+  settledAtMs,
+  onSettled,
   onPosterUnavailable,
 }: {
   videoUrl: string
@@ -39,8 +43,14 @@ export function StageMotionLayer({
   paused?: boolean
   reducedMotion?: boolean
   play?: boolean
+  /** A film that starts late continues at the scene clock (never after a pause). */
+  followClock?: boolean
   elapsedMs?: number
   onSweep?: (active: boolean) => void
+  /** Reports the picture on the screen, not the clock: words may stand on it now.
+   * The poster is the last picture of a film, so without a film it is settled. */
+  settledAtMs?: number
+  onSettled?: () => void
   onPosterUnavailable?: () => void
 }) {
   const closing = usePlatformClosingState()
@@ -69,6 +79,11 @@ export function StageMotionLayer({
     !failed &&
     (loop || (coldElapsedMs ?? 0) < durationMs)
   const held = paused || motion.paused
+  const [mountedAt] = useState(() => performance.now())
+  const wasHeld = useRef(false)
+  useEffect(() => {
+    wasHeld.current ||= held
+  }, [held])
 
   useEffect(() => {
     const stage = host.current?.closest(".tzv4-stage")
@@ -186,6 +201,53 @@ export function StageMotionLayer({
     }
   }, [enabled, loop, loopTransitionPosterUrl])
 
+  const settle = useRef(onSettled)
+  useEffect(() => {
+    settle.current = onSettled
+  })
+  useEffect(() => {
+    if (settledAtMs === undefined || !motion.ready) {
+      return
+    }
+
+    const element = video.current
+    if (!enabled || !element) {
+      settle.current?.()
+      return
+    }
+
+    let frameId: number | undefined
+    const check = (seconds: number) => {
+      if (element.ended || seconds * 1000 >= settledAtMs) {
+        settle.current?.()
+        return true
+      }
+      return false
+    }
+    const onFrame: VideoFrameRequestCallback = (_time, frame) => {
+      if (!check(frame.mediaTime)) {
+        frameId = element.requestVideoFrameCallback(onFrame)
+      }
+    }
+    const onEnded = () => check(element.duration)
+    const onTimeUpdate = () => check(element.currentTime)
+    const frames = typeof element.requestVideoFrameCallback === "function"
+    if (frames) {
+      frameId = element.requestVideoFrameCallback(onFrame)
+    } else {
+      element.addEventListener("timeupdate", onTimeUpdate)
+    }
+    element.addEventListener("ended", onEnded)
+
+    return () => {
+      if (frameId !== undefined) {
+        element.cancelVideoFrameCallback(frameId)
+      }
+      element.removeEventListener("timeupdate", onTimeUpdate)
+      element.removeEventListener("ended", onEnded)
+    }
+  }, [enabled, motion.ready, settledAtMs])
+
   useEffect(() => {
     if (held) {
       seamBlend.current?.pause()
@@ -206,7 +268,12 @@ export function StageMotionLayer({
     >
       {!posterMissing && (
         <img
-          src={(ended || (!loop && (elapsedMs ?? 0) >= durationMs)) && holdPosterUrl ? holdPosterUrl : posterUrl}
+          src={
+            (ended || (!loop && (elapsedMs ?? 0) >= durationMs)) &&
+            holdPosterUrl
+              ? holdPosterUrl
+              : posterUrl
+          }
           alt=""
           fetchPriority="high"
           onError={() => {
@@ -238,17 +305,30 @@ export function StageMotionLayer({
                 : Math.min(seconds, item.duration)
             }
           }}
-          onPlaying={() => {
+          onPlaying={(event) => {
+            const item = event.currentTarget
+            const late =
+              followClock && !wasHeld.current
+                ? lateFilmPosition(
+                    item,
+                    (coldElapsedMs ?? 0) + performance.now() - mountedAt,
+                  )
+                : undefined
+            if (late !== undefined) {
+              item.currentTime = late
+            }
             started.current = true
             setReady(true)
             onSweep?.(true)
           }}
-          onEnded={!loop && (holdPoster || holdPosterUrl)
-            ? () => {
-                setEnded(true)
-                setReady(false)
-              }
-            : undefined}
+          onEnded={
+            !loop && (holdPoster || holdPosterUrl)
+              ? () => {
+                  setEnded(true)
+                  setReady(false)
+                }
+              : undefined
+          }
           onError={() => {
             onSweep?.(false)
             setFailed(true)

@@ -23,8 +23,9 @@ import {
   themeControlLabels,
   type ThemeSDK,
 } from "@tadazz/theme-sdk"
+import { StaffRegister } from "./staff-register"
 import { OriginalConfetti, OriginalTrophy } from "./original-artwork"
-import { connectedPlayerCountLabel, staffPartyCopy } from "./messages"
+import { staffPartyCopy } from "./messages"
 import {
   authoredRound,
   audienceFavoriteIds,
@@ -269,101 +270,89 @@ function Lobby({ sdk }: SceneProps) {
   const { snapshot: s } = sdk
   const copy = staffPartyCopy(s.locale)
   const labels = themeControlLabels(s.locale)
-  const roster = displayRoster(s)
-  const publicCount = s.roster?.filter((player) => player.connected).length
+  const people = displayRoster(s)
   const extraNumbers = secondaryJoinNumbers(s)
   // "Staff Party — Out of Office!" reads as a folder tab and its title.
   const [, tab, own] = /^(.{3,24}?)\s+[—–]\s+(.+)$/u.exec(s.title.trim()) ?? []
   const title = own ?? (s.title || copy.themeName)
-  const rosterFit = Math.max(
-    0.5,
-    Math.min(1, Math.sqrt(18 / Math.max(1, roster?.length ?? 0))),
-  )
+  const joining = Boolean(s.joinPhoneNumber || s.joinCode || s.joinUrl)
+  const web = Boolean(s.joinUrl) && s.lobby?.joinMode !== "phone-only"
+  const pinStep = s.joinPhoneNumber || web ? "2 · " : ""
 
   return (
     <section className="sp-scene" data-staff-party-scene="lobby">
-      <div className="sp-lobby-grid">
-        <ThemeElement
-          elementId="theme:brand"
-          className="sp-lobby-mark"
-          style={
-            {
-              "--sp-title-fit": (
-                fitText([title], { width: 82, height: 52, max: 21, min: 6 }) /
-                21
-              ).toFixed(3),
-            } as CSSProperties
-          }
-        >
-          <p className="sp-eyebrow">{tab ?? copy.staffParty}</p>
-          <QuestionTitle className="sp-lobby-title">{title}</QuestionTitle>
-          <SceneSubtitle snapshot={s} />
-        </ThemeElement>
-        <div className="sp-join-block">
-          <h2 className="sp-section-title">{copy.howToJoin}</h2>
-          <RoomJoin
-            className="sp-room-join"
+      <div className="sp-lobby-grid" data-register={Boolean(people)}>
+        <div className="sp-join-folder" data-joining={joining}>
+          <ThemeElement
+            elementId="theme:brand"
+            className="sp-lobby-mark"
             style={
-              { "--sp-pin-label": JSON.stringify(labels.pin) } as CSSProperties
+              {
+                "--sp-title-fit": (
+                  fitText([title], {
+                    width: 92,
+                    height: 24,
+                    max: 7.8,
+                    min: 4.4,
+                  }) / 7.8
+                ).toFixed(3),
+              } as CSSProperties
             }
-            showQR={
-              s.lobby?.showQr !== false && s.lobby?.joinMode !== "phone-only"
-            }
-            qrSize={148}
-          />
-          {extraNumbers.length ? (
-            <div className="sp-extra-phones" aria-label={labels.phone}>
+          >
+            <p className="sp-eyebrow">{tab ?? copy.staffParty}</p>
+            <QuestionTitle className="sp-lobby-title">{title}</QuestionTitle>
+            <SceneSubtitle snapshot={s} />
+          </ThemeElement>
+          {joining ? (
+            <div
+              className="sp-join-steps"
+              style={
+                {
+                  "--sp-phone-units": Math.max(
+                    12,
+                    ...[s.joinPhoneNumber ?? "", ...extraNumbers].map(
+                      (number) => Array.from(number).length,
+                    ),
+                  ),
+                  "--sp-phone-label": JSON.stringify(`1 · ${copy.callNumber}`),
+                  "--sp-pin-label": JSON.stringify(
+                    `${pinStep}${copy.enterPin}`,
+                  ),
+                } as CSSProperties
+              }
+            >
+              <RoomJoin
+                className="sp-room-join"
+                showQR={web && s.lobby?.showQr !== false}
+                qrSize={148}
+              />
               {extraNumbers.map((number) => (
-                <bdi dir="ltr" key={number}>
+                <bdi
+                  className="sp-extra-phone"
+                  dir="ltr"
+                  key={number}
+                  aria-label={labels.phone}
+                >
                   {number}
                 </bdi>
               ))}
+              {s.lobbyInstructions?.length ? null : (
+                <p className="sp-stay">
+                  {s.joinPhoneNumber ? (
+                    <strong>{copy.stayOnLine} </strong>
+                  ) : null}
+                  {copy.hostStarts}
+                </p>
+              )}
             </div>
           ) : null}
-          <aside className="sp-players-panel" aria-label={copy.joining}>
-            {publicCount !== undefined ? (
-              <p className="sp-player-count">
-                <strong>{formatNumber(s.locale, publicCount)}</strong>{" "}
-                {connectedPlayerCountLabel(s.locale, publicCount)}
-              </p>
-            ) : null}
-            {roster?.length ? (
-              <ul
-                className="sp-players"
-                style={
-                  { "--sp-roster-fit": rosterFit.toFixed(3) } as CSSProperties
-                }
-              >
-                {roster.map((player) => (
-                  <li
-                    key={player.id}
-                    data-connected={player.connected ? "true" : "false"}
-                  >
-                    <i aria-hidden="true">
-                      {Array.from(player.label.trim())[0] || "•"}
-                    </i>
-                    <bdi>{player.label}</bdi>
-                    <span
-                      className="sp-connection"
-                      role="img"
-                      aria-label={
-                        player.connected ? copy.connected : copy.disconnected
-                      }
-                    >
-                      {player.connected ? "✓" : "—"}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {publicCount === undefined || publicCount === 0 ? (
-              <p className="sp-waiting">
-                <i aria-hidden="true" />
-                {s.labels.waiting}
-              </p>
-            ) : null}
-          </aside>
+          {people || joining ? null : (
+            <p className="sp-waiting">{s.labels.waiting}</p>
+          )}
         </div>
+        {people ? (
+          <StaffRegister people={people} snapshot={s} still={stillPreview(s)} />
+        ) : null}
       </div>
       <MediaContent sdk={sdk} />
     </section>
@@ -826,6 +815,12 @@ function QuestionScene({ sdk }: SceneProps) {
   )
 }
 
+// The drawers of the film hop, so words that come too early stand beside their
+// plates. The host reports when they have landed on the screen; a clock cannot
+// know that, because a slow computer shows the film late. Without a report the
+// words still come after this time.
+const podiumWithoutReportMs = 6500
+
 function Standings({ sdk }: SceneProps) {
   const { snapshot: s } = sdk
   const copy = staffPartyCopy(s.locale)
@@ -834,6 +829,8 @@ function Standings({ sdk }: SceneProps) {
   const count = s.leaders.length
   const standings = count > 43 ? "list" : count > 13 ? "side" : "podium"
   const film = staffMotion(s) === "leaderboard"
+  const waiting =
+    film && !s.mediaSlots?.some((slot) => slot.key === "staff-motion:landed")
   const [elapsedOnMount] = useState(s.phaseElapsedMs ?? 0)
   const title = s.cardTitle || labels.leaderboard
   const top = s.leaders.slice(0, 3)
@@ -855,7 +852,7 @@ function Standings({ sdk }: SceneProps) {
             : 3
   const style = {
     ...titleFit(title),
-    "--sp-motion-delay": `${film ? Math.max(0, 2450 - elapsedOnMount) : 0}ms`,
+    "--sp-motion-delay": `${waiting ? podiumWithoutReportMs - elapsedOnMount : 0}ms`,
     "--sp-score-fit": fitText(
       top.map((leader) => labels.points(leader.score)),
       {
@@ -874,6 +871,7 @@ function Standings({ sdk }: SceneProps) {
       className={s.leaders.length ? "sp-podium-scene" : "sp-scene"}
       data-staff-party-scene="leaderboard"
       data-film={film}
+      data-waiting={waiting}
       data-podium={Math.min(3, count)}
       data-standings={standings}
       style={style}
