@@ -61,6 +61,13 @@ const isFramedOccasion = (
 ) =>
   isPerfectPairTheme(definition) || definition?.id === "birthday-spotlight"
 
+const isOccasion = (
+  definition: Parameters<typeof isPerfectPairTheme>[0],
+) =>
+  isFramedOccasion(definition) ||
+  isThroughTheYearsTheme(definition) ||
+  definition?.id === "the-big-12"
+
 export function labelsFor(data: TadazzV4Data): TadazzV4Labels {
   return {
     ...TADAZZ_V4_LABELS,
@@ -85,6 +92,12 @@ export function StageIdentityV4({
   const tx = labelsFor(data)
 
   if (scene === "z-wipe" || scene === "interlude") {
+    return null
+  }
+
+  // Standings of the occasion games carry the round in their heading; the last
+  // question's chip lay across it.
+  if (scene === "leaderboard" && isOccasion(theme?.definition)) {
     return null
   }
 

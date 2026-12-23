@@ -12,6 +12,8 @@ const big12 = read("./big12-redesign.css")
 const cinematic = read("./big12-cinematic.css")
 const birthday = read("./birthday-motion.css")
 const years = read("./through-the-years.css")
+const stage = read("../tadazz-v4/celebration-stage.css")
+const pairFonts = read("../perfect-pair-instructions/perfect-pair-fonts.css")
 const publicRoot = new URL("../../../../packages/web/public/", import.meta.url)
 
 describe("occasion game screens follow the approved designs", () => {
@@ -23,22 +25,59 @@ describe("occasion game screens follow the approved designs", () => {
     }
   })
 
-  it("never cuts an answer word in two", () => {
+  const occasions = [
+    "perfect-pair",
+    "birthday-spotlight",
+    "through-the-years",
+    "the-big-12",
+  ]
+
+  it("never cuts a word in two in any occasion game", () => {
     // StageFitText sets overflow-wrap inline, so only !important reaches it.
-    for (const css of [gameplay, big12]) {
-      expect(css).toContain("overflow-wrap: normal !important")
+    // Without this, "Manchester" broke and the shared size did not shrink.
+    const rule =
+      /([^{}]*)\{\s*overflow-wrap: normal !important;\s*word-break: normal !important;/u.exec(
+        stage,
+      )?.[1]
+    expect(rule).toContain(".stage-fit-text")
+    expect(rule).toContain(".answer-title")
+    for (const game of occasions) {
+      expect(rule).toContain(`[data-theme-palette="${game}"]`)
     }
   })
 
   it("keeps the wording inside demonstration drawings whole", () => {
-    expect(birthday).toMatch(
-      /birthday-spotlight-example-family-"\] \{\s*object-fit: contain/u,
-    )
-    expect(years).toMatch(
-      /through-the-years-example-archive-"\] \{\s*object-fit: contain/u,
-    )
+    const rule = /([^{}]*)\{\s*object-fit: contain !important;/u.exec(
+      stage,
+    )?.[1]
+    for (const drawing of [
+      "birthday-spotlight-example-family-",
+      "perfect-pair-example-family-",
+      "the-big-12-example-costume-",
+      "through-the-years-example-archive-",
+      "through-the-years-example-gathering-",
+      "through-the-years-example-object-",
+    ]) {
+      expect(rule).toContain(drawing)
+    }
     expect(big12).toMatch(
       /the-big-12-example-handwriting-"\][\s\S]{0,120}object-fit: contain/u,
+    )
+  })
+
+  it("defines every font face the occasion games name", () => {
+    // Deleting the old lobby sheet removed Perfect Pair's only definition.
+    expect(pairFonts).toContain("--pp-font:")
+    for (const family of ["Heebo Perfect Pair"]) {
+      expect(pairFonts).toMatch(
+        new RegExp(`@font-face \\{\\s*font-family: "${family}"`, "u"),
+      )
+    }
+    for (const [, path] of pairFonts.matchAll(/url\("([^"]+)"\)/gu)) {
+      expect(existsSync(new URL(`.${path}`, publicRoot))).toBe(true)
+    }
+    expect(read("../tadazz-v4/TadazzV4Stage.tsx")).toContain(
+      'import "../perfect-pair-instructions/perfect-pair-fonts.css"',
     )
   })
 

@@ -771,12 +771,3 @@
     }
   }
 }
-/* These drawings carry their own wording; filling the tall frame cut both ends
-   of "Replace with your photo". The surround is the drawing's own paper. */
-.tzv4-stage[data-theme-palette="birthday-spotlight"]
-  .choice-slot
-  .answer-card
-  .answer-image[src*="birthday-spotlight-example-family-"] {
-  object-fit: contain;
-  background: #fbf6ec;
-}

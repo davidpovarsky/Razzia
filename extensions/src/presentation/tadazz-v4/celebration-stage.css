@@ -950,3 +950,33 @@
   .rail {
   display: none;
 }
+
+/* No word of the four occasion games is ever cut in two. StageFitText allows a
+   break inside words, so a cut word counted as fitting and the size never
+   shrank. Its style is inline, so only !important reaches it. */
+.tzv4-stage[data-theme-palette]:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"],
+    [data-theme-palette="the-big-12"]
+  ):not([data-original-family]):not([data-native-layout="portrait"])
+  :is(.stage-fit-text, .answer-title, .photo-option-label) {
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+/* These sample drawings carry their own words, so they are shown whole. Real
+   photos keep filling the frame. !important: on the live display the sheets
+   load in another order than in the preview, and the filling rule won there. */
+.tzv4-stage[data-theme-palette]:not([data-original-family])
+  :is(.answer-image, .photo-question-img):is(
+    [src*="/gallery/birthday-spotlight-example-family-"],
+    [src*="/gallery/perfect-pair-example-family-"],
+    [src*="/gallery/the-big-12-example-costume-"],
+    [src*="/gallery/through-the-years-example-archive-"],
+    [src*="/gallery/through-the-years-example-gathering-"],
+    [src*="/gallery/through-the-years-example-object-"]
+  ) {
+  object-fit: contain !important;
+  background: #fbf6ec;
+}
