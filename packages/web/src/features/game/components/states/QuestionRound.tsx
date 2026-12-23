@@ -119,6 +119,7 @@ export default function QuestionRound({ data }: { data: QuestionRoundData }) {
           questionDecoration={presentation.questionDecoration}
           epoch={[presentation.identity, presentation.sequence].join(":")}
           compact={!questionOnly}
+          plate={viewRole === "player"}
           titleTestId={
             questionOnly ? "show-question-title" : "game-question-title"
           }

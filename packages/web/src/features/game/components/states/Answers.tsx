@@ -25,6 +25,7 @@ import { useViewRole } from "@razzia/web/features/game/contexts/view-role-contex
 import { useEvent } from "@razzia/web/features/game/contexts/socket-context"
 import { usePlayerAnswer } from "../use-player-answer"
 import { usePlayerStore } from "@razzia/web/features/game/stores/player"
+import { PLAYER_TEXT_PLATE } from "@razzia/web/features/game/utils/player-text-plate"
 import { SFX } from "@razzia/web/features/game/utils/constants"
 import { QUESTION_REGISTRY } from "@razzia/web/features/questions"
 import useScreenSize from "@razzia/web/hooks/useScreenSize"
@@ -248,7 +249,10 @@ const Answers = ({
             <h2
               data-testid="game-question-title"
               className={clsx(
-                "text-center leading-tight font-bold break-words text-white drop-shadow-lg",
+                "text-center leading-tight font-bold break-words",
+                viewRole === "player"
+                  ? PLAYER_TEXT_PLATE
+                  : "text-white drop-shadow-lg",
                 (() => {
                   if (isUltraCompact) {
                     return "text-sm sm:text-base"
@@ -307,7 +311,8 @@ const Answers = ({
                 )}
               </QuestionDialog>
             ) : (
-              <QuestionMedia loopVideo
+              <QuestionMedia
+                loopVideo
                 media={media}
                 alt={question}
                 reveal={

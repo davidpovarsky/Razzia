@@ -3,6 +3,7 @@ import { NativeRazziaQuestion } from "@razzia/extensions/presentation"
 import type { CommonStatusDataMap } from "@razzia/common/types/game/status"
 import { type QuestionReveal } from "@razzia/extensions/core"
 
+import { useViewRole } from "@razzia/web/features/game/contexts/view-role-context"
 import { SFX } from "@razzia/web/features/game/utils/constants"
 import { useEffect } from "react"
 import useSound from "use-sound"
@@ -16,6 +17,7 @@ const Question = ({
   data: { question, media, cooldown },
   hideHeading,
 }: Props) => {
+  const viewRole = useViewRole()
   const [sfxShow] = useSound(SFX.SHOW_SOUND, { volume: 0.5 })
   const {
     effectiveExtensionState,
@@ -48,6 +50,7 @@ const Question = ({
     <NativeRazziaQuestion
       data={{ question, media, cooldown }}
       hideHeading={hideHeading}
+      plate={viewRole === "player"}
       stageAnimations={stageAnimations}
       questionDecoration={questionDecoration}
       epoch={activeKey}

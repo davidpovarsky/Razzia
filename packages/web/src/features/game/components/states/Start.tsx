@@ -2,6 +2,8 @@ import { EVENTS } from "@razzia/common/constants"
 import type { CommonStatusDataMap } from "@razzia/common/types/game/status"
 import { useEvent } from "@razzia/web/features/game/contexts/socket-context"
 import { SFX } from "@razzia/web/features/game/utils/constants"
+import { PLAYER_TEXT_PLATE } from "@razzia/web/features/game/utils/player-text-plate"
+import { useViewRole } from "@razzia/web/features/game/contexts/view-role-context"
 import clsx from "clsx"
 import { useState } from "react"
 import useSound from "use-sound"
@@ -11,6 +13,7 @@ interface Props {
 }
 
 const Start = ({ data: { time, subject } }: Props) => {
+  const viewRole = useViewRole()
   const [showTitle, setShowTitle] = useState(true)
   const [cooldown, setCooldown] = useState(time)
 
@@ -31,7 +34,14 @@ const Start = ({ data: { time, subject } }: Props) => {
   return (
     <section className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center">
       {showTitle ? (
-        <h2 className="anim-show text-center text-3xl font-bold text-white drop-shadow-lg md:text-4xl lg:text-5xl">
+        <h2
+          className={clsx(
+            "anim-show text-center text-3xl font-bold md:text-4xl lg:text-5xl",
+            viewRole === "player"
+              ? PLAYER_TEXT_PLATE
+              : "text-white drop-shadow-lg",
+          )}
+        >
           {subject}
         </h2>
       ) : (
