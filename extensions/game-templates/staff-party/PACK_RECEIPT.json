@@ -1,13 +1,13 @@
 {
   "format": "tadazz-staff-template-pack",
   "sourceBase": "03b0c39a6bd911ba5201cf5c66de32d0ec7e23cc",
-  "themeCommit": "d10591b5746b40c0f85d4357e8f28e0b8e9d0f02",
+  "themeCommit": "27d02086b4ec8db27ac21c53617e93921b93deda",
   "originalWorkbookSha256": "e35451b2c2081ac8d590c2e77496f0c7eb3269aeaf36124205c3e081e8ee37f1",
   "gameSha256": "7861bf34d836a42149ae0b778f4a627a1f99795e569637c1d13852e920050133",
   "artifact": {
     "path": "packages/web/public/tadazz-show/templates/staff-party/1.3.0/staff-party-template.tadazz",
-    "bytes": 983082,
-    "sha256": "e5d45ab885a572073bfc1830479ed840a96e21bcb3b92eaab542bd07f7c55c1f"
+    "bytes": 983080,
+    "sha256": "c236f918d4505035e1d298f02ff8aa0c4a58c22f7da236388058b49bf5fc7eb2"
   },
   "coverSha256": "aa2c6b6bb8ee9c653b2a3515892552fabd21603b76bd7df442a110dd62d7d409",
   "themeInputs": [
@@ -88,8 +88,8 @@
     },
     {
       "path": "theme/src/style.css",
-      "bytes": 50273,
-      "sha256": "660a44eed95947c0e1f222aefaf532bc93986d5ff25b66a94cba96da01c8c7a4"
+      "bytes": 50271,
+      "sha256": "0907b7b07baeca07485319945fb9552e464cf74c6aa13d2bef45b650b70f64d7"
     },
     {
       "path": "theme/theme.json",
