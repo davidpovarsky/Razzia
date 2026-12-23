@@ -5,12 +5,13 @@ import {
   audienceFavoriteIds,
   confirmedWinners,
   displayRoster,
+  fitText,
   formatNumber,
   staffPartyScene,
   responseCount,
   secondaryJoinNumbers,
   type Snapshot,
-} from "../1.2.1/theme/src/scene-model.ts"
+} from "../1.3.0/theme/src/scene-model.ts"
 
 // Unit-level public snapshots only. These controls are not native product acceptance.
 function snapshot(changes: Partial<Snapshot> = {}): Snapshot {
@@ -152,11 +153,19 @@ test("participant details remain manager-only and obey hidden roster policy", ()
       snapshot({
         role: "manager",
         roster,
-        lobby: { playerDisplay: "registered" },
       }),
     ),
     roster,
   )
+  // The host draws its own board of names here; a second list would repeat it.
+  for (const playerDisplay of ["registered", "connected"] as const) {
+    assert.equal(
+      displayRoster(
+        snapshot({ role: "manager", roster, lobby: { playerDisplay } }),
+      ),
+      undefined,
+    )
+  }
   assert.equal(displayRoster(snapshot({ role: "manager" })), undefined)
 })
 
@@ -261,4 +270,14 @@ test("unknown or zero poll counts cannot manufacture an audience favourite", () 
       [],
     )
   }
+})
+
+test("answer text takes the largest size that breaks no word and fits its lines", () => {
+  const box = { width: 80, height: 74, max: 16.5, min: 7.5 }
+  assert.equal(fitText(["Yes", "No"], box), box.max)
+  const long = fitText(["An endless snack cupboard", "A massage chair"], box)
+  // 1.2.1 broke this word as "cupboar-d".
+  assert.ok(long < box.max && long > box.min)
+  assert.ok(fitText(["תיבת דואר ריקה"], box) > 12)
+  assert.equal(fitText(["Uninterruptedly ".repeat(30)], box), box.min)
 })

@@ -6,7 +6,7 @@ import {
   usesStaffPartyMotion,
 } from "./staff-scene-motion"
 
-const definition = { id: "staff-party-original", version: "1.2.1" }
+const definition = { id: "staff-party-original", version: "1.3.0" }
 
 describe("Staff Party themed closing", () => {
   it("does not replay the stamp when the shipped closing already shows it", () => {
@@ -48,17 +48,20 @@ describe("Staff Party themed closing", () => {
 })
 
 describe("Staff Party native scene playback", () => {
-  it("keeps the films for saved 1.2.0 games and for their successor", () => {
+  it("keeps the films for saved games and for the newest version", () => {
     expect(
-      ["1.0.0", "1.1.0", "1.2.0", "1.2.1"].filter((version) =>
+      ["1.0.0", "1.1.0", "1.2.0", "1.2.1", "1.3.0"].filter((version) =>
         usesStaffPartyMotion({ ...definition, version }),
       ),
-    ).toEqual(["1.2.0", "1.2.1"])
+    ).toEqual(["1.2.0", "1.2.1", "1.3.0"])
   })
-  it("loops the active round, scoreboard and champion but plays bookends once", () => {
-    expect(staffMotionLoops("round")).toBe(true)
-    expect(staffMotionLoops("leaderboard")).toBe(true)
-    expect(staffMotionLoops("winner")).toBe(true)
+  it("rests the round and podium films under their words from 1.3.0", () => {
+    for (const clip of ["round", "leaderboard"] as const) {
+      expect(staffMotionLoops(clip, "1.2.0")).toBe(true)
+      expect(staffMotionLoops(clip, "1.2.1")).toBe(true)
+      expect(staffMotionLoops(clip, "1.3.0")).toBe(false)
+    }
+    expect(staffMotionLoops("winner", "1.3.0")).toBe(true)
     expect(staffMotionLoops("opening")).toBe(false)
     expect(staffMotionLoops("outro")).toBe(false)
   })

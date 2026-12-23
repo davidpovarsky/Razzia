@@ -233,3 +233,65 @@ recorded" when it is unknown.
 - **Rejected:** the zoomed Mazal Tov arch (the heading ran over it) and masking the
   register (a ghost strip of its painted rows stayed visible).
 - **Guard:** `occasion-gameplay.test.ts`, "ships every picture its styles ask for".
+
+## 2026-12-23: A ResizeObserver notice does not stop a theme package
+
+- **Problem:** the 3D Staff Party package stopped at its first scene change in
+  the public preview: "Preview playback could not continue". Chrome announces a
+  postponed ResizeObserver measurement as a window `error` event. The package
+  SDK reported every such event as `RENDER_FAILED`, so the host dropped a theme
+  that was still drawing correctly.
+- **Decision:** the SDK ignores this one notice, only when the event carries no
+  error object. Real exceptions and rejected promises still stop the package.
+- **Scope:** the SDK is compiled into each package, so packages built earlier
+  keep the old behaviour until they are built again.
+- **If undone:** Staff Party falls back to a failure message or the flat theme
+  when a scene changes.
+- **Guard:** `package-runtime/runtime-error.test.ts`.
+
+## 2026-12-23: Staff Party 1.3.0 follows the approved 3D pictures
+
+- **Problem:** compared with the approved pictures, `1.2.1` broke words inside
+  the answer folders ("cupboar-d"), cut text and results on 4:3 screens, drew
+  the leaderboard as flat strips, and left an empty third place for one or two
+  players. Its lobby list of names repeated the board that the host draws.
+- **Decision:** a new version, because published versions do not change.
+  Answers take the largest size that breaks no word. A question with a picture
+  keeps the picture on one side and the answers on the other. The podium uses
+  the three cabinets cut from the supplied film picture: up to 13 players stand
+  on and below it, 14 to 43 beside it, and more in one list.
+- **Films:** from `1.3.0` the round and podium films play once and rest on their
+  last frame, because the words stand inside the moving paper and boxes. They
+  looped since 28abcd0f; reason not recorded. Games saved on `1.2.x` keep the
+  loop. The champion film still loops. Its score now stands on the blank gold
+  plate in the film.
+- **Kept:** the cover, the 34 questions, their order, identities and scoring.
+- **Old games:** games saved with the flat `staff-party` theme or with an older
+  package version keep that design. Nothing is migrated.
+- **If undone:** new games return to broken words and cut screens.
+- **Guard:** `staff-party-original/tests/scene-model.test.mts`,
+  `staff-scene-motion.test.ts` and `qa/theme-package-fit/browser-check.mjs`,
+  which now also paints questions, results, lobby and leaderboards.
+
+## 2026-12-23: Staff Party asks its organiser for the missing photos
+
+- **Problem:** four questions are about a photo that only the school has. They
+  showed no picture and gave no hint that one is needed. The editor canvas drew
+  raw tokens such as "[Location 1]".
+- **Decision:** the public preview and the editor show an "Add your photo" print
+  in the place of the picture. A live game never shows it, because its audience
+  cannot add one. The editor canvas now shows the same neutral words as the
+  game; the editor fields and the saved game keep the exact tokens.
+- **If undone:** these questions look unfinished, or the audience is asked for a
+  photo.
+- **Guard:** `staff-placeholders.test.ts`.
+
+## 2026-12-23: The theme frame keeps a light colour scheme over a film
+
+- **Problem:** round, leaderboard and closing scenes were plain white in the
+  public preview. The page is dark and the theme frame is light, and a browser
+  paints a frame with a different scheme on solid white, which hid the film.
+- **Decision:** the frame element is marked light whenever a film plays behind
+  it, so it stays transparent.
+- **If undone:** the films disappear behind a white screen in dark pages.
+- **Guard:** `platform-rules.test.ts`.

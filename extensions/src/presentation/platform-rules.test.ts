@@ -30,9 +30,13 @@ import { NativeGameSurface } from "../../../packages/web/src/features/game/compo
 // Every registered design and public game is listed from its registry, so a new
 // one is held to these rules without being named here.
 const themes = showThemeRegistry.list()
-const allThemes = themes.map((theme) => [`${theme.id}@${theme.version}`, theme] as const)
+const allThemes = themes.map(
+  (theme) => [`${theme.id}@${theme.version}`, theme] as const,
+)
 const games = [
-  ...publicDemoCatalogue.map(({ id }) => [id, getPublicDemo(id)?.show] as const),
+  ...publicDemoCatalogue.map(
+    ({ id }) => [id, getPublicDemo(id)?.show] as const,
+  ),
   ["staff-party", staffEditableShow()] as const,
 ]
 
@@ -58,7 +62,8 @@ function inTheme(theme: (typeof themes)[number], child: ReactElement) {
   )
 }
 
-const count = (html: string, pattern: RegExp) => html.match(pattern)?.length ?? 0
+const count = (html: string, pattern: RegExp) =>
+  html.match(pattern)?.length ?? 0
 
 describe.each(allThemes)("answer cards in %s", (_, theme) => {
   const paint = (scene: TadazzV4Scene, extra: Partial<TadazzV4Data> = {}) =>
@@ -94,13 +99,18 @@ describe.each(allThemes)("answer cards in %s", (_, theme) => {
   it.each<[string, Partial<TadazzV4Data>]>([
     ["scored", { mode: "quiz", solutions: [0] }],
     ["opinion", { mode: "survey" }],
-  ])("fills the card body, not a separate bar, for %s results", (_kind, extra) => {
-    const html = paint("survey-results", extra)
-    expect(
-      count(html, /data-full-card-result-fill|class="[^"]*\bsb-fill\b/gu),
-    ).toBe(4)
-    expect(html).not.toMatch(/class="[^"]*\b(?:result-bar|tdz-answer-card__track)\b/u)
-  })
+  ])(
+    "fills the card body, not a separate bar, for %s results",
+    (_kind, extra) => {
+      const html = paint("survey-results", extra)
+      expect(
+        count(html, /data-full-card-result-fill|class="[^"]*\bsb-fill\b/gu),
+      ).toBe(4)
+      expect(html).not.toMatch(
+        /class="[^"]*\b(?:result-bar|tdz-answer-card__track)\b/u,
+      )
+    },
+  )
 })
 
 describe.each(allThemes)("winner and closing in %s", (_, theme) => {
@@ -116,7 +126,10 @@ describe.each(allThemes)("winner and closing in %s", (_, theme) => {
     expect(html).toContain("Nava")
     expect(html).toContain("430 points")
     // A supplied winner film already holds its own turning trophy and confetti.
-    const film = /data-(?:big12-motion|perfect-pair|through-years|world)-winner=""/u.test(html)
+    const film =
+      /data-(?:big12-motion|perfect-pair|through-years|world)-winner=""/u.test(
+        html,
+      )
     expect(count(html, /data-winner-confetti=""/gu)).toBe(film ? 0 : 1)
     expect(html).toMatch(
       film || theme.id === "birthday-spotlight"
@@ -283,7 +296,9 @@ describe("Tadazz logo ownership", () => {
     const event = (kind: "opening" | "transition" | "closing") =>
       inTheme(
         family,
-        createElement(FamilyMixupEvent, { scene: { id: kind, kind, title: "Our show" } }),
+        createElement(FamilyMixupEvent, {
+          scene: { id: kind, kind, title: "Our show" },
+        }),
       )
     expect(event("opening")).toMatch(tadazzLogo)
     expect(event("transition")).not.toMatch(tadazzLogo)
@@ -293,14 +308,17 @@ describe("Tadazz logo ownership", () => {
     expect(event("transition")).not.toContain('class="fm-brand"')
   })
 
-  it.each([true, false])("opens every game (reduced motion %s)", (reducedMotion) => {
-    const ident = createElement(PlatformOpeningIdent, {
-      elapsedMs: 1000,
-      paused: true,
-      reducedMotion,
-    })
-    expect(renderToStaticMarkup(ident)).toMatch(tadazzLogo)
-  })
+  it.each([true, false])(
+    "opens every game (reduced motion %s)",
+    (reducedMotion) => {
+      const ident = createElement(PlatformOpeningIdent, {
+        elapsedMs: 1000,
+        paused: true,
+        reducedMotion,
+      })
+      expect(renderToStaticMarkup(ident)).toMatch(tadazzLogo)
+    },
+  )
 
   it.each<[string | undefined, string | undefined, boolean]>([
     [undefined, undefined, true],
@@ -328,37 +346,40 @@ describe("Tadazz logo ownership", () => {
       "staff-party-original/1.0.0",
       "staff-party-original/1.1.0",
       "staff-party-original/1.2.0",
+      "staff-party-original/1.2.1",
       "time-travellers-original/1.0.0",
     ])
     const packages = new URL("../../theme-packages/", import.meta.url)
-    const logo = /tadazz-(?:brand|logo)|7ff12046cb1aac7b|["'>]TADA(?:ZZ!?)?["'<]/iu
+    const logo =
+      /tadazz-(?:brand|logo)|7ff12046cb1aac7b|["'>]TADA(?:ZZ!?)?["'<]/iu
     const drawing = readdirSync(packages, { recursive: true, encoding: "utf8" })
       .map((file) => file.replaceAll("\\", "/"))
       .filter(
         (file) =>
           /\/src\/.*\.tsx?$/u.test(file) && !file.includes("node_modules"),
       )
-      .filter(
-        (file) => !published.has(file.split("/").slice(0, 2).join("/")),
-      )
+      .filter((file) => !published.has(file.split("/").slice(0, 2).join("/")))
       .flatMap((file) => {
         // One part per top-level component: <Brand> counts where it is used.
         const parts = readFileSync(new URL(file, packages), "utf8")
           .split(/^(?=(?:export default |export )?function )/mu)
           .map((source) => ({
-            name: /^(?:export default |export )?function (\w+)/u.exec(source)?.[1],
+            name: /^(?:export default |export )?function (\w+)/u.exec(
+              source,
+            )?.[1],
             source,
           }))
 
         return parts
           .filter(
             ({ name, source }) =>
-              name !== "Brand" && (logo.test(source) || /<Brand\b/u.test(source)),
+              name !== "Brand" &&
+              (logo.test(source) || /<Brand\b/u.test(source)),
           )
           .map(({ name }) => `${file}#${name}`)
       })
     expect(drawing).toEqual([
-      "staff-party-original/1.2.1/theme/src/entry.tsx#Opening",
+      "staff-party-original/1.3.0/theme/src/entry.tsx#Opening",
     ])
   })
 
@@ -367,9 +388,12 @@ describe("Tadazz logo ownership", () => {
   // qa/theme-package-fit/browser-check.mjs.
   it("keeps the Staff Party title and the Office music credit inside the screen", () => {
     const read = (file: string) =>
-      readFileSync(new URL(`../../theme-packages/${file}`, import.meta.url), "utf8")
-    const staff = read("staff-party-original/1.2.1/theme/src/style.css")
-    const entry = read("staff-party-original/1.2.1/theme/src/entry.tsx")
+      readFileSync(
+        new URL(`../../theme-packages/${file}`, import.meta.url),
+        "utf8",
+      )
+    const staff = read("staff-party-original/1.3.0/theme/src/style.css")
+    const entry = read("staff-party-original/1.3.0/theme/src/entry.tsx")
     const picture = /\.sp-cover-artwork \{[^}]*\}/u.exec(staff)?.[0]
     expect(picture).toContain("flex: 1 1 0;")
     expect(staff).not.toMatch(/\.sp-cover-artwork img \{[^}]*max-height/u)
@@ -386,8 +410,19 @@ describe("Tadazz logo ownership", () => {
     expect(entry).toContain('className="sp-cover-copy" style={titleFit(title)}')
 
     const office = read("office-plot-twist-original/1.0.2/theme/src/style.css")
-    const credit = /\.atelier-music-credit\{[^}]*?bottom:([\d.]+)cqw/u.exec(office)
+    const credit = /\.atelier-music-credit\{[^}]*?bottom:([\d.]+)cqw/u.exec(
+      office,
+    )
     expect(Number(credit?.[1])).toBeGreaterThanOrEqual(3)
+  })
+
+  // A light frame in a dark page is painted solid white, which hides the film.
+  it("keeps the theme frame transparent while a film plays behind it", () => {
+    const host = readFileSync(
+      new URL("./package-runtime/ThemeSandboxHost.tsx", import.meta.url),
+      "utf8",
+    )
+    expect(host).toContain('...(motionPlate ? { colorScheme: "light" } : {}),')
   })
 })
 
@@ -418,7 +453,9 @@ describe.each(games)("authored scenes of %s", (_, show) => {
       ...show,
       cards: [...show.cards, empty],
     })
-    expect(chapters.some(({ authoredKey }) => authoredKey === "EMPTY_FILM")).toBe(false)
+    expect(
+      chapters.some(({ authoredKey }) => authoredKey === "EMPTY_FILM"),
+    ).toBe(false)
   })
 })
 
@@ -453,7 +490,10 @@ describe("stage lettering", () => {
   const root = new URL("./", import.meta.url)
   const sheets = readdirSync(root, { recursive: true, encoding: "utf8" })
     // Generated 1:1 from the archived motion reference, for the rollback kit only.
-    .filter((file) => file.endsWith(".css") && !file.endsWith("tadazz-motion-kit.css"))
+    .filter(
+      (file) =>
+        file.endsWith(".css") && !file.endsWith("tadazz-motion-kit.css"),
+    )
     .map((file) => file.replaceAll("\\", "/"))
 
   it.each(sheets)("%s has no coloured glow behind text", (file) => {

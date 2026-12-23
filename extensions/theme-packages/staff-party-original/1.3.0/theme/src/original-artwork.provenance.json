@@ -1,0 +1,75 @@
+{
+  "sourceHtmlSha256": "ae20a9b78d0b224e091f06c3c6b4d6493e21652bc284df25f6a277765cea333c",
+  "sourceSection": "staff-party",
+  "adaptation": "The original confetti and trophy use the cover-approved palette. The original cover is preserved unchanged. Generated owner-supplied Staff Party redesign artwork now provides the backdrop, folder shells, and desk clock.",
+  "palette": {
+    "#170e2d": "#132938",
+    "#392350": "#72b9d4",
+    "#d7ff38": "#ffd940",
+    "#f2b7ff": "#72b9d4",
+    "#ffda6b": "#de3426"
+  },
+  "svg": [
+    {
+      "component": "OriginalConfetti",
+      "sourceSha256": "e695839e006136023d5580f52b6b85d711650b415c4bc92c3b87ca9e9e0a4596",
+      "adaptedSvgSha256": "d12c68a5f51aeaf937a775a26cea9e66a1f067deada5cbe830b491fc30222dc9"
+    },
+    {
+      "component": "OriginalTrophy",
+      "sourceSha256": "f6dff5aa33a13dcac1577d8bbcde1d121be0ffd546fb59f24e1ed2bd13b9fe89",
+      "adaptedSvgSha256": "f6dff5aa33a13dcac1577d8bbcde1d121be0ffd546fb59f24e1ed2bd13b9fe89"
+    }
+  ],
+  "redesignArt": [
+    {
+      "file": "shared/art/backdrop.webp",
+      "source": "assets/staffroom-background.png",
+      "sourceSha256": "0b7cf9f8d3e17a8031d72ed89d4ba33318a9cc38586875ab921829fc923a0f2e",
+      "bytes": 90882,
+      "sha256": "a135d2eb7f8e395546ff536067af40540693cfcd6acf1d32a70233f0bdecbf26"
+    },
+    {
+      "file": "shared/art/folder-red.webp",
+      "source": "assets/folder-red.png",
+      "sourceSha256": "5741e37fe9533bfd025d1c383aca18027bb89a2e383809ab2e86c7d98008a797",
+      "bytes": 24014,
+      "sha256": "91a26169bf1ec40e1630626d7338a1ed1275396481b57b223968d3978e08cd63"
+    },
+    {
+      "file": "shared/art/folder-blue.webp",
+      "source": "assets/folder-blue.png",
+      "sourceSha256": "741c9f59be7fdcd8a43da8cb1c915c453596d892c92cc7f4db4c8d2b45839960",
+      "bytes": 31586,
+      "sha256": "bc0ef261d68b2113d9827847e45f6aabc00f594d9626ca053fbf4a9cf8061c89"
+    },
+    {
+      "file": "shared/art/desk-timer.webp",
+      "source": "assets/desk-timer.png",
+      "sourceSha256": "06c331436cdb7874ace46ab88a8fefd42a839d88928bda5fc7c3d551554d0e91",
+      "bytes": 33252,
+      "sha256": "6765c330e15524fe0ec43d2f73acabd160e6bdc75b11745ff05ae11321ea3894"
+    },
+    {
+      "file": "shared/art/podium-yellow.webp",
+      "source": "animations/03-Leaderboard-Podium.jpg",
+      "sourceSha256": "25fd73dfd3aefafabd9b331fc86f74ab07e126c86cc5c98e71a95c9a570593ed",
+      "bytes": 14262,
+      "sha256": "5e8290762c0f70fd061407375e3f8af3c280d4c2b29da34f8e3b4995bf055f00"
+    },
+    {
+      "file": "shared/art/podium-blue.webp",
+      "source": "animations/03-Leaderboard-Podium.jpg",
+      "sourceSha256": "25fd73dfd3aefafabd9b331fc86f74ab07e126c86cc5c98e71a95c9a570593ed",
+      "bytes": 15068,
+      "sha256": "714b97ed9443c9cc4618cb001b702433fcaafeb338b8d1dd742b4f439980e930"
+    },
+    {
+      "file": "shared/art/podium-red.webp",
+      "source": "animations/03-Leaderboard-Podium.jpg",
+      "sourceSha256": "25fd73dfd3aefafabd9b331fc86f74ab07e126c86cc5c98e71a95c9a570593ed",
+      "bytes": 13774,
+      "sha256": "ba58e3022c802bba72f5193b59d5ac62987ae73580b5387211d55bc657e7cf91"
+    }
+  ]
+}

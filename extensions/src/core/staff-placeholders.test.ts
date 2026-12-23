@@ -6,6 +6,7 @@ import {
 } from "./show-library/public-demo-catalogue"
 import {
   hasStaffPlaceholder,
+  offersStaffPhotoInvitation,
   staffAudienceScene,
   staffAudienceSnapshot,
   staffAudienceText,
@@ -100,7 +101,41 @@ describe("Staff Party placeholders", () => {
     }
   })
 
-  it("cleans hosted text without touching votes, and never while editing", () => {
+  it("invites a photo only from the creator, and only while none is there", () => {
+    const authored = questions(staffEditableShow()).filter(
+      (card) =>
+        staffStageSnapshot(
+          {
+            question: card.question,
+            answers: [],
+          } as unknown as RuntimeSnapshot,
+          { invitePhoto: true },
+        ).mediaSlots?.length,
+    )
+    expect(authored.map((card) => card.key)).toEqual([
+      "staff-q17",
+      "staff-q19",
+      "staff-q21",
+      "staff-q24",
+    ])
+    const open = {
+      question: authored[0].question,
+      answers: [],
+    } as unknown as RuntimeSnapshot
+    // A live game never asks its audience for a photo.
+    expect(staffStageSnapshot(open).mediaSlots).toBeUndefined()
+    expect(
+      staffStageSnapshot(
+        { ...open, questionImage: "data:image/png;base64,AA==" },
+        { invitePhoto: true },
+      ).mediaSlots,
+    ).toBeUndefined()
+    expect(
+      ["1.2.1", "1.3.0"].filter((v) => offersStaffPhotoInvitation(v)),
+    ).toEqual(["1.3.0"])
+  })
+
+  it("cleans hosted text without touching votes, also on the editing canvas", () => {
     const snapshot = {
       question: "Who is known for saying, “[catchphrase]”?",
       answers: [{ id: "0", label: "[Name 1]", percent: 40, votes: 2 }],
@@ -110,6 +145,9 @@ describe("Staff Party placeholders", () => {
       answers: [{ id: "0", label: "Name 1", percent: 40, votes: 2 }],
     })
     const editing = { ...snapshot, presentation: { editing: true } }
-    expect(staffAudienceSnapshot(editing as RuntimeSnapshot)).toBe(editing)
+    expect(staffAudienceSnapshot(editing as RuntimeSnapshot)).toMatchObject({
+      question: "Who is known for saying, “…”?",
+      answers: [{ id: "0", label: "Name 1", percent: 40, votes: 2 }],
+    })
   })
 })

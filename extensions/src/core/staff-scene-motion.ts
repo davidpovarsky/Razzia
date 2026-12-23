@@ -1,12 +1,24 @@
 export type StaffMotionClip =
   "opening" | "round" | "leaderboard" | "winner" | "outro"
 
-export function staffMotionLoops(clip: StaffMotionClip): boolean {
-  return clip === "round" || clip === "leaderboard" || clip === "winner"
+/**
+ * From 1.3.0 the round and podium films play once and rest on their last frame,
+ * because their words stand inside the moving paper and boxes. Saved games on
+ * an earlier version keep the loop that they were made with.
+ */
+export function staffMotionLoops(
+  clip: StaffMotionClip,
+  version?: string,
+): boolean {
+  return (
+    clip === "winner" ||
+    ((clip === "round" || clip === "leaderboard") &&
+      (version === "1.2.0" || version === "1.2.1"))
+  )
 }
 
 /** Every package version drawn for the approved films; saved games keep theirs. */
-const staffMotionVersions = ["1.2.0", "1.2.1"]
+const staffMotionVersions = ["1.2.0", "1.2.1", "1.3.0"]
 
 export function usesStaffPartyMotion(definition?: {
   id: string
