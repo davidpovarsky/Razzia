@@ -28,7 +28,7 @@ describe("released Office publication compatibility", () => {
     for (const altered of [
       { ...releasedOffice, sourceDigest: "0".repeat(64) },
       { ...releasedOffice, runtimeOrigin: "https://example.test" },
-      { ...releasedOffice, themeVersion: "1.0.2" },
+      { ...releasedOffice, themeVersion: "1.0.3" },
       { ...releasedOffice, catalogueId: "staff-party" },
     ]) {
       expect(publicPackagePublicationSchema.safeParse(altered).success).toBe(false)
@@ -38,8 +38,8 @@ describe("released Office publication compatibility", () => {
   it("accepts the current Office version for new publications", () => {
     expect(publicPackagePublicationSchema.safeParse({
       ...releasedOffice,
-      packageVersion: "1.0.2",
-      themeVersion: "1.0.2",
+      packageVersion: "1.0.3",
+      themeVersion: "1.0.3",
     }).success).toBe(true)
   })
 })
