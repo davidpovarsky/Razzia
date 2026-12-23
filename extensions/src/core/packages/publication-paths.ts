@@ -2,8 +2,7 @@
 export const PUBLIC_PACKAGE_TARGETS = {
   "staff-party": {
     packageId: "staff-party-original",
-    // 1.3.0 is ready but waits for the owner to approve its pictures.
-    version: "1.2.1",
+    version: "1.3.0",
     themeId: "staff-party-original",
   },
   "office-plot-twist": {
