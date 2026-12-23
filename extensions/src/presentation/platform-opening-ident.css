@@ -91,16 +91,9 @@
   opacity: 0;
   visibility: hidden;
 }
-.platform-opening-hold__stage {
+.platform-opening-hold__end {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.platform-opening-hold__logo {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 62%;
-  max-height: 60%;
-  object-fit: contain;
 }

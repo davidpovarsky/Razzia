@@ -30,7 +30,11 @@ import { useOptionalShowTheme } from "../show-themes/context"
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { ScoredWinnerStage } from "../tadazz-show/WinnerCelebration"
 import { scoredWinnerFromSnapshot } from "../tadazz-show/scored-winner"
-import { StaffPartyMotionLayer, staffMotionFor } from "./staff-party-motion"
+import {
+  preloadStaffFilmStarts,
+  StaffPartyMotionLayer,
+  staffMotionFor,
+} from "./staff-party-motion"
 import { usesStaffPartyMotion } from "../../core/staff-scene-motion"
 import {
   offersStaffPhotoInvitation,
@@ -279,6 +283,14 @@ function StaffMotionFrame({
 
     return () => resize.disconnect()
   }, [])
+
+  // The winner stood on an empty wall until its first picture had loaded.
+  const films = wide && snapshot.role !== "player"
+  useEffect(() => {
+    if (films) {
+      preloadStaffFilmStarts()
+    }
+  }, [films])
 
   const presentation: RuntimeSnapshot = clip
     ? {

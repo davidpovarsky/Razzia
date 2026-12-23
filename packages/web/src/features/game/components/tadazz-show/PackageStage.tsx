@@ -278,7 +278,12 @@ export function PackageStage({
   const [stageSeen, setStageSeen] = useState(false)
   const openingHold = packagedDisplay &&
     !atelier &&
-    incomingScene.kind === "lobby" && <PlatformOpeningHold done={stageSeen} />
+    incomingScene.kind === "lobby" && (
+      <PlatformOpeningHold
+        done={stageSeen}
+        reducedMotion={matchMedia("(prefers-reduced-motion: reduce)").matches}
+      />
+    )
   const observeRuntimeViewport = useCallback(
     (element: HTMLDivElement | null) => {
       observeViewport(element)

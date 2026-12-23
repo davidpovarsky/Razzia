@@ -5,13 +5,21 @@ import {
 } from "../core/platform-opening"
 import { TADAZZ_PRODUCT_LOGO_URL } from "../core/product-branding"
 import { TadazzOpening } from "./tadazz-show/TadazzOpening"
-import { TADAZZ_BACKDROP_URL } from "./tadazz-show/TadazzStage"
 import "./platform-opening-ident.css"
 
 const holdFinalFrame = () => undefined
 
+/** The last picture of the opening. Capture it again when the opening changes. */
+const OPENING_END_URL = "/tadazz-show/opening/opening-end.webp"
+
 /** The end of the opening stays until the first game screen can be seen. */
-export function PlatformOpeningHold({ done }: { done: boolean }) {
+export function PlatformOpeningHold({
+  done,
+  reducedMotion,
+}: {
+  done: boolean
+  reducedMotion: boolean
+}) {
   return (
     <div
       className="platform-opening-hold"
@@ -19,16 +27,22 @@ export function PlatformOpeningHold({ done }: { done: boolean }) {
       data-done={done || undefined}
       aria-hidden="true"
     >
-      <img
-        className="platform-opening-hold__stage"
-        src={TADAZZ_BACKDROP_URL}
-        alt=""
-      />
-      <img
-        className="platform-opening-hold__logo"
-        src={TADAZZ_PRODUCT_LOGO_URL}
-        alt=""
-      />
+      {reducedMotion ? (
+        <div className="platform-game-opening__still">
+          <img
+            className="platform-game-opening__logo"
+            src={TADAZZ_PRODUCT_LOGO_URL}
+            alt=""
+          />
+        </div>
+      ) : (
+        <img
+          className="platform-opening-hold__end"
+          src={OPENING_END_URL}
+          alt=""
+          decoding="sync"
+        />
+      )}
     </div>
   )
 }
@@ -63,6 +77,8 @@ export function PlatformOpeningIdent({
         </div>
       ) : (
         <>
+          {/* Loaded now, because it must stand the moment the opening ends. */}
+          <img src={OPENING_END_URL} alt="" hidden />
           <TadazzOpening
             elapsedMs={frame.videoElapsedMs}
             paused={paused || !frame.videoVisible}

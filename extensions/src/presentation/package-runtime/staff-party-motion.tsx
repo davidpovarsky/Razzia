@@ -21,6 +21,17 @@ const staffMotion = {
 const base = "/tadazz-show/celebrations/staff-party-original/1.2.0/motion"
 const starts = "/tadazz-show/celebrations/staff-party-original/1.3.0/film-start"
 
+/** Loads the pictures that must stand the moment their scene begins. */
+export function preloadStaffFilmStarts(): void {
+  for (const url of [
+    ...Object.values(staffMotion).map((name) => `${starts}/${name}.webp`),
+    "/tadazz-show/celebrations/staff-party-original/1.3.0/winner-wall.webp",
+  ]) {
+    const image = new Image()
+    image.src = url
+  }
+}
+
 export function staffMotionFor(
   snapshot: RuntimeSnapshot,
 ): StaffMotionClip | undefined {
