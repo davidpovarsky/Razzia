@@ -7,7 +7,7 @@ import { hasPerfectPairPodium, PerfectPairPodium } from "../perfect-pair-instruc
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import {
   isThroughTheYearsTheme,
-  THROUGH_THE_YEARS_ART_ROOT,
+  THROUGH_THE_YEARS_REGISTER_ART,
   throughTheYearsAnswerPhoto,
 } from "../../core/show-themes/through-the-years"
 import { BirthdayMotionLayer } from "../celebrations/BirthdayMotion"
@@ -90,21 +90,26 @@ export function StageIdentityV4({
 
   const identity = stageQuestionIdentity(data, scene)
   const world = isAroundTheWorldTheme(theme?.definition)
-  const questionNumber = (value: number) => (world ? value : id2(value))
+  // The approved framed designs read "Round 1 · Question 4", not "ROUND 01".
+  const plain =
+    world ||
+    isPerfectPairTheme(theme?.definition) ||
+    isThroughTheYearsTheme(theme?.definition)
+  const questionNumber = (value: number) => (plain ? value : id2(value))
   const hideRound = world && identity?.number !== null
 
   return identity ? (
     <div className="stage-round-pill">
       {identity.round !== null && !hideRound && (
         <>
-          {world ? sentenceCase(tx.storyRound) : tx.storyRound}{" "}
+          {plain ? sentenceCase(tx.storyRound) : tx.storyRound}{" "}
           {questionNumber(identity.round)}
         </>
       )}
       {identity.number !== null && (
         <>
           {identity.round !== null && !hideRound && " · "}
-          {world ? sentenceCase(tx.questionLabel) : tx.questionLabel}{" "}
+          {plain ? sentenceCase(tx.questionLabel) : tx.questionLabel}{" "}
           <bdi dir="ltr">
             {questionNumber(identity.number)}
             {identity.totalQuestions ? ` / ${identity.totalQuestions}` : ""}
@@ -890,7 +895,9 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
   // The catalogue title is "The Family Scoreboard · Round 1"; the approved
   // design sets the round on its own line. Any other title stays whole.
   const scoreboardTitle =
-    perfectPair && !layout.portrait && data.revealFromRank === 5
+    (perfectPair || throughYears) &&
+    !layout.portrait &&
+    data.revealFromRank === 5
       ? /^(.+) · (Round \d+)$/u.exec(data.title ?? "")
       : null
   const page = Math.max(0, data.page ?? 0)
@@ -925,7 +932,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       {throughYears && !layout.portrait && (
         <img
           className="through-years-leader-hero"
-          src={`${THROUGH_THE_YEARS_ART_ROOT}/art/leaderboard-20261220.png`}
+          src={THROUGH_THE_YEARS_REGISTER_ART}
           alt=""
           fetchPriority="high"
         />
@@ -940,7 +947,10 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
             (data.teamMode === false ? tx.leaderboard : tx.teamLeaderboard)}
         </h2>
         {scoreboardTitle && (
-          <p className="pp-scoreboard-round">After {scoreboardTitle[2]}</p>
+          <p className="pp-scoreboard-round">
+            {perfectPair && "After "}
+            {scoreboardTitle[2]}
+          </p>
         )}
       </header>
       <div className="leader-board">

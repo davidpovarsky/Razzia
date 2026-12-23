@@ -1,5 +1,6 @@
 import {
   THROUGH_THE_YEARS_ART_ROOT,
+  THROUGH_THE_YEARS_REGISTER_ART,
   throughTheYearsSceneCopy,
 } from "../../core/show-themes/through-the-years"
 import { useState, type CSSProperties } from "react"
@@ -11,13 +12,11 @@ import { StageMotionLayer } from "./StageMotionLayer"
 import { usePreparedArt } from "./prepared-art"
 
 const questionArt = [
-  "gameplay",
-  "paper-card",
-  "number-tag",
-  "stopwatch",
-  "leaderboard-20261220",
-  "rank-plaque",
-].map((name) => `${THROUGH_THE_YEARS_ART_ROOT}/art/${name}.png`)
+  THROUGH_THE_YEARS_REGISTER_ART,
+  ...["gameplay", "paper-card", "number-tag", "stopwatch", "rank-plaque"].map(
+    (name) => `${THROUGH_THE_YEARS_ART_ROOT}/art/${name}.png`,
+  ),
+]
 
 type Clip = "opening" | "round" | "winner" | "tribute"
 
