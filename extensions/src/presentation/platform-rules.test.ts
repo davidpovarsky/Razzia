@@ -409,7 +409,7 @@ describe("Tadazz logo ownership", () => {
     expect(entry.match(/<MotionTitle title=/gu)).toHaveLength(2)
     expect(entry).toContain('className="sp-cover-copy" style={titleFit(title)}')
 
-    const office = read("office-plot-twist-original/1.0.2/theme/src/style.css")
+    const office = read("office-plot-twist-original/1.0.3/theme/src/style.css")
     const credit = /\.atelier-music-credit\{[^}]*?bottom:([\d.]+)cqw/u.exec(
       office,
     )
