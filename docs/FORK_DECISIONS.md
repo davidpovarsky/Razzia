@@ -225,3 +225,11 @@ recorded" when it is unknown.
   before, and "Hide names" still hides everything.
 - **If undone:** the join screen of a normal phone game stays empty.
 - **Guard:** `public-directory.lobby-projection.test.ts`.
+## 2026-12-23: Standings art is taken from the supplied originals
+
+- **Decision:** Perfect Pair standings use the first frame of the supplied podium
+  film. Through the Years uses the supplied register with a blank page, because its
+  five painted rows cannot follow a live number of players.
+- **Rejected:** the zoomed Mazal Tov arch (the heading ran over it) and masking the
+  register (a ghost strip of its painted rows stayed visible).
+- **Guard:** `occasion-gameplay.test.ts`, "ships every picture its styles ask for".

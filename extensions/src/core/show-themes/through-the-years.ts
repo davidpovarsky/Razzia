@@ -4,6 +4,9 @@ import { z } from "zod"
 export const THROUGH_THE_YEARS_THEME_VERSION = "1.1.0"
 export const THROUGH_THE_YEARS_ART_ROOT =
   "/tadazz-show/celebrations/through-the-years/1.2.0"
+/** The supplied leaderboard art without its five painted rows and idle watch. */
+export const THROUGH_THE_YEARS_REGISTER_ART =
+  "/tadazz-show/celebrations/through-the-years/1.3.0/art/leaderboard-register.jpg"
 
 const vintageAnswerPhotos = [
   "vintage-sewing-machine",
