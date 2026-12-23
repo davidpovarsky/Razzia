@@ -120,31 +120,9 @@
     "requiresCreatorMedia": 4
   },
   "personalizationQuestionNumbers": [
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24
+    7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24
   ],
-  "creatorImageQuestionNumbers": [
-    17,
-    19,
-    21,
-    24
-  ],
+  "creatorImageQuestionNumbers": [17, 19, 21, 24],
   "questionContentPreserved": true,
   "addedScenes": {
     "opening": "Native editable title Staff Party; original approved cover supplied by the bundled theme.",
