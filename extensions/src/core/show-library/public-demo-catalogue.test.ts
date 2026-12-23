@@ -553,6 +553,16 @@ describe("published gallery games", () => {
   })
 })
 
+it("starts Time Travellers without the removed ancient civilisation question", () => {
+  const demo = getPublicDemo("time-travellers")
+  const questions = demo?.show.cards.filter((card) => card.kind === "quiz")
+
+  expect(JSON.stringify(demo?.show)).not.toMatch(/ancient civili[sz]ation/iu)
+  expect(questions).toHaveLength(7)
+  expect(demo?.metadata.questionCount).toBe(7)
+  expect(questions?.[0].key).toBe("movable-type")
+})
+
 describe("site-wide gallery themes", () => {
   it("makes all nine distinct themes available in every account registry and every game role", () => {
     const registry = createShowThemeRegistry()

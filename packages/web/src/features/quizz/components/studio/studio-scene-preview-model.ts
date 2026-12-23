@@ -157,3 +157,16 @@ export function buildStudioScenePreviewContext({
 
   return { precedingQuestions, recapQuestionRange, scenePreviewData }
 }
+
+/**
+ * A transition that ran to its end is held on screen, as in a live game, not
+ * paused. Pausing it would freeze entrances that outlast a short slide: the
+ * one-second Office rounds stopped before their subtitle text appeared.
+ */
+export function holdsFinishedTransition(
+  kind: string,
+  elapsedMs: number,
+  durationMs: number,
+) {
+  return kind === "transition" && elapsedMs >= durationMs
+}

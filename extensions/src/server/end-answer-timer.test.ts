@@ -203,10 +203,13 @@ describe("End Answer Timer — Asana 1219846387458576", () => {
       if (order === "all-answered-first") {
         game.round.selectAnswer(game.bob, [1])
         expect(game.round.getVoteCompletionReason()).toBe("allAnswered")
-        expect(vi.getTimerCount()).toBe(1)
+        // The last answer ends the clock at once, so no tick is left for the
+        // host command to win.
+        expect(vi.getTimerCount()).toBe(0)
+        expect(() => game.end()).toThrow("endTimerFailed")
+      } else {
+        expect(game.end()).toMatchObject({ success: true })
       }
-
-      expect(game.end()).toMatchObject({ success: true })
 
       if (order === "manager-first") {
         expect(game.round.selectAnswer(game.bob, [1]).accepted).toBe(false)
