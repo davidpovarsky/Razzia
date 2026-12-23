@@ -238,6 +238,7 @@ ${css}
 import { runtimeSnapshotSchema } from "${root}/extensions/src/core/packages/protocol"
 import { ThemeRuntimeBoundary } from "${runtime}/sdk-components"
 import { ThemeSDKProvider } from "${runtime}/sdk-context"
+import { sandboxAnswerTypography } from "${root}/extensions/src/server/packages/sandbox-answer-typography"
 const root = createRoot(document.getElementById("root")!)
 const no = () => {}
 let n = 0
@@ -245,6 +246,12 @@ let n = 0
   n++
   const snapshot = runtimeSnapshotSchema.parse({ roomId: "r" + n, questionId: "q" + n, epoch: 1, sequence: 1, role: "spectator", locale: "en", reducedMotion: true, title: "", question: "", answers: [], leaders: [], personalResult: null, serverTime: 1000, deadline: null, remainingMs: 0, paused: true, canAnswer: false, phaseElapsedMs: 9000, labels: { submit: "Submit", waiting: "Wait", results: "Results" }, ...scene })
   const sdk: any = { snapshot, asset: (name: string) => "/asset/${id}/${version}/" + name, submitAnswer: no, submitEstimation: no, requestAudioCue: no, openJoinLink: no, resolveStoryTie: no, reportMediaLayout: no, selectElement: no }
+  // The live frame also runs this script, which may change the answer sizes.
+  if (n === 1) {
+    const script = document.createElement("script")
+    script.textContent = sandboxAnswerTypography
+    document.body.append(script)
+  }
   flushSync(() => root.render(<ThemeSDKProvider key={n} runtime={sdk}><ThemeRuntimeBoundary><Theme {...sdk} /></ThemeRuntimeBoundary></ThemeSDKProvider>))
 }`,
     },

@@ -90,7 +90,7 @@ export const sandboxAnswerTypography = `(function (largestSharedFont, grownShare
         watched.add(item);
       }
     }
-    for (const group of groups.values()) {
+    for (const [element, group] of groups) {
       const slots = group.map(fitSlot).filter(({ width, height, ceiling }) =>
         width > 0 && height > 0 && ceiling >= 1
       );
@@ -105,7 +105,9 @@ export const sandboxAnswerTypography = `(function (largestSharedFont, grownShare
           label.scrollWidth <= width + 1 && label.scrollHeight <= height + 1
         );
       });
-      if (shared === ceiling) {
+      // A theme that already sized its answers opts out, as on the native stage:
+      // growing them again split words such as "cupboar-d" at the folder edge.
+      if (shared === ceiling && element.dataset.stageAnswerGroup !== "theme-size") {
         const wrap = (value) => {
           for (const { label } of slots) label.style.setProperty("overflow-wrap", value, "important");
         };

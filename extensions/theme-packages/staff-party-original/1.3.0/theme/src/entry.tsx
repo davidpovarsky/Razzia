@@ -752,6 +752,7 @@ function QuestionScene({ sdk }: SceneProps) {
               className="sp-answers"
               style={answerSize}
               data-studio-element="answers"
+              data-stage-answer-group="theme-size"
               data-answer-count={s.answers.length}
               data-label-density={
                 longestLabel > 64
