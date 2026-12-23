@@ -1865,6 +1865,17 @@ body:has(.sp-stage[data-sp-motion]),
   background: transparent;
   translate: var(--sp-shift) 0;
 }
+/* The last 650 ms of the film's camera, measured on its cabinets. */
+.sp-podium-scene[data-film="true"]:not([data-standings="list"])
+  > .sp-leaderboard
+  > li:nth-child(-n + 3) {
+  animation: sp-podium-camera 650ms var(--sp-motion-delay, 0ms) linear backwards;
+}
+@keyframes sp-podium-camera {
+  from {
+    transform: translateX(var(--sp-camera, 0%));
+  }
+}
 .sp-podium-scene:not([data-standings="list"])
   > .sp-leaderboard
   > li:nth-child(1) {
@@ -1873,7 +1884,8 @@ body:has(.sp-stage[data-sp-motion]),
   width: 27.188%;
   height: 66.667%;
   --sp-cabinet: var(--sp-podium-yellow);
-  --sp-reveal: 700ms;
+  --sp-reveal: 500ms;
+  --sp-camera: 0.4%;
 }
 .sp-podium-scene:not([data-standings="list"])
   > .sp-leaderboard
@@ -1883,7 +1895,8 @@ body:has(.sp-stage[data-sp-motion]),
   width: 25.521%;
   height: 56.852%;
   --sp-cabinet: var(--sp-podium-blue);
-  --sp-reveal: 350ms;
+  --sp-reveal: 250ms;
+  --sp-camera: 1.8%;
 }
 .sp-podium-scene:not([data-standings="list"])
   > .sp-leaderboard
@@ -1894,6 +1907,7 @@ body:has(.sp-stage[data-sp-motion]),
   height: 50.741%;
   --sp-cabinet: var(--sp-podium-red);
   --sp-reveal: 0ms;
+  --sp-camera: -0.8%;
 }
 .sp-podium-scene[data-film="false"]:not([data-standings="list"])
   > .sp-leaderboard

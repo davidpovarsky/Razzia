@@ -17,6 +17,28 @@ export function staffMotionLoops(
   )
 }
 
+/** Words stand on the moving paper and drawers of these two films, so a film that
+ * loads late must catch up with the scene clock that times the words. */
+export function staffMotionFollowsClock(
+  clip: StaffMotionClip,
+  version?: string,
+): boolean {
+  return (
+    (clip === "round" || clip === "leaderboard") &&
+    !staffMotionLoops(clip, version)
+  )
+}
+
+/** Where a late film continues, or undefined when it is close enough. */
+export function lateFilmPosition(
+  film: { currentTime: number; duration: number },
+  sceneMs: number,
+): number | undefined {
+  const target = Math.min(sceneMs / 1000, film.duration)
+
+  return target - film.currentTime > 0.12 ? target : undefined
+}
+
 /** Every package version drawn for the approved films; saved games keep theirs. */
 const staffMotionVersions = ["1.2.0", "1.2.1", "1.3.0"]
 

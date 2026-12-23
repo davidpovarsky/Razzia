@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { lateFilmPosition } from "../../core/staff-scene-motion"
 import { usePlatformClosingState } from "../platform-closing"
 import "./stage-motion-layer.css"
 
@@ -21,6 +22,7 @@ export function StageMotionLayer({
   paused = false,
   reducedMotion = false,
   play = true,
+  followClock = false,
   elapsedMs,
   onSweep,
   onPosterUnavailable,
@@ -39,6 +41,8 @@ export function StageMotionLayer({
   paused?: boolean
   reducedMotion?: boolean
   play?: boolean
+  /** A film that starts late continues at the scene clock (never after a pause). */
+  followClock?: boolean
   elapsedMs?: number
   onSweep?: (active: boolean) => void
   onPosterUnavailable?: () => void
@@ -69,6 +73,11 @@ export function StageMotionLayer({
     !failed &&
     (loop || (coldElapsedMs ?? 0) < durationMs)
   const held = paused || motion.paused
+  const [mountedAt] = useState(() => performance.now())
+  const wasHeld = useRef(false)
+  useEffect(() => {
+    wasHeld.current ||= held
+  }, [held])
 
   useEffect(() => {
     const stage = host.current?.closest(".tzv4-stage")
@@ -206,7 +215,12 @@ export function StageMotionLayer({
     >
       {!posterMissing && (
         <img
-          src={(ended || (!loop && (elapsedMs ?? 0) >= durationMs)) && holdPosterUrl ? holdPosterUrl : posterUrl}
+          src={
+            (ended || (!loop && (elapsedMs ?? 0) >= durationMs)) &&
+            holdPosterUrl
+              ? holdPosterUrl
+              : posterUrl
+          }
           alt=""
           fetchPriority="high"
           onError={() => {
@@ -238,17 +252,30 @@ export function StageMotionLayer({
                 : Math.min(seconds, item.duration)
             }
           }}
-          onPlaying={() => {
+          onPlaying={(event) => {
+            const item = event.currentTarget
+            const late =
+              followClock && !wasHeld.current
+                ? lateFilmPosition(
+                    item,
+                    (coldElapsedMs ?? 0) + performance.now() - mountedAt,
+                  )
+                : undefined
+            if (late !== undefined) {
+              item.currentTime = late
+            }
             started.current = true
             setReady(true)
             onSweep?.(true)
           }}
-          onEnded={!loop && (holdPoster || holdPosterUrl)
-            ? () => {
-                setEnded(true)
-                setReady(false)
-              }
-            : undefined}
+          onEnded={
+            !loop && (holdPoster || holdPosterUrl)
+              ? () => {
+                  setEnded(true)
+                  setReady(false)
+                }
+              : undefined
+          }
           onError={() => {
             onSweep?.(false)
             setFailed(true)

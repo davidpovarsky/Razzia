@@ -43,6 +43,15 @@ const titles = {
 const film = (key) => ({
   mediaSlots: [{ key: `staff-motion:${key}`, type: "video", fit: "cover" }],
 })
+const podiumNames = {
+  long: [
+    "Alexandria Featherstonehaugh",
+    "Chaya Mushka Lieberman-Rosenfeld",
+    "Rivka Goldberg",
+    "Maximilian Wolfeschlegelstein",
+  ],
+  hebrew: ["משפחת אברמוביץ׳־פרידלנדר", "שרה כהן", "חיה מושקא ליברמן", "דב"],
+}
 const staff = {}
 for (const [name, [title, locale]] of Object.entries(titles)) {
   const opening = {
@@ -248,9 +257,28 @@ const staffGame = {
   lobby,
   "lobby-hebrew": { ...lobby, locale: "he", title: titles.hebrewLong[0] },
   ...Object.fromEntries(
-    [1, 2, 3, 10, 30, 100].map((n) => [`team-${n}`, team(n)]),
+    [1, 2, 3, 4, 10, 30, 100].map((n) => [`team-${n}`, team(n)]),
   ),
   "film-team-3": { ...team(3), ...film("leaderboard") },
+  "film-team-4": { ...team(4), ...film("leaderboard") },
+  ...Object.fromEntries(
+    Object.entries(podiumNames).flatMap(([name, names]) => {
+      const scene = team(names.length)
+      const named = {
+        ...scene,
+        leaders: scene.leaders.map((leader, index) => ({
+          ...leader,
+          label: names[index],
+          score: 2882 - index * 36,
+        })),
+      }
+
+      return [
+        [`podium-${name}`, named],
+        [`film-podium-${name}`, { ...named, ...film("leaderboard") }],
+      ]
+    }),
+  ),
   "film-team-10": { ...team(10), ...film("leaderboard") },
 }
 const office = Object.fromEntries(
@@ -474,6 +502,40 @@ function measure() {
       ) {
         problems.push(`cut by its box: ${text}`)
         break
+      }
+    }
+  }
+  // Points stand on the label plate of their drawer, name and rank on the card
+  // above it. Shares of the cabinet, measured on the last frame of the film.
+  const cabinets = [
+    { card: [7.3, 1.5, 92.9, 43.2], plate: [23.4, 59.2, 76.8, 72.4] },
+    { card: [11.8, 2, 95.3, 45.4], plate: [24.5, 61.7, 77.1, 75.4] },
+    { card: [5.8, 1, 88.4, 47.6], plate: [24.5, 62.2, 74.7, 76.3] },
+  ]
+  for (const [index, item] of [
+    ...document.querySelectorAll(".sp-podium-scene li:nth-child(-n + 3)"),
+  ].entries()) {
+    if (getComputedStyle(item).position !== "absolute") {
+      continue
+    }
+
+    const outer = item.getBoundingClientRect()
+    for (const [query, part] of [
+      [".sp-rank", "card"],
+      [".sp-leader-name", "card"],
+      [".sp-score", "plate"],
+    ]) {
+      const range = document.createRange()
+      range.selectNodeContents(item.querySelector(query))
+      const text = range.getBoundingClientRect()
+      const [left, top, right, foot] = cabinets[index][part]
+      if (
+        text.left < outer.left + (outer.width * left) / 100 ||
+        text.right > outer.left + (outer.width * right) / 100 ||
+        text.top < outer.top + (outer.height * top) / 100 ||
+        text.bottom > outer.top + (outer.height * foot) / 100
+      ) {
+        problems.push(`outside its ${part}: ${range.toString()}`)
       }
     }
   }

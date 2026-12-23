@@ -815,6 +815,10 @@ function QuestionScene({ sdk }: SceneProps) {
   )
 }
 
+// In the film the drawers hop until here; words on them before that stand beside
+// their plates. Afterwards only the camera moves, and the words follow it.
+const podiumLandedMs = 3350
+
 function Standings({ sdk }: SceneProps) {
   const { snapshot: s } = sdk
   const copy = staffPartyCopy(s.locale)
@@ -844,7 +848,7 @@ function Standings({ sdk }: SceneProps) {
             : 3
   const style = {
     ...titleFit(title),
-    "--sp-motion-delay": `${film ? Math.max(0, 2450 - elapsedOnMount) : 0}ms`,
+    "--sp-motion-delay": `${film ? podiumLandedMs - elapsedOnMount : 0}ms`,
     "--sp-score-fit": fitText(
       top.map((leader) => labels.points(leader.score)),
       {

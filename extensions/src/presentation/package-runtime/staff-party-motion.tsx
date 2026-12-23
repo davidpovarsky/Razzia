@@ -1,5 +1,6 @@
 import {
   hasStaffClosingCopy,
+  staffMotionFollowsClock,
   staffMotionLoops,
   type StaffMotionClip,
 } from "../../core/staff-scene-motion"
@@ -78,6 +79,7 @@ export function StaffPartyMotionLayer({
       clip={clip}
       className="tdz-staff-motion-image"
       loop={staffMotionLoops(clip, version)}
+      followClock={staffMotionFollowsClock(clip, version)}
       closingPrelude={clip === "outro"}
       paused={snapshot.paused}
       reducedMotion={snapshot.reducedMotion}
