@@ -1459,7 +1459,7 @@ body:has(.sp-stage[data-sp-motion]),
 /* Heading */
 .sp-question-title {
   font-size: calc(
-    clamp(28px, min(4.65cqw, 7.6dvh), 88px) * var(--sp-question-fit, 1)
+    clamp(28px, min(4.3cqw, 7.4dvh), 88px) * var(--sp-question-fit, 1)
   );
 }
 .sp-question-body {

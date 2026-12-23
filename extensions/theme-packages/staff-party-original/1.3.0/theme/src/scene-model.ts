@@ -84,7 +84,8 @@ export function displayRoster(snapshot: Snapshot) {
 
 /** One readable size for a set of texts, as a percentage of the box width.
  * It walks down from the largest size until every text fits its lines and no
- * word is broken. Widths are estimates for the bold theme font. */
+ * word is broken. The widths are the wide side of the heavy theme font: with
+ * averages "cupboard" still broke before its last letter. */
 export function fitText(
   texts: readonly string[],
   box: { width: number; height: number; max: number; min: number },
@@ -96,10 +97,10 @@ export function fitText(
         (/[\u3040-\u9fff\uf900-\ufaff]/u.test(letter)
           ? 1.02
           : /[A-Z@%&MWmw]/u.test(letter)
-            ? 0.76
+            ? 0.96
             : /[\s.,:;'’!|iljtfI1-]/u.test(letter)
-              ? 0.36
-              : 0.62),
+              ? 0.4
+              : 0.7),
       0,
     )
 

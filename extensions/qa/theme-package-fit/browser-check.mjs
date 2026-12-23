@@ -146,6 +146,17 @@ const staffGame = {
     question: "Which one?",
     answers: answers(longAnswers.slice(0, 2)),
   },
+  // The first authored question: its longest word once lost its last letter.
+  "vote-short": {
+    ...voting,
+    question: "Which one?",
+    answers: answers([
+      "A proper coffee machine",
+      "A massage chair",
+      "An endless snack cupboard",
+      "A five-minute silence button",
+    ]),
+  },
   "vote-hebrew": {
     ...voting,
     locale: "he",
@@ -325,6 +336,22 @@ function measure() {
       box.bottom > bottom
     ) {
       problems.push(`off screen: ${text}`)
+    }
+    // An answer may wrap between words, never inside one.
+    if (node.closest(".sp-answer-content")) {
+      const letters = document.createTreeWalker(node, NodeFilter.SHOW_TEXT)
+      while (letters.nextNode()) {
+        for (const word of letters.currentNode.data.matchAll(/[^\s-]+/gu)) {
+          range.setStart(letters.currentNode, word.index)
+          range.setEnd(letters.currentNode, word.index + word[0].length)
+          const lines = new Set(
+            [...range.getClientRects()].map((line) => Math.round(line.top)),
+          )
+          if (lines.size > 1) {
+            problems.push(`broken word: ${word[0]}`)
+          }
+        }
+      }
     }
     // A word must stay inside its folder, cabinet or row.
     const card = node.closest(".sp-answer, .sp-podium-scene li")
