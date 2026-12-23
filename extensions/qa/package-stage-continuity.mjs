@@ -518,6 +518,50 @@ try {
     !(await page.locator("[data-native-fixture]").count()),
     {},
   )
+  // The same rule for the Atelier display: its document already lived through
+  // the questions, and an old ticket no longer reloads it.
+  const showDocument = () =>
+    page.evaluate(() => {
+      const element = document.querySelector(
+        '[data-testid="package-runtime-frame"]',
+      )
+      window.__atelierDocument ??= element
+
+      return {
+        same: Boolean(element) && element === window.__atelierDocument,
+        url: element?.src,
+        visible: element?.style.visibility === "visible",
+      }
+    })
+  const firstDocument = await showDocument()
+  const requestsBeforeAging = capabilityRequests
+  for (let second = 0; second < 301; second += 1) {
+    await page.clock.runFor(1000)
+    await page.evaluate(() => Promise.resolve())
+  }
+  const stages = []
+  for (const [phase, id] of [
+    ["voting", "a2"],
+    ["results", "a2"],
+    ["wait", "a3"],
+    ["question", "a3"],
+    ["voting", "a3"],
+  ]) {
+    await page.evaluate(
+      ([next, question]) => window.__render(next, question, { atelier: true }),
+      [phase, id],
+    )
+    stages.push({ phase, id, ...(await showDocument()) })
+  }
+  check(
+    "Atelier keeps one visible document through questions and an old ticket",
+    capabilityRequests === requestsBeforeAging &&
+      stages.every(
+        (stage) =>
+          stage.same && stage.visible && stage.url === firstDocument.url,
+      ),
+    { stages, capabilityRequests },
+  )
   await checkClockCalibration({
     name: "forward calibration never renews the launch capability",
     offset: 600_000,
@@ -724,7 +768,7 @@ try {
   result.passed =
     result.lifecycleChecks.length === (themeSource ? 2 : 9) &&
     result.lifecycleChecks.every((item) => item.passed) &&
-    result.checks.length === 13 &&
+    result.checks.length === 14 &&
     result.checks.every((item) => item.passed) &&
     result.clockChecks.length === result.expectedClockChecks &&
     result.clockChecks.every((item) => item.passed)
