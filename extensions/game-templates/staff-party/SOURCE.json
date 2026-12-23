@@ -24,9 +24,9 @@
     }
   },
   "theme": {
-    "commit": "cba1b9adc0dbc39eec727bc1b763fe60a0d35b67",
+    "commit": "d10591b5746b40c0f85d4357e8f28e0b8e9d0f02",
     "path": "extensions/theme-packages/staff-party-original/1.3.0",
-    "manifestSha256": "48cacf5f145ce0a85dbfc4c03a87feca19f5595f554521abb635d1cd49657422",
+    "manifestSha256": "0294f5cea71128d645891745010d082994e5e0bc39449b77cd693e1db0564028",
     "files": [
       {
         "path": "shared/art/backdrop.webp",
@@ -75,13 +75,13 @@
       },
       {
         "path": "theme/src/entry.tsx",
-        "bytes": 35124,
-        "sha256": "008b35a53fa90c63dc711135300eae3115222cf1a81bc3235422a12e5d14e956"
+        "bytes": 34689,
+        "sha256": "45170105ff19aa8eab428cfee3f0c18a8681799e0dcea23c4af5803d0ee58415"
       },
       {
         "path": "theme/src/messages.ts",
-        "bytes": 11338,
-        "sha256": "b2e8d5b723ac3917de69e72b93390b5f3b5781cad4607849e0ca0b5ef7c1d36c"
+        "bytes": 14051,
+        "sha256": "b2c736375af6096903f17af26a3e3e94247d4f6b50a7eba9b1620fe7211260ed"
       },
       {
         "path": "theme/src/original-artwork.provenance.json",
@@ -95,13 +95,18 @@
       },
       {
         "path": "theme/src/scene-model.ts",
-        "bytes": 5210,
-        "sha256": "34a0840e4c287692ab1e8e25493a9ae2ed241dbc6b3af91786fa8c77f7c81e6e"
+        "bytes": 6761,
+        "sha256": "d0e4d18434a0d24b565c571478bcc7542d43539f0630a55d2ae7ae6119d5e48e"
+      },
+      {
+        "path": "theme/src/staff-register.tsx",
+        "bytes": 4093,
+        "sha256": "af9db8423974359f21fe8abdf826c4c672a4c5234a71ee53a47d038f54d4f8f4"
       },
       {
         "path": "theme/src/style.css",
-        "bytes": 51598,
-        "sha256": "27f85052ab2ea263a710824509f9ab2315deb01659b8ea807854c366d89c1d9f"
+        "bytes": 50273,
+        "sha256": "660a44eed95947c0e1f222aefaf532bc93986d5ff25b66a94cba96da01c8c7a4"
       },
       {
         "path": "theme/theme.json",
