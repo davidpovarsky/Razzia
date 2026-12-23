@@ -143,6 +143,11 @@ const common = {
   format: "iife",
   platform: "browser",
   jsx: "automatic",
+  // The web server serves these files; the fixture does not need them.
+  external: ["/tadazz-show/*"],
+  alias: {
+    "@razzia/extensions/core": path.join(source, "extensions/src/core"),
+  },
   loader: { ".woff2": "dataurl" },
   plugins: [plugin],
   logLevel: "silent",
