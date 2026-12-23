@@ -147,8 +147,8 @@
     {
       "path": "theme/src/style.css",
       "kind": "style",
-      "bytes": 51304,
-      "sha256": "dd4edb66defadfdf59331648e4084981f5d20b408cbcd63c7bcd9c995c867195",
+      "bytes": 51598,
+      "sha256": "27f85052ab2ea263a710824509f9ab2315deb01659b8ea807854c366d89c1d9f",
       "rights": "owner-authorized",
       "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
       "exportable": true

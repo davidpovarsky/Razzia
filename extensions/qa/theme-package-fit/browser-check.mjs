@@ -188,6 +188,15 @@ const staffGame = {
     question: "Which one?",
     answers: answers(longAnswers, share),
   },
+  "results-quiz": {
+    ...results,
+    question: "Which one?",
+    revealStage: "correct",
+    answers: answers(longAnswers.slice(0, 4), share).map((answer, index) => ({
+      ...answer,
+      correct: index === 0,
+    })),
+  },
   "results-picture-five": {
     ...results,
     question: "Where is it?",

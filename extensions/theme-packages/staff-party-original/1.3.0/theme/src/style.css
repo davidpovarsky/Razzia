@@ -1442,6 +1442,15 @@ body:has(.sp-stage[data-sp-motion]),
 .sp-answer .sp-answer-badge {
   z-index: 3;
 }
+/* A grid item is a layer even without a position: at 1 the fill tinted the share. */
+.sp-answer .sp-answer-outcome {
+  z-index: 3;
+}
+/* A filter or scale here makes one layer of photo and words, under the fill. */
+.sp-answer[data-correct] .sp-answer-content {
+  filter: none;
+  scale: none;
+}
 .sp-answer:has(.sp-answer-fill) .sp-answer-content[data-display="both"] span {
   text-shadow:
     0 0 4px #fff5e3,
