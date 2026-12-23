@@ -4,7 +4,6 @@ import { createHmac, timingSafeEqual, randomBytes } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import { packageSha } from "./archive"
-import { sandboxAnswerTypography } from "./sandbox-answer-typography"
 import { PackageError, type PackageStore } from "./store"
 import type { ThemePrincipal } from "../show-themes/review"
 type RuntimeBundle = Partial<
@@ -218,8 +217,7 @@ export function sandboxDocument(
   const captureHash = trustedCaptureJs
     ? `sha256-${Buffer.from(packageSha(trustedCaptureJs), "hex").toString("base64")}`
     : undefined
-  const typographyHash = `sha256-${Buffer.from(packageSha(sandboxAnswerTypography), "hex").toString("base64")}`
-  const scriptPolicy = [scriptHash, captureHash, typographyHash]
+  const scriptPolicy = [scriptHash, captureHash]
     .filter(Boolean)
     .map((hash) => `'${hash}'`)
     .join(" ")
@@ -239,6 +237,6 @@ export function sandboxDocument(
   // Esbuild output uses escaped <; style closing tags are rejected by the builder.
   return {
     csp,
-    html: `<!doctype html><html><head><meta charset="utf-8">${captureMeta}<meta name="tadazz-style-nonce" content="${styleNonce}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="root"></div>${captureScript}<script>${sandboxAnswerTypography}</script><script>${js}</script></body></html>`,
+    html: `<!doctype html><html><head><meta charset="utf-8">${captureMeta}<meta name="tadazz-style-nonce" content="${styleNonce}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="root"></div>${captureScript}<script>${js}</script></body></html>`,
   }
 }
