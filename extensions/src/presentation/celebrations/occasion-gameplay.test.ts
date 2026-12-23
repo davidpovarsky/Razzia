@@ -67,8 +67,39 @@ describe("occasion game screens follow the approved designs", () => {
     expect(titles).toContain("The Family Scoreboard · Round 1")
   })
 
+  it("sets the prescribed Heebo on Through the Years", () => {
+    // The theme scope writes --show-theme-font inline on the same element, so a
+    // rule that uses that name shows Rubik instead.
+    expect(years).toContain('--years-font: "Heebo Anniversary"')
+    expect(years).not.toContain("--show-theme-font")
+  })
+
+  it("ends every question before the enlarged clocks", () => {
+    const room = (css: string) => {
+      const later = css.slice(css.indexOf("Compared with the original design"))
+      const edge = Number(/--title-edge: (\d+)px/u.exec(later)?.[1])
+      const clocks = [
+        ...later.matchAll(
+          /\.countdown-floater \{\s*top: \d+(?:px)?;\s*right: (\d+)px;\s*width: (\d+)px/gu,
+        ),
+      ]
+      expect(clocks.length).toBeGreaterThan(0)
+      // Every dial fills at most the middle 85% of its square artwork.
+      return clocks.map(([, right, width]) => edge - +right - +width * 0.85)
+    }
+    for (const spare of [...room(gameplay), ...room(years)]) {
+      expect(spare).toBeGreaterThanOrEqual(-60)
+    }
+  })
+
+  it("puts no plate behind the Birthday film titles", () => {
+    const copy = /\.tdz-birthday-copy \{([^}]*)\}/u.exec(birthday)?.[1]
+    expect(copy).toBeDefined()
+    expect(copy).not.toContain("background")
+  })
+
   it("ships every picture its styles ask for", () => {
-    const paths = [gameplay, big12].flatMap((css) =>
+    const paths = [gameplay, big12, years].flatMap((css) =>
       [...css.matchAll(/url\("\/([^"]+)"\)/gu)].map((match) => match[1]),
     )
     expect(paths.length).toBeGreaterThan(3)
