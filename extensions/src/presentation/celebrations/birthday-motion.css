@@ -46,13 +46,6 @@
   overflow: auto;
   transform: translate(-50%, -50%);
   padding: 0.22em 0.46em;
-  border-radius: 0.43em;
-  background: radial-gradient(
-    ellipse at 50%,
-    #131d36e0 18%,
-    #131d3680 74%,
-    #131d3600 100%
-  );
   text-align: center;
   text-shadow: 0 0.06em 0.11em #101b41;
   font-size: clamp(24px, min(5.3cqw, 12cqh), 100px);

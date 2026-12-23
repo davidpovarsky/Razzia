@@ -612,3 +612,151 @@
     box-shadow: 0 12px 20px #050c2b99;
   }
 }
+
+/* Compared with the original design pictures: larger question, clock and round
+   plaque, a panel with four equal gold corners, and the arch of the standings. */
+.tzv4-stage:is(
+    [data-perfect-pair-theme],
+    [data-theme-palette="birthday-spotlight"]
+  )[data-theme-palette]:not([data-original-family]):not(
+    [data-native-layout="portrait"]
+  ) {
+  /* The clock is wider now, so titles end earlier on both sides. */
+  --title-edge: 345px;
+
+  .q-frame,
+  .photo-question-panel {
+    top: 118px;
+    height: 226px;
+  }
+  .q-frame .q-text,
+  .photo-question-panel .q-text {
+    font-size: 88px;
+  }
+  /* Beats the inline size for long questions: 49px and 56px were set for the old
+     narrow frame. The text still shrinks by itself when it does not fit. */
+  .q-frame:not([data-has-result-note]) .q-text {
+    font-size: 88px !important;
+  }
+  &:has(:is(.q-frame, .photo-question-panel)) .stage-round-pill {
+    top: 22px;
+    box-sizing: border-box;
+    min-width: 470px;
+    height: 84px;
+    padding: 0 48px;
+    display: grid;
+    grid-auto-flow: column;
+    place-content: center;
+    white-space: pre;
+    font-size: 38px;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  /* The words shrink to the height of their own box, so that sets their size. */
+  .answers:not([data-count="5"]) .answer-result-badge > .answer-result-label {
+    height: 44px;
+  }
+  .answers:not([data-count="5"]) [data-v4-choice] .answer-result-badge {
+    inset-block-start: -32px;
+    inset-inline-end: 64px;
+    height: 60px;
+    padding: 2px 22px;
+    font-size: 34px;
+  }
+  .answers[data-answer-layout="image"][data-count="4"]
+    [data-v4-choice]
+    .answer-result-badge {
+    inset-inline-end: -10px;
+    height: 54px;
+    padding: 2px 12px;
+    font-size: 27px;
+  }
+}
+.tzv4-stage[data-perfect-pair-theme][data-theme-palette]:not(
+    [data-original-family]
+  ):not([data-native-layout="portrait"]) {
+  .tzv4-scene-root:has(:is(.q-frame, .photo-question-panel))::before {
+    inset: 42px 42px 58px;
+    border: 0;
+    border-radius: 0;
+    background: url("/tadazz-show/celebrations/perfect-pair/1.3.0/art/question-panel.svg")
+      center / 100% 100% no-repeat;
+    box-shadow: none;
+    filter: drop-shadow(0 14px 18px #04150f99);
+  }
+  &:has(:is(.q-frame, .photo-question-panel)) .stage-round-pill {
+    border: 5px solid #d9b069;
+    border-radius: 30px;
+    box-shadow:
+      inset 0 0 0 2px #fff0bf66,
+      0 0 0 2px #7a5420,
+      0 8px 14px #2d210f66;
+  }
+  .countdown-floater {
+    top: 8px;
+    right: 34px;
+    width: 316px;
+    height: 316px;
+  }
+  .countdown-floater .countdown-value {
+    font-size: 56px;
+  }
+  /* The empty stage of the podium film is the arch, curtain and floor of the
+     approved standings. The blessing's floral arch ran behind the heading. */
+  &:has([data-perfect-pair-scoreboard]) .stage-bg {
+    background: url("/tadazz-show/celebrations/perfect-pair/1.3.0/art/scoreboard-stage.jpg")
+      50% 60% / 128% auto no-repeat !important;
+  }
+  [data-perfect-pair-scoreboard] {
+    .leader-head {
+      top: 66px;
+    }
+    .leader-head h2 {
+      font-size: 108px;
+    }
+    .pp-scoreboard-round {
+      font-size: 46px;
+    }
+    .leader-board {
+      inset: 268px 345px auto;
+      gap: 24px;
+    }
+    .team-row {
+      height: 118px;
+    }
+    .team-name,
+    .team-score {
+      font-size: 58px;
+    }
+    .team-score small {
+      font-size: 42px;
+    }
+  }
+}
+.tzv4-stage[data-theme-palette="birthday-spotlight"][data-theme-palette]:not(
+    [data-original-family]
+  ):not([data-native-layout="portrait"]) {
+  .countdown-floater {
+    top: 66px;
+    right: 74px;
+    width: 250px;
+    height: 250px;
+  }
+  /* The tiny words left no room for digits that a hall can read. */
+  .countdown-label {
+    display: none;
+  }
+  .countdown-ring {
+    inset: 5px;
+    width: auto;
+    height: auto;
+  }
+  .countdown-floater .countdown-value {
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    font-size: 50px;
+  }
+}
