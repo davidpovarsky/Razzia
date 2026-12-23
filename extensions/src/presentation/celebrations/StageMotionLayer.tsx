@@ -311,7 +311,10 @@ export function StageMotionLayer({
           held,
           ready,
           coldElapsedMs,
-        }) && <img src={startUrl} alt="" data-film-start="" />}
+        }) && (
+          // Drawn with the scene: a later decode left a second of empty wall.
+          <img src={startUrl} alt="" decoding="sync" data-film-start="" />
+        )}
       {enabled && (
         <video
           ref={video}
