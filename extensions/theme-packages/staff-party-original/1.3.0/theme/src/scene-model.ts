@@ -70,82 +70,16 @@ export function responseCount(snapshot: Snapshot): number | undefined {
   )
 }
 
-/** The names this theme writes in its own register. Never on a player's phone. */
 export function displayRoster(snapshot: Snapshot) {
-  const display = snapshot.lobby?.playerDisplay
-
   if (
-    snapshot.role === "player" ||
-    (display !== "connected" && display !== "registered")
+    snapshot.role !== "manager" ||
+    snapshot.lobby?.playerDisplay === "hidden" ||
+    hostShowsRoster(snapshot)
   ) {
     return undefined
   }
 
-  const people = new Map<string, NonNullable<Snapshot["roster"]>[number]>()
-
-  for (const person of snapshot.roster ?? []) {
-    if (person.label.trim() && !people.get(person.id)?.connected) {
-      people.set(person.id, person)
-    }
-  }
-
-  return [...people.values()]
-}
-
-export const REGISTER_PAGE = 30
-
-/** Thirty names to a page, as on every join screen. */
-export function registerPage<Row>(rows: readonly Row[], index: number) {
-  const pages = Math.max(1, Math.ceil(rows.length / REGISTER_PAGE))
-  const page = Math.min(pages - 1, Math.max(0, index))
-  const start = page * REGISTER_PAGE
-
-  return { page, pages, start, rows: rows.slice(start, start + REGISTER_PAGE) }
-}
-
-/** Only a change to connected is an arrival; the first list stays still. */
-export function registerArrivals(
-  before: NonNullable<Snapshot["roster"]>,
-  now: NonNullable<Snapshot["roster"]>,
-): string[] {
-  const known = new Map(before.map((person) => [person.id, person.connected]))
-
-  return now
-    .filter((person) => person.connected && known.get(person.id) !== true)
-    .map((person) => person.id)
-}
-
-/** Width of a text in the wide heavy theme font, in units of its size. */
-export function textUnits(text: string): number {
-  return Array.from(text).reduce(
-    (sum, letter) =>
-      sum +
-      (/[\u3040-\u9fff\uf900-\ufaff]/u.test(letter)
-        ? 1.02
-        : /[A-Z@%&MWmw]/u.test(letter)
-          ? 0.96
-          : /[\s.,:;'’!|iljtfI1-]/u.test(letter)
-            ? 0.4
-            : 0.7),
-    0,
-  )
-}
-
-/** Units of the widest line when a name stands on one or on two lines. */
-export function nameUnits(name: string): { one: number; two: number } {
-  // A double name may also break after its hyphen or maqaf.
-  const words = name.trim().split(/\s+|(?<=[-־])/u)
-  const one = Math.max(1, textUnits(words.join(" ")))
-  const two = words
-    .slice(1)
-    .map((_, cut) =>
-      Math.max(
-        textUnits(words.slice(0, cut + 1).join(" ")),
-        textUnits(words.slice(cut + 1).join(" ")),
-      ),
-    )
-
-  return { one, two: Math.min(one, ...two) }
+  return snapshot.roster
 }
 
 /** One readable size for a set of texts, as a percentage of the box width.
@@ -156,6 +90,20 @@ export function fitText(
   texts: readonly string[],
   box: { width: number; height: number; max: number; min: number },
 ): number {
+  const units = (word: string) =>
+    Array.from(word).reduce(
+      (sum, letter) =>
+        sum +
+        (/[\u3040-\u9fff\uf900-\ufaff]/u.test(letter)
+          ? 1.02
+          : /[A-Z@%&MWmw]/u.test(letter)
+            ? 0.96
+            : /[\s.,:;'’!|iljtfI1-]/u.test(letter)
+              ? 0.4
+              : 0.7),
+      0,
+    )
+
   for (let size = box.max; size > box.min; size -= 0.25) {
     const line = box.width / size
     const fits = texts.every((text) => {
@@ -163,7 +111,7 @@ export function fitText(
       let used = 0
 
       for (const word of text.trim().split(/\s+/u)) {
-        const width = textUnits(word)
+        const width = units(word)
 
         if (width > line) {
           return false
@@ -186,6 +134,13 @@ export function fitText(
   }
 
   return box.min
+}
+
+/** The host draws its own board of names when the organiser shows players. */
+export function hostShowsRoster(snapshot: Snapshot): boolean {
+  const display = snapshot.lobby?.playerDisplay
+
+  return display === "connected" || display === "registered"
 }
 
 export function secondaryJoinNumbers(snapshot: Snapshot): string[] {

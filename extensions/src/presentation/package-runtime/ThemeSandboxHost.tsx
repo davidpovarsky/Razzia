@@ -260,7 +260,6 @@ function ThemeSandboxFrame({
   minimumSnapshotMetadataVersion,
   onAudioCue,
   onReady,
-  onDocument,
   onFallback,
   fallback,
   overlay,
@@ -289,8 +288,6 @@ function ThemeSandboxFrame({
   onAudioCue?: (id: string) => void
   /** Fires once after the frame's authenticated READY, not its load event. */
   onReady?: () => void
-  /** Reports whether a theme document is on the page. Pass a stable function. */
-  onDocument?: (mounted: boolean) => void
   fallback: ReactNode
   /** The public preview and the editor, never a live game. */
   creatorPreview?: boolean
@@ -382,11 +379,6 @@ function ThemeSandboxFrame({
       current.current.onFallback?.()
     }
   }, [failed])
-  useLayoutEffect(() => {
-    onDocument?.(!failed)
-
-    return () => onDocument?.(false)
-  }, [failed, onDocument])
   const connection = useRef<{
     channel: string
     sequence: number

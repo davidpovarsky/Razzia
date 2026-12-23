@@ -77,7 +77,7 @@ const presentationStub = `
 export {AtelierBrush} from ${js(path.join(runtime, "AtelierBrush.tsx"))};
 export {displayLobbyDialNumbers} from ${js(path.join(runtime, "../room-join/contract.ts"))};
 export {ThemeSandboxHost} from ${js(path.join(runtime, "ThemeSandboxHost.tsx"))};
-export {createPackageQuestionAdmission,packageQuestionContentSupported,packageCardsEntrance,packageTicketUsable,packageUsesSandboxForPhase,selectPackageFrame} from ${js(path.join(runtime, "question-family.ts"))};
+export {createPackageQuestionAdmission,packageQuestionContentSupported,packageUsesSandboxForPhase,selectPackageFrame} from ${js(path.join(runtime, "question-family.ts"))};
 export {createPackageSceneContinuity} from ${js(path.join(runtime, "scene-continuity.ts"))};
 export {packageRuntimePhase,projectPackageClock,projectPackageScene,projectPackagePresentation,packageSceneImageUrls} from ${js(path.join(runtime, "projection.ts"))};
 export {projectPackageLobbyAccess} from ${js(path.join(runtime, "lobby-access.ts"))};
@@ -143,11 +143,6 @@ const common = {
   format: "iife",
   platform: "browser",
   jsx: "automatic",
-  // The web server serves these files; the fixture does not need them.
-  external: ["/tadazz-show/*"],
-  alias: {
-    "@razzia/extensions/core": path.join(source, "extensions/src/core"),
-  },
   loader: { ".woff2": "dataurl" },
   plugins: [plugin],
   logLevel: "silent",
@@ -333,7 +328,7 @@ function check(name, pass, details) {
   result.checks.push({ name, passed: Boolean(pass), ...details })
 }
 
-async function checkClockCalibration({ name, offset, ageSeconds }) {
+async function checkClockCalibration({ name, offset, ageSeconds, renew }) {
   await page.goto(`http://127.0.0.1:${parent.address().port}`)
   await frame()
   await page.waitForTimeout(600)
@@ -357,8 +352,8 @@ async function checkClockCalibration({ name, offset, ageSeconds }) {
     name,
     passed:
       sameQuestion.document === first.document &&
-      next.document === first.document &&
-      capabilityRequests === requestsAtLaunch &&
+      next.document !== first.document &&
+      capabilityRequests === requestsAtLaunch + Number(renew) &&
       errors.length === 0,
     offset,
     ageSeconds,
@@ -457,9 +452,8 @@ try {
   await page.waitForTimeout(750)
   const next = await capture()
   check(
-    // A new document per question left the display empty while it loaded.
-    "a new question keeps the mounted document and needs no new ticket",
-    capabilityRequests === 1 && next.document === resumed.document,
+    "new question can renew expired capability",
+    capabilityRequests === 2 && next.document !== resumed.document,
     { capabilityRequests },
   )
   await (
@@ -519,14 +513,16 @@ try {
     {},
   )
   await checkClockCalibration({
-    name: "forward calibration never renews the launch capability",
+    name: "forward calibration does not renew a fresh launch capability",
     offset: 600_000,
     ageSeconds: 0,
+    renew: false,
   })
   await checkClockCalibration({
-    name: "an expired launch capability never disturbs the mounted document",
+    name: "backward calibration does not reuse an expired launch capability",
     offset: -600_000,
     ageSeconds: 301,
+    renew: true,
   })
 
   if (!themeSource) {

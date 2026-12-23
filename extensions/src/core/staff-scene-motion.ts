@@ -30,17 +30,6 @@ export function usesStaffPartyMotion(definition?: {
   )
 }
 
-/** From 1.3.0 the join screen has its own register of names, so the platform
- * does not add its board below the stage. Published versions still need it. */
-export function drawsOwnRegister(definition?: {
-  id: string
-  version: string
-}): boolean {
-  return (
-    definition?.id === "staff-party-original" && definition.version === "1.3.0"
-  )
-}
-
 interface StaffClosingCaption {
   title?: string
   subtitle?: string

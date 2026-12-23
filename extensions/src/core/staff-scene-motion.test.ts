@@ -3,7 +3,6 @@ import {
   hasStaffClosingCopy,
   isStaffClosingPrelude,
   staffMotionLoops,
-  drawsOwnRegister,
   usesStaffPartyMotion,
 } from "./staff-scene-motion"
 
@@ -65,15 +64,5 @@ describe("Staff Party native scene playback", () => {
     expect(staffMotionLoops("winner", "1.3.0")).toBe(true)
     expect(staffMotionLoops("opening")).toBe(false)
     expect(staffMotionLoops("outro")).toBe(false)
-  })
-
-  it("leaves the platform's board of names to every published version", () => {
-    const own = ["1.2.0", "1.2.1", "1.3.0"].filter((version) =>
-      drawsOwnRegister({ id: "staff-party-original", version }),
-    )
-    expect(own).toEqual(["1.3.0"])
-    expect(
-      drawsOwnRegister({ id: "office-plot-twist-atelier", version: "1.3.0" }),
-    ).toBe(false)
   })
 })
