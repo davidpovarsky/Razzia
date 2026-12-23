@@ -81,6 +81,35 @@ export function selectPackageFrame(
   }
 }
 
+/**
+ * A ticket only admits the load of a document, which is self-contained: its
+ * policy forbids connections and its assets are embedded. Renewing the ticket
+ * under a mounted document changed its address, so the browser reloaded it in
+ * the middle of a game. Every new document still needs a fresh ticket: the
+ * server refuses one after five minutes.
+ */
+export function packageTicketUsable(mounted: boolean, ageMs: number): boolean {
+  return mounted || ageMs < 240_000
+}
+
+/**
+ * How long the display stays on the entrance of the answer cards, in ms. When
+ * the photos came late, voting began while the title was still on its way up:
+ * the title and half the clock stood on text-only cards. The package moves the
+ * title in about a second, then waits up to 1.8 seconds for a missing photo.
+ */
+export function packageCardsEntrance(
+  photosMissing: boolean,
+  votingForMs = 0,
+): number {
+  // Someone who opens the display in the middle of a vote sees the cards.
+  if (votingForMs > 5000) {
+    return 0
+  }
+
+  return photosMissing ? 3200 : 1300
+}
+
 export interface PackageQuestionContent {
   questionType?: string
   mediaType?: string
