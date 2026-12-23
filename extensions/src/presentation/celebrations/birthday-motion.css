@@ -18,7 +18,8 @@
   --birthday-copy-width: 50%;
 }
 .tdz-birthday-scene[data-birthday-scene="through-the-years"] {
-  --birthday-copy-top: 46%;
+  /* Above the gold ribbon, which would hide the small cream line. */
+  --birthday-copy-top: 37%;
   --birthday-copy-width: 51%;
 }
 .tdz-birthday-scene[data-birthday-scene="personal-memories"] {

@@ -71,25 +71,30 @@ describe("occasion game screens follow the approved designs", () => {
     // The theme scope writes --show-theme-font inline on the same element, so a
     // rule that uses that name shows Rubik instead.
     expect(years).toContain('--years-font: "Heebo Anniversary"')
-    expect(years).not.toContain("--show-theme-font")
+    expect(years).not.toContain("var(--show-theme-font")
   })
 
   it("ends every question before the enlarged clocks", () => {
-    const room = (css: string) => {
-      const later = css.slice(css.indexOf("Compared with the original design"))
-      const edge = Number(/--title-edge: (\d+)px/u.exec(later)?.[1])
-      const clocks = [
-        ...later.matchAll(
+    const later = (css: string) =>
+      css.slice(css.indexOf("Compared with the original design"))
+    // Every dial fills at most the first 85% of its square artwork.
+    const reaches = (css: string) =>
+      [
+        ...later(css).matchAll(
           /\.countdown-floater \{\s*top: \d+(?:px)?;\s*right: (\d+)px;\s*width: (\d+)px/gu,
         ),
-      ]
-      expect(clocks.length).toBeGreaterThan(0)
-      // Every dial fills at most the middle 85% of its square artwork.
-      return clocks.map(([, right, width]) => edge - +right - +width * 0.85)
-    }
-    for (const spare of [...room(gameplay), ...room(years)]) {
-      expect(spare).toBeGreaterThanOrEqual(-60)
-    }
+      ].map(([, right, width]) => Number(right) + Number(width) * 0.85)
+    const edge = Number(/--title-edge: (\d+)px/u.exec(later(gameplay))?.[1])
+    // Through the Years sets its question frame from fixed sides instead.
+    const page = Number(
+      /:is\(\.q-frame, \.photo-question-panel\) \{\s*left: 200px;\s*right: (\d+)px/u.exec(
+        years,
+      )?.[1],
+    )
+    expect(reaches(gameplay)).toHaveLength(2)
+    expect(reaches(years)).toHaveLength(1)
+    expect(Math.max(...reaches(gameplay))).toBeLessThanOrEqual(edge)
+    expect(Math.max(...reaches(years))).toBeLessThanOrEqual(page)
   })
 
   it("puts no plate behind the Birthday film titles", () => {
