@@ -3,11 +3,9 @@ import {
   grownSharedAnswerFont,
   largestSharedAnswerFont,
   settledAnswerFont,
+  wholeWordFont,
 } from "./shared-answer-font"
-import {
-  readableTextColor,
-  textContrast,
-} from "./show-themes/text-contrast"
+import { readableTextColor, textContrast } from "./show-themes/text-contrast"
 
 describe("shared answer typography", () => {
   it("keeps the theme ceiling when it fits all labels", () => {
@@ -24,6 +22,42 @@ describe("shared answer typography", () => {
     const actual = largestSharedAnswerFont(48, fits)
     expect(fits(actual)).toBe(true)
     expect(fits(actual + 0.25)).toBe(false)
+  })
+})
+
+describe("words stay whole", () => {
+  // A box of 100px and a word 5.2px wide per pixel of type. While breaking is
+  // allowed the word never overflows, which is what hid the fault.
+  const measure = (perPixel: number) => {
+    let wrap = ""
+
+    return {
+      fits: (size: number) => wrap === "anywhere" || size * perPixel <= 100,
+      setWrap: (value: string) => {
+        wrap = value
+      },
+      wrap: () => wrap,
+    }
+  }
+
+  it("shrinks the shared size instead of cutting the longest word", () => {
+    const box = measure(5.2)
+    const size = wholeWordFont(
+      48,
+      box.fits,
+      box.setWrap,
+      largestSharedAnswerFont,
+    )
+    expect(box.wrap()).toBe("normal")
+    expect(size).toBeCloseTo(19.2, 0)
+  })
+
+  it("breaks only what no readable size can hold", () => {
+    const box = measure(60)
+    expect(
+      wholeWordFont(48, box.fits, box.setWrap, largestSharedAnswerFont),
+    ).toBe(48)
+    expect(box.wrap()).toBe("anywhere")
   })
 })
 

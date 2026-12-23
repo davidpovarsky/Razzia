@@ -53,6 +53,29 @@ export function largestSharedAnswerFont(
 }
 
 /**
+ * The largest size at which every word stays whole. A box that may break inside
+ * words never overflows sideways, so a cut word used to count as fitting. Only
+ * a string that no readable size can hold, such as a web address, may break.
+ */
+export function wholeWordFont(
+  ceiling: number,
+  fits: (size: number) => boolean,
+  setWrap: (wrap: "normal" | "anywhere") => void,
+  largest: typeof largestSharedAnswerFont,
+): number {
+  setWrap("normal")
+  const size = largest(ceiling, fits)
+
+  if (size >= Math.min(14, ceiling / 2)) {
+    return size
+  }
+
+  setWrap("anywhere")
+
+  return largest(ceiling, fits)
+}
+
+/**
  * Short captions may outgrow the theme size to use their card, up to twice it,
  * so an answer never outweighs its question. `fits` must hold at `ceiling`.
  */
@@ -145,6 +168,12 @@ function makeAnswerGroup(
       return
     }
 
+    const setWrap = (wrap: string) => {
+      for (const { content } of slots) {
+        content.style.overflowWrap = wrap
+        content.style.wordBreak = "normal"
+      }
+    }
     const setSize = (size: number) => {
       const cssSize = `${size}px`
       for (const { content } of slots) {
@@ -166,21 +195,15 @@ function makeAnswerGroup(
     // the size chosen by an earlier fit.
     setSize(ceiling)
     slots = readSlots()
-    let size = largestSharedAnswerFont(ceiling, fits)
+    let size = wholeWordFont(ceiling, fits, setWrap, largestSharedAnswerFont)
 
     if (
       size === ceiling &&
       root.dataset.stageAnswerGroup !== "theme-size" &&
       slots.every(({ flow }) => !flow)
     ) {
-      const setWrap = (wrap: string) => {
-        for (const { content } of slots) {
-          content.style.overflowWrap = wrap
-        }
-      }
-      // Growing must neither split a word, touch the card edge nor push the
-      // card itself larger.
-      setWrap("normal")
+      // Growing must neither touch the card edge nor push the card itself
+      // larger. Words are already kept whole here.
       size = grownSharedAnswerFont(ceiling, (candidate) => {
         setSize(candidate)
 
@@ -196,17 +219,15 @@ function makeAnswerGroup(
           )
         })
       })
-      setWrap("anywhere")
     }
 
     const scene =
       root.closest<HTMLElement>("[data-v4-scene]")?.dataset.v4Scene
     setSize(
       settledAnswerFont(
-        JSON.stringify([
-          ceiling,
-          ...slots.map(({ content }) => content.textContent),
-        ]),
+        // Not the theme size: a results layout with another one, as in School
+        // Files, then counted as a new question and the answers grew.
+        JSON.stringify(slots.map(({ content }) => content.textContent)),
         size,
         scene === "survey-results" || scene === "chosen",
       ),

@@ -1,10 +1,11 @@
 import {
   grownSharedAnswerFont,
   largestSharedAnswerFont,
+  wholeWordFont,
 } from "../../presentation/shared-answer-font"
 
 /** Host code in the opaque renderer. It only adjusts labels already in the DOM. */
-export const sandboxAnswerTypography = `(function (largestSharedFont, grownSharedFont) {
+export const sandboxAnswerTypography = `(function (largestSharedFont, grownSharedFont, wholeWordFont) {
   "use strict";
   const root = document.getElementById("root");
   const selector = "[data-tadazz-answer-content] > span";
@@ -99,21 +100,23 @@ export const sandboxAnswerTypography = `(function (largestSharedFont, grownShare
       const apply = (size) => {
         for (const { label } of slots) label.style.setProperty("font-size", size + "px", "important");
       };
-      let shared = largestSharedFont(ceiling, (size) => {
+      const wrap = (value) => {
+        for (const { label } of slots) {
+          label.style.setProperty("overflow-wrap", value, "important");
+          label.style.setProperty("word-break", "normal", "important");
+        }
+      };
+      let shared = wholeWordFont(ceiling, (size) => {
         apply(size);
         return slots.every(({ label, width, height }) =>
           label.scrollWidth <= width + 1 && label.scrollHeight <= height + 1
         );
-      });
+      }, wrap, largestSharedFont);
       // A theme that already sized its answers opts out, as on the native stage:
       // growing them again split words such as "cupboar-d" at the folder edge.
       if (shared === ceiling && element.dataset.stageAnswerGroup !== "theme-size") {
-        const wrap = (value) => {
-          for (const { label } of slots) label.style.setProperty("overflow-wrap", value, "important");
-        };
         apply(ceiling);
         const settled = slots.map(({ label }) => fitSlot(label));
-        wrap("normal");
         shared = grownSharedFont(ceiling, (size) => {
           apply(size);
           return settled.every(({ label, width, height }) => {
@@ -123,7 +126,6 @@ export const sandboxAnswerTypography = `(function (largestSharedFont, grownShare
               label.scrollHeight <= height * 0.94;
           });
         });
-        wrap("anywhere");
       }
       apply(shared);
     }
@@ -158,4 +160,4 @@ export const sandboxAnswerTypography = `(function (largestSharedFont, grownShare
   document.fonts.ready.then(schedule);
   document.fonts.addEventListener("loadingdone", schedule);
   schedule();
-})(${largestSharedAnswerFont.toString()}, ${grownSharedAnswerFont.toString()});`
+})(${largestSharedAnswerFont.toString()}, ${grownSharedAnswerFont.toString()}, ${wholeWordFont.toString()});`

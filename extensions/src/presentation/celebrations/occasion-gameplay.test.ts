@@ -25,27 +25,6 @@ describe("occasion game screens follow the approved designs", () => {
     }
   })
 
-  const occasions = [
-    "perfect-pair",
-    "birthday-spotlight",
-    "through-the-years",
-    "the-big-12",
-  ]
-
-  it("never cuts a word in two in any occasion game", () => {
-    // StageFitText sets overflow-wrap inline, so only !important reaches it.
-    // Without this, "Manchester" broke and the shared size did not shrink.
-    const rule =
-      /([^{}]*)\{\s*overflow-wrap: normal !important;\s*word-break: normal !important;/u.exec(
-        stage,
-      )?.[1]
-    expect(rule).toContain(".stage-fit-text")
-    expect(rule).toContain(".answer-title")
-    for (const game of occasions) {
-      expect(rule).toContain(`[data-theme-palette="${game}"]`)
-    }
-  })
-
   it("keeps the wording inside demonstration drawings whole", () => {
     const rule = /([^{}]*)\{\s*object-fit: contain !important;/u.exec(
       stage,
