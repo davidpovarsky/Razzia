@@ -82,7 +82,18 @@ function readAnswers() {
   }
 }
 
-const browser = await chromium.launch({ args: ["--disable-dev-shm-usage"] })
+// Package games need the staged runtime: its https names map to a local port.
+const edge = process.env.EDGE_PORT
+const browser = await chromium.launch({
+  args: [
+    "--disable-dev-shm-usage",
+    ...(edge
+      ? [
+          `--host-resolver-rules=MAP tadazz.com:443 127.0.0.1:${edge}, MAP www.tadazz.com:443 127.0.0.1:${edge}`,
+        ]
+      : []),
+  ],
+})
 const faults = []
 const watchMs = Number(process.env.WATCH_MS ?? 420000)
 let checked = 0
@@ -95,8 +106,26 @@ function report(fault) {
   }
 }
 
-for (const game of games) {
+/** Package stages do not name their slide: wait until readings stand still. */
+async function settled(page) {
+  let last = ""
+
+  for (let still = 0, tries = 0; still < 3 && tries < 30; tries += 1) {
+    await page.waitForTimeout(400)
+    const state = await Promise.all(
+      page
+        .frames()
+        .map((frame) => frame.evaluate(readAnswers).catch(() => null)),
+    )
+    const next = JSON.stringify(state)
+    still = next === last ? still + 1 : 0
+    last = next
+  }
+}
+
+async function scan(game) {
   const page = await browser.newPage({
+    ignoreHTTPSErrors: Boolean(edge),
     viewport: { width: 1280, height: 800 },
     locale: "en-US",
   })
@@ -157,16 +186,29 @@ for (const game of games) {
         .locator("option")
         .evaluateAll((options) => options.map(({ value }) => value))
 
+      const native = await page.locator("[data-preview-chapter-index]").count()
+
       for (const slide of slides) {
         await picker.selectOption(slide)
-        await page
-          .locator(
-            `[data-preview-ready="true"][data-preview-chapter-index="${slide}"]`,
-          )
-          .first()
-          .waitFor({ timeout: 12000 })
-          .catch(() => undefined)
-        await page.waitForTimeout(350)
+
+        if (native) {
+          await page
+            .locator(
+              `[data-preview-ready="true"][data-preview-chapter-index="${slide}"]`,
+            )
+            .first()
+            .waitFor({ timeout: 30000 })
+            .catch(() => {
+              // The closing curtain never reports itself as settled.
+              if (slide !== slides.at(-1)) {
+                report({ game, slide, fault: "slide not ready" })
+              }
+            })
+          await page.waitForTimeout(350)
+        } else {
+          await settled(page)
+        }
+
         await read(slide)
       }
     } else {
@@ -198,6 +240,16 @@ for (const game of games) {
   )
 }
 
+// Most of the time goes to waiting for real result animations, so a few games
+// play side by side. Nothing is skipped.
+const queue = [...games]
+await Promise.all(
+  Array.from({ length: Number(process.env.JOBS ?? 5) }, async () => {
+    for (let game = queue.shift(); game; game = queue.shift()) {
+      await scan(game)
+    }
+  }),
+)
 await browser.close()
 
 for (const fault of faults) {
