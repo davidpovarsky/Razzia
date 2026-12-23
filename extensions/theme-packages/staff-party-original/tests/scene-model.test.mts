@@ -5,6 +5,9 @@ import {
   audienceFavoriteIds,
   confirmedWinners,
   displayRoster,
+  nameUnits,
+  registerArrivals,
+  registerPage,
   fitText,
   formatNumber,
   staffPartyScene,
@@ -137,36 +140,63 @@ test("round numbers must be authored and never inferred from question count", ()
   )
 })
 
-test("participant details remain manager-only and obey hidden roster policy", () => {
-  const roster = [{ id: "a", label: "+972 50 000 0000", connected: true }]
-  for (const role of ["player", "spectator"] as const) {
-    assert.equal(displayRoster(snapshot({ role, roster })), undefined)
-  }
-  assert.equal(
-    displayRoster(
-      snapshot({ role: "manager", roster, lobby: { playerDisplay: "hidden" } }),
-    ),
-    undefined,
-  )
-  assert.deepEqual(
-    displayRoster(
-      snapshot({
-        role: "manager",
-        roster,
-      }),
-    ),
-    roster,
-  )
-  // The host draws its own board of names here; a second list would repeat it.
+test("the register follows the organiser's choice and never reaches a player", () => {
+  const roster = [
+    { id: "a", label: "Rivka", connected: false },
+    { id: "a", label: "Rivka", connected: true },
+    { id: "b", label: "•••0142", connected: true },
+    { id: "c", label: " ", connected: true },
+  ]
   for (const playerDisplay of ["registered", "connected"] as const) {
+    const lobby = { playerDisplay }
     assert.equal(
-      displayRoster(
-        snapshot({ role: "manager", roster, lobby: { playerDisplay } }),
-      ),
+      displayRoster(snapshot({ role: "player", roster, lobby })),
+      undefined,
+    )
+    for (const role of ["manager", "spectator"] as const) {
+      assert.deepEqual(displayRoster(snapshot({ role, roster, lobby })), [
+        roster[1],
+        roster[2],
+      ])
+    }
+  }
+  for (const lobby of [undefined, { playerDisplay: "hidden" as const }]) {
+    assert.equal(
+      displayRoster(snapshot({ role: "manager", roster, lobby })),
       undefined,
     )
   }
-  assert.equal(displayRoster(snapshot({ role: "manager" })), undefined)
+})
+
+test("the register shows thirty names to a page and marks only arrivals", () => {
+  const people = Array.from({ length: 100 }, (_, index) => ({
+    id: String(index),
+    label: `Guest ${index}`,
+    connected: true,
+  }))
+  assert.equal(registerPage(people, 0).rows.length, 30)
+  assert.equal(registerPage(people, 9).start, 90)
+  assert.equal(registerPage(people, 3).rows.length, 10)
+  assert.deepEqual(registerPage([], 2), {
+    page: 0,
+    pages: 1,
+    start: 0,
+    rows: [],
+  })
+  assert.deepEqual(
+    registerArrivals(
+      [{ ...people[0], connected: false }, people[1]],
+      [people[0], people[1], { ...people[2], connected: false }, people[3]],
+    ),
+    ["0", "3"],
+  )
+})
+
+test("a long name is measured on two lines, and one long word stays whole", () => {
+  const long = nameUnits("Alexandria Featherstonehaugh")
+  assert.ok(long.two < long.one * 0.7)
+  const word = nameUnits("Featherstonehaugh")
+  assert.equal(word.one, word.two)
 })
 
 test("multiple-choice answer vote sums are not used as unique respondent counts", () => {

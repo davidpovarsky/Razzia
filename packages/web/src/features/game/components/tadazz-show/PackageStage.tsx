@@ -25,6 +25,8 @@ import {
   createPackageSceneContinuity,
   packageQuestionContentSupported,
   packageRuntimePhase,
+  packageCardsEntrance,
+  packageTicketUsable,
   packageUsesSandboxForPhase,
   projectPackageClock,
   projectPackageScene,
@@ -43,10 +45,11 @@ import type {
 import { themeSlotForScene } from "@razzia/extensions/presentation/show-themes/scene"
 import type { BackgroundFill } from "@razzia/extensions/core/background-fill"
 import { usePackageBackgroundFill } from "@razzia/extensions/presentation/package-runtime/use-package-background-fill"
+import { drawsOwnRegister } from "@razzia/extensions/core/staff-scene-motion"
 import { requestAuthHeaders } from "@razzia/web/lib/request-auth"
 import type { PublicLobbyDirectory } from "./lobby-directory"
 
-// Freeze only the read-only Atelier presentation during an incomplete
+// Freeze only the read-only display presentation during an incomplete
 // handoff. A new URL, role, room or theme always starts fresh admission.
 const StageDocument = memo(
   function StageDocument(
@@ -107,6 +110,7 @@ export function PackageStage({
   answerEntranceKey,
   answerEntranceElapsedMs,
   lobbyData,
+  connectedCount,
   joiningLocked,
   invitation,
   phaseElapsedMs: incomingPhaseElapsedMs,
@@ -148,6 +152,7 @@ export function PackageStage({
   answerEntranceElapsedMs?: number
   invitation?: string
   lobbyData?: PublicLobbyDirectory
+  connectedCount?: number
   joiningLocked?: boolean
   phaseElapsedMs?: number
   revealStage?: "pending" | "audience" | "correct"
@@ -168,6 +173,9 @@ export function PackageStage({
     theme.definition.id === "yhs-atelier" ||
     theme.definition.id === "office-plot-twist-atelier"
   const atelier = directQuestions && role !== "player"
+  // Every package screen keeps its document for the whole room. A document per
+  // question left the display empty for seconds while the clock was running.
+  const packagedDisplay = Boolean(pin) && role !== "player"
   const preparing = directQuestions && incomingScene.kind === "prepared"
   const children = preparing ? <AtelierBrush /> : nativeStage
   const { presentation, holding } = continuity.select(
@@ -185,7 +193,7 @@ export function PackageStage({
       phaseElapsedMs: incomingPhaseElapsedMs,
       revealStage: incomingRevealStage,
     },
-    { holdPrepared: directQuestions, holdQuestionWait: atelier },
+    { holdPrepared: Boolean(pin), holdQuestionWait: packagedDisplay },
   )
   const {
     scene,
@@ -244,7 +252,7 @@ export function PackageStage({
   // read-only display document alive within the same authenticated scope so
   // loading new portraits cannot tear down the painted canvas.
   const lifetimeKey = JSON.stringify([frame.scope, frame.generation])
-  // Keep healthy Atelier frames across scenes. A failed iframe has been
+  // Keep healthy frames across scenes. A failed iframe has been
   // removed by ThemeSandboxHost and cannot recover on a snapshot alone.
   // Recreate it once at the next scene, never during votes or results.
   const boundary = questionFamily ? questionIdentity : scene.key
@@ -257,15 +265,13 @@ export function PackageStage({
     setRecovery({ failedAt: null, generation: recovery.generation + 1 })
   }
 
-  const frameKey = JSON.stringify([
-    frame.scope,
-    atelier ? recovery.generation : frame.generation,
-  ])
+  const frameKey = JSON.stringify([frame.scope, recovery.generation])
   // Project newly arriving images into the prepared document in place.
   // Unmounting it while media loads spends the root-owned reading interval
   // on another bootstrap and replaces the visible question. Cold admission
   // waits for initial assets. A missing portrait alone keeps Atelier active.
   const [mountedFrameKey, setMountedFrameKey] = useState<string | null>(null)
+  const [documentMounted, setDocumentMounted] = useState(false)
   const observeRuntimeViewport = useCallback(
     (element: HTMLDivElement | null) => {
       observeViewport(element)
@@ -292,12 +298,13 @@ export function PackageStage({
       key: capabilityKey,
       lifetime: capabilityLifetime,
     }
-    // A boundary is observed before committing a new document. Clock changes
-    // inside that lifetime never expire or replace its already-loaded iframe.
     const reusable =
       capability.key === capabilityKey &&
       capability.status === "ready" &&
-      serverTime - serverClockOffset - capability.issuedAt < 240_000
+      packageTicketUsable(
+        documentMounted && mountedFrameKey === frameKey,
+        serverTime - serverClockOffset - capability.issuedAt,
+      )
     capability = reusable
       ? { ...capability, ...nextIdentity }
       : { ...nextIdentity, status: "pending" }
@@ -406,6 +413,28 @@ export function PackageStage({
       clearTimeout(timer)
     }
   }, [requiredKey, groupKey, groupMissing])
+  const groupHeld = groupMissing && expiredSet !== groupKey
+  const [enteredFor, setEnteredFor] = useState("")
+  const entranceMs =
+    theme.definition.id === "office-plot-twist-atelier" &&
+    presenting &&
+    enteredFor !== questionIdentity
+      ? packageCardsEntrance(groupMissing, answerEntranceElapsedMs)
+      : 0
+  const entering = entranceMs > 0
+  useEffect(() => {
+    if (!presenting || groupHeld || !entering) {
+      return
+    }
+
+    // The clock below changes every second and must not restart this wait.
+    const timer = setTimeout(
+      () => setEnteredFor(questionIdentity),
+      packageCardsEntrance(groupMissing),
+    )
+
+    return () => clearTimeout(timer)
+  }, [presenting, groupHeld, entering, groupMissing, questionIdentity])
   const imageKey = [
     ...new Set(
       [
@@ -612,6 +641,9 @@ export function PackageStage({
       controller.abort()
     }
   }, [sourceDigest, imageUrls, assetKey, atelier])
+  // Keep the previous picture until the pictures of the next screen are ready,
+  // but never let one slow picture stop the show.
+  const [expiredAssets, setExpiredAssets] = useState("")
   const [questionAdmission] = useState(() => createPackageQuestionAdmission())
   const capabilityPending = capability.status === "pending"
   const capabilityUnavailable = capability.status === "unavailable"
@@ -619,6 +651,15 @@ export function PackageStage({
   const assetsPending =
     (imageUrls.length > 0 && assetState?.key !== assetKey) ||
     fillImage.status === "pending"
+  useEffect(() => {
+    if (!packagedDisplay || atelier || !assetsPending) {
+      return
+    }
+
+    const timer = setTimeout(() => setExpiredAssets(assetKey), 1500)
+
+    return () => clearTimeout(timer)
+  }, [packagedDisplay, atelier, assetsPending, assetKey])
   const assetsUnavailable =
     (!(atelier && questionFamily) &&
       assetState?.key === assetKey &&
@@ -750,6 +791,7 @@ export function PackageStage({
         revealStage,
         reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
       }),
+      ...(entering && phase === "voting" ? { phase: "answerCards" } : {}),
       ...(scene.kind === "lobby"
         ? {
             ...projectPackageLobbyAccess({
@@ -761,6 +803,10 @@ export function PackageStage({
               locked: joiningLocked,
               origin: window.location.origin,
             }),
+            ...(connectedCount !== undefined &&
+            drawsOwnRegister(theme.definition)
+              ? { summary: { totalPlayers: connectedCount, totalQuestions: 0 } }
+              : {}),
           }
         : {}),
       ...(joining
@@ -833,6 +879,7 @@ export function PackageStage({
       role,
       scene,
       phase,
+      entering,
       directQuestions,
       presenting,
       assetKey,
@@ -842,6 +889,7 @@ export function PackageStage({
       backgroundPresentation,
       fillImage,
       lobbyData,
+      connectedCount,
       joiningLocked,
       invitation,
       joining,
@@ -925,13 +973,15 @@ export function PackageStage({
     <div ref={observeRuntimeViewport} className="relative h-full w-full">
       <StageDocument
         key={frameKey}
+        onDocument={setDocumentMounted}
         holdDisplay={
-          atelier &&
+          packagedDisplay &&
           !retainingRuntimeFallback &&
           (holding ||
-            (groupMissing && expiredSet !== groupKey) ||
-            (advancePending && scene.kind === "results") ||
+            groupHeld ||
+            (atelier && advancePending && scene.kind === "results") ||
             (assetsPending &&
+              (atelier || expiredAssets !== assetKey) &&
               !presenting &&
               (scene.kind !== "question" || Boolean(questionImage)))) &&
           mountedFrameKey === frameKey
@@ -992,9 +1042,7 @@ export function PackageStage({
           )
         }}
         onFallback={() => {
-          if (atelier) {
-            setRecovery((previous) => ({ ...previous, failedAt: boundary }))
-          }
+          setRecovery((previous) => ({ ...previous, failedAt: boundary }))
 
           runtimeStateCallback.current?.("fallback")
 
