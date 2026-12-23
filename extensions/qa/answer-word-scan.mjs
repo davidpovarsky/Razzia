@@ -84,7 +84,16 @@ function readAnswers() {
 
 const browser = await chromium.launch({ args: ["--disable-dev-shm-usage"] })
 const faults = []
+const watchMs = Number(process.env.WATCH_MS ?? 420000)
 let checked = 0
+
+function report(fault) {
+  const line = JSON.stringify(fault)
+
+  if (!faults.some((known) => JSON.stringify(known) === line)) {
+    faults.push(fault)
+  }
+}
 
 for (const game of games) {
   const page = await browser.newPage({
@@ -98,27 +107,12 @@ for (const game of games) {
       waitUntil: "domcontentloaded",
     })
     const picker = page.getByTestId("game-preview-slide-picker")
-    await picker.waitFor({ timeout: 45000 })
-    await page
-      .locator('[data-preview-ready="true"]')
-      .first()
+    const stepped = await picker
       .waitFor({ timeout: 45000 })
-    const slides = await picker
-      .locator("option")
-      .evaluateAll((options) => options.map(({ value }) => value))
+      .then(() => true)
+      .catch(() => false)
     let voting = null
-
-    for (const slide of slides) {
-      await picker.selectOption(slide)
-      await page
-        .locator(
-          `[data-preview-ready="true"][data-preview-chapter-index="${slide}"]`,
-        )
-        .first()
-        .waitFor({ timeout: 12000 })
-        .catch(() => undefined)
-      await page.waitForTimeout(350)
-
+    const read = async (slide) => {
       for (const frame of page.frames()) {
         const state = await frame.evaluate(readAnswers).catch(() => null)
 
@@ -131,15 +125,7 @@ for (const game of games) {
 
         for (const { text, size, cut } of state.answers) {
           if (cut.length) {
-            faults.push({
-              game,
-              slide,
-              phase,
-              fault: "cut word",
-              cut,
-              text,
-              size,
-            })
+            report({ game, slide, phase, fault: "cut word", cut, text, size })
           }
         }
 
@@ -149,7 +135,7 @@ for (const game of games) {
         if (!state.results) {
           voting = { key, size }
         } else if (voting?.key === key && Math.abs(voting.size - size) > 0.6) {
-          faults.push({
+          report({
             game,
             slide,
             phase,
@@ -159,6 +145,37 @@ for (const game of games) {
             text: state.answers.map(({ text }) => text).join(" | "),
           })
         }
+      }
+    }
+
+    if (stepped) {
+      await page
+        .locator('[data-preview-ready="true"]')
+        .first()
+        .waitFor({ timeout: 45000 })
+      const slides = await picker
+        .locator("option")
+        .evaluateAll((options) => options.map(({ value }) => value))
+
+      for (const slide of slides) {
+        await picker.selectOption(slide)
+        await page
+          .locator(
+            `[data-preview-ready="true"][data-preview-chapter-index="${slide}"]`,
+          )
+          .first()
+          .waitFor({ timeout: 12000 })
+          .catch(() => undefined)
+        await page.waitForTimeout(350)
+        await read(slide)
+      }
+    } else {
+      // Office Plot Twist has no slide list; it plays through by itself.
+      const end = Date.now() + watchMs
+
+      while (Date.now() < end) {
+        await read("playing")
+        await page.waitForTimeout(500)
       }
     }
 
