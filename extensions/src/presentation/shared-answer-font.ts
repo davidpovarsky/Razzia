@@ -12,11 +12,16 @@ const groups = new WeakMap<HTMLElement, AnswerGroup>()
 // Some designs mount new, roomier cards for the results of a question.
 let votingFit: { answers: string; size: number } | undefined
 
-/** Results never enlarge the lettering the audience has just voted on. */
+/**
+ * Results keep the lettering the audience has just voted on. They become
+ * smaller only when the results layout truly cannot hold it; the margin left
+ * while growing is there to absorb a slightly lower box.
+ */
 export function settledAnswerFont(
   answers: string,
   size: number,
   results: boolean,
+  fits: (size: number) => boolean = () => false,
 ): number {
   if (!results) {
     votingFit = { answers, size }
@@ -24,7 +29,11 @@ export function settledAnswerFont(
     return size
   }
 
-  return votingFit?.answers === answers ? Math.min(size, votingFit.size) : size
+  if (votingFit?.answers !== answers) {
+    return size
+  }
+
+  return votingFit.size <= size || fits(votingFit.size) ? votingFit.size : size
 }
 
 /** Find the largest size that satisfies every slot at once. */
@@ -221,8 +230,7 @@ function makeAnswerGroup(
       })
     }
 
-    const scene =
-      root.closest<HTMLElement>("[data-v4-scene]")?.dataset.v4Scene
+    const scene = root.closest<HTMLElement>("[data-v4-scene]")?.dataset.v4Scene
     setSize(
       settledAnswerFont(
         // Not the theme size: a results layout with another one, as in School
@@ -230,6 +238,7 @@ function makeAnswerGroup(
         JSON.stringify(slots.map(({ content }) => content.textContent)),
         size,
         scene === "survey-results" || scene === "chosen",
+        fits,
       ),
     )
     signature = nextSignature

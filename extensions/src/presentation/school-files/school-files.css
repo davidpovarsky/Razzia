@@ -2279,9 +2279,12 @@
   display: flex;
   position: relative;
   inset: auto;
-  flex: 0 0 auto;
+  /* Full height before there is a score: the line grew with the percentage and
+     made the answers smaller between voting and results. */
+  flex: 0 0 2cqw;
   max-width: 100%;
-  min-height: 1.6cqw;
+  height: 2cqw;
+  min-height: 0;
   align-items: flex-end;
   justify-content: flex-end;
 }
@@ -2298,6 +2301,7 @@
   margin: 0;
   color: var(--ink);
   font-size: 1.55cqw;
+  line-height: 1.2;
   font-weight: 900;
   text-shadow: none;
   box-shadow: none;

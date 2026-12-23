@@ -72,6 +72,9 @@ describe("answers that fit the theme size", () => {
     expect(settledAnswerFont("a", 36, false)).toBe(36)
     expect(settledAnswerFont("a", 42, true)).toBe(36)
     expect(settledAnswerFont("a", 30, true)).toBe(30)
+    // A box a pixel lower holds the voted size; it must not visibly shrink.
+    expect(settledAnswerFont("a", 35, true, (size) => size <= 36)).toBe(36)
+    expect(settledAnswerFont("a", 30, true, (size) => size <= 33)).toBe(30)
     expect(settledAnswerFont("b", 42, true)).toBe(42)
   })
 })
