@@ -102,8 +102,8 @@
     {
       "path": "theme/src/entry.tsx",
       "kind": "source",
-      "bytes": 35084,
-      "sha256": "e086c0672b480817780f875829e7109d54dd3dd11c8781a04b645bfc74dc3263",
+      "bytes": 35124,
+      "sha256": "008b35a53fa90c63dc711135300eae3115222cf1a81bc3235422a12e5d14e956",
       "rights": "owner-authorized",
       "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
       "exportable": true

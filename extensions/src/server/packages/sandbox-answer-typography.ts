@@ -129,7 +129,8 @@ export const sandboxAnswerTypography = `(function (largestSharedFont, grownShare
     }
 
     for (const meter of root.querySelectorAll("[data-tadazz-answer] [data-tadazz-result]")) {
-      contrastMeter(meter);
+      // A theme whose own ink reads over its fill needs no plate behind it.
+      if (!meter.closest('[data-stage-result="plain"]')) contrastMeter(meter);
     }
   };
   const schedule = () => {

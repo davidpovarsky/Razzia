@@ -115,6 +115,14 @@ export function WinnerConfetti({
   )
 }
 
+/** Long names use smaller type, so that no word leaves the clear wall. */
+function winnerNameFit(names: readonly string[]): number {
+  const text = names.join(" & ")
+  const word = Math.max(1, ...text.split(/\s+/u).map((part) => part.length))
+
+  return Math.min(1, 9 / word, Math.sqrt(26 / Math.max(1, text.length)))
+}
+
 export function ScoredWinnerStage({
   names,
   score,
@@ -216,7 +224,8 @@ export function ScoredWinnerStage({
       ) : (
         backdrop
       )}
-      {!big12 && !perfectPair && (!(throughYears || world) || motionPosterUnavailable) && (
+      {/* The Staff film has its own paper; more would cross the name. */}
+      {!suppliedArt && !big12 && !perfectPair && (!(throughYears || world) || motionPosterUnavailable) && (
         <WinnerConfetti
           paused={paused}
           reducedMotion={reducedMotion}
@@ -231,7 +240,14 @@ export function ScoredWinnerStage({
           motionPosterUnavailable) && (
           <WinnerTrophy paused={paused} reducedMotion={reducedMotion} />
         )}
-      <div className="tdz-scored-winner-copy">
+      <div
+        className="tdz-scored-winner-copy"
+        style={
+          suppliedArt
+            ? ({ "--winner-name-fit": winnerNameFit(names) } as CSSProperties)
+            : undefined
+        }
+      >
         {title && (
           <p data-studio-element="title" dir="auto">
             {title}

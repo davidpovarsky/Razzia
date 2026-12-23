@@ -765,6 +765,7 @@ function QuestionScene({ sdk }: SceneProps) {
               style={answerSize}
               data-studio-element="answers"
               data-stage-answer-group="theme-size"
+              data-stage-result="plain"
               data-answer-count={s.answers.length}
               data-label-density={
                 longestLabel > 64

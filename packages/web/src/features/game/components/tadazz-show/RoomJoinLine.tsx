@@ -1,3 +1,4 @@
+import { SoundtrackCreditSlot } from "@razzia/extensions/presentation/soundtrack-credit"
 import type { RoomJoin } from "@razzia/extensions/presentation/room-join"
 import { Hash, Phone } from "lucide-react"
 import { useTranslation } from "react-i18next"
@@ -123,6 +124,7 @@ export function RoomFooter({
           {t("game:phoneMultiSelectInstruction")}
         </span>
       )}
+      <SoundtrackCreditSlot />
       <RoomJoinLine join={stageJoin} translate={translate} />
     </div>
   )
