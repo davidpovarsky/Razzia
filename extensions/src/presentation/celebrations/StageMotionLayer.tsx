@@ -25,6 +25,8 @@ export function StageMotionLayer({
   followClock = false,
   elapsedMs,
   onSweep,
+  settledAtMs,
+  onSettled,
   onPosterUnavailable,
 }: {
   videoUrl: string
@@ -45,6 +47,10 @@ export function StageMotionLayer({
   followClock?: boolean
   elapsedMs?: number
   onSweep?: (active: boolean) => void
+  /** Reports the picture on the screen, not the clock: words may stand on it now.
+   * The poster is the last picture of a film, so without a film it is settled. */
+  settledAtMs?: number
+  onSettled?: () => void
   onPosterUnavailable?: () => void
 }) {
   const closing = usePlatformClosingState()
@@ -194,6 +200,53 @@ export function StageMotionLayer({
       seamBlend.current?.cancel()
     }
   }, [enabled, loop, loopTransitionPosterUrl])
+
+  const settle = useRef(onSettled)
+  useEffect(() => {
+    settle.current = onSettled
+  })
+  useEffect(() => {
+    if (settledAtMs === undefined || !motion.ready) {
+      return
+    }
+
+    const element = video.current
+    if (!enabled || !element) {
+      settle.current?.()
+      return
+    }
+
+    let frameId: number | undefined
+    const check = (seconds: number) => {
+      if (element.ended || seconds * 1000 >= settledAtMs) {
+        settle.current?.()
+        return true
+      }
+      return false
+    }
+    const onFrame: VideoFrameRequestCallback = (_time, frame) => {
+      if (!check(frame.mediaTime)) {
+        frameId = element.requestVideoFrameCallback(onFrame)
+      }
+    }
+    const onEnded = () => check(element.duration)
+    const onTimeUpdate = () => check(element.currentTime)
+    const frames = typeof element.requestVideoFrameCallback === "function"
+    if (frames) {
+      frameId = element.requestVideoFrameCallback(onFrame)
+    } else {
+      element.addEventListener("timeupdate", onTimeUpdate)
+    }
+    element.addEventListener("ended", onEnded)
+
+    return () => {
+      if (frameId !== undefined) {
+        element.cancelVideoFrameCallback(frameId)
+      }
+      element.removeEventListener("timeupdate", onTimeUpdate)
+      element.removeEventListener("ended", onEnded)
+    }
+  }, [enabled, motion.ready, settledAtMs])
 
   useEffect(() => {
     if (held) {

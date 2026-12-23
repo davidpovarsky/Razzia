@@ -41,7 +41,12 @@ const titles = {
   none: ["", "en"],
 }
 const film = (key) => ({
-  mediaSlots: [{ key: `staff-motion:${key}`, type: "video", fit: "cover" }],
+  // The check measures the settled screen, after the host reports the landing.
+  mediaSlots: [`staff-motion:${key}`, "staff-motion:landed"].map((slot) => ({
+    key: slot,
+    type: "video",
+    fit: "cover",
+  })),
 })
 const podiumNames = {
   long: [
@@ -260,6 +265,14 @@ const staffGame = {
     [1, 2, 3, 4, 10, 30, 100].map((n) => [`team-${n}`, team(n)]),
   ),
   "film-team-3": { ...team(3), ...film("leaderboard") },
+  // The drawers still move: their words may not be seen yet.
+  "film-waiting": {
+    ...team(3),
+    phaseElapsedMs: 0,
+    reducedMotion: false,
+    paused: false,
+    mediaSlots: film("leaderboard").mediaSlots.slice(0, 1),
+  },
   "film-team-4": { ...team(4), ...film("leaderboard") },
   ...Object.fromEntries(
     Object.entries(podiumNames).flatMap(([name, names]) => {
@@ -537,6 +550,13 @@ function measure() {
       ) {
         problems.push(`outside its ${part}: ${range.toString()}`)
       }
+    }
+  }
+  for (const node of document.querySelectorAll(
+    '[data-waiting="true"] li:nth-child(-n + 3) > *',
+  )) {
+    if (getComputedStyle(node).opacity !== "0") {
+      problems.push(`seen before its drawer lands: ${node.textContent}`)
     }
   }
   // The way to call is the largest text of the join screen, the PIN is second.

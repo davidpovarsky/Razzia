@@ -29,6 +29,9 @@ export function staffMotionFollowsClock(
   )
 }
 
+/** The podium drawers stand still from here to the end of their film. */
+export const staffPodiumLandedMs = 3334
+
 /** Where a late film continues, or undefined when it is close enough. */
 export function lateFilmPosition(
   film: { currentTime: number; duration: number },

@@ -193,8 +193,13 @@ function StaffMotionFrame(props: ThemeSandboxHostProps) {
   const container = useRef<HTMLDivElement>(null)
   const [wide, setWide] = useState(false)
   const [missingPoster, setMissingPoster] = useState<string | null>(null)
+  const [landed, setLanded] = useState<string | null>(null)
   const candidate = staffMotionFor(snapshot)
   const motionKey = `${snapshot.questionId}:${candidate}`
+  // A scene that is shown again plays its film again, and its words wait again.
+  if (landed !== null && landed !== motionKey) {
+    setLanded(null)
+  }
   const clip = wide && missingPoster !== motionKey ? candidate : undefined
 
   useLayoutEffect(() => {
@@ -218,6 +223,15 @@ function StaffMotionFrame(props: ThemeSandboxHostProps) {
         mediaSlots: [
           ...(snapshot.mediaSlots ?? []),
           { key: `staff-motion:${clip}`, type: "video", fit: "cover" },
+          ...(landed === motionKey
+            ? [
+                {
+                  key: "staff-motion:landed",
+                  type: "video" as const,
+                  fit: "cover" as const,
+                },
+              ]
+            : []),
         ],
       }
     : snapshot
@@ -234,6 +248,7 @@ function StaffMotionFrame(props: ThemeSandboxHostProps) {
                 key={motionKey}
                 clip={clip}
                 snapshot={snapshot}
+                onLanded={() => setLanded(motionKey)}
                 onPosterUnavailable={() => setMissingPoster(motionKey)}
               />
             </div>

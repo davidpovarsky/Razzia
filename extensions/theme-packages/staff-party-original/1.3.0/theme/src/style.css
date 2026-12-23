@@ -1866,10 +1866,12 @@ body:has(.sp-stage[data-sp-motion]),
   translate: var(--sp-shift) 0;
 }
 /* The last 650 ms of the film's camera, measured on its cabinets. */
-.sp-podium-scene[data-film="true"]:not([data-standings="list"])
+.sp-podium-scene[data-film="true"][data-waiting="false"]:not(
+    [data-standings="list"]
+  )
   > .sp-leaderboard
   > li:nth-child(-n + 3) {
-  animation: sp-podium-camera 650ms var(--sp-motion-delay, 0ms) linear backwards;
+  animation: sp-podium-camera 650ms linear backwards;
 }
 @keyframes sp-podium-camera {
   from {
@@ -2000,6 +2002,18 @@ body:has(.sp-stage[data-sp-motion]),
   position: absolute;
   animation: sp-title-into-paper 420ms
     calc(var(--sp-motion-delay, 0ms) + var(--sp-reveal)) ease-out backwards;
+}
+/* Another name, so that the entrance starts anew when the drawers have landed. */
+.sp-podium-scene[data-waiting="true"]:not([data-standings="list"])
+  > .sp-leaderboard
+  > li:nth-child(-n + 3)
+  > * {
+  animation-name: sp-podium-wait;
+}
+@keyframes sp-podium-wait {
+  from {
+    opacity: 0;
+  }
 }
 .sp-podium-scene:not([data-standings="list"]) li:nth-child(-n + 3) > .sp-rank {
   left: 50%;

@@ -815,9 +815,11 @@ function QuestionScene({ sdk }: SceneProps) {
   )
 }
 
-// In the film the drawers hop until here; words on them before that stand beside
-// their plates. Afterwards only the camera moves, and the words follow it.
-const podiumLandedMs = 3350
+// The drawers of the film hop, so words that come too early stand beside their
+// plates. The host reports when they have landed on the screen; a clock cannot
+// know that, because a slow computer shows the film late. Without a report the
+// words still come after this time.
+const podiumWithoutReportMs = 6500
 
 function Standings({ sdk }: SceneProps) {
   const { snapshot: s } = sdk
@@ -827,6 +829,8 @@ function Standings({ sdk }: SceneProps) {
   const count = s.leaders.length
   const standings = count > 43 ? "list" : count > 13 ? "side" : "podium"
   const film = staffMotion(s) === "leaderboard"
+  const waiting =
+    film && !s.mediaSlots?.some((slot) => slot.key === "staff-motion:landed")
   const [elapsedOnMount] = useState(s.phaseElapsedMs ?? 0)
   const title = s.cardTitle || labels.leaderboard
   const top = s.leaders.slice(0, 3)
@@ -848,7 +852,7 @@ function Standings({ sdk }: SceneProps) {
             : 3
   const style = {
     ...titleFit(title),
-    "--sp-motion-delay": `${film ? podiumLandedMs - elapsedOnMount : 0}ms`,
+    "--sp-motion-delay": `${waiting ? podiumWithoutReportMs - elapsedOnMount : 0}ms`,
     "--sp-score-fit": fitText(
       top.map((leader) => labels.points(leader.score)),
       {
@@ -867,6 +871,7 @@ function Standings({ sdk }: SceneProps) {
       className={s.leaders.length ? "sp-podium-scene" : "sp-scene"}
       data-staff-party-scene="leaderboard"
       data-film={film}
+      data-waiting={waiting}
       data-podium={Math.min(3, count)}
       data-standings={standings}
       style={style}
