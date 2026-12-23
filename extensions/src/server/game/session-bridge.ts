@@ -267,6 +267,7 @@ export function createSessionDelegate(
         getAssignedDialNumber: (region) => ctx.getAssignedDialNumber?.(region),
         getSharedDialNumber: (region) => ctx.getSharedDialNumber?.(region),
         projection,
+        gameTitle: ctx.quizz.subject,
       }),
     getAnswerRecapSummary: (scene, timelineStepIndex) =>
       buildAnswerRecap({

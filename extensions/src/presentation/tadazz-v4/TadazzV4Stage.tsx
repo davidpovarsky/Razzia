@@ -233,14 +233,17 @@ export const TadazzV4Stage = forwardRef<
       stopped = true
     }
   }, [isBook, photoEdition, theme?.definition])
+  // The shared join screen has an upright layout of its own in every theme.
+  const themedLobby = [...contentCapabilities.values()].includes("themed-lobby")
   const nativePortraitSupported =
-    !story &&
-    supportsNativeStagePortrait(theme, visualSlot, {
-      data,
-      assetBaseUrl:
-        typeof document === "undefined" ? undefined : document.baseURI,
-    }) &&
-    (nativeQuestion || contentCapabilities.size > 0)
+    themedLobby ||
+    (!story &&
+      supportsNativeStagePortrait(theme, visualSlot, {
+        data,
+        assetBaseUrl:
+          typeof document === "undefined" ? undefined : document.baseURI,
+      }) &&
+      (nativeQuestion || contentCapabilities.size > 0))
   const viewRef = useRef(view)
   viewRef.current = view
   const [overridePercentages, setOverridePercentages] = useState<
@@ -280,6 +283,7 @@ export const TadazzV4Stage = forwardRef<
       const vh = Math.max(1, viewport.clientHeight)
       const schoolPortrait =
         originalFamily === "school-files" &&
+        !themedLobby &&
         viewport.clientWidth > 0 &&
         viewport.clientHeight >= viewport.clientWidth
       const layout = resolveNativeStageLayout(
@@ -346,7 +350,7 @@ export const TadazzV4Stage = forwardRef<
       observer?.disconnect()
       window.removeEventListener("resize", fit)
     }
-  }, [fitRevision, originalFamily, nativePortraitSupported, story])
+  }, [fitRevision, originalFamily, nativePortraitSupported, story, themedLobby])
   const start = useCallback(
     (
       requestedScene: TadazzV4Scene,

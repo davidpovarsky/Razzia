@@ -6,7 +6,7 @@ import Button from "@razzia/web/components/Button"
 import { StudioPreviewAdmission } from "./studio-canvas-editor"
 import { useStudioPreviewSource } from "./studio-preview-source"
 
-const sampleSizes = [0, 1, 30, 36, 100]
+const sampleSizes = [0, 1, 12, 30, 31, 36, 100]
 
 export function StudioJoinPreview() {
   const { t } = useTranslation()

@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { useOptionalShowTheme } from "../show-themes/context"
-import { BIG12_DESIGN_ID } from "../../core/big12-scene"
-import { isThroughTheYearsTheme } from "../../core/show-themes/through-the-years"
 import { isAroundTheWorldTheme } from "../../core/show-themes/around-the-world"
 import "./live-players.css"
 
@@ -26,6 +24,43 @@ export function newLobbyConnections(
 export const LOBBY_PAGE_SIZE = 30
 const COMPACT_LOBBY_PAGE_SIZE = 18
 const LOBBY_PAGE_MS = 8_000
+
+const BOARD_TITLES: Record<string, readonly [string, string]> = {
+  "staff-party": ["lobbyBoardStaffroom", "Staffroom register"],
+  "perfect-pair": ["lobbyBoardOurGuests", "Our guests"],
+  "through-the-years": ["lobbyBoardGuests", "Guest register"],
+  "birthday-spotlight": ["lobbyBoardSpotlight", "Guests in the spotlight"],
+  "family-mixup": ["lobbyBoardFamily", "Family register"],
+  "story-builder": ["lobbyBoardStory", "Storytellers connected"],
+  "school-files": ["lobbyBoardClass", "Class register"],
+  "number-quest": ["lobbyBoardPlayers", "Players connected"],
+  "time-travellers": ["lobbyBoardTravellers", "Travellers connected"],
+  "mystery-noir": ["lobbyBoardInvestigators", "Investigators connected"],
+  "office-plot-twist": ["lobbyBoardTeam", "Team connected"],
+}
+
+/** Each show names its audience in its own words. */
+export function lobbyBoardTitle(themeId?: string): readonly [string, string] {
+  return BOARD_TITLES[themeId ?? ""] ?? ["lobbyBoardAudience", "Audience board"]
+}
+
+/** Longer names get smaller type and a third line, so the surname stays. */
+function longName(label: string): "long" | "longest" | undefined {
+  if (label.length <= 14) {
+    return undefined
+  }
+
+  return label.length > 24 ? "longest" : "long"
+}
+
+/** Large plates while the audience is small; 30 to a page once it grows. */
+export function lobbyBoardDensity(total: number): "few" | "some" | "full" {
+  if (total <= 10) {
+    return "few"
+  }
+
+  return total <= 15 ? "some" : "full"
+}
 
 export function uniqueLobbyPlayers(players: readonly LobbyPlayerRow[]) {
   const unique = new Map<string, LobbyPlayerRow>()
@@ -61,17 +96,18 @@ export function LiveLobbyPlayers({
   theme,
   tx,
   connectedCount,
+  stage = false,
 }: {
   players: readonly LobbyPlayerRow[]
   animate: boolean
   theme: "family" | "classic"
   connectedCount?: number
+  /** The large audience board of the themed join screen. */
+  stage?: boolean
   tx: (key: string, fallback: string, vars?: Record<string, unknown>) => string
 }) {
   const inferredTheme = useOptionalShowTheme()
   const colors = inferredTheme?.definition.tokens
-  const perfectPair = inferredTheme?.definition.id === "perfect-pair"
-  const anniversary = isThroughTheYearsTheme(inferredTheme?.definition)
   const world = isAroundTheWorldTheme(inferredTheme?.definition)
   const previous = useRef<readonly LobbyPlayerRow[] | null>(null)
   const timeouts = useRef(new Map<string, number>())
@@ -83,9 +119,7 @@ export function LiveLobbyPlayers({
   const [compact, setCompact] = useState(false)
   const [pageIndex, setPageIndex] = useState(0)
   const [latestArrival, setLatestArrival] = useState(0)
-  const pageSize = anniversary
-    ? (compact ? 12 : 20)
-    : (compact ? COMPACT_LOBBY_PAGE_SIZE : perfectPair ? 32 : LOBBY_PAGE_SIZE)
+  const pageSize = compact && !stage ? COMPACT_LOBBY_PAGE_SIZE : LOBBY_PAGE_SIZE
   const { page, pages, start, end, rows } = lobbyPlayerPage(
     current,
     pageIndex,
@@ -125,11 +159,11 @@ export function LiveLobbyPlayers({
 
     const next = window.setTimeout(
       () => setPageIndex((page + 1) % pages),
-      perfectPair ? 5000 : LOBBY_PAGE_MS,
+      LOBBY_PAGE_MS,
     )
 
     return () => window.clearTimeout(next)
-  }, [pageIndex, page, pages, latestArrival, perfectPair])
+  }, [pageIndex, page, pages, latestArrival])
 
   useEffect(() => {
     const pending = timeouts.current
@@ -180,17 +214,99 @@ export function LiveLobbyPlayers({
     }
   }, [current, animate, pageSize])
 
+  if (stage) {
+    const connected = connectedCount ?? visibleConnected
+    const waiting = current.length - visibleConnected
+    const boardTitle = tx(...lobbyBoardTitle(inferredTheme?.definition.id))
+
+    return (
+      <section
+        ref={board}
+        className="tdz-lobby-board"
+        data-testid="tadazz-lobby-players"
+        data-density={lobbyBoardDensity(current.length)}
+        data-page={page + 1}
+        data-page-count={pages}
+        data-lobby-animation={animate ? "enabled" : "disabled"}
+        aria-label={boardTitle}
+      >
+        <div className="tdz-lobby-board__head">
+          <strong>{boardTitle}</strong>
+          <span className="tdz-lobby-board__count">
+            <b data-testid="tadazz-lobby-total-connected">{connected}</b>
+            {tx("lobbyConnectedLabel", "connected")}
+          </span>
+        </div>
+        {rows.length === 0 ? (
+          <p className="tdz-lobby-board__empty">
+            {tx("lobbyWaiting", "Waiting for players")}
+          </p>
+        ) : (
+          <ul key={page} className="tdz-lobby-board__grid">
+            {rows.map((player) => (
+              <li
+                key={player.id}
+                dir="auto"
+                className="tdz-lobby-board__player"
+                data-connected={player.connected}
+                data-long={longName(player.label)}
+                data-just-connected={
+                  animate && player.connected && highlights.has(player.id)
+                }
+              >
+                <i aria-hidden="true" />
+                <span title={player.label}>{player.label}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {offPageArrivals.length > 0 && (
+          <div className="tdz-lobby-board__recent" aria-live="polite">
+            {offPageArrivals.map((player) => (
+              <bdi key={player.id}>{player.label}</bdi>
+            ))}
+          </div>
+        )}
+        <div className="tdz-lobby-board__foot">
+          <span data-testid="tadazz-lobby-page-range">
+            {pages > 1 &&
+              tx("lobbyPlayerRange", "{{start}}–{{end}} / {{total}}", {
+                start: start + 1,
+                end,
+                total: current.length,
+              })}
+          </span>
+          <span className="tdz-lobby-board__dots" aria-hidden="true">
+            {pages > 1 &&
+              Array.from({ length: pages }, (_, index) => (
+                <i key={index} data-current={index === page} />
+              ))}
+          </span>
+          <span>
+            {waiting > 0 &&
+              tx("lobbyNotYetConnected", "{{count}} not connected yet", {
+                count: waiting,
+              })}
+          </span>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section
       ref={board}
       data-compact={compact || undefined}
-      data-perfect-pair-guest-board={perfectPair ? "" : undefined}
-      data-years-roster={anniversary ? "" : undefined}
       data-world-roster={world ? "" : undefined}
       data-world-density={
-        world ? (rows.length > 18 ? "full" : rows.length > 12 ? "medium" : "large") : undefined
+        world
+          ? rows.length > 18
+            ? "full"
+            : rows.length > 12
+              ? "medium"
+              : "large"
+          : undefined
       }
-      data-big12-lobby={inferredTheme?.definition.id === BIG12_DESIGN_ID ? "" : undefined}
       className={`tdz-live-lobby td-z-${theme}`}
       style={
         colors && theme !== "family"
@@ -214,26 +330,25 @@ export function LiveLobbyPlayers({
               connected: connectedCount ?? visibleConnected,
             })}
           </strong>
-        ) : <strong>{tx("lobbyRegister", "PLAYERS")}</strong>}
-        {world ? null : perfectPair ? (
-          <span data-testid="tadazz-lobby-total-connected">
-            {tx("lobbyTotalConnected", "{{connected}} connected overall", {
-              connected: connectedCount ?? visibleConnected,
-            })}
+        ) : (
+          <strong>{tx("lobbyRegister", "PLAYERS")}</strong>
+        )}
+        {world ? null : (
+          <span>
+            {tx(
+              "lobbyRegisteredConnected",
+              "{{connected}} / {{total}} CONNECTED",
+              {
+                connected: visibleConnected,
+                total: current.length,
+                start: start + 1,
+                end,
+              },
+            )}
           </span>
-        ) : <span>
-          {tx(
-            "lobbyRegisteredConnected",
-            "{{connected}} / {{total}} CONNECTED",
-            {
-              connected: visibleConnected,
-              total: current.length,
-              start: start + 1,
-              end,
-            },
-          )}
-        </span>}
-        {!perfectPair && !world && connectedCount !== undefined &&
+        )}
+        {!world &&
+          connectedCount !== undefined &&
           connectedCount !== visibleConnected && (
             <span data-testid="tadazz-lobby-total-connected">
               {tx("lobbyTotalConnected", "{{connected}} connected overall", {

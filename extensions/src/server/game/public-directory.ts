@@ -104,6 +104,12 @@ function attendanceRows(
 
 /** Display names can themselves contain a caller's phone number. */
 function publicPlayerLabel(name: string): string {
+  const unnamedCaller = /^Caller_(\d{4})$/u.exec(name)
+
+  if (unnamedCaller) {
+    return `•••• ${unnamedCaller[1]}`
+  }
+
   return name.replace(
     /\+?\d(?:[\s().-]*\d){6,}/gu,
     (number) => `•••• ${number.replace(/\D/gu, "").slice(-4)}`,
@@ -134,6 +140,28 @@ function recentPlayerLabels(
     .map((entry) => publicPlayerLabel(entry.displayName))
 }
 
+/**
+ * Every game starts in "registered" mode, so a room without any register
+ * counted its callers but never named one. Such a room lists who is connected;
+ * once a register or a seating plan exists, its guests stay private.
+ */
+function effectivePresentation(
+  extras: AnyQuizExtras | null,
+  entries: readonly RosterEntry[],
+  presentation: LobbyPresentation,
+): LobbyPresentation {
+  const hasRegister =
+    entries.some((entry) => entry.preRegistered) ||
+    (extras !== null &&
+      isQuizExtrasV2(extras) &&
+      extras.roster.participants.length > 0) ||
+    directoryScene(extras) !== undefined
+
+  return presentation.playerDisplay === "registered" && !hasRegister
+    ? { ...presentation, playerDisplay: "connected" }
+    : presentation
+}
+
 /** Public projection only. Explicit roster table identity wins over old name matching. */
 export function buildFullShowDirectory(
   extras: AnyQuizExtras | null,
@@ -143,12 +171,15 @@ export function buildFullShowDirectory(
     getAssignedDialNumber: (region: LobbyPhoneRegion) => string | undefined
     getSharedDialNumber?: (region: LobbyPhoneRegion) => string | undefined
     projection?: DirectoryProjection
+    gameTitle?: string
   },
 ): PublicFullShowData {
   const directory = directoryScene(extras)
   const seatingPlan = usesSeatingPlan(extras, directory)
   const lobby =
     extras && isQuizExtrasV2(extras) ? extras.defaults.lobby : undefined
+  const shown =
+    options && effectivePresentation(extras, entries, options.presentation)
   const publishRoster =
     extras &&
     isQuizExtrasV2(extras) &&
@@ -160,20 +191,20 @@ export function buildFullShowDirectory(
     ? attendanceRows(
         extras,
         entries,
-        options?.presentation.playerDisplay === "connected"
-          ? "connected"
-          : "registered",
+        shown?.playerDisplay === "connected" ? "connected" : "registered",
       )
     : undefined
 
-  const recentPlayers =
-    options && recentPlayerLabels(entries, options.presentation)
+  const recentPlayers = shown && recentPlayerLabels(entries, shown)
 
   // Ordinary lobby envelopes do not consume table directories. Keep routed
   // join fields and attendance current without constructing discarded arrays.
+  const gameTitle = options?.gameTitle?.trim().slice(0, 240)
+
   if (options?.projection === "lobby") {
     return {
       isLive: true,
+      ...(gameTitle ? { gameTitle } : {}),
       ...projectLobbyJoin(
         options.presentation,
         directory?.dialNumber,
@@ -215,6 +246,7 @@ export function buildFullShowDirectory(
 
   return {
     isLive: true,
+    ...(gameTitle ? { gameTitle } : {}),
     ...projectLobbyJoin(
       options?.presentation ?? lobby,
       directory?.dialNumber,
@@ -283,6 +315,7 @@ export function buildLobbyDirectory(
   const base: PublicFullShowData = {
     isLive: live?.isLive ?? false,
     ...projection,
+    ...(live?.gameTitle ? { gameTitle: live.gameTitle } : {}),
     ...(lobbyTitle ? { lobbyTitle } : {}),
     ...(instructions ? { instructions } : {}),
     ...(settings?.showConnectionStrip !== undefined

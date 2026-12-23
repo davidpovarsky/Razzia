@@ -22,6 +22,7 @@ const id = (index: number) =>
 const noOperation = () => undefined
 const emptyLobby = {
   isLive: true,
+  gameTitle: "Projection quiz",
   joinMode: "phone-only",
   showPin: true,
   roster: [],
@@ -70,7 +71,11 @@ function fixture(
     roster.entries.set(entry.rosterPlayerId, entry)
   }
 
-  const context = { extensionSession: session, roster } as SessionBridgeContext
+  const context = {
+    extensionSession: session,
+    roster,
+    quizz: { subject: "Projection quiz" },
+  } as SessionBridgeContext
   const { getFullShowData } = createSessionDelegate(context)
 
   if (!getFullShowData) {
@@ -160,7 +165,12 @@ describe("lobby directory projection", () => {
         return undefined
       },
     }))
-    const live = fixture(nativeExtras(), entries)
+    const extras = nativeExtras()
+    // With a saved register the default room publishes registered rows only.
+    extras.roster.participants = [
+      { rosterPlayerId: id(1), displayName: "Saved", phoneE164: null },
+    ]
+    const live = fixture(extras, entries)
     live.session.setPhase("finished")
 
     expect(live.snapshot()).toEqual(emptyLobby)
@@ -186,6 +196,7 @@ describe("lobby directory projection", () => {
     const { getFullShowData } = fixture(nativeExtras(), entries)
     const expected = {
       ...emptyLobby,
+      roster: [{ id: id(100), label: "Player 0", connected: true }],
       connectedTables: [4],
       representatives: [
         { table: 4, name: "Player 0" },
@@ -243,6 +254,35 @@ describe("lobby directory projection", () => {
       ...emptyLobby,
       roster: [{ id: id(100), label: "Player 0", connected: true }],
     })
+  })
+
+  // Every game starts in registered mode. Without this rule a room with no
+  // register shows a count and an empty board for the whole lobby.
+  it("names connected callers while the room has no register", () => {
+    const entries = [
+      participant(0, { displayName: "Caller_4821", source: "phone" }),
+      participant(1, { displayName: "Left", status: "disconnected" }),
+    ]
+    const live = fixture(nativeExtras(), entries)
+
+    expect(live.snapshot()).toEqual({
+      ...emptyLobby,
+      roster: [{ id: id(100), label: "•••• 4821", connected: true }],
+    })
+    live.session.setLobbyPresentation({
+      ...defaultLobbyPresentation,
+      playerDisplay: "hidden",
+    })
+    expect(live.snapshot()).not.toHaveProperty("roster")
+  })
+
+  it("keeps guests private when only a saved register exists", () => {
+    const extras = nativeExtras()
+    extras.roster.participants = [
+      { rosterPlayerId: id(100), displayName: "Saved name", phoneE164: null },
+    ]
+
+    expect(fixture(extras, [participant(1)]).snapshot()).toEqual(emptyLobby)
   })
 
   it("keeps authored seating tables", () => {

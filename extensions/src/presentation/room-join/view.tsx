@@ -111,11 +111,13 @@ export function RoomJoinStack({
   join,
   native = false,
   phoneLabel,
+  pinLabel,
   phoneFallback,
 }: {
   join: RoomJoin
   native?: boolean
   phoneLabel?: string
+  pinLabel?: string
   phoneFallback?: string
 }) {
   const { t } = useTranslation()
@@ -154,7 +156,9 @@ export function RoomJoinStack({
       )}
       {join.showPin && (
         <div className="tdz-join-pin-group">
-          <div className="tdz-join-label">{t("game:gamePinLabel")}</div>
+          <div className="tdz-join-label">
+            {pinLabel ?? t("game:gamePinLabel")}
+          </div>
           <div
             className="tdz-join-pin"
             data-testid={native ? "room-pin" : "tadazz-lobby-pin"}

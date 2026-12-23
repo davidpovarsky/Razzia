@@ -1,11 +1,6 @@
 import { isAroundTheWorldTheme } from "../../core/show-themes/around-the-world"
-import "../perfect-pair-instructions/perfect-pair-lobby.css"
-import { isThroughTheYearsTheme } from "../../core/show-themes/through-the-years"
-import { BIG12_DESIGN_ID } from "../../core/big12-scene"
 import { useOptionalShowTheme } from "../show-themes/context"
-import { FamilyMixupLobby } from "../family-mixup/FamilyMixupLobby"
 import NativeButton from "../../../../packages/web/src/components/Button"
-import { useNativeStageCapability } from "../tadazz-v4/native-stage-layout"
 import { SeatingPlan } from "../tadazz-v4/reference-story/SeatingPlan"
 import { STORY_ASSETS } from "../tadazz-v4/reference-story/assets"
 import { useRef, useState, type ReactNode } from "react"
@@ -17,6 +12,7 @@ import { useTranslation } from "react-i18next"
 import { AlertDialog } from "radix-ui"
 import { Lock, X } from "lucide-react"
 import type { RoomJoin } from "../room-join/contract"
+import { ThemedLobby } from "../room-join/themed-lobby"
 import {
   RoomJoinStack,
   roomWebsiteLabel,
@@ -160,6 +156,7 @@ export function NativeClassicLobbyPanel({
   text?: string
   fullShowData?: {
     dialNumber?: string
+    gameTitle?: string
     lobbyTitle?: string
     instructions?: string[]
     roster?: Array<{ id: string; label: string; connected: boolean }>
@@ -184,16 +181,13 @@ export function NativeClassicLobbyPanel({
       ? fullShowData?.representatives
       : undefined
   const theme = useOptionalShowTheme()
-  const throughYears = isThroughTheYearsTheme(theme?.definition)
   const world = isAroundTheWorldTheme(theme?.definition)
-  useNativeStageCapability("through-years-lobby", throughYears)
   // The public room never falls back to private manager names: host and
   // projector receive the same server-approved rows.
   const register = fullShowData?.roster ?? []
-  const perfectPair = theme?.definition.id === "perfect-pair"
   const mode =
     fullShowData?.playerDisplay ??
-    ((perfectPair || register.length > 0) && !representatives?.length ? "registered" : undefined)
+    (representatives?.length ? undefined : "registered")
   const instructions = fullShowData?.instructions ?? []
   let publicPlayers: LobbyPlayerRow[] = []
 
@@ -209,26 +203,11 @@ export function NativeClassicLobbyPanel({
         players={publicPlayers}
         connectedCount={join.connectedCount}
         animate={fullShowData?.animateConnections !== false}
-        theme={theme?.definition.id === "family-mixup" ? "family" : "classic"}
+        theme="classic"
+        stage={!world}
         tx={tx}
       />
     ) : null
-
-  if (theme?.definition.id === "family-mixup" && !representatives?.length) {
-    return (
-      <FamilyMixupLobby
-        join={join}
-        players={list}
-        isManager={isManager}
-        onKick={onKick}
-        text={text}
-        title={fullShowData?.lobbyTitle}
-        playerBoard={playerBoard}
-        instructions={instructions}
-        hasRoster={Boolean(playerBoard)}
-      />
-    )
-  }
 
   if (representatives?.length && fullShowData?.seatingPlan === true) {
     const tables = [
@@ -378,6 +357,55 @@ export function NativeClassicLobbyPanel({
     )
   }
 
+  const qrDialog =
+    join.showQr && !isLocked && join.qrUrl ? (
+      <AlertDialog.Root open={qrOpen} onOpenChange={setQrOpen}>
+        <AlertDialog.Trigger
+          aria-label={t("game:showQrCode")}
+          className="tz-lobby-qr cursor-pointer"
+          data-testid="tadazz-lobby-qr"
+        >
+          <QRCodeSVG value={join.qrUrl} />
+        </AlertDialog.Trigger>
+        <RoomQrPortal>
+          <AlertDialog.Overlay
+            className="fixed inset-0 z-50 bg-black/70"
+            onClick={() => setQrOpen(false)}
+          />
+          <AlertDialog.Content className="fixed top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6">
+            <RoomQrLabels join={join} />
+            <NativeButton
+              size="sm"
+              type="button"
+              onClick={() => setQrOpen(false)}
+              aria-label={t("common:close")}
+              className="hover:bg-muted absolute -end-3 -top-3 rounded-full bg-white p-1.5 shadow-md"
+            >
+              <X className="text-foreground size-6" />
+            </NativeButton>
+            <QRCodeSVG
+              className="size-56 md:size-70 lg:size-95"
+              value={join.qrUrl}
+            />
+          </AlertDialog.Content>
+        </RoomQrPortal>
+      </AlertDialog.Root>
+    ) : null
+
+  if (!world) {
+    return (
+      <ThemedLobby
+        join={join}
+        title={fullShowData?.lobbyTitle || fullShowData?.gameTitle}
+        instructions={instructions}
+        qr={join.showQr ? (qrDialog ?? <Lock aria-hidden="true" />) : undefined}
+        board={playerBoard}
+        waiting={t(text || "game:waitingForPlayers")}
+        tx={tx}
+      />
+    )
+  }
+
   const hasDetails =
     Boolean(playerBoard) ||
     instructions.length > 0 ||
@@ -389,27 +417,13 @@ export function NativeClassicLobbyPanel({
       data-testid="tadazz-screen-lobby"
       data-has-details={hasDetails}
       data-has-public-board={Boolean(playerBoard)}
-      data-big12-screen-lobby={theme?.definition.id === BIG12_DESIGN_ID ? "" : undefined}
-      data-perfect-pair-lobby={perfectPair ? "" : undefined}
-      data-perfect-pair-custom-lobby={perfectPair && (theme?.slots.lobby.mediaUrl || theme?.slots.lobby.fill || theme?.slots.lobby.treatment) ? "" : undefined}
-      data-years-lobby={throughYears ? "" : undefined}
-      data-world-lobby={world ? "" : undefined}
+      data-world-lobby=""
       data-has-phone={join.showPhone && Boolean(join.dialNumber)}
     >
       <div className="tz-x-eyebrow" dir="auto">
         {fullShowData?.lobbyTitle ||
-          (world
-            ? tx("worldLobbyTitle", "Join the expedition")
-            : tx("lobbyEyebrow", "JOIN THE SHOW"))}
+          tx("worldLobbyTitle", "Join the expedition")}
       </div>
-      {perfectPair ? <div className="pp-lobby-light" aria-hidden="true" /> : world ? null : (
-        <>
-          <div className="tz-x-title">
-            TADA<span>ZZ!</span>
-          </div>
-          <div className="tz-x-underline" />
-        </>
-      )}
       <div
         className="tz-lobby-join tz-x-panel"
         data-has-qr={join.showQr}
@@ -421,7 +435,7 @@ export function NativeClassicLobbyPanel({
           phoneFallback={tx("seating.noPhone", "NUMBER NOT CONFIGURED")}
         />
         {join.showQr &&
-          (isLocked || !join.qrUrl ? (
+          (qrDialog ?? (
             <div
               className="tz-lobby-qr tz-lobby-lock"
               aria-hidden="true"
@@ -433,38 +447,6 @@ export function NativeClassicLobbyPanel({
             >
               {isLocked ? <Lock className="size-28" /> : null}
             </div>
-          ) : (
-            <AlertDialog.Root open={qrOpen} onOpenChange={setQrOpen}>
-              <AlertDialog.Trigger
-                aria-label={t("game:showQrCode")}
-                className="tz-lobby-qr cursor-pointer"
-                data-testid="tadazz-lobby-qr"
-              >
-                <QRCodeSVG value={join.qrUrl} />
-              </AlertDialog.Trigger>
-              <RoomQrPortal>
-                <AlertDialog.Overlay
-                  className="fixed inset-0 z-50 bg-black/70"
-                  onClick={() => setQrOpen(false)}
-                />
-                <AlertDialog.Content className="fixed top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6">
-                  <RoomQrLabels join={join} />
-                  <NativeButton
-                    size="sm"
-                    type="button"
-                    onClick={() => setQrOpen(false)}
-                    aria-label={t("common:close")}
-                    className="hover:bg-muted absolute -end-3 -top-3 rounded-full bg-white p-1.5 shadow-md"
-                  >
-                    <X className="text-foreground size-6" />
-                  </NativeButton>
-                  <QRCodeSVG
-                    className="size-56 md:size-70 lg:size-95"
-                    value={join.qrUrl}
-                  />
-                </AlertDialog.Content>
-              </RoomQrPortal>
-            </AlertDialog.Root>
           ))}
       </div>
       <RoomJoinMetadata join={join} includePhone={false} />
