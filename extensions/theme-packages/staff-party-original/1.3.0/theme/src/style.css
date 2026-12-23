@@ -1726,14 +1726,14 @@ body:has(.sp-stage[data-sp-motion]),
     padding-inline: 3cqw;
   }
   .sp-register .sp-section-title {
-    font-size: min(5.6cqw, 3.6dvh);
+    font-size: min(5cqw, 3.6dvh);
   }
   .sp-player-count,
   .sp-register > footer {
-    font-size: min(3.8cqw, 2.3dvh);
+    font-size: min(3.4cqw, 2.3dvh);
   }
   .sp-player-count strong {
-    font-size: 1.6em;
+    font-size: 1.5em;
   }
   .sp-players {
     --sp-name-limit: 2.9dvh;
