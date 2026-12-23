@@ -189,13 +189,13 @@ function makeAnswerGroup(
         content.style.fontSize = cssSize
       }
     }
-    const fits = (size: number) => {
+    const fits = (size: number, slack = 0) => {
       setSize(size)
 
       return slots.every(
         ({ content, width, height, flow }) =>
           content.scrollWidth <= width + 1 &&
-          (flow || content.scrollHeight <= height),
+          (flow || content.scrollHeight <= height + slack),
       )
     }
 
@@ -204,7 +204,12 @@ function makeAnswerGroup(
     // the size chosen by an earlier fit.
     setSize(ceiling)
     slots = readSlots()
-    let size = wholeWordFont(ceiling, fits, setWrap, largestSharedAnswerFont)
+    let size = wholeWordFont(
+      ceiling,
+      (candidate) => fits(candidate),
+      setWrap,
+      largestSharedAnswerFont,
+    )
 
     if (
       size === ceiling &&
@@ -238,7 +243,9 @@ function makeAnswerGroup(
         JSON.stringify(slots.map(({ content }) => content.textContent)),
         size,
         scene === "survey-results" || scene === "chosen",
-        fits,
+        // A correct card may be a few pixels lower; the lettering's own
+        // padding holds more than that.
+        (voted) => fits(voted, 3),
       ),
     )
     signature = nextSignature
