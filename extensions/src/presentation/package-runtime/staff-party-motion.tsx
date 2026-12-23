@@ -19,6 +19,7 @@ const staffMotion = {
 } satisfies Record<StaffMotionClip, string>
 
 const base = "/tadazz-show/celebrations/staff-party-original/1.2.0/motion"
+const starts = "/tadazz-show/celebrations/staff-party-original/1.3.0/film-start"
 
 export function staffMotionFor(
   snapshot: RuntimeSnapshot,
@@ -79,6 +80,7 @@ export function StaffPartyMotionLayer({
     <StageMotionLayer
       videoUrl={`${path}.mp4`}
       posterUrl={`${path}.jpg`}
+      startUrl={`${starts}/${staffMotion[clip]}.webp`}
       clip={clip}
       className="tdz-staff-motion-image"
       loop={staffMotionLoops(clip, version)}

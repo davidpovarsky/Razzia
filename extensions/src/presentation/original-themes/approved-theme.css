@@ -2305,6 +2305,16 @@
   font-size: max(86px, calc(18px / var(--scale)));
 }
 
+/* The shared trophy place covers the painted name of the game. */
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="mystery-noir"]:not(
+    [data-native-layout="portrait"]
+  )
+  [data-scored-finale]
+  .tdz-stage-winner-trophy {
+  top: 250px;
+  height: 330px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tzv4-stage[data-original-version="1.1.0"] .ap-world *,
   .tzv4-stage[data-original-version="1.1.0"] .ap-full-show * {

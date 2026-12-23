@@ -5,9 +5,33 @@ import {
 } from "../core/platform-opening"
 import { TADAZZ_PRODUCT_LOGO_URL } from "../core/product-branding"
 import { TadazzOpening } from "./tadazz-show/TadazzOpening"
+import { TADAZZ_BACKDROP_URL } from "./tadazz-show/TadazzStage"
 import "./platform-opening-ident.css"
 
 const holdFinalFrame = () => undefined
+
+/** The end of the opening stays until the first game screen can be seen. */
+export function PlatformOpeningHold({ done }: { done: boolean }) {
+  return (
+    <div
+      className="platform-opening-hold"
+      data-testid="platform-opening-hold"
+      data-done={done || undefined}
+      aria-hidden="true"
+    >
+      <img
+        className="platform-opening-hold__stage"
+        src={TADAZZ_BACKDROP_URL}
+        alt=""
+      />
+      <img
+        className="platform-opening-hold__logo"
+        src={TADAZZ_PRODUCT_LOGO_URL}
+        alt=""
+      />
+    </div>
+  )
+}
 
 /** Shared product artwork; the live room or preview owns its clock and audio. */
 export function PlatformOpeningIdent({

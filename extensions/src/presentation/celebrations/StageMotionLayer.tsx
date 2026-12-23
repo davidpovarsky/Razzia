@@ -5,11 +5,29 @@ import "./stage-motion-layer.css"
 
 const readyLimitMs = 1500
 
+/** The poster is the last picture of a film, so it flashed the ending before the
+ * film began. The first picture stands there until the film itself is seen. */
+export function showsFilmStart({
+  playable,
+  held,
+  ready,
+  coldElapsedMs = 0,
+}: {
+  playable: boolean
+  held: boolean
+  ready: boolean
+  coldElapsedMs?: number
+}): boolean {
+  // A paused preview and a film joined midway keep the finished picture.
+  return playable && (ready || !held) && coldElapsedMs < 300
+}
+
 /** Only the active scene owns a video. Posters also cover reduced motion,
  * late media, suspended autoplay, and cold preview seeks. */
 export function StageMotionLayer({
   videoUrl,
   posterUrl,
+  startUrl,
   className,
   loop = false,
   closingPrelude = false,
@@ -31,6 +49,8 @@ export function StageMotionLayer({
 }: {
   videoUrl: string
   posterUrl: string
+  /** The first picture of the film, shown until the film plays. */
+  startUrl?: string
   className?: string
   loop?: boolean
   closingPrelude?: boolean
@@ -282,6 +302,16 @@ export function StageMotionLayer({
           }}
         />
       )}
+      {startUrl &&
+        !ended &&
+        showsFilmStart({
+          // Before the first measurement nothing says that it will not play.
+          playable:
+            enabled || (!motion.ready && play && !reducedMotion && !failed),
+          held,
+          ready,
+          coldElapsedMs,
+        }) && <img src={startUrl} alt="" data-film-start="" />}
       {enabled && (
         <video
           ref={video}

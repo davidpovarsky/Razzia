@@ -150,6 +150,42 @@ export function ThemeSandboxHost(input: ThemeSandboxHostProps) {
     !terminalStaffClosing &&
     scoredWinnerFromSnapshot(snapshot)
 
+  // Staff Party keeps its document behind the winner. A new document left the
+  // stage empty for 1-2 seconds before the closing film.
+  const stageBehindWinner = useRef<RuntimeSnapshot | null>(null)
+  useLayoutEffect(() => {
+    if (staffMotion && !props.outroFilm && !winner) {
+      stageBehindWinner.current = snapshot
+    }
+  }, [snapshot, staffMotion, props.outroFilm, winner])
+  const behind = stageBehindWinner.current
+  const heldStage =
+    winner &&
+    staffMotion &&
+    behind?.roomId === snapshot.roomId &&
+    behind.role === snapshot.role
+      ? behind
+      : null
+
+  if (winner && heldStage) {
+    return (
+      <StaffMotionFrame
+        {...props}
+        snapshot={heldStage}
+        cover={
+          <PackageWinnerStage
+            key={`${snapshot.roomId}:${snapshot.epoch}`}
+            snapshot={snapshot}
+            winner={winner}
+            overlay={overlay}
+            onReady={onReady}
+            staffMotion={staffMotion}
+          />
+        }
+      />
+    )
+  }
+
   if (winner) {
     return (
       <PackageWinnerStage
@@ -188,13 +224,38 @@ export function ThemeSandboxHost(input: ThemeSandboxHostProps) {
   return <ThemeSandboxFrame {...props} />
 }
 
-function StaffMotionFrame(props: ThemeSandboxHostProps) {
-  const { snapshot } = props
+function StaffMotionFrame({
+  cover,
+  ...props
+}: ThemeSandboxHostProps & { cover?: ReactNode }) {
+  const { snapshot, onFallback } = props
+  const covered = Boolean(cover)
+  const [concealed, setConcealed] = useState(covered)
+  if (covered && !concealed) {
+    setConcealed(true)
+  }
+  useEffect(() => {
+    if (covered || !concealed) {
+      return
+    }
+
+    const id = setTimeout(() => setConcealed(false), 160)
+
+    return () => clearTimeout(id)
+  }, [covered, concealed])
+  // A failure behind the winner must not replace the winner. Report it after.
+  const missed = useRef(false)
+  useEffect(() => {
+    if (!covered && missed.current) {
+      missed.current = false
+      onFallback?.()
+    }
+  }, [covered, onFallback])
   const container = useRef<HTMLDivElement>(null)
   const [wide, setWide] = useState(false)
   const [missingPoster, setMissingPoster] = useState<string | null>(null)
   const [landed, setLanded] = useState<string | null>(null)
-  const candidate = staffMotionFor(snapshot)
+  const candidate = covered ? undefined : staffMotionFor(snapshot)
   const motionKey = `${snapshot.questionId}:${candidate}`
   // A scene that is shown again plays its film again, and its words wait again.
   if (landed !== null && landed !== motionKey) {
@@ -237,9 +298,23 @@ function StaffMotionFrame(props: ThemeSandboxHostProps) {
     : snapshot
 
   return (
-    <div ref={container} className="tdz-staff-motion-host">
+    <div
+      ref={container}
+      className="tdz-staff-motion-host"
+      data-stage-concealed={concealed ? "" : undefined}
+    >
       <ThemeSandboxFrame
         {...props}
+        {...(covered
+          ? {
+              overlay: undefined,
+              allowPosterCapture: false,
+              onAudioCue: undefined,
+              onFallback: () => {
+                missed.current = true
+              },
+            }
+          : {})}
         snapshot={presentation}
         motionPlate={
           clip ? (
@@ -255,6 +330,7 @@ function StaffMotionFrame(props: ThemeSandboxHostProps) {
           ) : undefined
         }
       />
+      {cover && <div className="tdz-staff-winner-cover">{cover}</div>}
     </div>
   )
 }

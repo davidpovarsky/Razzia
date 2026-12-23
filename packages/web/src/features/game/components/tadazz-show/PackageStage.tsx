@@ -19,6 +19,7 @@ import { useTranslation } from "react-i18next"
 /* oxlint-disable eslint/no-nested-ternary -- A finite scene union is projected into public phase/result fields, never arbitrary server extras. */
 import {
   AtelierBrush,
+  PlatformOpeningHold,
   ThemeSandboxHost,
   displayLobbyDialNumbers,
   createPackageQuestionAdmission,
@@ -272,6 +273,12 @@ export function PackageStage({
   // waits for initial assets. A missing portrait alone keeps Atelier active.
   const [mountedFrameKey, setMountedFrameKey] = useState<string | null>(null)
   const [documentMounted, setDocumentMounted] = useState(false)
+  // The first document needs 1-3 seconds. The opening ends before that, so its
+  // last picture stays instead of an empty stage.
+  const [stageSeen, setStageSeen] = useState(false)
+  const openingHold = packagedDisplay &&
+    !atelier &&
+    incomingScene.kind === "lobby" && <PlatformOpeningHold done={stageSeen} />
   const observeRuntimeViewport = useCallback(
     (element: HTMLDivElement | null) => {
       observeViewport(element)
@@ -933,12 +940,12 @@ export function PackageStage({
       return (
         <div
           ref={observeViewport}
-          className="h-full w-full"
+          className="relative h-full w-full"
           data-testid="package-runtime-loading"
-          style={atelier ? { position: "relative" } : undefined}
           aria-busy="true"
         >
           {atelier && <AtelierBrush />}
+          {openingHold}
         </div>
       )
     }
@@ -974,6 +981,7 @@ export function PackageStage({
       <StageDocument
         key={frameKey}
         onDocument={setDocumentMounted}
+        onReady={() => setStageSeen(true)}
         holdDisplay={
           packagedDisplay &&
           !retainingRuntimeFallback &&
@@ -1042,6 +1050,7 @@ export function PackageStage({
           )
         }}
         onFallback={() => {
+          setStageSeen(true)
           setRecovery((previous) => ({ ...previous, failedAt: boundary }))
 
           runtimeStateCallback.current?.("fallback")
@@ -1063,6 +1072,7 @@ export function PackageStage({
         fallback={children}
         overlay={trustedOverlay}
       />
+      {openingHold}
       {atelier && (
         <AtelierAdvance
           active={advancePending || (holding && !voteLocked)}

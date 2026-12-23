@@ -20,6 +20,15 @@
 .tdz-staff-motion-image {
   background: #e4bc8e;
 }
+.tdz-staff-winner-cover {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+}
+/* The document still shows the scene from before the winner for an instant. */
+.tdz-staff-motion-host[data-stage-concealed] iframe {
+  opacity: 0;
+}
 .tdz-scored-winner[data-supplied-winner-art="staff-party"] {
   display: block;
   padding: 0;
