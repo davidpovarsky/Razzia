@@ -21,7 +21,7 @@ export function SoundtrackCreditSlot() {
     <span
       ref={setSlot}
       data-testid="soundtrack-credit-slot"
-      className="min-w-0 text-center text-[max(11px,0.5em)] leading-tight font-normal empty:hidden"
+      className="mx-auto min-w-0 px-3 text-center text-[max(11px,0.5em)] leading-tight font-normal empty:hidden"
     />
   )
 }
