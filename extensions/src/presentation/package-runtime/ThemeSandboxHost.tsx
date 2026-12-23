@@ -231,9 +231,11 @@ function StaffMotionFrame({
   const { snapshot, onFallback } = props
   const covered = Boolean(cover)
   const [concealed, setConcealed] = useState(covered)
+
   if (covered && !concealed) {
     setConcealed(true)
   }
+
   useEffect(() => {
     if (covered || !concealed) {
       return

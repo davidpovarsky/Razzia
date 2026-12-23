@@ -5,8 +5,8 @@ import "./stage-motion-layer.css"
 
 const readyLimitMs = 1500
 
-/** The poster is the last picture of a film, so it flashed the ending before the
- * film began. The first picture stands there until the film itself is seen. */
+// The poster is the last picture of a film, so it flashed the ending before the
+// film began. The first picture stands there until the film itself is seen.
 export function showsFilmStart({
   playable,
   held,
