@@ -27,7 +27,7 @@ const LOBBY_PAGE_MS = 8_000
 
 const BOARD_TITLES: Record<string, readonly [string, string]> = {
   "staff-party": ["lobbyBoardStaffroom", "Staffroom register"],
-  "perfect-pair": ["lobbyBoardGuests", "Guest register"],
+  "perfect-pair": ["lobbyBoardOurGuests", "Our guests"],
   "through-the-years": ["lobbyBoardGuests", "Guest register"],
   "birthday-spotlight": ["lobbyBoardSpotlight", "Guests in the spotlight"],
   "family-mixup": ["lobbyBoardFamily", "Family register"],

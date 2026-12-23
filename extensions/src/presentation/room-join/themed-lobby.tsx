@@ -55,7 +55,11 @@ export function ThemedLobby({
   const skin = lobbySkin(theme)
   const art = lobbyArtwork(theme)
   useNativeStageCapability("themed-lobby")
-  const heading = tx("lobbyJoinHeading", "Join the game")
+  // Goldy's Perfect Pair join design has its own wording.
+  const heading =
+    theme?.definition.id === "perfect-pair"
+      ? tx("lobbyJoinCelebration", "Join the celebration")
+      : tx("lobbyJoinHeading", "Join the game")
   const pinStep = join.showPhone || join.showWeb ? "2 · " : ""
 
   return (

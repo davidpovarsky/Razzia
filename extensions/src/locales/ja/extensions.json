@@ -1063,6 +1063,8 @@
     "lobbyWaiting": "プレイヤーを待っています",
     "lobbyPlayerRange": "{{start}}–{{end}} / {{total}}",
     "lobbyTotalConnected": "合計 {{connected}}人が接続中",
+    "lobbyJoinCelebration": "お祝いに参加",
+    "lobbyBoardOurGuests": "ゲストの皆さま",
     "lobbyJoinHeading": "ゲームに参加",
     "lobbyStepCall": "この番号に電話する",
     "lobbyStepPin": "PINを入力",

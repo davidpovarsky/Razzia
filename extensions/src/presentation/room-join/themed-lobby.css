@@ -352,6 +352,13 @@
   line-height: 1.06;
   -webkit-line-clamp: 4;
 }
+/* Goldy's Perfect Pair plates carry a centred name and nothing else. */
+.tdz-lobby[data-lobby-theme="perfect-pair"] .tdz-lobby-board__player i {
+  display: none;
+}
+.tdz-lobby[data-lobby-theme="perfect-pair"] .tdz-lobby-board__player span {
+  text-align: center;
+}
 .tdz-lobby-board__empty {
   align-self: center;
   text-align: center;

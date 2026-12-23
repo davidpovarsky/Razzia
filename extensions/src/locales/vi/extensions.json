@@ -1063,6 +1063,8 @@
     "lobbyWaiting": "Đang chờ người chơi",
     "lobbyPlayerRange": "{{start}}–{{end}} / {{total}}",
     "lobbyTotalConnected": "Tổng cộng {{connected}} đã kết nối",
+    "lobbyJoinCelebration": "Tham gia buổi tiệc",
+    "lobbyBoardOurGuests": "Khách mời của chúng ta",
     "lobbyJoinHeading": "Tham gia trò chơi",
     "lobbyStepCall": "Gọi số này",
     "lobbyStepPin": "Nhập mã PIN",

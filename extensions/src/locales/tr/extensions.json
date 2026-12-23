@@ -1063,6 +1063,8 @@
     "lobbyWaiting": "Oyuncular bekleniyor",
     "lobbyPlayerRange": "{{start}}–{{end}} / {{total}}",
     "lobbyTotalConnected": "Toplam {{connected}} bağlı",
+    "lobbyJoinCelebration": "Kutlamaya katıl",
+    "lobbyBoardOurGuests": "Konuklarımız",
     "lobbyJoinHeading": "Oyuna katıl",
     "lobbyStepCall": "Bu numarayı arayın",
     "lobbyStepPin": "PIN kodunu girin",

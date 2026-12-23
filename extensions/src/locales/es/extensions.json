@@ -1063,6 +1063,8 @@
     "lobbyWaiting": "Esperando a los jugadores",
     "lobbyPlayerRange": "{{start}}–{{end}} de {{total}}",
     "lobbyTotalConnected": "{{connected}} conectados en total",
+    "lobbyJoinCelebration": "Únete a la celebración",
+    "lobbyBoardOurGuests": "Nuestros invitados",
     "lobbyJoinHeading": "Únete al juego",
     "lobbyStepCall": "Llama a este número",
     "lobbyStepPin": "Introduce el PIN",
