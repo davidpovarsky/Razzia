@@ -186,3 +186,11 @@ recorded" when it is unknown.
   starts (a second cup appeared beside the name).
 - **If undone:** the screens differ from the approved artwork again.
 - **Guard:** `occasion-gameplay.test.ts`.
+## 2026-12-23: Standings art is taken from the supplied originals
+
+- **Decision:** Perfect Pair standings use the first frame of the supplied podium
+  film. Through the Years uses the supplied register with a blank page, because its
+  five painted rows cannot follow a live number of players.
+- **Rejected:** the zoomed Mazal Tov arch (the heading ran over it) and masking the
+  register (a ghost strip of its painted rows stayed visible).
+- **Guard:** `occasion-gameplay.test.ts`, "ships every picture its styles ask for".
