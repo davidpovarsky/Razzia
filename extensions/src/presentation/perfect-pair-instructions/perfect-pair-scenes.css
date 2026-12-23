@@ -318,17 +318,6 @@
 }
 .tzv4-stage[data-perfect-pair-theme]
   [data-perfect-pair-scoreboard]
-  .pp-scoreboard-trophy {
-  position: absolute;
-  left: 5%;
-  top: 28%;
-  width: 33%;
-  height: 64%;
-  object-fit: contain;
-  filter: drop-shadow(0 18px 24px #061d17);
-}
-.tzv4-stage[data-perfect-pair-theme]
-  [data-perfect-pair-scoreboard]
   .leader-head {
   top: 9%;
 }
@@ -382,11 +371,6 @@
   .team-score {
   direction: ltr;
   text-align: right;
-}
-.tzv4-stage[data-perfect-pair-theme][data-native-layout="portrait"]
-  [data-perfect-pair-scoreboard]
-  .pp-scoreboard-trophy {
-  display: none;
 }
 .tzv4-stage[data-perfect-pair-theme][data-native-layout="portrait"]
   [data-perfect-pair-scoreboard]

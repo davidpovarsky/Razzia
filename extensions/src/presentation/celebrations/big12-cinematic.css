@@ -66,8 +66,6 @@
   align-content: center;
   gap: 16px;
   padding: 32px;
-  border-radius: 28px;
-  background: rgb(255 245 232 / 84%);
   text-align: center;
   animation: big12-title-in 470ms var(--big12-title-delay, 0ms) ease-out both;
 }
@@ -140,8 +138,6 @@
   min-height: 0;
   padding: clamp(14px, 2cqi, 34px);
   gap: clamp(6px, 0.7cqi, 14px);
-  background: rgb(65 31 73 / 86%);
-  border-radius: 28px;
   font-family: inherit;
   color: #fff5e8;
 }
@@ -187,13 +183,4 @@
   .big12-native-cinematic :is(.big12-cinematic-copy, .big12-round-lights) {
     animation: none;
   }
-}
-
-/* Round artwork already leaves clear paper for the title. */
-.big12-native-cinematic:is(
-    [data-big12-clip="round"],
-    [data-big12-clip="last-question"]
-  )
-  .big12-cinematic-copy {
-  background: none;
 }

@@ -364,3 +364,55 @@
 .tzv4-stage[data-theme-palette="perfect-pair"] .tdz-stage-motion-layer {
   background: #103c2e;
 }
+
+/* The film scatters bright petals across the wording. Shade the whole side of
+   the room the words stand in; this is scene light, not a panel behind text. */
+.pp-motion[data-perfect-pair-scene]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.pp-motion[data-perfect-pair-scene="round"]::before {
+  background: linear-gradient(
+    90deg,
+    transparent 30%,
+    #052619b8 54% 84%,
+    transparent
+  );
+}
+.pp-motion[data-perfect-pair-scene="tribute"]::before {
+  background: radial-gradient(
+    ellipse 44% 58% at 50% 50%,
+    #052619c4 55%,
+    transparent
+  );
+}
+.pp-motion[data-perfect-pair-scene="podium"]::before {
+  background: linear-gradient(180deg, #052619bd 0 52%, transparent 78%);
+}
+.pp-motion__copy .stage-fit-text {
+  text-wrap: balance;
+}
+.pp-motion:not([data-perfect-pair-scene="opening"]) .pp-motion__title {
+  font-size: 104px;
+}
+.pp-motion:not([data-perfect-pair-scene="opening"]) .pp-motion__subtitle {
+  font-size: 50px;
+}
+.pp-podium__heading {
+  font-size: 84px;
+  font-weight: 650;
+  color: #f6dca2;
+}
+.pp-podium__heading h2 {
+  font: inherit;
+}
+.pp-podium__name {
+  font-size: 62px;
+  font-weight: 650;
+}
+.pp-podium__score {
+  font-size: 50px;
+}

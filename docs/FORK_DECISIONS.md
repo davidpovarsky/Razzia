@@ -173,3 +173,16 @@ recorded" when it is unknown.
 - **If undone:** the subtitle is missing on the canvas after Play.
 - **Guard:** `studio-scene-preview-model.test.ts`, "holds a finished transition
   instead of freezing its entrance".
+## 2026-12-23: Occasion games follow the approved question and standings designs
+
+- **Decision:** `occasion-gameplay.css` gives Perfect Pair and Birthday Spotlight one
+  shared landscape geometry with a skin each. Photo questions use the same answer
+  card (`AnswerSlotV4`) as text questions. Phones keep `native-portrait.css`.
+- **Standings:** Perfect Pair shows the approved floral arch and no trophy. The Big 12
+  podium uses gift boxes. New art is in new version folders, because published
+  folders are immutable.
+- **Rejected:** stretching the Big 12 card art (its waves became zigzags; it is now
+  sliced as a border image), and drawing the flat trophy until the winner film
+  starts (a second cup appeared beside the name).
+- **If undone:** the screens differ from the approved artwork again.
+- **Guard:** `occasion-gameplay.test.ts`.

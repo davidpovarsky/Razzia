@@ -42,6 +42,7 @@ for (const relative of [
   "extensions/src/presentation/tadazz-v4/celebration-stage.css",
   "extensions/src/presentation/tadazz-v4/native-portrait.css",
   "extensions/src/presentation/tadazz-v4/catalogue-stage-art.css",
+  "extensions/src/presentation/celebrations/occasion-gameplay.css",
   "extensions/src/presentation/celebrations/big12-scene.css",
   "extensions/src/presentation/celebrations/big12-redesign.css",
   "extensions/src/presentation/celebrations/big12-star-list.css",

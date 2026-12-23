@@ -624,3 +624,165 @@
     object-position: 88% 50%;
   }
 }
+
+/* Standings and final podium in the game's own royal blue and gold. The shared
+   chips were violet, and the podium put the place beside a wrapped name. */
+.tzv4-stage[data-theme-palette="birthday-spotlight"]:not(
+    [data-native-layout="portrait"]
+  ) {
+  .ambient,
+  .veil {
+    display: none;
+  }
+  [data-birthday-standings]:not([data-birthday-podium]) {
+    .leader-head {
+      top: 138px;
+      left: 520px;
+      right: 80px;
+    }
+    .leader-head h2 {
+      margin: 0;
+      font-size: 80px;
+      letter-spacing: normal;
+      color: #fff3d6;
+      text-shadow: none;
+    }
+    .leader-board {
+      left: 540px;
+      right: 100px;
+      width: auto;
+      top: 288px;
+      gap: 18px;
+    }
+    .team-row {
+      height: 118px;
+      padding: 0 40px 0 22px;
+      gap: 30px;
+      border: 4px solid #e5b45c;
+      border-radius: 61px;
+      background: linear-gradient(140deg, #2b51b3, #152a6b);
+      box-shadow: 0 9px 16px #050c2b99;
+    }
+    .team-row[data-place="1"] {
+      background: linear-gradient(140deg, #fff0c1, #e8b55f);
+    }
+    .team-icon {
+      display: none;
+    }
+    .team-rank {
+      display: grid;
+      place-items: center;
+      width: 82px;
+      height: 82px;
+      border: 4px solid #fff0c4;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 34% 28%,
+        #ffe9a8,
+        #f0b445 60%,
+        #c77a24
+      );
+      box-shadow: none;
+      color: #13214a;
+      font-size: 46px;
+      line-height: 1;
+    }
+    .team-name {
+      font-size: 52px;
+      letter-spacing: normal;
+      color: #fff6e2;
+      text-shadow: none;
+    }
+    .team-score {
+      font-size: 56px;
+      letter-spacing: normal;
+      color: #ffd98a;
+      text-shadow: none;
+    }
+    .team-row[data-place="1"] :is(.team-name, .team-score, .team-score *) {
+      color: #13214a;
+    }
+    .team-score :is(.tz-rolling-score, small) {
+      text-shadow: none;
+    }
+    .team-score small {
+      margin-left: 10px;
+      font-size: 32px;
+      letter-spacing: normal;
+      color: inherit;
+    }
+  }
+
+  [data-birthday-podium][data-reveal-from-rank] {
+    .leader-head {
+      top: 196px;
+    }
+    .leader-head h2 {
+      font-size: 76px;
+      letter-spacing: normal;
+    }
+    .team-row[data-place] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: 6px;
+      width: 420px;
+      padding: 46px 20px 16px;
+      border-width: 4px;
+      border-radius: 34px;
+    }
+    .team-row[data-place="1"] {
+      --birthday-rank-y: 42%;
+    }
+    .team-row[data-place="2"] {
+      --birthday-rank-y: 50%;
+    }
+    .team-row[data-place="3"] {
+      --birthday-rank-y: 52%;
+    }
+    .team-rank {
+      position: absolute;
+      top: -46px;
+      left: calc(50% - 44px);
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      width: 88px;
+      height: 88px;
+      border: 5px solid #fff0c4;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 34% 28%,
+        #ffe9a8,
+        #f0b445 60%,
+        #c77a24
+      );
+      font-size: 48px;
+      line-height: 1;
+    }
+    .team-name {
+      width: 100%;
+      height: 66px;
+      font-size: 52px;
+      letter-spacing: normal;
+    }
+    .team-score {
+      font-size: 54px;
+      letter-spacing: normal;
+    }
+    .team-score small {
+      margin-left: 10px;
+      font-size: 32px;
+      letter-spacing: normal;
+    }
+  }
+}
+/* These drawings carry their own wording; filling the tall frame cut both ends
+   of "Replace with your photo". The surround is the drawing's own paper. */
+.tzv4-stage[data-theme-palette="birthday-spotlight"]
+  .choice-slot
+  .answer-card
+  .answer-image[src*="birthday-spotlight-example-family-"] {
+  object-fit: contain;
+  background: #fbf6ec;
+}

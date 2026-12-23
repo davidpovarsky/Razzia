@@ -61,6 +61,7 @@ import "./full-card-result.css"
 import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import "../perfect-pair-instructions/perfect-pair-scenes.css"
 import celebrationStageCss from "./celebration-stage.css?inline"
+import occasionGameplayCss from "../celebrations/occasion-gameplay.css?inline"
 import throughYearsCss from "../celebrations/through-the-years.css?inline"
 import aroundTheWorldCss from "../celebrations/around-the-world.css?inline"
 import { isAroundTheWorldTheme } from "../../core/show-themes/around-the-world"
@@ -919,6 +920,10 @@ export const TadazzV4Stage = forwardRef<
             "the-big-12",
           ].includes(paletteTheme?.definition.id ?? "") && (
             <style data-celebration-stage-styles>{celebrationStageCss}</style>
+          )}
+          {(isPerfectPairTheme(paletteTheme?.definition) ||
+            paletteTheme?.definition.id === "birthday-spotlight") && (
+            <style data-occasion-gameplay-styles>{occasionGameplayCss}</style>
           )}
           <style data-big12-scene-styles>{big12SceneCss}</style>
           {paletteTheme?.definition.id === "the-big-12" && (

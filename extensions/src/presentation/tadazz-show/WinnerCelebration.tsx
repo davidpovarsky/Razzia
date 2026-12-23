@@ -21,6 +21,8 @@ interface WinnerMotionProps {
   reducedMotion?: boolean
 }
 
+const birthdayConfetti = ["#e9b653", "#3a63cc", "#fff0c4", "#d99a3a", "#6f93ee"]
+
 export function WinnerTrophy({
   paused = false,
   reducedMotion = false,
@@ -58,6 +60,9 @@ export function WinnerConfetti({
   themeId?: string
 }) {
   const [elapsedOnMount] = useState(elapsedMs)
+  // The birthday stage is royal blue and gold; the Classic mix is neon.
+  const birthday = themeId === "birthday-spotlight"
+  const colors = birthday ? birthdayConfetti : FINALE.confettiColors
 
   return (
     <div
@@ -77,7 +82,7 @@ export function WinnerConfetti({
               "--confetti-x": `${(index * 137.507764) % 100}%`,
               "--confetti-drift": `${Math.round(Math.sin(index * 19) * 110)}px`,
               "--confetti-color":
-                FINALE.confettiColors[index % FINALE.confettiColors.length],
+                colors[index % colors.length],
               "--confetti-width": `${5 + (index % 4) * 2}px`,
               "--confetti-height": `${9 + (index % 5) * 2}px`,
               "--confetti-delay": `${delayMs - elapsedOnMount + (index % 7) * 24}ms`,
@@ -96,9 +101,11 @@ export function WinnerConfetti({
             className="tdz-winner-balloon"
             style={
               {
-                "--balloon-x": `${index < 3 ? 5 + index * 8 : 70 + (index - 3) * 9}%`,
-                "--balloon-color":
-                  FINALE.confettiColors[index % FINALE.confettiColors.length],
+                // Beside the birthday trophy and name, never across them.
+                "--balloon-x": birthday
+                  ? `${index < 3 ? 1 + index * 5 : 86 + (index - 3) * 5}%`
+                  : `${index < 3 ? 5 + index * 8 : 70 + (index - 3) * 9}%`,
+                "--balloon-color": colors[index % colors.length],
                 "--balloon-delay": `${delayMs - elapsedOnMount + (index % 3) * 170}ms`,
               } as CSSProperties
             }
@@ -137,7 +144,6 @@ export function ScoredWinnerStage({
   const perfectPair = isPerfectPairTheme(definition)
   const throughYears = isThroughTheYearsTheme(definition)
   const world = isAroundTheWorldTheme(definition)
-  const [big12VideoPlaying, setBig12VideoPlaying] = useState(false)
   const [motionPosterUnavailable, setMotionPosterUnavailable] = useState(false)
 
   return (
@@ -157,7 +163,7 @@ export function ScoredWinnerStage({
           paused={paused}
           elapsedMs={elapsedMs}
           reducedMotion={reducedMotion}
-          onSweep={setBig12VideoPlaying}
+          onPosterUnavailable={() => setMotionPosterUnavailable(true)}
         />
       ) : perfectPair ? (
         <PerfectPairMotion
@@ -219,9 +225,10 @@ export function ScoredWinnerStage({
         />
       )}
       {!suppliedArt &&
-        ((big12 && !big12VideoPlaying && !reducedMotion && !paused) ||
-          (!big12 && (!(birthday || perfectPair || throughYears || world) ||
-            motionPosterUnavailable))) && (
+        // Every film and its poster already show the one trophy; drawing the flat
+        // model until the film started left a second cup beside the name.
+        (!(big12 || birthday || perfectPair || throughYears || world) ||
+          motionPosterUnavailable) && (
           <WinnerTrophy paused={paused} reducedMotion={reducedMotion} />
         )}
       <div className="tdz-scored-winner-copy">

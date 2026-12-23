@@ -520,11 +520,19 @@ export class TadazzV4Motion {
       ".countdown-floater, [data-question-entrance-clock]",
     )
 
+    const palette = this.stage.getAttribute("data-theme-palette")
+    // Every approved occasion design opens with the question and the clock large
+    // in the middle of the stage, then shrinks them into place. These two have
+    // no panel behind the question, so there is room for a larger start.
+    const framed =
+      this.stage.hasAttribute("data-perfect-pair-theme") ||
+      palette === "birthday-spotlight"
     if (
+      framed ||
       this.stage.hasAttribute("data-through-the-years") ||
-      this.stage.getAttribute("data-theme-palette") === "the-big-12"
+      palette === "the-big-12"
     ) {
-      this.anniversaryEntrance(question, 1.04, delay)
+      this.anniversaryEntrance(question, framed ? 1.18 : 1.04, delay)
       this.anniversaryEntrance(clock, 1.7, delay + 60)
       return
     }
