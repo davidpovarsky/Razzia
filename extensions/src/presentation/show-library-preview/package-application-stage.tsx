@@ -62,6 +62,7 @@ import { packageRevealStage } from "../package-runtime/reveal-clock"
 import { PackagePreviewAudioEffects } from "../package-runtime/use-package-reveal"
 import { usePackageBackgroundFill } from "../package-runtime/use-package-background-fill"
 import { themeSlotForScene } from "../show-themes/scene"
+import { smallStageScale } from "./small-stage"
 
 const phaseCues: Partial<Record<RuntimeSnapshot["phase"], CueId>> = {
   question: "showQuestion",
@@ -185,12 +186,29 @@ export function PackageApplicationPreviewStage({
     sandbox && !platformSlot ? backdrop?.fill : undefined,
     sandbox && !platformSlot,
   )
+  const [stageScale, setStageScale] = useState(1)
+  const stageResize = useRef<ResizeObserver | null>(null)
+  const themeId = theme.definition.id
   const observeContainer = useCallback(
     (node: HTMLDivElement | null) => {
       container.current = node
       observeViewport(node)
+      stageResize.current?.disconnect()
+
+      if (!node) {
+        return
+      }
+
+      const measure = () => {
+        setStageScale(
+          smallStageScale(themeId, node.clientWidth, node.clientHeight),
+        )
+      }
+      measure()
+      stageResize.current = new ResizeObserver(measure)
+      stageResize.current.observe(node)
     },
-    [observeViewport],
+    [observeViewport, themeId],
   )
   const [readyUrl, setReadyUrl] = useState("")
   const office = theme.definition.id === "office-plot-twist-atelier"
@@ -645,101 +663,118 @@ export function PackageApplicationPreviewStage({
             overflow: "hidden",
           }}
         >
-          <ThemeSandboxHost
-            officeCanvas={theme.definition.id === "office-plot-twist-atelier"}
-            atelierScene={atelier ? transitionKey : undefined}
-            allowPosterCapture
-            creatorPreview
-            url={runtimeUrl}
-            snapshot={snapshot}
-            title={frame.show.title}
-            onAnswer={() => undefined}
-            onSelectElement={(elementId, rect, action) => {
-              if (!editor?.editing) {
-                return
-              }
+          <div
+            data-preview-stage-scale={stageScale === 1 ? undefined : stageScale}
+            style={
+              stageScale === 1
+                ? { display: "contents" }
+                : {
+                    position: "absolute",
+                    left: 0,
+                    top: 0,
+                    width: `${100 / stageScale}%`,
+                    height: `${100 / stageScale}%`,
+                    transform: `scale(${stageScale})`,
+                    transformOrigin: "0 0",
+                  }
+            }
+          >
+            <ThemeSandboxHost
+              officeCanvas={theme.definition.id === "office-plot-twist-atelier"}
+              atelierScene={atelier ? transitionKey : undefined}
+              allowPosterCapture
+              creatorPreview
+              url={runtimeUrl}
+              snapshot={snapshot}
+              title={frame.show.title}
+              onAnswer={() => undefined}
+              onSelectElement={(elementId, rect, action) => {
+                if (!editor?.editing) {
+                  return
+                }
 
-              const bounds = container.current?.getBoundingClientRect()
-              editor.onSelectElement(
-                elementId,
-                rect && bounds
-                  ? {
-                      x: bounds.x + rect.x * bounds.width,
-                      y: bounds.y + rect.y * bounds.height,
-                      width: rect.width * bounds.width,
-                      height: rect.height * bounds.height,
+                const bounds = container.current?.getBoundingClientRect()
+                editor.onSelectElement(
+                  elementId,
+                  rect && bounds
+                    ? {
+                        x: bounds.x + rect.x * bounds.width,
+                        y: bounds.y + rect.y * bounds.height,
+                        width: rect.width * bounds.width,
+                        height: rect.height * bounds.height,
+                      }
+                    : null,
+                  action,
+                )
+              }}
+              minimumSnapshotMetadataVersion={
+                ["lobby", "opening", "closing"].includes(phase) ||
+                Boolean(snapshot.fullShow?.tieCandidates?.length) ||
+                snapshot.questionType === "estimation" ||
+                snapshot.media?.type === "video" ||
+                snapshot.media?.type === "lottie" ||
+                snapshot.media?.type === "audio"
+                  ? 3
+                  : undefined
+              }
+              trustedMediaSlots={packageMediaLayers({
+                theme,
+                scene,
+                questionDecoration,
+                paused: frame.clock.paused,
+                elapsedMs: frame.clock.elapsedMs,
+              })}
+              trustedMedia={
+                (scene.kind === "question" || scene.kind === "voting") &&
+                scene.media ? (
+                  <NativeQuestionMedia
+                    media={scene.media}
+                    alt={scene.question.question}
+                    muted={!frame.soundEnabled || phase === "voting"}
+                    controls={false}
+                    controlledTimeMs={
+                      frame.mediaRevealed &&
+                      (card.kind === "quiz" || card.kind === "survey") &&
+                      card.reveal?.trigger === "manual"
+                        ? card.reveal.durationMs
+                        : frame.clock.elapsedMs
                     }
-                  : null,
-                action,
-              )
-            }}
-            minimumSnapshotMetadataVersion={
-              ["lobby", "opening", "closing"].includes(phase) ||
-              Boolean(snapshot.fullShow?.tieCandidates?.length) ||
-              snapshot.questionType === "estimation" ||
-              snapshot.media?.type === "video" ||
-              snapshot.media?.type === "lottie" ||
-              snapshot.media?.type === "audio"
-                ? 3
-                : undefined
-            }
-            trustedMediaSlots={packageMediaLayers({
-              theme,
-              scene,
-              questionDecoration,
-              paused: frame.clock.paused,
-              elapsedMs: frame.clock.elapsedMs,
-            })}
-            trustedMedia={
-              (scene.kind === "question" || scene.kind === "voting") &&
-              scene.media ? (
-                <NativeQuestionMedia
-                  media={scene.media}
-                  alt={scene.question.question}
-                  muted={!frame.soundEnabled || phase === "voting"}
-                  controls={false}
-                  controlledTimeMs={
-                    frame.mediaRevealed &&
-                    (card.kind === "quiz" || card.kind === "survey") &&
-                    card.reveal?.trigger === "manual"
-                      ? card.reveal.durationMs
-                      : frame.clock.elapsedMs
-                  }
-                  controlledPaused={frame.clock.paused}
-                  reveal={
-                    card.kind === "quiz" || card.kind === "survey"
-                      ? card.reveal
-                      : undefined
-                  }
-                  isManuallyRevealed={frame.mediaRevealed}
-                  isManager={frame.role === "manager"}
-                  reducedMotion={frame.reducedMotion}
-                />
-              ) : (
-                <PackageNativeSceneMedia
-                  scene={scene}
-                  paused={frame.clock.paused}
-                  elapsedMs={frame.clock.elapsedMs}
-                  soundEnabled={frame.soundEnabled}
-                  epoch={frame.clock.epoch}
-                  showAutoplayControl={frame.soundEnabled}
-                />
-              )
-            }
-            onReady={() => {
-              setReadyUrl(runtimeUrl)
-              callbacks.current.onCommitted()
-            }}
-            onFallback={() => {
-              setReadyUrl("")
-              callbacks.current.onUnavailable()
-            }}
-            fallback={
-              <p role="status">
-                {labels.i18n.t("extensions:packages.runtimeFailed")}
-              </p>
-            }
-          />
+                    controlledPaused={frame.clock.paused}
+                    reveal={
+                      card.kind === "quiz" || card.kind === "survey"
+                        ? card.reveal
+                        : undefined
+                    }
+                    isManuallyRevealed={frame.mediaRevealed}
+                    isManager={frame.role === "manager"}
+                    reducedMotion={frame.reducedMotion}
+                  />
+                ) : (
+                  <PackageNativeSceneMedia
+                    scene={scene}
+                    paused={frame.clock.paused}
+                    elapsedMs={frame.clock.elapsedMs}
+                    soundEnabled={frame.soundEnabled}
+                    epoch={frame.clock.epoch}
+                    showAutoplayControl={frame.soundEnabled}
+                  />
+                )
+              }
+              onReady={() => {
+                setReadyUrl(runtimeUrl)
+                callbacks.current.onCommitted()
+              }}
+              onFallback={() => {
+                setReadyUrl("")
+                callbacks.current.onUnavailable()
+              }}
+              fallback={
+                <p role="status">
+                  {labels.i18n.t("extensions:packages.runtimeFailed")}
+                </p>
+              }
+            />
+          </div>
           <AudioCuePlayer
             audioContext={frame.audioContext}
             eventOnly={frame.role === "player"}
