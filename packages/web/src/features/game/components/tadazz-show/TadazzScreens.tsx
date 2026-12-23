@@ -194,11 +194,12 @@ export function TadazzSummaryScreen({
     <div className="tz-x-center" data-testid="tadazz-screen-summary">
       <div className="tz-x-sub">{t("game:summary.title")}</div>
       <div className="tz-x-headline">{subject}</div>
-      <div style={{ display: "flex", gap: 24 }}>
-        <div className="hover:bg-accent font-display bg-white text-black">
+      {/* Stage text class: page utilities left tiny black text on white here. */}
+      <div style={{ display: "flex", gap: 48 }}>
+        <div className="tz-x-sub">
           {totalPlayers} · {t("game:summary.participants")}
         </div>
-        <div className="hover:bg-accent font-display bg-white text-black">
+        <div className="tz-x-sub">
           {totalQuestions} · {t("game:summary.questions")}
         </div>
       </div>

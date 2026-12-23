@@ -23,7 +23,7 @@ if (!out) {
 const targets =
   process.argv.length > 2
     ? process.argv.slice(2)
-    : ["staff-party-original@1.3.0", "office-plot-twist-original@1.0.2"]
+    : ["staff-party-original@1.3.0", "office-plot-twist-original@1.0.3"]
 const packages = path.join(root, "extensions/theme-packages")
 const runtime = path.join(root, "extensions/src/presentation/package-runtime")
 await mkdir(out, { recursive: true })

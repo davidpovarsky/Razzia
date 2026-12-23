@@ -300,6 +300,18 @@ recorded" when it is unknown.
 - **If undone:** the films disappear behind a white screen in dark pages.
 - **Guard:** `platform-rules.test.ts`.
 
+## 2026-12-23: Office 1.0.3 carries no private client's marks
+
+- **Problem:** Office `1.0.0` to `1.0.2` contain a private client's logos and
+  event title in `closed`, `last-frame` and `palette-trophy`. The approval of
+  19 December covers the design, not those marks.
+- **Decision:** `1.0.3` uses the supplied clean canvases, and `how`, `round` and
+  the trophy are retouched in the picture itself. The title comes from the game.
+  New games start on `1.0.3`. Published versions stay unchanged, so games saved
+  on them still show the marks until the owner decides otherwise.
+- **Rejected:** covering the marks with panels, crops or blur, which the design
+  owner forbids and which left visible blank boxes in `how` and `round`.
+- **Guard:** `withheld-media.test.ts`, and publication refuses these files.
 ## 2026-12-23: One theme document for the whole room
 
 - **Problem:** the display of a package game loaded a new sandbox document at

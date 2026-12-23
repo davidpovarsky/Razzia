@@ -1448,11 +1448,6 @@
   .photo-question .choice-slot[data-result="false"] .answer-figure {
     translate: none !important;
   }
-  /* These drawings carry their own wording, which the tall frame cut off. */
-  .choice-slot
-    .answer-image[src*="through-the-years-example-archive-"] {
-    object-fit: contain !important;
-  }
   /* Three rows leave no height for a score strip: with one, the shared answer
      size dropped to its minimum. The score stands beside the answer instead. */
   .answers[data-count="5"][data-answer-layout="text"]:not(.recap-answers)
@@ -1474,6 +1469,9 @@
   ):not([data-native-layout="portrait"]) {
   --title-edge: 330px;
 
+  .choice-slot[data-answer-layout] .result-percentage {
+    font-family: var(--years-font);
+  }
   :is(.q-frame, .photo-question .photo-question-panel) {
     top: 108px;
     height: 228px;

@@ -20,6 +20,7 @@ import {
   publishedPackagePreviewContextSchema,
   type PublishedPackagePreviewContext,
 } from "../../core/show-library/public-package-publication"
+import { isWithheldPublicMedia } from "../../core/packages/withheld-media"
 import { getPublicDemo } from "../../core/show-library/public-demo-catalogue"
 import { canonicalJson } from "../../core/show-library/digest"
 import { tadaShowV1Schema } from "../../core/show-authoring-schema"
@@ -389,6 +390,11 @@ export function preparePublicPackagePublication(input: {
   runtimeOrigin: string
 }) {
   const { pkg } = inspectPackage(input.source)
+
+  // Only new publications are refused: games saved on Office 1.0.0 still read it.
+  if (pkg.manifest.files.some((file) => isWithheldPublicMedia(file.sha256))) {
+    throw new PackageError("PUBLIC_PACKAGE_WITHHELD_MEDIA", 409)
+  }
 
   return materialize({ ...input, pkg })
 }

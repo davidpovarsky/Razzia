@@ -41,8 +41,24 @@ export function fitStageText(
   const fits = () =>
     child.scrollHeight <= height + 1 && child.scrollWidth <= width + 1
 
+  // Whole words first; a cut word never overflows and so looked like a fit.
+  child.style.overflowWrap = "normal"
+  child.style.wordBreak = "normal"
+
   if (fits()) {
     return false
+  }
+
+  child.style.fontSize = `${Math.min(minFontSize, max)}px`
+
+  if (child.scrollWidth > width + 1) {
+    // Not even the smallest size holds this string in one piece.
+    child.style.overflowWrap = "anywhere"
+    child.style.fontSize = `${max}px`
+
+    if (fits()) {
+      return false
+    }
   }
 
   let low = Math.min(minFontSize, max),
