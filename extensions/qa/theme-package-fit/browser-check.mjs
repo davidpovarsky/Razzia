@@ -197,6 +197,10 @@ const staffGame = {
       correct: index === 0,
     })),
   },
+  "winner-short": { winner: ["Rivka Goldberg"] },
+  "winner-long": { winner: ["Alexandria Featherstonehaugh"] },
+  "winner-hebrew": { winner: ["שרה כהן"] },
+  "winner-two": { winner: ["Rivka Goldberg", "Alexandria Featherstonehaugh"] },
   "results-picture-five": {
     ...results,
     question: "Where is it?",
@@ -247,12 +251,19 @@ ${css}
 import { runtimeSnapshotSchema } from "${root}/extensions/src/core/packages/protocol"
 import { ThemeRuntimeBoundary } from "${runtime}/sdk-components"
 import { ThemeSDKProvider } from "${runtime}/sdk-context"
+import { ScoredWinnerStage } from "${root}/extensions/src/presentation/tadazz-show/WinnerCelebration"
+import { StaffPartyMotionLayer } from "${root}/extensions/src/presentation/package-runtime/staff-party-motion"
 import { sandboxAnswerTypography } from "${root}/extensions/src/server/packages/sandbox-answer-typography"
 const root = createRoot(document.getElementById("root")!)
 const no = () => {}
 let n = 0
 ;(window as any).draw = (scene: any) => {
   n++
+  if (scene.winner) {
+    // The platform draws this stage, not the package.
+    flushSync(() => root.render(<div key={n} style={{ position: "fixed", inset: 0, fontFamily: "Rubik Variable" }}><ScoredWinnerStage names={scene.winner} title="Staff Party — Out of Office!" score="2,944 Points" reducedMotion themeId="staff-party-original" suppliedArt="staff-party" backdrop={<StaffPartyMotionLayer clip="winner" snapshot={{ paused: true, reducedMotion: true, phaseElapsedMs: 9000 }} />} /></div>))
+    return
+  }
   const snapshot = runtimeSnapshotSchema.parse({ roomId: "r" + n, questionId: "q" + n, epoch: 1, sequence: 1, role: "spectator", locale: "en", reducedMotion: true, title: "", question: "", answers: [], leaders: [], personalResult: null, serverTime: 1000, deadline: null, remainingMs: 0, paused: true, canAnswer: false, phaseElapsedMs: 9000, labels: { submit: "Submit", waiting: "Wait", results: "Results" }, ...scene })
   const sdk: any = { snapshot, asset: (name: string) => "/asset/${id}/${version}/" + name, submitAnswer: no, submitEstimation: no, requestAudioCue: no, openJoinLink: no, resolveStoryTie: no, reportMediaLayout: no, selectElement: no }
   // The live frame also runs this script, which may change the answer sizes.
@@ -277,6 +288,7 @@ let n = 0
       "@razzia/common": path.join(root, "packages/common/src"),
       "@razzia/web": path.join(root, "packages/web/src"),
     },
+    external: ["/tadazz-show/*"],
     loader: {
       ".woff2": "dataurl",
       ".webp": "dataurl",
@@ -307,7 +319,12 @@ const server = createServer(async (request, response) => {
     return
   }
 
-  const base = kind === "build" ? path.join(out, "build") : packages
+  const base =
+    kind === "build"
+      ? path.join(out, "build")
+      : kind === "tadazz-show"
+        ? path.join(root, "packages/web/public/tadazz-show")
+        : packages
   const file = path.resolve(base, ...rest)
   try {
     if (!file.startsWith(base + path.sep)) {
@@ -332,7 +349,7 @@ await new Promise((resolve) => {
 function measure() {
   const words = [
     ...document.querySelectorAll(
-      ".sp-cover-title, .sp-opening-motion-title, .sp-round-motion-title, .sp-subtitle, .sp-cover-copy > p, .tadazz-outro strong, .tadazz-outro p, .tadazz-outro b, .atelier-music-credit span, .sp-question-title, .sp-answer-content span, .sp-answer-percent, .sp-add-photo > strong, .sp-add-photo > span, .sp-lobby-title, .sp-room-join p, .sp-room-join output, .sp-podium-head h1, .sp-score, .sp-podium-scene .sp-leader-name",
+      ".sp-cover-title, .sp-opening-motion-title, .sp-round-motion-title, .sp-subtitle, .sp-cover-copy > p, .tadazz-outro strong, .tadazz-outro p, .tadazz-outro b, .atelier-music-credit span, .sp-question-title, .sp-answer-content span, .sp-answer-percent, .sp-add-photo > strong, .sp-add-photo > span, .sp-lobby-title, .sp-room-join p, .sp-room-join output, .sp-podium-head h1, .sp-score, .sp-podium-scene .sp-leader-name, .tdz-scored-winner-copy > *",
     ),
   ].filter((node) => !node.closest(".sp-sr-only"))
   const stage = document.querySelector(".stage")?.getBoundingClientRect()
@@ -354,7 +371,7 @@ function measure() {
       problems.push(`off screen: ${text}`)
     }
     // An answer may wrap between words, never inside one.
-    if (node.closest(".sp-answer-content")) {
+    if (node.closest(".sp-answer-content, .tdz-scored-winner-copy")) {
       const letters = document.createTreeWalker(node, NodeFilter.SHOW_TEXT)
       while (letters.nextNode()) {
         for (const word of letters.currentNode.data.matchAll(/[^\s-]+/gu)) {
@@ -366,6 +383,19 @@ function measure() {
           if (lines.size > 1) {
             problems.push(`broken word: ${word[0]}`)
           }
+        }
+      }
+    }
+    // House rule: no panel or glow behind the words of a game screen.
+    if (node.matches(".sp-answer-percent, .tdz-scored-winner-copy > *")) {
+      for (const layer of [node, node.parentElement]) {
+        const css = getComputedStyle(layer)
+        if (
+          css.backgroundImage !== "none" ||
+          css.backgroundColor !== "rgba(0, 0, 0, 0)" ||
+          css.textShadow !== "none"
+        ) {
+          problems.push(`panel or glow behind: ${text}`)
         }
       }
     }

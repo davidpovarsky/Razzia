@@ -23,118 +23,148 @@
 .tdz-scored-winner[data-supplied-winner-art="staff-party"] {
   display: block;
   padding: 0;
-  background: #dcb989;
+  background: #efd0a4;
   color: #132938;
 }
 .tdz-scored-winner[data-supplied-winner-art="staff-party"]
   .tdz-staff-motion-image {
   z-index: -2;
 }
-.tdz-scored-winner[data-supplied-winner-art="staff-party"]::before {
-  background: linear-gradient(90deg, transparent 29%, #fff4dc12 49%, #fff4dc55);
-}
+/* The wall and the words lie in a box of the film's own size, so that they
+   follow the picture however the screen crops it. */
+.tdz-scored-winner[data-supplied-winner-art="staff-party"]::before,
 .tdz-scored-winner[data-supplied-winner-art="staff-party"]
   .tdz-scored-winner-copy {
   position: absolute;
-  left: 68%;
-  top: 52%;
-  width: 49%;
-  max-height: 83%;
-  padding: 0.4em 0.8em;
-  background: radial-gradient(ellipse, #fff1d6ed 12%, #fff1d6b0 58%, #fff1d600);
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 177.78cqh);
+  height: max(56.25cqw, 100cqh);
   transform: translate(-50%, -50%);
+}
+/* Paper falls through the name in the film. This is the same wall from the
+   film's first picture, before any paper reaches it. */
+.tdz-scored-winner[data-supplied-winner-art="staff-party"]::before {
+  z-index: -1;
+  background: url("/tadazz-show/celebrations/staff-party-original/1.3.0/winner-wall.webp")
+    center / 100% 100%;
+  mask:
+    linear-gradient(90deg, #0000 43.5%, #000 47%, #000 85.5%, #0000 87.5%),
+    linear-gradient(#000 66%, #0000 72%);
+  mask-composite: intersect;
+}
+.tdz-scored-winner[data-supplied-winner-art="staff-party"]
+  .tdz-scored-winner-copy {
+  display: block;
+  max-height: none;
+  padding: 0;
   text-shadow: none;
   color: #132938;
 }
 .tdz-scored-winner[data-supplied-winner-art="staff-party"]
   .tdz-scored-winner-copy
-  h1 {
-  color: #132938;
-  font-size: clamp(28px, min(6.6cqw, 13cqh), 118px);
+  > * {
+  position: absolute;
+  left: 66.5%;
+  top: 14%;
+  width: 40%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  text-align: center;
+  transform: translate(-50%, -50%);
 }
 .tdz-scored-winner[data-supplied-winner-art="staff-party"]
   .tdz-scored-winner-copy
-  strong {
-  background: #ffd756;
-  color: #132938;
+  > h1 {
+  top: 40%;
+  font-size: calc(
+    clamp(28px, min(6.6cqw, 13cqh), 160px) * var(--winner-name-fit, 1)
+  );
+  overflow-wrap: anywhere;
 }
-[data-winner-theme="staff-party-original"]
-  .tdz-winner-confetti-track:nth-child(7n)
-  > i {
-  background: transparent;
-  border: 2px solid var(--confetti-color);
-  border-radius: 0.4rem;
+.tdz-scored-winner[data-supplied-winner-art="staff-party"]
+  .tdz-scored-winner-copy
+  > h1
+  ~ p {
+  top: 64%;
 }
+/* The film ends on a blank gold name plate. The live score belongs on it. */
+.tdz-scored-winner[data-supplied-winner-art="staff-party"]
+  .tdz-scored-winner-copy
+  > strong {
+  left: 85.2%;
+  top: 82.2%;
+  width: 21%;
+  font-size: clamp(16px, 2.5cqw, 50px);
+}
+/* A 4:3 screen cuts the plate, so the score stands on the part that is seen. */
+@container (max-aspect-ratio: 17/10) {
+  .tdz-scored-winner[data-supplied-winner-art="staff-party"]
+    .tdz-scored-winner-copy
+    > strong {
+    left: 80.4%;
+    width: 14%;
+    font-size: clamp(14px, 2.2cqw, 40px);
+  }
+}
+@container (max-aspect-ratio: 13/10) {
+  .tdz-scored-winner[data-supplied-winner-art="staff-party"]
+    .tdz-scored-winner-copy
+    > strong {
+    left: 66.5%;
+    top: 58%;
+    width: 40%;
+    font-size: clamp(18px, 3.6cqw, 50px);
+  }
+}
+/* Upright, the goblet fills the picture. It takes the upper part and melts into
+   the wall colour, and the words stand on that. */
 @container (max-aspect-ratio: 1/1) {
+  .tdz-scored-winner[data-supplied-winner-art="staff-party"]::before {
+    display: none;
+  }
+  .tdz-scored-winner[data-supplied-winner-art="staff-party"]
+    .tdz-staff-motion-image {
+    inset: 0 0 auto;
+    height: 66%;
+    background: none;
+    mask: linear-gradient(#000 86%, #0000);
+  }
   .tdz-scored-winner[data-supplied-winner-art="staff-party"]
     .tdz-staff-motion-image
     :is(img, video) {
-    object-position: 25% 50%;
+    object-position: 22% 50%;
   }
   .tdz-scored-winner[data-supplied-winner-art="staff-party"]
     .tdz-scored-winner-copy {
-    left: 50%;
-    top: 72%;
-    width: 90%;
-    max-height: 45%;
-  }
-}
-/* The film ends on a blank gold name plate. The live score belongs on it; the
-   name keeps the paper above. Only while the picture is shown uncropped. */
-@container (min-aspect-ratio: 17/10) {
-  .tdz-scored-winner[data-supplied-winner-art="staff-party"]
-    .tdz-scored-winner-copy {
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    padding: 0;
+    inset: 67% 5% 2%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35em;
+    width: auto;
+    height: auto;
     transform: none;
-    background: none;
-    display: block;
   }
   .tdz-scored-winner[data-supplied-winner-art="staff-party"]
     .tdz-scored-winner-copy
     > * {
-    position: absolute;
-    left: 70%;
-    width: 50%;
-    margin: 0;
-    transform: translate(-50%, -50%);
-    text-align: center;
-  }
-  .tdz-scored-winner[data-supplied-winner-art="staff-party"]
-    .tdz-scored-winner-copy
-    > p {
-    top: 17%;
-  }
-  .tdz-scored-winner[data-supplied-winner-art="staff-party"]
-    .tdz-scored-winner-copy
-    > h1 {
-    top: 43%;
-    padding: 0.2em 0.3em;
-    background: radial-gradient(
-      ellipse,
-      #fff1d6ed 12%,
-      #fff1d6b0 58%,
-      #fff1d600 72%
-    );
-  }
-  .tdz-scored-winner[data-supplied-winner-art="staff-party"]
-    .tdz-scored-winner-copy
-    > h1
-    ~ p {
-    top: 66%;
+    position: static;
+    width: 100%;
+    transform: none;
   }
   .tdz-scored-winner[data-supplied-winner-art="staff-party"]
     .tdz-scored-winner-copy
     > strong {
-    left: 85.6%;
-    top: 82.4%;
-    width: 21%;
-    padding: 0;
-    background: none;
-    font-size: clamp(16px, 2.5cqw, 50px);
+    width: 100%;
+    font-size: clamp(18px, 5cqw, 40px);
+  }
+  .tdz-scored-winner[data-supplied-winner-art="staff-party"]
+    .tdz-scored-winner-copy
+    > h1 {
+    font-size: calc(min(13cqw, 9cqh) * var(--winner-name-fit, 1));
   }
 }

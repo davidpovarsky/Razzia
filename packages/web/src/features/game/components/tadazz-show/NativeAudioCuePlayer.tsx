@@ -246,6 +246,7 @@ export function NativeAudioCuePlayer(
   return (
     <Engine
       {...engineProps}
+      playerEffects={playerEffects}
       showControls={Boolean(props.showControls && isManager)}
       scenePlayback={authoredScenePlayback(extensionState ?? null)}
       libraryTracks={library

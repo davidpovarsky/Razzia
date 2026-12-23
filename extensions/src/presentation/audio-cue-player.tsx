@@ -4,6 +4,7 @@ import {
 } from "./background-music-fade"
 import { useFinaleMix, type FinaleMix } from "./atelier-finale"
 import { PlatformButton } from "./platform-controls"
+import { SoundtrackCredit } from "./soundtrack-credit"
 import type { AudioPlaybackContext } from "../core/audio-playback-context"
 import type { ResolvedShowTheme } from "../core/show-themes/resolve"
 import { resolveGameAudioEffect } from "./game-audio-effects"
@@ -232,6 +233,8 @@ export interface AudioCuePlayerProps {
   muted?: boolean
   /** Player role: process permitted interaction effects, without a second music engine. */
   eventOnly?: boolean
+  /** A player's own phone, where the name bar takes the bottom edge. */
+  playerEffects?: boolean
   // Timed stage soundtrack, played by this same master pause/mute/volume owner.
   // undefined uses normal policy; null deliberately keeps the stage silent.
   showTrack?: {
@@ -365,6 +368,7 @@ export const AudioCuePlayer = ({
   interactionTheme,
   muted: controlledMuted,
   eventOnly = false,
+  playerEffects = false,
   showTrack,
   stageOwnsReveal = false,
   cueId,
@@ -2373,20 +2377,11 @@ export const AudioCuePlayer = ({
       {selectedSoundtrackSlot === "finale" &&
         audioExtras.soundtrack?.results?.url ===
           "/tadazz-show/music/cutie-patootie.mp3" && (
-          <a
-            className={
-              showControls
-                ? "order-last block w-full min-w-0 px-3 py-1 text-xs text-[color:var(--show-theme-foreground,#fff)] opacity-80 hover:opacity-100"
-                : "absolute bottom-2 left-2 z-40 rounded px-2 py-1 text-xs text-white/70 hover:text-white"
+          <SoundtrackCredit
+            place={
+              showControls ? "controls" : playerEffects ? "player" : "stage"
             }
-            href="/tadazz-show/music/credits.html"
-            target="_blank"
-            rel="noreferrer"
-            data-testid="soundtrack-credit"
-          >
-            Cutie Patootie · Eric Matyas · soundimage.org / Epic Main Menu Theme
-            · Cleyton Kauffman
-          </a>
+          />
         )}
       {showControls &&
         (renderControls ? (
