@@ -6,6 +6,8 @@ import {
 import {
   createPackageQuestionAdmission,
   packageQuestionContentSupported,
+  packageCardsEntrance,
+  packageTicketUsable,
   packageUsesSandboxForPhase,
   selectPackageFrame,
 } from "./question-family"
@@ -67,6 +69,22 @@ describe("package question document lifetime", () => {
     expect(selectPackageFrame(reading, "spectator", question).scope).toBe(
       "spectator",
     )
+  })
+})
+
+describe("package document ticket", () => {
+  it("never reloads a mounted document, and never loads one with an old ticket", () => {
+    expect(packageTicketUsable(true, 3_600_000)).toBe(true)
+    expect(packageTicketUsable(false, 239_999)).toBe(true)
+    expect(packageTicketUsable(false, 240_000)).toBe(false)
+  })
+})
+
+describe("answer card entrance", () => {
+  it("lets the title settle before voting, longer when a photo is missing", () => {
+    expect(packageCardsEntrance(false)).toBe(1300)
+    expect(packageCardsEntrance(true, 900)).toBe(3200)
+    expect(packageCardsEntrance(true, 5001)).toBe(0)
   })
 })
 

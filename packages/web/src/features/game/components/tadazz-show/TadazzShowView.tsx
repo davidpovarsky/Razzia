@@ -5,6 +5,7 @@ import {
   showsJoinScreenLogo,
 } from "@razzia/extensions/core"
 import { atelierBookCue } from "./atelier-book-cue"
+import { drawsOwnRegister } from "@razzia/extensions/core/staff-scene-motion"
 import { hostFooterCount } from "./host-footer-count"
 import {
   SceneHandoff,
@@ -1584,6 +1585,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const showPackageRoster =
     role !== "player" && scene.kind === "lobby" &&
     packageRuntimeState === "active" && !atelier &&
+    !drawsOwnRegister(theme.definition) &&
     Boolean(publicLobby?.playerDisplay && publicLobby.playerDisplay !== "hidden")
   const stageJoin = useRoomJoin({
     inviteCode:
@@ -1895,6 +1897,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                 scene={scene}
                 invitation={invitation}
                 lobbyData={publicLobby}
+                connectedCount={publicConnected}
                 joiningLocked={stageJoin.locked}
                 roomId={extensionState?.gameId ?? ""}
                 backgroundUrl={backdrop?.url}

@@ -77,7 +77,7 @@ const presentationStub = `
 export {AtelierBrush} from ${js(path.join(runtime, "AtelierBrush.tsx"))};
 export {displayLobbyDialNumbers} from ${js(path.join(runtime, "../room-join/contract.ts"))};
 export {ThemeSandboxHost} from ${js(path.join(runtime, "ThemeSandboxHost.tsx"))};
-export {createPackageQuestionAdmission,packageQuestionContentSupported,packageUsesSandboxForPhase,selectPackageFrame} from ${js(path.join(runtime, "question-family.ts"))};
+export {createPackageQuestionAdmission,packageQuestionContentSupported,packageCardsEntrance,packageTicketUsable,packageUsesSandboxForPhase,selectPackageFrame} from ${js(path.join(runtime, "question-family.ts"))};
 export {createPackageSceneContinuity} from ${js(path.join(runtime, "scene-continuity.ts"))};
 export {packageRuntimePhase,projectPackageClock,projectPackageScene,projectPackagePresentation,packageSceneImageUrls} from ${js(path.join(runtime, "projection.ts"))};
 export {projectPackageLobbyAccess} from ${js(path.join(runtime, "lobby-access.ts"))};
@@ -143,6 +143,11 @@ const common = {
   format: "iife",
   platform: "browser",
   jsx: "automatic",
+  // The web server serves these files; the fixture does not need them.
+  external: ["/tadazz-show/*"],
+  alias: {
+    "@razzia/extensions/core": path.join(source, "extensions/src/core"),
+  },
   loader: { ".woff2": "dataurl" },
   plugins: [plugin],
   logLevel: "silent",
@@ -328,7 +333,7 @@ function check(name, pass, details) {
   result.checks.push({ name, passed: Boolean(pass), ...details })
 }
 
-async function checkClockCalibration({ name, offset, ageSeconds, renew }) {
+async function checkClockCalibration({ name, offset, ageSeconds }) {
   await page.goto(`http://127.0.0.1:${parent.address().port}`)
   await frame()
   await page.waitForTimeout(600)
@@ -352,8 +357,8 @@ async function checkClockCalibration({ name, offset, ageSeconds, renew }) {
     name,
     passed:
       sameQuestion.document === first.document &&
-      next.document !== first.document &&
-      capabilityRequests === requestsAtLaunch + Number(renew) &&
+      next.document === first.document &&
+      capabilityRequests === requestsAtLaunch &&
       errors.length === 0,
     offset,
     ageSeconds,
@@ -452,8 +457,9 @@ try {
   await page.waitForTimeout(750)
   const next = await capture()
   check(
-    "new question can renew expired capability",
-    capabilityRequests === 2 && next.document !== resumed.document,
+    // A new document per question left the display empty while it loaded.
+    "a new question keeps the mounted document and needs no new ticket",
+    capabilityRequests === 1 && next.document === resumed.document,
     { capabilityRequests },
   )
   await (
@@ -512,17 +518,59 @@ try {
     !(await page.locator("[data-native-fixture]").count()),
     {},
   )
+  // The same rule for the Atelier display: its document already lived through
+  // the questions, and an old ticket no longer reloads it.
+  const showDocument = () =>
+    page.evaluate(() => {
+      const element = document.querySelector(
+        '[data-testid="package-runtime-frame"]',
+      )
+      window.__atelierDocument ??= element
+
+      return {
+        same: Boolean(element) && element === window.__atelierDocument,
+        url: element?.src,
+        visible: element?.style.visibility === "visible",
+      }
+    })
+  const firstDocument = await showDocument()
+  const requestsBeforeAging = capabilityRequests
+  for (let second = 0; second < 301; second += 1) {
+    await page.clock.runFor(1000)
+    await page.evaluate(() => Promise.resolve())
+  }
+  const stages = []
+  for (const [phase, id] of [
+    ["voting", "a2"],
+    ["results", "a2"],
+    ["wait", "a3"],
+    ["question", "a3"],
+    ["voting", "a3"],
+  ]) {
+    await page.evaluate(
+      ([next, question]) => window.__render(next, question, { atelier: true }),
+      [phase, id],
+    )
+    stages.push({ phase, id, ...(await showDocument()) })
+  }
+  check(
+    "Atelier keeps one visible document through questions and an old ticket",
+    capabilityRequests === requestsBeforeAging &&
+      stages.every(
+        (stage) =>
+          stage.same && stage.visible && stage.url === firstDocument.url,
+      ),
+    { stages, capabilityRequests },
+  )
   await checkClockCalibration({
-    name: "forward calibration does not renew a fresh launch capability",
+    name: "forward calibration never renews the launch capability",
     offset: 600_000,
     ageSeconds: 0,
-    renew: false,
   })
   await checkClockCalibration({
-    name: "backward calibration does not reuse an expired launch capability",
+    name: "an expired launch capability never disturbs the mounted document",
     offset: -600_000,
     ageSeconds: 301,
-    renew: true,
   })
 
   if (!themeSource) {
@@ -720,7 +768,7 @@ try {
   result.passed =
     result.lifecycleChecks.length === (themeSource ? 2 : 9) &&
     result.lifecycleChecks.every((item) => item.passed) &&
-    result.checks.length === 13 &&
+    result.checks.length === 14 &&
     result.checks.every((item) => item.passed) &&
     result.clockChecks.length === result.expectedClockChecks &&
     result.clockChecks.every((item) => item.passed)

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import { STATUS } from "@razzia/common/types/game/status"
 import type { ExtensionStateEnvelope } from "@razzia/extensions/core"
 import {
+  playerAfterResult,
   playerResultSnapshotReady,
   reconnectPlayerBeforeResult,
 } from "./player-presentation"
@@ -55,4 +56,38 @@ describe("player result snapshot admission", () => {
       expect(reconnectPlayerBeforeResult("legacy", status, player)).toBe(player)
     },
   )
+})
+
+describe("player score after a result", () => {
+  const result = {
+    name: STATUS.SHOW_RESULT,
+    data: {
+      correct: true,
+      message: "game:correct",
+      points: 955,
+      myPoints: 1955,
+      rank: 2,
+      aheadOfMe: null,
+    },
+  }
+  const player = { username: "Synthetic participant", points: 1000 }
+
+  it.each([STATUS.FINISHED, STATUS.SHOW_PREPARED, STATUS.WAIT])(
+    "keeps the points when %s arrives before the result was drawn",
+    (next) => {
+      expect(playerAfterResult(result, next, player)).toEqual({
+        ...player,
+        points: 1955,
+      })
+    },
+  )
+  it("does not show the new points while the result is still waiting", () => {
+    expect(
+      playerAfterResult(
+        { name: STATUS.SELECT_ANSWER, data: {} },
+        STATUS.SHOW_RESULT,
+        player,
+      ),
+    ).toBe(player)
+  })
 })

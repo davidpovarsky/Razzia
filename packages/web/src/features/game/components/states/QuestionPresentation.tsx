@@ -7,6 +7,7 @@ import type {
   resolveCardStageAnimations,
 } from "@razzia/extensions/core"
 import { QuestionUnderline, useStageFit } from "@razzia/extensions/presentation"
+import { PLAYER_TEXT_PLATE } from "@razzia/web/features/game/utils/player-text-plate"
 import QuestionMedia from "@razzia/web/components/QuestionMedia"
 import QuestionEntrance from "@razzia/web/features/game/components/QuestionEntrance"
 
@@ -17,6 +18,7 @@ export function NativeQuestionHeading({
   questionDecoration,
   epoch,
   compact = false,
+  plate = false,
   titleTestId = "game-question-title",
   controlledTimeMs,
   controlledPaused,
@@ -26,6 +28,8 @@ export function NativeQuestionHeading({
   questionDecoration: QuestionDecoration
   epoch: string | number
   compact?: boolean
+  /** A player's phone: no board of the theme lies behind the heading. */
+  plate?: boolean
   titleTestId?: string
   controlledTimeMs?: number
   controlledPaused?: boolean
@@ -50,7 +54,10 @@ export function NativeQuestionHeading({
         data-native-question-heading
         data-studio-element="title"
         className={clsx(
-          "max-w-5xl text-center leading-tight font-bold break-words text-[color:var(--show-theme-foreground,#fff)]",
+          "max-w-5xl text-center leading-tight font-bold break-words",
+          plate
+            ? PLAYER_TEXT_PLATE
+            : "text-[color:var(--show-theme-foreground,#fff)]",
           (() => {
             if (isUltraCompact) {
               return "text-lg sm:text-xl"
@@ -92,6 +99,7 @@ export function NativeRazziaQuestion({
   controlledPaused,
   revealTimeMs,
   hideHeading = false,
+  plate = false,
 }: {
   data: CommonStatusDataMap["SHOW_QUESTION"]
   stageAnimations: ReturnType<typeof resolveCardStageAnimations>
@@ -106,6 +114,7 @@ export function NativeRazziaQuestion({
   controlledPaused?: boolean
   revealTimeMs?: number
   hideHeading?: boolean
+  plate?: boolean
 }) {
   const { isUltraCompact, isCompact } = useStageFit()
 
@@ -122,6 +131,7 @@ export function NativeRazziaQuestion({
             stageAnimations={stageAnimations}
             questionDecoration={questionDecoration}
             epoch={activeKey}
+            plate={plate}
             titleTestId="show-question-title"
             controlledTimeMs={controlledTimeMs}
             controlledPaused={controlledPaused}
@@ -145,7 +155,8 @@ export function NativeRazziaQuestion({
               })(),
             )}
           >
-            <QuestionMedia loopVideo
+            <QuestionMedia
+              loopVideo
               media={media}
               alt={question}
               reveal={reveal}

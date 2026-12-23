@@ -41,8 +41,22 @@ const titles = {
   none: ["", "en"],
 }
 const film = (key) => ({
-  mediaSlots: [{ key: `staff-motion:${key}`, type: "video", fit: "cover" }],
+  // The check measures the settled screen, after the host reports the landing.
+  mediaSlots: [`staff-motion:${key}`, "staff-motion:landed"].map((slot) => ({
+    key: slot,
+    type: "video",
+    fit: "cover",
+  })),
 })
+const podiumNames = {
+  long: [
+    "Alexandria Featherstonehaugh",
+    "Chaya Mushka Lieberman-Rosenfeld",
+    "Rivka Goldberg",
+    "Maximilian Wolfeschlegelstein",
+  ],
+  hebrew: ["משפחת אברמוביץ׳־פרידלנדר", "שרה כהן", "חיה מושקא ליברמן", "דב"],
+}
 const staff = {}
 for (const [name, [title, locale]] of Object.entries(titles)) {
   const opening = {
@@ -130,7 +144,45 @@ const lobby = {
   joinPhoneNumber: "+44 20 7946 0000",
   lobbyInstructions: ["Call the number", "Enter the PIN", "Say your name"],
 }
+const callers = [
+  ...names,
+  "•••0142",
+  "משפחת אברמוביץ׳־פרידלנדר מירושלים",
+  "Maximiliana Wolfeschlegelsteinhausen",
+  "Dov",
+  "Chaya Mushka",
+]
+const register = (count) => ({
+  ...lobby,
+  lobbyInstructions: undefined,
+  joinUrl: undefined,
+  lobby: { playerDisplay: "connected", joinMode: "phone-only" },
+  roster: Array.from({ length: count }, (_, index) => ({
+    id: String(index),
+    label: callers[index % callers.length],
+    connected: index % 11 !== 10,
+  })),
+})
+const web = { playerDisplay: "connected", joinMode: "both", showQr: true }
 const staffGame = {
+  ...Object.fromEntries(
+    [0, 1, 12, 31, 100].map((count) => [`register-${count}`, register(count)]),
+  ),
+  "register-hebrew": {
+    ...register(12),
+    locale: "he",
+    title: titles.hebrewLong[0],
+  },
+  "register-web": { ...register(31), joinUrl: lobby.joinUrl, lobby: web },
+  "register-lines": {
+    ...register(31),
+    lobbyInstructions: lobby.lobbyInstructions,
+    lobby: {
+      ...web,
+      showQr: false,
+      dialNumbers: { uk: "+44 20 7946 0000", il: "+972 2 000 0000" },
+    },
+  },
   "vote-long": {
     ...voting,
     question: `${titles.long[0]}?`,
@@ -210,9 +262,36 @@ const staffGame = {
   lobby,
   "lobby-hebrew": { ...lobby, locale: "he", title: titles.hebrewLong[0] },
   ...Object.fromEntries(
-    [1, 2, 3, 10, 30, 100].map((n) => [`team-${n}`, team(n)]),
+    [1, 2, 3, 4, 10, 30, 100].map((n) => [`team-${n}`, team(n)]),
   ),
   "film-team-3": { ...team(3), ...film("leaderboard") },
+  // The drawers still move: their words may not be seen yet.
+  "film-waiting": {
+    ...team(3),
+    phaseElapsedMs: 0,
+    reducedMotion: false,
+    paused: false,
+    mediaSlots: film("leaderboard").mediaSlots.slice(0, 1),
+  },
+  "film-team-4": { ...team(4), ...film("leaderboard") },
+  ...Object.fromEntries(
+    Object.entries(podiumNames).flatMap(([name, names]) => {
+      const scene = team(names.length)
+      const named = {
+        ...scene,
+        leaders: scene.leaders.map((leader, index) => ({
+          ...leader,
+          label: names[index],
+          score: 2882 - index * 36,
+        })),
+      }
+
+      return [
+        [`podium-${name}`, named],
+        [`film-podium-${name}`, { ...named, ...film("leaderboard") }],
+      ]
+    }),
+  ),
   "film-team-10": { ...team(10), ...film("leaderboard") },
 }
 const office = Object.fromEntries(
@@ -349,9 +428,9 @@ await new Promise((resolve) => {
 function measure() {
   const words = [
     ...document.querySelectorAll(
-      ".sp-cover-title, .sp-opening-motion-title, .sp-round-motion-title, .sp-subtitle, .sp-cover-copy > p, .tadazz-outro strong, .tadazz-outro p, .tadazz-outro b, .atelier-music-credit span, .sp-question-title, .sp-answer-content span, .sp-answer-percent, .sp-add-photo > strong, .sp-add-photo > span, .sp-lobby-title, .sp-room-join p, .sp-room-join output, .sp-podium-head h1, .sp-score, .sp-podium-scene .sp-leader-name, .tdz-scored-winner-copy > *",
+      ".sp-cover-title, .sp-opening-motion-title, .sp-round-motion-title, .sp-subtitle, .sp-cover-copy > p, .tadazz-outro strong, .tadazz-outro p, .tadazz-outro b, .atelier-music-credit span, .sp-question-title, .sp-answer-content span, .sp-answer-percent, .sp-add-photo > strong, .sp-add-photo > span, .sp-lobby-title, .sp-room-join p, .sp-room-join output, .sp-room-join > span, .sp-room-join > a, .sp-extra-phone, .sp-stay, .sp-register h2, .sp-player-count, .sp-players bdi, .sp-register > footer > span, .sp-waiting, .sp-podium-head h1, .sp-score, .sp-podium-scene .sp-leader-name, .tdz-scored-winner-copy > *",
     ),
-  ].filter((node) => !node.closest(".sp-sr-only"))
+  ].filter((node) => node.textContent.trim() && !node.closest(".sp-sr-only"))
   const stage = document.querySelector(".stage")?.getBoundingClientRect()
   const bottom = stage?.bottom ?? innerHeight
   const problems = []
@@ -371,10 +450,12 @@ function measure() {
       problems.push(`off screen: ${text}`)
     }
     // An answer may wrap between words, never inside one.
-    if (node.closest(".sp-answer-content, .tdz-scored-winner-copy")) {
+    if (
+      node.closest(".sp-answer-content, .sp-players, .tdz-scored-winner-copy")
+    ) {
       const letters = document.createTreeWalker(node, NodeFilter.SHOW_TEXT)
       while (letters.nextNode()) {
-        for (const word of letters.currentNode.data.matchAll(/[^\s-]+/gu)) {
+        for (const word of letters.currentNode.data.matchAll(/[^\s\-־]+/gu)) {
           range.setStart(letters.currentNode, word.index)
           range.setEnd(letters.currentNode, word.index + word[0].length)
           const lines = new Set(
@@ -400,7 +481,9 @@ function measure() {
       }
     }
     // A word must stay inside its folder, cabinet or row.
-    const card = node.closest(".sp-answer, .sp-podium-scene li")
+    const card = node.closest(
+      ".sp-answer, .sp-podium-scene li, .sp-players li, .sp-register, .sp-join-folder",
+    )
     if (card) {
       const edge = card.getBoundingClientRect()
       if (
@@ -433,6 +516,65 @@ function measure() {
         problems.push(`cut by its box: ${text}`)
         break
       }
+    }
+  }
+  // Points stand on the label plate of their drawer, name and rank on the card
+  // above it. Shares of the cabinet, measured on the last frame of the film.
+  const cabinets = [
+    { card: [7.3, 1.5, 92.9, 43.2], plate: [23.4, 59.2, 76.8, 72.4] },
+    { card: [11.8, 2, 95.3, 45.4], plate: [24.5, 61.7, 77.1, 75.4] },
+    { card: [5.8, 1, 88.4, 47.6], plate: [24.5, 62.2, 74.7, 76.3] },
+  ]
+  for (const [index, item] of [
+    ...document.querySelectorAll(".sp-podium-scene li:nth-child(-n + 3)"),
+  ].entries()) {
+    if (getComputedStyle(item).position !== "absolute") {
+      continue
+    }
+
+    const outer = item.getBoundingClientRect()
+    for (const [query, part] of [
+      [".sp-rank", "card"],
+      [".sp-leader-name", "card"],
+      [".sp-score", "plate"],
+    ]) {
+      const range = document.createRange()
+      range.selectNodeContents(item.querySelector(query))
+      const text = range.getBoundingClientRect()
+      const [left, top, right, foot] = cabinets[index][part]
+      if (
+        text.left < outer.left + (outer.width * left) / 100 ||
+        text.right > outer.left + (outer.width * right) / 100 ||
+        text.top < outer.top + (outer.height * top) / 100 ||
+        text.bottom > outer.top + (outer.height * foot) / 100
+      ) {
+        problems.push(`outside its ${part}: ${range.toString()}`)
+      }
+    }
+  }
+  for (const node of document.querySelectorAll(
+    '[data-waiting="true"] li:nth-child(-n + 3) > *',
+  )) {
+    if (getComputedStyle(node).opacity !== "0") {
+      problems.push(`seen before its drawer lands: ${node.textContent}`)
+    }
+  }
+  // The way to call is the largest text of the join screen, the PIN is second.
+  const size = (query) =>
+    Math.max(
+      0,
+      ...[...document.querySelectorAll(query)].map((node) =>
+        Number.parseFloat(getComputedStyle(node).fontSize),
+      ),
+    )
+  const phone = size("[data-tadazz-join-phone]")
+  const pin = size("[data-tadazz-join-code]")
+  const other = size(
+    ".sp-lobby-title, .sp-register h2, .sp-player-count strong, .sp-players bdi",
+  )
+  if (phone && document.querySelector(".sp-register")) {
+    if (!(phone > pin && pin > other)) {
+      problems.push(`join sizes: ${phone} / ${pin} / ${other}`)
     }
   }
   if (document.documentElement.scrollHeight > innerHeight + 1) {
