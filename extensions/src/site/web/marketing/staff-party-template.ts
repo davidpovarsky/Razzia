@@ -8,7 +8,7 @@ export const staffPartyTemplate = Object.freeze({
   title: "Staff Party — Out of Office!",
   coverUrl: "/tadazz-show/templates/staff-party/1.0.0/cover-aa2c6b6b.webp",
   archiveUrl:
-    "/tadazz-show/templates/staff-party/1.3.0/staff-party-template.tadazz",
+    "/tadazz-show/templates/staff-party/1.2.1/staff-party-template.tadazz",
   href: "/studio/create?template=staff-party",
   gradient: "#20282d",
   accent: "#ef4935",
