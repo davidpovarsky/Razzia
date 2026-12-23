@@ -1,5 +1,6 @@
 import { Lock } from "lucide-react"
 import type { CSSProperties, ReactNode } from "react"
+import { useTranslation } from "react-i18next"
 import { TADAZZ_PRODUCT_LOGO_URL } from "../../core/product-branding"
 import { useOptionalShowTheme } from "../show-themes/context"
 import { StageFitText } from "../stage-fit-text"
@@ -49,6 +50,8 @@ export function ThemedLobby({
   tx: Translate
 }) {
   const theme = useOptionalShowTheme()
+  const { t } = useTranslation()
+  const closed = join.locked && !join.pending
   const skin = lobbySkin(theme)
   const art = lobbyArtwork(theme)
   useNativeStageCapability("themed-lobby")
@@ -111,25 +114,29 @@ export function ThemedLobby({
           </div>
         )}
         <RoomJoinMetadata join={join} includePhone={false} />
-        {instructions.length > 0 ? (
+        {/* A locked room masks the PIN; without words that looks broken. The
+            metadata above already announces it to screen readers. */}
+        {closed && (
+          <p className="tdz-lobby__locked" aria-hidden="true">
+            <Lock />
+            {t("errors:game.locked")}
+          </p>
+        )}
+        {!closed && instructions.length > 0 && (
           <StageFitText
             className="tdz-lobby__steps"
             testId="tadazz-lobby-instructions"
             text={instructions.join("\n")}
             minFontSize={17}
           />
-        ) : (
-          !join.locked &&
-          !join.pending && (
-            <p className="tdz-lobby__stay">
-              {join.showPhone && (
-                <strong>{tx("lobbyStayOnLine", "Stay on the line.")}</strong>
-              )}
-              <span>
-                {tx("lobbyHostStarts", "The host will start shortly.")}
-              </span>
-            </p>
-          )
+        )}
+        {!join.locked && !join.pending && instructions.length === 0 && (
+          <p className="tdz-lobby__stay">
+            {join.showPhone && (
+              <strong>{tx("lobbyStayOnLine", "Stay on the line.")}</strong>
+            )}
+            <span>{tx("lobbyHostStarts", "The host will start shortly.")}</span>
+          </p>
         )}
       </section>
       {board ?? <p className="tdz-lobby__waiting">{waiting}</p>}

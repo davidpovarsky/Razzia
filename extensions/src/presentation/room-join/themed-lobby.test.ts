@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs"
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { resolveShowTheme } from "../../core/show-themes/resolve"
 import { previewCaller } from "../show-library-preview/preview-room"
+import { resolveRoomJoin } from "./contract"
+import { ThemedLobby } from "./themed-lobby"
 import { lobbyBoardDensity, lobbyBoardTitle } from "./live-players"
 import {
   hasPaintedShowName,
@@ -80,5 +84,32 @@ describe("themed join screen", () => {
     expect(new Set(names).size).toBe(100)
     expect(names.some((name) => name.startsWith("••••"))).toBe(true)
     expect(names.some((name) => name.length > 30)).toBe(true)
+  })
+
+  it("says in words that a locked room is closed", () => {
+    const render = (locked: boolean) =>
+      renderToStaticMarkup(
+        createElement(ThemedLobby, {
+          join: resolveRoomJoin({
+            origin: "https://example.test",
+            inviteCode: "123456",
+            role: "spectator",
+            directory: {
+              joinMode: "phone-only",
+              showPin: true,
+              dialNumber: "+442079460000",
+            },
+            connectedCount: 0,
+            locked,
+          }),
+          instructions: [],
+          waiting: "",
+          tx: (_key: string, fallback: string) => fallback,
+        }),
+      )
+    expect(render(false)).toContain("Stay on the line.")
+    expect(render(false)).not.toContain("tdz-lobby__locked")
+    expect(render(true)).toContain("tdz-lobby__locked")
+    expect(render(true)).not.toContain("Stay on the line.")
   })
 })
